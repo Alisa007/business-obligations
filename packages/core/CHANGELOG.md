@@ -5,6 +5,11 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Fixed
+
+- **data:** Source links whose path was run together with a second path now point to the intended page.
+- **data:** The IRS EIN page and the Texas unclaimed property report link now use their new addresses.
+
 ## [0.18.0] - 2026-12-04
 
 ### Added
