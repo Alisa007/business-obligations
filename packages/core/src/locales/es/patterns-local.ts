@@ -35,6 +35,27 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
     "{1}'s own website has a page for its business license or business tax. Confirm whether your activity needs one, and the fee, renewal date and exemptions with the city.",
     "El sitio web de {1} tiene una página sobre su licencia comercial o impuesto comercial. Confirme si su actividad la necesita, así como la tarifa, la fecha de renovación y las exenciones con la ciudad.",
   ],
+  [
+    "Get a {1} building permit before construction work",
+    "Obtener un permiso de construcción de {1} antes de iniciar obras",
+  ],
+  [
+    "Get a {1} encroachment permit before working in the public right-of-way",
+    "Obtener un permiso de ocupación de vía pública de {1} antes de trabajar en ella",
+  ],
+  ["Check the {1} home occupation permit", "Revisar el permiso de actividad en el hogar de {1}"],
+  [
+    "{1}'s website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+    "El sitio web de {1} tiene una página de permisos de construcción. Confirme qué obras requieren permiso y la tarifa antes de cada trabajo.",
+  ],
+  [
+    "{1}'s website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+    "El sitio web de {1} tiene una página de permisos de ocupación de vía pública. El trabajo en calles, aceras u otra vía pública generalmente requiere uno por cada obra.",
+  ],
+  [
+    "{1}'s website has a home occupation page. Confirm whether running the business from a home there needs a permit.",
+    "El sitio web de {1} tiene una página sobre actividades en el hogar. Confirme si operar el negocio desde una vivienda allí requiere permiso.",
+  ],
   // ── Counties
   [
     "Check the building and construction permit ({1} County)",

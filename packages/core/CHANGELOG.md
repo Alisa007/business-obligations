@@ -7,6 +7,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Added
 
+- **data:** California city building, encroachment and home occupation permit pages where found on the city's website.
 - **data:** California county permit prompts (building, zoning, home occupation, health, cottage food, hazardous materials, air district, weights and measures, fire) where CalGOLD lists a working link.
 
 ### Added
