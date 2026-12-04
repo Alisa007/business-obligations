@@ -27,7 +27,12 @@ export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] 
       }
       return true;
     })
-    .filter((it) => !it.naics || it.naics.some((prefix) => p.naics?.startsWith(prefix)))
+    .filter(
+      (it) =>
+        (!it.naics && !it.activities) ||
+        it.naics?.some((prefix) => p.naics?.startsWith(prefix)) ||
+        it.activities?.some((activity) => p.activities?.includes(activity)),
+    )
     .filter((it) => allHold(it.appliesWhen, p) && anyHold(it.appliesWhenAny, p))
     .filter((it) =>
       it.appliesTo.some(
@@ -47,7 +52,13 @@ export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] 
 /** Optional fields a seed item may carry beyond the common ones, copied onto the emitted item when present. */
 export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
   const checkedOn = it.checkedOn ?? entryCheckedOn;
+  const level = it.verificationLevel ?? "requirement";
+  const confirmed = level === "requirement";
   return {
+    ...(confirmed ? {} : { kind: "prompt" as const, verificationLevel: level }),
+    ...(it.obligationType ? { obligationType: it.obligationType } : {}),
+    ...(it.classification ? { classification: it.classification } : {}),
+    ...(it.issuerLevel ? { issuerLevel: it.issuerLevel } : {}),
     ...(it.appliesWhen ? { appliesWhen: it.appliesWhen } : {}),
     ...(it.appliesWhenAny ? { appliesWhenAny: it.appliesWhenAny } : {}),
     ...(it.exemptions ? { exemptions: it.exemptions } : {}),
@@ -63,7 +74,7 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
     ...(checkedOn
       ? {
           provenance: {
-            confidence: "checked" as const,
+            confidence: confirmed ? ("checked" as const) : ("unconfirmed" as const),
             checkedOn,
             sources: it.url ?? [],
           },

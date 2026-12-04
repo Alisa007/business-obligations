@@ -1,3 +1,4 @@
+import type { OBLIGATION_TYPES, VERIFICATION_LEVELS } from "./enums";
 import type {
   ALCOHOL_ACTIVITIES,
   CANNABIS_ACTIVITIES,
@@ -281,6 +282,13 @@ export interface ComplianceItem {
   fips?: string;
   /** For city items: whether the place is an incorporated municipality (false for unincorporated communities). */
   incorporated?: boolean;
+  /** `prompt` when the item is something to check rather than a confirmed obligation. */
+  kind?: "obligation" | "prompt";
+  /** How far a city, county or industry item was confirmed, when less than the requirement itself. */
+  verificationLevel?: (typeof VERIFICATION_LEVELS)[number];
+  obligationType?: (typeof OBLIGATION_TYPES)[number];
+  classification?: string;
+  issuerLevel?: "district";
   /** Government form or filing name, e.g. "SS-4". */
   formId?: string;
   filingMethod?: FilingMethod[];
