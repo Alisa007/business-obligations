@@ -37,7 +37,9 @@ function CalendarDownloadBody({
   const [empty, setEmpty] = useState(false);
   const download = () => {
     setEmpty(events.length === 0);
-    if (events.length === 0) return;
+    if (events.length === 0) {
+      return;
+    }
     const url = URL.createObjectURL(
       new Blob([toICS(events, { calendarName: calendarName ?? m.calendar.name })], { type: "text/calendar" }),
     );

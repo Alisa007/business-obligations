@@ -68,7 +68,7 @@ describe("calendar", () => {
 
   it("lists dated deadlines, then the items without a date", () => {
     const html = render(<CalendarList events={events} items={result.items} />);
-    expect(html).toContain(events[0]!.title);
+    expect(html).toContain(events[0].title);
     expect(html).toContain("No fixed date");
   });
 
@@ -167,7 +167,7 @@ describe("PlanSummary and ObligationsSummary", () => {
 });
 
 describe("conditions that lead to an input", () => {
-  const item = evaluate(profile).items[0]!;
+  const item = evaluate(profile).items[0];
   const conditional = [
     {
       item,
@@ -240,8 +240,9 @@ describe("conditions that lead to an input", () => {
       "annualPayroll",
       "homeBased",
       "openingDate",
-    ])
+    ]) {
       expect(html).toContain(`data-bo-field="${field}"`);
+    }
   });
 });
 

@@ -34,7 +34,9 @@ for (const b of budgets) {
   const gz = gzipSync(raw).length;
   const kb = (n) => (n / 1024).toFixed(1);
   const ok = gz / 1024 <= b.maxGzipKb;
-  if (!ok) failed = true;
+  if (!ok) {
+    failed = true;
+  }
   console.log(
     `${ok ? "ok  " : "FAIL"} ${b.file}: ${kb(raw.length)} KB raw, ${kb(gz)} KB gzip (budget ${b.maxGzipKb} KB) — ${b.note}`,
   );
@@ -55,7 +57,9 @@ const shaken = await build({
 });
 const shakenKb = shaken.outputFiles[0].contents.length / 1024;
 const shakenOk = shakenKb <= 20;
-if (!shakenOk) failed = true;
+if (!shakenOk) {
+  failed = true;
+}
 console.log(
   `${shakenOk ? "ok  " : "FAIL"} tree-shaking: importing nextDueDate + dueToRRule bundles to ${shakenKb.toFixed(1)} KB (budget 20 KB)`,
 );

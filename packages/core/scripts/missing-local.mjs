@@ -36,7 +36,9 @@ export function findMissing({ cities = 5, counties = 5, state } = {}) {
   const known = (list, key, skipList) => {
     const set = new Set();
     for (const e of [...list, ...skipList]) {
-      for (const n of [e[key], ...(e.aliases ?? [])]) set.add(`${e.state}:${norm(n)}`);
+      for (const n of [e[key], ...(e.aliases ?? [])]) {
+        set.add(`${e.state}:${norm(n)}`);
+      }
     }
     return set;
   };
@@ -48,9 +50,13 @@ export function findMissing({ cities = 5, counties = 5, state } = {}) {
     for (const entry of Object.values(zips.zips)) {
       const st = zips.states[entry[2]];
       const name = names[entry[idx]];
-      if (!name || !states.has(st) || (state && st !== state)) continue;
+      if (!name || !states.has(st) || (state && st !== state)) {
+        continue;
+      }
       const key = `${st}:${norm(name)}`;
-      if (seeded.has(key)) continue;
+      if (seeded.has(key)) {
+        continue;
+      }
       const row = tally.get(key) ?? { state: st, name, zips: 0 };
       row.zips += 1;
       tally.set(key, row);
@@ -74,7 +80,9 @@ export function findMissing({ cities = 5, counties = 5, state } = {}) {
  * round of research. Entries with `status: "none"` or with rules are settled and never listed.
  */
 export function findUnverified({ count = 0, state } = {}) {
-  if (count <= 0) return [];
+  if (count <= 0) {
+    return [];
+  }
   const zips = read("data/zips.json");
   const size = new Map();
   for (const entry of Object.values(zips.zips)) {
@@ -84,7 +92,9 @@ export function findUnverified({ count = 0, state } = {}) {
       [1, zips.counties],
     ]) {
       const name = names[entry[idx]];
-      if (name) size.set(`${idx}:${st}:${norm(name)}`, (size.get(`${idx}:${st}:${norm(name)}`) ?? 0) + 1);
+      if (name) {
+        size.set(`${idx}:${st}:${norm(name)}`, (size.get(`${idx}:${st}:${norm(name)}`) ?? 0) + 1);
+      }
     }
   }
   const rows = [
@@ -117,14 +127,22 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     state: arg("state"),
   });
   out.revisit = findUnverified({ count: Number(arg("revisit", 0)), state: arg("state") });
-  if (process.argv.includes("--json")) console.log(JSON.stringify(out, null, 2));
-  else {
+  if (process.argv.includes("--json")) {
+    console.log(JSON.stringify(out, null, 2));
+  } else {
     console.log("Cities without a seed (by ZIP count):");
-    for (const c of out.cities) console.log(`  ${c.state}  ${c.city}  (${c.zips} ZIPs)`);
+    for (const c of out.cities) {
+      console.log(`  ${c.state}  ${c.city}  (${c.zips} ZIPs)`);
+    }
     console.log("Counties without a seed (by ZIP count):");
-    for (const c of out.counties) console.log(`  ${c.state}  ${c.county}  (${c.zips} ZIPs)`);
-    if (out.revisit.length) console.log("Unverified entries to research again (oldest first):");
-    for (const c of out.revisit)
+    for (const c of out.counties) {
+      console.log(`  ${c.state}  ${c.county}  (${c.zips} ZIPs)`);
+    }
+    if (out.revisit.length) {
+      console.log("Unverified entries to research again (oldest first):");
+    }
+    for (const c of out.revisit) {
       console.log(`  ${c.state}  ${c.name} (${c.kind}, checked ${c.checkedOn || "never"})`);
+    }
   }
 }

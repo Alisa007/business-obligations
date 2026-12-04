@@ -39,7 +39,7 @@ function IndustryControl({ id }: { id: string }) {
   const value = choices.naics;
   const [text, setText] = useState(value);
   // `undefined` until a search has run; an empty list is then "no match".
-  const [results, setResults] = useState<Array<{ code: string; title: string }> | undefined>();
+  const [results, setResults] = useState<{ code: string; title: string }[] | undefined>();
   const [active, setActive] = useState(0);
   const [title, setTitle] = useState("");
   // A six-digit code that the list, once loaded, does not have.
@@ -49,10 +49,14 @@ function IndustryControl({ id }: { id: string }) {
   // Where the list goes: under the input, as wide as it, followed while the page scrolls or resizes.
   const [anchor, setAnchor] = useState<{ top: number; left: number; width: number }>();
   useLayoutEffect(() => {
-    if (!open) return;
+    if (!open) {
+      return;
+    }
     const place = () => {
       const box = anchorRef.current?.getBoundingClientRect();
-      if (box) setAnchor({ top: box.bottom + 4, left: box.left, width: box.width });
+      if (box) {
+        setAnchor({ top: box.bottom + 4, left: box.left, width: box.width });
+      }
     };
     place();
     window.addEventListener("scroll", place, true);
@@ -87,7 +91,9 @@ function IndustryControl({ id }: { id: string }) {
       return;
     }
     loadNaics().then((module) => {
-      if (!current) return;
+      if (!current) {
+        return;
+      }
       const known = module.naicsTitle(value);
       setTitle(known ?? "");
       setUnknown(known === undefined);
@@ -97,9 +103,14 @@ function IndustryControl({ id }: { id: string }) {
     };
   }, [value]);
 
-  const close = () => setResults(undefined);
+  const close = () => {
+    setResults(undefined);
+  };
   const search = (query: string) => {
-    if (query.length < 2 || (/^\d+$/.test(query) && query.length >= 6)) return close();
+    if (query.length < 2 || (/^\d+$/.test(query) && query.length >= 6)) {
+      close();
+      return;
+    }
     loadNaics().then((module) => {
       setResults(module.searchNaics(query, 6));
       setActive(0);
@@ -122,7 +133,9 @@ function IndustryControl({ id }: { id: string }) {
     set({ naics: "" });
   };
   const onKeyDown = (event: React.KeyboardEvent) => {
-    if (!open || results.length === 0) return;
+    if (!open || results.length === 0) {
+      return;
+    }
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       const step = event.key === "ArrowDown" ? 1 : results.length - 1;
@@ -130,8 +143,12 @@ function IndustryControl({ id }: { id: string }) {
     } else if (event.key === "Enter") {
       event.preventDefault();
       const chosen = results[active];
-      if (chosen) pick(chosen.code, chosen.title);
-    } else if (event.key === "Escape") close();
+      if (chosen) {
+        pick(chosen.code, chosen.title);
+      }
+    } else if (event.key === "Escape") {
+      close();
+    }
   };
 
   return (
@@ -177,10 +194,16 @@ function IndustryControl({ id }: { id: string }) {
                         ...optionStyle,
                         background: index === active ? "var(--color4, rgba(127,127,127,.2))" : "transparent",
                       }}
-                      onMouseEnter={() => setActive(index)}
+                      onMouseEnter={() => {
+                        setActive(index);
+                      }}
                       // pressing must not take the focus from the input, or the list would close before the click lands
-                      onMouseDown={(event) => event.preventDefault()}
-                      onClick={() => pick(result.code, result.title)}
+                      onMouseDown={(event) => {
+                        event.preventDefault();
+                      }}
+                      onClick={() => {
+                        pick(result.code, result.title);
+                      }}
                     >
                       <strong style={{ minWidth: 56 }}>{result.code}</strong>
                       <span style={{ flex: 1 }}>{result.title}</span>
@@ -210,7 +233,9 @@ function IndustryControl({ id }: { id: string }) {
  */
 export function IndustryField({ locale, messages, id }: ProfileFieldProps) {
   const generated = useId();
-  if (useFixedChoices().has("naics")) return null;
+  if (useFixedChoices().has("naics")) {
+    return null;
+  }
   return (
     <WithLocale locale={locale} messages={messages}>
       <IndustryControl id={id ?? generated} />

@@ -25,16 +25,21 @@ export type ReportKey = "llcReport" | "corpReport" | "lpReport" | "llpReport";
 /** Which of a state's report definitions applies to the entity. */
 export const reportKey = (p: ResolvedProfile, state: string): ReportKey => {
   const s = info(state);
-  if (p.entityType === "lp" && s.lpReport !== undefined) return "lpReport";
-  if (p.entityType === "llp" && s.llpReport !== undefined) return "llpReport";
+  if (p.entityType === "lp" && s.lpReport !== undefined) {
+    return "lpReport";
+  }
+  if (p.entityType === "llp" && s.llpReport !== undefined) {
+    return "llpReport";
+  }
   if (isLlcLike(p)) {
     if (
       s.llcReport === null &&
       s.llcReportAppliesWhenTaxedAsCorp &&
       p.taxTreatment !== "sole_prop" &&
       p.taxTreatment !== "partnership"
-    )
+    ) {
       return "corpReport";
+    }
     return "llcReport";
   }
   return "corpReport";
@@ -198,10 +203,12 @@ const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 /** Whether the profile's revenue puts it over a state's gross-receipts or margin tax threshold. */
 function entityTaxStatus(p: ResolvedProfile, d: EntityTaxDetail): string {
   const t = usd(d.thresholdUsd);
-  if (p.annualRevenue > d.thresholdUsd)
+  if (p.annualRevenue > d.thresholdUsd) {
     return `Annual revenue of ${usd(p.annualRevenue)} exceeds the ${t} threshold, so tax is due.`;
-  if (p.annualRevenue > 0)
+  }
+  if (p.annualRevenue > 0) {
     return `Annual revenue of ${usd(p.annualRevenue)} is at or below the ${t} threshold, so no tax is due (a filing may still be required).`;
+  }
   return `Tax is due only when annual revenue exceeds ${t}.`;
 }
 
@@ -572,12 +579,13 @@ export const stateRules: Rule[] = [
 ];
 
 /** Presence entries that must register to collect sales tax, with the reason. */
-export function salesStates(p: ResolvedProfile): Array<{ x: Presence; reason: string }> {
-  const out: Array<{ x: Presence; reason: string }> = [];
+export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }[] {
+  const out: { x: Presence; reason: string }[] = [];
   for (const x of p.presence) {
     if (x.home) {
-      if (p.sellsTaxableGoods || p.industry === "retail" || p.industry === "restaurant")
+      if (p.sellsTaxableGoods || p.industry === "retail" || p.industry === "restaurant") {
         out.push({ x, reason: "Business sells taxable goods" });
+      }
       continue;
     }
     const threshold = info(x.state).economicNexusUsd;

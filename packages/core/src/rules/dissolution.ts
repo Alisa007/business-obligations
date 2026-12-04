@@ -113,10 +113,14 @@ export const dissolutionRules: Rule[] = [
       return states.map((x): ItemDraft => {
         const s = info(x.state);
         const parts = ["file the final entity-level tax return"];
-        if (salesIn.has(x.state)) parts.push("file a final sales tax return and cancel the sales tax permit");
+        if (salesIn.has(x.state)) {
+          parts.push("file a final sales tax return and cancel the sales tax permit");
+        }
         if (x.employeeCount > 0 || (x.home && p.hasEmployees)) {
           parts.push(`file the final unemployment wage report with ${s.labor.name} and close the account`);
-          if (s.wageWithholding) parts.push("file the final withholding return and annual reconciliation");
+          if (s.wageWithholding) {
+            parts.push("file the final withholding return and annual reconciliation");
+          }
         }
         return {
           title: `Close ${s.name} state tax accounts`,

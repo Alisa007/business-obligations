@@ -21,7 +21,9 @@ export function ZipField({ id }: { id: string }) {
     }
     let current = true;
     void lookupPlace(zip).then((found) => {
-      if (!current) return;
+      if (!current) {
+        return;
+      }
       setUnknown(!found);
       setPlace(found ? `${found.city}, ${found.county} County, ${found.state}` : m.profileForm.zipUnknown);
     });
@@ -46,9 +48,18 @@ export function ZipField({ id }: { id: string }) {
           maxLength={5}
           placeholder={m.profileForm.zipPlaceholder}
           value={zip}
-          onChangeText={(text) => set({ zip: text.replace(/\D/g, "").slice(0, 5) })}
+          onChangeText={(text) => {
+            set({ zip: text.replace(/\D/g, "").slice(0, 5) });
+          }}
         />
-        {zip ? <ClearButton label={m.profile.clear} onClear={() => set({ zip: "" })} /> : null}
+        {zip ? (
+          <ClearButton
+            label={m.profile.clear}
+            onClear={() => {
+              set({ zip: "" });
+            }}
+          />
+        ) : null}
       </div>
       <Text
         id={`${id}-place`}

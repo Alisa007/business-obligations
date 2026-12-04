@@ -58,7 +58,13 @@ function CheckStep({
 }) {
   return (
     <XStack gap="3" alignItems="flex-start" paddingVertical="1" opacity={checked ? 0.6 : 1}>
-      <CheckBox id={id} checked={checked} onChange={() => onChange(!checked)} />
+      <CheckBox
+        id={id}
+        checked={checked}
+        onChange={() => {
+          onChange(!checked);
+        }}
+      />
       <Label htmlFor={id} flex={1} minWidth={0} cursor="pointer">
         <YStack gap="1" flexShrink={1} minWidth={0}>
           <Text fontWeight="600" textDecorationLine={checked ? "line-through" : "none"}>
@@ -96,13 +102,17 @@ function LaunchListBody({
   const done = onToggle ? (doneProp ?? own) : own;
   const toggle =
     onToggle ??
-    ((id: string, checked: boolean) =>
+    ((id: string, checked: boolean) => {
       setOwn((prev) => {
         const next = new Set(prev);
-        if (checked) next.add(id);
-        else next.delete(id);
+        if (checked) {
+          next.add(id);
+        } else {
+          next.delete(id);
+        }
         return next;
-      }));
+      });
+    });
   const completed = plan.steps.filter((step) => done.has(step.item.id)).length;
   const byId = new Map(plan.steps.map((step) => [step.item.id, step.item]));
   return (
@@ -216,7 +226,9 @@ function LaunchListBody({
                       id={`step-${step.item.id}`}
                       item={step.item}
                       checked={done.has(step.item.id)}
-                      onChange={(checked) => toggle(step.item.id, checked)}
+                      onChange={(checked) => {
+                        toggle(step.item.id, checked);
+                      }}
                     />
                     <XStack flexWrap="wrap" gap="1.5" paddingLeft="8">
                       {statutory ? (
@@ -269,7 +281,9 @@ function LaunchListBody({
             </Paragraph>
             {JURISDICTIONS.map((jurisdiction) => {
               const group = conditional.filter(({ item }) => item.jurisdiction === jurisdiction);
-              if (!group.length) return null;
+              if (!group.length) {
+                return null;
+              }
               return (
                 <YStack key={jurisdiction} gap="2">
                   <Text fontSize="sm" fontWeight="700" color="placeholder-color">

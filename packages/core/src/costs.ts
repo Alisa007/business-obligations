@@ -33,7 +33,7 @@ export interface CostEstimate {
   oneTime: number;
   lines: CostLine[];
   /** Items with a cost whose amount cannot be computed (percentage-based, schedule-based, no fixed period). */
-  unknown: Array<{ id: string; title: string; reason: string }>;
+  unknown: { id: string; title: string; reason: string }[];
 }
 
 const clamp = (n: number, min?: number, max?: number) =>
@@ -51,7 +51,9 @@ export function itemAmount(
       cost.tiers?.find((t) => {
         for (const condition of [...(t.when ?? []), ...(t.whenAny ?? [])]) {
           const issue = validateApplicability(condition);
-          if (issue) throw new Error(`Invalid fee tier condition: ${issue}`);
+          if (issue) {
+            throw new Error(`Invalid fee tier condition: ${issue}`);
+          }
         }
         return allHold(t.when, options.profile!) && anyHold(t.whenAny, options.profile!);
       });
@@ -60,7 +62,9 @@ export function itemAmount(
       : undefined;
   }
   const units = options.ownerCount ?? 1;
-  if (cost.waived || cost.basis === "none") return 0;
+  if (cost.waived || cost.basis === "none") {
+    return 0;
+  }
   switch (cost.basis) {
     case "flat": {
       const channel = options.channel ?? "standard";
@@ -73,7 +77,9 @@ export function itemAmount(
       return v;
     }
     case "per_partner": {
-      if (cost.perUnit === undefined) return undefined;
+      if (cost.perUnit === undefined) {
+        return undefined;
+      }
       const raw =
         cost.amount !== undefined
           ? cost.amount + cost.perUnit * Math.max(0, units - 1)
@@ -81,7 +87,9 @@ export function itemAmount(
       return clamp(raw, cost.min, cost.max);
     }
     case "per_member": {
-      if (cost.perUnit === undefined || cost.amount === undefined) return undefined;
+      if (cost.perUnit === undefined || cost.amount === undefined) {
+        return undefined;
+      }
       return clamp(
         cost.amount + cost.perUnit * Math.max(0, units - (cost.freeUnits ?? 0)),
         cost.min,
@@ -90,12 +98,18 @@ export function itemAmount(
     }
     case "percent": {
       const p = options.profile;
-      if (cost.rate === undefined || cost.base === undefined || !p || !state) return undefined;
+      if (cost.rate === undefined || cost.base === undefined || !p || !state) {
+        return undefined;
+      }
       const employees = p.presence.find((x) => x.state === state)?.employeeCount ?? 0;
-      if (employees === 0) return 0;
+      if (employees === 0) {
+        return 0;
+      }
       // Average wage per employee; payroll is only known for the home location.
       const avg = p.employeeCount > 0 ? p.annualPayroll / p.employeeCount : 0;
-      if (avg === 0) return undefined;
+      if (avg === 0) {
+        return undefined;
+      }
       return Math.round(employees * Math.min(avg, cost.base) * cost.rate) / 100;
     }
     default:
@@ -121,7 +135,9 @@ export function estimateCosts(items: ComplianceItem[], options: CostOptions = {}
   let annual = 0;
   let oneTime = 0;
   for (const item of items) {
-    if (!item.cost) continue;
+    if (!item.cost) {
+      continue;
+    }
     const amount = itemAmount(item.cost, options, item.state);
     if (amount === undefined) {
       unknown.push({
@@ -142,8 +158,11 @@ export function estimateCosts(items: ComplianceItem[], options: CostOptions = {}
       unknown.push({ id: item.id, title: item.title, reason: `No fixed period (${item.frequency})` });
       continue;
     }
-    if (item.frequency === "once" && item.cost.basis !== "percent") oneTime += amount;
-    else annual += amount * perYear;
+    if (item.frequency === "once" && item.cost.basis !== "percent") {
+      oneTime += amount;
+    } else {
+      annual += amount * perYear;
+    }
     lines.push({
       id: item.id,
       title: item.title,

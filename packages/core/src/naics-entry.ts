@@ -1,7 +1,7 @@
 import naicsData from "../data/naics.json";
 import { industryFromNaics } from "./naics";
 
-const CODES = naicsData as unknown as Array<[string, string]>;
+const CODES = naicsData as unknown as [string, string][];
 
 export interface NaicsCode {
   /** Six-digit 2022 NAICS code. */
@@ -23,7 +23,9 @@ export function naicsTitle(code: string): string | undefined {
  */
 export function searchNaics(query: string, limit = 8): NaicsCode[] {
   const q = query.trim().toLowerCase();
-  if (!q) return [];
+  if (!q) {
+    return [];
+  }
   const digits = /^\d+$/.test(q);
   const words = q.split(/\s+/);
   const found = NAICS_CODES.filter((c) =>

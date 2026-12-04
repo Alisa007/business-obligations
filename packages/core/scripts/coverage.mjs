@@ -59,8 +59,9 @@ export function coverage() {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const c = coverage();
-  if (process.argv.includes("--json")) console.log(JSON.stringify(c, null, 2));
-  else {
+  if (process.argv.includes("--json")) {
+    console.log(JSON.stringify(c, null, 2));
+  } else {
     const { byState, ...totals } = c;
     console.log(totals);
     console.table(

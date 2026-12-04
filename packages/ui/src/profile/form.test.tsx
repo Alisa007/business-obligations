@@ -149,8 +149,9 @@ describe("profileFromChoices", () => {
     const profile = profileFromChoices({ ...PROFILE_DEFAULTS, zip: "85234", homeBased: false }, place);
     expect(profile.entityType).toBe("llc");
     expect(profile.homeBased).toBe(false);
-    for (const key of ["employeeCount", "annualPayroll", "sellsTaxableGoods", "naics", "profession"])
+    for (const key of ["employeeCount", "annualPayroll", "sellsTaxableGoods", "naics", "profession"]) {
       expect(key in profile).toBe(false);
+    }
   });
 
   it("asks for a profession only for professional entities and industries", () => {
@@ -208,8 +209,9 @@ describe("ProfileForm", () => {
       "Dates",
       "Start date",
       "Target opening",
-    ])
+    ]) {
       expect(html, text).toContain(text);
+    }
     expect(html).not.toContain("Formation date");
     expect(html).not.toContain('type="submit"');
   });
@@ -238,11 +240,13 @@ describe("ProfileForm", () => {
       "Net income",
       "Top contractor pay",
       "Money (USD)",
-    ])
+    ]) {
       expect(html, gone).not.toContain(gone);
+    }
     // what was not passed is still asked
-    for (const kept of ["Employees", "Owners", "Fiscal year end", "Sells taxable goods", "Dates"])
+    for (const kept of ["Employees", "Owners", "Fiscal year end", "Sells taxable goods", "Dates"]) {
       expect(html, kept).toContain(kept);
+    }
   });
 
   it("hides every field when everything is passed, including the details and dates", () => {
@@ -364,8 +368,9 @@ describe("ProfileForm", () => {
 
   it("speaks Spanish", () => {
     const html = render(<ProfileForm locale="es" />);
-    for (const text of ["Código postal", "Tamaño", "Dinero (USD)", "Aún no constituido", "Fechas"])
+    for (const text of ["Código postal", "Tamaño", "Dinero (USD)", "Aún no constituido", "Fechas"]) {
       expect(html, text).toContain(text);
+    }
   });
 
   it("has Spanish text for every label of the form", () => {

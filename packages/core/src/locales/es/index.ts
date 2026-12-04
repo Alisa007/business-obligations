@@ -32,7 +32,7 @@ export const es: Catalog = {
   ...labels,
   locale: "es",
   strings: {
-    [ENGLISH_DISCLAIMER]: labels.disclaimer as string,
+    [ENGLISH_DISCLAIMER]: labels.disclaimer!,
     ...stateNames,
     ...places,
     ...stateTaxes,

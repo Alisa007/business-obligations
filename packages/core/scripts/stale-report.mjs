@@ -24,8 +24,13 @@ const rows = readdirSync(dir)
 
 const stale = rows.filter((r) => r.age > days);
 console.log(`${stale.length} of ${rows.length} states not verified in the last ${days} days`);
-for (const r of stale)
+for (const r of stale) {
   console.log(`${r.state}  last checked ${r.checkedOn}  (${r.unconfirmed} unconfirmed fields)`);
+}
 const open = rows.filter((r) => r.age <= days && r.unconfirmed > 0);
-if (open.length) console.log(`\n${open.length} recently checked states still list unconfirmed fields:`);
-for (const r of open) console.log(`${r.state}  ${r.unconfirmed} unconfirmed`);
+if (open.length) {
+  console.log(`\n${open.length} recently checked states still list unconfirmed fields:`);
+}
+for (const r of open) {
+  console.log(`${r.state}  ${r.unconfirmed} unconfirmed`);
+}

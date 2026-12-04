@@ -55,12 +55,18 @@ function parseArgs(argv: string[]): Args {
   const boolean = new Set(["json", "help", "h", "version", "v", "upcoming"]);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]!;
-    if (a === "-") positional.push(a);
-    else if (a.startsWith("-")) {
+    if (a === "-") {
+      positional.push(a);
+    } else if (a.startsWith("-")) {
       const key = a.replace(/^-+/, "");
-      if (boolean.has(key)) flags[key] = true;
-      else flags[key] = argv[++i] ?? "";
-    } else positional.push(a);
+      if (boolean.has(key)) {
+        flags[key] = true;
+      } else {
+        flags[key] = argv[++i] ?? "";
+      }
+    } else {
+      positional.push(a);
+    }
   }
   const command = positional[0] && commands.includes(positional[0]) ? positional.shift()! : "evaluate";
   return { command, positional, flags };
@@ -84,9 +90,12 @@ function loadProfile(args: Args): BusinessProfile {
     county: typeof f.county === "string" ? f.county : undefined,
     employeeCount: num("employees"),
     annualPayroll: num("payroll"),
-  } as BusinessProfile;
-  for (const k of Object.keys(profile) as Array<keyof BusinessProfile>)
-    if (profile[k] === undefined) delete profile[k];
+  };
+  for (const k of Object.keys(profile) as (keyof BusinessProfile)[]) {
+    if (profile[k] === undefined) {
+      delete profile[k];
+    }
+  }
   return profile;
 }
 
@@ -101,7 +110,9 @@ function printItems(items: ComplianceItem[]): string {
   const out: string[] = [];
   for (const j of order) {
     const group = items.filter((i) => i.jurisdiction === j);
-    if (!group.length) continue;
+    if (!group.length) {
+      continue;
+    }
     out.push(`\n${j.toUpperCase()} (${group.length})`);
     for (const i of group) {
       const bits = [i.frequency, i.nextDue ? `next due ${i.nextDue}` : i.deadline].filter(Boolean).join(", ");
@@ -124,8 +135,9 @@ function run(argv: string[]): number {
   }
   const asOf = typeof args.flags["as-of"] === "string" ? args.flags["as-of"] : undefined;
   const json = args.flags.json === true;
-  const emit = (value: unknown, text: () => string) =>
+  const emit = (value: unknown, text: () => string) => {
     console.log(json ? JSON.stringify(value, null, 2) : text());
+  };
 
   if (args.command === "rules") {
     const rules = listRules();
@@ -158,12 +170,13 @@ function run(argv: string[]): number {
         const lines: string[] = [
           `Plan from ${plan.startDate}: formation filing ${plan.formationDate}, ready to operate ${plan.readyDate}`,
         ];
-        if (plan.onTrack !== undefined)
+        if (plan.onTrack !== undefined) {
           lines.push(
             plan.onTrack
               ? `Opening ${plan.openingDate}: on track (${plan.slackDays} days of slack)`
               : `Opening ${plan.openingDate}: ${-plan.slackDays!} days too late at these allowances`,
           );
+        }
         for (const ph of plan.phases) {
           lines.push(`\n${ph.title.toUpperCase()}  ${ph.start}${ph.end ? ` -> ${ph.end}` : " onward"}`);
           for (const s of ph.steps) {

@@ -3,12 +3,12 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { messages } from "../index";
 
-type Tree = { [key: string]: unknown };
+type Tree = Record<string, unknown>;
 const en = messages.en as unknown as Tree;
 const es = messages.es as unknown as Tree;
 
 /** Every leaf of a message table as `path`: its value. */
-function leaves(tree: Tree, path = ""): Array<[string, unknown]> {
+function leaves(tree: Tree, path = ""): [string, unknown][] {
   return Object.entries(tree).flatMap(([key, value]) =>
     value && typeof value === "object" ? leaves(value as Tree, `${path}${key}.`) : [[`${path}${key}`, value]],
   );
@@ -39,8 +39,9 @@ describe("message tables", () => {
     for (const [path, value] of english) {
       const other = spanish.get(path);
       expect(typeof other, path).toBe(typeof value);
-      if (typeof value === "function")
+      if (typeof value === "function") {
         expect((other as (...args: unknown[]) => unknown).length, path).toBe(value.length);
+      }
     }
   });
 
@@ -55,7 +56,9 @@ describe("message tables", () => {
   it("give text, not 'undefined' or 'NaN', from every function", () => {
     for (const table of [english, [...spanish]] as const) {
       for (const [path, value] of table) {
-        if (typeof value !== "function") continue;
+        if (typeof value !== "function") {
+          continue;
+        }
         const text = (value as (...args: unknown[]) => unknown)(
           ...Array.from({ length: value.length }, () => 3),
         );
@@ -71,9 +74,12 @@ describe("message tables", () => {
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
         const path = join(dir, entry.name);
         if (entry.isDirectory()) {
-          if (entry.name !== "messages") read(path);
-        } else if (/\.tsx?$/.test(entry.name) && !/\.test\./.test(entry.name))
+          if (entry.name !== "messages") {
+            read(path);
+          }
+        } else if (/\.tsx?$/.test(entry.name) && !entry.name.includes(".test.")) {
           sources.push(readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ""));
+        }
       }
     };
     read(join(__dirname, ".."));
@@ -83,7 +89,7 @@ describe("message tables", () => {
     const unused = english
       .map(([path]) => path.split("."))
       .filter((parts) => {
-        const key = parts[parts.length - 1] as string;
+        const key = parts[parts.length - 1];
         const table = parts[parts.length - 2];
         return (
           !new RegExp(`\\b${key}\\b`).test(code) && !(table && new RegExp(`\\b${table}\\s*\\[`).test(code))

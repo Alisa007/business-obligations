@@ -222,7 +222,7 @@ describe("the steps of a launch plan", () => {
   });
 
   it("start from `done` when the host does not keep them", async () => {
-    const id = plan.steps[0]!.item.id;
+    const id = plan.steps[0].item.id;
     await mount(<LaunchList plan={plan} done={new Set([id])} />);
     expect(document.getElementById(`step-${id}`)!.getAttribute("aria-checked")).toBe("true");
   });
@@ -246,7 +246,7 @@ describe("a condition on an item", () => {
     county: "San Francisco",
     state: "CA",
   };
-  const item = evaluate(profile).items[0]!;
+  const item = evaluate(profile).items[0];
 
   it("becomes a link once the form is on the page, and leads to its input", async () => {
     vi.useFakeTimers();
@@ -263,7 +263,7 @@ describe("a condition on an item", () => {
       </>,
     );
     const link = [...host.querySelectorAll("button")].find((b) =>
-      /full-time employees/.test(b.textContent ?? ""),
+      (b.textContent ?? "").includes("full-time employees"),
     )!;
     expect(link).toBeTruthy();
     expect(host.querySelectorAll("button button").length).toBe(0);
@@ -289,7 +289,7 @@ describe("a condition on an item", () => {
     const text = host.textContent ?? "";
     expect(text).toContain("number of full-time employees: more than 0");
     expect(
-      [...host.querySelectorAll("button")].some((b) => /full-time employees/.test(b.textContent ?? "")),
+      [...host.querySelectorAll("button")].some((b) => (b.textContent ?? "").includes("full-time employees")),
     ).toBe(false);
   });
 });
@@ -339,7 +339,9 @@ describe("ThemeProvider", () => {
       expect(toggle.textContent).toBe(label);
       expect(localStorage.getItem("bo-theme")).toBe(saved);
       expect(themeClasses().length).toBe(1);
-      if (theme) expect(themeClasses()).toEqual([theme]);
+      if (theme) {
+        expect(themeClasses()).toEqual([theme]);
+      }
     }
   });
 });

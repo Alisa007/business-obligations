@@ -102,7 +102,9 @@ export function ResultSummary({
     ? "Federal requirements"
     : [city, result.profile.state].filter(Boolean).join(", ");
   // The launch plan has its own card (dates, fees, progress); every other tab starts from the obligations.
-  if (tab === "plan") return <PlanSummary plan={data.plan} place={place} costs={data.costs} done={done} />;
+  if (tab === "plan") {
+    return <PlanSummary plan={data.plan} place={place} costs={data.costs} done={done} />;
+  }
   return (
     <YStack gap="3">
       <ObligationsSummary
