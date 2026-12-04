@@ -27,7 +27,23 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
     "CSLB classification {1} ({2}). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
     "Clasificación {1} de la CSLB ({2}). No existe una licencia aparte para subcontratistas: necesitan la clasificación de la CSLB que cubra su propio trabajo. Compare la descripción de la clasificación con el trabajo que realiza.",
   ],
+  [
+    "{1}'s own website states that businesses operating there need a city business license or business tax certificate. Confirm the fee, renewal date and exemptions with the city.",
+    "El sitio web de {1} indica que las empresas que operan allí necesitan una licencia comercial o un certificado de impuesto comercial municipal. Confirme la tarifa, la fecha de renovación y las exenciones con la ciudad.",
+  ],
+  [
+    "{1}'s own website has a page for its business license or business tax. Confirm whether your activity needs one, and the fee, renewal date and exemptions with the city.",
+    "El sitio web de {1} tiene una página sobre su licencia comercial o impuesto comercial. Confirme si su actividad la necesita, así como la tarifa, la fecha de renovación y las exenciones con la ciudad.",
+  ],
   // ── Counties
+  [
+    "Check the {1} County business license for unincorporated areas",
+    "Revisar la licencia comercial del condado de {1} para zonas no incorporadas",
+  ],
+  [
+    "The state's CalGOLD permit database lists a {1} County business license or tax certificate. It is for businesses in the unincorporated area; inside a city, follow the city's rule. Confirm with the county.",
+    "La base de datos estatal de permisos CalGOLD indica una licencia comercial o certificado de impuesto del condado de {1}. Es para empresas en la zona no incorporada; dentro de una ciudad, siga la norma municipal. Confírmelo con el condado.",
+  ],
   [
     "File {1} County business tangible personal property return",
     "Presentar la declaración de bienes muebles tangibles comerciales del condado de {1}",
