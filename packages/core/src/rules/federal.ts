@@ -184,7 +184,7 @@ const federalRuleDefinitions: Rule[] = [
           ? `${p.entityType} entities need an EIN`
           : "Sole proprietors with employees need an EIN",
       url: [
-        "https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online",
+        "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
       ],
     }),
   },
