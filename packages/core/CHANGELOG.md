@@ -7,6 +7,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Added
 
+- **data:** 81 California industry permit and license prompts by NAICS code, from the state's CalGOLD database.
 - **data:** every one of California's 482 incorporated cities now has an entry; 127 of the new ones are `unverified` and return no city item.
 - **data:** California city entries and aliases, with their Spanish strings.
 - **data:** California county business property statement items now link to each county's assessor, or to the BOE county list, instead of Alameda County's page (32 counties).
