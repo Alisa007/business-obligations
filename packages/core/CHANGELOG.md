@@ -7,6 +7,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Added
 
+- **data:** California city entries and aliases, with their Spanish strings.
+- **data:** California county business property statement items now link to each county's assessor, or to the BOE county list, instead of Alameda County's page (32 counties).
 - **data:** Naples, FL city entry marked unverified (city business tax receipt required per the Collier County Tax Collector; city pages were unreadable); Arlington, VA recorded as skipped (the county, already seeded).
 
 ## [0.17.0] - 2026-10-20
