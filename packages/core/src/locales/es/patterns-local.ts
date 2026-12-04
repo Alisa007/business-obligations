@@ -9,6 +9,14 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
     "Review applicable local licenses and permits in {1}",
     "Revisar las licencias y permisos locales aplicables en {1}",
   ],
+  [
+    "Obtain a {1} business license or tax certificate",
+    "Obtener la licencia comercial o el certificado de impuesto comercial de {1}",
+  ],
+  [
+    "The state's CalGOLD permit database lists a business license or business tax certificate issued by {1} for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
+    "La base de datos estatal de permisos CalGOLD indica que {1} emite una licencia comercial o un certificado de impuesto comercial para las empresas que operan allí. Confirme la tarifa, la fecha de renovación y las exenciones con la ciudad.",
+  ],
   // ── Counties
   [
     "File {1} County business tangible personal property return",
