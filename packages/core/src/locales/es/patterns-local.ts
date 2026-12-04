@@ -22,6 +22,11 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
     "The state's CalGOLD permit database lists this for your kind of business: {1}. Whether it applies depends on your activity; confirm with the agency.",
     "La base de datos estatal de permisos CalGOLD incluye esto para su tipo de negocio: {1}. Que se aplique depende de su actividad; confírmelo con la agencia.",
   ],
+  ["Check CSLB classification {1}: {2}", "Revisar la clasificación {1} de la CSLB: {2}"],
+  [
+    "CSLB classification {1} ({2}). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
+    "Clasificación {1} de la CSLB ({2}). No existe una licencia aparte para subcontratistas: necesitan la clasificación de la CSLB que cubra su propio trabajo. Compare la descripción de la clasificación con el trabajo que realiza.",
+  ],
   // ── Counties
   [
     "File {1} County business tangible personal property return",
