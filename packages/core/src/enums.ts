@@ -74,3 +74,34 @@ export const APPLIES_TO = [
   "unincorporated",
   "trade_name",
 ] as const;
+
+/** What kind of local obligation an item is, whatever its title or id calls it. */
+export const OBLIGATION_TYPES = [
+  "business_license",
+  "building_permit",
+  "encroachment_permit",
+  "home_occupation",
+  "certificate_of_occupancy",
+  "property_tax_return",
+  "lodging_tax",
+  "hazardous_materials",
+  "air_permit",
+  "fire_permit",
+  "food_permit",
+  "weights_measures",
+  "zoning",
+  "other",
+] as const;
+
+/**
+ * How far an item was confirmed. Only `requirement` (the default) means an official page was read for the requirement
+ * itself; `page_only` is a page about the topic, `listing` a state database entry, `link_only` a link that was never
+ * read and `search_excerpt` a search result excerpt.
+ */
+export const VERIFICATION_LEVELS = [
+  "requirement",
+  "page_only",
+  "listing",
+  "link_only",
+  "search_excerpt",
+] as const;

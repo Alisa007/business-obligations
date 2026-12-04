@@ -1,4 +1,4 @@
-import type { APPLIES_TO } from "../enums";
+import type { APPLIES_TO, OBLIGATION_TYPES, VERIFICATION_LEVELS } from "../enums";
 import type { Applicability, FilingMethod, Frequency, ItemCategory } from "../types";
 import type { ScheduleFields } from "../rrule";
 export interface Agency {
@@ -413,6 +413,15 @@ export interface LocalItem {
   supersedes?: string[];
   /** Id or rule id of an item that takes precedence over this one when both apply. */
   preemptedBy?: string;
+  obligationType?: (typeof OBLIGATION_TYPES)[number];
+  /** How far the item was confirmed; `requirement` when omitted. */
+  verificationLevel?: (typeof VERIFICATION_LEVELS)[number];
+  /** Profile `activities` that trigger the item even when the NAICS code does not match. */
+  activities?: string[];
+  /** License classification, for example the CSLB class "C-10". */
+  classification?: string;
+  /** Set when a special district, not the city or county, issues the item. */
+  issuerLevel?: "district";
   /** Government form or filing name. */
   formId?: string;
   filingMethod?: FilingMethod[];
@@ -430,6 +439,8 @@ export interface LocalItem {
  * lodging occupancy taxes, business personal property returns and clerk filings.
  */
 export interface CountyJurisdiction {
+  /** Obligation types an official source says the place does not require. */
+  notRequired?: Array<(typeof OBLIGATION_TYPES)[number]>;
   state: string;
   /** County name as the ZIP data spells it, without "County" (for example "Los Angeles", "Miami-Dade"). */
   county: string;
@@ -452,6 +463,8 @@ export interface CountyJurisdiction {
 
 /** A city-level rule seed. */
 export interface LocalJurisdiction {
+  /** Obligation types an official source says the place does not require. */
+  notRequired?: Array<(typeof OBLIGATION_TYPES)[number]>;
   state: string;
   city: string;
   /** Counties the city lies in (informational). */

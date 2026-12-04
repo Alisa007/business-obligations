@@ -5,6 +5,20 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Added
+
+- Items can carry `verificationLevel`, `obligationType`, `activities`, `classification` and `issuerLevel`; results add `kind` (`prompt` for something to check).
+- `localCoverage()` and `scripts/local-gaps.mjs` report what is confirmed, unconfirmed or not researched per obligation type.
+- **data:** California city and county items have an obligation type; city building and encroachment permits also apply by profile activity (`construction`, `remodeling`, `right_of_way_work`).
+
+### Changed
+
+- **data:** California items that were only listed, linked or matched to a page are now `prompt` items with `unconfirmed` confidence instead of `checked`.
+
+### Removed
+
+- **data:** Seven California county permit prompts that linked to a city's website.
+
 ## [0.18.1] - 2026-12-04
 
 ### Fixed

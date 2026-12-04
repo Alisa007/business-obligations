@@ -21,7 +21,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "alameda-ca.transient-occupancy-tax-return",
@@ -51,7 +52,8 @@
           "basis": "percent",
           "rate": 25,
           "note": "The county's remittance form states a 25% penalty on tax remitted after the deadline, plus 1% interest a month on tax and penalty."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "alameda.local-building",
@@ -69,7 +71,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["236", "237", "238"]
+        "naics": ["236", "237", "238"],
+        "obligationType": "building_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "alameda.local-zoning",
@@ -86,25 +90,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
-      },
-      {
-        "id": "alameda.local-hazmat",
-        "title": "Check the hazardous materials permit (CUPA) (Alameda County)",
-        "category": "permit",
-        "authority": "CUPA (Certified Unified Program Agency): City of Berkeley",
-        "description": "The state's CalGOLD permit database lists a hazardous materials permit (CUPA) for Alameda County. Confirm with the agency whether your location and activity are covered.",
-        "url": ["https://berkeleyca.gov/doing-business/operating-berkeley/hazardous-materials-business-plan"],
-        "appliesTo": ["all"],
-        "frequency": "once",
-        "feeDetail": {
-          "basis": "unknown"
-        },
-        "penalty": {
-          "basis": "unknown"
-        },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "obligationType": "zoning",
+        "verificationLevel": "listing"
       },
       {
         "id": "alameda.local-weights",
@@ -122,24 +110,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
-      },
-      {
-        "id": "alameda.local-fire",
-        "title": "Check the fire inspection or permit (Alameda County)",
-        "category": "permit",
-        "authority": "County of Alameda",
-        "description": "The state's CalGOLD permit database lists a fire inspection or permit for Alameda County. Confirm with the agency whether your location and activity are covered.",
-        "url": ["https://www.alamedaca.gov/Departments/Fire-Department/Fire-Prevention-Permits-Inspections"],
-        "appliesTo": ["all"],
-        "frequency": "once",
-        "feeDetail": {
-          "basis": "unknown"
-        },
-        "penalty": {
-          "basis": "unknown"
-        },
-        "checkedOn": "2026-12-04"
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -167,7 +140,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "alpine.unincorporated-business-license",
@@ -184,7 +158,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "business_license",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -212,7 +188,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "amador.local-building",
@@ -230,7 +207,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["236", "237", "238"]
+        "naics": ["236", "237", "238"],
+        "obligationType": "building_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "amador.local-home-occupation",
@@ -255,7 +234,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "home_occupation",
+        "verificationLevel": "listing"
       },
       {
         "id": "amador.local-cottage-food",
@@ -281,7 +262,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "amador.local-hazmat",
@@ -301,7 +284,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "amador.local-air",
@@ -321,7 +306,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       },
       {
         "id": "amador.local-weights",
@@ -339,7 +327,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       },
       {
         "id": "amador.local-fire",
@@ -356,7 +346,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -384,7 +376,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "butte.local-zoning",
@@ -401,7 +394,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "listing"
       },
       {
         "id": "butte.local-cottage-food",
@@ -427,7 +422,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "butte.local-air",
@@ -445,7 +442,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       },
       {
         "id": "butte.local-weights",
@@ -463,7 +463,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       },
       {
         "id": "butte.local-fire",
@@ -482,7 +484,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -510,7 +514,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -538,7 +543,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "colusa.unincorporated-business-license",
@@ -555,7 +561,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "business_license",
+        "verificationLevel": "listing"
       },
       {
         "id": "colusa.local-home-occupation",
@@ -582,7 +590,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "home_occupation",
+        "verificationLevel": "listing"
       },
       {
         "id": "colusa.local-food-health",
@@ -600,7 +610,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["722", "445"]
+        "naics": ["722", "445"],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "colusa.local-cottage-food",
@@ -626,7 +638,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "colusa.local-air",
@@ -644,7 +658,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -672,7 +689,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "contra-costa.unincorporated-business-license",
@@ -689,7 +707,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "business_license",
+        "verificationLevel": "listing"
       },
       {
         "id": "contra-costa.local-building",
@@ -707,7 +727,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["236", "237", "238"]
+        "naics": ["236", "237", "238"],
+        "obligationType": "building_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "contra-costa.local-cottage-food",
@@ -733,7 +755,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "contra-costa.local-fire",
@@ -750,7 +774,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -779,7 +805,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "del-norte.local-zoning",
@@ -798,7 +825,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "listing"
       },
       {
         "id": "del-norte.local-air",
@@ -816,7 +845,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       },
       {
         "id": "del-norte.local-weights",
@@ -834,7 +866,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -862,7 +896,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "el-dorado.unincorporated-business-license",
@@ -879,7 +914,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "business_license",
+        "verificationLevel": "listing"
       },
       {
         "id": "el-dorado.local-building",
@@ -897,7 +934,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["236", "237", "238"]
+        "naics": ["236", "237", "238"],
+        "obligationType": "building_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "el-dorado.local-home-occupation",
@@ -922,7 +961,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "home_occupation",
+        "verificationLevel": "listing"
       },
       {
         "id": "el-dorado.local-food-health",
@@ -940,7 +981,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["722", "445"]
+        "naics": ["722", "445"],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "el-dorado.local-cottage-food",
@@ -966,7 +1009,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "el-dorado.local-air",
@@ -986,7 +1031,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       },
       {
         "id": "el-dorado.local-weights",
@@ -1004,7 +1052,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       },
       {
         "id": "el-dorado.local-fire",
@@ -1021,7 +1071,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -1049,7 +1101,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -1078,7 +1131,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "glenn.local-zoning",
@@ -1097,7 +1151,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "listing"
       },
       {
         "id": "glenn.local-food-health",
@@ -1117,7 +1173,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["722", "445"]
+        "naics": ["722", "445"],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "glenn.local-cottage-food",
@@ -1143,7 +1201,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "glenn.local-air",
@@ -1163,7 +1223,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -1191,7 +1254,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "humboldt.unincorporated-business-license",
@@ -1208,7 +1272,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "business_license",
+        "verificationLevel": "listing"
       },
       {
         "id": "humboldt.local-zoning",
@@ -1225,7 +1291,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "listing"
       },
       {
         "id": "humboldt.local-food-health",
@@ -1245,7 +1313,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["722", "445"]
+        "naics": ["722", "445"],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "humboldt.local-cottage-food",
@@ -1271,7 +1341,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "humboldt.local-air",
@@ -1289,7 +1361,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       },
       {
         "id": "humboldt.local-weights",
@@ -1307,24 +1382,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
-      },
-      {
-        "id": "humboldt.local-fire",
-        "title": "Check the fire inspection or permit (Humboldt County)",
-        "category": "permit",
-        "authority": "Fortuna Volunteer Fire Department",
-        "description": "The state's CalGOLD permit database lists a fire inspection or permit for Humboldt County. Confirm with the agency whether your location and activity are covered.",
-        "url": ["https://fortunafire.com/fire-safety-inspection-request/"],
-        "appliesTo": ["all"],
-        "frequency": "once",
-        "feeDetail": {
-          "basis": "unknown"
-        },
-        "penalty": {
-          "basis": "unknown"
-        },
-        "checkedOn": "2026-12-04"
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -1352,7 +1412,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "imperial.local-zoning",
@@ -1369,7 +1430,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "listing"
       },
       {
         "id": "imperial.local-cottage-food",
@@ -1397,7 +1460,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -1425,7 +1490,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "inyo.local-air",
@@ -1445,7 +1511,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -1472,7 +1541,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -1501,7 +1571,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "kings.local-building",
@@ -1521,24 +1592,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["236", "237", "238"]
-      },
-      {
-        "id": "kings.local-zoning",
-        "title": "Check the land use and zoning approval (Kings County)",
-        "category": "permit",
-        "authority": "County of Kings",
-        "description": "The state's CalGOLD permit database lists a land use and zoning approval for Kings County. It covers the unincorporated area; inside a city, ask the city.",
-        "url": ["https://cityofavenal.com/216/Planning-and-Zoning"],
-        "appliesTo": ["all"],
-        "frequency": "once",
-        "feeDetail": {
-          "basis": "unknown"
-        },
-        "penalty": {
-          "basis": "unknown"
-        },
-        "checkedOn": "2026-12-04"
+        "naics": ["236", "237", "238"],
+        "obligationType": "building_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "kings.local-hazmat",
@@ -1556,7 +1612,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "kings.local-fire",
@@ -1573,7 +1631,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -1601,7 +1661,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "lake.local-hazmat",
@@ -1619,24 +1680,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
-      },
-      {
-        "id": "lake.local-fire",
-        "title": "Check the fire inspection or permit (Lake County)",
-        "category": "permit",
-        "authority": "Lakeport Fire District",
-        "description": "The state's CalGOLD permit database lists a fire inspection or permit for Lake County. Confirm with the agency whether your location and activity are covered.",
-        "url": ["https://www.lakeportfire.com/about/weed-abatement.asp"],
-        "appliesTo": ["all"],
-        "frequency": "once",
-        "feeDetail": {
-          "basis": "unknown"
-        },
-        "penalty": {
-          "basis": "unknown"
-        },
-        "checkedOn": "2026-12-04"
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -1664,7 +1710,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -1692,7 +1739,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "los-angeles-ca.transient-occupancy-tax-return",
@@ -1719,7 +1767,8 @@
         "penalty": {
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "los-angeles-ca.food-establishment-permit",
@@ -1740,7 +1789,8 @@
           "basis": "flat",
           "amount": 0,
           "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
-        }
+        },
+        "obligationType": "food_permit"
       },
       {
         "id": "los-angeles.local-hazmat",
@@ -1758,7 +1808,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "los-angeles.local-air",
@@ -1776,7 +1828,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       },
       {
         "id": "los-angeles.local-fire",
@@ -1793,7 +1848,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -1821,7 +1878,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "madera.local-hazmat",
@@ -1841,7 +1899,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -1871,7 +1931,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "marin-ca.transient-occupancy-tax-return",
@@ -1901,7 +1962,8 @@
           "basis": "percent",
           "rate": 20,
           "note": "10% up to 30 days late and a second 10% after, plus 0.5% monthly interest."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "marin.local-home-occupation",
@@ -1928,7 +1990,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "home_occupation",
+        "verificationLevel": "listing"
       },
       {
         "id": "marin.local-food-health",
@@ -1948,7 +2012,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["722", "445"]
+        "naics": ["722", "445"],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "marin.local-cottage-food",
@@ -1976,7 +2042,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "marin.local-hazmat",
@@ -1994,7 +2062,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "marin.local-fire",
@@ -2011,7 +2081,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -2039,7 +2111,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -2067,7 +2140,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "mendocino.unincorporated-business-license",
@@ -2084,7 +2158,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "business_license",
+        "verificationLevel": "listing"
       },
       {
         "id": "mendocino.local-cottage-food",
@@ -2110,7 +2186,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "mendocino.local-hazmat",
@@ -2130,7 +2208,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "mendocino.local-weights",
@@ -2148,7 +2228,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -2176,7 +2258,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "merced.local-hazmat",
@@ -2194,7 +2277,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-13",
@@ -2222,7 +2307,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "modoc.local-hazmat",
@@ -2240,7 +2326,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -2268,7 +2356,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "mono.local-hazmat",
@@ -2288,7 +2377,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -2316,7 +2407,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "monterey-ca.transient-occupancy-tax-return",
@@ -2345,7 +2437,8 @@
         "penalty": {
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "monterey.local-zoning",
@@ -2364,7 +2457,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "listing"
       },
       {
         "id": "monterey.local-food-health",
@@ -2384,7 +2479,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["722", "445"]
+        "naics": ["722", "445"],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "monterey.local-cottage-food",
@@ -2410,7 +2507,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "monterey.local-hazmat",
@@ -2430,7 +2529,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "monterey.local-air",
@@ -2448,7 +2549,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       },
       {
         "id": "monterey.local-weights",
@@ -2466,7 +2570,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       },
       {
         "id": "monterey.local-fire",
@@ -2483,7 +2589,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -2511,7 +2619,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "napa.local-zoning",
@@ -2528,7 +2637,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "listing"
       },
       {
         "id": "napa.local-food-health",
@@ -2546,7 +2657,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["722", "445"]
+        "naics": ["722", "445"],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "napa.local-hazmat",
@@ -2564,7 +2677,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "napa.local-weights",
@@ -2582,7 +2697,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       },
       {
         "id": "napa.local-fire",
@@ -2599,7 +2716,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -2627,7 +2746,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "nevada.local-building",
@@ -2645,7 +2765,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["236", "237", "238"]
+        "naics": ["236", "237", "238"],
+        "obligationType": "building_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "nevada.local-zoning",
@@ -2662,7 +2784,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "listing"
       },
       {
         "id": "nevada.local-hazmat",
@@ -2680,7 +2804,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "nevada.local-air",
@@ -2698,7 +2824,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       },
       {
         "id": "nevada.local-weights",
@@ -2716,7 +2845,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -2744,7 +2875,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "orange-ca.transient-occupancy-tax-return",
@@ -2772,7 +2904,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "County instructions: 10% if paid within 30 days after the delinquent date and a further 10% after that, plus 1.5% interest a month."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "orange.local-building",
@@ -2790,7 +2923,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["236", "237", "238"]
+        "naics": ["236", "237", "238"],
+        "obligationType": "building_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "orange.local-zoning",
@@ -2807,7 +2942,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "listing"
       },
       {
         "id": "orange.local-hazmat",
@@ -2827,7 +2964,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "orange.local-air",
@@ -2845,7 +2984,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       },
       {
         "id": "orange.local-fire",
@@ -2864,7 +3006,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -2892,7 +3036,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "placer-ca.transient-occupancy-tax-return",
@@ -2919,7 +3064,8 @@
         "penalty": {
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "placer.local-hazmat",
@@ -2939,7 +3085,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "placer.local-air",
@@ -2959,7 +3107,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -2987,7 +3138,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "plumas.local-cottage-food",
@@ -3013,7 +3165,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "plumas.local-air",
@@ -3031,7 +3185,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       },
       {
         "id": "plumas.local-fire",
@@ -3048,7 +3205,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -3076,7 +3235,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "riverside-ca.transient-occupancy-tax-return",
@@ -3103,7 +3263,8 @@
         "penalty": {
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "riverside.local-food-health",
@@ -3123,27 +3284,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["722", "445"]
-      },
-      {
-        "id": "riverside.local-hazmat",
-        "title": "Check the hazardous materials permit (CUPA) (Riverside County)",
-        "category": "permit",
-        "authority": "CUPA (Certified Unified Program Agency): City of Corona",
-        "description": "The state's CalGOLD permit database lists a hazardous materials permit (CUPA) for Riverside County. Confirm with the agency whether your location and activity are covered.",
-        "url": [
-          "https://www.coronaca.gov/government/departments-divisions/fire-department/fire-prevention-and-planning/hazardous-materials"
-        ],
-        "appliesTo": ["all"],
-        "frequency": "once",
-        "feeDetail": {
-          "basis": "unknown"
-        },
-        "penalty": {
-          "basis": "unknown"
-        },
-        "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["722", "445"],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "riverside.local-air",
@@ -3161,7 +3304,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -3191,7 +3337,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "sacramento-ca.transient-occupancy-tax-return",
@@ -3219,7 +3366,8 @@
           "basis": "percent",
           "rate": 20,
           "note": "10% penalty, 20% after 30 days, plus 1.5% monthly interest."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "sacramento.local-building",
@@ -3239,7 +3387,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["236", "237", "238"]
+        "naics": ["236", "237", "238"],
+        "obligationType": "building_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "sacramento.local-zoning",
@@ -3256,7 +3406,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "listing"
       },
       {
         "id": "sacramento.local-food-health",
@@ -3274,7 +3426,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["722", "445"]
+        "naics": ["722", "445"],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "sacramento.local-cottage-food",
@@ -3302,7 +3456,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "sacramento.local-hazmat",
@@ -3320,7 +3476,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "sacramento.local-air",
@@ -3338,7 +3496,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       },
       {
         "id": "sacramento.local-weights",
@@ -3356,7 +3517,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -3384,7 +3547,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "san-benito.local-hazmat",
@@ -3402,7 +3566,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -3430,7 +3596,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "san-bernardino.local-zoning",
@@ -3447,7 +3614,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "listing"
       },
       {
         "id": "san-bernardino.local-home-occupation",
@@ -3472,7 +3641,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "home_occupation",
+        "verificationLevel": "listing"
       },
       {
         "id": "san-bernardino.local-food-health",
@@ -3490,7 +3661,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["722", "445"]
+        "naics": ["722", "445"],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "san-bernardino.local-air",
@@ -3508,7 +3681,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -3539,7 +3715,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "san-diego-ca.transient-occupancy-tax-return",
@@ -3567,7 +3744,8 @@
           "basis": "percent",
           "rate": 5,
           "note": "The county's TOT reporting form lists a 5% penalty for late payment and a second 5% for continued delinquency, plus 1% interest a month."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "san-diego.local-building",
@@ -3585,7 +3763,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["236", "237", "238"]
+        "naics": ["236", "237", "238"],
+        "obligationType": "building_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "san-diego.local-zoning",
@@ -3602,7 +3782,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "listing"
       },
       {
         "id": "san-diego.local-food-health",
@@ -3622,7 +3804,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["722", "445"]
+        "naics": ["722", "445"],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "san-diego.local-cottage-food",
@@ -3650,7 +3834,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "san-diego.local-hazmat",
@@ -3668,7 +3854,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "san-diego.local-weights",
@@ -3686,7 +3874,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -3714,7 +3904,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "san-francisco.local-zoning",
@@ -3731,7 +3922,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "listing"
       },
       {
         "id": "san-francisco.local-food-health",
@@ -3749,7 +3942,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["722", "445"]
+        "naics": ["722", "445"],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "san-francisco.local-air",
@@ -3767,7 +3962,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       },
       {
         "id": "san-francisco.local-weights",
@@ -3787,7 +3985,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       },
       {
         "id": "san-francisco.local-fire",
@@ -3804,7 +4004,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-13",
@@ -3835,7 +4037,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "san-joaquin-ca.transient-occupancy-tax-return",
@@ -3865,7 +4068,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "The county's TOT return form adds 10% for late payment and a second 10% once more than 30 days late, plus 0.5% interest a month."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "san-joaquin.local-hazmat",
@@ -3883,7 +4087,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -3913,7 +4119,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "san-luis-obispo.local-hazmat",
@@ -3931,7 +4138,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "san-luis-obispo.local-air",
@@ -3949,7 +4158,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-10-13",
@@ -3977,7 +4189,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -4006,7 +4219,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "santa-barbara.local-hazmat",
@@ -4024,7 +4238,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "santa-barbara.local-air",
@@ -4042,7 +4258,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -4073,7 +4292,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "santa-clara.local-hazmat",
@@ -4091,7 +4311,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "santa-clara.local-fire",
@@ -4108,7 +4330,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-13",
@@ -4138,7 +4362,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "santa-cruz-ca.transient-occupancy-tax-return",
@@ -4165,7 +4390,8 @@
         "penalty": {
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "santa-cruz.local-cottage-food",
@@ -4193,7 +4419,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "santa-cruz.local-hazmat",
@@ -4211,7 +4439,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "santa-cruz.local-weights",
@@ -4229,7 +4459,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       },
       {
         "id": "santa-cruz.local-fire",
@@ -4246,7 +4478,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -4274,7 +4508,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "shasta.local-hazmat",
@@ -4292,7 +4527,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "shasta.local-air",
@@ -4312,7 +4549,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -4340,7 +4580,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "sierra.local-hazmat",
@@ -4358,7 +4599,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "sierra.local-air",
@@ -4376,7 +4619,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -4404,7 +4650,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -4431,7 +4678,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "solano-ca.transient-occupancy-tax-return",
@@ -4458,7 +4706,8 @@
         "penalty": {
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "solano.local-air",
@@ -4476,7 +4725,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -4506,7 +4758,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "sonoma-ca.transient-occupancy-tax-return",
@@ -4534,7 +4787,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "The county's TOT return form adds 10% of the tax for a late return, with a further monthly charge for returns two or more months late."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "sonoma.local-food-health",
@@ -4554,7 +4808,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["722", "445"]
+        "naics": ["722", "445"],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "sonoma.local-hazmat",
@@ -4574,7 +4830,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "sonoma.local-weights",
@@ -4592,7 +4850,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -4619,7 +4879,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "stanislaus-ca.transient-occupancy-tax-return",
@@ -4647,7 +4908,8 @@
           "basis": "percent",
           "rate": 20,
           "note": "10% within 30 days and 20% after, plus 0.5% monthly interest."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "stanislaus.local-hazmat",
@@ -4665,7 +4927,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -4693,7 +4957,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "sutter.local-hazmat",
@@ -4713,7 +4978,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "sutter.local-air",
@@ -4731,7 +4998,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -4759,7 +5029,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "tehama.local-cottage-food",
@@ -4785,7 +5056,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "tehama.local-air",
@@ -4803,7 +5076,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -4831,7 +5107,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -4861,7 +5138,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "tulare-ca.transient-occupancy-tax-return",
@@ -4891,27 +5169,8 @@
         "penalty": {
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
-        }
-      },
-      {
-        "id": "tulare.local-building",
-        "title": "Check the building and construction permit (Tulare County)",
-        "category": "permit",
-        "authority": "County of Tulare",
-        "description": "The state's CalGOLD permit database lists a building and construction permit for Tulare County. It covers the unincorporated area; inside a city, ask the city.",
-        "url": [
-          "https://www.tulare.ca.gov/government/departments/community-development/building/building-department-forms"
-        ],
-        "appliesTo": ["all"],
-        "frequency": "per_event",
-        "feeDetail": {
-          "basis": "unknown"
         },
-        "penalty": {
-          "basis": "unknown"
-        },
-        "checkedOn": "2026-12-04",
-        "naics": ["236", "237", "238"]
+        "obligationType": "lodging_tax"
       },
       {
         "id": "tulare.local-cottage-food",
@@ -4937,7 +5196,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "tulare.local-hazmat",
@@ -4955,7 +5216,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -4983,7 +5246,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "tuolumne.local-hazmat",
@@ -5003,7 +5267,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "tuolumne.local-air",
@@ -5021,7 +5287,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -5051,7 +5320,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "ventura-ca.transient-occupancy-tax-return",
@@ -5079,7 +5349,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "County ordinance: 10% of the tax for late remittance and a second 10% if still unpaid after 30 days; 25% where nonpayment is fraudulent."
-        }
+        },
+        "obligationType": "lodging_tax"
       },
       {
         "id": "ventura.local-building",
@@ -5097,7 +5368,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["236", "237", "238"]
+        "naics": ["236", "237", "238"],
+        "obligationType": "building_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "ventura.local-food-health",
@@ -5115,7 +5388,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["722", "445"]
+        "naics": ["722", "445"],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "ventura.local-cottage-food",
@@ -5141,7 +5416,9 @@
             "value": true,
             "description": "Works from home"
           }
-        ]
+        ],
+        "obligationType": "food_permit",
+        "verificationLevel": "listing"
       },
       {
         "id": "ventura.local-hazmat",
@@ -5159,7 +5436,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "ventura.local-weights",
@@ -5179,7 +5458,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["44", "45"]
+        "naics": ["44", "45"],
+        "obligationType": "weights_measures",
+        "verificationLevel": "listing"
       },
       {
         "id": "ventura.local-fire",
@@ -5196,7 +5477,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "obligationType": "fire_permit",
+        "verificationLevel": "listing"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -5224,7 +5507,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "yolo.local-hazmat",
@@ -5244,7 +5528,9 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "hazardous_materials",
+        "verificationLevel": "listing"
       },
       {
         "id": "yolo.local-air",
@@ -5262,7 +5548,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -5290,7 +5579,8 @@
           "basis": "percent",
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
-        }
+        },
+        "obligationType": "property_tax_return"
       },
       {
         "id": "yuba.local-air",
@@ -5308,7 +5598,10 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "naics": ["31", "32", "33", "8111", "8123"]
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "obligationType": "air_permit",
+        "verificationLevel": "listing",
+        "issuerLevel": "district"
       }
     ],
     "checkedOn": "2026-12-04",
