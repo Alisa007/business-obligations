@@ -9,10 +9,18 @@ import type { ComplianceItem, Provenance, ResolvedProfile, SourceKind, SourceRef
 const REVIEW_INTERVAL_DAYS = 365;
 
 function sourceKind(url: string): SourceKind {
-  if (/\.pdf($|[?#])/i.test(url)) return "pdf";
-  if (/municode|amlegal|ordinance|codelibrary/i.test(url)) return "ordinance";
-  if (/statute|legis|law\.cornell|ecfr\.gov|\/code\//i.test(url)) return "statute";
-  if (/\.(csv|json)($|[?#])|data\.gov|doleta\.gov\/unemploy/i.test(url)) return "dataset";
+  if (/\.pdf($|[?#])/i.test(url)) {
+    return "pdf";
+  }
+  if (/municode|amlegal|ordinance|codelibrary/i.test(url)) {
+    return "ordinance";
+  }
+  if (/statute|legis|law\.cornell|ecfr\.gov|\/code\//i.test(url)) {
+    return "statute";
+  }
+  if (/\.(csv|json)($|[?#])|data\.gov|doleta\.gov\/unemploy/i.test(url)) {
+    return "dataset";
+  }
   return "agency_page";
 }
 
@@ -52,8 +60,9 @@ export function provenanceFor(item: ComplianceItem, p: ResolvedProfile): Provena
   }
   if (item.id.startsWith("state.entity-tax") && item.state) {
     const detail = stateInfo(item.state).entityTaxDetail;
-    if (detail)
+    if (detail) {
       return { confidence: "checked", checkedOn: detail.checkedOn, sources: [detail.source, ...url] };
+    }
   }
   if (!item.state || !(item.id.startsWith("state.") || item.id.startsWith("industry."))) {
     return { confidence: "compiled", sources: url };
@@ -67,7 +76,7 @@ export function provenanceFor(item: ComplianceItem, p: ResolvedProfile): Provena
   if (item.id.startsWith("state.annual-report")) {
     const k = reportKey(p, item.state);
     field = has(k, `${k}.feeDetail`, `${k}.deadline`) ? "unconfirmed" : "checked";
-  } else if (item.id.startsWith("state.employer") && /workers' compensation/.test(item.title)) {
+  } else if (item.id.startsWith("state.employer") && item.title.includes("workers' compensation")) {
     field = has("workersComp.trigger", "workersComp.threshold") ? "unconfirmed" : "checked";
   } else if (item.id.startsWith("state.trade-name")) {
     field = v.dba === "checked" ? "checked" : "unconfirmed";
@@ -79,7 +88,9 @@ export function provenanceFor(item: ComplianceItem, p: ResolvedProfile): Provena
   } else if (item.id.startsWith("state.")) {
     field = "checked";
   }
-  if (field === "compiled") return { confidence: "compiled", sources: url };
+  if (field === "compiled") {
+    return { confidence: "compiled", sources: url };
+  }
   return {
     confidence: field,
     checkedOn: v.checkedOn,

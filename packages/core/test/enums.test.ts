@@ -9,16 +9,25 @@ const schemas = fs
   .filter((f) => f.endsWith(".json"))
   .map((f) => [f, JSON.parse(fs.readFileSync(path.join(schemaDir, f), "utf8"))] as const);
 
-function collect(value: unknown, where: string, out: Array<[string, string[]]>): void {
-  if (Array.isArray(value)) value.forEach((v, i) => collect(v, `${where}[${i}]`, out));
-  else if (value && typeof value === "object")
+function collect(value: unknown, where: string, out: [string, string[]][]): void {
+  if (Array.isArray(value)) {
+    value.forEach((v, i) => {
+      collect(v, `${where}[${i}]`, out);
+    });
+  } else if (value && typeof value === "object") {
     for (const [k, v] of Object.entries(value)) {
-      if (k === "enum" && Array.isArray(v) && v.every((x) => typeof x === "string")) out.push([where, v]);
-      else collect(v, `${where}.${k}`, out);
+      if (k === "enum" && Array.isArray(v) && v.every((x) => typeof x === "string")) {
+        out.push([where, v]);
+      } else {
+        collect(v, `${where}.${k}`, out);
+      }
     }
+  }
 }
-const found: Array<[string, string[]]> = [];
-for (const [file, schema] of schemas) collect(schema, file, found);
+const found: [string, string[]][] = [];
+for (const [file, schema] of schemas) {
+  collect(schema, file, found);
+}
 
 const same = (a: readonly string[], b: readonly string[]) =>
   a.length === b.length && a.every((x) => b.includes(x));

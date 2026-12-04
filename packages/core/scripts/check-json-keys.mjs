@@ -8,11 +8,15 @@ export function findDuplicateKeys(source) {
   let line = 1;
 
   const advance = () => {
-    if (source[index] === "\n") line += 1;
+    if (source[index] === "\n") {
+      line += 1;
+    }
     index += 1;
   };
   const skipWhitespace = () => {
-    while (/\s/.test(source[index] ?? "")) advance();
+    while (/\s/.test(source[index] ?? "")) {
+      advance();
+    }
   };
   const parseString = () => {
     const start = index;
@@ -32,23 +36,35 @@ export function findDuplicateKeys(source) {
   };
   const parseValue = () => {
     skipWhitespace();
-    if (source[index] === "{") return parseObject();
-    if (source[index] === "[") return parseArray();
+    if (source[index] === "{") {
+      return parseObject();
+    }
+    if (source[index] === "[") {
+      return parseArray();
+    }
     if (source[index] === '"') {
       parseString();
       return;
     }
-    while (index < source.length && !/[\s,}\]]/.test(source[index])) advance();
+    while (index < source.length && !/[\s,}\]]/.test(source[index])) {
+      advance();
+    }
   };
   const parseArray = () => {
     advance();
     skipWhitespace();
-    if (source[index] === "]") return advance();
+    if (source[index] === "]") {
+      return advance();
+    }
     while (index < source.length) {
       parseValue();
       skipWhitespace();
-      if (source[index] === "]") return advance();
-      if (source[index] !== ",") throw new Error("Expected comma in JSON array");
+      if (source[index] === "]") {
+        return advance();
+      }
+      if (source[index] !== ",") {
+        throw new Error("Expected comma in JSON array");
+      }
       advance();
     }
     throw new Error("Unterminated JSON array");
@@ -57,21 +73,33 @@ export function findDuplicateKeys(source) {
     advance();
     const keys = new Set();
     skipWhitespace();
-    if (source[index] === "}") return advance();
+    if (source[index] === "}") {
+      return advance();
+    }
     while (index < source.length) {
       skipWhitespace();
       const keyLine = line;
-      if (source[index] !== '"') throw new Error("Expected JSON object key");
+      if (source[index] !== '"') {
+        throw new Error("Expected JSON object key");
+      }
       const key = parseString();
-      if (keys.has(key)) duplicates.push({ key, line: keyLine });
+      if (keys.has(key)) {
+        duplicates.push({ key, line: keyLine });
+      }
       keys.add(key);
       skipWhitespace();
-      if (source[index] !== ":") throw new Error("Expected colon after JSON object key");
+      if (source[index] !== ":") {
+        throw new Error("Expected colon after JSON object key");
+      }
       advance();
       parseValue();
       skipWhitespace();
-      if (source[index] === "}") return advance();
-      if (source[index] !== ",") throw new Error("Expected comma in JSON object");
+      if (source[index] === "}") {
+        return advance();
+      }
+      if (source[index] !== ",") {
+        throw new Error("Expected comma in JSON object");
+      }
       advance();
     }
     throw new Error("Unterminated JSON object");
@@ -79,7 +107,9 @@ export function findDuplicateKeys(source) {
 
   parseValue();
   skipWhitespace();
-  if (index !== source.length) throw new Error("Unexpected trailing JSON content");
+  if (index !== source.length) {
+    throw new Error("Unexpected trailing JSON content");
+  }
   return duplicates;
 }
 

@@ -348,7 +348,9 @@ export const industryRules: Rule[] = [
     inputs: ["industry", "commercialVehicles"],
     when: (p) => {
       const v = p.commercialVehicles;
-      if (p.industry !== "transportation" || !v || !v.interstate) return false;
+      if (p.industry !== "transportation" || !v?.interstate) {
+        return false;
+      }
       return (
         (v.grossWeightLbs ?? 0) >= 10_001 ||
         (v.passengerCapacity ?? 0) >= 16 ||

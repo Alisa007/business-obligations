@@ -14,16 +14,23 @@ import { isCorpLike, isUnincorporated } from "../entity";
 export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] {
   return items
     .filter((it) => {
-      if (it.appliesWhen?.length === 0) throw new Error(`Invalid appliesWhen on ${it.id}: must not be empty`);
-      if (it.appliesWhenAny?.length === 0)
+      if (it.appliesWhen?.length === 0) {
+        throw new Error(`Invalid appliesWhen on ${it.id}: must not be empty`);
+      }
+      if (it.appliesWhenAny?.length === 0) {
         throw new Error(`Invalid appliesWhenAny on ${it.id}: must not be empty`);
+      }
       for (const condition of it.appliesWhen ?? []) {
         const issue = validateApplicability(condition);
-        if (issue) throw new Error(`Invalid appliesWhen on ${it.id}: ${issue}`);
+        if (issue) {
+          throw new Error(`Invalid appliesWhen on ${it.id}: ${issue}`);
+        }
       }
       for (const condition of it.appliesWhenAny ?? []) {
         const issue = validateApplicability(condition);
-        if (issue) throw new Error(`Invalid appliesWhenAny on ${it.id}: ${issue}`);
+        if (issue) {
+          throw new Error(`Invalid appliesWhenAny on ${it.id}: ${issue}`);
+        }
       }
       return true;
     })

@@ -21,8 +21,12 @@ export function absolutizeLinks(markdown, repo = REPO) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const name of ["README.md", "LICENSE", "NOTICE"]) {
     const from = here(`../../../${name}`);
-    if (existsSync(from)) copyFileSync(from, here(`../${name}`));
+    if (existsSync(from)) {
+      copyFileSync(from, here(`../${name}`));
+    }
   }
   const readme = here("../README.md");
-  if (existsSync(readme)) writeFileSync(readme, absolutizeLinks(readFileSync(readme, "utf8")));
+  if (existsSync(readme)) {
+    writeFileSync(readme, absolutizeLinks(readFileSync(readme, "utf8")));
+  }
 }

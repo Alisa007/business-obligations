@@ -9,7 +9,9 @@ const employees = (n: number) => `${n} employee${n === 1 ? "" : "s"}`;
  */
 export function describeTrigger(t: WcTrigger): string | undefined {
   const keys = Object.keys(t).filter((k) => k !== "minEmployees" && k !== "constructionMinEmployees");
-  if (keys.length) return undefined;
+  if (keys.length) {
+    return undefined;
+  }
   return t.constructionMinEmployees === undefined
     ? employees(t.minEmployees)
     : `${employees(t.minEmployees)} (${t.constructionMinEmployees} in construction)`;

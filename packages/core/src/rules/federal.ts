@@ -37,7 +37,9 @@ function federalAmounts(rule: Rule): Rule {
     "fed.ttb-alcohol": { cost: free },
   };
   const amount = amounts[rule.id];
-  if (!amount) return rule;
+  if (!amount) {
+    return rule;
+  }
   return {
     ...rule,
     items: (p) => {

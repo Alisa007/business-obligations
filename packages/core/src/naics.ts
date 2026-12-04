@@ -11,7 +11,7 @@ export interface NaicsMatch {
 
 // Longest matching prefix wins, so a specific code overrides its sector. Transportation and cannabis are not
 // derived: they need vehicle or activity answers that no code carries (cannabis has no NAICS code of its own).
-const PREFIXES: Array<[string, NaicsMatch]> = [
+const PREFIXES: [string, NaicsMatch][] = [
   ["23", { industry: "construction" }],
   ["44", { industry: "retail" }],
   ["45", { industry: "retail" }],
@@ -37,7 +37,9 @@ const PREFIXES: Array<[string, NaicsMatch]> = [
 
 /** Industry (and, where the code says so, alcohol activity or profession) implied by a 2 to 6 digit NAICS code. */
 export function industryFromNaics(naics: string | undefined): NaicsMatch | undefined {
-  if (!naics) return undefined;
+  if (!naics) {
+    return undefined;
+  }
   let best: NaicsMatch | undefined;
   let length = 0;
   for (const [prefix, match] of PREFIXES) {

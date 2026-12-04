@@ -112,7 +112,7 @@ function LocationSummaryBody({ state, county, city, compact = false, bare = fals
             {m.summary.status[status]}
             {local?.checkedOn ? ` · ${m.summary.checkedOn(date(local.checkedOn))}` : ""}
           </Text>
-          {!compact && local && local.items.length ? (
+          {!compact && local?.items.length ? (
             <YStack gap="1">
               <Text fontWeight="600">{m.summary.localItems}</Text>
               <ul style={{ margin: 0, paddingLeft: 20 }}>

@@ -59,7 +59,9 @@ function pick(allowed: readonly string[], props: Props = {}): Record<string, Pri
   const out: Record<string, Primitive> = {};
   for (const key of allowed) {
     const v = props[key];
-    if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") out[key] = v;
+    if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") {
+      out[key] = v;
+    }
   }
   return out;
 }
@@ -113,7 +115,7 @@ export function createAnalytics({
   const local = ["localhost", "127.0.0.1", "[::1]", ""].includes(hostname ?? "");
   const enabled = Boolean(key) && Boolean(host) && !local && !doNotTrack;
   let client: PostHogClient | undefined;
-  const queue: Array<() => void> = [];
+  const queue: (() => void)[] = [];
   const run = (send: () => void) => (client ? send() : queue.push(send));
 
   if (enabled) {
@@ -126,9 +128,13 @@ export function createAnalytics({
           capture_pageview: true,
           before_send: (event: { properties?: Record<string, unknown> } | null) => {
             const props = event?.properties;
-            if (props)
-              for (const k of ["$current_url", "$referrer", "$initial_referrer"])
-                if (typeof props[k] === "string") props[k] = stripQuery(props[k] as string);
+            if (props) {
+              for (const k of ["$current_url", "$referrer", "$initial_referrer"]) {
+                if (typeof props[k] === "string") {
+                  props[k] = stripQuery(props[k]);
+                }
+              }
+            }
             return event;
           },
           disable_session_recording: true,
@@ -147,7 +153,9 @@ export function createAnalytics({
           },
         });
         client = posthog;
-        for (const send of queue.splice(0)) send();
+        for (const send of queue.splice(0)) {
+          send();
+        }
       })
       .catch(() => {
         /* analytics must never break the page */
@@ -158,11 +166,17 @@ export function createAnalytics({
     enabled,
     track(name, props) {
       const clean = enabled ? sanitize(name, props) : undefined;
-      if (clean) run(() => client!.capture(name, clean));
+      if (clean) {
+        run(() => {
+          client!.capture(name, clean);
+        });
+      }
     },
     log(name, props) {
       const definition = enabled ? LOGS[name] : undefined;
-      if (!definition) return;
+      if (!definition) {
+        return;
+      }
       const attributes = pick(definition.attributes, props);
       run(() => client!.logger?.[definition.level]?.(definition.message, attributes));
     },

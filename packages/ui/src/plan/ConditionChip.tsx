@@ -12,7 +12,7 @@ export function ConditionChip({
   when,
   onEditField,
 }: {
-  when: Array<{ field: string; values: unknown[] }>;
+  when: { field: string; values: unknown[] }[];
   onEditField?: (field: string) => void;
 }) {
   const { m } = useI18n();

@@ -4,15 +4,21 @@ import { employeesTextSchema, firstError, naicsTextSchema } from "./validation";
 
 describe("validation", () => {
   it("accepts an empty head count or a whole number up to 10,000", () => {
-    for (const ok of ["", "0", "12", "10000"]) expect(firstError(employeesTextSchema, ok)).toBeUndefined();
-    for (const bad of ["10001", "99999", "-1", "1.5", "ab"])
+    for (const ok of ["", "0", "12", "10000"]) {
+      expect(firstError(employeesTextSchema, ok)).toBeUndefined();
+    }
+    for (const bad of ["10001", "99999", "-1", "1.5", "ab"]) {
       expect(firstError(employeesTextSchema, bad)).toBe("employeesRange");
+    }
   });
 
   it("treats words as a search, and digits as a code of 2 to 6 digits", () => {
-    for (const ok of ["", "restaurant", "72", "722511", "7225"])
+    for (const ok of ["", "restaurant", "72", "722511", "7225"]) {
       expect(firstError(naicsTextSchema, ok)).toBeUndefined();
-    for (const bad of ["7", "1234567"]) expect(firstError(naicsTextSchema, bad)).toBe("naicsShort");
+    }
+    for (const bad of ["7", "1234567"]) {
+      expect(firstError(naicsTextSchema, bad)).toBe("naicsShort");
+    }
   });
 });
 

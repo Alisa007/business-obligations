@@ -375,7 +375,7 @@ export interface Rule {
   /** What the rule covers, for documentation and introspection. */
   description: string;
   /** Profile fields the rule reads. */
-  inputs: Array<keyof BusinessProfile | "state">;
+  inputs: (keyof BusinessProfile | "state")[];
   when: (p: ResolvedProfile) => boolean;
   items: (p: ResolvedProfile) => ItemDraft | ItemDraft[];
 }

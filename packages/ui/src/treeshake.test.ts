@@ -41,10 +41,12 @@ describe("tree shaking", () => {
       ["TypeField"],
       ["DetailsField"],
       ["filterObligations"],
-    ])
+    ]) {
       expect(await bundleOf(names), names.join()).not.toMatch(/zod/i);
-    for (const names of [["EmployeesField"], ["IndustryField"]])
+    }
+    for (const names of [["EmployeesField"], ["IndustryField"]]) {
       expect(await bundleOf(names), names.join()).toMatch(/zod/i);
+    }
   });
 
   it("keeps each component out of a bundle that does not use it", async () => {
@@ -79,8 +81,9 @@ describe("tree shaking", () => {
   it("is the place data that makes LocationSummary and ObligationsSummary large", async () => {
     // Documented, not a goal: these read the state, county and city tables. A host that cannot afford that should
     // show its own summary, or fetch the data on the server (see LocationSummary).
-    for (const name of ["LocationSummary", "ObligationsSummary"])
+    for (const name of ["LocationSummary", "ObligationsSummary"]) {
       expect((await bundleOf([name], { withEngine: true })).length, name).toBeGreaterThan(1_000_000);
+    }
   });
 
   it("stays small for one component", async () => {

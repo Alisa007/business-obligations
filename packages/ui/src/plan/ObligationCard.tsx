@@ -17,7 +17,7 @@ function ObligationDetails({
   titleOf: (id: string) => string | undefined;
 }) {
   const { m, money, date } = useI18n();
-  const rows: Array<[string, ReactNode]> = [[m.whyItApplies, item.reason]];
+  const rows: [string, ReactNode][] = [[m.whyItApplies, item.reason]];
   rows.push([
     m.feeLabel,
     item.cost
@@ -26,8 +26,10 @@ function ObligationDetails({
         : describeFee(item.cost)
       : m.notListed,
   ]);
-  if (item.preemptedBy) rows.push([m.replacedBy, titleOf(item.preemptedBy) ?? item.preemptedBy]);
-  if (item.appliesWhen?.length)
+  if (item.preemptedBy) {
+    rows.push([m.replacedBy, titleOf(item.preemptedBy) ?? item.preemptedBy]);
+  }
+  if (item.appliesWhen?.length) {
     rows.push([
       m.appliesWhen,
       item.appliesWhen
@@ -38,7 +40,10 @@ function ObligationDetails({
         )
         .join("; "),
     ]);
-  if (item.exemptions?.length) rows.push([m.exceptions, item.exemptions.join("; ")]);
+  }
+  if (item.exemptions?.length) {
+    rows.push([m.exceptions, item.exemptions.join("; ")]);
+  }
   rows.push([m.authority, <ExternalLink url={item.url}>{item.authority}</ExternalLink>]);
   const how = [
     item.formId ? m.form(item.formId) : undefined,
@@ -47,8 +52,12 @@ function ObligationDetails({
       : undefined,
     item.processingTime,
   ].filter(Boolean);
-  if (how.length) rows.push([m.howToFile, how.join(" · ")]);
-  if (item.renewal) rows.push([m.renewal, item.renewal]);
+  if (how.length) {
+    rows.push([m.howToFile, how.join(" · ")]);
+  }
+  if (item.renewal) {
+    rows.push([m.renewal, item.renewal]);
+  }
   rows.push([m.ifLate, item.penalty ? describePenalty(item.penalty) : m.notListed]);
   const provenance = item.provenance;
   if (provenance?.sources.length) {
@@ -74,13 +83,15 @@ function ObligationDetails({
       </>,
     ]);
   }
-  if (provenance)
+  if (provenance) {
     rows.push([
       m.data,
       `${provenance.confidence === "checked" && provenance.checkedOn ? m.checkedAgainst(date(provenance.checkedOn)) : m.compiledFrom(provenance.compiledOn ? date(provenance.compiledOn) : undefined)}${provenance.reviewBy ? `. ${provenance.stale ? m.reviewOverdueSince(date(provenance.reviewBy)) : m.reviewDueBy(date(provenance.reviewBy))}.` : ""}`,
     ]);
-  if (item.feedbackUrl)
+  }
+  if (item.feedbackUrl) {
     rows.push([m.seeAnError, <ExternalLink url={item.feedbackUrl}>{m.reportIt}</ExternalLink>]);
+  }
   return (
     <YStack gap="2" paddingBottom="2">
       <Paragraph>{item.description}</Paragraph>
@@ -155,8 +166,9 @@ export function describeWhen(m: Messages, { field, values }: { field: string; va
     (field === "employeeCount" || field === "fullTimeEmployeeCount") &&
     values.every((value): value is number => typeof value === "number") &&
     Math.min(...values) > 0
-  )
+  ) {
     return `${m.fields[field] ?? field}: ${m.operators[">"]} ${Math.min(...values) - 1}`;
+  }
   const shown = values
     .slice(0, 3)
     .map((value) => (typeof value === "boolean" ? (value ? m.yes : m.no) : String(value)));

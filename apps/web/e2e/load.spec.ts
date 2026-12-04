@@ -9,12 +9,17 @@ async function layoutShiftOf(page: Page, url: string) {
     const w = window as unknown as { __shift: number };
     w.__shift = 0;
     new PerformanceObserver((list) => {
-      for (const entry of list.getEntries() as unknown as Array<{ value: number; hadRecentInput: boolean }>)
-        if (!entry.hadRecentInput) w.__shift += entry.value;
+      for (const entry of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) {
+        if (!entry.hadRecentInput) {
+          w.__shift += entry.value;
+        }
+      }
     }).observe({ type: "layout-shift", buffered: true });
   });
   await page.goto(url);
-  if (url.includes("zip=")) await page.getByRole("tab", { name: /Launch plan/ }).waitFor();
+  if (url.includes("zip=")) {
+    await page.getByRole("tab", { name: /Launch plan/ }).waitFor();
+  }
   await page.waitForTimeout(600); // anything that settles late still counts
   return page.evaluate(() => (window as unknown as { __shift: number }).__shift);
 }
@@ -25,10 +30,11 @@ for (const scheme of ["light", "dark"] as const) {
   test.describe(`with a ${scheme} device`, () => {
     test.use({ colorScheme: scheme });
 
-    for (const address of ADDRESSES)
+    for (const address of ADDRESSES) {
       test(`${address} does not jump while loading`, async ({ page }) => {
         expect(await layoutShiftOf(page, address)).toBeLessThan(MAX_LAYOUT_SHIFT);
       });
+    }
   });
 }
 
@@ -44,7 +50,9 @@ test("a saved theme is on <html> with a single theme class, whatever the device 
   browser,
 }) => {
   const context = await browser.newContext({ colorScheme: "dark" });
-  await context.addInitScript(() => localStorage.setItem("bo-theme", "light"));
+  await context.addInitScript(() => {
+    localStorage.setItem("bo-theme", "light");
+  });
   const page = await context.newPage();
   await page.goto("/?zip=10036");
   await page.getByRole("tab", { name: /Launch plan/ }).waitFor();

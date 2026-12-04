@@ -48,7 +48,7 @@ export interface Catalog {
    * translated. The template must match the whole text, and the first one that does wins. Rule messages and exact
    * `strings` are tried first.
    */
-  patterns?: Array<[english: string, localized: string]>;
+  patterns?: [english: string, localized: string][];
   /** The twelve month names, January first. With `monthDay`, "April 15" in a text becomes "15 de abril". */
   months?: readonly string[];
   /** How a month and a day are written, e.g. `{day} de {month}`. */
@@ -106,7 +106,7 @@ const SENTENCE_BREAK =
 const DATE = `(?:${MONTHS_EN.join("|")}) \\d{1,2}(?:, \\d{4})?`;
 const PURE_DATES = new RegExp(`^${DATE}(?:, ${DATE})*$`);
 
-const compiled = new WeakMap<Catalog, Array<Pattern>>();
+const compiled = new WeakMap<Catalog, Pattern[]>();
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 interface Pattern {
@@ -138,10 +138,16 @@ const compilePattern = (template: string, localized: string): Pattern => {
     .split(/(\{\d(?::[nwcp])?!?\})/)
     .map((part) => {
       const m = /^\{(\d)(?::([nwcp]))?(!)?\}$/.exec(part);
-      if (!m) return escape(part);
+      if (!m) {
+        return escape(part);
+      }
       const [, n, type, must] = m as unknown as [string, string, string | undefined, string | undefined];
-      if (must && !required.includes(n)) required.push(n);
-      if (seen.has(n)) return `\\k<g${n}>`;
+      if (must && !required.includes(n)) {
+        required.push(n);
+      }
+      if (seen.has(n)) {
+        return `\\k<g${n}>`;
+      }
       seen.add(n);
       return `(?<g${n}>${type ? PART[type] : ".+?"})`;
     })
@@ -165,17 +171,23 @@ const patternsOf = (catalog: Catalog): Pattern[] => {
 export function localizeText(text: string, catalog: Catalog, depth = 0): string {
   const trimmed = text.trim();
   if (trimmed !== text) {
-    if (!trimmed) return text;
+    if (!trimmed) {
+      return text;
+    }
     const lead = text.slice(0, text.length - text.trimStart().length);
     const trail = text.slice(text.trimEnd().length);
     return lead + localizeText(trimmed, catalog, depth) + trail;
   }
   const exact = catalog.strings?.[text] ?? catalog.entityTypes?.[text];
-  if (exact !== undefined) return exact;
+  if (exact !== undefined) {
+    return exact;
+  }
   if (depth < 4) {
     for (const { regex, localized, required } of patternsOf(catalog)) {
       const m = regex.exec(text);
-      if (!m) continue;
+      if (!m) {
+        continue;
+      }
       const parts = new Map<string, string>();
       const part = (n: string) => {
         let value = parts.get(n);
@@ -185,7 +197,9 @@ export function localizeText(text: string, catalog: Catalog, depth = 0): string 
         }
         return value;
       };
-      if (required.some((n) => part(n) === m.groups?.[`g${n}`])) continue;
+      if (required.some((n) => part(n) === m.groups?.[`g${n}`])) {
+        continue;
+      }
       const out = localized.replace(/\{(\d)(?::[nwcp])?!?\}/g, (_, n: string) => part(n));
       // A text that begins with a translated value (an entity type) starts with a capital letter.
       return localized.startsWith("{") ? out.charAt(0).toLocaleUpperCase(catalog.locale) + out.slice(1) : out;
@@ -196,7 +210,9 @@ export function localizeText(text: string, catalog: Catalog, depth = 0): string 
     const sentences = text.split(SENTENCE_BREAK);
     if (sentences.length > 1) {
       const parts = sentences.map((sentence) => localizeText(sentence, catalog, depth + 1));
-      if (parts.every((part, i) => part !== sentences[i])) return parts.join(" ");
+      if (parts.every((part, i) => part !== sentences[i])) {
+        return parts.join(" ");
+      }
     }
   }
   // A text that is only month-and-day dates ("April 30, July 31") needs no template. Dates inside a sentence are left
@@ -347,7 +363,8 @@ export function catalogTemplate(
   result: ComplianceResult,
 ): Record<string, Required<Pick<RuleMessages, "title" | "description" | "reason">>> {
   const out: Record<string, { title: string; description: string; reason: string }> = {};
-  for (const i of result.items)
+  for (const i of result.items) {
     out[i.ruleId] ??= { title: i.title, description: i.description, reason: i.reason };
+  }
   return out;
 }

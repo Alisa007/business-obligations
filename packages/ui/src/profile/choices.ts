@@ -48,9 +48,13 @@ const number = (
   cleared: undefined,
   kind: "number",
   parse: (raw) => {
-    if (!(whole ? WHOLE : AMOUNT).test(raw)) return undefined;
+    if (!(whole ? WHOLE : AMOUNT).test(raw)) {
+      return undefined;
+    }
     const value = Number(raw);
-    if (!range) return { value };
+    if (!range) {
+      return { value };
+    }
     return value >= range[0] && value <= range[1] ? { value } : undefined;
   },
   write: (value) => (value === undefined ? "" : String(value)),
@@ -61,7 +65,7 @@ const capped = (param: string, max: number): Spec<number | undefined, "number"> 
   const base = number(param, { whole: true });
   return {
     ...base,
-    parse: (raw) => ((parsed) => parsed && { value: Math.min(max, parsed.value as number) })(base.parse(raw)),
+    parse: (raw) => ((parsed) => parsed && { value: Math.min(max, parsed.value!) })(base.parse(raw)),
   };
 };
 
@@ -183,12 +187,12 @@ export const DETAIL_FIELDS: readonly DetailField[] = keysIn("detail");
 export const NUMBER_FIELDS: readonly NumberField[] = keysIn("number");
 
 const derive = <T>(pick: (spec: Spec<unknown>) => T) =>
-  Object.fromEntries(KEYS.map((key) => [key, pick(spec(key))])) as { [K in ProfileKey]: T };
+  Object.fromEntries(KEYS.map((key) => [key, pick(spec(key))])) as Record<ProfileKey, T>;
 
 export const PROFILE_DEFAULTS = derive((s) => s.initial) as unknown as ProfileChoices;
 
 /** The URL parameter each choice lives in. Short, so a shared link stays readable. */
-export const PROFILE_PARAMS: { readonly [K in ProfileKey]: string } = derive((s) => s.param);
+export const PROFILE_PARAMS: Readonly<Record<ProfileKey, string>> = derive((s) => s.param);
 
 // ---- Links made before the form came from this package ----
 
@@ -214,13 +218,18 @@ export const hasLegacyParams = (search: string): boolean => {
 /** The query with the old names changed to the current ones (a current name wins over an old one). */
 function withCurrentNames(query: URLSearchParams): URLSearchParams {
   const next = new URLSearchParams(query);
-  for (const [old, current] of Object.entries(LEGACY_PARAMS))
+  for (const [old, current] of Object.entries(LEGACY_PARAMS)) {
     if (next.has(old)) {
-      if (!next.has(current)) next.set(current, next.get(old) as string);
+      if (!next.has(current)) {
+        next.set(current, next.get(old)!);
+      }
       next.delete(old);
     }
+  }
   const industry = LEGACY_INDUSTRY[next.get("industry") ?? ""];
-  if (!next.has(PROFILE_PARAMS.naics) && industry) next.set(PROFILE_PARAMS.naics, industry);
+  if (!next.has(PROFILE_PARAMS.naics) && industry) {
+    next.set(PROFILE_PARAMS.naics, industry);
+  }
   next.delete("industry");
   return next;
 }
@@ -253,13 +262,19 @@ export function writeProfileQuery(
 ): string {
   const query = new URLSearchParams(search);
   // the old names would be read again if the current one is left out for being the default
-  for (const old of [...Object.keys(LEGACY_PARAMS), "industry"]) query.delete(old);
+  for (const old of [...Object.keys(LEGACY_PARAMS), "industry"]) {
+    query.delete(old);
+  }
   for (const key of KEYS) {
     const { param, write, dropEmpty } = spec(key);
     const value = choices[key];
-    if (value === defaults[key] || (dropEmpty && value === "")) query.delete(param);
+    if (value === defaults[key] || (dropEmpty && value === "")) {
+      query.delete(param);
+    }
     // "Not given" is an empty value, so it can be told apart from a default that says otherwise.
-    else query.set(param, write(value));
+    else {
+      query.set(param, write(value));
+    }
   }
   const next = query.toString();
   return next ? `?${next}` : "";

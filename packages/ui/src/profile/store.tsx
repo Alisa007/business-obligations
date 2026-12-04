@@ -38,10 +38,14 @@ const serverSearch = () => "";
  * every input on the page. Works in any framework, and Next.js keeps `useSearchParams` in step with it.
  */
 export function setProfileQuery(patch: Partial<ProfileChoices>, defaults: ProfileChoices = PROFILE_DEFAULTS) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") {
+    return;
+  }
   const { pathname, search, hash } = window.location;
   const next = writeProfileQuery(search, { ...readProfileQuery(search, defaults), ...patch }, defaults);
-  if (next === search) return;
+  if (next === search) {
+    return;
+  }
   window.history.replaceState(window.history.state, "", `${pathname}${next}${hash}`);
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
@@ -108,7 +112,9 @@ export function useFixedChoices(): ReadonlySet<keyof ProfileChoices> {
   const { fixed, place } = useContext(Context);
   return useMemo(() => {
     const keys = new Set(Object.keys(fixed) as (keyof ProfileChoices)[]);
-    if (PLACE_KEYS.some((key) => place[key])) keys.add("zip");
+    if (PLACE_KEYS.some((key) => place[key])) {
+      keys.add("zip");
+    }
     return keys;
   }, [fixed, place]);
 }
@@ -135,8 +141,12 @@ export function useProfilePlace(): Place | undefined | null {
     };
   }, [zip, complete]);
   return useMemo(() => {
-    if (complete) return fixedPlace as Place;
-    if (!found) return found;
+    if (complete) {
+      return fixedPlace as Place;
+    }
+    if (!found) {
+      return found;
+    }
     return { ...found, ...fixedPlace };
   }, [complete, fixedPlace, found]);
 }
@@ -156,7 +166,7 @@ export function useProfileChoices(): [ProfileChoices, (patch: Partial<ProfileCho
   const set = useCallback(
     (patch: Partial<ProfileChoices>) => {
       const open = Object.fromEntries(Object.entries(patch).filter(([key]) => !(key in fixed)));
-      setProfileQuery(open as Partial<ProfileChoices>, defaults);
+      setProfileQuery(open, defaults);
     },
     [defaults, fixed],
   );

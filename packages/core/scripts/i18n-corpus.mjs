@@ -23,5 +23,7 @@ await build({
 const { collectCorpus } = await import(pathToFileURL(out).href);
 const { corpus, runs } = collectCorpus(root);
 const file = process.argv[2];
-if (file) fs.writeFileSync(file, JSON.stringify(Object.fromEntries(corpus), null, 1));
+if (file) {
+  fs.writeFileSync(file, JSON.stringify(Object.fromEntries(corpus), null, 1));
+}
 console.error(`${runs} profiles, ${corpus.size} distinct texts`);

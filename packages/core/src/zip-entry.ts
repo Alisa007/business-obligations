@@ -20,7 +20,9 @@ export interface ZipInfo {
 /** Exact ZIP lookup (city, county, state) from bundled GeoNames data (CC BY 4.0). */
 export function lookupZip(zip: string): ZipInfo | undefined {
   const row = data.zips[zip.slice(0, 5)];
-  if (!row) return undefined;
+  if (!row) {
+    return undefined;
+  }
   return {
     zip: zip.slice(0, 5),
     city: data.places[row[0]]!,

@@ -145,12 +145,14 @@ describe("es catalog", () => {
   it("translates the explanatory text of every state, not only its rules", () => {
     const untranslated: string[] = [];
     for (const state of Object.values(STATES)) {
-      if (localizeText(state.entityTax, es) === state.entityTax)
+      if (localizeText(state.entityTax, es) === state.entityTax) {
         untranslated.push(`${state.code} entityTax: ${state.entityTax}`);
+      }
       // Permit names are translated with the state suffix item titles use.
       const withState = `${state.salesTax.permit} (${state.name})`;
-      if (localizeText(withState, es) === withState)
+      if (localizeText(withState, es) === withState) {
         untranslated.push(`${state.code} permit: ${state.salesTax.permit}`);
+      }
     }
     expect(untranslated).toEqual([]);
   });

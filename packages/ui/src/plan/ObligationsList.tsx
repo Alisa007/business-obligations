@@ -20,7 +20,7 @@ import {
  */
 export interface ConditionalItem {
   item: ComplianceItem;
-  when: Array<{ field: string; values: unknown[] }>;
+  when: { field: string; values: unknown[] }[];
 }
 
 export interface ObligationsListProps {
@@ -81,7 +81,9 @@ function ObligationsListBody({
     filters.category !== "all" ||
     filters.query !== "" ||
     filters.trust !== "all";
-  const clearFilters = () => onFilters({ ...NO_OBLIGATION_FILTERS });
+  const clearFilters = () => {
+    onFilters({ ...NO_OBLIGATION_FILTERS });
+  };
   return (
     <YStack gap="3">
       <XStack gap="3" flexWrap="wrap" alignItems={"flex-end"}>
@@ -91,7 +93,9 @@ function ObligationsListBody({
           placeholder={m.searchObligations}
           aria-label={m.searchObligations}
           value={filters.query}
-          onChangeText={(query) => onFilters({ ...filters, query })}
+          onChangeText={(query) => {
+            onFilters({ ...filters, query });
+          }}
         />
         <YStack flexBasis={220} flexGrow={1} gap="0.5">
           <Label htmlFor="obligation-category" fontSize="sm" color="placeholder-color">
@@ -107,7 +111,9 @@ function ObligationsListBody({
                 label: `${categoryLabel(category)} (${categoryCount(category)})`,
               })),
             ]}
-            onChange={(category) => onFilters({ ...filters, category })}
+            onChange={(category) => {
+              onFilters({ ...filters, category });
+            }}
           />
         </YStack>
         <YStack flexBasis={220} flexGrow={1} gap="0.5">
@@ -122,7 +128,9 @@ function ObligationsListBody({
               { value: "verified", label: m.checkedAgainstOfficial },
               { value: "unverified", label: m.needsVerification },
             ]}
-            onChange={(trust) => onFilters({ ...filters, trust: trust as ObligationFilters["trust"] })}
+            onChange={(trust) => {
+              onFilters({ ...filters, trust: trust as ObligationFilters["trust"] });
+            }}
           />
         </YStack>
       </XStack>
@@ -133,7 +141,9 @@ function ObligationsListBody({
             size="sm"
             theme={filters.jurisdiction === key ? "accent" : undefined}
             disabled={count(key) + conditionalCount(key) === 0 && key !== "all"}
-            onPress={() => onFilters({ ...filters, jurisdiction: key })}
+            onPress={() => {
+              onFilters({ ...filters, jurisdiction: key });
+            }}
             aria-pressed={filters.jurisdiction === key}
           >
             {key === "all" ? m.all : m.jurisdictions[key]} {key === "all" ? filtered.length : count(key)}
@@ -161,7 +171,9 @@ function ObligationsListBody({
           const maybe = shownConditional
             .filter(({ item }) => item.jurisdiction === jurisdiction)
             .sort((a, b) => byDue(a.item, b.item));
-          if (!group.length && !maybe.length) return null;
+          if (!group.length && !maybe.length) {
+            return null;
+          }
           return (
             <YStack key={jurisdiction}>
               <XStack gap="2" alignItems="center" paddingTop="3" paddingBottom="1" flexWrap="wrap">

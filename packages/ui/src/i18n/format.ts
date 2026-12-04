@@ -6,7 +6,9 @@ const cache = new Map<string, unknown>();
 /** One `Intl` formatter per kind and tag: making one is far slower than using it. */
 function formatter<T>(kind: string, tag: string, make: () => T): T {
   const key = `${kind}:${tag}`;
-  if (!cache.has(key)) cache.set(key, make());
+  if (!cache.has(key)) {
+    cache.set(key, make());
+  }
   return cache.get(key) as T;
 }
 
@@ -34,7 +36,9 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
  * in UTC to avoid shifting a day with the time zone. Anything else ("April 15") passes through as it is.
  */
 export function formatDate(value: string | undefined, locale?: string): string {
-  if (typeof value !== "string" || !ISO_DATE.test(value)) return value ?? "";
+  if (typeof value !== "string" || !ISO_DATE.test(value)) {
+    return value ?? "";
+  }
   const tag = localeTag(locale);
   const day = formatter(
     "date",
@@ -46,7 +50,9 @@ export function formatDate(value: string | undefined, locale?: string): string {
 
 /** "in 18 days", "tomorrow", "3 days ago": the distance of an ISO date from another (`from`). */
 export function relativeDays(value: string | undefined, from: string | undefined, locale?: string): string {
-  if (!ISO_DATE.test(value ?? "") || !ISO_DATE.test(from ?? "")) return "";
+  if (!ISO_DATE.test(value ?? "") || !ISO_DATE.test(from ?? "")) {
+    return "";
+  }
   const tag = localeTag(locale);
   const days = Math.round((Date.parse(`${value}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
   return formatter("relative", tag, () => new Intl.RelativeTimeFormat(tag, { numeric: "auto" })).format(

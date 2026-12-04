@@ -22,7 +22,7 @@ import { isIsoDate, todayIso } from "../src/iso";
 const root = path.join(__dirname, "..");
 const DATE_KEYS = /(^|[a-z])(Date|On|effective|announced|asOf|nextDue|from|to|date)$/;
 const MONTH = "(?:January|February|March|April|May|June|July|August|September|October|November|December)";
-const BAD_TEXT: Array<[string, RegExp]> = [
+const BAD_TEXT: [string, RegExp][] = [
   ["abbreviated month", /\b(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.? \d{1,2}\b/],
   ["ordinal day", new RegExp(`\\b${MONTH} \\d{1,2}(?:st|nd|rd|th)\\b`)],
   ["day-month order", new RegExp(`\\b\\d{1,2} ${MONTH}\\b`)],
@@ -31,12 +31,16 @@ const BAD_TEXT: Array<[string, RegExp]> = [
 ];
 
 function walk(value: unknown, visit: (key: string, v: unknown, where: string) => void, where = ""): void {
-  if (Array.isArray(value)) value.forEach((v, i) => walk(v, visit, `${where}[${i}]`));
-  else if (value && typeof value === "object")
+  if (Array.isArray(value)) {
+    value.forEach((v, i) => {
+      walk(v, visit, `${where}[${i}]`);
+    });
+  } else if (value && typeof value === "object") {
     for (const [k, v] of Object.entries(value)) {
       visit(k, v, `${where}.${k}`);
       walk(v, visit, `${where}.${k}`);
     }
+  }
 }
 
 const dataFiles = [
@@ -58,7 +62,9 @@ describe("todayIso", () => {
 
 describe("isIsoDate", () => {
   it("accepts real dates and rejects impossible or differently formatted ones", () => {
-    for (const ok of ["2026-10-13", "2024-02-29", "2026-12-31"]) expect(isIsoDate(ok), ok).toBe(true);
+    for (const ok of ["2026-10-13", "2024-02-29", "2026-12-31"]) {
+      expect(isIsoDate(ok), ok).toBe(true);
+    }
     for (const bad of [
       "2026-02-30",
       "2026-13-01",
@@ -67,8 +73,9 @@ describe("isIsoDate", () => {
       "2026.10.13",
       "2026-10-13T00:00:00Z",
       20261013,
-    ])
+    ]) {
       expect(isIsoDate(bad), String(bad)).toBe(false);
+    }
   });
 });
 
@@ -77,7 +84,9 @@ describe("dates in data files", () => {
     const data = JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
     const bad: string[] = [];
     walk(data, (key, v, where) => {
-      if (typeof v === "string" && DATE_KEYS.test(key) && !isIsoDate(v)) bad.push(`${where} = ${v}`);
+      if (typeof v === "string" && DATE_KEYS.test(key) && !isIsoDate(v)) {
+        bad.push(`${where} = ${v}`);
+      }
     });
     expect(bad).toEqual([]);
   });
@@ -86,8 +95,14 @@ describe("dates in data files", () => {
     const data = JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
     const bad: string[] = [];
     walk(data, (key, v, where) => {
-      if (typeof v !== "string" || /url|source/i.test(key)) return;
-      for (const [label, re] of BAD_TEXT) if (re.test(v)) bad.push(`${where}: ${label}: ${v}`);
+      if (typeof v !== "string" || /url|source/i.test(key)) {
+        return;
+      }
+      for (const [label, re] of BAD_TEXT) {
+        if (re.test(v)) {
+          bad.push(`${where}: ${label}: ${v}`);
+        }
+      }
     });
     expect(bad).toEqual([]);
   });
@@ -129,28 +144,45 @@ describe("dates in output", () => {
       expect(isIsoDate(result.asOf)).toBe(true);
       expect(isIsoDate(result.dataVersion)).toBe(true);
       for (const item of result.items) {
-        if (item.nextDue) expect(isIsoDate(item.nextDue), `${item.id} nextDue`).toBe(true);
-        if (item.due?.type === "date") expect(isIsoDate(item.due.date), `${item.id} due.date`).toBe(true);
-        if (item.provenance?.checkedOn) expect(isIsoDate(item.provenance.checkedOn)).toBe(true);
-        for (const text of [item.title, item.description, item.reason, item.deadline ?? ""])
-          for (const [label, re] of BAD_TEXT)
+        if (item.nextDue) {
+          expect(isIsoDate(item.nextDue), `${item.id} nextDue`).toBe(true);
+        }
+        if (item.due?.type === "date") {
+          expect(isIsoDate(item.due.date), `${item.id} due.date`).toBe(true);
+        }
+        if (item.provenance?.checkedOn) {
+          expect(isIsoDate(item.provenance.checkedOn)).toBe(true);
+        }
+        for (const text of [item.title, item.description, item.reason, item.deadline ?? ""]) {
+          for (const [label, re] of BAD_TEXT) {
             expect(re.test(text), `${item.id} ${label}: ${text}`).toBe(false);
-        for (const n of item.upcomingChanges ?? []) expect(isIsoDate(n.effective)).toBe(true);
+          }
+        }
+        for (const n of item.upcomingChanges ?? []) {
+          expect(isIsoDate(n.effective)).toBe(true);
+        }
       }
-      for (const n of [...result.upcomingChanges, ...result.recentChanges])
+      for (const n of [...result.upcomingChanges, ...result.recentChanges]) {
         expect(isIsoDate(n.effective)).toBe(true);
+      }
     }
   });
 
   it("uses ISO for plan, calendar and preview dates", () => {
     const plan = planLaunch(profiles[0]!, { startDate: asOf, openingDate: "2027-03-01" });
-    for (const d of [plan.startDate, plan.formationDate, plan.readyDate]) expect(isIsoDate(d)).toBe(true);
+    for (const d of [plan.startDate, plan.formationDate, plan.readyDate]) {
+      expect(isIsoDate(d)).toBe(true);
+    }
     for (const s of plan.steps) {
       expect(isIsoDate(s.start)).toBe(true);
-      if (s.target) expect(isIsoDate(s.target)).toBe(true);
+      if (s.target) {
+        expect(isIsoDate(s.target)).toBe(true);
+      }
     }
     const { events } = buildCalendar(profiles[1]!, { from: asOf, to: "2027-12-31" });
-    for (const e of events) expect(isIsoDate(e.date)).toBe(true);
+    for (const e of events) {
+      expect(isIsoDate(e.date)).toBe(true);
+    }
     const preview = previewChanges(profiles[0]!, { from: asOf, to: "2027-12-31" });
     expect(isIsoDate(preview.from) && isIsoDate(preview.to)).toBe(true);
   });
@@ -158,10 +190,12 @@ describe("dates in output", () => {
   it("writes iCalendar dates as basic-format values", () => {
     const { events } = buildCalendar(profiles[1]!, { from: asOf, to: "2027-12-31" });
     const ics = toICS(events);
-    for (const line of ics.split("\r\n").filter((l) => /^(DTSTART|DTEND)/.test(l)))
+    for (const line of ics.split("\r\n").filter((l) => /^(DTSTART|DTEND)/.test(l))) {
       expect(line).toMatch(/^DT(START|END);VALUE=DATE:\d{8}$/);
-    for (const line of ics.split("\r\n").filter((l) => l.startsWith("DTSTAMP")))
+    }
+    for (const line of ics.split("\r\n").filter((l) => l.startsWith("DTSTAMP"))) {
       expect(line).toMatch(/^DTSTAMP:\d{8}T000000Z$/);
+    }
   });
 });
 
@@ -175,8 +209,9 @@ describe("date inputs", () => {
   });
 
   it("rejects other formats", () => {
-    for (const bad of ["10/13/2026", "2026-1-5", "Oct 13, 2026", "2026-10-13T00:00:00Z"])
+    for (const bad of ["10/13/2026", "2026-1-5", "Oct 13, 2026", "2026-10-13T00:00:00Z"]) {
       expect(validateProfile({ ...base, formationDate: bad })).toHaveLength(1);
+    }
   });
 
   it("validates calendar windows", () => {

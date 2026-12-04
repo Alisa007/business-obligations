@@ -5,7 +5,9 @@ import { Chip } from "../shared/primitives";
 export function Confidence({ item }: { item: ComplianceItem }) {
   const { m, date } = useI18n();
   const provenance = item.provenance;
-  if (!provenance) return null;
+  if (!provenance) {
+    return null;
+  }
   const label =
     provenance.confidence === "checked"
       ? m.checked(provenance.checkedOn ? date(provenance.checkedOn) : undefined)
@@ -34,7 +36,9 @@ export function Confidence({ item }: { item: ComplianceItem }) {
 
 export function Fee({ item }: { item: ComplianceItem }) {
   const { m, money } = useI18n();
-  if (!item.cost) return null;
+  if (!item.cost) {
+    return null;
+  }
   const amount = item.cost.amount !== undefined ? money(item.cost.amount) : describeFee(item.cost);
   return <Chip>{m.fee(amount)}</Chip>;
 }
