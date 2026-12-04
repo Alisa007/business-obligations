@@ -202,9 +202,11 @@ export function Playground() {
       }
     >
       <YStack gap="2.5" alignItems="flex-start" width="100%" maxWidth={720}>
-        <Chip tone="info" outline>
-          Compliance planning, simplified
-        </Chip>
+        <a href="https://businessobligations.com">
+          <Chip tone="info" outline>
+            Compliance planning, simplified
+          </Chip>
+        </a>
         <H1
           fontSize={{ default: "2xl", md: "3xl" }}
           lineHeight={1.05}
