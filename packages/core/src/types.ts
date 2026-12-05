@@ -1,4 +1,4 @@
-import type { OBLIGATION_TYPES, VERIFICATION_LEVELS } from "./enums";
+import type { OBLIGATION_TYPES, VERIFICATION_LEVELS, PROJECT_TYPES, BUILDING_USES } from "./enums";
 import type {
   ALCOHOL_ACTIVITIES,
   CANNABIS_ACTIVITIES,
@@ -155,6 +155,14 @@ export interface BusinessProfile {
   licenseClass?: string;
   /** Premises floor area in square feet (occupancy, signage and health permits). */
   floorAreaSqFt?: number;
+  /** Construction: the kinds of work in the project. Adds permit, inspection and safety items for that work. */
+  projectTypes?: (typeof PROJECT_TYPES)[number][];
+  /** Construction: year the building being worked on was built. */
+  buildingYearBuilt?: number;
+  /** Construction: how the building being worked on is used. */
+  buildingUse?: (typeof BUILDING_USES)[number];
+  /** Construction: the work disturbs painted surfaces. */
+  disturbsPaint?: boolean;
   /** The business displays exterior signage. */
   hasSignage?: boolean;
   /** The business prepares or serves food. */

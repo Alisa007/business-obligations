@@ -5,7 +5,14 @@
   "description": "Input to getComplianceItems(). `state` is derived from `zip` when omitted; `zip` may be omitted when `state` is given.",
   "type": "object",
   "required": ["entityType", "city", "county"],
-  "anyOf": [{ "required": ["zip"] }, { "required": ["state"] }],
+  "anyOf": [
+    {
+      "required": ["zip"]
+    },
+    {
+      "required": ["state"]
+    }
+  ],
   "additionalProperties": false,
   "properties": {
     "country": {
@@ -236,6 +243,38 @@
     "foodService": {
       "type": "boolean",
       "description": "The business prepares or serves food."
+    },
+    "projectTypes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "new_construction",
+          "addition",
+          "alteration",
+          "demolition",
+          "roofing",
+          "electrical",
+          "plumbing",
+          "mechanical",
+          "excavation"
+        ]
+      },
+      "description": "Construction: kinds of work in the project."
+    },
+    "buildingYearBuilt": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Construction: year the building was built."
+    },
+    "buildingUse": {
+      "type": "string",
+      "enum": ["residential", "child_care", "commercial", "industrial", "other"],
+      "description": "Construction: use of the building."
+    },
+    "disturbsPaint": {
+      "type": "boolean",
+      "description": "Construction: the work disturbs painted surfaces."
     }
   },
   "allOf": [

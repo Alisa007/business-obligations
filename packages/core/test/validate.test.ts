@@ -4,9 +4,13 @@ import { describe, expect, it } from "vitest";
 import { evaluate, InvalidProfileError, PROFILE_ENUMS, PROFILE_FIELDS, validateProfile } from "../src";
 
 const base = { entityType: "llc", zip: "78701", city: "Austin", county: "Travis" };
+interface SchemaProperty {
+  enum?: string[];
+  items?: { enum?: string[] };
+}
 const schema = JSON.parse(
   fs.readFileSync(path.join(__dirname, "..", "schema", "business-profile.schema.json"), "utf8"),
-);
+) as { properties: Record<string, SchemaProperty> };
 
 describe("validateProfile", () => {
   it("accepts a well-formed profile", () => {
@@ -100,7 +104,9 @@ describe("validateProfile", () => {
       schemaFields.filter((f) => f !== "country"),
     );
     for (const [field, values] of Object.entries(PROFILE_ENUMS)) {
-      expect([...values].sort(), field).toEqual([...schema.properties[field].enum].sort());
+      expect([...values].sort(), field).toEqual(
+        [...(schema.properties[field]?.enum ?? schema.properties[field]?.items?.enum ?? [])].sort(),
+      );
     }
   });
 });

@@ -110,3 +110,18 @@ export const VERIFICATION_LEVELS = [
   "link_only",
   "search_excerpt",
 ] as const;
+
+/** Kinds of construction work a project can involve (`BusinessProfile.projectTypes`). */
+export const PROJECT_TYPES = [
+  "new_construction",
+  "addition",
+  "alteration",
+  "demolition",
+  "roofing",
+  "electrical",
+  "plumbing",
+  "mechanical",
+  "excavation",
+] as const;
+
+export const BUILDING_USES = ["residential", "child_care", "commercial", "industrial", "other"] as const;

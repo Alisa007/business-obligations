@@ -216,6 +216,10 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
     "{1} has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
     "{1} tiene su propio salario mínimo local, que ajusta periódicamente. Pague a quienes trabajan en la ciudad al menos la tarifa municipal vigente.",
   ],
+  [
+    "Confirm the permits and inspections for your project with {1}",
+    "Confirme con {1} los permisos e inspecciones de su proyecto",
+  ],
   // ── Counties
   [
     "Check whether you need a {1} County business license",

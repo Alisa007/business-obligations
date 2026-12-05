@@ -19,6 +19,7 @@ const NUMBER_FIELDS = new Set([
   "projectValueUsd",
   "disturbedAcres",
   "floorAreaSqFt",
+  "buildingYearBuilt",
 ]);
 const BOOLEAN_FIELDS = new Set([
   "sCorpElection",
@@ -28,11 +29,12 @@ const BOOLEAN_FIELDS = new Set([
   "usesTradeName",
   "hasTaxExemptStatus",
   "hasSignage",
+  "disturbsPaint",
   "foodService",
   "hasAutomatedPayrollSystem",
   "hasQualifiedRetirementPlan",
 ]);
-const ARRAY_FIELDS = new Set(["activities"]);
+const ARRAY_FIELDS = new Set(["activities", "projectTypes"]);
 const UNSUPPORTED_FIELDS = new Set(["multistate", "commercialVehicles"]);
 const SCALAR_COMPARISONS = new Set([">=", ">", "<=", "<", "==", "!="]);
 const INTEGER_FIELDS = new Set([
@@ -40,6 +42,7 @@ const INTEGER_FIELDS = new Set([
   "employeeCount",
   "fullTimeEmployeeCount",
   "fiscalYearEndMonth",
+  "buildingYearBuilt",
 ]);
 
 /** Returns a data-authoring error when a condition cannot be evaluated from a profile field. */

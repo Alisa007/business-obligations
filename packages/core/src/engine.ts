@@ -15,6 +15,7 @@ import { dissolutionRules } from "./rules/dissolution";
 import { addDays, isIsoDate, todayIso } from "./iso";
 import { validateProfile, type ProfileIssue } from "./validate";
 import { localRules, premisesRules } from "./rules/local";
+import { projectRules } from "./rules/project";
 import { industryFromNaics } from "./naics";
 import { industryRules } from "./rules/industry";
 import { nextDueDate } from "./dates";
@@ -41,6 +42,7 @@ export const RULE_PACKS: Record<Country, Rule[]> = {
     industryRules,
     localRules,
     premisesRules,
+    projectRules,
     dissolutionRules,
   ].flat(),
 };
