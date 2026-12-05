@@ -90,6 +90,10 @@ export const OBLIGATION_TYPES = [
   "food_permit",
   "weights_measures",
   "zoning",
+  "sign_permit",
+  "grading_permit",
+  "demolition_permit",
+  "trade_permit",
   "other",
 ] as const;
 

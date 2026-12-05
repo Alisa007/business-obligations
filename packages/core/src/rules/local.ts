@@ -107,6 +107,7 @@ const INPUTS = [
   "hasQualifiedRetirementPlan",
   "foodService",
   "homeBased",
+  "hasSignage",
   "city",
   "county",
 ] as const;
