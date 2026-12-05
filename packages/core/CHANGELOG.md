@@ -7,6 +7,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Added
 
+- **data:** 53 California city building and encroachment permits confirmed from the city page.
 - **data:** 16 California fees and penalties read from the linked pages.
 
 ### Fixed

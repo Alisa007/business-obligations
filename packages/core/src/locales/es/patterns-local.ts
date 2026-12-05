@@ -220,6 +220,14 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
     "Confirm the permits and inspections for your project with {1}",
     "Confirme con {1} los permisos e inspecciones de su proyecto",
   ],
+  [
+    "{1}'s website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
+    "El sitio web de {1} indica que se requieren permisos de construcción para las obras. Confirme qué trabajos están exentos y la tarifa antes de empezar.",
+  ],
+  [
+    "{1}'s website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
+    "El sitio web de {1} indica que las obras en la vía pública requieren un permiso de ocupación de la vía. Confirme la tarifa y las condiciones antes de cada trabajo.",
+  ],
   // ── Counties
   [
     "Check whether you need a {1} County business license",
