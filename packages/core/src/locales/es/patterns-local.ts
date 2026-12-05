@@ -211,6 +211,11 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
     "{1}'s website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
     "El sitio web de {1} indica que se requiere licencia comercial, certificado de impuesto o registro para operar allí e indica el calendario de renovación anual. Confirme la tarifa y las exenciones con la ciudad.",
   ],
+  ["Pay at least the {1} minimum wage", "Pagar al menos el salario mínimo de {1}"],
+  [
+    "{1} has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+    "{1} tiene su propio salario mínimo local, que ajusta periódicamente. Pague a quienes trabajan en la ciudad al menos la tarifa municipal vigente.",
+  ],
   // ── Counties
   [
     "Check the building and construction permit ({1} County)",
