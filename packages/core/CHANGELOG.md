@@ -7,6 +7,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Added
 
+- **data:** California LLC contractor bond and insurance, IIPP, construction Code of Safe Practices, EPA lead-safe certification, home improvement contract, asbestos registration and CALGreen debris requirements.
 - **data:** Renewal dates and penalties for some California city business licenses, and five more county business licenses.
 
 ### Added
