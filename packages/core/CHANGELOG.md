@@ -5,6 +5,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-05
+
 ### Added
 
 - **data:** Further California permit pages and confirmed business license requirements; Aliso Viejo and Mission Viejo recorded as not requiring a business license.
@@ -29,6 +31,11 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 ### Removed
 
 - **data:** Seven California county permit prompts that linked to a city's website.
+
+### Added
+
+- **core:** fill California license and permit gaps (part of #269)
+- **core:** mark unconfirmed local items, add obligation types, coverage and activity triggers
 
 ## [0.18.1] - 2026-12-04
 
