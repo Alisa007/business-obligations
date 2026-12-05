@@ -5,6 +5,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Added
+
+- **data:** 16 California fees and penalties read from the linked pages.
+
 ### Changed (breaking)
 
 - City and county data is no longer bundled with the main entry. Load it and register it before evaluating, or no
