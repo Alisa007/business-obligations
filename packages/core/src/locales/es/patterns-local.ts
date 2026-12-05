@@ -199,6 +199,14 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
     "CSLB limited specialty subcategory {1} ({2}), licensed under C-61. Compare its description with the work you do.",
     "Subcategoría de especialidad limitada {1} ({2}) de la CSLB, con licencia bajo C-61. Compare su descripción con el trabajo que realiza.",
   ],
+  [
+    "Check the home occupation rules ({1} County)",
+    "Revisar las reglas de actividades en el hogar (condado de {1})",
+  ],
+  [
+    "The website of {1} County has a page about home occupation. Confirm whether it applies to your work or premises, and any fee, with the county.",
+    "El sitio web del condado de {1} tiene una página sobre actividades en el hogar. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
+  ],
   // ── Counties
   [
     "Check the building and construction permit ({1} County)",

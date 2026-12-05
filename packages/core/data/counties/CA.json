@@ -1166,13 +1166,11 @@
       },
       {
         "id": "del-norte.local-zoning",
-        "title": "Check the land use and zoning approval (Del Norte County)",
+        "title": "Check the zoning rules (Del Norte County)",
         "category": "permit",
         "authority": "County of Del Norte",
-        "description": "The state's CalGOLD permit database lists a land use and zoning approval for Del Norte County. It covers the unincorporated area; inside a city, ask the city.",
-        "url": [
-          "https://www.co.del-norte.ca.us/departments/community-development-department/planning-division"
-        ],
+        "description": "The website of Del Norte County has a page about zoning. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "url": ["https://www.co.del-norte.ca.us/Zoning,GeneralPlan,andDevelopmentStandards"],
         "appliesTo": ["all"],
         "frequency": "once",
         "feeDetail": {
@@ -1183,7 +1181,7 @@
         },
         "checkedOn": "2026-12-04",
         "obligationType": "zoning",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "del-norte.local-air",
@@ -1225,6 +1223,26 @@
         "naics": ["44", "45"],
         "obligationType": "weights_measures",
         "verificationLevel": "listing"
+      },
+      {
+        "id": "del-norte.local-hazmat",
+        "title": "Check the hazardous materials rules (Del Norte County)",
+        "category": "permit",
+        "authority": "County of Del Norte",
+        "description": "The website of Del Norte County has a page about hazardous materials. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": ["https://www.co.del-norte.ca.us/CUPA"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "hazardous_materials",
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -1257,12 +1275,14 @@
       },
       {
         "id": "el-dorado.unincorporated-business-license",
-        "title": "Check the El Dorado County business license for unincorporated areas",
+        "title": "Check the business license rules (El Dorado County)",
         "category": "license",
         "authority": "County of El Dorado",
-        "description": "The state's CalGOLD permit database lists a El Dorado County business license or tax certificate. It is for businesses in the unincorporated area; inside a city, follow the city's rule. Confirm with the county.",
+        "description": "The website of El Dorado County has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the county.",
         "frequency": "once",
-        "url": ["https://www.edcgov.us/Government/TaxCollector/"],
+        "url": [
+          "https://www.eldoradocounty.ca.gov/County-Government/County-Departments/Treasurer-Tax-Collector/Business-License-Information-and-Forms"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -1272,7 +1292,7 @@
         },
         "checkedOn": "2026-12-04",
         "obligationType": "business_license",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "el-dorado.local-building",
@@ -1430,6 +1450,89 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "listing"
+      },
+      {
+        "id": "el-dorado.encroachment-permit",
+        "title": "Check the encroachment permit rules (El Dorado County)",
+        "category": "permit",
+        "authority": "County of El Dorado",
+        "description": "The website of El Dorado County has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "per_event",
+        "url": [
+          "https://www.eldoradocounty.ca.gov/Land-Use/Transportation/Department-of-Transportation-Permits/Encroachment-Permits"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "encroachment_permit",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "el-dorado.local-zoning",
+        "title": "Check the zoning rules (El Dorado County)",
+        "category": "permit",
+        "authority": "County of El Dorado",
+        "description": "The website of El Dorado County has a page about zoning. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": ["https://www.eldoradocounty.ca.gov/Land-Use/Planning-and-Building/Planning-Division/Zoning"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "el-dorado.local-hazmat",
+        "title": "Check the hazardous materials rules (El Dorado County)",
+        "category": "permit",
+        "authority": "County of El Dorado",
+        "description": "The website of El Dorado County has a page about hazardous materials. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": [
+          "https://www.eldoradocounty.ca.gov/Public-Safety-Justice/Waste-Disposal/Hazardous-Materials-Program"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "hazardous_materials",
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "el-dorado.grading-permit",
+        "title": "Check the grading permit rules (El Dorado County)",
+        "category": "permit",
+        "authority": "County of El Dorado",
+        "description": "The website of El Dorado County has a page about grading permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "per_event",
+        "url": [
+          "https://www.eldoradocounty.ca.gov/Land-Use/Planning-and-Building/Building-Division/Grading-Permit"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "grading_permit",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -1539,6 +1642,80 @@
         "checkedOn": "2026-12-04",
         "obligationType": "weights_measures",
         "naics": ["44", "45"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "fresno-ca.local-food-health",
+        "title": "Check the food facility rules (Fresno County)",
+        "category": "permit",
+        "authority": "County of Fresno",
+        "description": "The website of Fresno County has a page about food facility. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": [
+          "https://www.fresnocountyca.gov/Departments/Public-Health/Environmental-Health/Consumer-Food-Program"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "food_permit",
+        "naics": ["722", "445"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "fresno-ca.local-cottage-food",
+        "title": "Check the cottage food rules (Fresno County)",
+        "category": "permit",
+        "authority": "County of Fresno",
+        "description": "The website of Fresno County has a page about cottage food. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": [
+          "https://www.fresnocountyca.gov/Departments/Public-Health/Environmental-Health/Consumer-Food-Program/Cottage-Food-Operations"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "food_permit",
+        "naics": ["311"],
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Works from home"
+          }
+        ],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "fresno-ca.local-hazmat",
+        "title": "Check the hazardous materials rules (Fresno County)",
+        "category": "permit",
+        "authority": "County of Fresno",
+        "description": "The website of Fresno County has a page about hazardous materials. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": [
+          "https://www.fresnocountyca.gov/Departments/Public-Health/Environmental-Health/Hazardous-Materials-Business-Plans"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "hazardous_materials",
+        "naics": ["31", "32", "33", "8111", "8123"],
         "verificationLevel": "page_only"
       }
     ],
@@ -1715,11 +1892,11 @@
       },
       {
         "id": "humboldt.local-zoning",
-        "title": "Check the land use and zoning approval (Humboldt County)",
+        "title": "Check the zoning rules (Humboldt County)",
         "category": "permit",
         "authority": "County of Humboldt",
-        "description": "The state's CalGOLD permit database lists a land use and zoning approval for Humboldt County. It covers the unincorporated area; inside a city, ask the city.",
-        "url": ["https://humboldtgov.org/2684/Licenses-Permits"],
+        "description": "The website of Humboldt County has a page about zoning. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "url": ["https://humboldtgov.org/196/Zoning-Administrator"],
         "appliesTo": ["all"],
         "frequency": "once",
         "feeDetail": {
@@ -1730,7 +1907,7 @@
         },
         "checkedOn": "2026-12-04",
         "obligationType": "zoning",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "humboldt.local-food-health",
@@ -1805,11 +1982,11 @@
       },
       {
         "id": "humboldt.local-weights",
-        "title": "Check the weighing and measuring device registration (Humboldt County)",
+        "title": "Check the weights and measures rules (Humboldt County)",
         "category": "permit",
         "authority": "County of Humboldt",
-        "description": "The state's CalGOLD permit database lists a weighing and measuring device registration for Humboldt County. Confirm with the agency whether your location and activity are covered.",
-        "url": ["https://humboldtgov.org/623/Agricultural-Commissioner"],
+        "description": "The website of Humboldt County has a page about weights and measures. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "url": ["https://humboldtgov.org/2303/Weights-Measures-Program-Information"],
         "appliesTo": ["all"],
         "frequency": "once",
         "feeDetail": {
@@ -1821,7 +1998,7 @@
         "checkedOn": "2026-12-04",
         "naics": ["44", "45"],
         "obligationType": "weights_measures",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "humboldt-ca.building-permit",
@@ -1840,6 +2017,45 @@
         },
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "humboldt-ca.encroachment-permit",
+        "title": "Check the encroachment permit rules (Humboldt County)",
+        "category": "permit",
+        "authority": "County of Humboldt",
+        "description": "The website of Humboldt County has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "per_event",
+        "url": ["https://humboldtgov.org/2291/Encroachment-Transportation-Event-Permit"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "encroachment_permit",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "humboldt-ca.local-hazmat",
+        "title": "Check the hazardous materials rules (Humboldt County)",
+        "category": "permit",
+        "authority": "County of Humboldt",
+        "description": "The website of Humboldt County has a page about hazardous materials. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": ["https://humboldtgov.org/684/Hazardous-Materials-Unit"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "hazardous_materials",
+        "naics": ["31", "32", "33", "8111", "8123"],
         "verificationLevel": "page_only"
       }
     ],
@@ -2053,6 +2269,25 @@
         "obligationType": "weights_measures",
         "naics": ["44", "45"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "inyo.encroachment-permit",
+        "title": "Check the encroachment permit rules (Inyo County)",
+        "category": "permit",
+        "authority": "County of Inyo",
+        "description": "The website of Inyo County has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "per_event",
+        "url": ["https://www.inyocounty.us/services/public-works/how-do-i/apply-encroachment-permit"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "encroachment_permit",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -2156,11 +2391,13 @@
       },
       {
         "id": "kings.local-fire",
-        "title": "Check the fire inspection or permit (Kings County)",
+        "title": "Check the fire prevention rules (Kings County)",
         "category": "permit",
         "authority": "County of Kings",
-        "description": "The state's CalGOLD permit database lists a fire inspection or permit for Kings County. Confirm with the agency whether your location and activity are covered.",
-        "url": ["https://www.countyofkings.com/fire/stations.html"],
+        "description": "The website of Kings County has a page about fire prevention. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "url": [
+          "https://www.countyofkingsca.gov/departments/public-safety/fire-department/fire-administration-new/fire-prevention-chief-bio-messages"
+        ],
         "appliesTo": ["all"],
         "frequency": "once",
         "feeDetail": {
@@ -2171,7 +2408,7 @@
         },
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "kings.local-zoning",
@@ -2214,6 +2451,28 @@
         "checkedOn": "2026-12-04",
         "obligationType": "weights_measures",
         "naics": ["44", "45"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "kings.local-air",
+        "title": "Check the air quality rules (Kings County)",
+        "category": "permit",
+        "authority": "County of Kings",
+        "description": "The website of Kings County has a page about air quality. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": [
+          "https://www.countyofkingsca.gov/departments/board-of-supervisors/boards-commissions/san-joaquin-valley-air-pollution-control-district-citizen-s-advisory-board"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "air_permit",
+        "naics": ["31", "32", "33", "8111", "8123"],
         "verificationLevel": "page_only"
       }
     ],
@@ -3126,12 +3385,12 @@
       },
       {
         "id": "mendocino.local-hazmat",
-        "title": "Check the hazardous materials permit (CUPA) (Mendocino County)",
+        "title": "Check the hazardous materials rules (Mendocino County)",
         "category": "permit",
         "authority": "CUPA (Certified Unified Program Agency): County of Mendocino",
-        "description": "The state's CalGOLD permit database lists a hazardous materials permit (CUPA) for Mendocino County. Confirm with the agency whether your location and activity are covered.",
+        "description": "The website of Mendocino County has a page about hazardous materials. Confirm whether it applies to your work or premises, and any fee, with the county.",
         "url": [
-          "https://www.mendocinocounty.gov/departments/public-health/environmental-health/hazardous-materials"
+          "https://www.mendocinocounty.gov/All-Departments/Health-Services/Environmental-Health/Hazardous-Materials"
         ],
         "appliesTo": ["all"],
         "frequency": "once",
@@ -3144,7 +3403,7 @@
         "checkedOn": "2026-12-04",
         "naics": ["31", "32", "33", "8111", "8123"],
         "obligationType": "hazardous_materials",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "mendocino.local-weights",
@@ -3183,6 +3442,27 @@
         },
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "mendocino.local-zoning",
+        "title": "Check the zoning rules (Mendocino County)",
+        "category": "permit",
+        "authority": "County of Mendocino",
+        "description": "The website of Mendocino County has a page about zoning. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": [
+          "https://www.mendocinocounty.gov/All-Departments/Information-Services/Geographic-Information-Systems/Zoning-Lookup-Tool"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
         "verificationLevel": "page_only"
       }
     ],
@@ -3626,6 +3906,69 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "monterey-ca.business-license",
+        "title": "Check the business license rules (Monterey County)",
+        "category": "license",
+        "authority": "County of Monterey",
+        "description": "The website of Monterey County has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": [
+          "https://www.countyofmonterey.gov/government/departments-i-z/treasurer-tax-collector/business-license"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "business_license",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "monterey-ca.building-permit",
+        "title": "Check the building permit rules (Monterey County)",
+        "category": "permit",
+        "authority": "County of Monterey",
+        "description": "The website of Monterey County has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "per_event",
+        "url": [
+          "https://www.countyofmonterey.gov/government/departments-a-h/housing-community-development/permit-center/forms-applications/site-plan-requirements-for-building-permit-applications"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "building_permit",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "monterey-ca.grading-permit",
+        "title": "Check the grading permit rules (Monterey County)",
+        "category": "permit",
+        "authority": "County of Monterey",
+        "description": "The website of Monterey County has a page about grading permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "per_event",
+        "url": [
+          "https://www.countyofmonterey.gov/government/departments-a-h/housing-community-development/permit-center/forms-applications/grading-permit-submittal-requirements"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "grading_permit",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -3824,11 +4167,11 @@
       },
       {
         "id": "nevada.local-hazmat",
-        "title": "Check the hazardous materials permit (CUPA) (Nevada County)",
+        "title": "Check the hazardous materials rules (Nevada County)",
         "category": "permit",
         "authority": "CUPA (Certified Unified Program Agency): County of Nevada",
-        "description": "The state's CalGOLD permit database lists a hazardous materials permit (CUPA) for Nevada County. Confirm with the agency whether your location and activity are covered.",
-        "url": ["https://www.mynevadacounty.com/2144/Hazardous-Materials-CUPA"],
+        "description": "The website of Nevada County has a page about hazardous materials. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "url": ["https://www.nevadacountyca.gov/2144/Hazardous-Materials-CUPA"],
         "appliesTo": ["all"],
         "frequency": "once",
         "feeDetail": {
@@ -3840,7 +4183,7 @@
         "checkedOn": "2026-12-04",
         "naics": ["31", "32", "33", "8111", "8123"],
         "obligationType": "hazardous_materials",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "nevada.local-air",
@@ -3865,11 +4208,11 @@
       },
       {
         "id": "nevada.local-weights",
-        "title": "Check the weighing and measuring device registration (Nevada County)",
+        "title": "Check the weights and measures rules (Nevada County)",
         "category": "permit",
         "authority": "County of Nevada",
-        "description": "The state's CalGOLD permit database lists a weighing and measuring device registration for Nevada County. Confirm with the agency whether your location and activity are covered.",
-        "url": ["https://www.mynevadacounty.com/1656/Weights-Measures-Programs-and-Services"],
+        "description": "The website of Nevada County has a page about weights and measures. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "url": ["https://www.nevadacountyca.gov/1656/Weights-Measures-and-Consumer-Protection"],
         "appliesTo": ["all"],
         "frequency": "once",
         "feeDetail": {
@@ -3881,7 +4224,7 @@
         "checkedOn": "2026-12-04",
         "naics": ["44", "45"],
         "obligationType": "weights_measures",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "nevada-ca.local-fire",
@@ -3900,6 +4243,73 @@
         },
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "nevada-ca.encroachment-permit",
+        "title": "Check the encroachment permit rules (Nevada County)",
+        "category": "permit",
+        "authority": "County of Nevada",
+        "description": "The website of Nevada County has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "per_event",
+        "url": ["https://www.nevadacountyca.gov/3131/Encroachment-Permit"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "encroachment_permit",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "nevada-ca.local-food-health",
+        "title": "Check the food facility rules (Nevada County)",
+        "category": "permit",
+        "authority": "County of Nevada",
+        "description": "The website of Nevada County has a page about food facility. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": ["https://www.nevadacountyca.gov/2136/Food-Safety"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "food_permit",
+        "naics": ["722", "445"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "nevada-ca.local-cottage-food",
+        "title": "Check the cottage food rules (Nevada County)",
+        "category": "permit",
+        "authority": "County of Nevada",
+        "description": "The website of Nevada County has a page about cottage food. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": ["https://www.nevadacountyca.gov/2134/Cottage-Food"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "food_permit",
+        "naics": ["311"],
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Works from home"
+          }
+        ],
         "verificationLevel": "page_only"
       }
     ],
@@ -4779,6 +5189,48 @@
         "checkedOn": "2026-12-04",
         "obligationType": "business_license",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "san-benito.encroachment-permit",
+        "title": "Check the encroachment permit rules (San Benito County)",
+        "category": "permit",
+        "authority": "County of San Benito",
+        "description": "The website of San Benito County has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "per_event",
+        "url": [
+          "https://www.sanbenitocountyca.gov/departments/resource-management-agency/building-planning/encroachment-permit-and-transportation-permit-forms"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "encroachment_permit",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "san-benito.local-zoning",
+        "title": "Check the zoning rules (San Benito County)",
+        "category": "permit",
+        "authority": "County of San Benito",
+        "description": "The website of San Benito County has a page about zoning. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": [
+          "https://www.sanbenitocountyca.gov/departments/resource-management-agency/building-and-code-enforcement-division/zoning-and-county-code-ordinances"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -4830,11 +5282,11 @@
       },
       {
         "id": "san-bernardino.local-home-occupation",
-        "title": "Check the home occupation permit (San Bernardino County)",
+        "title": "Check the home occupation rules (San Bernardino County)",
         "category": "permit",
         "authority": "County of San Bernardino",
-        "description": "The state's CalGOLD permit database lists a home occupation permit for San Bernardino County. It covers the unincorporated area; inside a city, ask the city.",
-        "url": ["https://www.sbcounty.gov/uploads/lus/applications/homeoccupationpermit2012.pdf"],
+        "description": "The website of San Bernardino County has a page about home occupation. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "url": ["https://main.sbcounty.gov/faqs/are-home-based-businesses-eligible/"],
         "appliesTo": ["all"],
         "frequency": "once",
         "feeDetail": {
@@ -4853,7 +5305,7 @@
           }
         ],
         "obligationType": "home_occupation",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "san-bernardino.local-food-health",
@@ -4895,6 +5347,47 @@
         "obligationType": "air_permit",
         "verificationLevel": "listing",
         "issuerLevel": "district"
+      },
+      {
+        "id": "san-bernardino-ca.building-permit",
+        "title": "Check the building permit rules (San Bernardino County)",
+        "category": "permit",
+        "authority": "County of San Bernardino",
+        "description": "The website of San Bernardino County has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "per_event",
+        "url": ["https://main.sbcounty.gov/department/building-and-safety/"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "building_permit",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "san-bernardino-ca.local-weights",
+        "title": "Check the weights and measures rules (San Bernardino County)",
+        "category": "registration",
+        "authority": "County of San Bernardino",
+        "description": "The website of San Bernardino County has a page about weights and measures. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": [
+          "https://main.sbcounty.gov/2026/03/05/agriculture-weights-measures-sets-the-standard-for-we-measure-what-matters-theme-during-national-weights-and-measures-week/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "weights_measures",
+        "naics": ["44", "45"],
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -4998,13 +5491,11 @@
       },
       {
         "id": "san-diego.local-food-health",
-        "title": "Check the health permit for food businesses (San Diego County)",
+        "title": "Check the food facility rules (San Diego County)",
         "category": "permit",
         "authority": "County of San Diego",
-        "description": "The state's CalGOLD permit database lists a health permit for food businesses for San Diego County. Confirm with the agency whether your location and activity are covered.",
-        "url": [
-          "https://www.sandiegocounty.gov/content/dam/sdc/deh/fhd/food/pdf/publications_permitapp152.pdf"
-        ],
+        "description": "The website of San Diego County has a page about food facility. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "url": ["https://www.sandiegocounty.gov/content/sdc/deh/fhd/food/food.html"],
         "appliesTo": ["all"],
         "frequency": "once",
         "feeDetail": {
@@ -5016,7 +5507,7 @@
         "checkedOn": "2026-12-04",
         "naics": ["722", "445"],
         "obligationType": "food_permit",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "san-diego.local-cottage-food",
@@ -5530,11 +6021,11 @@
       },
       {
         "id": "santa-barbara.local-hazmat",
-        "title": "Check the hazardous materials permit (CUPA) (Santa Barbara County)",
+        "title": "Check the hazardous materials rules (Santa Barbara County)",
         "category": "permit",
         "authority": "CUPA (Certified Unified Program Agency): County of Santa Barbara",
-        "description": "The state's CalGOLD permit database lists a hazardous materials permit (CUPA) for Santa Barbara County. Confirm with the agency whether your location and activity are covered.",
-        "url": ["https://www.countyofsb.org/2171/Hazardous-Materials"],
+        "description": "The website of Santa Barbara County has a page about hazardous materials. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "url": ["https://www.countyofsb.org/ch-hazardous-materials"],
         "appliesTo": ["all"],
         "frequency": "once",
         "feeDetail": {
@@ -5546,7 +6037,7 @@
         "checkedOn": "2026-12-04",
         "naics": ["31", "32", "33", "8111", "8123"],
         "obligationType": "hazardous_materials",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "santa-barbara.local-air",
@@ -5568,6 +6059,122 @@
         "obligationType": "air_permit",
         "verificationLevel": "listing",
         "issuerLevel": "district"
+      },
+      {
+        "id": "santa-barbara-ca.business-license",
+        "title": "Check the business license rules (Santa Barbara County)",
+        "category": "license",
+        "authority": "County of Santa Barbara",
+        "description": "The website of Santa Barbara County has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": ["https://www.countyofsb.org/tt-business-license-information"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "business_license",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "santa-barbara-ca.building-permit",
+        "title": "Check the building permit rules (Santa Barbara County)",
+        "category": "permit",
+        "authority": "County of Santa Barbara",
+        "description": "The website of Santa Barbara County has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "per_event",
+        "url": ["https://www.countyofsb.org/pl-building-safety-division"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "building_permit",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "santa-barbara-ca.encroachment-permit",
+        "title": "Check the encroachment permit rules (Santa Barbara County)",
+        "category": "permit",
+        "authority": "County of Santa Barbara",
+        "description": "The website of Santa Barbara County has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "per_event",
+        "url": ["https://www.countyofsb.org/pw-scheduling"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "encroachment_permit",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "santa-barbara-ca.local-zoning",
+        "title": "Check the zoning rules (Santa Barbara County)",
+        "category": "permit",
+        "authority": "County of Santa Barbara",
+        "description": "The website of Santa Barbara County has a page about zoning. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": ["https://www.countyofsb.org/pl-find-my-zoning"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "santa-barbara-ca.local-food-health",
+        "title": "Check the food facility rules (Santa Barbara County)",
+        "category": "permit",
+        "authority": "County of Santa Barbara",
+        "description": "The website of Santa Barbara County has a page about food facility. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": ["https://www.countyofsb.org/ch-retail-food"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "food_permit",
+        "naics": ["722", "445"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "santa-barbara-ca.local-weights",
+        "title": "Check the weights and measures rules (Santa Barbara County)",
+        "category": "registration",
+        "authority": "County of Santa Barbara",
+        "description": "The website of Santa Barbara County has a page about weights and measures. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": ["https://www.countyofsb.org/agwm-weights-measures"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "weights_measures",
+        "naics": ["44", "45"],
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -5977,6 +6584,104 @@
         "checkedOn": "2026-12-04",
         "obligationType": "business_license",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "siskiyou.encroachment-permit",
+        "title": "Check the encroachment permit rules (Siskiyou County)",
+        "category": "permit",
+        "authority": "County of Siskiyou",
+        "description": "The website of Siskiyou County has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "per_event",
+        "url": ["https://www.siskiyoucounty.gov/691/Encroachment"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "encroachment_permit",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "siskiyou.local-zoning",
+        "title": "Check the zoning rules (Siskiyou County)",
+        "category": "permit",
+        "authority": "County of Siskiyou",
+        "description": "The website of Siskiyou County has a page about zoning. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": ["https://www.siskiyoucounty.gov/599/Zoning"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "siskiyou.local-air",
+        "title": "Check the air quality rules (Siskiyou County)",
+        "category": "permit",
+        "authority": "County of Siskiyou",
+        "description": "The website of Siskiyou County has a page about air quality. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": ["https://www.siskiyoucounty.gov/906/Air-Quality"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "air_permit",
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "siskiyou.local-hazmat",
+        "title": "Check the hazardous materials rules (Siskiyou County)",
+        "category": "permit",
+        "authority": "County of Siskiyou",
+        "description": "The website of Siskiyou County has a page about hazardous materials. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": ["https://www.siskiyoucounty.gov/471/Hazardous-Materials-Management-CUPA"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "hazardous_materials",
+        "naics": ["31", "32", "33", "8111", "8123"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "siskiyou.local-weights",
+        "title": "Check the weights and measures rules (Siskiyou County)",
+        "category": "registration",
+        "authority": "County of Siskiyou",
+        "description": "The website of Siskiyou County has a page about weights and measures. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": ["https://www.siskiyoucounty.gov/235/Weights-Measures"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "weights_measures",
+        "naics": ["44", "45"],
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -6198,6 +6903,36 @@
         "obligationType": "air_permit",
         "naics": ["31", "32", "33", "8111", "8123"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "sonoma-ca.local-cottage-food",
+        "title": "Check the cottage food rules (Sonoma County)",
+        "category": "permit",
+        "authority": "County of Sonoma",
+        "description": "The website of Sonoma County has a page about cottage food. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": [
+          "https://sonomacounty.gov/health-and-human-services/health-services/divisions/public-health/environmental-health/programs-and-services/food-safety-program/cottage-food-operations-(cfos)"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "food_permit",
+        "naics": ["311"],
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Works from home"
+          }
+        ],
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -6409,6 +7144,25 @@
         "checkedOn": "2026-12-04",
         "obligationType": "weights_measures",
         "naics": ["44", "45"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "sutter.local-zoning",
+        "title": "Check the zoning rules (Sutter County)",
+        "category": "permit",
+        "authority": "County of Sutter",
+        "description": "The website of Sutter County has a page about zoning. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "frequency": "once",
+        "url": ["https://www.sutter.gov/community/residents/home-property/planning-and-zoning"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "zoning",
         "verificationLevel": "page_only"
       }
     ],

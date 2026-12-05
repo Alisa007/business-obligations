@@ -7,6 +7,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Added
 
+- **data:** Further California permit pages and confirmed business license requirements; Aliso Viejo and Mission Viejo recorded as not requiring a business license.
 - Obligation types `sign_permit`, `grading_permit`, `demolition_permit` and `trade_permit`.
 - **data:** California city and county permit pages (building, encroachment, home occupation, sign, fire, grading, demolition, trade, zoning, food, air, hazardous materials, weights and measures), mostly as prompts.
 - **data:** California business license requirements confirmed for more cities; CSLB C-61 subcategories, asbestos and hazardous substance certifications; thirteen state permits.
