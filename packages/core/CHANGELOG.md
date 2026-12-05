@@ -7,6 +7,17 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Added
 
+- **data:** Further California permit pages and confirmed business license requirements; Aliso Viejo and Mission Viejo recorded as not requiring a business license.
+- Obligation types `sign_permit`, `grading_permit`, `demolition_permit` and `trade_permit`.
+- **data:** California city and county permit pages (building, encroachment, home occupation, sign, fire, grading, demolition, trade, zoning, food, air, hazardous materials, weights and measures), mostly as prompts.
+- **data:** California business license requirements confirmed for more cities; CSLB C-61 subcategories, asbestos and hazardous substance certifications; thirteen state permits.
+
+### Changed
+
+- **data:** Generic California "review local licenses" entries are now `prompt` items instead of `checked`.
+
+### Added
+
 - Items can carry `verificationLevel`, `obligationType`, `activities`, `classification` and `issuerLevel`; results add `kind` (`prompt` for something to check).
 - `localCoverage()` and `scripts/local-gaps.mjs` report what is confirmed, unconfirmed or not researched per obligation type.
 - **data:** California city and county items have an obligation type; city building and encroachment permits also apply by profile activity (`construction`, `remodeling`, `right_of_way_work`).
