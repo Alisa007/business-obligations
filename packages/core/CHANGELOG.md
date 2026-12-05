@@ -9,7 +9,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 - **data:** Local minimum wage requirements for 28 California cities, with the `minimum_wage` obligation type.
 - **data:** California LLC contractor bond and insurance, IIPP, construction Code of Safe Practices, EPA lead-safe certification, home improvement contract, asbestos registration and CALGreen debris requirements.
-- **data:** Renewal dates and penalties for some California city business licenses, and five more county business licenses.
+- **data:** Renewal dates and penalties for some California city business licenses, and ten more county business licenses.
 
 ### Added
 

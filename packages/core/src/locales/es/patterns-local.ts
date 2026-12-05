@@ -218,6 +218,14 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
   ],
   // ── Counties
   [
+    "Check whether you need a {1} County business license",
+    "Verificar si necesita una licencia comercial del condado de {1}",
+  ],
+  [
+    "The website of {1} County states that certain types of business need a county license in the unincorporated area. Check whether yours is one of them.",
+    "El sitio web del condado de {1} indica que ciertos tipos de negocio necesitan una licencia del condado en la zona no incorporada. Verifique si el suyo es uno de ellos.",
+  ],
+  [
     "Check the building and construction permit ({1} County)",
     "Revisar: permiso de construcción (condado de {1})",
   ],
