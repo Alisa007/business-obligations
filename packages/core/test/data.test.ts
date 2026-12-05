@@ -5,9 +5,13 @@ import addFormats from "ajv-formats";
 import { describe, expect, it } from "vitest";
 import { evaluate, type BusinessProfile, validateApplicability } from "../src";
 import { INDUSTRIES, STATES } from "../src";
-import { COUNTY_JURISDICTIONS, LOCAL_JURISDICTIONS, findCity, findCounty } from "../src/data";
+import { findCity, findCounty } from "../src/data";
+import localData from "../src/local";
 import { describeFee, describePenalty, feeCost, penaltyOf } from "../src/fee";
 import { describeTrigger } from "../src/trigger";
+
+const COUNTY_JURISDICTIONS = localData.counties;
+const LOCAL_JURISDICTIONS = localData.cities;
 
 const root = path.resolve(__dirname, "..");
 const read = (p: string) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));

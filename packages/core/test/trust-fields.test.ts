@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { evaluate, seededCityRule, validateProfile } from "../src";
 import type { Rule } from "../src/types";
-import { LOCAL_JURISDICTIONS, STATES, findCity } from "../src/data";
+import { STATES, findCity } from "../src/data";
+import localData from "../src/local";
+
+const LOCAL_JURISDICTIONS = localData.cities;
 
 const austin = { entityType: "llc", zip: "78701", city: "Austin", county: "Travis" } as const;
 

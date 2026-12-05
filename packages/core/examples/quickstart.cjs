@@ -1,5 +1,7 @@
 // The same thing from CommonJS, no TypeScript or build step needed.  node examples/quickstart.cjs
 const { evaluate, validateProfile, InvalidProfileError } = require("business-obligations");
+const localData = require("business-obligations/local").default;
+require("business-obligations").registerLocalData(localData);
 
 const profile = {
   entityType: "llc",

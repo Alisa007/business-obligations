@@ -4,6 +4,8 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+- Register city and county data with `registerLocalData` (core no longer bundles it) so location summaries include it.
+
 ## [0.9.0] - 2026-10-20
 
 ### Added

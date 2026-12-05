@@ -78,11 +78,12 @@ describe("tree shaking", () => {
     }
   });
 
-  it("is the place data that makes LocationSummary and ObligationsSummary large", async () => {
-    // Documented, not a goal: these read the state, county and city tables. A host that cannot afford that should
-    // show its own summary, or fetch the data on the server (see LocationSummary).
+  it("is the state data that makes LocationSummary and ObligationsSummary larger", async () => {
+    // City and county data is not part of the engine's main entry; these still read the state tables.
     for (const name of ["LocationSummary", "ObligationsSummary"]) {
-      expect((await bundleOf([name], { withEngine: true })).length, name).toBeGreaterThan(1_000_000);
+      const size = (await bundleOf([name], { withEngine: true })).length;
+      expect(size, name).toBeGreaterThan(100_000);
+      expect(size, name).toBeLessThan(1_000_000);
     }
   });
 
