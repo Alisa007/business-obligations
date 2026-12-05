@@ -1,5 +1,8 @@
 // What changes if the business hires, adds a partner, or opens in another state?  node examples/what-if.mjs
-import { explainTransition } from "business-obligations";
+import { explainTransition, registerLocalData } from "business-obligations";
+import localData from "business-obligations/local";
+
+registerLocalData(localData);
 
 const business = { entityType: "llc", zip: "78701", city: "Austin", county: "Travis" };
 

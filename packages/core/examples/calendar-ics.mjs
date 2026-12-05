@@ -1,6 +1,9 @@
 // Export a year of deadlines to an .ics file you can import into any calendar.  node examples/calendar-ics.mjs
 import { writeFileSync } from "node:fs";
-import { buildCalendar, toICS } from "business-obligations";
+import { buildCalendar, toICS, registerLocalData } from "business-obligations";
+import localData from "business-obligations/local";
+
+registerLocalData(localData);
 
 const { events } = buildCalendar(
   {
