@@ -1,3 +1,4 @@
+import "./localData";
 import {
   analyzeInputs,
   buildCalendar,

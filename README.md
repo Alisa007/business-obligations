@@ -454,3 +454,14 @@ npm run build
 
 [MIT](LICENSE). The bundled ZIP dataset derives from [GeoNames](https://www.geonames.org) (CC BY 4.0); see
 [NOTICE](NOTICE).
+
+## City and county data
+
+City and county data is loaded separately. Without this step no city- or county-specific items are returned:
+
+```ts
+import { registerLocalData } from "business-obligations";
+import ca from "business-obligations/local/CA"; // or "business-obligations/local" for every state
+
+registerLocalData(ca);
+```

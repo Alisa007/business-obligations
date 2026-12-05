@@ -5,11 +5,9 @@ import { gzipSync } from "node:zlib";
 const budgets = [
   {
     file: "dist/index.js",
-    // Local data grows with every county and city researched, so the budget leaves room for it (it was 120 KB when the
-    // bundle was 115 KB). If the data outgrows this, split it into per-state shards that load on demand, like the ZIP
-    // lookup.
-    maxGzipKb: 700,
-    note: "core engine with all 51 jurisdictions' data and the seeded cities and counties",
+    // City and county data is not in this bundle: it ships as per-state `local/XX` entries.
+    maxGzipKb: 250,
+    note: "core engine with all 51 jurisdictions' data, without city and county data",
   },
   {
     file: "dist/zip.js",

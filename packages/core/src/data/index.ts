@@ -1,14 +1,11 @@
 import type { IndustryAuthorities, StateInfo } from "./types";
 import { STATES } from "./states";
-import { CITIES } from "./cities";
-import { COUNTIES } from "./counties";
 import professionData from "../../data/professions.json";
-import type { CountyJurisdiction, LocalJurisdiction } from "./types";
+import type { CountyJurisdiction, LocalData, LocalJurisdiction } from "./types";
 import { resolveState } from "../changes";
 
 export { STATES };
 export const STATE_CODES = /* @__PURE__ */ Object.keys(STATES);
-export const LOCAL_JURISDICTIONS: LocalJurisdiction[] = /* @__PURE__ */ Object.values(CITIES).flat();
 
 /** Lowercased, punctuation-free city name used for lookups ("St. Louis" and "Saint Louis" match). */
 export const normalizeCity = (s: string) =>
@@ -49,8 +46,6 @@ export function indexCities(list: LocalJurisdiction[]): CityLookup {
   };
 }
 
-export const COUNTY_JURISDICTIONS: CountyJurisdiction[] = /* @__PURE__ */ Object.values(COUNTIES).flat();
-
 /** Lowercased county name without "County", "Parish" or "Borough" ("St. Louis" and "Saint Louis" match). */
 export const normalizeCounty = (s: string) =>
   normalizeCity(s.replace(/\b(county|parish|borough|city and borough of|municipality|census area)\b/gi, ""));
@@ -69,11 +64,33 @@ export function indexCounties(list: CountyJurisdiction[]): CountyLookup {
   return (state, county) => index.get(`${state}:${normalizeCounty(county)}`);
 }
 
-/** The bundled seed for a county, if there is one. */
-export const findCounty: CountyLookup = /* @__PURE__ */ indexCounties(COUNTY_JURISDICTIONS);
+const registry: {
+  cities: Set<LocalJurisdiction>;
+  counties: Set<CountyJurisdiction>;
+  findCity?: CityLookup;
+  findCounty?: CountyLookup;
+} = { cities: /* @__PURE__ */ new Set(), counties: /* @__PURE__ */ new Set() };
 
-/** The bundled seed for a city, if there is one. */
-export const findCity: CityLookup = /* @__PURE__ */ indexCities(LOCAL_JURISDICTIONS);
+/**
+ * Makes city and county seeds available to the bundled local rules and to `findCity` and `findCounty`. The data
+ * is not bundled with the engine: load the states you need from `business-obligations/local/CA` (and so on), or
+ * all of them from `business-obligations/local`. Without it no city- or county-specific items are returned.
+ * Registering the same data twice has no effect.
+ */
+export function registerLocalData(data: LocalData): void {
+  for (const j of data.cities) registry.cities.add(j);
+  for (const j of data.counties) registry.counties.add(j);
+  registry.findCity = undefined;
+  registry.findCounty = undefined;
+}
+
+/** The registered seed for a county, if there is one. */
+export const findCounty: CountyLookup = (state, county) =>
+  (registry.findCounty ??= indexCounties([...registry.counties]))(state, county);
+
+/** The registered seed for a city, if there is one. */
+export const findCity: CityLookup = (state, city, county) =>
+  (registry.findCity ??= indexCities([...registry.cities]))(state, city, county);
 
 export function stateInfo(code: string): StateInfo {
   const s = STATES[code];

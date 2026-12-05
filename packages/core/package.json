@@ -148,6 +148,26 @@
         "default": "./dist/locales/es.cjs"
       }
     },
+    "./local": {
+      "import": {
+        "types": "./dist/local/index.d.ts",
+        "default": "./dist/local/index.js"
+      },
+      "require": {
+        "types": "./dist/local/index.d.cts",
+        "default": "./dist/local/index.cjs"
+      }
+    },
+    "./local/*": {
+      "import": {
+        "types": "./dist/local/*.d.ts",
+        "default": "./dist/local/*.js"
+      },
+      "require": {
+        "types": "./dist/local/*.d.cts",
+        "default": "./dist/local/*.cjs"
+      }
+    },
     "./schema/*": "./schema/*",
     "./package.json": "./package.json"
   },

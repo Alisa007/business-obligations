@@ -5,6 +5,18 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Changed (breaking)
+
+- City and county data is no longer bundled with the main entry. Load it and register it before evaluating, or no
+  city- or county-specific items are returned:
+
+  ```ts
+  import { registerLocalData } from "business-obligations";
+  import ca from "business-obligations/local/CA"; // or "business-obligations/local" for every state
+
+  registerLocalData(ca);
+  ```
+
 ### Added
 
 - **profile:** `projectTypes`, `buildingYearBuilt`, `buildingUse` and `disturbsPaint`, with permit, inspection, lead, asbestos, training and California excavation items for a construction project.

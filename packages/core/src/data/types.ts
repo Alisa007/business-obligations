@@ -520,3 +520,9 @@ export interface RuleChange {
 
 /** The subset of a change attached to items and results. */
 export type ChangeNotice = Pick<RuleChange, "id" | "effective" | "status" | "kind" | "summary" | "source">;
+
+/** City and county seeds to register with `registerLocalData`, as exported by `business-obligations/local/*`. */
+export interface LocalData {
+  cities: LocalJurisdiction[];
+  counties: CountyJurisdiction[];
+}

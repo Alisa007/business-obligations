@@ -14,6 +14,8 @@ import {
   type ComplianceItem,
 } from "./index";
 import pkg from "../package.json";
+import { registerLocalData } from "./data";
+import localData from "./local";
 import { todayIso } from "./iso";
 import { withZip } from "./zip-entry";
 
@@ -49,6 +51,7 @@ interface Args {
 }
 
 function parseArgs(argv: string[]): Args {
+  registerLocalData(localData);
   const commands = ["evaluate", "calendar", "costs", "analyze", "changes", "launch", "rules"];
   const flags: Args["flags"] = {};
   const positional: string[] = [];
