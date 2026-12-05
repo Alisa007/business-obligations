@@ -9,6 +9,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 - **data:** 16 California fees and penalties read from the linked pages.
 
+### Fixed
+
+- **data:** California vehicle dealer licences no longer show for trucking and passenger carriers, and carrier items no longer show for vehicle dealers.
+
 ### Changed (breaking)
 
 - City and county data is no longer bundled with the main entry. Load it and register it before evaluating, or no
