@@ -7,6 +7,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Added
 
+- **data:** Renewal dates and penalties for some California city business licenses, and five more county business licenses.
+
+### Added
+
 - **data:** Further California permit pages and confirmed business license requirements; Aliso Viejo and Mission Viejo recorded as not requiring a business license.
 - Obligation types `sign_permit`, `grading_permit`, `demolition_permit` and `trade_permit`.
 - **data:** California city and county permit pages (building, encroachment, home occupation, sign, fire, grading, demolition, trade, zoning, food, air, hazardous materials, weights and measures), mostly as prompts.
