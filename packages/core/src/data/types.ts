@@ -493,13 +493,7 @@ export interface LocalJurisdiction {
 
 /** What a rule change is about. */
 export type ChangeKind =
-  | "fee"
-  | "deadline"
-  | "requirement"
-  | "repeal"
-  | "threshold"
-  | "enforcement"
-  | "other";
+  "fee" | "deadline" | "requirement" | "repeal" | "threshold" | "enforcement" | "other";
 
 /**
  * A dated change to the rules. Past changes are informational (the bundled data already reflects them).

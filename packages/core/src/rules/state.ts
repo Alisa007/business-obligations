@@ -20,7 +20,7 @@ function californiaFbnExpiry(filed: string): string {
   const month = Number(filed.slice(5, 7));
   const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
   const day = Math.min(Number(filed.slice(8, 10)), lastDay);
-  return `${year}-${filed.slice(5, 7)}-${String(day).padStart(2, "0")}`;
+  return `${String(year)}-${filed.slice(5, 7)}-${String(day).padStart(2, "0")}`;
 }
 
 /** Employees or property in the state. */

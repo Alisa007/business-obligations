@@ -143,7 +143,9 @@ export function seededCityRule(lookup: CityLookup, id = "local.seeded-city"): Ru
 
 /** A postal alias or ZIP is not evidence that an address is outside municipal limits. */
 const unincorporatedLocation = (p: ResolvedProfile): boolean | undefined => {
-  if (p.inUnincorporatedArea !== undefined) return p.inUnincorporatedArea;
+  if (p.inUnincorporatedArea !== undefined) {
+    return p.inUnincorporatedArea;
+  }
   const place = { ...p, city: findCity(p.state, p.city, p.county)?.city ?? p.city };
   return placeFacts({ jurisdiction: "city", state: p.state }, place)?.incorporated === true
     ? false
@@ -155,11 +157,12 @@ function countyItemSchedule(it: LocalItem, p: ResolvedProfile) {
     return draftSchedule(it);
   }
   const amount = p.placerTotCollectedPriorFiscalYearUsd;
-  if (amount === undefined)
+  if (amount === undefined) {
     return {
       frequency: "ongoing" as const,
       deadline: "Normally quarterly; monthly if prior fiscal-year occupancy tax collected exceeded $400,000",
     };
+  }
   const byMonth = amount > 400_000 ? "1,2,3,4,5,6,7,8,9,10,11,12" : "1,4,7,10";
   return draftSchedule({
     rrule: `FREQ=YEARLY;BYMONTH=${byMonth};BYMONTHDAY=-1`,
@@ -181,7 +184,9 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
       const j = lookup(p.state, p.county)!;
       return applicable(j.items, p).flatMap((it): ItemDraft[] => {
         const unincorporated = it.requiresUnincorporatedLocation ? unincorporatedLocation(p) : true;
-        if (unincorporated === false) return [];
+        if (unincorporated === false) {
+          return [];
+        }
         const detail = extras(it, j.checkedOn);
         return [
           {
@@ -232,7 +237,9 @@ export const localRules: Rule[] = [
               it.obligationType === "business_license" &&
               (it.verificationLevel ?? "requirement") === "requirement",
           );
-        if (hasCityRequirement) return [];
+        if (hasCityRequirement) {
+          return [];
+        }
         return {
           title: "Check whether a local business license is required",
           category: "license",
