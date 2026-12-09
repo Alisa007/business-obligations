@@ -609,16 +609,22 @@ export const extraStateRules: Rule[] = [
     id: "state.duties",
     description:
       "State duties that apply to any business operating in the state, such as unclaimed property reporting (see data/duties/)",
-    inputs: ["multistate"],
+    inputs: ["multistate", "employeeCount", "naics", "activities"],
     when: (p) => operating(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
     items: (p) =>
       operating(p).flatMap((x) =>
-        applicable(DUTY_ITEMS[x.state] ?? [], {
-          ...p,
-          state: x.state,
-          employeeCount: x.employeeCount,
-          hasEmployees: x.employeeCount > 0,
-        }).map((it) => ({
+        applicable(
+          (DUTY_ITEMS[x.state] ?? []).filter(
+            // A remote employee does not mean the business offers accommodations in Montana.
+            (it) => !it.id.startsWith("mt.lodging-") || x.home || x.hasProperty,
+          ),
+          {
+            ...p,
+            state: x.state,
+            employeeCount: x.employeeCount,
+            hasEmployees: x.employeeCount > 0,
+          },
+        ).map((it) => ({
           key: it.id,
           title: it.title,
           category: it.category,

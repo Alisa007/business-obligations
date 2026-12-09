@@ -20,5 +20,63 @@
       "perUnit": 100,
       "max": 2500
     }
+  },
+  {
+    "id": "mt.wage-withholding-returns",
+    "title": "File Montana wage withholding reconciliation and pay on your schedule",
+    "category": "filing",
+    "authority": "Montana Department of Revenue",
+    "description": "File Form MW-3 for every year your Montana withholding account is open, including Montana W-2s and 1099s with Montana withholding. The annual return is due January 31, or the next business day when it falls on a weekend. Payments are separate: new accounts start monthly (15th of the following month); existing accounts follow the state annual, monthly or accelerated schedule based on prior withholding.",
+    "url": ["https://revenue.mt.gov/taxes/withholding-tax/wage-withholding-returns-and-payments"],
+    "appliesTo": ["employees"],
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "formId": "MW-3",
+    "rrule": "FREQ=YEARLY",
+    "anchor": "announced",
+    "deadline": "January 31, or the next business day if it falls on a weekend",
+    "checkedOn": "2026-12-09"
+  },
+  {
+    "id": "mt.lodging-seller-permit",
+    "title": "Register for a Montana lodging seller permit",
+    "category": "registration",
+    "authority": "Montana Department of Revenue",
+    "description": "Apply to the Montana Department of Revenue for a seller permit before operating a taxable lodging business, even though Montana has no general sales tax.",
+    "url": ["https://revenue.mt.gov/taxes/miscellaneous/lodging-facility"],
+    "appliesTo": ["all"],
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "naics": ["7211", "7212"],
+    "activities": ["lodging", "short_term_rental"],
+    "frequency": "once",
+    "checkedOn": "2026-12-09"
+  },
+  {
+    "id": "mt.lodging-sales-use-tax",
+    "title": "File and pay Montana lodging sales and use taxes",
+    "category": "payment",
+    "authority": "Montana Department of Revenue",
+    "description": "Taxable lodging rented for fewer than 30 continuous days carries a combined 8% Montana sales and use tax. File and pay by the last day of the month after each calendar quarter. Booking platforms collect and remit on their own sales; report and pay tax on qualifying bookings you sell outside those platforms.",
+    "url": ["https://revenue.mt.gov/taxes/miscellaneous/lodging-facility"],
+    "appliesTo": ["all"],
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+    "naics": ["7211", "7212"],
+    "activities": ["lodging", "short_term_rental"],
+    "checkedOn": "2026-12-09"
   }
 ]

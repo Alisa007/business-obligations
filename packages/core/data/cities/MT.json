@@ -5,108 +5,278 @@
     "items": [
       {
         "id": "billings.business-license",
-        "title": "Hold a Billings business license",
+        "title": "Obtain a Billings business license before starting",
         "category": "license",
         "authority": "City of Billings Finance Department",
-        "description": "Anyone doing business in or based in Billings must hold a city business license on or before the day the business starts, one per business type and location; home-based businesses are included.",
-        "frequency": "ongoing",
-        "url": ["https://billingsmt.gov/981/Business-Licenses"],
+        "description": "Obtain the applicable city license on or before your first day of business in Billings. Home businesses are included; the city generally licenses each business type and location separately.",
+        "url": [
+          "https://www.billingsmt.gov/981/Business-License-Information",
+          "https://www.billingsmt.gov/m/faq?cat=50"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
-        }
+          "basis": "not_stated"
+        },
+        "supersedes": ["local.business-license"],
+        "frequency": "once",
+        "obligationType": "business_license"
+      },
+      {
+        "id": "billings.occupancy-review",
+        "title": "Check whether your Billings premises need a new certificate of occupancy",
+        "category": "permit",
+        "authority": "City of Billings Building Division",
+        "description": "Confirm that the existing certificate or city approval covers the proposed use. Before occupying new or altered premises, or changing an approved use, check with the Building Division about approvals, inspections and whether a new certificate is required. Do not assume that the prior business was an approved use.",
+        "url": [
+          "https://www.billingsmt.gov/132/Certificate-of-Occupancy",
+          "https://www.billingsmt.gov/DocumentCenter/View/25946/Business-License-Brochure"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "frequency": "once",
+        "verificationLevel": "page_only",
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": false,
+            "description": "Operates from commercial premises"
+          }
+        ],
+        "supersedes": ["local.certificate-of-occupancy"],
+        "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "billings.business-license-renewal",
+        "title": "Renew your Billings business license",
+        "category": "filing",
+        "authority": "City of Billings Finance Department",
+        "description": "The city license is valid for one year from the month it is obtained. Submit the renewal at least 30 days before the expiration shown on your license, even if no notice arrives.",
+        "url": [
+          "https://www.billingsmt.gov/981/Business-License-Information",
+          "https://www.billingsmt.gov/m/faq?cat=50"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "rrule": "FREQ=YEARLY",
+        "anchor": "assigned",
+        "deadline": "At least 30 days before the license expires",
+        "obligationType": "business_license"
       }
     ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.billingsmt.gov/981/Business-Licenses"],
+    "checkedOn": "2026-12-09",
+    "sourceUrl": [
+      "https://www.billingsmt.gov/981/Business-License-Information",
+      "https://www.billingsmt.gov/m/faq?cat=50"
+    ],
     "status": "rules"
   },
   {
     "city": "Missoula",
     "status": "rules",
-    "reason": "city-license-unconfirmed",
     "items": [
       {
         "id": "missoula.local-licenses",
-        "title": "Review applicable local licenses and permits in Missoula",
+        "title": "Check and renew the applicable Missoula business license",
         "category": "license",
-        "authority": "Missoula local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://help.sosmt.gov/en/article/how-do-i-register-as-a-sole-proprietor-gpqio4/"],
+        "authority": "City of Missoula Permit and Business Licensing",
+        "description": "Missoula generally licenses businesses operating in city limits that gross more than $6,000 annually. Applying for a city permit can also trigger licensing; certain state-licensed professionals may be exempt. Use the city decision guide and confirm the category: general and itinerant licenses expire May 31, construction contractor licenses the last day of February, commercial rental licenses April 30, and liquor licenses January 31.",
+        "url": [
+          "https://www.missoula.gov/3288/Business-Licensing",
+          "https://www.ci.missoula.mt.us/m/faq?cat=123"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "basis": "unknown"
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
-        }
+          "basis": "not_stated"
+        },
+        "verificationLevel": "page_only",
+        "supersedes": ["local.business-license"],
+        "frequency": "once",
+        "obligationType": "business_license"
       }
     ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://help.sosmt.gov/en/article/how-do-i-register-as-a-sole-proprietor-gpqio4/"],
+    "checkedOn": "2026-12-09",
+    "sourceUrl": [
+      "https://www.missoula.gov/3288/Business-Licensing",
+      "https://www.ci.missoula.mt.us/m/faq?cat=123"
+    ],
     "counties": ["Missoula"]
   },
   {
     "city": "Great Falls",
     "status": "rules",
-    "reason": "city-license-unconfirmed",
     "items": [
       {
         "id": "great-falls.local-licenses",
-        "title": "Review applicable local licenses and permits in Great Falls",
+        "title": "Obtain a Great Falls commercial business license",
         "category": "license",
-        "authority": "Great Falls local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://help.sosmt.gov/en/article/how-do-i-register-as-a-sole-proprietor-gpqio4/"],
+        "authority": "Great Falls Fire Rescue",
+        "description": "If you operate from a commercial premises in Great Falls, apply through Great Falls Fire Rescue before opening. Home occupations are handled separately by city planning.",
+        "url": [
+          "https://www.greatfallsmt.gov/817/Business-License",
+          "https://www.greatfallsmt.gov/m/NewsFlash/Home/Detail/164",
+          "https://greatfallsmt.gov/625/Business-Licensing-and-Home-Occupations"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "basis": "unknown"
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
-        }
+          "basis": "not_stated"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": false,
+            "description": "Operates from commercial premises"
+          }
+        ],
+        "supersedes": ["local.business-license"],
+        "frequency": "once",
+        "obligationType": "business_license"
+      },
+      {
+        "id": "great-falls.local-licenses-renewal",
+        "title": "Renew your Great Falls commercial business license",
+        "category": "filing",
+        "authority": "Great Falls Fire Rescue",
+        "description": "Standard commercial business licenses expire December 31. Renew by mail or in person and check the city guidance for any license type with a different date.",
+        "url": [
+          "https://www.greatfallsmt.gov/817/Business-License",
+          "https://www.greatfallsmt.gov/m/NewsFlash/Home/Detail/164",
+          "https://greatfallsmt.gov/625/Business-Licensing-and-Home-Occupations"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": false,
+            "description": "Operates from commercial premises"
+          }
+        ],
+        "obligationType": "business_license"
+      },
+      {
+        "id": "great-falls.home-occupation-review",
+        "title": "Obtain a Great Falls home occupation certificate",
+        "category": "permit",
+        "authority": "City of Great Falls Planning and Community Development",
+        "description": "Before starting a home occupation in Great Falls, obtain the city planning department’s home occupation certificate and meet the zoning rules. The city’s standard commercial business license is not a prerequisite for this certificate.",
+        "url": [
+          "https://greatfallsmt.gov/625/Business-Licensing-and-Home-Occupations",
+          "https://greatfallsmt.gov/DocumentCenter/View/8695/Ordinance-3272#page=10"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Business is home-based"
+          }
+        ],
+        "supersedes": ["local.business-license", "local.home-occupation"],
+        "frequency": "once",
+        "obligationType": "home_occupation"
       }
     ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://help.sosmt.gov/en/article/how-do-i-register-as-a-sole-proprietor-gpqio4/"],
+    "checkedOn": "2026-12-09",
+    "sourceUrl": [
+      "https://www.greatfallsmt.gov/817/Business-License",
+      "https://www.greatfallsmt.gov/m/NewsFlash/Home/Detail/164",
+      "https://greatfallsmt.gov/625/Business-Licensing-and-Home-Occupations"
+    ],
     "counties": ["Cascade"]
   },
   {
     "city": "Bozeman",
     "status": "rules",
-    "reason": "city-license-unconfirmed",
     "items": [
       {
         "id": "bozeman.local-licenses",
-        "title": "Review applicable local licenses and permits in Bozeman",
+        "title": "Obtain the applicable Bozeman business license",
         "category": "license",
-        "authority": "Bozeman local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://help.sosmt.gov/en/article/how-do-i-register-as-a-sole-proprietor-gpqio4/"],
+        "authority": "City of Bozeman Planning Division",
+        "description": "Bozeman generally requires a city business license for commercial and home-based businesses operating in city limits. Choose the appropriate city application and check the exemptions in Chapter 12. State registration does not replace city licensing.",
+        "url": [
+          "https://www.bozemanmt.gov/services/licensing-and-permits",
+          "https://www.bozemanmt.gov/departments/administration/neighborhood-services-parking/code-compliance",
+          "https://www.bozemanmt.gov/departments/community-development/business-licenses/business-license-renewal",
+          "https://library.municode.com/mt/bozeman/codes/code_of_ordinances?nodeId=PTIICOOR_CH12BULI_ART2GEBULI"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "basis": "unknown"
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
-        }
+          "basis": "not_stated"
+        },
+        "supersedes": ["local.business-license"],
+        "frequency": "once",
+        "obligationType": "business_license"
+      },
+      {
+        "id": "bozeman.local-licenses-renewal",
+        "title": "Renew your Bozeman business license",
+        "category": "filing",
+        "authority": "City of Bozeman Planning Division",
+        "description": "Renew your Bozeman business license annually. Use your renewal notice for the applicable expiration and online renewal details.",
+        "url": [
+          "https://www.bozemanmt.gov/services/licensing-and-permits",
+          "https://www.bozemanmt.gov/departments/administration/neighborhood-services-parking/code-compliance",
+          "https://www.bozemanmt.gov/departments/community-development/business-licenses/business-license-renewal",
+          "https://library.municode.com/mt/bozeman/codes/code_of_ordinances?nodeId=PTIICOOR_CH12BULI_ART2GEBULI"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "rrule": "FREQ=YEARLY",
+        "anchor": "assigned",
+        "obligationType": "business_license"
       }
     ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://help.sosmt.gov/en/article/how-do-i-register-as-a-sole-proprietor-gpqio4/"],
+    "checkedOn": "2026-12-09",
+    "sourceUrl": [
+      "https://www.bozemanmt.gov/services/licensing-and-permits",
+      "https://www.bozemanmt.gov/departments/administration/neighborhood-services-parking/code-compliance",
+      "https://www.bozemanmt.gov/departments/community-development/business-licenses/business-license-renewal",
+      "https://library.municode.com/mt/bozeman/codes/code_of_ordinances?nodeId=PTIICOOR_CH12BULI_ART2GEBULI"
+    ],
     "counties": ["Gallatin"]
   }
 ]
