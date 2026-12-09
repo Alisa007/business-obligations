@@ -55,5 +55,95 @@
       "basis": "not_stated",
       "note": "The Civil Rights Department can seek a court order against an employer that has not trained its staff; summaries give no dollar penalty."
     }
+  },
+  {
+    "id": "ca.salary-history-and-wage-records",
+    "title": "Follow California salary-history and wage-record rules",
+    "category": "recordkeeping",
+    "authority": "California Labor Commissioner",
+    "description": "Do not ask applicants for pay history or use it in deciding whether to offer employment or what to pay, subject to the rules for unsolicited disclosures and public records. Keep each employee’s job title and wage-rate history during employment and for three years after it ends. These duties are separate from the 15-employee job-posting threshold.",
+    "url": ["https://www.dir.ca.gov/dlse/California_Equal_Pay_Act.htm"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "ongoing"
+  },
+  {
+    "id": "ca.cal-warn-event-notice",
+    "title": "Check California WARN notice before layoffs, closure or relocation",
+    "category": "filing",
+    "authority": "California Employment Development Department",
+    "description": "Check whether the establishment employed at least 75 people now or in the preceding 12 months and is planning a covered termination, a relocation of at least 100 miles, or a layoff of at least 50 covered employees in 30 days. With limited exceptions, send written notice at least 60 days in advance to affected employees, EDD, the local workforce board, and the relevant city and county officials. Check service eligibility, any representative notice, and the 2026 workforce-support and CalFresh notice disclosures.",
+    "url": ["https://edd.ca.gov/warn", "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN/"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "verificationLevel": "page_only",
+    "frequency": "per_event",
+    "appliesWhenAny": [
+      {
+        "field": "employeeCount",
+        "op": ">=",
+        "value": 75
+      },
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["mass-layoff", "plant-closure", "business-relocation", "cal-warn"]
+      }
+    ]
+  },
+  {
+    "id": "ca.written-commission-agreement",
+    "title": "Check California written commission agreements",
+    "category": "recordkeeping",
+    "authority": "California Labor Commissioner",
+    "description": "When a covered employee is paid commissions for services rendered in California, put the agreement in writing and specify how commissions are calculated and paid. Give the employee a signed copy and obtain a signed receipt. Check the statutory difference between commissions and excluded short-term bonuses or other incentive pay.",
+    "url": [
+      "https://www.leginfo.ca.gov/pub/11-12/bill/asm/ab_2651-2700/ab_2675_bill_20120930_chaptered.pdf",
+      "https://dir.ca.gov/dlse/DLSEManual/dlse_enfcmanual.pdf"
+    ],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "verificationLevel": "page_only",
+    "frequency": "per_event",
+    "activities": ["commission-pay", "commissioned-sales", "sales-commissions"]
+  },
+  {
+    "id": "ca.stay-or-pay-worker-contract",
+    "title": "Review California stay-or-pay terms for 2027 worker contracts",
+    "category": "recordkeeping",
+    "authority": "California Labor Commissioner",
+    "description": "California’s revised stay-or-pay restrictions apply to covered contracts made on or after January 1, 2027. Review terms that charge a worker a fee or start or resume debt collection or end forbearance when a work relationship ends. Check the exact statutory exceptions and conditions before using any reimbursement, education or retention provision. Earlier contracts may be subject to other laws; this is not a statement that their terms are enforceable.",
+    "url": [
+      "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1697",
+      "https://sjud.senate.ca.gov/system/files/2026-06/ab-1697-kalra-sjud-analysis.pdf"
+    ],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "verificationLevel": "page_only",
+    "frequency": "per_event"
   }
 ]

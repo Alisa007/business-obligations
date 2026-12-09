@@ -384,11 +384,10 @@ export const stateRules: Rule[] = [
           authority: "California Franchise Tax Board",
           description: isCorpLike(p)
             ? "Minimum $800 franchise tax; S corporations pay the greater of $800 or 1.5% of net income."
-            : "Annual $800 minimum tax for LLCs (Form 3522), plus Form 568 / 100 / 100S return.",
+            : "Annual $800 minimum tax for LLCs (Form 3522).",
           rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=3",
           anchor: "fiscal_year_start",
-          deadline:
-            "15th day of the 4th month of the tax year (estimated); return due 15th day of 3rd/4th month after year end",
+          deadline: "15th day of the 4th month of the tax year (estimated)",
           cost: { basis: "flat", amount: 800, currency: "USD" },
           reason: "Entity is doing business in California",
           url: [
@@ -641,6 +640,7 @@ export const extraStateRules: Rule[] = [
       "State employer mandates that depend on headcount: retirement plan registration, E-Verify and harassment training (see data/employers/)",
     inputs: [
       "employeeCount",
+      "activities",
       "multistate",
       "businessAgeYears",
       "hasAutomatedPayrollSystem",
@@ -696,6 +696,35 @@ export const extraStateRules: Rule[] = [
           reason: `${x.employeeCount} employees in ${x.state}, at or above the state's ${info(x.state).paidSickLeave!.minEmployees}-employee threshold`,
           url: info(x.state).links.laborPosters,
         })),
+  },
+  {
+    id: "state.ca-llc-return",
+    description: "California Form 568, separate from annual LLC tax and estimated fee",
+    inputs: ["entityType", "llcTaxClassification", "state", "formationState", "multistate", "isFormed"],
+    when: (p) =>
+      p.isFormed &&
+      isLlcSubtype(p) &&
+      (p.taxTreatment === "sole_prop" || p.taxTreatment === "partnership") &&
+      (p.formationState === "CA" || operating(p).some((x) => x.state === "CA")),
+    items: () => ({
+      title: "Check the California LLC return (Form 568)",
+      category: "filing",
+      jurisdiction: "state",
+      state: "CA",
+      authority: "California Franchise Tax Board",
+      kind: "prompt",
+      verificationLevel: "page_only",
+      description:
+        "An LLC classified as a partnership generally files Form 568 by the 15th day of the third month after its tax year ends. A disregarded single-member LLC generally files by the 15th day of the third month if its owner is a pass-through entity, or the fourth month for other owners, measured after the owner’s tax year ends. A weekend or holiday moves the deadline to the next business day. The return is separate from Form 3522 annual tax and any Form 3536 estimated fee.",
+      rrule: "FREQ=YEARLY",
+      anchor: "assigned",
+      deadline: "Original due date depends on tax classification and the tax year-end",
+      reason: "LLC registered or doing business in California",
+      url: [
+        "https://www.ftb.ca.gov/forms/2025/2025-568-booklet.html",
+        "https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html",
+      ],
+    }),
   },
   {
     id: "state.labor-posters",
