@@ -464,6 +464,9 @@ export const stateRules: Rule[] = [
       salesStates(p).flatMap(({ x, reason }): ItemDraft[] => {
         const s = info(x.state);
         const agency = s.salesTax.agency ?? s.revenue;
+        if (x.state === "LA") {
+          return louisianaSalesTax(x, reason, s);
+        }
         if (!s.salesTax.statewide) {
           return [
             {
@@ -579,6 +582,75 @@ export const stateRules: Rule[] = [
   },
 ];
 
+function louisianaSalesTax(x: Presence, reason: string, s: ReturnType<typeof info>): ItemDraft[] {
+  const remote = !physical(x);
+  const links = remote
+    ? [
+        "https://remotesellers.louisiana.gov/",
+        "https://legis.la.gov/Legis/Law.aspx?d=101815&p=y",
+        "https://www.legis.la.gov/legis/Law.aspx?d=1186690",
+      ]
+    : [
+        "https://revenue.louisiana.gov/businesses/general-sales-and-use-taxes/general-sales-use-tax/",
+        "https://parishe-file.revenue.louisiana.gov/default_1.aspx",
+      ];
+  const agency = remote ? "Louisiana Sales and Use Tax Commission for Remote Sellers" : s.revenue.name;
+  return [
+    {
+      title: remote
+        ? "Register with the Louisiana Remote Sellers Commission"
+        : "Louisiana sales tax account (LaTAP) (Louisiana)",
+      category: "permit",
+      jurisdiction: "state",
+      state: "LA",
+      authority: agency,
+      description: remote
+        ? "An out-of-state seller without physical Louisiana presence generally registers with the Commission after gross delivered Louisiana sales exceed $100,000 in the current or prior calendar year. Do not apply the old 200-transaction test. A marketplace facilitator handles collection on qualifying facilitated sales; review your own sales separately."
+        : "Register for Louisiana state sales and use tax through LaTAP before making taxable sales. Confirm separate registration with any applicable parish collector. Digital products and specified software access or information services may also be taxable.",
+      frequency: "once",
+      ...(remote ? {} : feeCost({ feeDetail: s.salesTax.permitFee })),
+      reason,
+      url: links,
+    },
+    {
+      title: remote
+        ? "File combined Louisiana remote sales and use tax returns"
+        : "File sales tax returns and remit tax (Louisiana)",
+      category: "payment",
+      jurisdiction: "state",
+      state: "LA",
+      authority: agency,
+      description: remote
+        ? "Use the Commission's combined state and local return for your qualifying direct remote sales, following your assigned filing period and the Commission calendar. Apply the rates and bases for the destination. Do not file a separate parish return for those remote sales."
+        : "The state sales tax rate is 5% for current periods through December 31, 2029, plus applicable local rates. File and pay electronically by the 20th of the month after your assigned monthly or quarterly period; check the department calendar for nonbusiness days. Confirm applicable parish reporting before filing.",
+      frequency: "ongoing",
+      deadline: remote
+        ? "Follow the Commission's assigned filing period and calendar"
+        : "20th of the following month after the assigned monthly or quarterly period",
+      ...penaltyOf(s.salesTax),
+      cost: FREE("There is no fee to file; the tax is the amount the return reports."),
+      reason,
+      url: links,
+    },
+    ...(remote
+      ? []
+      : [
+          {
+            title: "Register with applicable Louisiana parish sales tax collectors",
+            category: "registration" as const,
+            jurisdiction: "county" as const,
+            state: "LA",
+            authority: "Applicable Louisiana parish sales tax collector",
+            description:
+              "A Louisiana physical seller confirms registration and filing with the applicable local parish collector. Parish E-File can submit covered state and local returns after registration; use the parish's assigned schedule.",
+            frequency: "once" as const,
+            reason,
+            url: ["https://parishe-file.revenue.louisiana.gov/default_1.aspx"],
+          },
+        ]),
+  ];
+}
+
 /** Presence entries that must register to collect sales tax, with the reason. */
 export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }[] {
   const out: { x: Presence; reason: string }[] = [];
@@ -593,7 +665,10 @@ export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }
     const sales = x.salesUsd ?? 0;
     if (physical(x) && p.sellsTaxableGoods) {
       out.push({ x, reason: `Physical presence in ${x.state} and the business sells taxable goods` });
-    } else if (threshold !== null && sales >= threshold) {
+    } else if (
+      threshold !== null &&
+      (x.state === "LA" ? !physical(x) && sales > threshold : sales >= threshold)
+    ) {
       out.push({
         x,
         reason: `Sales of ${sales} into ${x.state} meet its economic nexus threshold of ${threshold}`,
@@ -617,6 +692,8 @@ export const extraStateRules: Rule[] = [
       "activities",
       "usesTradeName",
       "businessPropertyValueUsd",
+      "largestContractorPaymentUsd",
+      "industry",
     ],
     when: (p) => operating(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
     items: (p) =>
@@ -625,6 +702,16 @@ export const extraStateRules: Rule[] = [
           (DUTY_ITEMS[x.state] ?? []).filter((it) => {
             // A remote employee does not mean the business offers accommodations in Montana.
             if (it.id.startsWith("mt.lodging-") || it.id === "mt.public-accommodation-license") {
+              return x.home || x.hasProperty;
+            }
+            if (
+              it.id === "mt.unclaimed-property-report" ||
+              it.id === "mt.unclaimed-property-life-insurance"
+            ) {
+              const lifeInsurer = p.naics?.startsWith("524113") || p.activities?.includes("life_insurance");
+              return (it.id === "mt.unclaimed-property-life-insurance") === Boolean(lifeInsurer);
+            }
+            if (it.id === "mt.contractor-wc-check") {
               return x.home || x.hasProperty;
             }
             // A home-state trade name and a profile-wide equipment value are not state-by-state facts.
