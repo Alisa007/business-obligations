@@ -62,7 +62,7 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
   const level = it.verificationLevel ?? "requirement";
   const confirmed = level === "requirement";
   return {
-    ...(confirmed ? {} : { kind: "prompt" as const, verificationLevel: level }),
+    ...(!confirmed || it.kind === "prompt" ? { kind: "prompt" as const, verificationLevel: level } : {}),
     ...(it.obligationType ? { obligationType: it.obligationType } : {}),
     ...(it.classification ? { classification: it.classification } : {}),
     ...(it.issuerLevel ? { issuerLevel: it.issuerLevel } : {}),
@@ -173,7 +173,13 @@ export const localRules: Rule[] = [
     id: "local.business-license",
     description: "General local business license for the state's licensing regime",
     inputs: ["state", "city", "county", "zip"],
-    when: () => true,
+    when: (p) =>
+      !applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some(
+        (it) =>
+          it.supersedes?.includes("local.business-license") &&
+          it.kind !== "prompt" &&
+          (it.verificationLevel ?? "requirement") === "requirement",
+      ),
     items: (p) => {
       const s = stateInfo(p.state);
       return {
