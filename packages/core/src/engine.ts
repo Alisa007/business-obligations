@@ -12,6 +12,11 @@ import { isState } from "./states";
 import { federalRules } from "./rules/federal";
 import { extraStateRules, stateRules } from "./rules/state";
 import { dissolutionRules } from "./rules/dissolution";
+import {
+  adjustCaliforniaChildCareLocalItem,
+  laCountyFairChanceRule,
+  laCountyFairWorkweekRule,
+} from "./rules/california-local-audit";
 import { addDays, isIsoDate, todayIso } from "./iso";
 import { validateProfile, type ProfileIssue } from "./validate";
 import { localRules, premisesRules } from "./rules/local";
@@ -42,6 +47,7 @@ export const RULE_PACKS: Record<Country, Rule[]> = {
     localRules,
     premisesRules,
     dissolutionRules,
+    [laCountyFairChanceRule, laCountyFairWorkweekRule],
   ].flat(),
 };
 
@@ -387,7 +393,11 @@ export function evaluate(input: BusinessProfile, options: EvaluateOptions = {}):
       const built = rule.items(profile);
       const drafts: ItemDraft[] = Array.isArray(built) ? built : [built];
       for (const { key, ...draft } of drafts) {
-        const d = settle(draft);
+        const applicableDraft = adjustCaliforniaChildCareLocalItem(profile, rule.id, draft);
+        if (!applicableDraft) {
+          continue;
+        }
+        const d = settle(applicableDraft);
         let id = [rule.id, d.state, key].filter(Boolean).join(":");
         const n = seen.get(id) ?? 0;
         seen.set(id, n + 1);
