@@ -6,6 +6,7 @@ import { findCity, findCounty, stateInfo, type CityLookup, type CountyLookup } f
 import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
 import { isCorpLike, isUnincorporated } from "../entity";
+import { californiaIndependentFoodOffice, californiaHomeFood } from "./california-permits";
 
 /**
  * The seed items that apply to this business: one of the item's `appliesTo` tags matches the profile, and every
@@ -32,7 +33,11 @@ export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] 
           throw new Error(`Invalid appliesWhenAny on ${it.id}: ${issue}`);
         }
       }
-      return true;
+      // The county seed doesn't govern the three independent city health jurisdictions or home-food programs.
+      return (
+        it.id !== "los-angeles-ca.food-establishment-permit" ||
+        (!californiaIndependentFoodOffice(p) && !californiaHomeFood(p))
+      );
     })
     .filter(
       (it) =>
@@ -242,6 +247,34 @@ export const localRules: Rule[] = [
     when: (p) => !p.homeBased && p.industry !== "transportation",
     items: (p) => {
       const url = stateInfo(p.state).local.url;
+      if (p.state === "CA") {
+        const city = findCity(p.state, p.city, p.county);
+        if (
+          city?.items.some(
+            (it) => it.obligationType === "certificate_of_occupancy" && applicable([it], p).length > 0,
+          )
+        ) {
+          return [];
+        }
+        const sandiego = city?.city === "San Diego";
+        return {
+          title: "Check whether your premises need a new certificate of occupancy",
+          authority: "Local building department",
+          description: sandiego
+            ? "San Diego issues new certificates for projects such as new nonresidential buildings and changes in occupancy classification. It does not issue a new certificate solely for a change of tenant or owner, or remodeling that leaves occupancy and occupant load unchanged. Ask for the existing certificate when appropriate."
+            : "Confirm that the premises are already approved for your intended use. A new certificate may be required for new construction or a change in use or occupancy classification; a new tenant alone does not necessarily need a new certificate.",
+          category: "permit",
+          state: p.state,
+          jurisdiction: "city",
+          frequency: "once",
+          kind: "prompt",
+          verificationLevel: "page_only",
+          url: sandiego
+            ? ["https://www.sandiego.gov/development-services/forms-publications/information-bulletin/585"]
+            : url,
+          reason: "Business operates from commercial premises",
+        };
+      }
       return {
         title: `Obtain certificate of occupancy for premises in ${p.city}`,
         category: "permit",
@@ -291,6 +324,26 @@ export const premisesRules: Rule[] = [
     when: (p) => p.hasSignage === true,
     items: (p) => {
       const url = stateInfo(p.state).local.url;
+      if (p.state === "CA") {
+        const city = findCity(p.state, p.city, p.county);
+        if (city?.items.some((it) => it.obligationType === "sign_permit" && applicable([it], p).length > 0)) {
+          return [];
+        }
+        return {
+          title: "Check whether exterior signage needs a permit",
+          authority: "Local planning or building department",
+          description:
+            "Check local sign rules before installation or alteration. Permit requirements depend on the sign type, size, lighting and location; some signs or changes are exempt. Zoning and design standards may still apply.",
+          category: "permit",
+          state: p.state,
+          jurisdiction: "city",
+          frequency: "once",
+          kind: "prompt",
+          verificationLevel: "page_only",
+          url,
+          reason: "Business displays exterior signage",
+        };
+      }
       return {
         title: "Obtain a sign permit before installing exterior signage",
         category: "permit",

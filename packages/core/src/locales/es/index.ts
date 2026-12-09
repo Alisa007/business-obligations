@@ -11,6 +11,7 @@ import places from "./strings/places.json";
 import reasons from "./strings/reasons.json";
 import rulesExtra from "./strings/rules-extra.json";
 import stateTaxes from "./strings/state-taxes.json";
+import californiaPermitAudit from "./strings/california-permit-audit.json";
 import terms from "./strings/terms.json";
 import titles from "./strings/titles.json";
 import { rulePatterns } from "./patterns-rules";
@@ -39,6 +40,7 @@ export const es: Catalog = {
     sole_prop: "empresa individual",
     ...notes,
     ...deadlines,
+    ...californiaPermitAudit,
     ...titles,
     ...reasons,
     ...descriptions,

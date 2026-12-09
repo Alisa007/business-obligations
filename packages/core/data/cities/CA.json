@@ -1838,12 +1838,15 @@
     "items": [
       {
         "id": "inglewood.business-tax-certificate",
-        "title": "Obtain an Inglewood business tax certificate",
+        "title": "Obtain and renew an Inglewood business tax certificate",
         "category": "license",
         "authority": "City of Inglewood Finance Department",
-        "description": "Inglewood requires a Business Tax Certificate for all persons conducting business in the city.",
-        "frequency": "once",
-        "url": ["https://www.cityofinglewood.org/371/Business-Licenses"],
+        "description": "Renew the business tax certificate annually. Standard annual flat-rate tax is due January 1; the related renewal statement is due by January 31. For tax computed on gross receipts, the statement is due the last day of February. Check your classification and exceptions. This is separate from the November 1 renewal for regulated businesses.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.cityofinglewood.org/417/Obtain-a-Business-Tax-Certificate",
+          "https://ecode360.com/43778781"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -1853,18 +1856,18 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "inglewood.business-license",
-        "title": "Renew an Inglewood business license when applicable",
+        "title": "Check whether an Inglewood regulatory business license applies",
         "category": "license",
         "authority": "City of Inglewood Finance Department",
-        "description": "Businesses requiring a regulatory Inglewood business license must submit renewal applications and fees annually by November 1.",
-        "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=1",
+        "description": "Only businesses in regulated categories need this separate license. If the city confirms your business needs one, file the renewal and fee by November 1 each year.",
         "url": ["https://www.cityofinglewood.org/371/Business-Licenses"],
         "appliesTo": ["all"],
-        "checkedOn": "2026-10-19",
+        "checkedOn": "2026-12-09",
         "feeDetail": {
           "basis": "varies",
           "note": "The city's page does not publish fee amounts: application fees vary by business category; a $15 move fee applies to a change of location."
@@ -1873,7 +1876,9 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "frequency": "ongoing",
+        "verificationLevel": "page_only"
       },
       {
         "id": "inglewood.building-permit",
@@ -2717,12 +2722,14 @@
     "items": [
       {
         "id": "ontario.business-license",
-        "title": "Obtain an Ontario business license",
+        "title": "Obtain and renew an Ontario business license",
         "category": "license",
         "authority": "City of Ontario Business License Division",
-        "description": "Ontario requires businesses to apply for and receive a city business license before operating; retail and wholesale businesses must provide an Ontario seller's permit.",
-        "frequency": "once",
-        "url": ["https://www.ontarioca.gov/government/financial-services/business-license/getting-started"],
+        "description": "Obtain the city license before operating. The city renews licenses annually based on the date the business started in Ontario. For retail or wholesale, the city asks for a California seller's permit from CDTFA listing the Ontario business address, not a second city-issued seller's permit.",
+        "url": [
+          "https://www.ontarioca.gov/government/financial-services/business-license/getting-started",
+          "https://cdtfa.ca.gov/taxes-and-fees/faqseller.htm"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -2732,7 +2739,9 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09",
+        "frequency": "ongoing"
       },
       {
         "id": "ontario.home-occupation-permit",
@@ -2758,10 +2767,10 @@
       },
       {
         "id": "ontario.certificate-of-occupancy",
-        "title": "Obtain an Ontario certificate of occupancy when required",
+        "title": "Check whether Ontario needs a new certificate of occupancy",
         "category": "permit",
         "authority": "City of Ontario Building Department",
-        "description": "Ontario defines a certificate of occupancy as the Building Department document allowing a building to be occupied for the intended use stated in the building permit.",
+        "description": "Check with the Ontario Building Department whether the current certificate covers the premises and intended use, or whether a new certificate is required for the work or change of use. The city business license is separate.",
         "frequency": "once",
         "url": [
           "https://www.ontarioca.gov/government/community-development/building/general-requirements/building-permit-faqs"
@@ -2775,7 +2784,9 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "certificate_of_occupancy"
+        "obligationType": "certificate_of_occupancy",
+        "verificationLevel": "page_only",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "ontario.building-permit",
@@ -3215,9 +3226,13 @@
         "title": "Renew Roseville business license",
         "category": "license",
         "authority": "City of Roseville Finance Department",
-        "description": "The license is good for the calendar year in which it is issued and is renewed in January, with fees due by the date shown; late payments carry a penalty of 10% per month, capped at 60%.",
-        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=1",
-        "url": ["https://www.roseville.ca.gov/departments/finance/licensing/business.php"],
+        "description": "The annual business license tax is generally due January 1 under the municipal code. The city advises paying by January 31 to avoid penalties. The previous license expires December 31.",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
+        "url": [
+          "https://ecode360.com/42757272",
+          "https://roseville.hdlgov.com/Renew/Renew1/BusinessLicense",
+          "https://www.roseville.ca.gov/departments/finance/licensing/business.php"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -3225,12 +3240,12 @@
           "max": 250,
           "note": "depends on business type and size, per year"
         },
-        "checkedOn": "2026-10-19",
+        "checkedOn": "2026-12-09",
         "penalty": {
           "basis": "percent",
           "rate": 60,
-          "percentPerMonth": 10,
-          "note": "10% per month, capped at 60%."
+          "percentPerMonth": 20,
+          "note": "The municipal code lists 20% per month, capped at 60%."
         },
         "obligationType": "business_license"
       },
@@ -3457,7 +3472,7 @@
         "title": "Check the San Diego sign permit rules",
         "category": "permit",
         "authority": "City of San Diego",
-        "description": "San Diego's website has a page about sign permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Confirm whether San Diego requires a sign permit before installation or alteration. Certain unlit accessory warning signs of no more than 12 square feet that do not project over the public right-of-way are exempt. Replacing sign copy without changes to structure or wiring is also exempt under the city's rules.",
         "frequency": "per_event",
         "url": ["https://www.sandiego.gov/development-services/permits/sign-permit"],
         "appliesTo": ["all"],
@@ -3467,7 +3482,7 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "obligationType": "sign_permit",
         "appliesWhen": [
           {
@@ -4932,9 +4947,12 @@
         "title": "Renew Ventura business license",
         "category": "license",
         "authority": "City of Ventura Business Tax Office",
-        "description": "Business licenses expire June 30 each year and renewals must be postmarked by July 31 to avoid penalties.",
-        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=31",
-        "url": ["https://www.cityofventura.ca.gov/1554/Renew-Your-Business-License"],
+        "description": "The prior certificate expires June 30. The annual renewal payment is due July 1 under Municipal Code section 4.155.270 and is delinquent if not paid before August 1.",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
+        "url": [
+          "https://sanbuenaventura.municipal.codes/SBMC/4.155.270",
+          "https://www.cityofventura.ca.gov/1554/Renew-Your-Business-License"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -4945,7 +4963,8 @@
           "amount": 100,
           "note": "$25 at 30 days past due, $50 at 60 days and $100 at 90 days, plus a $10 late fee per occurrence (FY 2026-27 schedule)."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09"
       }
     ],
     "sourceUrl": ["https://www.cityofventura.ca.gov/1554/Renew-Your-Business-License"],
