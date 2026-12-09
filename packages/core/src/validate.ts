@@ -27,7 +27,15 @@ const ENUMS: Record<string, readonly string[]> = {
 };
 
 type Kind =
-  "string" | "stringArray" | "boolean" | "number" | "integer" | "date" | "enum" | "multistate" | "vehicles";
+  | "string"
+  | "stringArray"
+  | "boolean"
+  | "number"
+  | "integer"
+  | "date"
+  | "enum"
+  | "multistate"
+  | "vehicles";
 
 const FIELDS: Record<string, Kind> = {
   country: "string",
@@ -35,6 +43,9 @@ const FIELDS: Record<string, Kind> = {
   zip: "string",
   city: "string",
   county: "string",
+  inUnincorporatedArea: "boolean",
+  placerTotCollectedPriorFiscalYearUsd: "number",
+  californiaFictitiousNameFiledOn: "date",
   state: "string",
   formationState: "string",
   multistate: "multistate",

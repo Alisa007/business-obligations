@@ -66,6 +66,12 @@ export interface BusinessProfile {
   city?: string;
   /** County of the principal place of business (names the county clerk / health department). Required except for the `"federal"` scope. */
   county?: string;
+  /** The business address is outside incorporated municipal limits. Use an address-level determination, not a ZIP/postal city. */
+  inUnincorporatedArea?: boolean;
+  /** Placer County transient occupancy tax collected in the prior fiscal year, not gross lodging revenue. */
+  placerTotCollectedPriorFiscalYearUsd?: number;
+  /** ISO date of the most recent open California fictitious business name statement filing. */
+  californiaFictitiousNameFiledOn?: string;
   /** Two-letter code. Optional when `zip` is given (derived from it); required without a ZIP. */
   state?: string;
   /** State of formation if different from the operating state (e.g. a Delaware LLC operating in TX). */
@@ -219,7 +225,13 @@ export type Frequency = (typeof FREQUENCIES)[number];
 
 /** The frequencies a recurrence rule expresses. */
 export type RecurringFrequency =
-  "annual" | "biennial" | "every_three_years" | "every_five_years" | "semiannual" | "quarterly" | "monthly";
+  | "annual"
+  | "biennial"
+  | "every_three_years"
+  | "every_five_years"
+  | "semiannual"
+  | "quarterly"
+  | "monthly";
 
 export interface ComplianceItem {
   id: string;

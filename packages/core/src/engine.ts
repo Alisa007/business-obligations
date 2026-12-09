@@ -143,6 +143,12 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
       '`profession` is required for pllc, pc, llp and the "professional_services" industry (use "other" if unlisted)',
     );
   }
+  if (
+    input.californiaFictitiousNameFiledOn !== undefined &&
+    !isIsoDate(input.californiaFictitiousNameFiledOn)
+  ) {
+    throw new InvalidProfileError("`californiaFictitiousNameFiledOn` must be YYYY-MM-DD");
+  }
   if (input.dissolutionDate !== undefined && !isIsoDate(input.dissolutionDate)) {
     throw new InvalidProfileError("`dissolutionDate` must be YYYY-MM-DD");
   }
@@ -175,6 +181,7 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
   nonNeg("businessPropertyValueUsd", input.businessPropertyValueUsd);
   nonNeg("quarterlyPayrollUsd", input.quarterlyPayrollUsd);
   nonNeg("businessAgeYears", input.businessAgeYears);
+  nonNeg("placerTotCollectedPriorFiscalYearUsd", input.placerTotCollectedPriorFiscalYearUsd);
   nonNeg("annualRevenue", input.annualRevenue);
   nonNeg("annualNetIncome", input.annualNetIncome);
   nonNeg("largestContractorPaymentUsd", input.largestContractorPaymentUsd);

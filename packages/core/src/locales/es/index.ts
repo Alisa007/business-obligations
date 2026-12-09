@@ -8,6 +8,7 @@ import localDescriptions from "./strings/local-descriptions.json";
 import local from "./strings/local.json";
 import notes from "./strings/notes.json";
 import places from "./strings/places.json";
+import californiaLocalAudit from "./strings/california-local-audit.json";
 import reasons from "./strings/reasons.json";
 import rulesExtra from "./strings/rules-extra.json";
 import stateTaxes from "./strings/state-taxes.json";
@@ -35,6 +36,7 @@ export const es: Catalog = {
     [ENGLISH_DISCLAIMER]: labels.disclaimer!,
     ...stateNames,
     ...places,
+    ...californiaLocalAudit,
     ...stateTaxes,
     sole_prop: "empresa individual",
     ...notes,
