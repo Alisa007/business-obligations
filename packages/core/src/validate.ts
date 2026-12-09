@@ -27,15 +27,7 @@ const ENUMS: Record<string, readonly string[]> = {
 };
 
 type Kind =
-  | "string"
-  | "stringArray"
-  | "boolean"
-  | "number"
-  | "integer"
-  | "date"
-  | "enum"
-  | "multistate"
-  | "vehicles";
+  "string" | "stringArray" | "boolean" | "number" | "integer" | "date" | "enum" | "multistate" | "vehicles";
 
 const FIELDS: Record<string, Kind> = {
   country: "string",

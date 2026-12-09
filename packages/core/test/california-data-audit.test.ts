@@ -27,14 +27,15 @@ describe("California data audit", () => {
 
   it("explains the SB 122 first-taxable-year window without assuming qualification or repeating the reduced amount", () => {
     for (const year of [2027, 2028, 2029]) {
-      const tax = items({ ...ca, firstTaxYearStartDate: `${year}-01-01` }, `${year}-01-02`).find(
-        (item) => item.ruleId === "state.ca-franchise-tax",
-      );
+      const tax = items(
+        { ...ca, firstTaxYearStartDate: `${String(year)}-01-01` },
+        `${String(year)}-01-02`,
+      ).find((item) => item.ruleId === "state.ca-franchise-tax");
       expect(tax?.cost.note).toContain("$400 if the new entity qualifies");
       expect(tax?.cost.note).toContain("then $800");
     }
     for (const year of [2026, 2030]) {
-      const tax = items({ ...ca, firstTaxYearStartDate: `${year}-01-01` }).find(
+      const tax = items({ ...ca, firstTaxYearStartDate: `${String(year)}-01-01` }).find(
         (item) => item.ruleId === "state.ca-franchise-tax",
       );
       expect(tax?.cost.note).toContain("outside the SB 122");

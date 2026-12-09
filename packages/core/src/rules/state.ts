@@ -626,7 +626,7 @@ export const stateRules: Rule[] = [
                 "A seller with only California sales covered by a registered marketplace facilitator generally does not register or file for those sales. Direct sales and other taxable activities may require a seller's permit or use-tax registration. Existing account holders should confirm filing or closure with CDTFA.",
               frequency: "once",
               reason,
-              url: [CA_MARKETPLACE, ...(s.links.salesTax ?? agency.url)],
+              url: [CA_MARKETPLACE, ...s.links.salesTax],
             },
           ];
         }
@@ -765,7 +765,9 @@ export const stateRules: Rule[] = [
 export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }[] {
   const out: { x: Presence; reason: string }[] = [];
   for (const x of p.presence) {
-    if (x.state === "CA" && p.californiaMarketplaceOnly === true) continue;
+    if (x.state === "CA" && p.californiaMarketplaceOnly === true) {
+      continue;
+    }
     if (x.home) {
       if (p.sellsTaxableGoods || p.industry === "retail" || p.industry === "restaurant") {
         out.push({ x, reason: "Business sells taxable goods" });
