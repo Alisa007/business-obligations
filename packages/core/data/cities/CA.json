@@ -25202,11 +25202,42 @@
   {
     "city": "Martinez",
     "counties": ["Contra Costa"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "martinez.business-license",
+        "title": "Obtain and renew a Martinez business license",
+        "authority": "City of Martinez Finance Division",
+        "category": "license",
+        "description": "Obtain the city business license and pay applicable business license tax before operating in Martinez, including for most home businesses and contractors. Standard licenses expire December 31. Annual license tax is generally due January 1; check whether a different period or exemption applies.",
+        "url": [
+          "https://www.cityofmartinez.org/home/showdocument?id=5406",
+          "https://martinez.hdlgov.com/Home/Home",
+          "https://martinez.hdlgov.com/Apply/GettingStarted/BusinessLicense",
+          "https://ecode360.com/47052645"
+        ],
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "varies",
+          "note": "The city calculates the business license tax based on business type and employee count."
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 10,
+          "note": "The city adds 10% at the end of each late month, up to 25% of tax due."
+        },
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
+        "deadlineNote": "Standard annual license tax; license expires December 31"
+      }
+    ],
+    "sourceUrl": [
+      "https://www.cityofmartinez.org/departments/finance",
+      "https://martinez.hdlgov.com/Home/Home"
+    ],
+    "checkedOn": "2026-12-09",
+    "status": "rules",
+    "note": "The city requires a business license for businesses operating in Martinez, with applicable exemptions."
   },
   {
     "city": "Marysville",
@@ -26068,20 +26099,29 @@
     "items": [
       {
         "id": "piedmont.business-license",
-        "title": "Obtain a Piedmont business license or tax certificate",
+        "title": "Obtain and renew a Piedmont business license",
+        "authority": "City of Piedmont Finance Department",
         "category": "license",
-        "authority": "City of Piedmont",
-        "description": "Piedmont's own website has a page for its business license or business tax. Confirm whether your activity needs one, and the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.ci.piedmont.ca.us/cms/one.aspx?pageId=19962785"],
+        "description": "Piedmont generally requires a city business license and annual tax for businesses operating in the city, including home businesses and rentals. Most businesses renew the day before the license issue anniversary; rental property tax is due March 1. Working from home solely as a W-2 employee does not require a business license. Check the renewal date and tier on your account.",
+        "url": [
+          "https://ci.piedmont.ca.us/services/permits/business/renew-business-license",
+          "https://ci.piedmont.ca.us/cms/One.aspx?pageId=20799085&portalId=13659823"
+        ],
         "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
         "feeDetail": {
-          "basis": "unknown"
+          "basis": "varies",
+          "note": "Tax depends on gross receipts and the applicable schedule."
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "percent",
+          "rate": 25,
+          "note": "25% of tax owed at 1 to 30 days late, 50% at 31 to 60 days and 100% beyond 60 days."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "assigned",
+        "deadlineNote": "Most businesses: day before the license issue anniversary; rental property: March 1"
       },
       {
         "id": "piedmont.building-permit",
@@ -26153,8 +26193,11 @@
         "verificationLevel": "page_only"
       }
     ],
-    "sourceUrl": ["https://www.ci.piedmont.ca.us/cms/one.aspx?pageId=19962785"],
-    "checkedOn": "2026-12-04",
+    "sourceUrl": [
+      "https://ci.piedmont.ca.us/services/permits/business/renew-business-license",
+      "https://ci.piedmont.ca.us/cms/One.aspx?pageId=20799085&portalId=13659823"
+    ],
+    "checkedOn": "2026-12-09",
     "status": "rules"
   },
   {

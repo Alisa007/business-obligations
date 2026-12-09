@@ -19,6 +19,7 @@ import { patterns } from "./patterns";
 import { localPatterns } from "./patterns-local";
 import { statePatterns } from "./patterns-state";
 import { stateNames } from "./states";
+import californiaPermitsAndEmployment from "./strings/california-permits-and-employment-audit.json";
 
 // The engine's DISCLAIMER, spelled out so that this module does not import the engine.
 const ENGLISH_DISCLAIMER =
@@ -36,6 +37,7 @@ export const es: Catalog = {
     ...stateNames,
     ...places,
     ...stateTaxes,
+    ...californiaPermitsAndEmployment,
     sole_prop: "empresa individual",
     ...notes,
     ...deadlines,

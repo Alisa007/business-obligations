@@ -1,4 +1,5 @@
 import { allHold, anyHold, validateApplicability } from "../applicability";
+import { alamedaFireSeedMatches } from "./alameda-fire";
 import { feeCost, penaltyOf } from "../fee";
 import { draftSchedule } from "../rrule";
 import type { Rule } from "../types";
@@ -32,7 +33,7 @@ export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] 
           throw new Error(`Invalid appliesWhenAny on ${it.id}: ${issue}`);
         }
       }
-      return true;
+      return alamedaFireSeedMatches(it.id, p);
     })
     .filter(
       (it) =>
@@ -173,7 +174,16 @@ export const localRules: Rule[] = [
     id: "local.business-license",
     description: "General local business license for the state's licensing regime",
     inputs: ["state", "city", "county", "zip"],
-    when: () => true,
+    when: (p) => {
+      if (p.state !== "CA") {
+        return true;
+      }
+      const city = findCity(p.state, p.city, p.county);
+      // These entries have a confirmed replacement, not a second licensing requirement.
+      return !city?.items.some(
+        (it) => it.id === "martinez.business-license" || it.id === "piedmont.business-license",
+      );
+    },
     items: (p) => {
       const s = stateInfo(p.state);
       return {
