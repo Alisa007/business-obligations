@@ -92,6 +92,8 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
 
 const INPUTS = [
   "state",
+  "industry",
+  "naics",
   "employeeCount",
   "sellsTaxableGoods",
   "entityType",
@@ -239,7 +241,15 @@ export const localRules: Rule[] = [
     id: "local.certificate-of-occupancy",
     description: "Certificate of occupancy for commercial premises",
     inputs: ["homeBased", "industry", "city", "county", "state", "floorAreaSqFt"],
-    when: (p) => !p.homeBased && p.industry !== "transportation",
+    when: (p) =>
+      !p.homeBased &&
+      p.industry !== "transportation" &&
+      !(
+        p.state === "CA" &&
+        findCity(p.state, p.city, p.county)?.items.some(
+          (item) => item.obligationType === "certificate_of_occupancy" && applicable([item], p).length > 0,
+        )
+      ),
     items: (p) => {
       const url = stateInfo(p.state).local.url;
       return {

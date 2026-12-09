@@ -609,7 +609,7 @@ export const extraStateRules: Rule[] = [
     id: "state.duties",
     description:
       "State duties that apply to any business operating in the state, such as unclaimed property reporting (see data/duties/)",
-    inputs: ["multistate"],
+    inputs: ["multistate", "industry", "naics", "activities", "foodService"],
     when: (p) => operating(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
     items: (p) =>
       operating(p).flatMap((x) =>

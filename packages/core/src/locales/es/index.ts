@@ -19,6 +19,7 @@ import { patterns } from "./patterns";
 import { localPatterns } from "./patterns-local";
 import { statePatterns } from "./patterns-state";
 import { stateNames } from "./states";
+import californiaFoodService from "./strings/california-food-service-audit.json";
 
 // The engine's DISCLAIMER, spelled out so that this module does not import the engine.
 const ENGLISH_DISCLAIMER =
@@ -45,6 +46,7 @@ export const es: Catalog = {
     ...local,
     ...industries,
     ...authority,
+    ...californiaFoodService,
     ...localDescriptions,
     ...terms,
     ...rulesExtra,
