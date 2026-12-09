@@ -4,6 +4,8 @@ import { PROFILE_ENUMS, PROFILE_FIELDS } from "./validate";
 const same = (a: unknown, b: unknown) => (typeof a === "string" && typeof b === "string" ? a === b : a === b);
 
 const NUMBER_FIELDS = new Set([
+  "californiaFreelanceContractTotalUsd",
+  "californiaHarassmentCoveredWorkerCount",
   "ownerCount",
   "employeeCount",
   "fullTimeEmployeeCount",
@@ -21,6 +23,8 @@ const NUMBER_FIELDS = new Set([
   "floorAreaSqFt",
 ]);
 const BOOLEAN_FIELDS = new Set([
+  "californiaIndependentContractorReportRequired",
+  "hasCaliforniaNotifiableDataBreach",
   "sCorpElection",
   "isFormed",
   "sellsTaxableGoods",

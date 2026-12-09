@@ -189,10 +189,18 @@ function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       state: x.state,
       authority: s.paidLeave.agency,
       description: s.paidLeave.description,
-      rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+      ...(x.state === "CA"
+        ? {
+            frequency: "ongoing" as const,
+            deadline: "Deposit on the EDD schedule assigned from federal timing and California withholding",
+          }
+        : { rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1" }),
       cost: VARIES("Contributions are a share of payroll at the program's rate."),
       reason: `${s.name} has a mandatory paid leave/disability program; ${reason}`,
-      url: s.links.laborPosters,
+      url:
+        x.state === "CA"
+          ? ["https://edd.ca.gov/en/payroll_taxes/timely_payroll_tax_deposits"]
+          : s.links.laborPosters,
     });
   }
   return items;
@@ -604,35 +612,97 @@ export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }
   return out;
 }
 
+/** These California reports can apply even to businesses with no physical California presence. */
+function californiaRemoteDuty(p: ResolvedProfile) {
+  const property = p.californiaUnclaimedPropertySchedule;
+  return (
+    (property !== undefined && property !== "none") ||
+    p.hasCaliforniaNotifiableDataBreach === true ||
+    p.californiaIndependentContractorReportRequired === true
+  );
+}
+
+function dutyPlaces(p: ResolvedProfile): Presence[] {
+  const states = operating(p);
+  if (californiaRemoteDuty(p) && !states.some((x) => x.state === "CA")) {
+    states.push({ state: "CA", home: false, hasProperty: false, employeeCount: 0 });
+  }
+  return states;
+}
+
+function californiaDutyFilter(it: { id: string }, x: Presence, p: ResolvedProfile): boolean {
+  if (x.state !== "CA") {
+    return true;
+  }
+  if (it.id === "ca.freelance-written-contract-check") {
+    return physical(x) && p.californiaFreelanceContractTotalUsd === undefined;
+  }
+  if (it.id === "ca.independent-contractor-report-check") {
+    return physical(x) && p.californiaIndependentContractorReportRequired === undefined;
+  }
+  if (physical(x)) {
+    return true;
+  }
+  // On a synthetic California presence, don't ascribe additional workplace or contractor obligations.
+  if (it.id === "ca.independent-contractor-report" || it.id === "ca.data-breach-notification") {
+    return true;
+  }
+  return it.id !== "ca.unclaimed-property-report" && it.id.includes("unclaimed-property");
+}
+
+function employerRuleItems(x: Presence, p: ResolvedProfile) {
+  const total = p.presence.reduce((count, at) => count + at.employeeCount, 0);
+  return (EMPLOYER_ITEMS[x.state] ?? []).flatMap((it) => {
+    const employeeCount =
+      it.id === "ca.harassment-prevention-training"
+        ? (p.californiaHarassmentCoveredWorkerCount ?? total)
+        : it.id === "ca.job-posting-pay-scale"
+          ? total
+          : x.employeeCount;
+    return applicable([it], { ...p, state: x.state, employeeCount, hasEmployees: true });
+  });
+}
+
 export const extraStateRules: Rule[] = [
   {
     id: "state.duties",
     description:
       "State duties that apply to any business operating in the state, such as unclaimed property reporting (see data/duties/)",
-    inputs: ["multistate"],
-    when: (p) => operating(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
+    inputs: [
+      "multistate",
+      "californiaUnclaimedPropertySchedule",
+      "californiaFreelanceContractTotalUsd",
+      "californiaIndependentContractorReportRequired",
+      "hasCaliforniaNotifiableDataBreach",
+      "largestContractorPaymentUsd",
+    ],
+    when: (p) => dutyPlaces(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
     items: (p) =>
-      operating(p).flatMap((x) =>
+      dutyPlaces(p).flatMap((x) =>
         applicable(DUTY_ITEMS[x.state] ?? [], {
           ...p,
           state: x.state,
           employeeCount: x.employeeCount,
           hasEmployees: x.employeeCount > 0,
-        }).map((it) => ({
-          key: it.id,
-          title: it.title,
-          category: it.category,
-          jurisdiction: "state" as const,
-          state: x.state,
-          authority: it.authority,
-          description: it.description,
-          ...draftSchedule(it),
-          url: it.url ? [...it.url] : undefined,
-          ...extras(it, undefined),
-          reason: x.home
-            ? `Business operates in ${x.state}`
-            : `Business has employees or property in ${x.state}`,
-        })),
+        })
+          .filter((it) => californiaDutyFilter(it, x, p))
+          .map((it) => ({
+            key: it.id,
+            title: it.title,
+            category: it.category,
+            jurisdiction: "state" as const,
+            state: x.state,
+            authority: it.authority,
+            description: it.description,
+            ...draftSchedule(it),
+            url: it.url ? [...it.url] : undefined,
+            ...extras(it, undefined),
+            reason: x.home
+              ? `Business operates in ${x.state}`
+              : physical(x)
+                ? `Business has employees or property in ${x.state}`
+                : "The reporting requirement applies to California",
+          })),
       ),
   },
   {
@@ -643,6 +713,7 @@ export const extraStateRules: Rule[] = [
       "employeeCount",
       "multistate",
       "businessAgeYears",
+      "californiaHarassmentCoveredWorkerCount",
       "hasAutomatedPayrollSystem",
       "hasQualifiedRetirementPlan",
     ],
@@ -651,12 +722,7 @@ export const extraStateRules: Rule[] = [
       p.presence
         .filter((x) => x.employeeCount > 0)
         .flatMap((x) =>
-          applicable(EMPLOYER_ITEMS[x.state] ?? [], {
-            ...p,
-            state: x.state,
-            employeeCount: x.employeeCount,
-            hasEmployees: true,
-          }).map((it) => ({
+          employerRuleItems(x, p).map((it) => ({
             key: it.id,
             title: it.title,
             category: it.category,

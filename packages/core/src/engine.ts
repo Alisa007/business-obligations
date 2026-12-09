@@ -178,6 +178,22 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
   nonNeg("annualRevenue", input.annualRevenue);
   nonNeg("annualNetIncome", input.annualNetIncome);
   nonNeg("largestContractorPaymentUsd", input.largestContractorPaymentUsd);
+  nonNeg("californiaFreelanceContractTotalUsd", input.californiaFreelanceContractTotalUsd);
+  if (
+    input.californiaHarassmentCoveredWorkerCount !== undefined &&
+    (!Number.isInteger(input.californiaHarassmentCoveredWorkerCount) ||
+      input.californiaHarassmentCoveredWorkerCount < 0)
+  ) {
+    throw new InvalidProfileError("`californiaHarassmentCoveredWorkerCount` must be a non-negative integer");
+  }
+  if (
+    input.californiaUnclaimedPropertySchedule !== undefined &&
+    !["none", "general", "life_insurance"].includes(input.californiaUnclaimedPropertySchedule)
+  ) {
+    throw new InvalidProfileError(
+      "`californiaUnclaimedPropertySchedule` must be none, general or life_insurance",
+    );
+  }
   if (input.naics !== undefined && !/^\d{2,6}$/.test(input.naics)) {
     throw new InvalidProfileError("`naics` must be a 2 to 6 digit NAICS code");
   }

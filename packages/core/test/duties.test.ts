@@ -97,7 +97,14 @@ describe("contractor duties follow what the business pays freelancers", () => {
   it("requires a written contract at each state's threshold", () => {
     expect(titles(base("NY", 799)).some((t) => /freelance/i.test(t))).toBe(false);
     expect(titles(base("NY", 800)).some((t) => /freelance/i.test(t))).toBe(true);
-    expect(titles(base("CA", 250)).some((t) => /freelance/i.test(t))).toBe(true);
+    expect(titles(base("CA", 250)).some((t) => t.includes("Check whether the California freelance"))).toBe(
+      true,
+    );
+    expect(
+      titles({ ...base("CA", 0), californiaFreelanceContractTotalUsd: 250 }).some((t) =>
+        t.includes("Put qualifying freelance work"),
+      ),
+    ).toBe(true);
     expect(titles(base("IL", 499)).some((t) => /freelance/i.test(t))).toBe(false);
   });
 
