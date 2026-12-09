@@ -13,6 +13,7 @@ import rulesExtra from "./strings/rules-extra.json";
 import stateTaxes from "./strings/state-taxes.json";
 import terms from "./strings/terms.json";
 import titles from "./strings/titles.json";
+import californiaRentalsAndSalesTax from "./strings/california-rental-and-sales-tax-audit.json";
 import { rulePatterns } from "./patterns-rules";
 import { authorityPatterns } from "./patterns-authority";
 import { patterns } from "./patterns";
@@ -46,6 +47,7 @@ export const es: Catalog = {
     ...industries,
     ...authority,
     ...localDescriptions,
+    ...californiaRentalsAndSalesTax,
     ...terms,
     ...rulesExtra,
   },

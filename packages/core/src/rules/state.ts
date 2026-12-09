@@ -515,19 +515,31 @@ export const stateRules: Rule[] = [
             jurisdiction: "state" as const,
             state: x.state,
             authority: agency.name,
-            description: `Collect sales tax from customers and remit on the filing frequency assigned by the state.${
-              s.localSalesTax === "state_administered"
-                ? " Local sales taxes are collected and remitted on the same state return; the rate depends on the delivery location."
-                : ""
-            }`,
-            rrule: "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12",
-            anchor: "assigned",
+            description:
+              x.state === "CA"
+                ? "Collect California sales or use tax as applicable and file on CDTFA’s assigned monthly, quarterly, quarterly-prepayment, fiscal-yearly or calendar-yearly schedule. Quarterly prepayment applies if CDTFA notifies you; generally make two prepayments in addition to the return. Most prepayments are due on the 24th of the following month, with special May–June timing. Applicable district tax is reported on the same state return."
+                : `Collect sales tax from customers and remit on the filing frequency assigned by the state.${
+                    s.localSalesTax === "state_administered"
+                      ? " Local sales taxes are collected and remitted on the same state return; the rate depends on the delivery location."
+                      : ""
+                  }`,
+            ...(x.state === "CA"
+              ? { frequency: "ongoing" as const }
+              : { rrule: "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12", anchor: "assigned" as const }),
             ...penaltyOf(s.salesTax),
             cost: FREE("There is no fee to file; the tax is the amount the return reports."),
             deadline:
-              "As assigned by the state (monthly, quarterly or yearly, by the amount of tax collected)",
+              x.state === "CA"
+                ? "As assigned by CDTFA; check prepayment dates if notified"
+                : "As assigned by the state (monthly, quarterly or yearly, by the amount of tax collected)",
             reason,
-            url: s.links.salesTax ?? agency.url,
+            url:
+              x.state === "CA"
+                ? [
+                    "https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-returns-filing-dates.htm",
+                    "https://cdtfa.ca.gov/services/make-a-prepayment.htm",
+                  ]
+                : (s.links.salesTax ?? agency.url),
           },
           ...local,
         ];
@@ -609,7 +621,7 @@ export const extraStateRules: Rule[] = [
     id: "state.duties",
     description:
       "State duties that apply to any business operating in the state, such as unclaimed property reporting (see data/duties/)",
-    inputs: ["multistate"],
+    inputs: ["multistate", "activities", "naics"],
     when: (p) => operating(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
     items: (p) =>
       operating(p).flatMap((x) =>
