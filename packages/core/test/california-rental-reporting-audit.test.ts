@@ -19,7 +19,9 @@ const run = (p: BusinessProfile) => evaluate(p, opts);
 const titles = new Map(cities.flatMap((c) => c.items.map((item) => [item.id, item.title])));
 const find = (p: BusinessProfile, id: string) => {
   const title = titles.get(id);
-  if (!title) throw new Error(`Missing audited city rule ${id}`);
+  if (!title) {
+    throw new Error(`Missing audited city rule ${id}`);
+  }
   return run(p).items.find((i) => i.ruleId === "local.seeded-city" && i.title === title);
 };
 
