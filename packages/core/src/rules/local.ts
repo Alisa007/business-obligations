@@ -2,7 +2,14 @@ import { allHold, anyHold, validateApplicability } from "../applicability";
 import { feeCost, penaltyOf } from "../fee";
 import { draftSchedule } from "../rrule";
 import type { Rule } from "../types";
-import { findCity, findCounty, stateInfo, type CityLookup, type CountyLookup } from "../data";
+import {
+  findCity,
+  findCounty,
+  normalizeCounty,
+  stateInfo,
+  type CityLookup,
+  type CountyLookup,
+} from "../data";
 import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
 import { isCorpLike, isUnincorporated } from "../entity";
@@ -173,7 +180,17 @@ export const localRules: Rule[] = [
     id: "local.business-license",
     description: "General local business license for the state's licensing regime",
     inputs: ["state", "city", "county", "zip"],
-    when: () => true,
+    when: (p) => {
+      if (p.state !== "CA") {
+        return true;
+      }
+      const city = findCity(p.state, p.city, p.county);
+      const matchingCounty = city?.counties.some(
+        (county) => normalizeCounty(county) === normalizeCounty(p.county),
+      );
+      // Only an affirmative city finding can remove the generic card; empty or unresearched is not enough.
+      return !(matchingCounty && city?.notRequired?.includes("business_license"));
+    },
     items: (p) => {
       const s = stateInfo(p.state);
       return {

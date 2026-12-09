@@ -1,5 +1,6 @@
 import type { Catalog } from "../../i18n";
 import { labels } from "./labels";
+import californiaLocalLicense from "./strings/california-local-license-audit.json";
 import deadlines from "./strings/deadlines.json";
 import authority from "./strings/authority.json";
 import descriptions from "./strings/descriptions.json";
@@ -33,6 +34,7 @@ export const es: Catalog = {
   locale: "es",
   strings: {
     [ENGLISH_DISCLAIMER]: labels.disclaimer!,
+    ...californiaLocalLicense,
     ...stateNames,
     ...places,
     ...stateTaxes,
