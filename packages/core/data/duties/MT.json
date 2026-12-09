@@ -78,5 +78,113 @@
     "naics": ["7211", "7212"],
     "activities": ["lodging", "short_term_rental"],
     "checkedOn": "2026-12-09"
+  },
+  {
+    "id": "mt.business-equipment-report",
+    "title": "File Montana business equipment personal property reporting",
+    "category": "filing",
+    "authority": "Montana Department of Revenue",
+    "description": "Report class 8 equipment held as of January 1 through the state TransAction Portal by February 15 if the equipment reaches $1 million in statewide aggregate market value or the department requests a report. Check affiliated entities and acquisitions when measuring the threshold. This is a state report, not a county assessor filing.",
+    "url": [
+      "https://revenue.mt.gov/property/personal-property/",
+      "https://revenue.mt.gov/news/recent-news/Reminder-of-Personal-Property-Reporting-Requirement"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=15",
+    "appliesWhen": [
+      {
+        "field": "businessPropertyValueUsd",
+        "op": ">=",
+        "value": 1000000,
+        "description": "Reports at least $1 million of Montana business equipment"
+      }
+    ]
+  },
+  {
+    "id": "mt.business-equipment-review",
+    "title": "Check whether Montana requests a business equipment report",
+    "category": "filing",
+    "authority": "Montana Department of Revenue",
+    "description": "Most businesses below the $1 million statewide class 8 equipment threshold do not file annually. Confirm whether acquisitions, equipment of affiliated entities, or a Department of Revenue request changes your obligation. If a report is required, follow the state reporting instructions and the February 15 deadline.",
+    "url": ["https://revenue.mt.gov/property/personal-property/"],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "frequency": "ongoing",
+    "verificationLevel": "page_only",
+    "appliesWhen": [
+      {
+        "field": "businessPropertyValueUsd",
+        "op": ">",
+        "value": 0,
+        "description": "Reports business equipment value"
+      },
+      {
+        "field": "businessPropertyValueUsd",
+        "op": "<",
+        "value": 1000000,
+        "description": "Reports less than $1 million of equipment"
+      }
+    ]
+  },
+  {
+    "id": "mt.assumed-name-renewal",
+    "title": "Renew your Montana assumed business name",
+    "category": "filing",
+    "authority": "Montana Secretary of State",
+    "description": "Renew a registered assumed business name every five years before its recorded expiration. An expired name cannot be renewed; file a new application instead. Check the record in the state filing portal, not the entity formation anniversary.",
+    "url": [
+      "https://sosmt.gov/business/fees/",
+      "https://help.sosmt.gov/en-us/article/how-do-i-register-as-a-sole-proprietor-1a1oq0c/",
+      "https://help.sosmt.gov/en-us/article/how-do-i-reinstate-my-assumed-business-name-abn-1a83uf6/"
+    ],
+    "appliesTo": ["trade_name"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "flat",
+      "amount": 20
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "rrule": "FREQ=YEARLY;INTERVAL=5",
+    "anchor": "assigned",
+    "deadline": "Before the five-year assumed business name registration expires"
+  },
+  {
+    "id": "mt.public-accommodation-license",
+    "title": "Obtain and renew a Montana public accommodation license",
+    "category": "license",
+    "authority": "Montana DPHHS / local environmental health office",
+    "description": "Hotels, motels, tourist homes and bed-and-breakfasts generally need a state public accommodation license separate from lodging tax registration. Before opening, have the county health officer or sanitarian validate the application. Renew by December 31 unless the department assigned a different expiration. Qualifying guest ranches and outfitting or guide facilities are exempt.",
+    "url": [
+      "https://mca.legmt.gov/bills/mca/title_0500/chapter_0510/part_0020/section_0010/0500-0510-0020-0010.html",
+      "https://mca.legmt.gov/bills/mca/title_0500/chapter_0510/part_0020/section_0070/0500-0510-0020-0070.html",
+      "https://riverstonehealth.org/inspections-permits/hotels-motels/"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "rrule": "FREQ=YEARLY",
+    "anchor": "assigned",
+    "activities": ["lodging", "short_term_rental"],
+    "naics": ["721110", "721191", "721199"]
   }
 ]

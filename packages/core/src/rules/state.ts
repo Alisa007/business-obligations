@@ -5,6 +5,7 @@ import { professionBoard, stateInfo as info } from "../data";
 import { DUTY_ITEMS } from "../data/duties";
 import { EMPLOYER_ITEMS } from "../data/employers";
 import { applicable, extras } from "./local";
+import { countyLabel } from "../jurisdiction";
 import type { BoardRef } from "../data";
 import type { EntityTaxDetail, ReportRule } from "../data/types";
 import { isCorpLike, isLlcLike, isLlcSubtype, isProfessionalEntity, isSeparateEntity } from "../entity";
@@ -555,7 +556,7 @@ export const stateRules: Rule[] = [
       const authority = state
         ? agency.name
         : where === "county"
-          ? `${p.county} County — ${s.dbaOffice ?? "County clerk"} (${s.name})`
+          ? `${countyLabel(p.county, p.state)} — ${s.dbaOffice ?? "County clerk"} (${s.name})`
           : `${p.city} — ${s.dbaOffice ?? "Town clerk"} (${s.name})`;
       return {
         title: `Register assumed name / DBA with the ${authority}`,
@@ -609,15 +610,32 @@ export const extraStateRules: Rule[] = [
     id: "state.duties",
     description:
       "State duties that apply to any business operating in the state, such as unclaimed property reporting (see data/duties/)",
-    inputs: ["multistate", "employeeCount", "naics", "activities"],
+    inputs: [
+      "multistate",
+      "employeeCount",
+      "naics",
+      "activities",
+      "usesTradeName",
+      "businessPropertyValueUsd",
+    ],
     when: (p) => operating(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
     items: (p) =>
       operating(p).flatMap((x) =>
         applicable(
-          (DUTY_ITEMS[x.state] ?? []).filter(
+          (DUTY_ITEMS[x.state] ?? []).filter((it) => {
             // A remote employee does not mean the business offers accommodations in Montana.
-            (it) => !it.id.startsWith("mt.lodging-") || x.home || x.hasProperty,
-          ),
+            if (it.id.startsWith("mt.lodging-") || it.id === "mt.public-accommodation-license") {
+              return x.home || x.hasProperty;
+            }
+            // A home-state trade name and a profile-wide equipment value are not state-by-state facts.
+            if (it.id === "mt.assumed-name-renewal") {
+              return x.home;
+            }
+            if (it.id.startsWith("mt.business-equipment-")) {
+              return x.home && p.presence.length === 1;
+            }
+            return true;
+          }),
           {
             ...p,
             state: x.state,

@@ -112,3 +112,11 @@ export function placeFacts(
   }
   return undefined;
 }
+
+/** User-facing county-equivalent label; leave canonical lookup keys untouched. */
+export function countyLabel(name: string, state: string): string {
+  if (state === "LA") {
+    return / parish$/i.test(name) ? name : `${name} Parish`;
+  }
+  return `${name} County`;
+}

@@ -1,3 +1,4 @@
+import { countyLabel } from "../jurisdiction";
 import type { Rule } from "../types";
 import { stateName } from "../states";
 import { industryAuthorities, stateInfo } from "../data";
@@ -43,7 +44,7 @@ export const industryRules: Rule[] = [
         category: "permit",
         jurisdiction: "county",
         state: p.state,
-        authority: `${p.county} County health department (${stateName(p.state)})`,
+        authority: `${countyLabel(p.county, p.state)} health department (${stateName(p.state)})`,
         description: "Plan review, inspection and operating permit for food service.",
         cost: {
           basis: "varies",
@@ -153,7 +154,7 @@ export const industryRules: Rule[] = [
       category: "permit",
       jurisdiction: "city",
       state: p.state,
-      authority: `${p.city} building department (or ${p.county} County where unincorporated)`,
+      authority: `${p.city} building department (or ${countyLabel(p.county, p.state)} where unincorporated)`,
       description:
         "Most jurisdictions require a building permit, plan review and inspections before work starts; fees are usually based on project valuation, and separate trade permits (electrical, plumbing, mechanical) are common.",
       frequency: "per_event",
@@ -179,7 +180,7 @@ export const industryRules: Rule[] = [
       category: "permit",
       jurisdiction: "county",
       state: p.state,
-      authority: `${p.county} County health department (${stateName(p.state)})`,
+      authority: `${countyLabel(p.county, p.state)} health department (${stateName(p.state)})`,
       description:
         "Businesses that prepare or serve food (cafes inside retail, caterers, bars with food) generally need a health department permit and inspection, even when food is not their main activity.",
       rrule: "FREQ=YEARLY",
