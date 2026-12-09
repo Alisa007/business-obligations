@@ -6,6 +6,7 @@ import { findCity, findCounty, stateInfo, type CityLookup, type CountyLookup } f
 import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
 import { isCorpLike, isUnincorporated } from "../entity";
+import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
 
 /**
  * The seed items that apply to this business: one of the item's `appliesTo` tags matches the profile, and every
@@ -92,6 +93,8 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
 
 const INPUTS = [
   "state",
+  "industry",
+  "naics",
   "employeeCount",
   "sellsTaxableGoods",
   "entityType",
@@ -152,18 +155,20 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
     when: (p) => (lookup(p.state, p.county)?.items.length ?? 0) > 0,
     items: (p) => {
       const j = lookup(p.state, p.county)!;
-      return applicable(j.items, p).map((it) => ({
-        title: it.title,
-        category: it.category,
-        jurisdiction: "county" as const,
-        state: p.state,
-        authority: it.authority,
-        description: it.description,
-        ...draftSchedule(it),
-        url: it.url ? [...it.url] : undefined,
-        ...extras(it, j.checkedOn),
-        reason: `Business is located in ${j.county} County, ${j.state}`,
-      }));
+      return applicable(j.items, p)
+        .filter((it) => matchesCaliforniaCountyServiceArea(it.id, p))
+        .map((it) => ({
+          title: it.title,
+          category: it.category,
+          jurisdiction: "county" as const,
+          state: p.state,
+          authority: it.authority,
+          description: it.description,
+          ...draftSchedule(it),
+          url: it.url ? [...it.url] : undefined,
+          ...extras(it, j.checkedOn),
+          reason: `Business is located in ${j.county} County, ${j.state}`,
+        }));
     },
   };
 }

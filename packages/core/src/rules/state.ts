@@ -604,21 +604,33 @@ export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }
   return out;
 }
 
+// These California product rules apply to the California market, even without an in-state facility.
+const californiaMarketDutyIds = new Set([
+  "ca.packaging-producer-responsibility",
+  "ca.expanded-polystyrene-foodware-sales",
+  "ca.food-packaging-pfas-cookware-disclosure",
+]);
+
+const stateDutyPresence = (p: ResolvedProfile) =>
+  p.presence.filter((x) => physical(x) || (x.state === "CA" && (x.salesUsd ?? 0) > 0));
+
 export const extraStateRules: Rule[] = [
   {
     id: "state.duties",
-    description:
-      "State duties that apply to any business operating in the state, such as unclaimed property reporting (see data/duties/)",
-    inputs: ["multistate"],
-    when: (p) => operating(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
+    description: "State duties, including unclaimed property and California product rules (see data/duties/)",
+    inputs: ["multistate", "industry", "naics", "activities", "foodService"],
+    when: (p) => stateDutyPresence(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
     items: (p) =>
-      operating(p).flatMap((x) =>
-        applicable(DUTY_ITEMS[x.state] ?? [], {
-          ...p,
-          state: x.state,
-          employeeCount: x.employeeCount,
-          hasEmployees: x.employeeCount > 0,
-        }).map((it) => ({
+      stateDutyPresence(p).flatMap((x) =>
+        applicable(
+          (DUTY_ITEMS[x.state] ?? []).filter((it) => physical(x) || californiaMarketDutyIds.has(it.id)),
+          {
+            ...p,
+            state: x.state,
+            employeeCount: x.employeeCount,
+            hasEmployees: x.employeeCount > 0,
+          },
+        ).map((it) => ({
           key: it.id,
           title: it.title,
           category: it.category,
@@ -631,7 +643,9 @@ export const extraStateRules: Rule[] = [
           ...extras(it, undefined),
           reason: x.home
             ? `Business operates in ${x.state}`
-            : `Business has employees or property in ${x.state}`,
+            : physical(x)
+              ? `Business has employees or property in ${x.state}`
+              : "Business reports sales into California",
         })),
       ),
   },
