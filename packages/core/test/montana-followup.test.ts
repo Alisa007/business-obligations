@@ -26,7 +26,7 @@ describe("Montana — filing and payroll corrections", () => {
       expect(item).toMatchObject({ frequency: "every_five_years", cost: { amount: fee } });
       expect(item?.deadline).toContain("90 days before");
       expect(item?.nextDue).toBeUndefined();
-      expect(item?.penalty?.amount).not.toBe(35);
+      expect(item?.penalty).toBeUndefined();
     }
     expect(items().find((item) => item.ruleId === "state.annual-report")).toMatchObject({
       frequency: "annual",
