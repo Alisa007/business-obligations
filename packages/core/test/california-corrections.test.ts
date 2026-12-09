@@ -14,11 +14,14 @@ describe("California audit corrections", () => {
   it.each([
     ["North Hills", "Los Angeles", "Los Angeles Office of Finance"],
     ["East Palo Alto", "San Mateo", "City of East Palo Alto Business License Division"],
-  ])("uses the actual licensing authority for %s instead of a generic certificate", (city, county, authority) => {
-    const items = evaluate({ ...base, city, county }).items;
-    expect(items.some((item) => item.category === "license" && item.authority === authority)).toBe(true);
-    expect(items.some((item) => item.ruleId === "local.business-license")).toBe(false);
-  });
+  ])(
+    "uses the actual licensing authority for %s instead of a generic certificate",
+    (city, county, authority) => {
+      const items = evaluate({ ...base, city, county }).items;
+      expect(items.some((item) => item.category === "license" && item.authority === authority)).toBe(true);
+      expect(items.some((item) => item.ruleId === "local.business-license")).toBe(false);
+    },
+  );
 
   it("uses the last day of February and omits repealed San Francisco payroll tax", () => {
     const profile = { ...base, city: "San Francisco", county: "San Francisco" };
