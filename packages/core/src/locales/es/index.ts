@@ -2,6 +2,7 @@ import type { Catalog } from "../../i18n";
 import { labels } from "./labels";
 import deadlines from "./strings/deadlines.json";
 import authority from "./strings/authority.json";
+import californiaAudit from "./strings/california-audit.json";
 import descriptions from "./strings/descriptions.json";
 import industries from "./strings/industries.json";
 import localDescriptions from "./strings/local-descriptions.json";
@@ -48,6 +49,7 @@ export const es: Catalog = {
     ...localDescriptions,
     ...terms,
     ...rulesExtra,
+    ...californiaAudit,
   },
   patterns: [
     ...localPatterns,

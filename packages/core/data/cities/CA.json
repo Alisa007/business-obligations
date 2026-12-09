@@ -2213,6 +2213,7 @@
   },
   {
     "city": "Menifee",
+    "aliases": ["Sun City"],
     "status": "rules",
     "note": "Menifee requires all businesses operating in the city to be licensed and requires certificates of occupancy for businesses operating from commercial or industrial buildings.",
     "counties": ["Riverside"],
@@ -2222,10 +2223,13 @@
         "title": "Renew a Menifee business license",
         "category": "license",
         "authority": "City of Menifee Finance Department",
-        "description": "Menifee requires all businesses located in or operating within the city to obtain a business license and provides an annual renewal season.",
+        "description": "Menifee requires businesses located in or operating within the city to obtain a business license and provides an annual renewal season. Sun City is an incorporated Menifee neighborhood; confirm the business address is within city limits rather than relying on the postal name.",
         "rrule": "FREQ=YEARLY",
         "anchor": "license_issued",
-        "url": ["https://www.cityofmenifee.us/BusinessLicense"],
+        "url": [
+          "https://www.cityofmenifee.us/BusinessLicense",
+          "https://cityofmenifee.us/Archive.aspx?ADID=905#page=45"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -2295,7 +2299,10 @@
         "verificationLevel": "page_only"
       }
     ],
-    "sourceUrl": ["https://www.cityofmenifee.us/BusinessLicense"],
+    "sourceUrl": [
+      "https://www.cityofmenifee.us/BusinessLicense",
+      "https://cityofmenifee.us/Archive.aspx?ADID=905#page=45"
+    ],
     "checkedOn": "2026-10-13"
   },
   {
@@ -6582,8 +6589,12 @@
         "title": "Review applicable local licenses and permits in Santa Monica",
         "category": "license",
         "authority": "Santa Monica local licensing authority",
-        "description": "Santa Monica requires businesses to obtain a city business license and pay the applicable tax before commencing; new businesses must apply within 30 days of starting and annual renewals are due by August 31, with late penalties after the delinquency date.",
-        "url": ["https://www.santamonica.gov/topic-explainers/how-to-apply-for-a-business-license"],
+        "description": "Santa Monica requires an applicable city business license and tax for new businesses. Annual renewal is due July 1. August 31 is the last day to renew before the account is delinquent on September 1.",
+        "url": [
+          "https://www.santamonica.gov/topic-explainers/how-to-apply-for-a-business-license",
+          "https://businesslicense.smgov.net/PrimeWeb/Renew/Renew1/BusinessLicense",
+          "https://ecode360.com/46037709"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -6593,7 +6604,9 @@
           "basis": "not_stated",
           "note": "The city's page says penalties apply but gives no amount: sources describe a range of 20% to 100%, which could not be confirmed against the city's current schedule."
         },
-        "rrule": "FREQ=YEARLY;BYMONTH=8;BYMONTHDAY=31",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
+        "deadlineNote": "renew by August 31 to avoid delinquency",
+        "checkedOn": "2026-12-09",
         "obligationType": "business_license",
         "verificationLevel": "link_only"
       },
@@ -19636,41 +19649,6 @@
         "penalty": {
           "basis": "not_stated",
           "note": "The city FAQ does not state one universal penalty."
-        },
-        "obligationType": "business_license"
-      }
-    ],
-    "checkedOn": "2026-10-21"
-  },
-  {
-    "city": "Sun City",
-    "counties": ["Riverside"],
-    "status": "rules",
-    "sourceUrl": [
-      "https://rivco.gov/business-licenses-and-permits",
-      "https://rivco.gov/starting-business-riverside-county"
-    ],
-    "items": [
-      {
-        "id": "sun-city.riverside-business-registration",
-        "title": "Register a business in unincorporated Sun City",
-        "category": "license",
-        "authority": "Riverside County Transportation and Land Management Agency",
-        "description": "Sun City is an unincorporated Riverside County community; businesses there must follow the county's unincorporated-area business registration and licensing program and obtain applicable land-use permits.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": [
-          "https://rivco.gov/business-licenses-and-permits",
-          "https://rivco.gov/starting-business-riverside-county"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "Registration and permit requirements depend on business activity and county review."
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": "The county pages do not state one universal late penalty."
         },
         "obligationType": "business_license"
       }

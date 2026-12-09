@@ -4,28 +4,28 @@
     "title": "Register with CalSavers or certify a retirement plan exemption",
     "category": "registration",
     "authority": "CalSavers Retirement Savings Program (California State Treasurer)",
-    "description": "Employers with at least one W-2 employee that do not offer a qualified plan must register and enroll eligible employees, or certify an exemption. The 1 to 4 employee deadline was December 31, 2025; a secondary source says employers that first have an employee in 2026 have until December 31, 2026. Penalty reported as $250 per eligible employee after 90 days of noncompliance, and another $500 after 180 days.",
-    "frequency": "ongoing",
-    "url": ["https://www.calsavers.com/employers"],
-    "appliesTo": ["employees"],
-    "appliesWhen": [
-      {
-        "field": "hasQualifiedRetirementPlan",
-        "op": "!=",
-        "value": true,
-        "description": "Does not sponsor a qualified retirement plan"
-      }
+    "description": "CalSavers assesses most employers each spring using prior-year California EDD employee filings. A business generally qualifies if it averaged at least one California employee, at least one is age 18 or older, and it does not sponsor a qualified retirement plan. Owners-only employers and government, religious and tribal entities are exempt. If the program finds you newly subject, follow its notice or confirm the due date in the employer portal; the ordinary annual assessment deadline is December 31. An employer already past its deadline should act now. Employers with a qualified plan certify their exemption rather than enrolling.",
+    "frequency": "once",
+    "verificationLevel": "page_only",
+    "url": [
+      "https://www.calsavers.com/home/frequently-asked-questions.html?language=en",
+      "https://employer.calsavers.com/home/help-center/registration.html"
     ],
-    "checkedOn": "2026-10-16",
-    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "exemptions": [
+      "Qualified retirement plans",
+      "Owners-only businesses",
+      "Government, religious and tribal entities"
+    ],
     "feeDetail": {
       "basis": "none",
       "amount": 0,
-      "note": "There is no fee to file or register."
+      "note": "There is no fee to enroll or certify an exemption."
     },
     "penalty": {
       "basis": "per_item",
-      "note": "$250 per eligible employee after 90 days of noncompliance, and another $500 after 180 days.",
+      "note": "$250 per eligible employee if the employer has not complied within 90 days after service of notice, plus $500 per eligible employee if the employer has not complied within 180 days after notice.",
       "perUnit": 250
     }
   },

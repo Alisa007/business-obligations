@@ -257,7 +257,13 @@ describe("cannabis", () => {
 
 describe("local sales tax administration", () => {
   const items = (zip: string) =>
-    getComplianceItems({ ...base, zip, entityType: "llc", sellsTaxableGoods: true });
+    getComplianceItems({
+      ...base,
+      zip,
+      entityType: "llc",
+      sellsTaxableGoods: true,
+      californiaMarketplaceOnly: false,
+    });
   it("adds a local registration item where cities self-administer", () => {
     expect(items("80202").some((i) => i.title.includes("locally administered sales tax"))).toBe(true); // CO
     expect(items("94105").some((i) => i.title.includes("locally administered sales tax"))).toBe(false); // CA

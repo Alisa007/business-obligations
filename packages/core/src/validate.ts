@@ -27,7 +27,15 @@ const ENUMS: Record<string, readonly string[]> = {
 };
 
 type Kind =
-  "string" | "stringArray" | "boolean" | "number" | "integer" | "date" | "enum" | "multistate" | "vehicles";
+  | "string"
+  | "stringArray"
+  | "boolean"
+  | "number"
+  | "integer"
+  | "date"
+  | "enum"
+  | "multistate"
+  | "vehicles";
 
 const FIELDS: Record<string, Kind> = {
   country: "string",
@@ -41,6 +49,14 @@ const FIELDS: Record<string, Kind> = {
   llcTaxClassification: "enum",
   sCorpElection: "boolean",
   formationDate: "date",
+  californiaRegistrationDate: "date",
+  californiaDoingBusiness: "boolean",
+  firstTaxYearStartDate: "date",
+  californiaLlcTotalIncomeUsd: "number",
+  californiaMarketplaceOnly: "boolean",
+  californiaQuarterlyWagesUsd: "number",
+  californiaPayrollThresholdDate: "date",
+  californiaPayrollRegistered: "boolean",
   dissolutionDate: "date",
   fiscalYearEndMonth: "integer",
   isFormed: "boolean",

@@ -1,4 +1,5 @@
 import { describeFee, feeCost, penaltyOf } from "../fee";
+import { addDays } from "../iso";
 import { draftSchedule, resolveSchedule } from "../rrule";
 import type { ItemDraft, Presence, ResolvedProfile, Rule } from "../types";
 import { professionBoard, stateInfo as info } from "../data";
@@ -50,6 +51,29 @@ const reportFor = (p: ResolvedProfile, state: string): ReportRule | null =>
 
 const FREE = (note: string) => ({ basis: "none" as const, amount: 0, currency: "USD" as const, note });
 const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
+
+const CONDITIONAL = { kind: "prompt", verificationLevel: "page_only" } as const;
+const CA_FTB = "California Franchise Tax Board";
+const CA_LLC = "https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html";
+const CA_FTB_NEXUS = "https://www.ftb.ca.gov/file/business/doing-business-in-california.html";
+const CA_CORPORATIONS = "https://www.ftb.ca.gov/forms/misc/1060.html";
+const CA_SB122 = "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/index.html";
+const CA_EDD_REG = "https://edd.ca.gov/en/payroll_taxes/step-1-register-as-an-employer/";
+const CA_MARKETPLACE = "https://cdtfa.ca.gov/formspubs/pub51/getting-started-and-filing-your-return.htm";
+const CA_SOS_STATEMENT = "https://www.sos.ca.gov/business-programs/business-entities/statements";
+
+const taxAsCorporation = (p: ResolvedProfile) => p.taxTreatment === "c_corp" || p.taxTreatment === "s_corp";
+const caRegistration = (p: ResolvedProfile) =>
+  p.californiaRegistrationDate ?? (p.formationState === "CA" ? p.formationDate : undefined);
+const caEntityTaxReason = (p: ResolvedProfile): string | undefined =>
+  p.formationState === "CA" || p.californiaRegistrationDate
+    ? "Entity formed or registered in California"
+    : operating(p).some((x) => x.state === "CA") || p.californiaDoingBusiness
+      ? "Entity does business in California"
+      : undefined;
+
+const californiaLLCFee = (income: number) =>
+  income >= 5_000_000 ? 11_790 : income >= 1_000_000 ? 6_000 : income >= 500_000 ? 2_500 : 900;
 
 const registeredAgent = (state: string, reason: string): ItemDraft => {
   const s = info(state);
@@ -130,7 +154,51 @@ function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       url: ["https://www.acf.hhs.gov/css/employers"],
     },
   ];
-  if (s.wageWithholding) {
+  if (x.state === "CA") {
+    // California opens one payroll account for UI and withholding. Do not use headcount
+    // or annual/global payroll as a substitute for California wages paid this quarter.
+    const wages = p.californiaQuarterlyWagesUsd;
+    const crossed = p.californiaPayrollThresholdDate;
+    if (p.californiaPayrollRegistered || (wages !== undefined && wages <= 100 && !crossed)) {
+      items.shift();
+    } else {
+      const confirmed = crossed !== undefined || (wages !== undefined && wages > 100);
+      items[0] = {
+        ...items[0]!,
+        title: confirmed
+          ? "Register for a California employer payroll tax account"
+          : "Check whether to register for California employer payroll taxes",
+        description:
+          "A commercial employer registers with EDD within 15 days after paying more than $100 in wages in a calendar quarter. Household and other special employer types should check their own rules.",
+        deadline: "Within 15 days after crossing the applicable wage threshold",
+        url: [CA_EDD_REG],
+        ...(confirmed ? {} : CONDITIONAL),
+        ...(crossed ? { due: { type: "date", date: addDays(crossed, 15) } } : {}),
+      };
+    }
+    // Continuing returns remain due for registered employers even in a low-wage quarter.
+    const report = items.find((item) => item.category === "payment")!;
+    if (!p.californiaPayrollRegistered && !crossed && !(wages !== undefined && wages > 100)) {
+      const index = items.indexOf(report);
+      items[index] = {
+        title: "Check whether California quarterly payroll returns apply",
+        category: "filing",
+        jurisdiction: "state",
+        state: "CA",
+        authority: s.labor.name,
+        description:
+          "Employers with an open EDD payroll tax account must file quarterly reports even if they did not pay wages that quarter.",
+        frequency: "ongoing",
+        reason,
+        url: ["https://edd.ca.gov/en/payroll_taxes/required_filings_and_due_dates/"],
+        ...CONDITIONAL,
+      };
+    }
+  }
+  if (x.state === "CA" && n === 0) {
+    return items.filter((item) => item.category === "payment");
+  }
+  if (s.wageWithholding && x.state !== "CA") {
     items.splice(1, 0, {
       title: `Register for state income tax withholding (${s.name})`,
       category: "registration",
@@ -305,6 +373,39 @@ export const stateRules: Rule[] = [
     }),
   },
   {
+    id: "state.ca-initial-statement",
+    description: "California first Statement of Information for LLCs and stock corporations",
+    inputs: [
+      "entityType",
+      "isFormed",
+      "formationState",
+      "multistate",
+      "formationDate",
+      "californiaRegistrationDate",
+    ],
+    when: (p) =>
+      p.isFormed &&
+      (isLlcSubtype(p) || (isCorpLike(p) && p.entityType !== "nonprofit")) &&
+      (registeredIn(p).includes("CA") || !!p.californiaRegistrationDate),
+    items: (p) => {
+      const date = caRegistration(p);
+      return {
+        title: "File the initial California Statement of Information",
+        category: "filing",
+        jurisdiction: "state",
+        state: "CA",
+        authority: "California Secretary of State",
+        description:
+          "The initial filing is separate from the recurring Statement of Information. For a business formed elsewhere, count from its first California registration, not its formation elsewhere.",
+        frequency: "once",
+        deadline: "Within 90 days of initial California formation or registration",
+        ...(date ? { due: { type: "date", date: addDays(date, 90) } } : {}),
+        reason: "A California LLC or stock corporation, or an equivalent entity registering in California",
+        url: [CA_SOS_STATEMENT],
+      };
+    },
+  },
+  {
     id: "state.annual-report",
     description: "Annual or biennial entity report with fee and deadline",
     inputs: ["entityType", "formationState", "isFormed", "multistate", "formationDate"],
@@ -337,10 +438,21 @@ export const stateRules: Rule[] = [
   {
     id: "state.entity-tax",
     description: "Entity-level income, franchise or gross-receipts taxes",
-    inputs: ["entityType", "isFormed", "multistate"],
+    inputs: [
+      "entityType",
+      "isFormed",
+      "multistate",
+      "formationState",
+      "californiaRegistrationDate",
+      "californiaDoingBusiness",
+    ],
     when: (p) => p.isFormed && p.entityType !== "sole_proprietorship",
-    items: (p) =>
-      operating(p).map((x) => {
+    items: (p) => {
+      const states = operating(p);
+      if (isSeparateEntity(p) && caEntityTaxReason(p) && !states.some((x) => x.state === "CA")) {
+        states.push({ state: "CA", home: false, hasProperty: false, employeeCount: 0 });
+      }
+      return states.map((x) => {
         const s = info(x.state);
         return {
           title: `Register for and file ${s.name} entity-level taxes`,
@@ -356,74 +468,112 @@ export const stateRules: Rule[] = [
           cost: VARIES(
             "The tax depends on the entity's income, receipts or capital; there is no separate filing fee.",
           ),
-          reason: `${p.entityType} with ${x.home ? "its principal place of business" : "employees or property"} in ${x.state}`,
-          url: s.links.entityTax,
+          reason:
+            x.state === "CA" && caEntityTaxReason(p)
+              ? caEntityTaxReason(p)!
+              : `${p.entityType} with ${x.home ? "its principal place of business" : "employees or property"} in ${x.state}`,
+          url: x.state === "CA" ? [...s.links.entityTax, CA_FTB_NEXUS] : s.links.entityTax,
         };
-      }),
+      });
+    },
   },
   {
     id: "state.ca-franchise-tax",
-    description: "California minimum franchise tax and LLC fee",
-    inputs: ["entityType", "state", "annualRevenue"],
+    description: "California minimum franchise tax, annual tax and LLC fee",
+    inputs: [
+      "entityType",
+      "state",
+      "isFormed",
+      "formationState",
+      "multistate",
+      "llcTaxClassification",
+      "sCorpElection",
+      "californiaRegistrationDate",
+      "californiaDoingBusiness",
+      "firstTaxYearStartDate",
+      "californiaLlcTotalIncomeUsd",
+    ],
     when: (p) =>
       p.isFormed &&
-      operating(p).some((x) => x.state === "CA") &&
-      (isLlcSubtype(p) ||
-        p.entityType === "c_corp" ||
-        p.entityType === "s_corp" ||
-        p.entityType === "pc" ||
-        p.entityType === "benefit_corp" ||
-        p.entityType === "pllc"),
+      !!caEntityTaxReason(p) &&
+      (isLlcLike(p) || (isCorpLike(p) && p.entityType !== "nonprofit")),
     items: (p) => {
+      const corp = taxAsCorporation(p);
+      const llc = isLlcSubtype(p);
+      const first = p.firstTaxYearStartDate;
+      const year = first ? Number(first.slice(0, 4)) : undefined;
+      const sb122 = !corp && year !== undefined && year >= 2027 && year <= 2029;
+      const reason = caEntityTaxReason(p)!;
       const out: ItemDraft[] = [
         {
-          title: "Pay California minimum franchise tax ($800)",
+          title: corp ? "Review California minimum franchise tax" : "Pay California annual entity tax",
           category: "payment",
           jurisdiction: "state",
           state: "CA",
-          authority: "California Franchise Tax Board",
-          description: isCorpLike(p)
-            ? "Minimum $800 franchise tax; S corporations pay the greater of $800 or 1.5% of net income."
-            : "Annual $800 minimum tax for LLCs (Form 3522), plus Form 568 / 100 / 100S return.",
-          rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=3",
-          anchor: "fiscal_year_start",
-          deadline:
-            "15th day of the 4th month of the tax year (estimated); return due 15th day of 3rd/4th month after year end",
-          cost: { basis: "flat", amount: 800, currency: "USD" },
-          reason: "Entity is doing business in California",
-          url: [
-            isCorpLike(p)
-              ? "https://www.ftb.ca.gov/file/business/types/corporations/index.html"
-              : "https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html",
-          ],
+          authority: CA_FTB,
+          description: corp
+            ? "The minimum is generally $800. A newly incorporated or qualified corporation generally does not owe the minimum in its first taxable year, but still owes any applicable income tax. LLCs taxed as corporations should verify their treatment with FTB."
+            : "The annual tax is generally $800. Under SB 122, qualifying newly formed LLCs not taxed as corporations, LPs and LLPs pay $400 for the first taxable year if it begins in 2027, 2028 or 2029, then $800 in later years. Verify short-year exceptions with FTB.",
+          ...(!corp && llc
+            ? {
+                rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=3",
+                anchor: "fiscal_year_start" as const,
+                deadline:
+                  "Generally the 15th day of the 4th month of the tax year; verify the initial short-year deadline",
+              }
+            : {
+                frequency: "ongoing" as const,
+                deadline: "Check the FTB instructions for your California entity type and tax year",
+              }),
+          cost: corp
+            ? VARIES("The first-year minimum may not apply; applicable income tax is separate.")
+            : sb122
+              ? VARIES(
+                  "The first taxable year provided is in the SB 122 window: $400 if the new entity qualifies, then $800 in later years.",
+                )
+              : VARIES(
+                  first === undefined
+                    ? "Generally $800; $400 for an eligible first taxable year beginning in 2027–2029."
+                    : "Generally $800; the first taxable year provided is outside the SB 122 reduction window.",
+                ),
+          reason,
+          url: corp
+            ? [CA_CORPORATIONS, CA_FTB_NEXUS]
+            : [
+                llc
+                  ? CA_LLC
+                  : p.entityType === "lp"
+                    ? "https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html"
+                    : "https://www.ftb.ca.gov/file/business/types/limited-liability-company/limited-liability-partnership.html",
+                CA_SB122,
+                CA_FTB_NEXUS,
+              ],
         },
       ];
-      if (isLlcSubtype(p) && p.annualRevenue >= 250_000) {
+      const income = p.californiaLlcTotalIncomeUsd;
+      if (llc && !corp && (income === undefined || income >= 250_000)) {
         out.push({
-          title: "Pay California LLC fee on gross receipts (Form 3536)",
+          key: "llc-fee",
+          title:
+            income === undefined
+              ? "Check whether the California LLC fee applies (Form 3536)"
+              : "Pay California LLC fee (Form 3536)",
           category: "payment",
           jurisdiction: "state",
           state: "CA",
-          authority: "California Franchise Tax Board",
+          authority: CA_FTB,
           description:
-            "Tiered annual fee for LLCs with California-source gross receipts of $250,000 or more.",
-          rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=5",
-          anchor: "fiscal_year_start",
-          deadline: "15th day of the 6th month of the tax year",
-          cost: {
-            basis: "flat",
-            amount:
-              p.annualRevenue >= 5_000_000
-                ? 11_790
-                : p.annualRevenue >= 1_000_000
-                  ? 6_000
-                  : p.annualRevenue >= 500_000
-                    ? 2_500
-                    : 900,
-            currency: "USD",
-          },
-          reason: `Annual revenue is ${p.annualRevenue}`,
-          url: ["https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html"],
+            "The tiered fee uses total income from or attributable to California, including applicable cost of goods sold, not total worldwide revenue. It applies at $250,000 or more.",
+          ...(income === undefined
+            ? { ...CONDITIONAL, frequency: "once" as const }
+            : { rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=5", anchor: "fiscal_year_start" as const }),
+          deadline: "Estimated fee due the 15th day of the 6th month of the tax year",
+          cost:
+            income === undefined
+              ? VARIES("Calculate California-source total income before choosing a fee tier.")
+              : { basis: "flat", amount: californiaLLCFee(income), currency: "USD" },
+          reason: income === undefined ? reason : `California-source total income is ${usd(income)}`,
+          url: [CA_LLC, "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2024/06.html"],
         });
       }
       return out;
@@ -457,12 +607,29 @@ export const stateRules: Rule[] = [
   {
     id: "state.sales-tax",
     description: "Sales tax registration and returns, including economic nexus",
-    inputs: ["sellsTaxableGoods", "industry", "multistate"],
+    inputs: ["sellsTaxableGoods", "industry", "multistate", "californiaMarketplaceOnly"],
     when: (p) => salesStates(p).length > 0,
     items: (p) =>
       salesStates(p).flatMap(({ x, reason }): ItemDraft[] => {
         const s = info(x.state);
         const agency = s.salesTax.agency ?? s.revenue;
+        if (x.state === "CA" && p.californiaMarketplaceOnly === undefined) {
+          return [
+            {
+              ...CONDITIONAL,
+              title: "Check California seller registration and sales tax duties",
+              category: "registration",
+              jurisdiction: "state",
+              state: x.state,
+              authority: agency.name,
+              description:
+                "A seller with only California sales covered by a registered marketplace facilitator generally does not register or file for those sales. Direct sales and other taxable activities may require a seller's permit or use-tax registration. Existing account holders should confirm filing or closure with CDTFA.",
+              frequency: "once",
+              reason,
+              url: [CA_MARKETPLACE, ...(s.links.salesTax ?? agency.url)],
+            },
+          ];
+        }
         if (!s.salesTax.statewide) {
           return [
             {
@@ -536,9 +703,25 @@ export const stateRules: Rule[] = [
   {
     id: "state.employer",
     description: "Unemployment insurance, withholding, new hires, workers' comp and paid leave",
-    inputs: ["employeeCount", "annualPayroll", "industry", "multistate"],
-    when: (p) => p.presence.some((x) => x.employeeCount > 0),
-    items: (p) => p.presence.filter((x) => x.employeeCount > 0).flatMap((x) => employerItems(x, p)),
+    inputs: [
+      "employeeCount",
+      "annualPayroll",
+      "industry",
+      "multistate",
+      "californiaQuarterlyWagesUsd",
+      "californiaPayrollThresholdDate",
+      "californiaPayrollRegistered",
+    ],
+    when: (p) => !!p.californiaPayrollRegistered || p.presence.some((x) => x.employeeCount > 0),
+    items: (p) => {
+      const states = p.presence.filter(
+        (x) => x.employeeCount > 0 || (x.state === "CA" && p.californiaPayrollRegistered),
+      );
+      if (p.californiaPayrollRegistered && !states.some((x) => x.state === "CA")) {
+        states.push({ state: "CA", home: false, hasProperty: false, employeeCount: 0 });
+      }
+      return states.flatMap((x) => employerItems(x, p));
+    },
   },
   {
     id: "state.trade-name",
@@ -582,6 +765,7 @@ export const stateRules: Rule[] = [
 export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }[] {
   const out: { x: Presence; reason: string }[] = [];
   for (const x of p.presence) {
+    if (x.state === "CA" && p.californiaMarketplaceOnly === true) continue;
     if (x.home) {
       if (p.sellsTaxableGoods || p.industry === "retail" || p.industry === "restaurant") {
         out.push({ x, reason: "Business sells taxable goods" });
@@ -592,10 +776,13 @@ export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }
     const sales = x.salesUsd ?? 0;
     if (physical(x) && p.sellsTaxableGoods) {
       out.push({ x, reason: `Physical presence in ${x.state} and the business sells taxable goods` });
-    } else if (threshold !== null && sales >= threshold) {
+    } else if (threshold !== null && (x.state === "CA" ? sales > threshold : sales >= threshold)) {
       out.push({
         x,
-        reason: `Sales of ${sales} into ${x.state} meet its economic nexus threshold of ${threshold}`,
+        reason:
+          x.state === "CA"
+            ? `Reported sales exceed ${usd(threshold)}; verify combined California sales of tangible personal property by you and related persons in the current or previous calendar year`
+            : `Sales of ${sales} into ${x.state} meet its economic nexus threshold of ${threshold}`,
       });
     } else if (threshold === null && sales > 0) {
       // No statewide sales tax; nothing to register for.
