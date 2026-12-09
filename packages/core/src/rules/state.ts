@@ -116,18 +116,30 @@ function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       url: s.links.uiRegistration,
     },
     {
-      title: `Report new hires to the ${s.name} new hire directory`,
+      title:
+        x.state === "CA"
+          ? "Report new and qualifying rehired California employees (DE 34)"
+          : `Report new hires to the ${s.name} new hire directory`,
       category: "filing",
       jurisdiction: "state",
       state: x.state,
-      authority: `${s.name} new hire reporting center`,
+      authority:
+        x.state === "CA"
+          ? "California Employment Development Department"
+          : `${s.name} new hire reporting center`,
       description:
-        "Federal law requires reporting each new hire within 20 days of hire (some states require sooner).",
+        x.state === "CA"
+          ? "Report each new employee who works in California to EDD within 20 calendar days of their first day performing services for pay. Also report rehires after at least 60 consecutive days of separation within 20 calendar days of their return to paid work. File Form DE 34 through e-Services for Business or use the other EDD filing options."
+          : "Federal law requires reporting each new hire within 20 days of hire (some states require sooner).",
       frequency: "per_event",
       cost: FREE("There is no fee to report a new hire."),
       ...penaltyOf({ penalty: s.penalties.newHire }),
       reason,
-      url: ["https://www.acf.hhs.gov/css/employers"],
+      ...(x.state === "CA" ? { formId: "DE 34" } : {}),
+      url:
+        x.state === "CA"
+          ? ["https://edd.ca.gov/new_hire_reporting"]
+          : ["https://www.acf.hhs.gov/css/employers"],
     },
   ];
   if (s.wageWithholding) {
@@ -690,12 +702,70 @@ export const extraStateRules: Rule[] = [
           jurisdiction: "state" as const,
           state: x.state,
           authority: info(x.state).labor.name,
-          description: `${info(x.state).name} requires employers with ${info(x.state).paidSickLeave!.minEmployees}+ employees to provide paid sick leave, post notice and keep records.`,
+          description:
+            x.state === "CA"
+              ? "Generally, California employees qualify after working for the same employer in California for at least 30 days within a year and may use leave beginning on their 90th day of employment. Allow at least 40 hours or five days of paid sick leave per year, whichever is greater. Follow the accrual or frontloading rules, post the notice, show available leave on wage statements or a separate writing, and check for more protective local rules."
+              : `${info(x.state).name} requires employers with ${info(x.state).paidSickLeave!.minEmployees}+ employees to provide paid sick leave, post notice and keep records.`,
           frequency: "ongoing" as const,
           cost: FREE("There is no fee; the cost is the paid leave employees earn."),
           reason: `${x.employeeCount} employees in ${x.state}, at or above the state's ${info(x.state).paidSickLeave!.minEmployees}-employee threshold`,
-          url: info(x.state).links.laborPosters,
+          url:
+            x.state === "CA"
+              ? ["https://www.dir.ca.gov/dlse/paid_sick_leave.htm"]
+              : info(x.state).links.laborPosters,
         })),
+  },
+
+  {
+    id: "state.california-industry-wage-checks",
+    description: "California industry-specific wage coverage checks",
+    inputs: ["employeeCount", "multistate", "industry", "foodService", "naics", "activities"],
+    when: (p) => p.presence.some((x) => x.state === "CA" && x.employeeCount > 0),
+    items: (p) => {
+      // A payroll address or industry code alone cannot establish the chain or facility tests.
+      const prompt = {
+        category: "recordkeeping" as const,
+        jurisdiction: "state" as const,
+        state: "CA",
+        authority: "California Labor Commissioner",
+        frequency: "ongoing" as const,
+        kind: "prompt" as const,
+        verificationLevel: "page_only" as const,
+        reason: "Has employees working in California",
+      };
+      const items: ItemDraft[] = [];
+      if (p.foodService === true || p.industry === "restaurant" || p.naics?.startsWith("722")) {
+        items.push({
+          ...prompt,
+          key: "fast-food",
+          title: "Check California's fast-food minimum wage",
+          description:
+            "California's fast-food law generally covers limited-service restaurants in standardized national chains with at least 60 establishments and more than half of gross revenue from food or beverages for immediate consumption. A franchise can qualify; specific establishments are exempt. The state order sets a floor of $20 per hour from April 1, 2024. Confirm current rates and any higher general local minimum with the Labor Commissioner.",
+          url: [
+            "https://www.dir.ca.gov/dlse/Fast-Food-Minimum-Wage-FAQ.htm",
+            "https://www.dir.ca.gov/t8/11000_1.html",
+          ],
+        });
+      }
+      if (
+        p.industry === "healthcare" ||
+        p.naics?.startsWith("62") ||
+        p.activities?.includes("healthcare-facility-services")
+      ) {
+        items.push({
+          ...prompt,
+          key: "health-care",
+          title: "Check California's health care worker minimum wage",
+          description:
+            "Use the state's wage schedule for the facility category and effective date, not one rate for all health care workers. The rules can cover patient care and support workers, including some contractor employees. Some facilities and roles are excluded. If you supply staff to a covered facility, check joint employment and the more-than-half-of-a-workweek test.",
+          url: [
+            "https://www.dir.ca.gov/dlse/Health-Care-Worker-Minimum-Wage-FAQ.htm",
+            "https://www.dir.ca.gov/iwc/MW-2026-Supplement-Health-Care.pdf",
+          ],
+        });
+      }
+      return items;
+    },
   },
   {
     id: "state.labor-posters",
