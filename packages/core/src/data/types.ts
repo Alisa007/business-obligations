@@ -416,6 +416,8 @@ export interface LocalItem {
   obligationType?: (typeof OBLIGATION_TYPES)[number];
   /** How far the item was confirmed; `requirement` when omitted. */
   verificationLevel?: (typeof VERIFICATION_LEVELS)[number];
+  /** A verified rule may still need a prompt when its applicability cannot be determined from the profile. */
+  kind?: "prompt";
   /** Profile `activities` that trigger the item even when the NAICS code does not match. */
   activities?: string[];
   /** License classification, for example the CSLB class "C-10". */

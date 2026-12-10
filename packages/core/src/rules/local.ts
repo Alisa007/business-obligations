@@ -1,3 +1,4 @@
+import { countyLabel } from "../jurisdiction";
 import { allHold, anyHold, validateApplicability } from "../applicability";
 import { feeCost, penaltyOf } from "../fee";
 import { draftSchedule } from "../rrule";
@@ -62,7 +63,7 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
   const level = it.verificationLevel ?? "requirement";
   const confirmed = level === "requirement";
   return {
-    ...(confirmed ? {} : { kind: "prompt" as const, verificationLevel: level }),
+    ...(!confirmed || it.kind === "prompt" ? { kind: "prompt" as const, verificationLevel: level } : {}),
     ...(it.obligationType ? { obligationType: it.obligationType } : {}),
     ...(it.classification ? { classification: it.classification } : {}),
     ...(it.issuerLevel ? { issuerLevel: it.issuerLevel } : {}),
@@ -140,6 +141,25 @@ export function seededCityRule(lookup: CityLookup, id = "local.seeded-city"): Ru
   };
 }
 
+const INCORPORATED_JEFFERSON = new Set([
+  "grand isle",
+  "gretna",
+  "harahan",
+  "kenner",
+  "jean lafitte",
+  "westwego",
+]);
+
+function countyItemAtPlace(it: LocalItem, p: ResolvedProfile): boolean {
+  // Recognized municipalities have their own occupational and lodging permits. Other addresses
+  // get a boundary check, not a definitive unincorporated-area requirement.
+  return !(
+    (it.id === "jefferson-parish-la.occupational-license" ||
+      it.id === "jefferson-parish-la.lodging-license") &&
+    INCORPORATED_JEFFERSON.has(p.city.trim().toLowerCase())
+  );
+}
+
 /**
  * A rule that emits county-level items from county seeds (for example business personal property returns filed
  * with the county assessor). Pass your own list with `seededCountyRule(indexCounties(seeds), "my.counties")`.
@@ -152,18 +172,20 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
     when: (p) => (lookup(p.state, p.county)?.items.length ?? 0) > 0,
     items: (p) => {
       const j = lookup(p.state, p.county)!;
-      return applicable(j.items, p).map((it) => ({
-        title: it.title,
-        category: it.category,
-        jurisdiction: "county" as const,
-        state: p.state,
-        authority: it.authority,
-        description: it.description,
-        ...draftSchedule(it),
-        url: it.url ? [...it.url] : undefined,
-        ...extras(it, j.checkedOn),
-        reason: `Business is located in ${j.county} County, ${j.state}`,
-      }));
+      return applicable(j.items, p)
+        .filter((it) => countyItemAtPlace(it, p))
+        .map((it) => ({
+          title: it.title,
+          category: it.category,
+          jurisdiction: "county" as const,
+          state: p.state,
+          authority: it.authority,
+          description: it.description,
+          ...draftSchedule(it),
+          url: it.url ? [...it.url] : undefined,
+          ...extras(it, j.checkedOn),
+          reason: `Business is located in ${countyLabel(j.county, j.state)}, ${j.state}`,
+        }));
     },
   };
 }
@@ -172,16 +194,29 @@ export const localRules: Rule[] = [
   {
     id: "local.business-license",
     description: "General local business license for the state's licensing regime",
-    inputs: ["state", "city", "county", "zip"],
-    when: () => true,
+    inputs: ["state", "city", "county", "zip", "homeBased"],
+    when: (p) =>
+      !["MT", "LA", "CA"].includes(p.state) ||
+      ![
+        ...(findCity(p.state, p.city, p.county)?.items ?? []),
+        ...(p.state === "LA"
+          ? (findCounty(p.state, p.county)?.items ?? []).filter((it) => countyItemAtPlace(it, p))
+          : []),
+      ].some(
+        (it) =>
+          it.supersedes?.includes("local.business-license") &&
+          applicable([it], p).length > 0 &&
+          (p.state !== "CA" ||
+            (it.kind !== "prompt" && (it.verificationLevel ?? "requirement") === "requirement")),
+      ),
     items: (p) => {
       const s = stateInfo(p.state);
       return {
-        title: `${s.local.title} — ${p.city}, ${p.county} County, ${s.name}`,
+        title: `${s.local.title} — ${p.city}, ${countyLabel(p.county, p.state)}, ${s.name}`,
         category: "license",
         jurisdiction: "city",
         state: p.state,
-        authority: `${s.local.authority}: ${p.city} / ${p.county} County${p.zip ? ` (ZIP ${p.zip})` : ""}`,
+        authority: `${s.local.authority}: ${p.city} / ${countyLabel(p.county, p.state)}${p.zip ? ` (ZIP ${p.zip})` : ""}`,
         description: s.local.description,
         rrule: "FREQ=YEARLY",
         anchor: "license_issued",
@@ -208,7 +243,12 @@ export const localRules: Rule[] = [
     id: "local.home-occupation",
     description: "Home occupation permit",
     inputs: ["homeBased", "city", "county", "state"],
-    when: (p) => p.homeBased,
+    when: (p) =>
+      p.homeBased &&
+      (p.state !== "MT" ||
+        !applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some((it) =>
+          it.supersedes?.includes("local.home-occupation"),
+        )),
     items: (p) => {
       const url = stateInfo(p.state).local.url;
       return {
@@ -216,7 +256,7 @@ export const localRules: Rule[] = [
         category: "permit",
         jurisdiction: "city",
         state: p.state,
-        authority: `${p.city} (${p.county} County) planning/zoning department`,
+        authority: `${p.city} (${countyLabel(p.county, p.state)}) planning/zoning department`,
         description:
           "Home-based businesses need a home occupation permit and must comply with zoning limits (signage, customers, employees).",
         frequency: "once",
@@ -239,7 +279,13 @@ export const localRules: Rule[] = [
     id: "local.certificate-of-occupancy",
     description: "Certificate of occupancy for commercial premises",
     inputs: ["homeBased", "industry", "city", "county", "state", "floorAreaSqFt"],
-    when: (p) => !p.homeBased && p.industry !== "transportation",
+    when: (p) =>
+      !p.homeBased &&
+      p.industry !== "transportation" &&
+      (p.state !== "MT" ||
+        !findCity(p.state, p.city, p.county)?.items.some((it) =>
+          it.supersedes?.includes("local.certificate-of-occupancy"),
+        )),
     items: (p) => {
       const url = stateInfo(p.state).local.url;
       return {
@@ -247,7 +293,7 @@ export const localRules: Rule[] = [
         category: "permit",
         jurisdiction: "city",
         state: p.state,
-        authority: `${p.city} (${p.county} County) building department`,
+        authority: `${p.city} (${countyLabel(p.county, p.state)}) building department`,
         description: "The commercial space must be approved for its intended use before operating.",
         frequency: "once",
         cost: {
