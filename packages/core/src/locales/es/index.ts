@@ -3,6 +3,7 @@ import { labels } from "./labels";
 import californiaEmployerAndRenewalAudit from "./strings/california-employer-and-renewal-audit.json";
 import californiaWorksiteAndPayroll from "./strings/california-worksite-and-payroll-audit.json";
 import caCountyMobileFood43 from "./strings/california-county-mobile-food-audit-43.json";
+import caCountyMobileFood44 from "./strings/california-county-mobile-food-audit-44.json";
 import caCountyCottageFood42 from "./strings/california-county-cottage-food-audit-42.json";
 import caCountyCottageFood41 from "./strings/california-county-cottage-food-audit-41.json";
 import caCountyHomeOccupation40 from "./strings/california-county-home-occupation-audit-40.json";
@@ -77,6 +78,7 @@ export const es: Catalog = {
     ...caCountyCottageFood41,
     ...caCountyCottageFood42,
     ...caCountyMobileFood43,
+    ...caCountyMobileFood44,
     ...caCityLicense36,
     ...caCountyLicense35,
     ...caCityLicense34,
