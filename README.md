@@ -236,6 +236,10 @@ For California activity-specific checks, use `homeBased: true` with `activities:
   workers' comp thresholds (including hours and payroll tests), paid leave and paid sick leave, general state
   licenses, DBA filing level and office, LLC publication, workplace notices, professional boards (attorney, CPA,
   physician, architect, engineer) and industry licensing authorities including cannabis regulators.
+- **California worksite checks:** confirm the actual worksite, not just the postal city. Pass the activity
+  `unincorporated-la-county-worksite` for a confirmed unincorporated Los Angeles County worksite or
+  `unincorporated-alameda-site` for a confirmed unincorporated Alameda County parcel if its postal city would
+  otherwise suggest city jurisdiction. These checks do not set a calendar deadline when coverage is uncertain.
 - **Industry licences by NAICS code (New York, about 200 items):** give `naics` and the plan adds the state licences,
   permits, registrations and recurring filings that apply to that line of business, each with its official page and
   the date it was checked. The items live in `data/industries/NY.json` and show only when the business's code starts

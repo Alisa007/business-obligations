@@ -106,28 +106,28 @@
     "title": "Register with CalSavers or certify a retirement plan exemption",
     "category": "registration",
     "authority": "CalSavers Retirement Savings Program (California State Treasurer)",
-    "description": "Employers with at least one W-2 employee that do not offer a qualified plan must register and enroll eligible employees, or certify an exemption. The 1 to 4 employee deadline was December 31, 2025; a secondary source says employers that first have an employee in 2026 have until December 31, 2026. Penalty reported as $250 per eligible employee after 90 days of noncompliance, and another $500 after 180 days.",
-    "frequency": "ongoing",
-    "url": ["https://www.calsavers.com/employers"],
-    "appliesTo": ["employees"],
-    "appliesWhen": [
-      {
-        "field": "hasQualifiedRetirementPlan",
-        "op": "!=",
-        "value": true,
-        "description": "Does not sponsor a qualified retirement plan"
-      }
+    "description": "CalSavers assesses most employers each spring using prior-year California EDD employee filings. A business generally qualifies if it averaged at least one California employee, at least one is age 18 or older, and it does not sponsor a qualified retirement plan. Owners-only employers and government, religious and tribal entities are exempt. If the program finds you newly subject, follow its notice or confirm the due date in the employer portal; the ordinary annual assessment deadline is December 31. An employer already past its deadline should act now. Employers with a qualified plan certify their exemption rather than enrolling.",
+    "frequency": "once",
+    "verificationLevel": "page_only",
+    "url": [
+      "https://www.calsavers.com/home/frequently-asked-questions.html?language=en",
+      "https://employer.calsavers.com/home/help-center/registration.html"
     ],
-    "checkedOn": "2026-10-16",
-    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "exemptions": [
+      "Qualified retirement plans",
+      "Owners-only businesses",
+      "Government, religious and tribal entities"
+    ],
     "feeDetail": {
       "basis": "none",
       "amount": 0,
-      "note": "There is no fee to file or register."
+      "note": "There is no fee to enroll or certify an exemption."
     },
     "penalty": {
       "basis": "per_item",
-      "note": "$250 per eligible employee after 90 days of noncompliance, and another $500 after 180 days.",
+      "note": "$250 per eligible employee if the employer has not complied within 90 days after service of notice, plus $500 per eligible employee if the employer has not complied within 180 days after notice.",
       "perUnit": 250
     }
   },
@@ -268,6 +268,88 @@
     "url": [
       "https://www.dir.ca.gov/dlse/FAQ_Overtime.htm",
       "https://www.dir.ca.gov/dlse/FAQ_OvertimeExceptions.html"
+    ],
+    "frequency": "ongoing",
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "verificationLevel": "page_only"
+  },
+  {
+    "id": "ca.final-wages-at-separation",
+    "title": "Pay final California wages when employment ends",
+    "authority": "California Labor Commissioner",
+    "category": "recordkeeping",
+    "description": "Generally pay a discharged employee immediately. For a resignation without a definite-term written contract, pay at departure if the employee gave at least 72 hours of notice; otherwise pay within 72 hours. Include earned unused vacation when required. Check industry-specific exceptions and the waiting-time penalty for willful delay, which can run up to 30 days.",
+    "url": [
+      "https://www.dir.ca.gov/dlse/faq_paydays.html",
+      "https://dir.ca.gov/dlse/FAQ_WaitingTimePenalty.htm"
+    ],
+    "frequency": "per_event",
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    }
+  },
+  {
+    "id": "ca.new-hire-wage-notice",
+    "title": "Check California written wage notices at hire and after changes",
+    "authority": "California Labor Commissioner",
+    "category": "recordkeeping",
+    "description": "Give covered employees the Labor Code wage notice by their first day of work in the language normally used to communicate employment information. Use the state template for pay, payday, employer details and required disclosures. Update required details within seven calendar days unless a timely compliant wage statement or other required written notice supplies the change. Check the overtime-exempt and qualifying union exceptions.",
+    "url": [
+      "https://www.dir.ca.gov/dlse/faqs-noticetoemployee.html",
+      "https://www.dir.ca.gov/dlse/LC_2810.5_Notice.pdf"
+    ],
+    "frequency": "per_event",
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "verificationLevel": "page_only"
+  },
+  {
+    "id": "ca.itemized-wage-statements",
+    "title": "Provide California itemized wage statements",
+    "authority": "California Labor Commissioner",
+    "category": "recordkeeping",
+    "description": "Give employees accurate written wage statements semimonthly or with each wage payment. List the required items, including the pay period, gross and net pay, deductions, employer information and applicable hours and rates. Use only the last four digits of the Social Security number or an alternative employee ID. The hours disclosure has exceptions; verify piece-rate and temporary-services rules if applicable.",
+    "url": [
+      "https://www.dir.ca.gov/dlse/faq_paydays.html",
+      "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=226."
+    ],
+    "frequency": "ongoing",
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    }
+  },
+  {
+    "id": "ca.indoor-heat-illness-prevention",
+    "title": "Check California indoor heat illness prevention",
+    "authority": "Cal/OSHA",
+    "category": "recordkeeping",
+    "description": "Check indoor work areas that reach 82°F while employees are present. When the rule applies, provide water, cool-down areas, training and a written plan. Assessment and controls generally start at a temperature or heat index of 87°F, or at 82°F with heat-restricting clothing or high radiant heat. Check the narrow incidental-exposure exception and assess outdoor work under its separate standard.",
+    "url": [
+      "https://www.dir.ca.gov/Title8/3396.html",
+      "https://www.dir.ca.gov/dosh/heat-illness/indoor.html"
     ],
     "frequency": "ongoing",
     "appliesTo": ["employees"],
