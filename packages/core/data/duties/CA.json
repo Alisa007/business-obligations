@@ -1,51 +1,73 @@
 [
   {
     "id": "ca.unclaimed-property-report",
-    "title": "File the annual unclaimed property holder report (California)",
+    "title": "Check whether you must report unclaimed property to California",
     "category": "filing",
-    "authority": "California unclaimed property program",
-    "description": "Businesses holding property that has gone unclaimed — uncashed payroll or vendor checks, customer credits and refunds, unused gift cards, deposits — must report and turn it over to the state each year, after sending the owner a due diligence notice before the deadline. The annual report and payment are due October 31 for general property. California splits the filing: a preliminary report is due October 31 and the final remittance between June 1 and June 15. Which state's law applies depends on the owner's last known address, or the business's state of incorporation when there is none, so a business can owe reports to several states.",
-    "rrule": "FREQ=YEARLY;BYMONTH=10;BYMONTHDAY=31",
-    "url": ["https://www.sco.ca.gov/upd_rptg.html"],
+    "authority": "California State Controller",
+    "description": "If you hold property reportable to California, send any required owner notices and file two separate reports. Most holders file a Notice Report before November 1, without payment, then a Remit Report with property or payment from June 1 to 15. Life insurers use the separate May and December schedule. The applicable state may depend on the owner’s address or where the holder is incorporated.",
+    "url": ["https://sco.ca.gov/upd_rptg.html", "https://sco.ca.gov/upd_how_to_report.html"],
     "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
+    "checkedOn": "2026-12-09",
     "feeDetail": {
       "basis": "none",
       "amount": 0,
-      "note": "There is no fee to file or register."
-    },
-    "penalty": {
-      "basis": "percent",
-      "note": "Interest of 12% a year from the original due date unless the failure was for reasonable cause (Code Civ. Proc. 1577).",
-      "rate": 12
-    }
-  },
-  {
-    "id": "ca.freelance-written-contract",
-    "title": "Put freelance work of $250 or more in a written contract (California)",
-    "category": "recordkeeping",
-    "authority": "California Labor Commissioner",
-    "description": "Under the Freelance Worker Protection Act (SB 988, from January 1, 2025), hiring a single-person freelancer for $250 or more, counting contracts in the previous 120 days, requires a written contract itemizing the services, their value and the rate and method of pay, with the parties' names and mailing addresses and the payment date. Give the freelancer a signed copy and keep it four years; pay by the contract date or within 30 days of completing the work. Retaliation is prohibited. Damages are in Business and Professions Code section 18100 and following.",
-    "frequency": "per_event",
-    "url": ["https://www.dir.ca.gov/dlse/"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "appliesWhen": [
-      {
-        "field": "largestContractorPaymentUsd",
-        "op": ">=",
-        "value": 250,
-        "description": "Paid a freelancer $250 or more"
-      }
-    ],
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee; this is a contracting requirement."
+      "note": "There is no separate filing fee for this requirement."
     },
     "penalty": {
       "basis": "unknown"
-    }
+    },
+    "frequency": "ongoing",
+    "appliesWhen": [
+      {
+        "field": "californiaUnclaimedPropertySchedule",
+        "op": "!=",
+        "value": "none",
+        "description": "Unclaimed-property reporting schedule has not been confirmed"
+      },
+      {
+        "field": "californiaUnclaimedPropertySchedule",
+        "op": "!=",
+        "value": "general",
+        "description": "Unclaimed-property reporting schedule has not been confirmed"
+      },
+      {
+        "field": "californiaUnclaimedPropertySchedule",
+        "op": "!=",
+        "value": "life_insurance",
+        "description": "Unclaimed-property reporting schedule has not been confirmed"
+      }
+    ],
+    "verificationLevel": "page_only"
+  },
+  {
+    "id": "ca.freelance-written-contract",
+    "title": "Put qualifying freelance work in a written contract (California)",
+    "category": "recordkeeping",
+    "authority": "California Labor Commissioner",
+    "description": "For covered California hiring parties, give a qualifying one-person professional-services freelancer a signed written contract if the agreed compensation reaches $250 under the contract alone or together with contracts between the same parties in the immediately preceding 120 days. Payment is due on the contract date or, if none is specified, within 30 days after completion. Keep the contract for at least four years.",
+    "url": [
+      "https://sjud.senate.ca.gov/system/files/2025-01/2023-24-sjud-legislative-summaries-final-pdf.pdf#page=129",
+      "https://slper.senate.ca.gov/sites/slper.senate.ca.gov/files/All%20Analyses%20%284.10.2024%29.pdf#page=5"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "per_event",
+    "appliesWhen": [
+      {
+        "field": "californiaFreelanceContractTotalUsd",
+        "op": ">=",
+        "value": 250,
+        "description": "Qualifying same-party contract total is at least $250"
+      }
+    ]
   },
   {
     "id": "ca.contractor-classification-abc-test",
@@ -76,22 +98,34 @@
   },
   {
     "id": "ca.data-breach-notification",
-    "title": "Notify residents and regulators of a data breach within 30 days (California)",
+    "title": "Notify affected California residents of a covered data breach",
     "category": "filing",
     "authority": "California Attorney General",
-    "description": "If personal information of residents of the state is acquired without authorization, notify affected residents within 30 days of discovering the breach and the Attorney General if more than 500 residents are affected (Cal. Civ. Code 1798.82 as amended effective January 1, 2026). This is an event-driven duty, so it has no calendar date. Sources in the PR describe the state's rule in different words; check the statute for the exact trigger and content of the notice.",
-    "frequency": "per_event",
-    "url": ["https://oag.ca.gov/privacy/databreach/reporting"],
+    "description": "If California breach notification law applies, notify affected residents within 30 calendar days of discovery or notice of the breach, subject to statutory delays. When a single breach requires notice to more than 500 California residents, submit an electronic sample without personal identifiers to the Attorney General within 15 calendar days after notifying consumers.",
+    "url": [
+      "https://www.oag.ca.gov/privacy/databreach/report-a-breach",
+      "https://dre.ca.gov/files/pdf/relaw/excerpts.pdf#page=109"
+    ],
     "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
+    "checkedOn": "2026-12-09",
     "feeDetail": {
       "basis": "none",
       "amount": 0,
-      "note": "There is no fee to file or register."
+      "note": "There is no separate filing fee for this requirement."
     },
     "penalty": {
       "basis": "unknown"
-    }
+    },
+    "frequency": "per_event",
+    "appliesWhen": [
+      {
+        "field": "hasCaliforniaNotifiableDataBreach",
+        "op": "==",
+        "value": true,
+        "description": "This incident requires California consumer notification"
+      }
+    ],
+    "deadline": "Residents: generally 30 calendar days; Attorney General if required: 15 calendar days after consumer notice"
   },
   {
     "id": "ca.packaging-producer-responsibility",
@@ -465,5 +499,226 @@
     },
     "naics": ["445110", "445120", "445131", "445132", "445310", "445320", "456110", "455211"],
     "activities": ["grocery-store", "supermarket", "convenience-store", "liquor-store", "retail-pharmacy"]
+  },
+  {
+    "id": "ca.unclaimed-property-notice",
+    "title": "File the California unclaimed property Notice Report",
+    "category": "filing",
+    "authority": "California State Controller",
+    "description": "For most holders, file the Notice Report before November 1 after any required owner contact. Do not send money or other property with this report.",
+    "url": [
+      "https://sco.ca.gov/upd_rptg.html",
+      "https://sco.ca.gov/upd_how_to_report.html",
+      "https://sco.ca.gov/Files-UPD/guide_upd_updlaw.pdf#page=41"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "percent",
+      "rate": 12,
+      "note": "Interest of 12% a year from the original due date unless the failure was for reasonable cause (Code Civ. Proc. 1577)."
+    },
+    "rrule": "FREQ=YEARLY;BYMONTH=10;BYMONTHDAY=31",
+    "appliesWhen": [
+      {
+        "field": "californiaUnclaimedPropertySchedule",
+        "op": "==",
+        "value": "general",
+        "description": "Most businesses with property reportable to California"
+      }
+    ]
+  },
+  {
+    "id": "ca.unclaimed-property-remit",
+    "title": "File the California unclaimed property Remit Report and send the property",
+    "category": "filing",
+    "authority": "California State Controller",
+    "description": "For most holders, submit the Remit Report and any property or payment still due between June 1 and June 15. Reunite owners with property when possible before remitting.",
+    "url": [
+      "https://sco.ca.gov/upd_rptg.html",
+      "https://sco.ca.gov/upd_how_to_report.html",
+      "https://sco.ca.gov/Files-UPD/guide_upd_updlaw.pdf#page=41"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "percent",
+      "rate": 12,
+      "note": "Interest of 12% a year from the original due date unless the failure was for reasonable cause (Code Civ. Proc. 1577)."
+    },
+    "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=15",
+    "appliesWhen": [
+      {
+        "field": "californiaUnclaimedPropertySchedule",
+        "op": "==",
+        "value": "general",
+        "description": "Most businesses with property reportable to California"
+      }
+    ],
+    "deadline": "June 1 to June 15"
+  },
+  {
+    "id": "ca.life-insurance-unclaimed-property-notice",
+    "title": "File the California life-insurance unclaimed property Notice Report",
+    "category": "filing",
+    "authority": "California State Controller",
+    "description": "Life insurers file the Notice Report before May 1, without payment or transfer of the property.",
+    "url": [
+      "https://sco.ca.gov/upd_rptg.html",
+      "https://sco.ca.gov/upd_how_to_report.html",
+      "https://sco.ca.gov/Files-UPD/guide_upd_updlaw.pdf#page=41"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "percent",
+      "rate": 12,
+      "note": "Interest of 12% a year from the original due date unless the failure was for reasonable cause (Code Civ. Proc. 1577)."
+    },
+    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+    "appliesWhen": [
+      {
+        "field": "californiaUnclaimedPropertySchedule",
+        "op": "==",
+        "value": "life_insurance",
+        "description": "Life insurer with property reportable to California"
+      }
+    ]
+  },
+  {
+    "id": "ca.life-insurance-unclaimed-property-remit",
+    "title": "File the California life-insurance unclaimed property Remit Report",
+    "category": "filing",
+    "authority": "California State Controller",
+    "description": "Life insurers submit the Remit Report and send the outstanding property or payment from December 1 to 15.",
+    "url": [
+      "https://sco.ca.gov/upd_rptg.html",
+      "https://sco.ca.gov/upd_how_to_report.html",
+      "https://sco.ca.gov/Files-UPD/guide_upd_updlaw.pdf#page=41"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "percent",
+      "rate": 12,
+      "note": "Interest of 12% a year from the original due date unless the failure was for reasonable cause (Code Civ. Proc. 1577)."
+    },
+    "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=15",
+    "appliesWhen": [
+      {
+        "field": "californiaUnclaimedPropertySchedule",
+        "op": "==",
+        "value": "life_insurance",
+        "description": "Life insurer with property reportable to California"
+      }
+    ],
+    "deadline": "December 1 to December 15"
+  },
+  {
+    "id": "ca.freelance-written-contract-check",
+    "title": "Check whether the California freelance contract rule applies",
+    "category": "recordkeeping",
+    "authority": "California Labor Commissioner",
+    "description": "For covered California hiring parties, give a qualifying one-person professional-services freelancer a signed written contract if the agreed compensation reaches $250 under the contract alone or together with contracts between the same parties in the immediately preceding 120 days. Payment is due on the contract date or, if none is specified, within 30 days after completion. Keep the contract for at least four years.",
+    "url": [
+      "https://sjud.senate.ca.gov/system/files/2025-01/2023-24-sjud-legislative-summaries-final-pdf.pdf#page=129",
+      "https://slper.senate.ca.gov/sites/slper.senate.ca.gov/files/All%20Analyses%20%284.10.2024%29.pdf#page=5"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "per_event",
+    "appliesWhen": [
+      {
+        "field": "largestContractorPaymentUsd",
+        "op": ">",
+        "value": 0,
+        "description": "Business pays contractors"
+      }
+    ],
+    "verificationLevel": "page_only"
+  },
+  {
+    "id": "ca.independent-contractor-report",
+    "title": "Report the covered California independent contractor (DE 542)",
+    "category": "filing",
+    "authority": "California Employment Development Department",
+    "description": "For a covered independent contractor, file DE 542 within 20 calendar days of signing a contract for at least $600 or paying that contractor at least $600 in the calendar year, whichever comes first. Check the EDD requirements for the contractor type, California connection, and applicable federal information-return rules. This is separate from filing a federal Form 1099.",
+    "url": ["https://edd.ca.gov/en/payroll_taxes/independent_contractor_reporting"],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "per_event",
+    "appliesWhen": [
+      {
+        "field": "californiaIndependentContractorReportRequired",
+        "op": "==",
+        "value": true,
+        "description": "Covered DE 542 report required"
+      }
+    ],
+    "deadline": "Within 20 calendar days of the earlier qualifying contract or payment"
+  },
+  {
+    "id": "ca.independent-contractor-report-check",
+    "title": "Check whether to file the California independent contractor report (DE 542)",
+    "category": "filing",
+    "authority": "California Employment Development Department",
+    "description": "For a covered independent contractor, file DE 542 within 20 calendar days of signing a contract for at least $600 or paying that contractor at least $600 in the calendar year, whichever comes first. Check the EDD requirements for the contractor type, California connection, and applicable federal information-return rules. This is separate from filing a federal Form 1099.",
+    "url": ["https://edd.ca.gov/en/payroll_taxes/independent_contractor_reporting"],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "per_event",
+    "appliesWhen": [
+      {
+        "field": "largestContractorPaymentUsd",
+        "op": ">",
+        "value": 0,
+        "description": "Business pays contractors"
+      }
+    ],
+    "verificationLevel": "page_only"
   }
 ]
