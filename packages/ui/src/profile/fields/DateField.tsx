@@ -9,14 +9,16 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const iso = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
 
 /** Weeks of a month as rows of 7 cells (ISO dates, or undefined for padding), Sunday first. */
-function monthGrid(year: number, month: number): Array<Array<string | undefined>> {
+function monthGrid(year: number, month: number): (string | undefined)[][] {
   const lead = new Date(Date.UTC(year, month, 1)).getUTCDay();
   const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  const cells: Array<string | undefined> = [
+  const cells: (string | undefined)[] = [
     ...Array<undefined>(lead).fill(undefined),
     ...Array.from({ length: days }, (_, i) => iso(year, month, i + 1)),
   ];
-  while (cells.length % 7) cells.push(undefined);
+  while (cells.length % 7) {
+    cells.push(undefined);
+  }
   return Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
 }
 
@@ -34,11 +36,12 @@ function Calendar({
   const { m, tag, date } = useI18n();
   const start = /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : (min ?? todayIso());
   const [view, setView] = useState({ year: Number(start.slice(0, 4)), month: Number(start.slice(5, 7)) - 1 });
-  const shift = (by: number) =>
+  const shift = (by: number) => {
     setView(({ year, month }) => {
       const d = new Date(Date.UTC(year, month + by, 1));
       return { year: d.getUTCFullYear(), month: d.getUTCMonth() };
     });
+  };
   const monthLabel = new Intl.DateTimeFormat(tag, { month: "long", year: "numeric", timeZone: "UTC" });
   const weekdays = Array.from({ length: 7 }, (_, i) =>
     new Intl.DateTimeFormat(tag, { weekday: "narrow", timeZone: "UTC" }).format(
@@ -48,11 +51,23 @@ function Calendar({
   return (
     <YStack gap="2" width={280}>
       <XStack alignItems="center" justifyContent="space-between">
-        <Button size="sm" aria-label={m.profileForm.previousMonth} onPress={() => shift(-1)}>
+        <Button
+          size="sm"
+          aria-label={m.profileForm.previousMonth}
+          onPress={() => {
+            shift(-1);
+          }}
+        >
           ‹
         </Button>
         <Text fontWeight="600">{monthLabel.format(new Date(Date.UTC(view.year, view.month, 1)))}</Text>
-        <Button size="sm" aria-label={m.profileForm.nextMonth} onPress={() => shift(1)}>
+        <Button
+          size="sm"
+          aria-label={m.profileForm.nextMonth}
+          onPress={() => {
+            shift(1);
+          }}
+        >
           ›
         </Button>
       </XStack>
@@ -76,7 +91,9 @@ function Calendar({
                 disabled={Boolean((min && day < min) || (max && day > max))}
                 aria-label={date(day)}
                 aria-pressed={day === value}
-                onPress={() => onPick(day)}
+                onPress={() => {
+                  onPick(day);
+                }}
               >
                 {Number(day.slice(8))}
               </Button>

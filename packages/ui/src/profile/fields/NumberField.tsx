@@ -60,7 +60,9 @@ export function NumberControl({
   const [draft, setDraft] = useState(shown);
   useEffect(
     // Keep what is being typed ("012", "12.") while it means the same number; otherwise follow the address.
-    () => setDraft((current) => (current !== "" && Number(current) === value ? current : shown)),
+    () => {
+      setDraft((current) => (current !== "" && Number(current) === value ? current : shown));
+    },
     [value, shown],
   );
   // The engine refuses more full-time than all employees (when the employees are given), so that is shown here.
@@ -92,7 +94,9 @@ export function NumberControl({
           onChangeText={(text) => {
             const typed = text.replace(strip, "");
             setDraft(typed);
-            if (firstError(schema, typed)) return;
+            if (firstError(schema, typed)) {
+              return;
+            }
             set({ [field]: typed === "" ? undefined : Number(typed) });
           }}
           onBlur={() => error || setDraft(shown)}
@@ -151,7 +155,9 @@ export function EmployeesField({
   placeholder,
 }: ProfileFieldProps & { placeholder?: string }) {
   const generated = useId();
-  if (useFixedChoices().has("employeeCount")) return null;
+  if (useFixedChoices().has("employeeCount")) {
+    return null;
+  }
   return (
     <WithLocale locale={locale} messages={messages}>
       <EmployeesControl id={id ?? generated} placeholder={placeholder} />

@@ -9,7 +9,318 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
     "Review applicable local licenses and permits in {1}",
     "Revisar las licencias y permisos locales aplicables en {1}",
   ],
+  [
+    "Obtain a {1} business license or tax certificate",
+    "Obtener la licencia comercial o el certificado de impuesto comercial de {1}",
+  ],
+  [
+    "The state's CalGOLD permit database lists a business license or business tax certificate issued by {1} for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
+    "La base de datos estatal de permisos CalGOLD indica que {1} emite una licencia comercial o un certificado de impuesto comercial para las empresas que operan allí. Confirme la tarifa, la fecha de renovación y las exenciones con la ciudad.",
+  ],
+  ["Check whether you need: {1}", "Compruebe si necesita: {1}"],
+  [
+    "The state's CalGOLD permit database lists this for your kind of business: {1}. Whether it applies depends on your activity; confirm with the agency.",
+    "La base de datos estatal de permisos CalGOLD incluye esto para su tipo de negocio: {1}. Que se aplique depende de su actividad; confírmelo con la agencia.",
+  ],
+  ["Check CSLB classification {1}: {2}", "Revisar la clasificación {1} de la CSLB: {2}"],
+  [
+    "CSLB classification {1} ({2}). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
+    "Clasificación {1} de la CSLB ({2}). No existe una licencia aparte para subcontratistas: necesitan la clasificación de la CSLB que cubra su propio trabajo. Compare la descripción de la clasificación con el trabajo que realiza.",
+  ],
+  [
+    "{1}'s own website states that businesses operating there need a city business license or business tax certificate. Confirm the fee, renewal date and exemptions with the city.",
+    "El sitio web de {1} indica que las empresas que operan allí necesitan una licencia comercial o un certificado de impuesto comercial municipal. Confirme la tarifa, la fecha de renovación y las exenciones con la ciudad.",
+  ],
+  [
+    "{1}'s own website has a page for its business license or business tax. Confirm whether your activity needs one, and the fee, renewal date and exemptions with the city.",
+    "El sitio web de {1} tiene una página sobre su licencia comercial o impuesto comercial. Confirme si su actividad la necesita, así como la tarifa, la fecha de renovación y las exenciones con la ciudad.",
+  ],
+  [
+    "Get a {1} building permit before construction work",
+    "Obtener un permiso de construcción de {1} antes de iniciar obras",
+  ],
+  [
+    "Get a {1} encroachment permit before working in the public right-of-way",
+    "Obtener un permiso de ocupación de vía pública de {1} antes de trabajar en ella",
+  ],
+  ["Check the {1} home occupation permit", "Revisar el permiso de actividad en el hogar de {1}"],
+  [
+    "{1}'s website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+    "El sitio web de {1} tiene una página de permisos de construcción. Confirme qué obras requieren permiso y la tarifa antes de cada trabajo.",
+  ],
+  [
+    "{1}'s website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+    "El sitio web de {1} tiene una página de permisos de ocupación de vía pública. El trabajo en calles, aceras u otra vía pública generalmente requiere uno por cada obra.",
+  ],
+  [
+    "{1}'s website has a home occupation page. Confirm whether running the business from a home there needs a permit.",
+    "El sitio web de {1} tiene una página sobre actividades en el hogar. Confirme si operar el negocio desde una vivienda allí requiere permiso.",
+  ],
+  ["Check the {1} fire prevention rules", "Revisar las reglas de prevención de incendios de {1}"],
+  [
+    "{1}'s website has a page about fire prevention. Confirm whether it applies to your work or premises, and any fee, with the city.",
+    "El sitio web de {1} tiene una página sobre prevención de incendios. Confirme si se aplica a su trabajo o local, y la tarifa, con la ciudad.",
+  ],
+  ["Check the {1} building permit rules", "Revisar las reglas de permisos de construcción de {1}"],
+  [
+    "{1}'s website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+    "El sitio web de {1} tiene una página sobre permisos de construcción. Confirme si se aplica a su trabajo o local, y la tarifa, con la ciudad.",
+  ],
+  [
+    "Check the {1} encroachment permit rules",
+    "Revisar las reglas de permisos de ocupación de vía pública de {1}",
+  ],
+  [
+    "{1}'s website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+    "El sitio web de {1} tiene una página sobre permisos de ocupación de vía pública. Confirme si se aplica a su trabajo o local, y la tarifa, con la ciudad.",
+  ],
+  ["Check the {1} home occupation rules", "Revisar las reglas de actividades en el hogar de {1}"],
+  [
+    "{1}'s website has a page about home occupation. Confirm whether it applies to your work or premises, and any fee, with the city.",
+    "El sitio web de {1} tiene una página sobre actividades en el hogar. Confirme si se aplica a su trabajo o local, y la tarifa, con la ciudad.",
+  ],
+  ["Check the {1} grading permit rules", "Revisar las reglas de permisos de nivelación de terreno de {1}"],
+  [
+    "{1}'s website has a page about grading permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+    "El sitio web de {1} tiene una página sobre permisos de nivelación de terreno. Confirme si se aplica a su trabajo o local, y la tarifa, con la ciudad.",
+  ],
+  ["Check the {1} sign permit rules", "Revisar las reglas de permisos de rótulos de {1}"],
+  [
+    "{1}'s website has a page about sign permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+    "El sitio web de {1} tiene una página sobre permisos de rótulos. Confirme si se aplica a su trabajo o local, y la tarifa, con la ciudad.",
+  ],
+  ["Check the {1} demolition permit rules", "Revisar las reglas de permisos de demolición de {1}"],
+  [
+    "{1}'s website has a page about demolition permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+    "El sitio web de {1} tiene una página sobre permisos de demolición. Confirme si se aplica a su trabajo o local, y la tarifa, con la ciudad.",
+  ],
+  [
+    "Check the {1} electrical, plumbing or mechanical permit rules",
+    "Revisar las reglas de permisos eléctricos, de plomería o mecánicos de {1}",
+  ],
+  [
+    "{1}'s website has a page about electrical, plumbing or mechanical permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+    "El sitio web de {1} tiene una página sobre permisos eléctricos, de plomería o mecánicos. Confirme si se aplica a su trabajo o local, y la tarifa, con la ciudad.",
+  ],
+  [
+    "{1}'s website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
+    "El sitio web de {1} indica que se requiere licencia comercial, certificado de impuesto o registro para operar allí. Confirme la tarifa, la fecha de renovación y las exenciones con la ciudad.",
+  ],
+  ["Check the {1} business license rules", "Revisar las reglas de licencia comercial de {1}"],
+  [
+    "{1}'s website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
+    "El sitio web de {1} tiene una página sobre licencia comercial. Confirme si se aplica a su trabajo o local, y la tarifa, con la ciudad.",
+  ],
+  [
+    "Check the business license rules ({1} County)",
+    "Revisar las reglas de licencia comercial (condado de {1})",
+  ],
+  [
+    "The website of {1} County has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the county.",
+    "El sitio web del condado de {1} tiene una página sobre licencia comercial. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
+  ],
+  ["Check the zoning rules ({1} County)", "Revisar las reglas de zonificación (condado de {1})"],
+  [
+    "The website of {1} County has a page about zoning. Confirm whether it applies to your work or premises, and any fee, with the county.",
+    "El sitio web del condado de {1} tiene una página sobre zonificación. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
+  ],
+  [
+    "Check the weights and measures rules ({1} County)",
+    "Revisar las reglas de pesas y medidas (condado de {1})",
+  ],
+  [
+    "The website of {1} County has a page about weights and measures. Confirm whether it applies to your work or premises, and any fee, with the county.",
+    "El sitio web del condado de {1} tiene una página sobre pesas y medidas. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
+  ],
+  [
+    "Check the building permit rules ({1} County)",
+    "Revisar las reglas de permisos de construcción (condado de {1})",
+  ],
+  [
+    "The website of {1} County has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+    "El sitio web del condado de {1} tiene una página sobre permisos de construcción. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
+  ],
+  [
+    "Check the food facility rules ({1} County)",
+    "Revisar las reglas de establecimientos de alimentos (condado de {1})",
+  ],
+  [
+    "The website of {1} County has a page about food facility. Confirm whether it applies to your work or premises, and any fee, with the county.",
+    "El sitio web del condado de {1} tiene una página sobre establecimientos de alimentos. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
+  ],
+  ["Check the cottage food rules ({1} County)", "Revisar las reglas de alimentos caseros (condado de {1})"],
+  [
+    "The website of {1} County has a page about cottage food. Confirm whether it applies to your work or premises, and any fee, with the county.",
+    "El sitio web del condado de {1} tiene una página sobre alimentos caseros. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
+  ],
+  [
+    "Check the hazardous materials rules ({1} County)",
+    "Revisar las reglas de materiales peligrosos (condado de {1})",
+  ],
+  [
+    "The website of {1} County has a page about hazardous materials. Confirm whether it applies to your work or premises, and any fee, with the county.",
+    "El sitio web del condado de {1} tiene una página sobre materiales peligrosos. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
+  ],
+  [
+    "Check the encroachment permit rules ({1} County)",
+    "Revisar las reglas de permisos de ocupación de vía pública (condado de {1})",
+  ],
+  [
+    "The website of {1} County has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+    "El sitio web del condado de {1} tiene una página sobre permisos de ocupación de vía pública. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
+  ],
+  ["Check the air quality rules ({1} County)", "Revisar las reglas de calidad del aire (condado de {1})"],
+  [
+    "The website of {1} County has a page about air quality. Confirm whether it applies to your work or premises, and any fee, with the county.",
+    "El sitio web del condado de {1} tiene una página sobre calidad del aire. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
+  ],
+  ["Obtain the {1} County business license", "Obtener la licencia comercial del condado de {1}"],
+  [
+    "The website of {1} County states that a license is required to do business in the unincorporated area. Confirm the fee, renewal date and exemptions with the county.",
+    "El sitio web del condado de {1} indica que se requiere una licencia para operar en la zona no incorporada. Confirme la tarifa, la fecha de renovación y las exenciones con el condado.",
+  ],
+  [
+    "Check the fire prevention rules ({1} County)",
+    "Revisar las reglas de prevención de incendios (condado de {1})",
+  ],
+  [
+    "The website of {1} County has a page about fire prevention. Confirm whether it applies to your work or premises, and any fee, with the county.",
+    "El sitio web del condado de {1} tiene una página sobre prevención de incendios. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
+  ],
+  [
+    "Check the grading permit rules ({1} County)",
+    "Revisar las reglas de permisos de nivelación de terreno (condado de {1})",
+  ],
+  [
+    "The website of {1} County has a page about grading permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
+    "El sitio web del condado de {1} tiene una página sobre permisos de nivelación de terreno. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
+  ],
+  [
+    "CSLB limited specialty subcategory {1} ({2}), licensed under C-61. Compare its description with the work you do.",
+    "Subcategoría de especialidad limitada {1} ({2}) de la CSLB, con licencia bajo C-61. Compare su descripción con el trabajo que realiza.",
+  ],
+  [
+    "Check the home occupation rules ({1} County)",
+    "Revisar las reglas de actividades en el hogar (condado de {1})",
+  ],
+  [
+    "The website of {1} County has a page about home occupation. Confirm whether it applies to your work or premises, and any fee, with the county.",
+    "El sitio web del condado de {1} tiene una página sobre actividades en el hogar. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
+  ],
   // ── Counties
+  [
+    "Check the building and construction permit ({1} County)",
+    "Revisar: permiso de construcción (condado de {1})",
+  ],
+  [
+    "The state's CalGOLD permit database lists a building and construction permit for {1} County. It covers the unincorporated area; inside a city, ask the city.",
+    "La base de datos estatal de permisos CalGOLD indica permiso de construcción en el condado de {1}. Cubre la zona no incorporada; dentro de una ciudad, consulte a la ciudad.",
+  ],
+  [
+    "The state's CalGOLD permit database lists a building and construction permit for {1} County. Confirm with the agency whether your location and activity are covered.",
+    "La base de datos estatal de permisos CalGOLD indica permiso de construcción en el condado de {1}. Confirme con la agencia si cubre su ubicación y actividad.",
+  ],
+  [
+    "Check the land use and zoning approval ({1} County)",
+    "Revisar: aprobación de uso de suelo y zonificación (condado de {1})",
+  ],
+  [
+    "The state's CalGOLD permit database lists a land use and zoning approval for {1} County. It covers the unincorporated area; inside a city, ask the city.",
+    "La base de datos estatal de permisos CalGOLD indica aprobación de uso de suelo y zonificación en el condado de {1}. Cubre la zona no incorporada; dentro de una ciudad, consulte a la ciudad.",
+  ],
+  [
+    "The state's CalGOLD permit database lists a land use and zoning approval for {1} County. Confirm with the agency whether your location and activity are covered.",
+    "La base de datos estatal de permisos CalGOLD indica aprobación de uso de suelo y zonificación en el condado de {1}. Confirme con la agencia si cubre su ubicación y actividad.",
+  ],
+  [
+    "Check the home occupation permit ({1} County)",
+    "Revisar: permiso de actividad en el hogar (condado de {1})",
+  ],
+  [
+    "The state's CalGOLD permit database lists a home occupation permit for {1} County. It covers the unincorporated area; inside a city, ask the city.",
+    "La base de datos estatal de permisos CalGOLD indica permiso de actividad en el hogar en el condado de {1}. Cubre la zona no incorporada; dentro de una ciudad, consulte a la ciudad.",
+  ],
+  [
+    "The state's CalGOLD permit database lists a home occupation permit for {1} County. Confirm with the agency whether your location and activity are covered.",
+    "La base de datos estatal de permisos CalGOLD indica permiso de actividad en el hogar en el condado de {1}. Confirme con la agencia si cubre su ubicación y actividad.",
+  ],
+  [
+    "Check the health permit for food businesses ({1} County)",
+    "Revisar: permiso sanitario para negocios de alimentos (condado de {1})",
+  ],
+  [
+    "The state's CalGOLD permit database lists a health permit for food businesses for {1} County. It covers the unincorporated area; inside a city, ask the city.",
+    "La base de datos estatal de permisos CalGOLD indica permiso sanitario para negocios de alimentos en el condado de {1}. Cubre la zona no incorporada; dentro de una ciudad, consulte a la ciudad.",
+  ],
+  [
+    "The state's CalGOLD permit database lists a health permit for food businesses for {1} County. Confirm with the agency whether your location and activity are covered.",
+    "La base de datos estatal de permisos CalGOLD indica permiso sanitario para negocios de alimentos en el condado de {1}. Confirme con la agencia si cubre su ubicación y actividad.",
+  ],
+  [
+    "Check the cottage food permit or registration ({1} County)",
+    "Revisar: permiso o registro de alimentos caseros (condado de {1})",
+  ],
+  [
+    "The state's CalGOLD permit database lists a cottage food permit or registration for {1} County. It covers the unincorporated area; inside a city, ask the city.",
+    "La base de datos estatal de permisos CalGOLD indica permiso o registro de alimentos caseros en el condado de {1}. Cubre la zona no incorporada; dentro de una ciudad, consulte a la ciudad.",
+  ],
+  [
+    "The state's CalGOLD permit database lists a cottage food permit or registration for {1} County. Confirm with the agency whether your location and activity are covered.",
+    "La base de datos estatal de permisos CalGOLD indica permiso o registro de alimentos caseros en el condado de {1}. Confirme con la agencia si cubre su ubicación y actividad.",
+  ],
+  [
+    "Check the hazardous materials permit (CUPA) ({1} County)",
+    "Revisar: permiso de materiales peligrosos (CUPA) (condado de {1})",
+  ],
+  [
+    "The state's CalGOLD permit database lists a hazardous materials permit (CUPA) for {1} County. It covers the unincorporated area; inside a city, ask the city.",
+    "La base de datos estatal de permisos CalGOLD indica permiso de materiales peligrosos (CUPA) en el condado de {1}. Cubre la zona no incorporada; dentro de una ciudad, consulte a la ciudad.",
+  ],
+  [
+    "The state's CalGOLD permit database lists a hazardous materials permit (CUPA) for {1} County. Confirm with the agency whether your location and activity are covered.",
+    "La base de datos estatal de permisos CalGOLD indica permiso de materiales peligrosos (CUPA) en el condado de {1}. Confirme con la agencia si cubre su ubicación y actividad.",
+  ],
+  ["Check the air district permit ({1} County)", "Revisar: permiso del distrito del aire (condado de {1})"],
+  [
+    "The state's CalGOLD permit database lists a air district permit for {1} County. It covers the unincorporated area; inside a city, ask the city.",
+    "La base de datos estatal de permisos CalGOLD indica permiso del distrito del aire en el condado de {1}. Cubre la zona no incorporada; dentro de una ciudad, consulte a la ciudad.",
+  ],
+  [
+    "The state's CalGOLD permit database lists a air district permit for {1} County. Confirm with the agency whether your location and activity are covered.",
+    "La base de datos estatal de permisos CalGOLD indica permiso del distrito del aire en el condado de {1}. Confirme con la agencia si cubre su ubicación y actividad.",
+  ],
+  [
+    "Check the weighing and measuring device registration ({1} County)",
+    "Revisar: registro de dispositivos de pesaje y medición (condado de {1})",
+  ],
+  [
+    "The state's CalGOLD permit database lists a weighing and measuring device registration for {1} County. It covers the unincorporated area; inside a city, ask the city.",
+    "La base de datos estatal de permisos CalGOLD indica registro de dispositivos de pesaje y medición en el condado de {1}. Cubre la zona no incorporada; dentro de una ciudad, consulte a la ciudad.",
+  ],
+  [
+    "The state's CalGOLD permit database lists a weighing and measuring device registration for {1} County. Confirm with the agency whether your location and activity are covered.",
+    "La base de datos estatal de permisos CalGOLD indica registro de dispositivos de pesaje y medición en el condado de {1}. Confirme con la agencia si cubre su ubicación y actividad.",
+  ],
+  [
+    "Check the fire inspection or permit ({1} County)",
+    "Revisar: inspección o permiso contra incendios (condado de {1})",
+  ],
+  [
+    "The state's CalGOLD permit database lists a fire inspection or permit for {1} County. It covers the unincorporated area; inside a city, ask the city.",
+    "La base de datos estatal de permisos CalGOLD indica inspección o permiso contra incendios en el condado de {1}. Cubre la zona no incorporada; dentro de una ciudad, consulte a la ciudad.",
+  ],
+  [
+    "The state's CalGOLD permit database lists a fire inspection or permit for {1} County. Confirm with the agency whether your location and activity are covered.",
+    "La base de datos estatal de permisos CalGOLD indica inspección o permiso contra incendios en el condado de {1}. Confirme con la agencia si cubre su ubicación y actividad.",
+  ],
+  [
+    "Check the {1} County business license for unincorporated areas",
+    "Revisar la licencia comercial del condado de {1} para zonas no incorporadas",
+  ],
+  [
+    "The state's CalGOLD permit database lists a {1} County business license or tax certificate. It is for businesses in the unincorporated area; inside a city, follow the city's rule. Confirm with the county.",
+    "La base de datos estatal de permisos CalGOLD indica una licencia comercial o certificado de impuesto del condado de {1}. Es para empresas en la zona no incorporada; dentro de una ciudad, siga la norma municipal. Confírmelo con el condado.",
+  ],
   [
     "File {1} County business tangible personal property return",
     "Presentar la declaración de bienes muebles tangibles comerciales del condado de {1}",
@@ -23,6 +334,10 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
     "Presentar la declaración de bienes muebles comerciales de la ciudad de {1}",
   ],
   ["Renew the {1} County business license (BPOL)", "Renovar la licencia comercial del condado de {1} (BPOL)"],
+  [
+    "Check whether to file the {1} County business personal property return",
+    "Verificar si debe presentar la declaración de bienes muebles comerciales del condado de {1}",
+  ],
   [
     "File {1} County business personal property return",
     "Presentar la declaración de bienes muebles comerciales del condado de {1}",

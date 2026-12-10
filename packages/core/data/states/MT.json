@@ -42,30 +42,30 @@
   },
   "lpReport": {
     "title": "Renew limited partnership certificate",
-    "frequency": "periodic",
-    "deadline": "Renewal before the certificate term expires",
+    "rrule": "FREQ=YEARLY;INTERVAL=5",
+    "anchor": "assigned",
+    "deadline": "File within the 90 days before the five-year registration or certificate expires",
     "feeDetail": {
       "basis": "flat",
       "amount": 15
     },
     "penalty": {
-      "basis": "flat",
-      "amount": 35,
-      "note": "Fee after April 15 (fee is waived before then)"
+      "basis": "not_stated",
+      "note": "Failure to renew during the filing window results in cancellation; the $35 late corporate annual report fee does not apply."
     }
   },
   "llpReport": {
     "title": "Renew LLP registration",
-    "frequency": "periodic",
-    "deadline": "Renewal before the registration term expires",
+    "rrule": "FREQ=YEARLY;INTERVAL=5",
+    "anchor": "assigned",
+    "deadline": "File within the 90 days before the five-year registration or certificate expires",
     "feeDetail": {
       "basis": "flat",
       "amount": 20
     },
     "penalty": {
-      "basis": "flat",
-      "amount": 35,
-      "note": "Fee after April 15 (fee is waived before then)"
+      "basis": "not_stated",
+      "note": "Failure to renew during the filing window results in cancellation; the $35 late corporate annual report fee does not apply."
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -146,7 +146,12 @@
   },
   "links": {
     "formation": ["https://sosmt.gov/business/"],
-    "annualReport": ["https://sosmt.gov/business/"],
+    "annualReport": [
+      "https://sosmt.gov/business/",
+      "https://sosmt.gov/business/fees/",
+      "https://mca.legmt.gov/bills/mca/title_0350/chapter_0120/part_0060/section_0100/0350-0120-0060-0100.html",
+      "https://mca.legmt.gov/bills/mca/title_0350/chapter_0100/part_0070/section_0150/0350-0100-0070-0150.html"
+    ],
     "uiRegistration": ["https://uid.dli.mt.gov/employers/"],
     "withholding": ["https://revenue.mt.gov/taxes/withholding-tax/accounts"],
     "salesTax": ["https://revenue.mt.gov/taxes/"],

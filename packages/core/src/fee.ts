@@ -12,7 +12,9 @@ function headline(fd: FeeDetail, limits: string[]): string {
     case "varies":
       return min !== undefined ? `From ${money(min)}` : "Varies";
     case "percent": {
-      if (min !== undefined) limits.push(`minimum ${money(min)}`);
+      if (min !== undefined) {
+        limits.push(`minimum ${money(min)}`);
+      }
       return rate !== undefined ? `${rate}%` : "Varies";
     }
     case "tiered":
@@ -21,26 +23,47 @@ function headline(fd: FeeDetail, limits: string[]): string {
       return "Not yet confirmed";
     case "per_partner":
     case "per_member": {
-      if (min !== undefined && min !== amount) limits.push(`minimum ${money(min)}`);
-      if (max !== undefined) limits.push(`maximum ${money(max)}`);
-      if (perUnit === undefined) return "Varies";
-      if (amount === undefined) return `${money(perUnit)} per ${unit}`;
-      if (freeUnits === undefined) return `${money(amount)} plus ${money(perUnit)} per ${unit}`;
+      if (min !== undefined && min !== amount) {
+        limits.push(`minimum ${money(min)}`);
+      }
+      if (max !== undefined) {
+        limits.push(`maximum ${money(max)}`);
+      }
+      if (perUnit === undefined) {
+        return "Varies";
+      }
+      if (amount === undefined) {
+        return `${money(perUnit)} per ${unit}`;
+      }
+      if (freeUnits === undefined) {
+        return `${money(amount)} plus ${money(perUnit)} per ${unit}`;
+      }
       return `${money(amount)} base, plus ${money(perUnit)} per ${unit} over ${freeUnits}`;
     }
     case "flat": {
-      if (fd.waived) return "Waived";
-      if (amount === undefined) return "Varies";
-      if (online !== undefined && paper !== undefined)
+      if (fd.waived) {
+        return "Waived";
+      }
+      if (amount === undefined) {
+        return "Varies";
+      }
+      if (online !== undefined && paper !== undefined) {
         return `${money(online)} online (${money(paper)} paper)`;
+      }
       if (online !== undefined) {
-        if (online === amount) return `${money(amount)} online`;
+        if (online === amount) {
+          return `${money(amount)} online`;
+        }
         return online < amount
           ? `${money(amount)} (${money(online)} if filed online)`
           : `${money(amount)} (${money(online)} online)`;
       }
-      if (paper !== undefined) return `${money(amount)} (${money(paper)} on paper)`;
-      if (min !== undefined && min === amount) return `${money(amount)} minimum`;
+      if (paper !== undefined) {
+        return `${money(amount)} (${money(paper)} on paper)`;
+      }
+      if (min !== undefined && min === amount) {
+        return `${money(amount)} minimum`;
+      }
       return money(amount);
     }
   }
@@ -52,17 +75,20 @@ function headline(fd: FeeDetail, limits: string[]): string {
  * ("annual tax", "$0 for nonprofit corporations"). The fee is written once, in the data's `feeDetail`.
  */
 export function describeFee(fd: FeeDetail): string {
-  if (fd.basis === "tiered")
+  if (fd.basis === "tiered") {
     return fd.tiers?.length
       ? fd.tiers.map((tier) => `${tier.label}: ${describeFee(tier)}`).join("; ")
       : "Varies";
+  }
   const limits: string[] = [];
   const head = headline(fd, limits);
   const range = limits.length ? [limits.join(", ")] : [];
   const extras =
     fd.basis === "percent" ? [fd.note, ...range] : [...range, fd.estimate ? "estimate" : undefined, fd.note];
   const parts = extras.filter((x): x is string => !!x);
-  if (!parts.length) return head;
+  if (!parts.length) {
+    return head;
+  }
   // A headline that already ends in a parenthesis takes the extras inside it.
   return head.endsWith(")") ? `${head.slice(0, -1)}; ${parts.join("; ")})` : `${head} (${parts.join("; ")})`;
 }

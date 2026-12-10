@@ -39,20 +39,28 @@ export function conditionalItems(
   // Only what is unknown: a detail the person gave is settled, so what it would change is not "conditional".
   const unknown = new Set<string>(analysis.defaultsUsed.map((input) => input.field));
   const found = new Map<string, ConditionalItem>();
-  for (const sensitivity of analysis.sensitivity)
+  for (const sensitivity of analysis.sensitivity) {
     for (const change of unknown.has(sensitivity.field) ? sensitivity.changes : []) {
       const added = new Set(change.added.filter((id) => !have.has(id)));
-      if (added.size === 0) continue;
+      if (added.size === 0) {
+        continue;
+      }
       const alternative = evaluate({ ...profile, [sensitivity.field]: change.value }, { asOf, scope });
       for (const item of alternative.items) {
-        if (!added.has(item.id)) continue;
+        if (!added.has(item.id)) {
+          continue;
+        }
         const entry = found.get(item.id) ?? { item, when: [] };
         const same = entry.when.find((w) => w.field === sensitivity.field);
-        if (same) same.values.push(change.value);
-        else entry.when.push({ field: sensitivity.field, values: [change.value] });
+        if (same) {
+          same.values.push(change.value);
+        } else {
+          entry.when.push({ field: sensitivity.field, values: [change.value] });
+        }
         found.set(item.id, entry);
       }
     }
+  }
   return [...found.values()];
 }
 

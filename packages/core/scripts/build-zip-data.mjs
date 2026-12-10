@@ -25,9 +25,13 @@ const pm = new Map(),
 const zips = {};
 for (const line of fs.readFileSync(input, "utf8").split("\n")) {
   const f = line.split("\t");
-  if (f.length < 7 || !/^\d{5}$/.test(f[1])) continue;
+  if (f.length < 7 || !/^\d{5}$/.test(f[1])) {
+    continue;
+  }
   const state = f[4];
-  if (!state) continue;
+  if (!state) {
+    continue;
+  }
   zips[f[1]] = [idx(places, pm, f[2]), idx(counties, cm, f[5] || ""), idx(states, sm, state)];
 }
 const out = { source: "GeoNames postal codes (CC BY 4.0)", places, counties, states, zips };

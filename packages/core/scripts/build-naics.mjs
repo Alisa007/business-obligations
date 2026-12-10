@@ -30,7 +30,9 @@ const codes = [];
 for (const [row] of sheet.matchAll(/<row [\s\S]*?<\/row>/g)) {
   const code = cell(row, "A")?.trim();
   const title = cell(row, "B")?.trim();
-  if (code && title && /^\d{6}$/.test(code)) codes.push([code, title.replace(/T$/, "")]);
+  if (code && title && /^\d{6}$/.test(code)) {
+    codes.push([code, title.replace(/T$/, "")]);
+  }
 }
 codes.sort((a, b) => a[0].localeCompare(b[0]));
 writeFileSync(new URL("../data/naics.json", import.meta.url), JSON.stringify(codes) + "\n");

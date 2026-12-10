@@ -1,3 +1,4 @@
+import { countyLabel } from "../jurisdiction";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
 import { stateInfo as info } from "../data";
 import { isSeparateEntity, isCorpLike } from "../entity";
@@ -113,10 +114,14 @@ export const dissolutionRules: Rule[] = [
       return states.map((x): ItemDraft => {
         const s = info(x.state);
         const parts = ["file the final entity-level tax return"];
-        if (salesIn.has(x.state)) parts.push("file a final sales tax return and cancel the sales tax permit");
+        if (salesIn.has(x.state)) {
+          parts.push("file a final sales tax return and cancel the sales tax permit");
+        }
         if (x.employeeCount > 0 || (x.home && p.hasEmployees)) {
           parts.push(`file the final unemployment wage report with ${s.labor.name} and close the account`);
-          if (s.wageWithholding) parts.push("file the final withholding return and annual reconciliation");
+          if (s.wageWithholding) {
+            parts.push("file the final withholding return and annual reconciliation");
+          }
         }
         return {
           title: `Close ${s.name} state tax accounts`,
@@ -145,7 +150,7 @@ export const dissolutionRules: Rule[] = [
           category: "filing",
           jurisdiction: "city",
           state: p.state,
-          authority: `${s.local.authority}: ${p.city} / ${p.county} County`,
+          authority: `${s.local.authority}: ${p.city} / ${countyLabel(p.county, p.state)}`,
           description:
             "Notify the licensing authority that the business has closed and cancel licenses and permits so renewals and local tax filings stop.",
           frequency: "once",
@@ -159,7 +164,10 @@ export const dissolutionRules: Rule[] = [
           category: "filing",
           jurisdiction: s.dbaFiling === "state" ? "state" : "county",
           state: p.state,
-          authority: s.dbaFiling === "state" ? s.filing.name : (s.dbaOffice ?? `${p.county} County clerk`),
+          authority:
+            s.dbaFiling === "state"
+              ? s.filing.name
+              : (s.dbaOffice ?? `${countyLabel(p.county, p.state)} clerk`),
           description:
             "Withdraw or abandon the assumed name so it is available and no longer attached to the entity.",
           frequency: "once",

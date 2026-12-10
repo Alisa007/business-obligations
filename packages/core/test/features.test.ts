@@ -106,11 +106,7 @@ describe("seeded cities", () => {
     });
     const t = titles(items);
     expect(t).toContain("Renew San Francisco Business Registration Certificate");
-    expect(t).toContain("File San Francisco payroll expense tax return");
-    const noEmp = titles(
-      getComplianceItems({ entityType: "llc", zip: "94105", city: "San Francisco", county: "San Francisco" }),
-    );
-    expect(noEmp).not.toContain("File San Francisco payroll expense tax return");
+    expect(t).not.toContain("File San Francisco payroll expense tax return");
   });
 
   it("NYC UBT applies to unincorporated, BCT to corporations", () => {
@@ -257,7 +253,13 @@ describe("cannabis", () => {
 
 describe("local sales tax administration", () => {
   const items = (zip: string) =>
-    getComplianceItems({ ...base, zip, entityType: "llc", sellsTaxableGoods: true });
+    getComplianceItems({
+      ...base,
+      zip,
+      entityType: "llc",
+      sellsTaxableGoods: true,
+      californiaMarketplaceOnly: false,
+    });
   it("adds a local registration item where cities self-administer", () => {
     expect(items("80202").some((i) => i.title.includes("locally administered sales tax"))).toBe(true); // CO
     expect(items("94105").some((i) => i.title.includes("locally administered sales tax"))).toBe(false); // CA

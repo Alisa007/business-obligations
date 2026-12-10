@@ -63,8 +63,9 @@ describe("a due date counted from a reference date", () => {
   });
 
   it("never reads a recurrence that gives no date", () => {
-    for (const rule of ["FREQ=YEARLY", "FREQ=YEARLY;INTERVAL=2", "FREQ=MONTHLY", "FREQ=MONTHLY;INTERVAL=3"])
+    for (const rule of ["FREQ=YEARLY", "FREQ=YEARLY;INTERVAL=2", "FREQ=MONTHLY", "FREQ=MONTHLY;INTERVAL=3"]) {
       expect(() => due(rule), rule).toThrow();
+    }
     expect(() => due("FREQ=YEARLY", "somewhere")).toThrow();
     // the formation anniversary is a date
     expect(due("FREQ=YEARLY", "formation").due).toEqual({ type: "anniversary", point: "date" });
@@ -144,13 +145,14 @@ describe("a due date counted from a reference date", () => {
   it("gives no date without the reference, and none for a date only the agency knows", () => {
     const license = due("FREQ=YEARLY", "license_issued").due!;
     expect(nextDueDate(license, { asOf: "2026-10-19", biennial: false })).toBeUndefined();
-    for (const from of ["announced", "assigned"] as const)
+    for (const from of ["announced", "assigned"] as const) {
       expect(
         nextDueDate(
           { type: "relative", from },
           { asOf: "2026-10-19", biennial: false, licenseIssuedOn: "2025-01-10" },
         ),
       ).toBeUndefined();
+    }
   });
 
   it("lists every occurrence in a window, a cycle of three years included", () => {

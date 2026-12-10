@@ -1,3 +1,4 @@
+import type { OBLIGATION_TYPES, VERIFICATION_LEVELS } from "./enums";
 import type {
   ALCOHOL_ACTIVITIES,
   CANNABIS_ACTIVITIES,
@@ -77,6 +78,22 @@ export interface BusinessProfile {
   sCorpElection?: boolean;
   /** ISO date (YYYY-MM-DD) the entity was formed; enables anniversary-based due dates. */
   formationDate?: string;
+  /** First California Secretary of State formation/registration date if not already given as domestic formationDate. */
+  californiaRegistrationDate?: string;
+  /** Meets California FTB doing-business tests independently of physical presence; omit if not known. */
+  californiaDoingBusiness?: boolean;
+  /** Start of the entity's first taxable year, not necessarily the date it registers in California. */
+  firstTaxYearStartDate?: string;
+  /** Form 568 California-source total income (including applicable cost of goods sold), not worldwide revenue. */
+  californiaLlcTotalIncomeUsd?: number;
+  /** All California retail sales are covered by registered marketplace facilitators; no separate California sales-tax activity. */
+  californiaMarketplaceOnly?: boolean;
+  /** Wages paid by a commercial employer in California in the relevant calendar quarter. */
+  californiaQuarterlyWagesUsd?: number;
+  /** Date within the quarter the commercial employer first paid over $100 of California wages. */
+  californiaPayrollThresholdDate?: string;
+  /** Already has a California EDD employer payroll tax account. */
+  californiaPayrollRegistered?: boolean;
   /** Fiscal year-end month, 1–12. Defaults to 12 (calendar year). */
   fiscalYearEndMonth?: number;
   /**
@@ -281,6 +298,13 @@ export interface ComplianceItem {
   fips?: string;
   /** For city items: whether the place is an incorporated municipality (false for unincorporated communities). */
   incorporated?: boolean;
+  /** `prompt` when the item is something to check rather than a confirmed obligation. */
+  kind?: "obligation" | "prompt";
+  /** How far a city, county or industry item was confirmed, when less than the requirement itself. */
+  verificationLevel?: (typeof VERIFICATION_LEVELS)[number];
+  obligationType?: (typeof OBLIGATION_TYPES)[number];
+  classification?: string;
+  issuerLevel?: "district";
   /** Government form or filing name, e.g. "SS-4". */
   formId?: string;
   filingMethod?: FilingMethod[];
@@ -367,7 +391,7 @@ export interface Rule {
   /** What the rule covers, for documentation and introspection. */
   description: string;
   /** Profile fields the rule reads. */
-  inputs: Array<keyof BusinessProfile | "state">;
+  inputs: (keyof BusinessProfile | "state")[];
   when: (p: ResolvedProfile) => boolean;
   items: (p: ResolvedProfile) => ItemDraft | ItemDraft[];
 }

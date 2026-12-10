@@ -7,7 +7,67 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Added
 
-- **data:** Naples, FL city entry now records the city business tax receipt (renewal September 30, late charges from October 1; fee schedule not readable on an official page); Silver Spring, MD and Jamaica, NY recorded as skipped (not separate jurisdictions); Arlington, VA recorded as skipped (the county, already seeded).
+- **data:** Confirm Naples business tax receipt renewal; identify Silver Spring and Jamaica as nonmunicipal places.
+
+- **data:** Further California permit pages and confirmed business license requirements; Aliso Viejo and Mission Viejo recorded as not requiring a business license.
+- Obligation types `sign_permit`, `grading_permit`, `demolition_permit` and `trade_permit`.
+- **data:** California city and county permit pages (building, encroachment, home occupation, sign, fire, grading, demolition, trade, zoning, food, air, hazardous materials, weights and measures), mostly as prompts.
+- **data:** California business license requirements confirmed for more cities; CSLB C-61 subcategories, asbestos and hazardous substance certifications; thirteen state permits.
+
+### Changed
+
+- **data:** Generic California "review local licenses" entries are now `prompt` items instead of `checked`.
+
+### Added
+
+- Items can carry `verificationLevel`, `obligationType`, `activities`, `classification` and `issuerLevel`; results add `kind` (`prompt` for something to check).
+- `localCoverage()` and `scripts/local-gaps.mjs` report what is confirmed, unconfirmed or not researched per obligation type.
+- **data:** California city and county items have an obligation type; city building and encroachment permits also apply by profile activity (`construction`, `remodeling`, `right_of_way_work`).
+
+### Changed
+
+- **data:** California items that were only listed, linked or matched to a page are now `prompt` items with `unconfirmed` confidence instead of `checked`.
+
+### Removed
+
+- **data:** Seven California county permit prompts that linked to a city's website.
+
+## [0.18.1] - 2026-12-04
+
+### Fixed
+
+- **data:** Source links whose path was run together with a second path now point to the intended page.
+- **data:** The IRS EIN page and the Texas unclaimed property report link now use their new addresses.
+
+### Fixed
+
+- **data:** repair broken source links
+
+## [0.18.0] - 2026-12-04
+
+### Added
+
+- **data:** California city building, encroachment and home occupation permit pages where found on the city's website.
+- **data:** California county permit prompts (building, zoning, home occupation, health, cottage food, hazardous materials, air district, weights and measures, fire) where CalGOLD lists a working link.
+
+### Added
+
+- **data:** unincorporated-area business license prompts for the California counties where CalGOLD lists a working link.
+- **data:** California CSLB classifications (including the note that subcontractors need the same license), the contractor bond, home improvement salesperson registration, DIR public works registration, Cal/OSHA excavation and high-structure permits and construction stormwater coverage.
+- **data:** 81 California industry permit and license prompts by NAICS code, from the state's CalGOLD database.
+- **data:** every one of California's 482 incorporated cities now has an entry; the ones that could not be confirmed are `unverified` and return no city item.
+- **data:** California city entries and aliases, with their Spanish strings.
+- **data:** California county business property statement items now link to each county's assessor, or to the BOE county list, instead of Alameda County's page (32 counties).
+- **data:** Naples, FL city entry marked unverified (city business tax receipt required per the Collier County Tax Collector; city pages were unreadable); Arlington, VA recorded as skipped (the county, already seeded).
+
+### Added
+
+- **core:** verify California cities and add local permits
+- **core:** complete California licensing coverage
+
+### Fixed
+
+- **data:** seed missing cities and counties (local coverage bot)
 
 ## [0.17.0] - 2026-10-20
 

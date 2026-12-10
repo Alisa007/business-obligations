@@ -100,7 +100,7 @@ jobs:
       - name: Research candidates
         if: steps.open.outputs.count == '0' && steps.pick.outputs.total != '0'
         # Pinned to a commit: this step handles the Claude token and reads untrusted web pages.
-        uses: anthropics/claude-code-action@374f254f5efaf968abfe15d399fd90972e8138b9 # v1
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}

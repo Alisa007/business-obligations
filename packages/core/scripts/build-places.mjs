@@ -6,7 +6,9 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const censusDir = process.argv[2];
-if (!censusDir) throw new Error("Pass the directory holding county.txt and place.txt");
+if (!censusDir) {
+  throw new Error("Pass the directory holding county.txt and place.txt");
+}
 const root = (p) => fileURLToPath(new URL(p, import.meta.url));
 const rows = (f) =>
   readFileSync(`${censusDir}/${f}`, "utf8")
@@ -64,7 +66,9 @@ for (const f of readdirSync(root("../data/counties/"))) {
     if (hit) {
       out[`${st}/county/${slug(strip(e.county))}`] = { fips: hit.fips };
       c++;
-    } else skipped.push(`${st} county ${e.county}`);
+    } else {
+      skipped.push(`${st} county ${e.county}`);
+    }
   }
 }
 // Consolidated governments and renamed places whose Census name differs from the common one.
@@ -93,18 +97,24 @@ for (const f of readdirSync(root("../data/cities/"))) {
       : (places.get(`${st}|${slug(strip(e.city))}`) ?? []);
     if (m.length > 1) {
       const inc = m.filter((x) => x.incorporated);
-      if (inc.length) m = inc;
+      if (inc.length) {
+        m = inc;
+      }
     }
     if (m.length > 1 && e.counties?.length) {
       const near = m.filter((x) =>
         e.counties.some((co) => x.cos.toLowerCase().includes(strip(co).toLowerCase())),
       );
-      if (near.length) m = near;
+      if (near.length) {
+        m = near;
+      }
     }
     if (m.length === 1) {
       out[`${st}/city/${slug(e.city)}`] = { fips: m[0].fips, incorporated: m[0].incorporated };
       p++;
-    } else skipped.push(`${st} city ${e.city} (${m.length} matches)`);
+    } else {
+      skipped.push(`${st} city ${e.city} (${m.length} matches)`);
+    }
   }
 }
 // Compact form: { TX: { c: { travis: "453" }, p: { austin: "05000i" } } }. Counties store the 3-digit county code;
@@ -113,9 +123,14 @@ const grouped = {};
 for (const [key, v] of Object.entries(out).sort()) {
   const [st, kind, name] = key.split("/");
   const g = (grouped[st] ??= { c: {}, p: {} });
-  if (kind === "county") g.c[name] = v.fips.slice(2);
-  else g.p[name] = v.fips.slice(2) + (v.incorporated ? "i" : "u");
+  if (kind === "county") {
+    g.c[name] = v.fips.slice(2);
+  } else {
+    g.p[name] = v.fips.slice(2) + (v.incorporated ? "i" : "u");
+  }
 }
 writeFileSync(root("../src/data/places.json"), JSON.stringify(grouped) + "\n");
 console.log(`counties ${c}, cities ${p}, skipped ${skipped.length}`);
-if (skipped.length) console.log(skipped.slice(0, 40).join("\n"));
+if (skipped.length) {
+  console.log(skipped.slice(0, 40).join("\n"));
+}

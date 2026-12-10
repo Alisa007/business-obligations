@@ -42,16 +42,24 @@ export function profileFromChoices(choices: ProfileChoices, place?: Place): Busi
     llcTaxClassification: ["llc", "pllc"].includes(entityType) ? choices.llcTaxClassification : undefined,
     formationDate: choices.isFormed ? choices.formationDate || undefined : undefined,
   };
-  for (const field of [...NUMBER_FIELDS, ...DETAIL_FIELDS]) profile[field] = choices[field];
+  for (const field of [...NUMBER_FIELDS, ...DETAIL_FIELDS]) {
+    profile[field] = choices[field];
+  }
   // The engine refuses these, so they are left out as not given (the form shows what is wrong).
   if (
     choices.fullTimeEmployeeCount !== undefined &&
     choices.employeeCount !== undefined &&
     choices.fullTimeEmployeeCount > choices.employeeCount
-  )
+  ) {
     delete profile.fullTimeEmployeeCount;
-  if (choices.ownerCount !== undefined && choices.ownerCount < 1) delete profile.ownerCount;
-  for (const [key, value] of Object.entries(profile))
-    if (value === undefined || value === "") delete profile[key];
+  }
+  if (choices.ownerCount !== undefined && choices.ownerCount < 1) {
+    delete profile.ownerCount;
+  }
+  for (const [key, value] of Object.entries(profile)) {
+    if (value === undefined || value === "") {
+      delete profile[key];
+    }
+  }
   return profile as unknown as BusinessProfile;
 }

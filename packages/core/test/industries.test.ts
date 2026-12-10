@@ -28,21 +28,28 @@ describe("industry items by NAICS code", () => {
       it("has unique ids, in the state's own namespace", () => {
         const ids = items.map((i) => i.id);
         expect(new Set(ids).size).toBe(ids.length);
-        for (const id of ids) expect(id, id).toMatch(new RegExp(`^${state.toLowerCase()}\\.`));
+        for (const id of ids) {
+          expect(id, id).toMatch(new RegExp(`^${state.toLowerCase()}\\.`));
+        }
       });
 
       it("names only prefixes that belong to real NAICS codes", () => {
-        for (const item of items)
-          for (const prefix of item.naics!)
+        for (const item of items) {
+          for (const prefix of item.naics!) {
             expect(
               NAICS_CODES.some((c) => c.code.startsWith(prefix)),
               `${item.id}: ${prefix}`,
             ).toBe(true);
+          }
+        }
       });
 
       it("has schedules that parse", () => {
-        for (const item of items)
-          if (item.rrule) expect(() => parseRRule(item.rrule!, item.anchor)).not.toThrow();
+        for (const item of items) {
+          if (item.rrule) {
+            expect(() => parseRRule(item.rrule!, item.anchor)).not.toThrow();
+          }
+        }
       });
     });
   }

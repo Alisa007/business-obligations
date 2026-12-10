@@ -8,7 +8,9 @@ describe("Census FIPS codes", () => {
   it("adds county and place codes to bundled places, with incorporated status", () => {
     const { items } = evaluate({ ...austin, sellsTaxableGoods: true }, { asOf: "2026-10-14" });
     const county = items.find((i) => i.jurisdiction === "county" && i.fips);
-    if (county) expect(county.fips).toBe("48453");
+    if (county) {
+      expect(county.fips).toBe("48453");
+    }
     const city = items.find((i) => i.jurisdiction === "city" && i.fips);
     expect(city?.fips).toBe("4805000");
     expect(city?.incorporated).toBe(true);

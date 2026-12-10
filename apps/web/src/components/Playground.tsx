@@ -58,7 +58,9 @@ function PlanSkeleton() {
 const RECALCULATE_DELAY_MS = 400;
 
 // The ZIP table is a separate download; start it now, because the first plan needs it.
-if (typeof window !== "undefined") void import("business-obligations/zip");
+if (typeof window !== "undefined") {
+  void import("business-obligations/zip");
+}
 
 export function Playground() {
   const analytics = useAnalytics();
@@ -72,14 +74,18 @@ export function Playground() {
   const [choices] = useProfileChoices();
 
   // Today's date is set before the first paint, not after, so the form never shows the placeholder date.
-  useBeforePaint(() => setNow(todayIso()), []);
+  useBeforePaint(() => {
+    setNow(todayIso());
+  }, []);
   // False on the server and while hydrating: the address (and so the plan) is not known until the page is running.
   const hydrated = useHydrated();
 
   // Report each field once per visit, by name only.
   const usedFields = useRef(new Set<string>());
   const fieldUsed = (field: string) => {
-    if (usedFields.current.has(field)) return;
+    if (usedFields.current.has(field)) {
+      return;
+    }
     usedFields.current.add(field);
     analytics.track("field_used", { field });
   };
@@ -101,14 +107,18 @@ export function Playground() {
       firstRun.current = false;
       try {
         const place = federalOnly ? undefined : await lookupPlace(state.zip);
-        if (!federalOnly && !place) throw new Error(`Unknown ZIP code "${state.zip}"`);
+        if (!federalOnly && !place) {
+          throw new Error(`Unknown ZIP code "${state.zip}"`);
+        }
         const result = analyze(profileFromChoices(state, place), {
           federalOnly,
           asOf: state.asOf || undefined,
           openingDate: state.openingDate || undefined,
           isNew: !state.isFormed,
         });
-        if (!current) return;
+        if (!current) {
+          return;
+        }
         analytics.track("plan_generated", {
           zip: state.zip,
           entityType: state.entityType,
@@ -134,7 +144,9 @@ export function Playground() {
         setData(result);
         setError(undefined);
       } catch (err) {
-        if (!current) return;
+        if (!current) {
+          return;
+        }
         const message = err instanceof Error ? err.message : String(err);
         analytics.log("plan_generation_failed", {
           reason: message.startsWith("Unknown ZIP") ? "unknown_zip" : "analysis_error",
@@ -156,7 +168,9 @@ export function Playground() {
   };
 
   const renderView = () => {
-    if (!data) return null;
+    if (!data) {
+      return null;
+    }
     switch (tab) {
       case "plan":
         return (
@@ -202,9 +216,11 @@ export function Playground() {
       }
     >
       <YStack gap="2.5" alignItems="flex-start" width="100%" maxWidth={720}>
-        <Chip tone="info" outline>
-          Compliance planning, simplified
-        </Chip>
+        <a href="https://businessobligations.com">
+          <Chip tone="info" outline>
+            Compliance planning, simplified
+          </Chip>
+        </a>
         <H1
           fontSize={{ default: "2xl", md: "3xl" }}
           lineHeight={1.05}

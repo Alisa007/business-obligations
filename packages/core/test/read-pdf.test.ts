@@ -17,10 +17,12 @@ describe("read-pdf safety", () => {
       "fd00::1",
       "fe80::1",
       "::ffff:10.0.0.1",
-    ])
+    ]) {
       expect(isPrivateAddress(ip), ip).toBe(true);
-    for (const ip of ["8.8.8.8", "172.32.0.1", "151.101.1.1", "2606:4700::1111"])
+    }
+    for (const ip of ["8.8.8.8", "172.32.0.1", "151.101.1.1", "2606:4700::1111"]) {
       expect(isPrivateAddress(ip), ip).toBe(false);
+    }
   });
 
   it("only accepts public https URLs", async () => {

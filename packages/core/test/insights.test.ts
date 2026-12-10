@@ -54,7 +54,9 @@ describe("structured fees", () => {
     for (const [code, s] of Object.entries(STATES)) {
       for (const key of keys) {
         const rule = s[key];
-        if (rule) expect(rule.feeDetail, `${code}.${key}`).toBeDefined();
+        if (rule) {
+          expect(rule.feeDetail, `${code}.${key}`).toBeDefined();
+        }
       }
     }
   });
@@ -84,7 +86,9 @@ describe("calendar", () => {
   it("expands annual and anniversary dues within a window", () => {
     const { events } = buildCalendar(llc, { from: "2026-01-01", to: "2027-12-31" });
     expect(events.length).toBeGreaterThan(0);
-    for (const e of events) expect(e.date >= "2026-01-01" && e.date <= "2027-12-31").toBe(true);
+    for (const e of events) {
+      expect(e.date >= "2026-01-01" && e.date <= "2027-12-31").toBe(true);
+    }
     const sorted = [...events].sort((a, b) => a.date.localeCompare(b.date));
     expect(events.map((e) => e.date)).toEqual(sorted.map((e) => e.date));
   });
@@ -92,9 +96,13 @@ describe("calendar", () => {
   it("matches nextDue for the first event of each item", () => {
     const { events, result } = buildCalendar(llc, { from: asOf, to: "2027-01-01" });
     for (const item of result.items) {
-      if (!item.nextDue || item.frequency === "biennial") continue;
+      if (!item.nextDue || item.frequency === "biennial") {
+        continue;
+      }
       const first = events.find((e) => e.itemId === item.id);
-      if (first) expect(first.date).toBe(item.nextDue);
+      if (first) {
+        expect(first.date).toBe(item.nextDue);
+      }
     }
   });
 
@@ -115,8 +123,9 @@ describe("calendar", () => {
     expect(ics.endsWith("END:VCALENDAR\r\n")).toBe(true);
     expect(ics.match(/BEGIN:VEVENT/g)?.length).toBe(events.length);
     expect(ics).toContain("X-WR-CALNAME:Test\\, Inc.");
-    for (const line of ics.split("\r\n"))
+    for (const line of ics.split("\r\n")) {
       expect(new TextEncoder().encode(line).length).toBeLessThanOrEqual(75);
+    }
   });
 });
 
@@ -167,7 +176,9 @@ describe("unemployment insurance data", () => {
       const u = s.unemployment;
       expect(u.wageBase, code).toBeGreaterThan(0);
       expect(u.maxRate, code).toBeGreaterThanOrEqual(u.minRate);
-      if (u.newEmployerRate !== null) expect(u.newEmployerRate, code).toBeGreaterThan(0);
+      if (u.newEmployerRate !== null) {
+        expect(u.newEmployerRate, code).toBeGreaterThan(0);
+      }
     }
   });
 

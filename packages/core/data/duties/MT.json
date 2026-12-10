@@ -4,11 +4,11 @@
     "title": "File the annual unclaimed property holder report (Montana)",
     "category": "filing",
     "authority": "Montana unclaimed property program",
-    "description": "Businesses holding property that has gone unclaimed — uncashed payroll or vendor checks, customer credits and refunds, unused gift cards, deposits — must report and turn it over to the state each year, after sending the owner a due diligence notice before the deadline. The annual report and payment are due November 1 for general property. Which state's law applies depends on the owner's last known address, or the business's state of incorporation when there is none, so a business can owe reports to several states.",
+    "description": "Other than life insurance companies, holders of unclaimed property report and remit annually by November 1 using a June 30 cutoff. Complete required due diligence and owner notices. Which state receives property depends on the owner’s last known address, or on the holder’s domicile if no address is known.",
     "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=1",
-    "url": ["https://mtrevenue.gov/unclaimed-property/report/"],
+    "url": ["https://revenue.mt.gov/unclaimed-property/report"],
     "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
+    "checkedOn": "2026-12-09",
     "feeDetail": {
       "basis": "none",
       "amount": 0,
@@ -20,5 +20,248 @@
       "perUnit": 100,
       "max": 2500
     }
+  },
+  {
+    "id": "mt.unclaimed-property-life-insurance",
+    "title": "File Montana unclaimed property for life insurers",
+    "category": "filing",
+    "authority": "Montana unclaimed property program",
+    "description": "Life insurance companies holding unclaimed property report and remit by May 1, using the prior December 31 reporting cutoff. Complete required owner notification before reporting. Other holders normally use the November 1 deadline.",
+    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
+    "url": ["https://revenue.mt.gov/unclaimed-property/report"],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no fee to file or register."
+    },
+    "penalty": {
+      "basis": "per_item",
+      "note": "Civil penalty of $100 a day up to $2,500, plus 12% annual interest; willful failures carry $1,000 a day up to $25,000 plus 25% (MCA 70-9-824).",
+      "perUnit": 100,
+      "max": 2500
+    }
+  },
+  {
+    "id": "mt.wage-withholding-returns",
+    "title": "File Montana wage withholding reconciliation and pay on your schedule",
+    "category": "filing",
+    "authority": "Montana Department of Revenue",
+    "description": "File Form MW-3 for every year your Montana withholding account is open, including Montana W-2s and 1099s with Montana withholding. The annual return is due January 31, or the next business day when it falls on a weekend. Payments are separate: new accounts start monthly (15th of the following month); existing accounts follow the state annual, monthly or accelerated schedule based on prior withholding.",
+    "url": ["https://revenue.mt.gov/taxes/withholding-tax/wage-withholding-returns-and-payments"],
+    "appliesTo": ["employees"],
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "formId": "MW-3",
+    "rrule": "FREQ=YEARLY",
+    "anchor": "announced",
+    "deadline": "January 31, or the next business day if it falls on a weekend",
+    "checkedOn": "2026-12-09"
+  },
+  {
+    "id": "mt.lodging-seller-permit",
+    "title": "Register for a Montana lodging seller permit",
+    "category": "registration",
+    "authority": "Montana Department of Revenue",
+    "description": "Apply to the Montana Department of Revenue for a seller permit before operating a taxable lodging business, even though Montana has no general sales tax.",
+    "url": ["https://revenue.mt.gov/taxes/miscellaneous/lodging-facility"],
+    "appliesTo": ["all"],
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "naics": ["7211", "7212"],
+    "activities": ["lodging", "short_term_rental"],
+    "frequency": "once",
+    "checkedOn": "2026-12-09"
+  },
+  {
+    "id": "mt.lodging-sales-use-tax",
+    "title": "File and pay Montana lodging sales and use taxes",
+    "category": "payment",
+    "authority": "Montana Department of Revenue",
+    "description": "Taxable lodging rented for fewer than 30 continuous days carries a combined 8% Montana sales and use tax. File and pay by the last day of the month after each calendar quarter. Booking platforms collect and remit on their own sales; report and pay tax on qualifying bookings you sell outside those platforms.",
+    "url": ["https://revenue.mt.gov/taxes/miscellaneous/lodging-facility"],
+    "appliesTo": ["all"],
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+    "naics": ["7211", "7212"],
+    "activities": ["lodging", "short_term_rental"],
+    "checkedOn": "2026-12-09"
+  },
+  {
+    "id": "mt.business-equipment-report",
+    "title": "File Montana business equipment personal property reporting",
+    "category": "filing",
+    "authority": "Montana Department of Revenue",
+    "description": "Report class 8 equipment held as of January 1 through the state TransAction Portal by February 15 if the equipment reaches $1 million in statewide aggregate market value or the department requests a report. Check affiliated entities and acquisitions when measuring the threshold. This is a state report, not a county assessor filing.",
+    "url": [
+      "https://revenue.mt.gov/property/personal-property/",
+      "https://revenue.mt.gov/news/recent-news/Reminder-of-Personal-Property-Reporting-Requirement"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=15",
+    "appliesWhen": [
+      {
+        "field": "businessPropertyValueUsd",
+        "op": ">=",
+        "value": 1000000,
+        "description": "Reports at least $1 million of Montana business equipment"
+      }
+    ]
+  },
+  {
+    "id": "mt.business-equipment-review",
+    "title": "Check whether Montana requests a business equipment report",
+    "category": "filing",
+    "authority": "Montana Department of Revenue",
+    "description": "Most businesses below the $1 million statewide class 8 equipment threshold do not file annually. Confirm whether acquisitions, equipment of affiliated entities, or a Department of Revenue request changes your obligation. If a report is required, follow the state reporting instructions and the February 15 deadline.",
+    "url": ["https://revenue.mt.gov/property/personal-property/"],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "frequency": "ongoing",
+    "verificationLevel": "page_only",
+    "appliesWhen": [
+      {
+        "field": "businessPropertyValueUsd",
+        "op": ">",
+        "value": 0,
+        "description": "Reports business equipment value"
+      },
+      {
+        "field": "businessPropertyValueUsd",
+        "op": "<",
+        "value": 1000000,
+        "description": "Reports less than $1 million of equipment"
+      }
+    ]
+  },
+  {
+    "id": "mt.assumed-name-renewal",
+    "title": "Renew your Montana assumed business name",
+    "category": "filing",
+    "authority": "Montana Secretary of State",
+    "description": "Renew a registered assumed business name every five years before its recorded expiration. An expired name cannot be renewed; file a new application instead. Check the record in the state filing portal, not the entity formation anniversary.",
+    "url": [
+      "https://sosmt.gov/business/fees/",
+      "https://help.sosmt.gov/en-us/article/how-do-i-register-as-a-sole-proprietor-1a1oq0c/",
+      "https://help.sosmt.gov/en-us/article/how-do-i-reinstate-my-assumed-business-name-abn-1a83uf6/"
+    ],
+    "appliesTo": ["trade_name"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "flat",
+      "amount": 20
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "rrule": "FREQ=YEARLY;INTERVAL=5",
+    "anchor": "assigned",
+    "deadline": "Before the five-year assumed business name registration expires"
+  },
+  {
+    "id": "mt.public-accommodation-license",
+    "title": "Obtain and renew a Montana public accommodation license",
+    "category": "license",
+    "authority": "Montana DPHHS / local environmental health office",
+    "description": "Hotels, motels, tourist homes and bed-and-breakfasts generally need a state public accommodation license separate from lodging tax registration. Before opening, have the county health officer or sanitarian validate the application. Renew by December 31 unless the department assigned a different expiration. Qualifying guest ranches and outfitting or guide facilities are exempt.",
+    "url": [
+      "https://mca.legmt.gov/bills/mca/title_0500/chapter_0510/part_0020/section_0010/0500-0510-0020-0010.html",
+      "https://mca.legmt.gov/bills/mca/title_0500/chapter_0510/part_0020/section_0070/0500-0510-0020-0070.html",
+      "https://riverstonehealth.org/inspections-permits/hotels-motels/"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "rrule": "FREQ=YEARLY",
+    "anchor": "assigned",
+    "activities": ["lodging", "short_term_rental"],
+    "naics": ["721110", "721191", "721199"]
+  },
+  {
+    "id": "mt.minimum-wage",
+    "title": "Apply the Montana minimum wage",
+    "category": "recordkeeping",
+    "authority": "Montana Department of Labor & Industry",
+    "description": "The standard state minimum wage is $10.85 per hour in 2026 and $11.20 starting January 1, 2027. Montana does not allow a tip, meal or training credit. A business not covered by the federal Fair Labor Standards Act with gross annual sales of $110,000 or less can generally pay $4.00 only to employees not individually covered by federal law; use the higher applicable minimum for covered workers.",
+    "url": [
+      "https://erd.dli.mt.gov/labor-standards/wage-and-hour-payment-act/state-minimum-wage",
+      "https://erd.dli.mt.gov/labor-standards/wage-and-hour-payment-act/MW-Determination-Letter1.pdf"
+    ],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "frequency": "ongoing"
+  },
+  {
+    "id": "mt.contractor-wc-check",
+    "title": "Check Montana independent contractor workers’ compensation or exemption",
+    "category": "recordkeeping",
+    "authority": "Montana Department of Labor & Industry",
+    "description": "Before treating an individual who regularly works away from their own fixed business location as an independent contractor, check whether a Montana Independent Contractor Exemption Certificate covers the actual work or the contractor has elected Montana workers’ compensation coverage. A certificate does not make an employee an independent contractor. Contractors working from their own fixed place of business generally do not need this certificate.",
+    "url": [
+      "https://erd.dli.mt.gov/work-comp-regulations/requirements-for-ic",
+      "https://erd.dli.mt.gov/_docs/work-comp-regs/Independent-Contractor-Exemption-Certificate-FAQ.pdf"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "frequency": "once",
+    "verificationLevel": "page_only",
+    "appliesWhenAny": [
+      {
+        "field": "largestContractorPaymentUsd",
+        "op": ">",
+        "value": 0,
+        "description": "Reports paying a contractor"
+      },
+      {
+        "field": "industry",
+        "op": "==",
+        "value": "construction",
+        "description": "Construction contractor profile"
+      }
+    ]
   }
 ]

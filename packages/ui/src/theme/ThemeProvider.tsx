@@ -60,7 +60,9 @@ export function ThemeProvider({
   useBeforePaint(() => {
     try {
       const saved = storageKey ? localStorage.getItem(storageKey) : null;
-      if (isPreference(saved)) setPreferenceState(saved);
+      if (isPreference(saved)) {
+        setPreferenceState(saved);
+      }
     } catch {
       /* storage unavailable: keep the default */
     }
@@ -68,12 +70,18 @@ export function ThemeProvider({
   }, [storageKey]);
 
   useBeforePaint(() => {
-    if (typeof matchMedia !== "function") return;
+    if (typeof matchMedia !== "function") {
+      return;
+    }
     const query = matchMedia(DARK_QUERY);
-    const update = () => setDark(query.matches);
+    const update = () => {
+      setDark(query.matches);
+    };
     update();
     query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
+    return () => {
+      query.removeEventListener("change", update);
+    };
   }, []);
 
   const theme = preference === "system" ? (dark ? "dark" : "light") : preference;
@@ -86,7 +94,9 @@ export function ThemeProvider({
     (next: ThemePreference) => {
       setPreferenceState(next);
       try {
-        if (storageKey) localStorage.setItem(storageKey, next);
+        if (storageKey) {
+          localStorage.setItem(storageKey, next);
+        }
       } catch {
         /* storage unavailable: the choice just isn't remembered */
       }
@@ -134,7 +144,9 @@ function ThemeToggleBody() {
       // default and then change.
       style={ready ? undefined : { visibility: "hidden" }}
       aria-label={m.theme.toggle(current)}
-      onPress={() => setPreference(ORDER[(ORDER.indexOf(preference) + 1) % ORDER.length]!)}
+      onPress={() => {
+        setPreference(ORDER[(ORDER.indexOf(preference) + 1) % ORDER.length]);
+      }}
     >
       {current}
     </Button>

@@ -18,7 +18,7 @@ export interface Sensitivity {
   /** The value that was used (provided or defaulted). */
   current: unknown;
   /** Alternative values that change the set of returned items, with the item ids added and removed. */
-  changes: Array<{ value: unknown; added: string[]; removed: string[] }>;
+  changes: { value: unknown; added: string[]; removed: string[] }[];
 }
 
 export interface InputAnalysis {
@@ -97,7 +97,7 @@ const rulesReading = (field: Field, rules: Pick<Rule, "id" | "inputs">[]) =>
 export function analyzeInputs(input: BusinessProfile, options: EvaluateOptions = {}): InputAnalysis {
   const base = evaluate(input, options);
   const baseIds = new Set(base.items.map((i) => i.id));
-  const resolved = base.profile as ResolvedProfile;
+  const resolved = base.profile;
   const rules = scopedRules(options.rules ?? listRules(resolved.country), options.scope);
   const defaultsUsed: DefaultedInput[] = [];
   const sensitivity: Sensitivity[] = [];
@@ -112,14 +112,18 @@ export function analyzeInputs(input: BusinessProfile, options: EvaluateOptions =
     const current = (resolved as unknown as Record<string, unknown>)[field];
     const changes: Sensitivity["changes"] = [];
     for (const value of candidates) {
-      if (value === current) continue;
+      if (value === current) {
+        continue;
+      }
       let next: Set<string>;
       try {
-        next = ids({ ...input, [field]: value } as BusinessProfile, options);
+        next = ids({ ...input, [field]: value }, options);
       } catch {
         continue; // value not valid in combination with the rest of the profile
       }
-      if (same(baseIds, next)) continue;
+      if (same(baseIds, next)) {
+        continue;
+      }
       changes.push({
         value,
         added: [...next].filter((x) => !baseIds.has(x)).sort(),
@@ -134,7 +138,9 @@ export function analyzeInputs(input: BusinessProfile, options: EvaluateOptions =
         affectsResult: changes.length > 0,
       });
     }
-    if (changes.length) sensitivity.push({ field, current, changes });
+    if (changes.length) {
+      sensitivity.push({ field, current, changes });
+    }
   }
   return { defaultsUsed, sensitivity };
 }

@@ -6,7 +6,9 @@ describe("findUnverified", () => {
   it("lists only unverified entries, oldest check first", () => {
     const rows = findUnverified({ count: 40 });
     expect(rows.length).toBeLessThanOrEqual(40);
-    for (const r of rows) expect(["city", "county"]).toContain(r.kind);
+    for (const r of rows) {
+      expect(["city", "county"]).toContain(r.kind);
+    }
     const dates = rows.map((r: { checkedOn: string }) => r.checkedOn);
     expect([...dates].sort()).toEqual(dates);
   });

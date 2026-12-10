@@ -100,11 +100,13 @@ export function Collapse({
             alignItems="flex-start"
             cursor="pointer"
             // a press on the links and buttons inside the summary is theirs; the rest of the row toggles
-            {...({
+            {...{
               onClick: (event: { target: EventTarget }) => {
-                if (!(event.target as HTMLElement).closest("a, button")) toggle();
+                if (!(event.target as HTMLElement).closest("a, button")) {
+                  toggle();
+                }
               },
-            } as object)}
+            }}
           >
             <button
               type="button"

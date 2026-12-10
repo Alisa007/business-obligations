@@ -49,12 +49,15 @@ export const toNotice = (c: RuleChange): ChangeNotice => ({
 
 /** Whether a change concerns an item (by state and rule-id prefix). */
 export function changeMatchesItem(c: RuleChange, item: { id: string; state?: string }): boolean {
-  if (c.scope.state && c.scope.state !== item.state) return false;
+  if (c.scope.state && c.scope.state !== item.state) {
+    return false;
+  }
   if (
     c.scope.rules &&
     !c.scope.rules.some((r) => item.id === r || item.id.startsWith(r + ":") || item.id.startsWith(r + "#"))
-  )
+  ) {
     return false;
+  }
   return true;
 }
 
@@ -63,7 +66,9 @@ function setPath(target: Record<string, unknown>, path: string, value: unknown):
   let cur = target;
   for (const k of keys.slice(0, -1)) {
     const next = cur[k];
-    if (typeof next !== "object" || next === null) cur[k] = {};
+    if (typeof next !== "object" || next === null) {
+      cur[k] = {};
+    }
     cur = cur[k] as Record<string, unknown>;
   }
   cur[keys[keys.length - 1]!] = value;
@@ -90,22 +95,39 @@ export function withContext<T>(asOf: string, changes: readonly RuleChange[], fn:
   }
 }
 
+/** Date of the current evaluation when a requirement depends on the period in force. */
+export function evaluationDate(): string | undefined {
+  return active?.asOf;
+}
+
 /** State data as of the active evaluation date (the bundled base data outside an evaluation). */
 export function resolveState(code: string, base: StateInfo): StateInfo {
-  if (!active) return base;
+  if (!active) {
+    return base;
+  }
   const applicable = active.changes
     .filter(
       (c) =>
         c.status === "enacted" && c.patches?.length && c.scope.state === code && c.effective <= active!.asOf,
     )
     .sort((a, b) => a.effective.localeCompare(b.effective));
-  if (applicable.length === 0) return base;
+  if (applicable.length === 0) {
+    return base;
+  }
   const key = `${code}|${active.key}`;
   const hit = cache.get(key);
-  if (hit) return hit;
+  if (hit) {
+    return hit;
+  }
   const copy = structuredClone(base) as unknown as Record<string, unknown>;
-  for (const c of applicable) for (const p of c.patches!) setPath(copy, p.path, p.value);
-  if (cache.size > 500) cache.clear();
+  for (const c of applicable) {
+    for (const p of c.patches!) {
+      setPath(copy, p.path, p.value);
+    }
+  }
+  if (cache.size > 500) {
+    cache.clear();
+  }
   cache.set(key, copy as unknown as StateInfo);
   return copy as unknown as StateInfo;
 }
