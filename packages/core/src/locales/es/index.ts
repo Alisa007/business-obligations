@@ -2,6 +2,7 @@ import type { Catalog } from "../../i18n";
 import { labels } from "./labels";
 import californiaEmployerAndRenewalAudit from "./strings/california-employer-and-renewal-audit.json";
 import californiaWorksiteAndPayroll from "./strings/california-worksite-and-payroll-audit.json";
+import californiaLocalLicense from "./strings/california-local-license-audit.json";
 import deadlines from "./strings/deadlines.json";
 import authority from "./strings/authority.json";
 import californiaAudit from "./strings/california-audit.json";
@@ -46,6 +47,7 @@ export const es: Catalog = {
   locale: "es",
   strings: {
     [ENGLISH_DISCLAIMER]: labels.disclaimer!,
+    ...californiaLocalLicense,
     ...stateNames,
     ...californiaEmployerAndRenewalAudit,
     ...californiaWorksiteAndPayroll,

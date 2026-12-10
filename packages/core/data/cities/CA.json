@@ -2982,6 +2982,56 @@
             "description": "Runs a food service or delivery activity"
           }
         ]
+      },
+      {
+        "id": "oakland.residential-short-stay-zoning",
+        "title": "Check Oakland zoning before offering a short residential stay",
+        "authority": "Oakland Planning & Building Department",
+        "description": "Oakland generally does not allow stays under 30 days in ordinary residential units or rooms as a permanent residential use. Ask Planning whether a separately authorized bed-and-breakfast or transient lodging use is possible at the address. A business tax certificate, lodging tax payment or platform listing does not authorize the land use. Check accessory dwelling restrictions separately; do not assume proposed new rules are in force.",
+        "url": [
+          "https://www.oaklandca.gov/Community/Housing-Programs-Support/Rent-Adjustment-Program-RAP/Short-Term-Rental-Regulations",
+          "https://www.oaklandca.gov/Community/Community-Development/Affordable-Housing-Development/Short-Term-Residential-Rental-Regulations"
+        ],
+        "category": "permit",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "activities": ["home-sharing", "short-term-rental", "short-term-residential-rental"]
+      },
+      {
+        "id": "oakland.owner-occupied-residential-business-tax-relief",
+        "title": "Check Oakland business tax relief for owner-occupied long-term rentals",
+        "authority": "Oakland Business Tax Division",
+        "description": "Qualifying resident owners may request a full or partial business tax refund or exemption through 2030 for long-term rentals of at least 31 days. The program can cover up to three rooms, up to two accessory units, or a covered unit in a duplex or triplex. Check the one-year owner-occupancy, homeowner exemption, household-income and other-ownership tests. Petition for the first-year refund; eligible owners generally recertify on the annual renewal by March 1. Do not skip registration or assume short stays qualify.",
+        "url": [
+          "https://www.oaklandca.gov/Business/For-Landlords/Owner-Occupied-Residential-Landlord-Business-Tax-Refund",
+          "https://www.oaklandca.gov/files/assets/city/v/1/finance/documents/business/tax-license-permits/2023-owner-occupied-faq.pdf"
+        ],
+        "category": "payment",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "naics": ["531110"]
       }
     ],
     "sourceUrl": ["https://www.oaklandca.gov/services/apply-for-a-business-tax-certificate"],
@@ -4435,13 +4485,19 @@
     "items": [
       {
         "id": "sanmateo-ca.business-tax",
-        "title": "Pay San Mateo annual business tax",
+        "title": "Get and renew San Mateo business tax certificates",
         "category": "license",
         "authority": "City of San Mateo Finance Department",
-        "description": "Everyone doing business in San Mateo pays an annual business tax (the business license) and receives a certificate covering the period shown on it.",
+        "description": "Before starting business in the City of San Mateo, obtain the business tax certificate and pay applicable tax. Get a separate certificate for each branch or place of business in the city. Renew annually using the city-assigned certificate period, not an assumed anniversary of issuance. If first-year tax was based on estimated employees or receipts, report actual figures within 30 days after that certificate period ends. Tax-exempt nonprofits that occupy city premises for more than 30 days in a year must still file city information before starting and annually on the assigned date.",
         "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://cityofsanmateo.org/index.aspx?NID=304"],
+        "anchor": "assigned",
+        "url": [
+          "https://cityofsanmateo.org/304/Business-License",
+          "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/5.06.020",
+          "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/5.06.030",
+          "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/5.12.010",
+          "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/5.06.120"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -4453,7 +4509,8 @@
           "percentPerMonth": 5,
           "note": "5% for each 30 days or fraction after the 45th day the tax is unpaid, rising to 100% after 150 more days and a 7-day notice."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "san-mateo.building-permit",
@@ -4600,6 +4657,30 @@
             "description": "Runs a food service or delivery activity"
           }
         ]
+      },
+      {
+        "id": "san-mateo.residential-short-term-rental-registration",
+        "title": "Check San Mateo short-term rental registration and renewal",
+        "authority": "City of San Mateo",
+        "description": "Register an eligible dwelling with the City of San Mateo before offering residential stays of fewer than 30 consecutive days. Accessory dwelling units are excluded. An unhosted rental is limited to 120 days in the year measured from registration; hosted rentals do not have that annual cap. Renew the registration by July 1. The business tax certificate and transient occupancy tax are separate.",
+        "url": [
+          "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/5.66.030",
+          "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/5.66.040",
+          "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/5.66.050",
+          "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/5.66.070"
+        ],
+        "category": "registration",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "activities": ["home-sharing", "short-term-rental", "short-term-residential-rental"]
       }
     ],
     "sourceUrl": ["https://cityofsanmateo.org/index.aspx?NID=304"],
@@ -8516,6 +8597,31 @@
           "basis": "unknown"
         },
         "activities": ["home-sharing", "short-term-rental", "short-term-residential-rental"]
+      },
+      {
+        "id": "alhambra.no-fault-rental-relocation",
+        "title": "Check Alhambra relocation assistance for qualifying no-fault evictions",
+        "authority": "City of Alhambra",
+        "description": "Since September 6, 2026, covered no-fault terminations subject to state just-cause rules require three months’ rent in relocation assistance or a waiver of the final three months’ rent. The city increase generally does not apply to properties with four or fewer units unless demolition or substantial remodel is the reason. Confirm state coverage, any exemptions and the required notice before acting. The city ordinance does not change rent caps or apply to at-fault evictions.",
+        "url": ["https://www.alhambraca.gov/925/Residential-Tenant-Protection-Ordinance"],
+        "category": "payment",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -15141,28 +15247,25 @@
   {
     "city": "San Bruno",
     "status": "rules",
-    "reason": "city-license-unconfirmed",
     "items": [
       {
-        "id": "san-bruno.local-licenses",
-        "title": "Check the San Bruno business license rules",
+        "id": "san-bruno.business-tax-certificate",
+        "title": "Get and renew a San Bruno business tax certificate",
         "category": "license",
         "authority": "San Bruno local licensing authority",
-        "description": "San Bruno's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "url": ["https://www.sanbruno.ca.gov/254/Business-License"],
+        "description": "For covered business activity in San Bruno, obtain the business tax certificate before starting. Pay the initial tax with the application and renew by July 1 each year. This also covers qualifying home businesses, out-of-town contractors working in the city, commercial lessors and owners of apartment properties with three or more units. Businesses based in the city should obtain zoning approval first.",
+        "url": ["https://sanbruno.ca.gov/254/Business-License", "https://www.sanbruno.ca.gov/m/faq?cat=21"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": "Use the city master fee schedule for the business tax classification."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "basis": "unknown"
         },
         "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "san-bruno.building-permit",
@@ -15206,9 +15309,7 @@
       }
     ],
     "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://calosba.ca.gov/for-small-businesses-and-non-profits/set-up-your-business-in-california/"
-    ],
+    "sourceUrl": ["https://sanbruno.ca.gov/254/Business-License", "https://www.sanbruno.ca.gov/m/faq?cat=21"],
     "counties": ["San Mateo"]
   },
   {
@@ -21875,12 +21976,14 @@
     "items": [
       {
         "id": "belmont.business-license",
-        "title": "Obtain a Belmont business license or tax certificate",
+        "title": "Register and renew a Belmont business license",
         "category": "license",
         "authority": "City of Belmont",
-        "description": "Belmont's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.belmont.gov/i-want-to/apply/business-licenses"],
+        "description": "Register for a Belmont business license if you do business within the city, even if based elsewhere or exempt from city business tax. Under Measure DD, businesses with less than $10,000 in gross receipts in Belmont in a calendar year generally qualify for the city tax exemption, but registration and the state accessibility fee still apply. From 2026 onward, the city directs businesses to file renewals by February 1 and pay by March 1.",
+        "url": [
+          "https://www.belmont.gov/departments/administrative-services/economic-development/business-license-update-faq",
+          "https://www.belmont.gov/departments/administrative-services/finance/business-licenses"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -21888,8 +21991,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-09",
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=1"
       },
       {
         "id": "belmont.building-permit",
@@ -25533,9 +25637,13 @@
         "verificationLevel": "page_only"
       }
     ],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
+    "sourceUrl": [
+      "https://www.lovelafayette.org/business/business-licenses",
+      "https://calgold.ca.gov/Home/Index"
+    ],
     "checkedOn": "2026-12-04",
-    "status": "rules"
+    "status": "rules",
+    "notRequired": ["business_license"]
   },
   {
     "city": "Laguna Woods",
@@ -26747,6 +26855,28 @@
         },
         "checkedOn": "2026-12-04",
         "obligationType": "business_license"
+      },
+      {
+        "id": "orinda.short-term-rental-registration",
+        "title": "Check Orinda hosted short-term rental registration and quarterly tax",
+        "authority": "City of Orinda Planning Department",
+        "description": "Register with Orinda before renting a dwelling for fewer than 30 consecutive days. The owner must have their primary residence on the property and stay there overnight during the rental; a stay must last at least two nights. Renew one year after issuance and annually thereafter. Submit the separate transient occupancy tax return and payment by the last day of the month following each quarter.",
+        "url": [
+          "https://www.cityoforinda.gov/365/Short-Term-Rentals",
+          "https://www.cityoforinda.org/DocumentCenter/View/4464/14-Short-Term-Rental-Handout"
+        ],
+        "category": "registration",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "activities": ["home-sharing", "short-term-rental", "short-term-residential-rental"]
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
