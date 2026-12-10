@@ -356,6 +356,54 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "calcasieu-la.parish-sales-tax-return",
+        "title": "File the Calcasieu Parish sales and use tax return",
+        "category": "filing",
+        "authority": "Calcasieu Parish School Board Sales and Use Tax Department",
+        "description": "Register with the Calcasieu Parish School Board Sales and Use Tax Department and use its current parish return or electronic filing instructions. Use the address lookup for the correct reporting column, including in Lake Charles. Confirm your assigned filing period. Tax is nominally due on the first day after the period and generally delinquent after the 20th, with the next business day rule when applicable.",
+        "url": [
+          "https://www.cpsb.org/depts/salestax",
+          "https://www.cpsb.org/depts/salestax/faqs",
+          "https://parishe-file.revenue.louisiana.gov/FaqPDFs/ReportingDateRule.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "ongoing",
+        "deadline": "Assigned period; normally file by the 20th of the following month",
+        "formId": "Calcasieu Parish Sales and Use Tax Return",
+        "appliesWhenAny": [
+          {
+            "field": "sellsTaxableGoods",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "industry",
+            "op": "in",
+            "value": ["retail", "restaurant"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["taxable_services", "taxable_use_purchases", "taxable_rentals"]
+          }
+        ],
+        "appliesWhen": [
+          {
+            "field": "activities",
+            "op": "!=",
+            "value": "marketplace_only"
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -599,23 +647,76 @@
         "id": "east-baton-rouge-la.parish-sales-tax-return",
         "title": "File the East Baton Rouge Parish sales and use tax return",
         "category": "filing",
-        "authority": "Louisiana Uniform Local Sales Tax Board / parish tax collector",
-        "description": "Louisiana parishes levy their own sales and use taxes on top of the state's. Returns are due on the 20th of the month after the period. The Louisiana Department of Revenue states that Parish E-File supports electronic state, parish and city sales-tax returns; the parish tax collector's current instructions control any local filing details.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
+        "authority": "City of Baton Rouge and East Baton Rouge Parish Finance Department, Revenue Division",
+        "description": "Use the current City-Parish Sales and Use Tax Report or Parish E-File. Select the row using the business or delivery jurisdiction; for 2026 the form changes by tax period and adds the LSU Athletic Subdistrict. Confirm your assigned filing period. The tax is nominally due on the first day after the period and generally timely through the 20th, with the next legal business day when applicable.",
         "url": [
-          "https://www.revenue.la.gov/news-and-announcements/2025/to-reduce-costs-ldr-to-cease-mailing-state-sales-tax-returns-to-businesses/"
+          "https://www.brla.gov/799/Tax-Forms",
+          "https://www.brla.gov/734/Online-Sales-Tax-Payments",
+          "https://www.brla.gov/3432/Notice-of-Tax-Changes-for-April-2026",
+          "https://www.brla.gov/1463/Sales-and-Use-Tax-Due-Dates"
         ],
-        "checkedOn": "2026-10-18",
-        "appliesTo": ["sells_goods"],
+        "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+          "amount": 0
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
-        }
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "ongoing",
+        "deadline": "Assigned period; normally file by the 20th of the following month",
+        "formId": "East Baton Rouge Sales and Use Tax Report",
+        "appliesWhenAny": [
+          {
+            "field": "sellsTaxableGoods",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "industry",
+            "op": "in",
+            "value": ["retail", "restaurant"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["taxable_services", "taxable_use_purchases", "taxable_rentals"]
+          }
+        ],
+        "appliesWhen": [
+          {
+            "field": "activities",
+            "op": "!=",
+            "value": "marketplace_only"
+          }
+        ]
+      },
+      {
+        "id": "east-baton-rouge-la.hotel-occupancy",
+        "title": "File the East Baton Rouge hotel and motel occupancy report",
+        "category": "filing",
+        "authority": "City of Baton Rouge and East Baton Rouge Parish Finance Department, Revenue Division",
+        "description": "File the separate City-Parish monthly hotel and motel report for covered transient lodging. Choose the row for the actual property address because rates and economic development districts differ. Use the April 2026 version for periods it covers. Follow the form for receipts collected and reported by an accommodation intermediary. The tax is nominally due on the first of the next month; remittance is generally timely through the 20th or the next business day when applicable.",
+        "url": [
+          "https://www.brla.gov/799/Tax-Forms",
+          "https://www.brla.gov/DocumentCenter/View/23162/Hotel-Motel-Form-Instructions-April-2026-PDF"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12",
+        "anchor": "assigned",
+        "deadline": "Monthly; normally file by the 20th of the following month",
+        "formId": "East Baton Rouge Hotel/Motel Tax Report",
+        "activities": ["lodging", "hotel", "motel", "bed_and_breakfast", "overnight_camping"],
+        "naics": ["721110", "721191", "721211"]
       }
     ],
     "checkedOn": "2026-10-18",
