@@ -27,6 +27,7 @@ import californiaPermitAudit from "./strings/california-permit-audit.json";
 import terms from "./strings/terms.json";
 import californiaRentalReporting from "./strings/california-rental-reporting-audit.json";
 import titles from "./strings/titles.json";
+import californiaRentalsAndSalesTax from "./strings/california-rental-and-sales-tax-audit.json";
 import { rulePatterns } from "./patterns-rules";
 import { authorityPatterns } from "./patterns-authority";
 import { patterns } from "./patterns";
@@ -71,6 +72,7 @@ export const es: Catalog = {
     ...localDescriptions,
     ...californiaRentalReporting,
     ...californiaLodgingEmployment,
+    ...californiaRentalsAndSalesTax,
     ...terms,
     ...rulesExtra,
     ...montanaAudit,
