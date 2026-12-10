@@ -207,7 +207,72 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
     "The website of {1} County has a page about home occupation. Confirm whether it applies to your work or premises, and any fee, with the county.",
     "El sitio web del condado de {1} tiene una página sobre actividades en el hogar. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
   ],
+  [
+    "{1}'s website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
+    "El sitio web de {1} indica que se requiere licencia comercial, certificado de impuesto o registro para operar allí e indica el calendario de renovación anual. Confirme la tarifa y las exenciones con la ciudad.",
+  ],
+  ["Pay at least the {1} minimum wage", "Pagar al menos el salario mínimo de {1}"],
+  [
+    "{1} has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+    "{1} tiene su propio salario mínimo local, que ajusta periódicamente. Pague a quienes trabajan en la ciudad al menos la tarifa municipal vigente.",
+  ],
+  [
+    "Confirm the permits and inspections for your project with {1}",
+    "Confirme con {1} los permisos e inspecciones de su proyecto",
+  ],
+  [
+    "{1}'s website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
+    "El sitio web de {1} indica que se requieren permisos de construcción para las obras. Confirme qué trabajos están exentos y la tarifa antes de empezar.",
+  ],
+  [
+    "{1}'s website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
+    "El sitio web de {1} indica que las obras en la vía pública requieren un permiso de ocupación de la vía. Confirme la tarifa y las condiciones antes de cada trabajo.",
+  ],
   // ── Counties
+  [
+    "{1}'s website states when a fire permit is required. Confirm that it covers your work, and the fee, before starting.",
+    "El sitio web de {1} indica cuándo se requiere un permiso contra incendios. Confirme que abarca su trabajo, y la tarifa, antes de empezar.",
+  ],
+  [
+    "{1}'s website states when a grading permit is required. Confirm that it covers your work, and the fee, before starting.",
+    "El sitio web de {1} indica cuándo se requiere un permiso de nivelación. Confirme que abarca su trabajo, y la tarifa, antes de empezar.",
+  ],
+  [
+    "{1}'s website states when a sign permit is required. Confirm that it covers your work, and the fee, before starting.",
+    "El sitio web de {1} indica cuándo se requiere un permiso de letrero. Confirme que abarca su trabajo, y la tarifa, antes de empezar.",
+  ],
+  [
+    "{1}'s website states when a trade permit is required. Confirm that it covers your work, and the fee, before starting.",
+    "El sitio web de {1} indica cuándo se requiere un permiso de oficio. Confirme que abarca su trabajo, y la tarifa, antes de empezar.",
+  ],
+  [
+    "{1}'s website states when a building permit is required. Confirm that it covers your work, and the fee, before starting.",
+    "El sitio web de {1} indica cuándo se requiere un permiso de construcción. Confirme que abarca su trabajo, y la tarifa, antes de empezar.",
+  ],
+  [
+    "{1}'s website states when a home occupation permit is required. Confirm that it covers your work, and the fee, before starting.",
+    "El sitio web de {1} indica cuándo se requiere un permiso de ocupación en el hogar. Confirme que abarca su trabajo, y la tarifa, antes de empezar.",
+  ],
+  [
+    "{1}'s website states when an encroachment permit is required. Confirm that it covers your work, and the fee, before starting.",
+    "El sitio web de {1} indica cuándo se requiere un permiso de ocupación de la vía. Confirme que abarca su trabajo, y la tarifa, antes de empezar.",
+  ],
+  [
+    "{1}'s website states when a demolition permit is required. Confirm that it covers your work, and the fee, before starting.",
+    "El sitio web de {1} indica cuándo se requiere un permiso de demolición. Confirme que abarca su trabajo, y la tarifa, antes de empezar.",
+  ],
+  [
+    "{1} County's website states when an encroachment permit is required. Confirm that it covers your work, and the fee, before starting.",
+    "El sitio web del condado de {1} indica cuándo se requiere un permiso de ocupación de la vía. Confirme que abarca su trabajo, y la tarifa, antes de empezar.",
+  ],
+  [
+    "Check whether you need a {1} County business license",
+    "Verificar si necesita una licencia comercial del condado de {1}",
+  ],
+  [
+    "The website of {1} County states that certain types of business need a county license in the unincorporated area. Check whether yours is one of them.",
+    "El sitio web del condado de {1} indica que ciertos tipos de negocio necesitan una licencia del condado en la zona no incorporada. Verifique si el suyo es uno de ellos.",
+  ],
   [
     "Check the building and construction permit ({1} County)",
     "Revisar: permiso de construcción (condado de {1})",

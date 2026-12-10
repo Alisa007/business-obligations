@@ -464,3 +464,9 @@ link to this repository and the license, and indicate changes. See [LICENSE](LIC
 Earlier releases distributed under MIT retain their original permissions. Third-party materials remain under
 their own terms, including the ZIP dataset derived from [GeoNames](https://www.geonames.org) under CC BY 4.0.
 See [NOTICE](NOTICE).
+
+## City and county data
+
+The main package includes the built-in city and county rules. No additional registration is needed to get local
+results. For applications that want to read the raw seed data separately, use
+`business-obligations/local/CA` (substitute a state code) or `business-obligations/local` for all states.
