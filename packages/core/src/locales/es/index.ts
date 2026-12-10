@@ -12,6 +12,7 @@ import californiaRenewalsAndEmployer from "./strings/california-renewals-and-emp
 import industries from "./strings/industries.json";
 import localDescriptions from "./strings/local-descriptions.json";
 import local from "./strings/local.json";
+import californiaConstructionAudit from "./strings/california-construction-audit.json";
 import montanaAudit from "./strings/montana-audit.json";
 import montanaAudit19 from "./strings/montana-audit-19.json";
 import laMtAudit20 from "./strings/la-mt-audit-20.json";
@@ -88,6 +89,7 @@ export const es: Catalog = {
     ...laMtAudit20,
     ...laAudit21,
     ...californiaAudit,
+    ...californiaConstructionAudit,
   },
   patterns: [
     ...localPatterns,

@@ -1,3 +1,4 @@
+import { countyLabel } from "../jurisdiction";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
 
 type Work = NonNullable<ResolvedProfile["projectTypes"]>[number];
@@ -6,17 +7,20 @@ const has = (p: ResolvedProfile, ...work: Work[]) => !!p.projectTypes?.some((t) 
 
 const CHECKED = "2026-12-04";
 
-const draft = (
-  item: Pick<ItemDraft, "title" | "category" | "authority" | "description" | "reason"> & {
-    url: string;
-    jurisdiction: ItemDraft["jurisdiction"];
-    state?: string;
-  },
-): ItemDraft => ({
+const draft = ({
+  checkedOn = CHECKED,
+  ...item
+}: Pick<ItemDraft, "title" | "category" | "authority" | "description" | "reason"> & {
+  url: string;
+  jurisdiction: ItemDraft["jurisdiction"];
+  state?: string;
+  kind?: ItemDraft["kind"];
+  checkedOn?: string;
+}): ItemDraft => ({
   ...item,
   frequency: "per_event",
   url: [item.url],
-  provenance: { confidence: "checked", checkedOn: CHECKED, sources: [item.url] },
+  provenance: { confidence: "checked", checkedOn, sources: [item.url] },
 });
 
 type Field = NonNullable<Rule["inputs"]>[number];
@@ -32,20 +36,27 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
     {
       id: "project.building-permit",
       description: "Building permit and inspections for the project",
-      inputs: inputs(),
+      inputs: inputs("inUnincorporatedArea"),
       when: (p) => !!p.projectTypes?.length,
-      items: (p) => ({
-        title: `Confirm the permits and inspections for your project with ${p.city}`,
-        category: "permit",
-        jurisdiction: "city",
-        state: p.state,
-        authority: `${p.city} (${p.county} County) building department`,
-        description:
-          "Ask the building department which permits this work needs and which inspections must pass before work is covered up or the building is used.",
-        frequency: "per_event",
-        kind: "prompt",
-        reason: "A construction project is planned",
-      }),
+      items: (p) => {
+        const county = countyLabel(p.county, p.state);
+        const unincorporated = p.inUnincorporatedArea === true;
+        const authority = unincorporated
+          ? `${county} building department`
+          : `${p.city} (${county}) building department`;
+        return {
+          title: `Confirm the permits and inspections for your project with ${unincorporated ? county : p.city}`,
+          category: "permit",
+          jurisdiction: unincorporated ? "county" : "city",
+          state: p.state,
+          authority,
+          description:
+            "Ask the building department which permits this work needs and which inspections must pass before work is covered up or the building is used.",
+          frequency: "per_event",
+          kind: "prompt",
+          reason: "A construction project is planned",
+        };
+      },
     },
     {
       id: "project.lead-safe",
@@ -58,13 +69,15 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
         (p.buildingUse === "residential" || p.buildingUse === "child_care"),
       items: () =>
         draft({
-          title: "Use an EPA lead-safe certified firm and renovator for this work",
+          title: "Check lead-safe firm and renovator certification for this work",
           category: "license",
           jurisdiction: "federal",
           authority: "U.S. Environmental Protection Agency",
           description:
-            "Paid work that disturbs painted surfaces in homes, child care facilities and preschools built before 1978 needs EPA certification and trained workers.",
-          url: "https://www.epa.gov/lead/renovation-repair-and-painting-program",
+            "Covered paid renovation in pre-1978 housing or child-occupied facilities requires a certified firm and a certified renovator. Minor repair can be exempt when paint disturbance does not exceed 6 square feet per interior room or 20 square feet outdoors. Window replacement, demolition of painted surfaces and prohibited work practices do not qualify for that exemption. Check EPA or the authorized state or tribal program.",
+          kind: "prompt",
+          checkedOn: "2026-12-10",
+          url: "https://www.epa.gov/lead/renovation-repair-and-painting-program-contractors",
           reason: "The work disturbs paint in a pre-1978 home or child care building",
         }),
     },
@@ -80,7 +93,9 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
           jurisdiction: "federal",
           authority: "U.S. Environmental Protection Agency or its delegated agency",
           description:
-            "The asbestos NESHAP requires notice before any demolition, and before renovations above a threshold amount of regulated asbestos material. Some residential buildings are exempt.",
+            "Confirm whether the site is a covered facility and arrange a thorough asbestos inspection. Covered demolitions require notice even when regulated asbestos is absent; notice for renovation depends on the amount of regulated asbestos disturbed. Residential buildings with four or fewer units are generally excluded, but grouped demolition can be covered. Contact the delegated air agency about notice timing and any stricter local requirements.",
+          kind: "prompt",
+          checkedOn: "2026-12-10",
           url: "https://www.epa.gov/asbestos/overview-asbestos-national-emission-standards-hazardous-air-pollutants-neshap",
           reason: "The project includes demolition or alteration",
         }),
@@ -122,9 +137,9 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
     },
     {
       id: "project.ca-dosh-permit",
-      description: "Cal/OSHA permit for deep excavation and tall demolition",
+      description: "Cal/OSHA permit for deep excavation and tall construction or demolition",
       inputs: inputs(),
-      when: (p) => p.state === "CA" && has(p, "excavation", "demolition"),
+      when: (p) => p.state === "CA" && has(p, "excavation", "demolition", "new_construction", "addition"),
       items: () =>
         draft({
           title: "Check whether the work needs a Cal/OSHA permit",
@@ -133,9 +148,11 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
           state: "CA",
           authority: "California Division of Occupational Safety and Health",
           description:
-            "Cal/OSHA permits cover trenches 5 feet or deeper that people enter and demolition of structures more than 36 feet high, among other work (title 8, section 341).",
-          url: "https://www.dir.ca.gov/title8/341.html",
-          reason: "The project involves excavation or demolition",
+            "Check title 8, section 341 before digging an entered trench at least 5 feet deep, demolishing a structure over 36 feet high, or doing listed structural work on a structure intended to exceed 36 feet when complete. Verify the project administrator's project permit and any annual permit for employers performing covered work. Exceptions apply.",
+          kind: "prompt",
+          checkedOn: "2026-12-10",
+          url: "https://www.dir.ca.gov/Title8/341.html",
+          reason: "The project includes excavation, demolition, new construction or an addition",
         }),
     },
   ] satisfies Rule[])();
