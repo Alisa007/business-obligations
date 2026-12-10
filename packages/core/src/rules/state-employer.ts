@@ -55,18 +55,30 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       url: s.links.uiRegistration,
     },
     {
-      title: `Report new hires to the ${s.name} new hire directory`,
+      title:
+        x.state === "CA"
+          ? "Report new and qualifying rehired California employees (DE 34)"
+          : `Report new hires to the ${s.name} new hire directory`,
       category: "filing",
       jurisdiction: "state",
       state: x.state,
-      authority: `${s.name} new hire reporting center`,
+      authority:
+        x.state === "CA"
+          ? "California Employment Development Department"
+          : `${s.name} new hire reporting center`,
       description:
-        "Federal law requires reporting each new hire within 20 days of hire (some states require sooner).",
+        x.state === "CA"
+          ? "Report each new employee who works in California to EDD within 20 calendar days of their first day performing services for pay. Also report rehires after at least 60 consecutive days of separation within 20 calendar days of their return to paid work. File Form DE 34 through e-Services for Business or use the other EDD filing options."
+          : "Federal law requires reporting each new hire within 20 days of hire (some states require sooner).",
       frequency: "per_event",
       cost: FREE("There is no fee to report a new hire."),
       ...penaltyOf({ penalty: s.penalties.newHire }),
       reason,
-      url: ["https://www.acf.hhs.gov/css/employers"],
+      ...(x.state === "CA" ? { formId: "DE 34" } : {}),
+      url:
+        x.state === "CA"
+          ? ["https://edd.ca.gov/new_hire_reporting"]
+          : ["https://www.acf.hhs.gov/css/employers"],
     },
   ];
   if (x.state === "CA") {

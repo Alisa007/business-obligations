@@ -382,6 +382,34 @@ export const localRules: Rule[] = [
         )),
     items: (p) => {
       const url = stateInfo(p.state).local.url;
+      if (p.state === "CA") {
+        const city = findCity(p.state, p.city, p.county)?.city;
+        return {
+          title: "Check zoning rules for your California home business",
+          category: "permit",
+          jurisdiction: "city",
+          state: p.state,
+          authority: "Local planning and zoning department",
+          description:
+            city === "Palo Alto"
+              ? "Palo Alto allows qualifying home occupations without a separate home occupation permit, but limits on-site employees, floor area, deliveries and signage. Check the city's zoning limits; the annual business registry exemption filing is separate."
+              : city === "San Diego"
+                ? "San Diego allows qualifying home occupations as a limited use in designated zones. Check the limits in Municipal Code section 141.0308; a Neighborhood Use Permit can authorize certain deviations. The Business Tax Certificate and activity-specific permits are separate."
+                : "Confirm that your address and activity meet local home occupation zoning rules. Some jurisdictions require a permit or clearance; others allow qualifying home occupations without a separate permit. A business registration or an activity-specific approval is separate.",
+          frequency: "once",
+          kind: "prompt",
+          verificationLevel: "page_only",
+          url:
+            city === "Palo Alto"
+              ? [
+                  "https://www.cityofpaloalto.org/files/assets/public/planning-amp-development-services/file-migration/current-planning/forms-and-guidelines/home-business-limitations.pdf",
+                ]
+              : city === "San Diego"
+                ? ["https://docs.sandiego.gov/municode/municodechapter14/ch14art01division03.pdf#page=26"]
+                : url,
+          reason: "Business is home-based",
+        };
+      }
       return {
         title: `Obtain home occupation permit from ${p.city} planning/zoning`,
         category: "permit",

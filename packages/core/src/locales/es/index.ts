@@ -4,6 +4,7 @@ import californiaEmployerAndRenewalAudit from "./strings/california-employer-and
 import californiaWorksiteAndPayroll from "./strings/california-worksite-and-payroll-audit.json";
 import californiaLocalLicense from "./strings/california-local-license-audit.json";
 import deadlines from "./strings/deadlines.json";
+import californiaWageAndLocalAudit from "./strings/california-wage-and-local-audit.json";
 import authority from "./strings/authority.json";
 import californiaAudit from "./strings/california-audit.json";
 import descriptions from "./strings/descriptions.json";
@@ -71,6 +72,7 @@ export const es: Catalog = {
     ...californiaRenewalsAndEmployer,
     ...reasons,
     ...descriptions,
+    ...californiaWageAndLocalAudit,
     ...local,
     ...industries,
     ...authority,

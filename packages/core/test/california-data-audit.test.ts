@@ -108,9 +108,7 @@ describe("California data audit", () => {
       "2026-12-23",
     );
     expect(
-      items({ ...caEmployer, californiaQuarterlyWagesUsd: 100 }).some((item) =>
-        item.title.includes("Report new hires"),
-      ),
+      items({ ...caEmployer, californiaQuarterlyWagesUsd: 100 }).some((item) => item.formId === "DE 34"),
     ).toBe(true);
     expect(
       items({ ...ca, californiaPayrollRegistered: true, californiaQuarterlyWagesUsd: 0 }).some((item) =>

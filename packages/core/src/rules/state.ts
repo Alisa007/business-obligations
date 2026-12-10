@@ -1,4 +1,5 @@
 import { californiaFictitiousName } from "./state-california-fictitious-name";
+import { californiaIndustryWageChecks } from "./state-california-industry-wages";
 import { employerItems } from "./state-employer";
 import { louisianaIncomeReturns, louisianaSalesTax } from "./state-louisiana";
 import { describeFee, feeCost, penaltyOf } from "../fee";
@@ -847,13 +848,21 @@ export const extraStateRules: Rule[] = [
           jurisdiction: "state" as const,
           state: x.state,
           authority: info(x.state).labor.name,
-          description: `${info(x.state).name} requires employers with ${info(x.state).paidSickLeave!.minEmployees}+ employees to provide paid sick leave, post notice and keep records.`,
+          description:
+            x.state === "CA"
+              ? "Generally, California employees qualify after working for the same employer in California for at least 30 days within a year and may use leave beginning on their 90th day of employment. Allow at least 40 hours or five days of paid sick leave per year, whichever is greater. Follow the accrual or frontloading rules, post the notice, show available leave on wage statements or a separate writing, and check for more protective local rules."
+              : `${info(x.state).name} requires employers with ${info(x.state).paidSickLeave!.minEmployees}+ employees to provide paid sick leave, post notice and keep records.`,
           frequency: "ongoing" as const,
           cost: FREE("There is no fee; the cost is the paid leave employees earn."),
           reason: `${x.employeeCount} employees in ${x.state}, at or above the state's ${info(x.state).paidSickLeave!.minEmployees}-employee threshold`,
-          url: info(x.state).links.laborPosters,
+          url:
+            x.state === "CA"
+              ? ["https://www.dir.ca.gov/dlse/paid_sick_leave.htm"]
+              : info(x.state).links.laborPosters,
         })),
   },
+
+  californiaIndustryWageChecks,
   {
     id: "state.ca-llc-return",
     description: "California Form 568, separate from annual LLC tax and estimated fee",
