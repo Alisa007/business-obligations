@@ -68,7 +68,8 @@ describe("California county license jurisdiction", () => {
 
   it("does not apply a city no-license finding to an unincorporated county address", () => {
     expect(generic(p("Lafayette", "Contra Costa", false))).toBeUndefined();
-    expect(generic(p("Lafayette", "Contra Costa", true))?.jurisdiction).toBe("county");
+    expect(generic(p("Lafayette", "Contra Costa", true))).toBeUndefined();
+    expect(countyLicense(p("Lafayette", "Contra Costa", true))?.jurisdiction).toBe("county");
   });
 
   it("does not assume a no-license finding without an unincorporated location", () => {

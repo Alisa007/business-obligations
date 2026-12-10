@@ -51,7 +51,16 @@ describe("California city licensing boundaries and renewal windows", () => {
 
   it("removes the generic Moraga city license check without assuming a county exemption", () => {
     expect(generic(p("Moraga", "Contra Costa", false))).toBeUndefined();
-    expect(generic(p("Moraga", "Contra Costa", true))?.jurisdiction).toBe("county");
+    const outside = p("Moraga", "Contra Costa", true);
+    expect(generic(outside)).toBeUndefined();
+    expect(
+      plan(outside).find(
+        (it) => it.ruleId === "local.seeded-county" && it.obligationType === "business_license",
+      ),
+    ).toMatchObject({
+      jurisdiction: "county",
+      title: "Obtain the Contra Costa County business license",
+    });
   });
 
   it("does not confuse Nevada County's general-license policy with Nevada City's license", () => {

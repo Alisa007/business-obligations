@@ -20,6 +20,7 @@ import { californiaIndependentFoodOffice, californiaHomeFood } from "./californi
 import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
 import {
   californiaRetailWithoutNaics,
+  isIncorporatedAlamedaCity,
   worksiteScopeMatches,
   stableWorksiteItemKey,
 } from "./california-worksite";
@@ -283,7 +284,13 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
         .filter((it) => countyItemAtPlace(it, p))
         .filter((it) => matchesCaliforniaCountyServiceArea(it.id, p))
         .flatMap((it): ItemDraft[] => {
-          const unincorporated = it.requiresUnincorporatedLocation ? unincorporatedLocation(p) : true;
+          const alamedaLicense = p.state === "CA" && it.id === "alameda-ca.business-license";
+          const alamedaWorksite = alamedaLicense && p.activities?.includes("unincorporated-alameda-site");
+          let unincorporated =
+            alamedaWorksite || !it.requiresUnincorporatedLocation ? true : unincorporatedLocation(p);
+          if (unincorporated === undefined && alamedaLicense && isIncorporatedAlamedaCity(p)) {
+            unincorporated = false;
+          }
           if (unincorporated === false) {
             return [];
           }
@@ -302,7 +309,9 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
               authority: it.authority,
               description: it.description,
               url: it.url ? [...it.url] : undefined,
-              reason: `Business is located in ${countyLabel(j.county, j.state)}, ${j.state}`,
+              reason: alamedaWorksite
+                ? "Business conducts work at an unincorporated site in Alameda County, CA"
+                : `Business is located in ${countyLabel(j.county, j.state)}, ${j.state}`,
               ...detail,
               ...(unincorporated === undefined
                 ? {

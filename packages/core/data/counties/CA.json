@@ -125,10 +125,9 @@
         "id": "alameda-ca.business-license",
         "title": "Obtain the Alameda County business license",
         "category": "license",
-        "authority": "County of Alameda",
-        "description": "The website of Alameda County states that a license is required to do business in the unincorporated area. Confirm the fee, renewal date and exemptions with the county.",
-        "frequency": "once",
-        "url": ["https://www.acgov.org/business/buslic.htm"],
+        "authority": "Alameda County Treasurer-Tax Collector",
+        "description": "Apply if you are based in or conduct covered business in unincorporated Alameda County, even if your business has a city license. Renew each January 1. County exemptions and application requirements vary; check the Treasurer-Tax Collector’s guidance. If operating only within city limits, use the city’s licensing rules.",
+        "url": ["https://treasurer.acgov.org/business-license-taxes-faqs/"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -136,8 +135,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true,
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "alameda-ca.fire-code-administration",
@@ -1235,12 +1236,14 @@
       },
       {
         "id": "contra-costa.unincorporated-business-license",
-        "title": "Check the Contra Costa County business license for unincorporated areas",
+        "title": "Obtain the Contra Costa County business license",
         "category": "license",
-        "authority": "County of Contra Costa",
-        "description": "The state's CalGOLD permit database lists a Contra Costa County business license or tax certificate. It is for businesses in the unincorporated area; inside a city, follow the city's rule. Confirm with the county.",
-        "frequency": "once",
-        "url": ["https://www.contracosta.ca.gov/590/Business-License"],
+        "authority": "Contra Costa County Treasurer-Tax Collector",
+        "description": "Apply to the county if based in or conducting covered business in unincorporated Contra Costa County, even with a business license from a city. The county license tax is annual. Use the correct application and confirm your renewal date with the Treasurer-Tax Collector, rather than applying a city’s schedule.",
+        "url": [
+          "https://www.contracosta.ca.gov/10610/BUINESS-LICENSE-INFORMATION",
+          "https://www.contracosta.ca.gov/7083/How-to-Apply-for-a-County-Business-Licen"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -1248,9 +1251,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
         "obligationType": "business_license",
-        "verificationLevel": "listing"
+        "requiresUnincorporatedLocation": true,
+        "frequency": "ongoing"
       },
       {
         "id": "contra-costa.local-building",
@@ -1538,13 +1542,13 @@
       },
       {
         "id": "el-dorado.unincorporated-business-license",
-        "title": "Check the business license rules (El Dorado County)",
+        "title": "Obtain the El Dorado County business license",
         "category": "license",
-        "authority": "County of El Dorado",
-        "description": "The website of El Dorado County has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the county.",
-        "frequency": "once",
+        "authority": "El Dorado County Treasurer-Tax Collector",
+        "description": "Obtain a county license for business activity in unincorporated El Dorado County unless exempt. A city-only address and operation use the applicable city rules. For county license renewal, use the Treasurer-Tax Collector’s portal with the license account number and PIN; check the renewal statement for the deadline.",
         "url": [
-          "https://www.eldoradocounty.ca.gov/County-Government/County-Departments/Treasurer-Tax-Collector/Business-License-Information-and-Forms"
+          "https://www.eldoradocounty.ca.gov/County-Government/County-Departments/Treasurer-Tax-Collector/Business-License-Information-and-Forms",
+          "https://www.eldoradocounty.ca.gov/files/assets/county/v/3/documents/government/treasurer/business-licenses/bl-100-bl-faq-12-15-25.pdf"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -1553,9 +1557,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
         "obligationType": "business_license",
-        "verificationLevel": "page_only"
+        "requiresUnincorporatedLocation": true,
+        "frequency": "ongoing"
       },
       {
         "id": "el-dorado.local-building",
@@ -1836,11 +1841,10 @@
       },
       {
         "id": "fresno-ca.business-license",
-        "title": "Obtain the Fresno County business license",
+        "title": "Check whether Fresno County licenses your unincorporated business",
         "category": "license",
-        "authority": "County of Fresno",
-        "description": "The website of Fresno County states that a license is required to do business in the unincorporated area. Confirm the fee, renewal date and exemptions with the county.",
-        "frequency": "once",
+        "authority": "Fresno County Auditor-Controller/Treasurer-Tax Collector",
+        "description": "Check the parcel’s Tax Rate Area to determine whether the address is unincorporated. Then use Fresno County’s business license guidance and its ordinance to check whether your activity requires this license. A location in an incorporated city uses that city’s licensing process instead.",
         "url": [
           "https://www.fresnocountyca.gov/Departments/Auditor-Controller-Treasurer-Tax-Collector/Property-Tax-Information/Business-License-Information"
         ],
@@ -1851,8 +1855,12 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true,
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "fresno-ca.building-permit",
@@ -4692,13 +4700,13 @@
       },
       {
         "id": "monterey-ca.business-license",
-        "title": "Obtain the Monterey County business license",
+        "title": "Check Monterey County’s license for lodging or commercial cannabis",
         "category": "license",
-        "authority": "County of Monterey",
-        "description": "The website of Monterey County states that a license is required to do business in the unincorporated area. Confirm the fee, renewal date and exemptions with the county.",
-        "frequency": "once",
+        "authority": "Monterey County Treasurer-Tax Collector",
+        "description": "The county business license is not a general license for every industry. It applies in unincorporated Monterey County to covered hotels and motels, vacation rentals, homestays and commercial cannabis businesses. Apply before operations begin and verify the annual renewal and any separate permits.",
         "url": [
-          "https://www.countyofmonterey.gov/government/departments-i-z/treasurer-tax-collector/business-license"
+          "https://www.countyofmonterey.gov/government/departments-i-z/treasurer-tax-collector/business-license",
+          "https://www.countyofmonterey.gov/government/departments-a-h/housing-community-development/permit-center/short-term-rentals"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -4707,8 +4715,23 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true,
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only",
+        "activities": [
+          "lodging",
+          "short_term_rental",
+          "short-term-rental",
+          "vacation_rental",
+          "vacation-rental",
+          "homestay",
+          "commercial_cannabis",
+          "cannabis"
+        ],
+        "naics": ["721110", "721191", "721199"]
       },
       {
         "id": "monterey-ca.building-permit",
@@ -6466,11 +6489,11 @@
         "id": "san-benito.business-license",
         "title": "Obtain the San Benito County business license",
         "category": "license",
-        "authority": "County of San Benito",
-        "description": "The website of San Benito County states that a license is required to do business in the unincorporated area. Confirm the fee, renewal date and exemptions with the county.",
-        "frequency": "once",
+        "authority": "San Benito County Treasurer-Tax Collector",
+        "description": "Apply to the county for covered operations in unincorporated San Benito County under Measure H and display the license at the principal business location. Review the county’s exemptions and tax classifications. For activity only inside an incorporated city, use that city’s process.",
         "url": [
-          "https://www.sanbenitocountyca.gov/departments/treasurer-tax-collector-and-public-administrator/tax-collector/county-business-license"
+          "https://www.sanbenitocountyca.gov/departments/treasurer-tax-collector-and-public-administrator/tax-collector/county-business-license",
+          "https://www.sanbenitocountyca.gov/departments/treasurer-tax-collector-and-public-administrator/tax-collector/county-business-license/tax-guidelines-terminology"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -6479,8 +6502,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true,
+        "frequency": "ongoing"
       },
       {
         "id": "san-benito.encroachment-permit",
@@ -7288,8 +7313,7 @@
       {
         "id": "san-joaquin-ca.business-license",
         "category": "license",
-        "authority": "County of San Joaquin",
-        "frequency": "once",
+        "authority": "San Joaquin County Treasurer-Tax Collector",
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -7299,9 +7323,14 @@
         },
         "obligationType": "business_license",
         "title": "Obtain the San Joaquin County business license",
-        "description": "The website of San Joaquin County states that a license is required to do business in the unincorporated area. Confirm the fee, renewal date and exemptions with the county.",
-        "url": ["https://www.sanjoaquin.gov/department/ttc/tax/unsecured-taxes/licensing"],
-        "checkedOn": "2026-12-04"
+        "description": "Use the county license application for a covered business based in or conducting business in unincorporated San Joaquin County. Renew annually by the expiration shown on the license. The county requires a new application if the license has not been renewed within 90 days after expiration; do not treat that as an extension of the license.",
+        "url": [
+          "https://www.sjgov.org/department/ttc/tax/unsecured-taxes/licensing",
+          "https://permits.sjgov.org/Departments/Treasurer-Tax-Collector/Business-License/Renewal"
+        ],
+        "checkedOn": "2026-12-10",
+        "requiresUnincorporatedLocation": true,
+        "frequency": "ongoing"
       },
       {
         "id": "san-joaquin-ca.mobile-food-permit",
@@ -7513,10 +7542,12 @@
         "id": "san-mateo-ca.business-license",
         "title": "Check whether you need a San Mateo County business license",
         "category": "license",
-        "authority": "County of San Mateo",
-        "description": "The website of San Mateo County states that certain types of business need a county license in the unincorporated area. Check whether yours is one of them.",
-        "frequency": "once",
-        "url": ["https://www.smcgov.org/tax/business-licenses"],
+        "authority": "San Mateo County Tax Collector and Business License Board",
+        "description": "Only certain businesses in unincorporated San Mateo County need this county license. Use Planning’s zoning conformance review to check whether the proposed activity needs a business license before filing; the Business License Board and Planning and Building review applications. Incorporated locations use city licensing.",
+        "url": [
+          "https://www.smcgov.org/tax/business-licenses",
+          "https://www.smcgov.org/planning/business-license-board"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "flat",
@@ -7526,8 +7557,12 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true,
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "san-mateo-ca.local-zoning",
@@ -8628,10 +8663,12 @@
         "id": "siskiyou.business-license",
         "title": "Obtain the Siskiyou County business license",
         "category": "license",
-        "authority": "County of Siskiyou",
-        "description": "The website of Siskiyou County states that a license is required to do business in the unincorporated area. Confirm the fee, renewal date and exemptions with the county.",
-        "frequency": "once",
-        "url": ["https://www.siskiyoucounty.gov/795/Business-Licenses"],
+        "authority": "Siskiyou County Treasurer-Tax Collector",
+        "description": "Get a license for covered business activity in unincorporated Siskiyou County. County licenses renew annually. The county sends renewal notices in the month before the renewal date; confirm the date on your license instead of assuming a single countywide day. If operating only in a city, use its rules.",
+        "url": [
+          "https://www.siskiyoucounty.gov/treasurer-taxcollector/page/special-considerations",
+          "https://www.siskiyoucounty.gov/795/Business-Licenses"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -8639,8 +8676,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true,
+        "frequency": "ongoing"
       },
       {
         "id": "siskiyou.encroachment-permit",
@@ -10288,9 +10327,8 @@
         "id": "yolo.business-license",
         "title": "Obtain the Yolo County business license",
         "category": "license",
-        "authority": "County of Yolo",
-        "description": "The website of Yolo County states that a license is required to do business in the unincorporated area. Confirm the fee, renewal date and exemptions with the county.",
-        "frequency": "once",
+        "authority": "Yolo County Planning Division",
+        "description": "Use the county license application for an unincorporated Yolo County location. The county generally lists January 31 of the next year as expiration for its standard new license; confirm the expiration on the actual license and renew through Yolo Builds. Home-based businesses use the additional supplemental form. City addresses should use the city’s process.",
         "url": [
           "https://www.yolocounty.gov/government/general-government-departments/community-services/planning-division/business-license"
         ],
@@ -10301,8 +10339,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true,
+        "frequency": "ongoing"
       },
       {
         "id": "yolo.local-zoning",
