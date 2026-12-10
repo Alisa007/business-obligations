@@ -153,6 +153,15 @@ const INCORPORATED_JEFFERSON = new Set([
 ]);
 
 function countyItemAtPlace(it: LocalItem, p: ResolvedProfile): boolean {
+  if (
+    (it.id === "caddo-la.unincorporated-occupational-license" || it.id === "caddo-la.mpc-occupancy") &&
+    p.city.trim().toLowerCase() === "shreveport"
+  ) {
+    // A Shreveport profile already receives the city pathway. Where the address
+    // is outside city limits, the local plan needs the actual parish location.
+    return false;
+  }
+
   // Recognized municipalities have their own occupational and lodging permits. Other addresses
   // get a boundary check, not a definitive unincorporated-area requirement.
   return !(

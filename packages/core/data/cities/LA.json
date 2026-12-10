@@ -361,8 +361,16 @@
         "checkedOn": "2026-12-09",
         "frequency": "once",
         "appliesWhenAny": [
-          { "field": "naics", "op": "in", "value": ["445320", "722410"] },
-          { "field": "industry", "op": "==", "value": "alcohol" },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": ["445320", "722410"]
+          },
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "alcohol"
+          },
           {
             "field": "activities",
             "op": "in",
@@ -499,9 +507,32 @@
             "value": ["alcohol", "alcohol_sales", "serve_alcohol", "sell_alcohol"]
           }
         ]
+      },
+      {
+        "id": "shreveport-la.food-truck",
+        "title": "Obtain the Shreveport food truck or trailer vendor license",
+        "category": "permit",
+        "authority": "Shreveport-Caddo Metropolitan Planning Commission",
+        "description": "For mobile food or drink vending inside the City of Shreveport, apply for the MPC vendor license before vending and check allowed locations and exemptions. The January 2026 packet lists a $200 nonrefundable application fee and annual renewal. Show the applicable health, vehicle and originating-jurisdiction occupational documents. Confirm the actual vending address; the city license is not blanket permission across Caddo Parish.",
+        "url": [
+          "https://www.shreveportcaddompc.com/about-us/services/applications/food-truck-vendor-s-license",
+          "https://www.shreveportcaddompc.com/home/showpublisheddocument/16717/639046714742830000"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "naics": ["722330"],
+        "activities": ["food_truck", "mobile_food_vending"],
+        "verificationLevel": "page_only"
       }
     ],
-    "checkedOn": "2026-12-09",
+    "checkedOn": "2026-12-10",
     "sourceUrl": [
       "https://www.shreveportla.gov/1607/Guidelines-for-Opening-a-Business",
       "https://www.shreveportla.gov/107/Occupational-License-Taxes",
@@ -765,9 +796,46 @@
         "checkedOn": "2026-12-09",
         "frequency": "once",
         "supersedes": ["local.certificate-of-occupancy", "local.home-occupation"]
+      },
+      {
+        "id": "bossier-city.alcohol",
+        "title": "Obtain Bossier City local alcohol approval and applicable employee cards",
+        "category": "permit",
+        "authority": "Bossier City-Parish Metropolitan Planning Commission and Alcoholic Beverage Operator Office",
+        "description": "For an address inside Bossier City, begin with the MPC Alcohol (City) application for local sales approval. Confirm city licensing and the separate Louisiana ATC approval; workers at covered alcohol businesses need the city ABO card. For an address in the covered unincorporated MPC area use the separate Parish-Alcohol route, not the city application.",
+        "url": [
+          "https://www.bossiercity.org/484/Alcohol",
+          "https://www.bossiercity.org/241/Alcoholic-Beverage-Operator-ABO-Office"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "appliesWhenAny": [
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "alcohol"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": ["445320", "722410"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["alcohol", "alcohol_sales", "serve_alcohol", "sell_alcohol"]
+          }
+        ]
       }
     ],
-    "checkedOn": "2026-12-09",
+    "checkedOn": "2026-12-10",
     "sourceUrl": [
       "https://www.bossiercity.org/m/faq?cat=16",
       "https://www.bossiercity.org/455/Certificate-of-Occupancy"
@@ -818,38 +886,88 @@
         "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1",
         "deadline": "Last day of February; late charges start March 1",
         "obligationType": "business_license"
+      },
+      {
+        "id": "monroe-la.inspection-approval",
+        "title": "Obtain the Monroe Inspection Approval Certificate before licensing",
+        "category": "permit",
+        "authority": "City of Monroe Planning and Zoning",
+        "description": "Start with the city Planning and Zoning inspection approval process before requesting the occupational license and tax account. Use the city permitting portal for the Inspection Approval Certificate. If construction or a change of occupancy is involved, confirm any separate building or occupancy approvals with the city.",
+        "url": [
+          "https://monroela.us/departments/engineering/planning-zoning/",
+          "https://monroela.us/departments/administration/taxation-revenue/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "supersedes": ["local.certificate-of-occupancy"]
       }
     ],
-    "checkedOn": "2026-12-09",
+    "checkedOn": "2026-12-10",
     "sourceUrl": ["https://monroela.us/departments/administration/taxation-revenue/"],
     "counties": ["Ouachita Parish"]
   },
   {
     "city": "Alexandria",
     "status": "rules",
-    "reason": "city-license-unconfirmed",
     "items": [
       {
         "id": "alexandria.local-licenses",
-        "title": "Review applicable local licenses and permits in Alexandria",
+        "title": "Obtain the Alexandria occupational license before opening",
         "category": "license",
-        "authority": "Alexandria local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.la.gov/business-services/file-business-documents"],
+        "authority": "Rapides Parish Sales and Use Tax Department for the City of Alexandria",
+        "description": "For an address inside Alexandria, obtain the city occupational license through the Rapides Parish Sales and Use Tax Department. The city startup guide lists zoning clearance and fire inspection, and any health inspection and local sales-tax registration applicable to the business. Verify the license classification and current fee with the collector before operating.",
+        "url": [
+          "https://www.cityofalexandriala.com/wp-content/uploads/2024/10/GUIDELINES-BUSINESS.pdf",
+          "https://lataonline.org/for-taxpayers/city-to-parish-index/rapides/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "basis": "unknown"
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
-        }
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
+      },
+      {
+        "id": "alexandria-la.premises",
+        "title": "Verify Alexandria zoning and required occupancy approvals",
+        "category": "permit",
+        "authority": "City of Alexandria Planning Division and Building Official",
+        "description": "Verify zoning with the Planning Division before signing a lease or buying. The city distinguishes a Certificate of Zoning Compliance for the use from a Certificate of Occupancy for a new building or a change in occupancy or use. Home businesses must meet the city home-occupation standards; confirm the appropriate approval for the address rather than assuming a commercial certificate applies.",
+        "url": [
+          "https://www.cityofalexandriala.com/services/zoning/",
+          "https://www.cityofalexandriala.com/wp-content/uploads/2024/10/GUIDELINES-BUSINESS.pdf",
+          "https://www.cityofalexandriala.com/services/building-permits-and-other-licenses/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "supersedes": ["local.certificate-of-occupancy", "local.home-occupation"]
       }
     ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.la.gov/business-services/file-business-documents"],
+    "checkedOn": "2026-12-10",
+    "sourceUrl": [
+      "https://www.cityofalexandriala.com/services/zoning/",
+      "https://www.cityofalexandriala.com/wp-content/uploads/2024/10/GUIDELINES-BUSINESS.pdf",
+      "https://lataonline.org/for-taxpayers/city-to-parish-index/rapides/"
+    ],
     "counties": ["Rapides"]
   }
 ]
