@@ -36,10 +36,10 @@ const cases = [
   [
     "West Hollywood",
     "Los Angeles",
-    "Confirm West Hollywood’s hotel lodging tax reporting period",
-    "different reporting period",
+    "File West Hollywood’s monthly hotel lodging tax and tourism district return",
+    "tourism improvement district assessment",
     "hotel",
-    null,
+    "-1",
   ],
   ["Mill Valley", "Marin", "Check Mill Valley’s monthly lodging tax cutoff", "within 25 days", "all", null],
   [
