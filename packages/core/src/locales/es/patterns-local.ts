@@ -335,6 +335,10 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
   ],
   ["Renew the {1} County business license (BPOL)", "Renovar la licencia comercial del condado de {1} (BPOL)"],
   [
+    "Check whether to file the {1} County business personal property return",
+    "Verificar si debe presentar la declaración de bienes muebles comerciales del condado de {1}",
+  ],
+  [
     "File {1} County business personal property return",
     "Presentar la declaración de bienes muebles comerciales del condado de {1}",
   ],
