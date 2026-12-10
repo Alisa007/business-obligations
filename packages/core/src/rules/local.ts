@@ -290,7 +290,9 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
               title:
                 unincorporated === undefined && it.obligationType === "lodging_tax"
                   ? "Check whether county lodging tax applies to your address"
-                  : it.title,
+                  : unincorporated === undefined && it.supersedes?.includes("local.home-occupation")
+                    ? "Check whether county home occupation rules apply to your address"
+                    : it.title,
               category: it.category,
               jurisdiction: "county",
               state: p.state,
@@ -427,6 +429,16 @@ export const localRules: Rule[] = [
     inputs: ["homeBased", "city", "county", "state", "inUnincorporatedArea"],
     when: (p) =>
       p.homeBased &&
+      !(
+        p.state === "CA" &&
+        unincorporatedLocation(p) === true &&
+        applicable(findCounty(p.state, p.county)?.items ?? [], p).some(
+          (it) =>
+            it.requiresUnincorporatedLocation &&
+            it.supersedes?.includes("local.home-occupation") &&
+            matchesCaliforniaCountyServiceArea(it.id, p),
+        )
+      ) &&
       ((p.state !== "MT" && p.state !== "LA") ||
         !usesLaCitySeed(p) ||
         !applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some((it) =>

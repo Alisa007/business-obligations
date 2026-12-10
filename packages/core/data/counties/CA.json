@@ -1207,6 +1207,39 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "listing"
+      },
+      {
+        "id": "contra-costa-ca.home-occupation",
+        "title": "Check Contra Costa County home occupation and land-use permits",
+        "category": "permit",
+        "authority": "Contra Costa County Department of Conservation and Development",
+        "description": "At an unincorporated Contra Costa County address, the county offers a Home Occupation Permit route for businesses without on-site clients or employees. If your operation cannot meet the home occupation standards, ask Planning whether a land-use permit applies instead. Check this separately from the business license.",
+        "frequency": "once",
+        "url": [
+          "https://www.contracosta.ca.gov/10305/Planning-Approvals-for-Businesses",
+          "https://www.contracosta.ca.gov/7543/Opening-a-Business"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"],
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -3269,32 +3302,36 @@
       },
       {
         "id": "marin.local-home-occupation",
-        "title": "Check the home occupation permit (Marin County)",
+        "title": "Verify Marin County home occupation zoning",
         "category": "permit",
-        "authority": "County of Marin",
-        "description": "The state's CalGOLD permit database lists a home occupation permit for Marin County. It covers the unincorporated area; inside a city, ask the city.",
+        "authority": "Marin County Planning Division",
+        "description": "For an unincorporated Marin address, use the county zoning verification form to check that the home occupation is secondary to the residential use. The county identifies a use-permit route for a business with one employee who does not live there. Verify the rules for the parcel, including separate coastal rules where applicable.",
+        "frequency": "once",
         "url": [
-          "https://www.marincounty.org/-/media/files/departments/cd/planning/currentplanning/publications/planning-applications/home_occ_verification-6415.pdf"
+          "https://www.marincounty.gov/departments/cda/planning/planning-permits/home-occupation-zoning-verification",
+          "https://assets.marincounty.gov/marincounty-prod/public/2024-03/home_occ_verification-6415.pdf"
         ],
         "appliesTo": ["all"],
-        "frequency": "once",
         "feeDetail": {
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "not_stated"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
         "appliesWhen": [
           {
             "field": "homeBased",
             "op": "==",
             "value": true,
-            "description": "Works from home"
+            "description": "Operates a business from home"
           }
         ],
-        "obligationType": "home_occupation",
-        "verificationLevel": "listing"
+        "supersedes": ["local.home-occupation"],
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       },
       {
         "id": "marin.local-food-health",
@@ -3754,6 +3791,37 @@
         "naics": ["31", "32", "33", "8111", "8123"],
         "obligationType": "hazardous_materials",
         "verificationLevel": "listing"
+      },
+      {
+        "id": "merced-ca.home-occupation",
+        "title": "Get zoning clearance for a Merced County home occupation",
+        "category": "permit",
+        "authority": "Merced County Community and Economic Development Department",
+        "description": "For a home occupation in a zone where it is allowed in unincorporated Merced County, apply for Planning review and zoning clearance before operating. The county posts a home occupation application. Review the operating standards and do not treat the county business license as zoning approval.",
+        "frequency": "once",
+        "url": [
+          "https://www.countyofmerced.com/2049/Start-Your-Business",
+          "https://www.countyofmerced.com/DocumentCenter/View/21775/Article-4---Standards-for-Specific-Land-Uses"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"]
       }
     ],
     "checkedOn": "2026-10-13",
@@ -4371,6 +4439,37 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "listing"
+      },
+      {
+        "id": "napa-ca.home-occupation",
+        "title": "Get an administrative permit for a Napa County home occupation",
+        "category": "permit",
+        "authority": "Napa County Planning Division",
+        "description": "At an unincorporated Napa County address, obtain the county administrative Home Occupation Permit before beginning an allowed home occupation. Check the operating standards and separate county procedures for uses such as cottage food rather than assuming the home occupation form is sufficient.",
+        "frequency": "once",
+        "url": [
+          "https://www.napacounty.gov/1826/Planning-Documents",
+          "https://www.napacounty.gov/DocumentCenter/View/3370/Home-Occupation-Permit"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"]
       }
     ],
     "checkedOn": "2026-12-04",
@@ -4589,6 +4688,37 @@
           }
         ],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "nevada-ca.home-occupation",
+        "title": "File a Nevada County Home Business permit or exemption",
+        "category": "permit",
+        "authority": "Nevada County Planning Department",
+        "description": "For a home business in unincorporated Nevada County, file with County Planning before operating. Qualifying low-intensity businesses may be exempt from the permit, but must still submit the required information. The land-use filing is separate from any health, building or state approval.",
+        "frequency": "once",
+        "url": [
+          "https://www.nevadacountyca.gov/DocumentCenter/View/12219/Home-Business-Permit-PDF",
+          "https://www.nevadacountyca.gov/826/Land-Use-Applications-and-Forms"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"]
       }
     ],
     "checkedOn": "2026-12-04",
@@ -5548,6 +5678,36 @@
         "checkedOn": "2026-12-04",
         "obligationType": "zoning",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "san-benito-ca.home-occupation",
+        "title": "Distinguish San Benito County home occupations from rural home enterprises",
+        "category": "permit",
+        "authority": "San Benito County Resource Management Agency",
+        "description": "At an unincorporated San Benito County address, an ordinary home occupation that meets county rules does not need a permit under the home occupation section. A rural home enterprise is a separate category that can require an administrative or conditional use permit. Verify the zoning and operating standards before relying on the ordinary exception.",
+        "frequency": "once",
+        "url": ["https://codelibrary.amlegal.com/codes/sanbenitocounty/latest/sanbenito_ca/0-0-0-37665"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"],
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -6421,6 +6581,39 @@
             "description": "Runs a food service or delivery activity"
           }
         ]
+      },
+      {
+        "id": "san-mateo-ca.home-occupation",
+        "title": "Check the San Mateo County home occupation permit exception",
+        "category": "permit",
+        "authority": "San Mateo County Planning and Building Department",
+        "description": "For an unincorporated San Mateo County address, qualifying customary home occupations need no separate permit. Conditions include no nonresident employees, narrowly limited sales, and using no more than one quarter of the ground-floor area of the dwelling. Review the full zoning standards before relying on the exception.",
+        "frequency": "once",
+        "url": [
+          "https://www.smcgov.org/planning/how-do-i-start-home-occupation",
+          "https://www.smcgov.org/planning/definition-home-occupations"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"],
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -6833,6 +7026,38 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "listing"
+      },
+      {
+        "id": "santa-cruz-ca.home-occupation",
+        "title": "Check Santa Cruz County home occupation use-permit limits",
+        "category": "permit",
+        "authority": "Santa Cruz County Community Development and Infrastructure Department",
+        "description": "At an unincorporated Santa Cruz County address, many low-impact home occupations do not need a use permit if they meet county conditions, including location and floor-area limits. Neighborhood impacts can require a use permit and a hearing. A building or cottage-food approval remains separate.",
+        "frequency": "once",
+        "url": [
+          "https://www.cdi.santacruzcountyca.gov/UPC/DiscretionaryPermitsZoning/Publications/HomeOccupations.aspx"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"],
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -7133,6 +7358,37 @@
         "obligationType": "weights_measures",
         "naics": ["44", "45"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "siskiyou-ca.home-occupation",
+        "title": "Get a Siskiyou County Home Occupation Use Permit",
+        "category": "permit",
+        "authority": "Siskiyou County Planning Division",
+        "description": "For a home occupation at an unincorporated Siskiyou County address, apply to County Planning for a Home Occupation Use Permit. This approval is separate from the county business license. Planning must issue the home occupation permit before it can sign off on the business license.",
+        "frequency": "once",
+        "url": [
+          "https://www.co.siskiyou.ca.us/sites/default/files/fileattachments/planning/page/2431/pln2024_homeoccusepermit_appguide.pdf",
+          "https://www.co.siskiyou.ca.us/sites/default/files/fileattachments/treasurer-tax_collector/page/3061/ttc-20240424_businesslicenseapp_clerkaddupdate.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"]
       }
     ],
     "checkedOn": "2026-12-04",
@@ -8029,6 +8285,39 @@
         "naics": ["31", "32", "33", "8111", "8123"],
         "obligationType": "hazardous_materials",
         "verificationLevel": "listing"
+      },
+      {
+        "id": "tulare-ca.home-occupation",
+        "title": "Check the Tulare County home occupation zoning exception",
+        "category": "permit",
+        "authority": "Tulare County Resource Management Agency",
+        "description": "Under the unincorporated Tulare County zoning ordinance, qualifying home occupations in residential or agricultural zones can operate as accessory uses without a special use permit. Check the separate rural and urban standards and the use-permit rules for activities outside the ordinary exception.",
+        "frequency": "once",
+        "url": [
+          "https://tularecounty.ca.gov/rma/rma-documents/planning-documents/tulare-county-zoning-ordinance/chapter-3-section-15-general/#page=9",
+          "https://tularecounty.ca.gov/rma/planning/zoning/ordinance"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"],
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-10-16",
