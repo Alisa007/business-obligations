@@ -23,7 +23,7 @@ describe("provenance review dates", () => {
     const p = find("2026-10-14").provenance;
     expect(p.sourceDetails).toHaveLength(p.sources.length);
     for (const s of p.sourceDetails!) {
-      expect(s.archiveUrl).toBe(`https://web.archive.org/web/${s.url}`);
+      expect(s.archiveUrl).toBe(`https://web.archive.org/web/*/${s.url.replace(/#.*$/, "")}`);
       expect(s.retrievedOn).toBe(p.checkedOn);
     }
     expect(
