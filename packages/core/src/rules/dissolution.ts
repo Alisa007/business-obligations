@@ -1,3 +1,4 @@
+import { countyLabel } from "../jurisdiction";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
 import { stateInfo as info } from "../data";
 import { isSeparateEntity, isCorpLike } from "../entity";
@@ -149,7 +150,7 @@ export const dissolutionRules: Rule[] = [
           category: "filing",
           jurisdiction: "city",
           state: p.state,
-          authority: `${s.local.authority}: ${p.city} / ${p.county} County`,
+          authority: `${s.local.authority}: ${p.city} / ${countyLabel(p.county, p.state)}`,
           description:
             "Notify the licensing authority that the business has closed and cancel licenses and permits so renewals and local tax filings stop.",
           frequency: "once",
@@ -163,7 +164,10 @@ export const dissolutionRules: Rule[] = [
           category: "filing",
           jurisdiction: s.dbaFiling === "state" ? "state" : "county",
           state: p.state,
-          authority: s.dbaFiling === "state" ? s.filing.name : (s.dbaOffice ?? `${p.county} County clerk`),
+          authority:
+            s.dbaFiling === "state"
+              ? s.filing.name
+              : (s.dbaOffice ?? `${countyLabel(p.county, p.state)} clerk`),
           description:
             "Withdraw or abandon the assumed name so it is available and no longer attached to the entity.",
           frequency: "once",
