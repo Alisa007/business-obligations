@@ -16,6 +16,7 @@ import californiaConstructionAudit from "./strings/california-construction-audit
 import montanaAudit from "./strings/montana-audit.json";
 import montanaAudit19 from "./strings/montana-audit-19.json";
 import laMtAudit20 from "./strings/la-mt-audit-20.json";
+import laLodgingAudit30 from "./strings/la-lodging-audit-30.json";
 import laAudit21 from "./strings/la-audit-21.json";
 import californiaEmployerAudit from "./strings/california-employer-audit.json";
 import californiaWorkplaceAndLocalAudit from "./strings/california-workplace-and-local-audit.json";
@@ -88,6 +89,7 @@ export const es: Catalog = {
     ...montanaAudit19,
     ...laMtAudit20,
     ...laAudit21,
+    ...laLodgingAudit30,
     ...californiaAudit,
     ...californiaConstructionAudit,
   },
