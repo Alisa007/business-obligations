@@ -21,7 +21,15 @@ export { industryFromNaics } from "./naics";
 export type { NaicsMatch } from "./naics";
 export { nextDueDate } from "./dates";
 export { dueToRRule, parseRRule, toRRule } from "./rrule";
-export { STATES, STATE_CODES, indexCities, findCity, indexCounties, findCounty } from "./data";
+export {
+  STATES,
+  STATE_CODES,
+  indexCities,
+  findCity,
+  indexCounties,
+  findCounty,
+  registerLocalData,
+} from "./data";
 export type { CityLookup, CountyLookup } from "./data";
 export { seededCityRule, seededCountyRule } from "./rules/local";
 export type {
@@ -31,6 +39,7 @@ export type {
   IndustryAuthorities,
   LocalJurisdiction,
   CountyJurisdiction,
+  LocalData,
   LocalItem,
 } from "./data/types";
 export { estimateCosts, itemAmount } from "./costs";

@@ -304,7 +304,8 @@
       "basis": "unknown"
     },
     "penalty": {
-      "basis": "unknown"
+      "basis": "flat",
+      "amount": 98.5
     },
     "verificationLevel": "listing"
   },
@@ -468,7 +469,7 @@
     "category": "license",
     "authority": "California Department of Motor Vehicles",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Department of Motor Vehicles Occupational Licensing. Whether it applies depends on your activity; confirm with the agency.",
-    "naics": ["4411", "4412", "484", "485"],
+    "naics": ["4411", "4412"],
     "appliesTo": ["all"],
     "url": [
       "https://www.dmv.ca.gov/portal/vehicle-industry-services/occupational-licensing/occupational-licenses/"
@@ -489,7 +490,7 @@
     "category": "license",
     "authority": "California Department of Motor Vehicles",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Vehicle Dealer License. Whether it applies depends on your activity; confirm with the agency.",
-    "naics": ["4411", "4412", "484", "485"],
+    "naics": ["4411", "4412"],
     "appliesTo": ["all"],
     "url": [
       "https://www.dmv.ca.gov/portal/vehicle-industry-services/occupational-licensing/occupational-licenses/vehicle-dealer-license/"
@@ -510,7 +511,7 @@
     "category": "license",
     "authority": "California Department of Motor Vehicles",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Vehicle Salesperson License. Whether it applies depends on your activity; confirm with the agency.",
-    "naics": ["4411", "4412", "484", "485"],
+    "naics": ["4411", "4412"],
     "appliesTo": ["all"],
     "url": [
       "https://www.dmv.ca.gov/portal/vehicle-industry-services/occupational-licensing/occupational-licenses/vehicle-salesperson-license/"
@@ -531,7 +532,7 @@
     "category": "registration",
     "authority": "California Department of Motor Vehicles",
     "description": "The state's CalGOLD permit database lists this for your kind of business: D.M.V. Pull Notice Program. Whether it applies depends on your activity; confirm with the agency.",
-    "naics": ["4411", "4412", "484", "485"],
+    "naics": ["484", "485"],
     "appliesTo": ["all"],
     "url": [
       "https://www.dmv.ca.gov/portal/vehicle-industry-services/motor-carrier-services-mcs/employer-pull-notice-epn-program/"
@@ -552,7 +553,7 @@
     "category": "permit",
     "authority": "California Department of Motor Vehicles",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Motor Carrier Permit. Whether it applies depends on your activity; confirm with the agency.",
-    "naics": ["4411", "4412", "484", "485"],
+    "naics": ["484", "485"],
     "appliesTo": ["all"],
     "url": [
       "https://www.dmv.ca.gov/portal/dmv-virtual-office/motor-carrier-permit-online-renewal/mcp-application/"
@@ -573,7 +574,7 @@
     "category": "registration",
     "authority": "California Highway Patrol",
     "description": "The state's CalGOLD permit database lists this for your kind of business: California Identification Number (CA#). Whether it applies depends on your activity; confirm with the agency.",
-    "naics": ["4411", "4412", "484", "485"],
+    "naics": ["484", "485"],
     "appliesTo": ["all"],
     "url": ["https://www.chp.ca.gov/CommercialVehicleSectionSite/Documents/H%20chp362.pdf"],
     "checkedOn": "2026-12-04",
@@ -3311,7 +3312,9 @@
     "checkedOn": "2026-12-04",
     "frequency": "once",
     "feeDetail": {
-      "basis": "unknown"
+      "basis": "flat",
+      "amount": 325,
+      "note": "Renewal fee, every two years."
     },
     "penalty": {
       "basis": "unknown"
@@ -3431,7 +3434,9 @@
     "checkedOn": "2026-12-04",
     "frequency": "once",
     "feeDetail": {
-      "basis": "unknown"
+      "basis": "flat",
+      "amount": 33,
+      "note": "Includes the filing fee stated on the page; other charges may apply."
     },
     "penalty": {
       "basis": "unknown"
@@ -3513,5 +3518,149 @@
       "basis": "unknown"
     },
     "verificationLevel": "page_only"
+  },
+  {
+    "id": "ca.cslb-llc-worker-bond",
+    "title": "File the $100,000 LLC employee/worker bond with CSLB",
+    "category": "insurance",
+    "authority": "California Contractors State License Board",
+    "description": "An LLC contractor license needs a $100,000 employee/worker surety bond in addition to the $25,000 contractor bond.",
+    "appliesTo": ["all"],
+    "url": ["https://www.cslb.ca.gov/about_us/llc.aspx"],
+    "checkedOn": "2026-12-04",
+    "frequency": "ongoing",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["236", "237", "238"],
+    "appliesWhen": [
+      {
+        "field": "entityType",
+        "op": "==",
+        "value": "llc",
+        "description": "Licensed as an LLC"
+      }
+    ]
+  },
+  {
+    "id": "ca.cslb-llc-liability-insurance",
+    "title": "Carry the liability insurance CSLB requires of LLC contractors",
+    "category": "insurance",
+    "authority": "California Contractors State License Board",
+    "description": "LLC contractor licenses need at least $1 million of liability insurance for five or fewer personnel of record, plus $100,000 for each additional person, up to $5 million (Business and Professions Code 7071.19).",
+    "appliesTo": ["all"],
+    "url": ["https://www.cslb.ca.gov/about_us/llc.aspx"],
+    "checkedOn": "2026-12-04",
+    "frequency": "ongoing",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["236", "237", "238"],
+    "appliesWhen": [
+      {
+        "field": "entityType",
+        "op": "==",
+        "value": "llc",
+        "description": "Licensed as an LLC"
+      }
+    ]
+  },
+  {
+    "id": "ca.home-improvement-contract",
+    "title": "Use a written home improvement contract for jobs over $500",
+    "category": "recordkeeping",
+    "authority": "California Contractors State License Board",
+    "description": "Home improvement projects over $500 need a written contract with a payment schedule; changes are written too. A down payment may not exceed $1,000 or 10% of the price, whichever is less.",
+    "appliesTo": ["all"],
+    "url": [
+      "https://www.cslb.ca.gov/Consumers/Hire_A_Contractor/Home_Improvement_Contracts/What_Is_A_Contract.aspx"
+    ],
+    "checkedOn": "2026-12-04",
+    "frequency": "per_event",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["236118", "238"]
+  },
+  {
+    "id": "ca.construction-code-of-safe-practices",
+    "title": "Adopt and post a written construction Code of Safe Practices",
+    "category": "recordkeeping",
+    "authority": "California Division of Occupational Safety and Health",
+    "description": "Construction employers adopt a written Code of Safe Practices and post it at each job site office or give it to each supervisor (title 8, section 1509), alongside their Injury and Illness Prevention Program.",
+    "appliesTo": ["employees"],
+    "url": ["https://www.dir.ca.gov/title8/1509.html"],
+    "checkedOn": "2026-12-04",
+    "frequency": "ongoing",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["236", "237", "238"]
+  },
+  {
+    "id": "ca.epa-lead-safe-certification",
+    "title": "Get EPA lead-safe certification before work on pre-1978 buildings",
+    "category": "license",
+    "authority": "U.S. Environmental Protection Agency",
+    "description": "EPA's RRP Rule requires anyone paid to disturb painted surfaces in homes, child care facilities and preschools built before 1978 to be certified and to train employees in lead-safe practices.",
+    "appliesTo": ["all"],
+    "url": ["https://www.epa.gov/lead/renovation-repair-and-painting-program"],
+    "checkedOn": "2026-12-04",
+    "frequency": "once",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["236118", "238150", "238310", "238320", "238350"]
+  },
+  {
+    "id": "ca.dosh-asbestos-registration",
+    "title": "Register with Cal/OSHA before removing asbestos",
+    "category": "registration",
+    "authority": "California Division of Occupational Safety and Health",
+    "description": "Contractors and employers that remove 100 square feet or more of material with more than 0.1% asbestos register with Cal/OSHA.",
+    "appliesTo": ["all"],
+    "url": ["https://www.dir.ca.gov/dosh/asbestos.html"],
+    "checkedOn": "2026-12-04",
+    "frequency": "ongoing",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["236", "237", "238", "562910"]
+  },
+  {
+    "id": "ca.calgreen-construction-waste",
+    "title": "Recycle or salvage at least 65% of construction and demolition debris",
+    "category": "permit",
+    "authority": "California Building Standards (CALGreen), enforced by the local building department",
+    "description": "CALGreen requires locally permitted new construction, demolition and certain additions and alterations to recycle or salvage at least 65% of nonhazardous construction and demolition debris. Local ordinances may add rules.",
+    "appliesTo": ["all"],
+    "url": ["https://www.calrecycle.ca.gov/lgcentral/library/canddmodel/"],
+    "checkedOn": "2026-12-04",
+    "frequency": "per_event",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["236", "237", "238"]
   }
 ]

@@ -539,7 +539,7 @@
         "title": "Check the Carlsbad building permit rules",
         "category": "permit",
         "authority": "City of Carlsbad",
-        "description": "Carlsbad's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Carlsbad's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.carlsbadca.gov/departments/community-development/building/building-permits"],
         "appliesTo": ["all"],
@@ -552,8 +552,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
       },
       {
         "id": "carlsbad.local-fire",
@@ -735,7 +734,7 @@
         "title": "Get a Clovis encroachment permit before working in the public right-of-way",
         "category": "permit",
         "authority": "City of Clovis",
-        "description": "Clovis's website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+        "description": "Clovis's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": [
           "https://www.clovisca.gov/services/planning_development/engineering/encroachment_permits.php"
@@ -750,7 +749,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
       }
     ],
@@ -1075,6 +1073,26 @@
         ],
         "obligationType": "home_occupation",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "daly-city.minimum-wage",
+        "title": "Pay at least the Daly City minimum wage",
+        "category": "payment",
+        "authority": "City of Daly City",
+        "description": "Daly City has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.dalycity.org/388/Minimum-Wage"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "sourceUrl": ["https://www.dalycity.org/DocumentCenter/View/7917/FAQ--Renewing"],
@@ -1407,18 +1425,20 @@
         "anchor": "license_issued",
         "deadline": "Last day of the month after the expiration date",
         "url": [
-          "https://fremont.gov/government/departments/finance/revenue/business-tax/renew-your-business-tax-account"
+          "https://fremont.gov/government/departments/finance/revenue/business-tax/renew-your-business-tax-account",
+          "https://www.fremont.gov/government/departments/finance/revenue/business-tax"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
-          "note": "The registration tax for most businesses is $30 plus a $4 state ADA fee; licensed contractors pay $125 for a one-year certificate."
+          "note": "Initial registration tax: $30 for commercial and home-based businesses, $125 for licensed contractors, plus a $4 state fee."
         },
         "penalty": {
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-04"
       },
       {
         "id": "fremont.building-permit",
@@ -1448,7 +1468,7 @@
         "title": "Check the Fremont encroachment permit rules",
         "category": "permit",
         "authority": "City of Fremont",
-        "description": "Fremont's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Fremont's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.fremont.gov/permits/engineering-permits/encroachment-permit"],
         "appliesTo": ["all"],
@@ -1461,8 +1481,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       },
       {
         "id": "fremont.home-occupation-permit",
@@ -1474,7 +1493,9 @@
         "url": ["https://www.fremont.gov/business/home-based-business-150"],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "unknown"
+          "basis": "flat",
+          "amount": 72,
+          "note": "$30 business tax registration plus $42 five-year home occupation permit."
         },
         "penalty": {
           "basis": "unknown"
@@ -1532,6 +1553,26 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "grading"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "fremont.minimum-wage",
+        "title": "Pay at least the Fremont minimum wage",
+        "category": "payment",
+        "authority": "City of Fremont",
+        "description": "Fremont has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.fremont.gov/business/minimum-wage"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "sourceUrl": [
@@ -1939,7 +1980,7 @@
         "title": "Check the Hayward fire prevention rules",
         "category": "permit",
         "authority": "City of Hayward",
-        "description": "Hayward's website has a page about fire prevention. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Hayward's website states when a fire permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "once",
         "url": ["https://www.hayward-ca.gov/services/permits/fire-permits-building-construction"],
         "appliesTo": ["all"],
@@ -1950,8 +1991,27 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "obligationType": "fire_permit",
-        "verificationLevel": "page_only"
+        "obligationType": "fire_permit"
+      },
+      {
+        "id": "hayward.minimum-wage",
+        "title": "Pay at least the Hayward minimum wage",
+        "category": "payment",
+        "authority": "City of Hayward",
+        "description": "Hayward has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.hayward-ca.gov/local-minimum-wage"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "checkedOn": "2026-10-13"
@@ -2261,24 +2321,28 @@
         "rrule": "FREQ=YEARLY",
         "anchor": "license_issued",
         "deadline": "Delinquent date printed on the annual bill",
-        "url": ["https://longbeach.gov/finance/business-info/business-licenses/general-business-license/"],
+        "url": [
+          "https://longbeach.gov/finance/business-info/business-licenses/general-business-license/",
+          "https://www.longbeach.gov/globalassets/finance/media-library/documents/rate-table-display-07-1-26-finalat-"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
-          "note": "The city's page does not publish fee amounts: rates depend on the business classification."
+          "note": "July 2026 to June 2027 base tax: $488.81 for most business types, $299.54 for home-based, plus a per-employee charge and a $4 state fee."
         },
         "penalty": {
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-04"
       },
       {
         "id": "long-beach.building-permit",
         "title": "Get a Long Beach building permit before construction work",
         "category": "permit",
         "authority": "City of Long Beach",
-        "description": "Long Beach's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Long Beach's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://longbeach.gov/lbcd/building/permit-center/building-permits/"],
         "appliesTo": ["all"],
@@ -2291,7 +2355,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       },
       {
@@ -2345,13 +2408,14 @@
         "url": [
           "https://finance.lacity.gov/register-new-business",
           "https://finance.lacity.gov/business-tax-renewal-instructions",
-          "https://finance.lacity.gov/small-business-exemption-faq"
+          "https://finance.lacity.gov/small-business-exemption-faq",
+          "https://finance.lacity.gov/tax-education/business-taxes/know-your-rates"
         ],
         "appliesTo": ["all"],
         "checkedOn": "2026-12-09",
         "feeDetail": {
           "basis": "varies",
-          "note": "The tax depends on the business classification and gross receipts under the Los Angeles business tax ordinance."
+          "note": "A rate per $1,000 of gross receipts set by business type, for example $1.01 for child care; contractors pay $153 on the first $60,000 and $1.01 per $1,000 above it."
         },
         "penalty": {
           "basis": "not_stated",
@@ -2501,6 +2565,28 @@
         },
         "verificationLevel": "page_only",
         "activities": ["short-term-rental", "home-sharing", "short-term-residential-rental"]
+      },
+      {
+        "id": "los-angeles.minimum-wage",
+        "title": "Pay at least the Los Angeles minimum wage",
+        "category": "payment",
+        "authority": "City of Los Angeles",
+        "description": "Los Angeles has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": [
+          "https://wagesla.lacity.gov/sites/g/files/wph1941/files/2026-04/2026%20MWR%20Increase%20Memo%2001-30-26%20ADA%20Final.pdf"
+        ],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "sourceUrl": ["https://finance.lacity.gov/register-new-business"],
@@ -2700,7 +2786,7 @@
         "title": "Get a Norwalk building permit before construction work",
         "category": "permit",
         "authority": "City of Norwalk",
-        "description": "Norwalk's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Norwalk's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.norwalkca.gov/departments_services/community_development/building___safety.php"],
         "appliesTo": ["all"],
@@ -2713,7 +2799,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       }
     ],
@@ -2848,7 +2933,7 @@
         "title": "Check the Oakland grading permit rules",
         "category": "permit",
         "authority": "City of Oakland",
-        "description": "Oakland's website has a page about grading permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Oakland's website states when a grading permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": [
           "https://www.oaklandca.gov/My-Household/Building-and-Remodeling/Homeowner-Projects-Permits/Grading-Permits"
@@ -2863,8 +2948,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "grading_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "grading"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "grading"]
       },
       {
         "id": "oakland.demolition-permit",
@@ -3097,6 +3181,28 @@
           "long-term-residential-rental"
         ],
         "naics": ["531110"]
+      },
+      {
+        "id": "oakland.minimum-wage",
+        "title": "Pay at least the Oakland minimum wage",
+        "category": "payment",
+        "authority": "City of Oakland",
+        "description": "Oakland has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.oaklandca.gov/Government/Departments/Workplace-Employment-Standards/Oakland-Minimum-Wage-Sick-Leave-and-Other-Labor-Laws"
+        ],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       },
       {
         "id": "oakland.business-zoning-clearance",
@@ -3669,6 +3775,26 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "demolition"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "richmond.minimum-wage",
+        "title": "Pay at least the Richmond minimum wage",
+        "category": "payment",
+        "authority": "City of Richmond",
+        "description": "Richmond has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.ci.richmond.ca.us/2615/Minimum-Wage-Ordinance"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "sourceUrl": ["https://www.ci.richmond.ca.us/66/Business-Licenses"],
@@ -3954,12 +4080,13 @@
         "url": [
           "https://www.sandiego.gov/treasurer/taxesfees/btax/btaxhow",
           "https://docs.sandiego.gov/municode/municodechapter03/ch03art01division01.pdf",
-          "https://www.sandiego.gov/treasurer/taxesfees/btax/btaxfees"
+          "https://www.sandiego.gov/treasurer/taxesfees/btax/btaxfees",
+          "https://www.sandiego.gov/treasurer/taxesfees/btax"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
-          "note": "The city's page does not publish fee amounts: separate Business Tax Rates and Fees pages are linked."
+          "note": "$34 a year for 12 or fewer employees; $125 plus $5 per employee for 13 or more. A $4 state fee also applies."
         },
         "penalty": {
           "basis": "percent",
@@ -3976,7 +4103,7 @@
         "title": "Get a San Diego building permit before construction work",
         "category": "permit",
         "authority": "City of San Diego",
-        "description": "San Diego's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "San Diego's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.sandiego.gov/development-services/permits/building-permit"],
         "appliesTo": ["all"],
@@ -3989,7 +4116,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       },
       {
@@ -4025,7 +4151,7 @@
         "title": "Check the San Diego fire prevention rules",
         "category": "permit",
         "authority": "City of San Diego",
-        "description": "San Diego's website has a page about fire prevention. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "San Diego's website states when a fire permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "once",
         "url": ["https://www.sandiego.gov/development-services/permits/fire-permit"],
         "appliesTo": ["all"],
@@ -4036,8 +4162,7 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "obligationType": "fire_permit",
-        "verificationLevel": "page_only"
+        "obligationType": "fire_permit"
       },
       {
         "id": "san-diego.grading-permit",
@@ -4086,7 +4211,7 @@
         "title": "Check the San Diego electrical, plumbing or mechanical permit rules",
         "category": "permit",
         "authority": "City of San Diego",
-        "description": "San Diego's website has a page about electrical, plumbing or mechanical permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "San Diego's website states when a trade permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://www.sandiego.gov/development-services/permits/electrical-permit"],
         "appliesTo": ["all"],
@@ -4099,8 +4224,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "trade_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
       },
       {
         "id": "sandiego.transient-occupancy-tax",
@@ -4181,6 +4305,26 @@
         },
         "verificationLevel": "page_only",
         "activities": ["short-term-rental", "home-sharing", "short-term-residential-rental"]
+      },
+      {
+        "id": "san-diego.minimum-wage",
+        "title": "Pay at least the San Diego minimum wage",
+        "category": "payment",
+        "authority": "City of San Diego",
+        "description": "San Diego has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.sandiego.gov/olse/minimum-wage/earned-sick-leave"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "sourceUrl": ["https://www.sandiego.gov/treasurer/taxesfees/btax"],
@@ -4242,7 +4386,7 @@
         "title": "Check the San Francisco building permit rules",
         "category": "permit",
         "authority": "City of San Francisco",
-        "description": "San Francisco's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "San Francisco's website states when a building permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://www.sf.gov/topics--building-permits"],
         "appliesTo": ["all"],
@@ -4255,8 +4399,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
       },
       {
         "id": "san-francisco.home-occupation-permit",
@@ -4561,6 +4704,26 @@
         "activities": ["short-term-rental", "home-sharing", "short-term-residential-rental"]
       },
       {
+        "id": "san-francisco.minimum-wage",
+        "title": "Pay at least the San Francisco minimum wage",
+        "category": "payment",
+        "authority": "City of San Francisco",
+        "description": "San Francisco has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.sf.gov/information--minimum-wage-ordinance"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
+      },
+      {
         "id": "sf.commercial-rents-tax-check",
         "title": "Check San Francisco Commercial Rents Tax",
         "authority": "San Francisco Office of the Treasurer & Tax Collector",
@@ -4606,12 +4769,13 @@
         "url": [
           "https://www.sanjoseca.gov/your-government/departments-offices/finance/business-tax-registration/register-for-a-business-tax-certificate",
           "https://www.sanjoseca.gov/your-government/departments-offices/finance/business-tax-registration",
-          "https://library.municode.com/ca/san_jose/codes/code_of_ordinances?nodeId=TIT4REFI_CH4.76BUTAGE"
+          "https://library.municode.com/ca/san_jose/codes/code_of_ordinances?nodeId=TIT4REFI_CH4.76BUTAGE",
+          "https://www.sanjoseca.gov/your-government/departments-offices/finance/business-tax-registration/business-tax-rates"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
-          "note": "A base business tax plus an incremental tax by number of employees for most businesses; the amounts are adjusted annually."
+          "note": "From July 1, 2026: $222.89 base tax for 1-2 employees, plus a per-employee amount above that and a $4 state fee each year."
         },
         "penalty": {
           "basis": "percent",
@@ -4710,6 +4874,28 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "grading"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "san-jose.minimum-wage",
+        "title": "Pay at least the San Jose minimum wage",
+        "category": "payment",
+        "authority": "City of San Jose",
+        "description": "San Jose has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.sanjoseca.gov/your-government/departments-offices/public-works/labor-compliance/minimum-wage-ordinance"
+        ],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "sourceUrl": [
@@ -4777,7 +4963,7 @@
         "title": "Get a San Mateo encroachment permit before working in the public right-of-way",
         "category": "permit",
         "authority": "City of San Mateo",
-        "description": "San Mateo's website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+        "description": "San Mateo's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://cityofsanmateo.org/1075/Encroachment-Permit"],
         "appliesTo": ["all"],
@@ -4790,7 +4976,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
       },
       {
@@ -5062,7 +5247,7 @@
         "title": "Check the Santa Clara building permit rules",
         "category": "permit",
         "authority": "City of Santa Clara",
-        "description": "Santa Clara's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Santa Clara's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": [
           "https://www.santaclaraca.gov/our-city/departments-a-f/community-development/building-division/building-permit-information"
@@ -5077,8 +5262,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
       },
       {
         "id": "santa-clara.local-fire",
@@ -5100,6 +5284,26 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "santa-clara.minimum-wage",
+        "title": "Pay at least the Santa Clara minimum wage",
+        "category": "payment",
+        "authority": "City of Santa Clara",
+        "description": "Santa Clara has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.santaclaraca.gov/business-development/business-services/minimum-wage-ordinance"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "sourceUrl": [
@@ -5437,6 +5641,26 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "sunnyvale.minimum-wage",
+        "title": "Pay at least the Sunnyvale minimum wage",
+        "category": "payment",
+        "authority": "City of Sunnyvale",
+        "description": "Sunnyvale has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.sunnyvale.ca.gov/business-and-development/your-business-center/minimum-wage"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "sourceUrl": [
@@ -5716,7 +5940,7 @@
         "title": "Check the Torrance sign permit rules",
         "category": "permit",
         "authority": "City of Torrance",
-        "description": "Torrance's website has a page about sign permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Torrance's website states when a sign permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": [
           "https://www.torranceca.gov/Government/Departments-Offices/Departments-Offices/Community-Development/Code-Enforcement-Unit/Sign-Permits"
@@ -5738,8 +5962,7 @@
             "description": "Displays exterior signage"
           }
         ],
-        "supersedes": ["local.sign-permit"],
-        "verificationLevel": "page_only"
+        "supersedes": ["local.sign-permit"]
       },
       {
         "id": "torrance.grading-permit",
@@ -6166,7 +6389,7 @@
         "title": "Check the San Bernardino building permit rules",
         "category": "permit",
         "authority": "City of San Bernardino",
-        "description": "San Bernardino's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "San Bernardino's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.sanbernardino.gov/205/Building-Safety-Division"],
         "appliesTo": ["all"],
@@ -6179,8 +6402,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -6256,13 +6478,14 @@
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
-          "note": "The tax depends on the business type and gross receipts or employee count under the city's published schedule."
+          "note": "A new commercial business starting in January pays $154: $50 tax, $100 deposit and a $4 state fee. The tax is prorated by start month, and gross receipts tax also applies."
         },
         "penalty": {
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-04"
       },
       {
         "id": "modesto.building-permit",
@@ -6390,7 +6613,7 @@
         "title": "Check the Pasadena home occupation permit",
         "category": "permit",
         "authority": "City of Pasadena",
-        "description": "Pasadena's website has a home occupation page. Confirm whether running the business from a home there needs a permit.",
+        "description": "Pasadena's website states when a home occupation permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "once",
         "url": ["https://www.cityofpasadena.net/city-services/home-occupation-permit/"],
         "appliesTo": ["all"],
@@ -6409,8 +6632,7 @@
             "description": "Works from home"
           }
         ],
-        "obligationType": "home_occupation",
-        "verificationLevel": "page_only"
+        "obligationType": "home_occupation"
       },
       {
         "id": "pasadena.building-permit",
@@ -6875,7 +7097,7 @@
         "title": "Check the El Cajon fire prevention rules",
         "category": "permit",
         "authority": "City of El Cajon",
-        "description": "El Cajon's website has a page about fire prevention. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "El Cajon's website states when a fire permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "once",
         "url": [
           "https://www.elcajon.gov/your-government/departments/community-development/building-fire-safety-division/fire-permits"
@@ -6888,8 +7110,7 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "obligationType": "fire_permit",
-        "verificationLevel": "page_only"
+        "obligationType": "fire_permit"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -7763,6 +7984,26 @@
         "verificationLevel": "page_only",
         "frequency": "ongoing",
         "activities": ["short-term-rental", "home-sharing", "short-term-residential-rental"]
+      },
+      {
+        "id": "santa-monica.minimum-wage",
+        "title": "Pay at least the Santa Monica minimum wage",
+        "category": "payment",
+        "authority": "City of Santa Monica",
+        "description": "Santa Monica has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.santamonica.gov/minimum-wage"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -7824,7 +8065,7 @@
         "title": "Check the South Gate encroachment permit rules",
         "category": "permit",
         "authority": "City of South Gate",
-        "description": "South Gate's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "South Gate's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": [
           "https://www.cityofsouthgate.org/Business/Your-Business/Permits-Licenses/Encroachment-Permits"
@@ -7839,8 +8080,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -8141,7 +8381,7 @@
         "title": "Check the Citrus Heights sign permit rules",
         "category": "permit",
         "authority": "City of Citrus Heights",
-        "description": "Citrus Heights's website has a page about sign permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Citrus Heights's website states when a sign permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://www.citrusheights.net/176/Sign-Permits"],
         "appliesTo": ["all"],
@@ -8161,8 +8401,7 @@
             "description": "Displays exterior signage"
           }
         ],
-        "supersedes": ["local.sign-permit"],
-        "verificationLevel": "page_only"
+        "supersedes": ["local.sign-permit"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -8339,7 +8578,7 @@
         "title": "Check the Whittier building permit rules",
         "category": "permit",
         "authority": "City of Whittier",
-        "description": "Whittier's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Whittier's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.cityofwhittier.org/government/community-development/building-safety"],
         "appliesTo": ["all"],
@@ -8352,8 +8591,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -8458,6 +8696,26 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "mountain-view.minimum-wage",
+        "title": "Pay at least the Mountain View minimum wage",
+        "category": "payment",
+        "authority": "City of Mountain View",
+        "description": "Mountain View has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.mountainview.gov/Home/Components/News/News/1406/284"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -8531,7 +8789,7 @@
         "title": "Check the Livermore encroachment permit rules",
         "category": "permit",
         "authority": "City of Livermore",
-        "description": "Livermore's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Livermore's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": [
           "https://www.livermoreca.gov/departments/community-development/engineering/encroachment-permits"
@@ -8546,8 +8804,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -8712,6 +8969,28 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "redwood-city.minimum-wage",
+        "title": "Pay at least the Redwood City minimum wage",
+        "category": "payment",
+        "authority": "City of Redwood City",
+        "description": "Redwood City has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.redwoodcity.org/departments/city-manager/city-manager-s-initiatives/local-minimum-wage"
+        ],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -8805,7 +9084,7 @@
         "title": "Get a Buena Park building permit before construction work",
         "category": "permit",
         "authority": "City of Buena Park",
-        "description": "Buena Park's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Buena Park's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": [
           "https://www.buenapark.com/city_departments/community_development/building_division/building_permits/index.php"
@@ -8820,7 +9099,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       }
     ],
@@ -9093,6 +9371,26 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "demolition"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "milpitas.minimum-wage",
+        "title": "Pay at least the Milpitas minimum wage",
+        "category": "payment",
+        "authority": "City of Milpitas",
+        "description": "Milpitas has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.milpitas.gov/minwage"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -9328,7 +9626,7 @@
         "title": "Check the Alameda encroachment permit rules",
         "category": "permit",
         "authority": "City of Alameda",
-        "description": "Alameda's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Alameda's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.alamedaca.gov/Departments/Public-Works-Department/PW-Permits/Encroachment"],
         "appliesTo": ["all"],
@@ -9341,8 +9639,27 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
+      },
+      {
+        "id": "alameda.minimum-wage",
+        "title": "Pay at least the Alameda minimum wage",
+        "category": "payment",
+        "authority": "City of Alameda",
+        "description": "Alameda has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.alamedaca.gov/minimumwage"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -10129,7 +10446,7 @@
         "title": "Check the Walnut Creek building permit rules",
         "category": "permit",
         "authority": "City of Walnut Creek",
-        "description": "Walnut Creek's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Walnut Creek's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": [
           "https://www.walnutcreekca.gov/government/community-development-department/permits/building-permits"
@@ -10144,15 +10461,14 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
       },
       {
         "id": "walnut-creek.encroachment-permit",
         "title": "Check the Walnut Creek encroachment permit rules",
         "category": "permit",
         "authority": "City of Walnut Creek",
-        "description": "Walnut Creek's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Walnut Creek's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": [
           "https://www.walnutcreekca.gov/government/public-works/engineering-services/encroachment-permits"
@@ -10167,8 +10483,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       },
       {
         "id": "walnut-creek.home-occupation-permit",
@@ -10697,7 +11012,7 @@
         "title": "Check the Palo Alto fire prevention rules",
         "category": "permit",
         "authority": "City of Palo Alto",
-        "description": "Palo Alto's website has a page about fire prevention. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Palo Alto's website states when a fire permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "once",
         "url": [
           "https://www.paloalto.gov/Departments/Planning-Development-Services/Development-Services/Start-the-Permit-Process/Apply-for-a-Fire-Permit"
@@ -10710,8 +11025,27 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "obligationType": "fire_permit",
-        "verificationLevel": "page_only"
+        "obligationType": "fire_permit"
+      },
+      {
+        "id": "palo-alto.minimum-wage",
+        "title": "Pay at least the Palo Alto minimum wage",
+        "category": "payment",
+        "authority": "City of Palo Alto",
+        "description": "Palo Alto has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.paloalto.gov/Business/Minimum-Wage"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -10884,7 +11218,7 @@
         "title": "Check the Davis encroachment permit rules",
         "category": "permit",
         "authority": "City of Davis",
-        "description": "Davis's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Davis's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": [
           "https://www.cityofdavis.org/city-hall/public-works-engineering-and-transportation/engineering/encroachment-permits"
@@ -10899,8 +11233,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       },
       {
         "id": "davis.local-fire",
@@ -11104,6 +11437,26 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "south-san-francisco.minimum-wage",
+        "title": "Pay at least the South San Francisco minimum wage",
+        "category": "payment",
+        "authority": "City of South San Francisco",
+        "description": "South San Francisco has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.ssfca.gov/Departments/City-Manager/Local-Minimum-Wage"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -11764,7 +12117,7 @@
         "title": "Get a Gilroy encroachment permit before working in the public right-of-way",
         "category": "permit",
         "authority": "City of Gilroy",
-        "description": "Gilroy's website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+        "description": "Gilroy's website states when an encroachment permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://www.cityofgilroy.org/244/Encroachment-and-Transportation-Permits"],
         "appliesTo": ["all"],
@@ -11777,7 +12130,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
       },
       {
@@ -11961,7 +12313,7 @@
         "title": "Check the La Mesa encroachment permit rules",
         "category": "permit",
         "authority": "City of La Mesa",
-        "description": "La Mesa's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "La Mesa's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.cityoflamesa.gov/365/Right-of-Way-Encroachment-Permits"],
         "appliesTo": ["all"],
@@ -11974,8 +12326,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       },
       {
         "id": "la-mesa.home-occupation-permit",
@@ -12354,7 +12705,7 @@
         "title": "Check the Cupertino building permit rules",
         "category": "permit",
         "authority": "City of Cupertino",
-        "description": "Cupertino's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Cupertino's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": [
           "https://www.cupertino.gov/Your-City/Departments/Community-Development/Building/Building-Division-FAQ"
@@ -12369,8 +12720,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
       },
       {
         "id": "cupertino.encroachment-permit",
@@ -12718,7 +13068,9 @@
         "url": ["https://www.montereypark.ca.gov/486/Encroachment"],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "unknown"
+          "basis": "flat",
+          "amount": 504,
+          "note": "Includes the filing fee stated on the page; other charges may apply."
         },
         "penalty": {
           "basis": "unknown"
@@ -13424,6 +13776,26 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "novato.minimum-wage",
+        "title": "Pay at least the Novato minimum wage",
+        "category": "payment",
+        "authority": "City of Novato",
+        "description": "Novato has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.novato.gov/business/novato-minimum-wage"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -13963,7 +14335,7 @@
         "title": "Get a Los Banos encroachment permit before working in the public right-of-way",
         "category": "permit",
         "authority": "City of Los Banos",
-        "description": "Los Banos's website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+        "description": "Los Banos's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://losbanos.org/city-government/departments/public-works/encroachment-permits/"],
         "appliesTo": ["all"],
@@ -13976,7 +14348,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
       }
     ],
@@ -14325,7 +14696,7 @@
         "title": "Check the Cypress building permit rules",
         "category": "permit",
         "authority": "City of Cypress",
-        "description": "Cypress's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Cypress's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.cypressca.org/departments/community-development/building-division"],
         "appliesTo": ["all"],
@@ -14338,8 +14709,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -14378,7 +14748,7 @@
         "title": "Check the Newark encroachment permit rules",
         "category": "permit",
         "authority": "City of Newark",
-        "description": "Newark's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Newark's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": [
           "https://www.newarkca.gov/departments/public-works/engineering-division/encroachment-permits"
@@ -14393,8 +14763,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       },
       {
         "id": "newark.home-occupation-permit",
@@ -14535,7 +14904,7 @@
         "title": "Get a Azusa building permit before construction work",
         "category": "permit",
         "authority": "City of Azusa",
-        "description": "Azusa's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Azusa's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.azusaca.gov/117/Building-Permits"],
         "appliesTo": ["all"],
@@ -14548,7 +14917,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       }
     ],
@@ -14644,7 +15012,7 @@
         "title": "Get a Cerritos encroachment permit before working in the public right-of-way",
         "category": "permit",
         "authority": "City of Cerritos",
-        "description": "Cerritos's website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+        "description": "Cerritos's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": [
           "https://www.cerritos.gov/business-development/planning-building-and-development/excavation-and-encroachment-permits/"
@@ -14659,7 +15027,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
       }
     ],
@@ -14960,7 +15327,9 @@
         "url": ["https://www.morganhill.ca.gov/753/Encroachment-Permit-Application-Process"],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "unknown"
+          "basis": "flat",
+          "amount": 810.6,
+          "note": "Includes the filing fee stated on the page; other charges may apply."
         },
         "penalty": {
           "basis": "unknown"
@@ -15343,7 +15712,7 @@
         "title": "Get a Danville encroachment permit before working in the public right-of-way",
         "category": "permit",
         "authority": "City of Danville",
-        "description": "Danville's website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+        "description": "Danville's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://danville.ca.gov/298/Encroachment-Permit"],
         "appliesTo": ["all"],
@@ -15356,7 +15725,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
       },
       {
@@ -15419,7 +15787,7 @@
         "title": "Get a Lathrop building permit before construction work",
         "category": "permit",
         "authority": "City of Lathrop",
-        "description": "Lathrop's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Lathrop's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.ci.lathrop.ca.us/building"],
         "appliesTo": ["all"],
@@ -15432,7 +15800,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       },
       {
@@ -16057,7 +16424,7 @@
         "title": "Check the Auburn home occupation rules",
         "category": "permit",
         "authority": "City of Auburn",
-        "description": "Auburn's website has a page about home occupation. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Auburn's website states when a home occupation permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "once",
         "url": ["https://auburn.ca.gov/447/Home-Based-Business"],
         "appliesTo": ["all"],
@@ -16076,8 +16443,7 @@
             "value": true,
             "description": "Works from home"
           }
-        ],
-        "verificationLevel": "page_only"
+        ]
       }
     ],
     "checkedOn": "2026-10-21"
@@ -16236,7 +16602,9 @@
         "url": ["https://www.eurekaca.gov/286/Encroachment-Permits"],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "unknown"
+          "basis": "flat",
+          "amount": 200,
+          "note": "Includes the filing fee stated on the page; other charges may apply."
         },
         "penalty": {
           "basis": "unknown"
@@ -16538,7 +16906,7 @@
         "title": "Check the Shasta Lake encroachment permit rules",
         "category": "permit",
         "authority": "City of Shasta Lake",
-        "description": "Shasta Lake's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Shasta Lake's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.cityofshastalake.gov/1263/Encroachment-Permits"],
         "appliesTo": ["all"],
@@ -16551,8 +16919,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       }
     ],
     "checkedOn": "2026-10-21"
@@ -17189,6 +17556,26 @@
           }
         ],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "burlingame.minimum-wage",
+        "title": "Pay at least the Burlingame minimum wage",
+        "category": "payment",
+        "authority": "City of Burlingame",
+        "description": "Burlingame has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://burlingame.org/307/Minimum-Wage-Information"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "checkedOn": "2026-10-21"
@@ -17287,7 +17674,7 @@
         "title": "Get a Calexico encroachment permit before working in the public right-of-way",
         "category": "permit",
         "authority": "City of Calexico",
-        "description": "Calexico's website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+        "description": "Calexico's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.calexico.ca.gov/index.asp?SEC=ED91AB46-C91C-423C-95FD-7033471D94A2"],
         "appliesTo": ["all"],
@@ -17300,7 +17687,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
       },
       {
@@ -17455,7 +17841,7 @@
         "title": "Get a Carpinteria building permit before construction work",
         "category": "permit",
         "authority": "City of Carpinteria",
-        "description": "Carpinteria's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Carpinteria's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://carpinteriaca.gov/city-hall/community-development/building-and-safety/"],
         "appliesTo": ["all"],
@@ -17468,7 +17854,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       }
     ],
@@ -17833,7 +18218,7 @@
         "title": "Check the Emeryville building permit rules",
         "category": "permit",
         "authority": "City of Emeryville",
-        "description": "Emeryville's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Emeryville's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.emeryville.org/Development/Building-Division"],
         "appliesTo": ["all"],
@@ -17846,15 +18231,14 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
       },
       {
         "id": "emeryville.encroachment-permit",
         "title": "Check the Emeryville encroachment permit rules",
         "category": "permit",
         "authority": "City of Emeryville",
-        "description": "Emeryville's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Emeryville's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.emeryville.org/Services/Permits/Encroachment-Permit"],
         "appliesTo": ["all"],
@@ -17867,8 +18251,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       },
       {
         "id": "emeryville.local-fire",
@@ -17888,6 +18271,26 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "emeryville.minimum-wage",
+        "title": "Pay at least the Emeryville minimum wage",
+        "category": "payment",
+        "authority": "City of Emeryville",
+        "description": "Emeryville has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.emeryville.org/Services/Business/Licensing-Permitting/Minimum-Wage-Ordinance"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "checkedOn": "2026-10-21"
@@ -18160,7 +18563,7 @@
         "title": "Check the Grover Beach encroachment permit rules",
         "category": "permit",
         "authority": "City of Grover Beach",
-        "description": "Grover Beach's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Grover Beach's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.grover.org/494/Work-in-the-City-Right-Of-Way-Encroachme"],
         "appliesTo": ["all"],
@@ -18173,8 +18576,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       }
     ],
     "checkedOn": "2026-10-21"
@@ -18216,7 +18618,7 @@
         "title": "Get a Imperial Beach building permit before construction work",
         "category": "permit",
         "authority": "City of Imperial Beach",
-        "description": "Imperial Beach's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Imperial Beach's website states when a building permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://www.imperialbeachca.gov/545/Building-Permits-Inspections"],
         "appliesTo": ["all"],
@@ -18229,7 +18631,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       },
       {
@@ -18863,7 +19264,7 @@
         "title": "Check the Menlo Park encroachment permit rules",
         "category": "permit",
         "authority": "City of Menlo Park",
-        "description": "Menlo Park's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Menlo Park's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": [
           "https://www.menlopark.gov/Government/Departments/Public-Works/Engineering-Division/Encroachment-permits"
@@ -18878,8 +19279,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       },
       {
         "id": "menlo-park.grading-permit",
@@ -18926,6 +19326,28 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "demolition"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "menlo-park.minimum-wage",
+        "title": "Pay at least the Menlo Park minimum wage",
+        "category": "payment",
+        "authority": "City of Menlo Park",
+        "description": "Menlo Park has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.menlopark.gov/Government/Departments/City-Managers-Office/Economic-development/Local-minimum-wage-ordinance"
+        ],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "checkedOn": "2026-10-21"
@@ -19638,7 +20060,7 @@
         "title": "Check the Port Hueneme building permit rules",
         "category": "permit",
         "authority": "City of Port Hueneme",
-        "description": "Port Hueneme's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Port Hueneme's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.ci.port-hueneme.ca.us/922/Building-Safety"],
         "appliesTo": ["all"],
@@ -19651,8 +20073,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
       }
     ],
     "checkedOn": "2026-10-21"
@@ -19745,7 +20166,7 @@
         "title": "Get a San Anselmo building permit before construction work",
         "category": "permit",
         "authority": "City of San Anselmo",
-        "description": "San Anselmo's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "San Anselmo's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.sananselmo.gov/891/Building-Permits"],
         "appliesTo": ["all"],
@@ -19758,7 +20179,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       },
       {
@@ -19787,7 +20207,7 @@
         "title": "Check the San Anselmo sign permit rules",
         "category": "permit",
         "authority": "City of San Anselmo",
-        "description": "San Anselmo's website has a page about sign permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "San Anselmo's website states when a sign permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://www.sananselmo.gov/890/Sign-Permits"],
         "appliesTo": ["all"],
@@ -19807,8 +20227,7 @@
             "description": "Displays exterior signage"
           }
         ],
-        "supersedes": ["local.sign-permit"],
-        "verificationLevel": "page_only"
+        "supersedes": ["local.sign-permit"]
       }
     ],
     "checkedOn": "2026-10-21"
@@ -20233,7 +20652,7 @@
         "title": "Check the Saratoga encroachment permit rules",
         "category": "permit",
         "authority": "City of Saratoga",
-        "description": "Saratoga's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Saratoga's website states when an encroachment permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://www.saratoga.ca.us/202/Encroachment-Permits"],
         "appliesTo": ["all"],
@@ -20246,8 +20665,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       }
     ],
     "checkedOn": "2026-10-21"
@@ -21109,7 +21527,7 @@
         "title": "Get a Tehachapi building permit before construction work",
         "category": "permit",
         "authority": "City of Tehachapi",
-        "description": "Tehachapi's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Tehachapi's website states when a building permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://www.liveuptehachapi.com/328/Building"],
         "appliesTo": ["all"],
@@ -21122,7 +21540,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       }
     ],
@@ -21535,8 +21952,7 @@
         "title": "Obtain a Adelanto business license or tax certificate",
         "category": "license",
         "authority": "City of Adelanto Business License Division",
-        "description": "Adelanto's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Adelanto's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
         "url": ["https://adelantoca.gov/services/finance/business_license/index.php"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -21546,7 +21962,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "adelanto.building-permit",
@@ -21583,8 +22001,7 @@
         "title": "Obtain a Albany business license or tax certificate",
         "category": "license",
         "authority": "City of Albany",
-        "description": "Albany's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Albany's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
         "url": ["https://www.albanyca.gov/Departments/Finance/Business-Licenses"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -21594,7 +22011,8 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
       },
       {
         "id": "albany.building-permit",
@@ -21908,7 +22326,8 @@
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "percent",
+          "rate": 50
         },
         "obligationType": "business_license",
         "checkedOn": "2026-12-04",
@@ -22247,7 +22666,7 @@
         "title": "Check the Bell Gardens building permit rules",
         "category": "permit",
         "authority": "City of Bell Gardens",
-        "description": "Bell Gardens's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Bell Gardens's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": [
           "https://www.bellgardens.org/government/city-departments/community-development/building-and-safety"
@@ -22262,8 +22681,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
@@ -22300,7 +22718,7 @@
         "title": "Check the Belmont building permit rules",
         "category": "permit",
         "authority": "City of Belmont",
-        "description": "Belmont's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Belmont's website states when a building permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://www.belmont.gov/services/pay/permit-center"],
         "appliesTo": ["all"],
@@ -22313,8 +22731,27 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
+      },
+      {
+        "id": "belmont.minimum-wage",
+        "title": "Pay at least the Belmont minimum wage",
+        "category": "payment",
+        "authority": "City of Belmont",
+        "description": "Belmont has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.belmont.gov/our-city/frequently-asked-questions/mmwage"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
@@ -22338,7 +22775,9 @@
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "flat",
+          "amount": 160,
+          "note": "The city lists a $160 business license penalty."
         },
         "obligationType": "business_license",
         "checkedOn": "2026-12-04"
@@ -22581,7 +23020,9 @@
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "percent",
+          "rate": 25,
+          "note": "10% after 30 days and a further 15% after 60 days."
         },
         "obligationType": "business_license",
         "checkedOn": "2026-12-04"
@@ -22612,7 +23053,7 @@
         "title": "Get a Bradbury encroachment permit before working in the public right-of-way",
         "category": "permit",
         "authority": "City of Bradbury",
-        "description": "Bradbury's website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+        "description": "Bradbury's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.bradburyca.gov/services/engineering/encroachment_permits.php"],
         "appliesTo": ["all"],
@@ -22625,7 +23066,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
       }
     ],
@@ -22891,18 +23331,21 @@
         "title": "Obtain a Calistoga business license or tax certificate",
         "category": "license",
         "authority": "City of Calistoga",
-        "description": "Calistoga's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Calistoga's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
         "url": ["https://www.calistogaca.gov/Services/Copy-of-Businesses-1/Copy-of-Business-License-FAQs-1"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "percent",
+          "rate": 50,
+          "percentPerMonth": 10,
+          "note": "10% of the tax for each month after the due date, up to 50%."
         },
         "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
       },
       {
         "id": "calistoga.building-permit",
@@ -23042,7 +23485,7 @@
         "title": "Check the Capitola encroachment permit rules",
         "category": "permit",
         "authority": "City of Capitola",
-        "description": "Capitola's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Capitola's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.cityofcapitola.gov/726/Encroachment-Permits"],
         "appliesTo": ["all"],
@@ -23055,8 +23498,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       }
     ],
     "sourceUrl": ["https://www.cityofcapitola.gov/m/newsflash/home/detail/39"],
@@ -23246,8 +23688,7 @@
         "title": "Obtain a Cloverdale business license or tax certificate",
         "category": "license",
         "authority": "City of Cloverdale",
-        "description": "Cloverdale's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Cloverdale's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
         "url": ["https://www.cloverdale.net/businesslicense"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -23257,7 +23698,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
       },
       {
         "id": "cloverdale.building-permit",
@@ -23678,7 +24120,7 @@
         "title": "Get a Cotati encroachment permit before working in the public right-of-way",
         "category": "permit",
         "authority": "City of Cotati",
-        "description": "Cotati's website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+        "description": "Cotati's website states when an encroachment permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://ca-cotati.civicplus.com/271/Encroachment-Permits"],
         "appliesTo": ["all"],
@@ -23691,7 +24133,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
       },
       {
@@ -23786,7 +24227,7 @@
         "title": "Check the Dana Point encroachment permit rules",
         "category": "permit",
         "authority": "City of Dana Point",
-        "description": "Dana Point's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Dana Point's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.danapoint.org/Services/Permit-Center/Engineering/Encroachment-Permits"],
         "appliesTo": ["all"],
@@ -23799,8 +24240,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       },
       {
         "id": "dana-point.home-occupation-permit",
@@ -23834,7 +24274,7 @@
         "title": "Check the Dana Point grading permit rules",
         "category": "permit",
         "authority": "City of Dana Point",
-        "description": "Dana Point's website has a page about grading permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Dana Point's website states when a grading permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://www.danapoint.org/Services/Permit-Center/Engineering/Grading-Permit"],
         "appliesTo": ["all"],
@@ -23847,8 +24287,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "grading_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "grading"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "grading"]
       },
       {
         "id": "dana-point.conditional-certificate-of-occupancy",
@@ -24223,7 +24662,7 @@
         "title": "Get a El Cerrito building permit before construction work",
         "category": "permit",
         "authority": "City of El Cerrito",
-        "description": "El Cerrito's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "El Cerrito's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.elcerrito.gov/buildingpermits"],
         "appliesTo": ["all"],
@@ -24236,7 +24675,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       },
       {
@@ -24259,6 +24697,26 @@
         "obligationType": "encroachment_permit",
         "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
+      },
+      {
+        "id": "el-cerrito.minimum-wage",
+        "title": "Pay at least the El Cerrito minimum wage",
+        "category": "payment",
+        "authority": "City of El Cerrito",
+        "description": "El Cerrito has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.elcerrito.gov/minimumwage"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "sourceUrl": ["https://www.elcerrito.gov/151/Business-Licenses"],
@@ -24369,7 +24827,7 @@
         "title": "Get a Escalon encroachment permit before working in the public right-of-way",
         "category": "permit",
         "authority": "City of Escalon",
-        "description": "Escalon's website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+        "description": "Escalon's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.escalon.gov/1275/Encroachment-Permits"],
         "appliesTo": ["all"],
@@ -24382,7 +24840,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
       }
     ],
@@ -24641,7 +25098,7 @@
         "title": "Check the Fortuna encroachment permit rules",
         "category": "permit",
         "authority": "City of Fortuna",
-        "description": "Fortuna's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Fortuna's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.friendlyfortuna.com/departments/risk_management/encroachment_permits.php"],
         "appliesTo": ["all"],
@@ -24654,8 +25111,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
@@ -24689,7 +25145,7 @@
         "title": "Get a Foster City building permit before construction work",
         "category": "permit",
         "authority": "City of Foster City",
-        "description": "Foster City's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Foster City's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.fostercity.org/1193/Building-Permits"],
         "appliesTo": ["all"],
@@ -24702,7 +25158,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       },
       {
@@ -24710,7 +25165,7 @@
         "title": "Get a Foster City encroachment permit before working in the public right-of-way",
         "category": "permit",
         "authority": "City of Foster City",
-        "description": "Foster City's website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+        "description": "Foster City's website states when an encroachment permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://www.fostercity.org/673/Encroachment-Permits"],
         "appliesTo": ["all"],
@@ -24723,8 +25178,27 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
+      },
+      {
+        "id": "foster-city.minimum-wage",
+        "title": "Pay at least the Foster City minimum wage",
+        "category": "payment",
+        "authority": "City of Foster City",
+        "description": "Foster City has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.fostercity.org/288/City-of-Foster-City-Minimum-Wage-Ordinan"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "sourceUrl": ["https://www.fostercity.org/475/Business-License-Tax"],
@@ -25020,6 +25494,26 @@
         "obligationType": "building_permit",
         "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
+      },
+      {
+        "id": "half-moon-bay.minimum-wage",
+        "title": "Pay at least the Half Moon Bay minimum wage",
+        "category": "payment",
+        "authority": "City of Half Moon Bay",
+        "description": "Half Moon Bay has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.halfmoonbay.gov/659/Minimum-Wage"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
@@ -25161,7 +25655,10 @@
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "percent",
+          "rate": 25,
+          "percentPerMonth": 25,
+          "note": "25% from February 1, rising 25% a month to at most 100%."
         },
         "obligationType": "business_license",
         "checkedOn": "2026-12-04",
@@ -25849,7 +26346,9 @@
         ],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "unknown"
+          "basis": "flat",
+          "amount": 247.5,
+          "note": "Includes the filing fee stated on the page; other charges may apply."
         },
         "penalty": {
           "basis": "unknown"
@@ -25895,7 +26394,7 @@
         "title": "Check the Lafayette grading permit rules",
         "category": "permit",
         "authority": "City of Lafayette",
-        "description": "Lafayette's website has a page about grading permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Lafayette's website states when a grading permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": [
           "https://www.lovelafayette.org/city-hall/city-departments/planning-building/do-i-need-a/grading-permit"
@@ -25910,15 +26409,14 @@
         "checkedOn": "2026-12-04",
         "obligationType": "grading_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "grading"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "grading"]
       },
       {
         "id": "lafayette.demolition-permit",
         "title": "Check the Lafayette demolition permit rules",
         "category": "permit",
         "authority": "City of Lafayette",
-        "description": "Lafayette's website has a page about demolition permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Lafayette's website states when a demolition permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": [
           "https://www.lovelafayette.org/city-hall/city-departments/planning-building/do-i-need-a/demolition-permit"
@@ -25933,8 +26431,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "demolition_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "demolition"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "demolition"]
       }
     ],
     "sourceUrl": [
@@ -26475,7 +26972,7 @@
         "title": "Get a Marina encroachment permit before working in the public right-of-way",
         "category": "permit",
         "authority": "City of Marina",
-        "description": "Marina's website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+        "description": "Marina's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.cityofmarina.org/944/Encroachment-Permits"],
         "appliesTo": ["all"],
@@ -26488,7 +26985,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
       },
       {
@@ -26559,7 +27055,7 @@
         "title": "Get a Maywood building permit before construction work",
         "category": "permit",
         "authority": "City of Maywood",
-        "description": "Maywood's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Maywood's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.cityofmaywood.com/164/Building-Permits"],
         "appliesTo": ["all"],
@@ -26572,7 +27068,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       },
       {
@@ -26580,7 +27075,7 @@
         "title": "Check the Maywood encroachment permit rules",
         "category": "permit",
         "authority": "City of Maywood",
-        "description": "Maywood's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Maywood's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.cityofmaywood.com/504/Encroachment-Permit-Information"],
         "appliesTo": ["all"],
@@ -26593,8 +27088,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       }
     ],
     "sourceUrl": ["https://www.cityofmaywood.com/244/Business-Licenses"],
@@ -26876,8 +27370,7 @@
         "title": "Obtain a Needles business license or tax certificate",
         "category": "license",
         "authority": "City of Needles Planning Commission-Business License",
-        "description": "Needles's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Needles's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
         "url": ["https://cityofneedles.com/departments/customer-utilities-services/business-license/"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -26887,7 +27380,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
       },
       {
         "id": "needles.building-permit",
@@ -27143,8 +27637,7 @@
         "title": "Obtain a Orinda business license or tax certificate",
         "category": "license",
         "authority": "City of Orinda",
-        "description": "Orinda's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Orinda's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
         "url": ["https://www.cityoforinda.gov/399/Business-Registration"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -27154,7 +27647,8 @@
           "basis": "unknown"
         },
         "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "orinda.short-term-rental-registration",
@@ -27284,7 +27778,7 @@
         "title": "Check the Pacifica encroachment permit rules",
         "category": "permit",
         "authority": "City of Pacifica",
-        "description": "Pacifica's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Pacifica's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.cityofpacifica.org/departments/public-works/engineering/encroachment-permits"],
         "appliesTo": ["all"],
@@ -27297,8 +27791,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
@@ -27382,8 +27875,7 @@
         "title": "Obtain a Patterson business license or tax certificate",
         "category": "license",
         "authority": "City of Patterson",
-        "description": "Patterson's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Patterson's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
         "url": ["https://www.pattersonca.gov/163/Business-Licenses"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -27393,7 +27885,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=31"
       }
     ],
     "sourceUrl": ["https://www.pattersonca.gov/163/Business-Licenses"],
@@ -27426,7 +27919,7 @@
         "title": "Get a Piedmont building permit before construction work",
         "category": "permit",
         "authority": "City of Piedmont",
-        "description": "Piedmont's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Piedmont's website states when a building permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://www.ci.piedmont.ca.us/cms/one.aspx?pageId=19874342"],
         "appliesTo": ["all"],
@@ -27439,7 +27932,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       },
       {
@@ -27504,25 +27996,27 @@
         "title": "Obtain a Pinole business license or tax certificate",
         "category": "license",
         "authority": "City of Pinole",
-        "description": "Pinole's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Pinole's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
         "url": ["https://www.pinole.gov/doing-business/business-licenses-permits-inspections/"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "percent",
+          "rate": 50,
+          "note": "50% of the license tax if it is not paid by January 31."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
       },
       {
         "id": "pinole.building-permit",
         "title": "Get a Pinole building permit before construction work",
         "category": "permit",
         "authority": "City of Pinole",
-        "description": "Pinole's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Pinole's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.pinole.gov/building-permit-requirements/"],
         "appliesTo": ["all"],
@@ -27535,7 +28029,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       }
     ],
@@ -27552,18 +28045,20 @@
         "title": "Obtain a Placerville business license or tax certificate",
         "category": "license",
         "authority": "City of Placerville Developmental Department- Business License",
-        "description": "Placerville's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Placerville's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
         "url": ["https://www.cityofplacerville.org/business-license"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "percent",
+          "rate": 10,
+          "note": "10% for licenses not renewed by the due date."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "rrule": "FREQ=YEARLY;BYMONTH=9;BYMONTHDAY=1"
       },
       {
         "id": "placerville.building-permit",
@@ -27639,7 +28134,7 @@
         "title": "Check the Pleasant Hill encroachment permit rules",
         "category": "permit",
         "authority": "City of Pleasant Hill",
-        "description": "Pleasant Hill's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Pleasant Hill's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.phillca.gov/368/Encroachment-Grading-Permits"],
         "appliesTo": ["all"],
@@ -27652,8 +28147,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       },
       {
         "id": "pleasant-hill.grading-permit",
@@ -27690,8 +28184,7 @@
         "title": "Obtain a Plymouth business license or tax certificate",
         "category": "license",
         "authority": "City of Plymouth City Hall - Business License",
-        "description": "Plymouth's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Plymouth's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
         "url": ["https://cityofplymouth.org/business-license/"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -27701,7 +28194,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=30"
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
@@ -27847,7 +28341,9 @@
         ],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "unknown"
+          "basis": "flat",
+          "amount": 53,
+          "note": "One-time home occupation application fee, in addition to the business license tax."
         },
         "penalty": {
           "basis": "unknown"
@@ -27956,8 +28452,7 @@
         "title": "Obtain a Red Bluff business license or tax certificate",
         "category": "license",
         "authority": "City of Red Bluff",
-        "description": "Red Bluff's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Red Bluff's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
         "url": ["https://www.cityofredbluff.org/business/business_licenses.php"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -27967,7 +28462,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "red-bluff.building-permit",
@@ -28068,8 +28564,7 @@
         "title": "Obtain a Ripon business license or tax certificate",
         "category": "license",
         "authority": "City of Ripon Business Licensing Division - Business License",
-        "description": "Ripon's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Ripon's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
         "url": ["https://www.cityofripon.org/371/Apply-for-a-Business-License"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -28079,7 +28574,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
       },
       {
         "id": "ripon.building-permit",
@@ -28134,7 +28630,7 @@
         "title": "Check the Riverbank encroachment permit rules",
         "category": "permit",
         "authority": "City of Riverbank",
-        "description": "Riverbank's website has a page about encroachment permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Riverbank's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.riverbank.org/327/Encroachment-Permits"],
         "appliesTo": ["all"],
@@ -28147,8 +28643,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "right_of_way_work"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "right_of_way_work"]
       }
     ],
     "sourceUrl": ["https://www.riverbank.org/422/Business-License"],
@@ -28259,7 +28754,7 @@
         "title": "Get a Ross encroachment permit before working in the public right-of-way",
         "category": "permit",
         "authority": "City of Ross",
-        "description": "Ross's website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+        "description": "Ross's website states that work in the public right-of-way needs an encroachment permit. Confirm the fee and conditions before each job.",
         "frequency": "per_event",
         "url": ["https://www.townofrossca.gov/publicworks/page/encroachment-permit"],
         "appliesTo": ["all"],
@@ -28272,7 +28767,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
       },
       {
@@ -28411,6 +28905,26 @@
         },
         "obligationType": "business_license",
         "checkedOn": "2026-12-04"
+      },
+      {
+        "id": "san-carlos.minimum-wage",
+        "title": "Pay at least the San Carlos minimum wage",
+        "category": "payment",
+        "authority": "City of San Carlos",
+        "description": "San Carlos has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.cityofsancarlos.org/business/minimum_wage.php"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
@@ -28497,7 +29011,7 @@
         "title": "Get a San Dimas encroachment permit before working in the public right-of-way",
         "category": "permit",
         "authority": "City of San Dimas",
-        "description": "San Dimas's website has an encroachment permit page. Work in streets, sidewalks or other public right-of-way generally needs one for each job.",
+        "description": "San Dimas's website states when an encroachment permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://sandimasca.gov/departments/public_works/permits.php"],
         "appliesTo": ["all"],
@@ -28510,7 +29024,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "right_of_way_work"]
       }
     ],
@@ -28623,18 +29136,20 @@
         "title": "Obtain a Seal Beach business license or tax certificate",
         "category": "license",
         "authority": "City of Seal Beach",
-        "description": "Seal Beach's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Seal Beach's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
         "url": ["https://sealbeachca.gov/departments/finance/business-license-information/"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "percent",
+          "rate": 25,
+          "note": "Penalties start at 25% on August 1 and are cumulative."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30"
       },
       {
         "id": "seal-beach.building-permit",
@@ -28924,7 +29439,7 @@
         "title": "Check the Solana Beach building permit rules",
         "category": "permit",
         "authority": "City of Solana Beach",
-        "description": "Solana Beach's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Solana Beach's website states when a building permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": [
           "https://cityofsolanabeach.ca.gov/en/government/departments/community-development/building-services/understanding-when-get-building"
@@ -28939,8 +29454,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
@@ -29005,8 +29519,7 @@
         "title": "Obtain a Sonoma business license or tax certificate",
         "category": "license",
         "authority": "City of Sonoma",
-        "description": "Sonoma's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Sonoma's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
         "url": ["https://www.sonomacity.org/business-licenses"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -29016,7 +29529,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-04",
+        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=1"
       }
     ],
     "sourceUrl": ["https://www.sonomacity.org/business-licenses"],
@@ -29366,7 +29880,7 @@
         "title": "Check the Tiburon building permit rules",
         "category": "permit",
         "authority": "City of Tiburon",
-        "description": "Tiburon's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Tiburon's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://www.townoftiburon.gov/486/Building-Division"],
         "appliesTo": ["all"],
@@ -29379,8 +29893,7 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "activities": ["construction", "remodeling"]
       },
       {
         "id": "tiburon.sign-permit",
@@ -29608,7 +30121,9 @@
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "percent",
+          "rate": 10,
+          "percentPerMonth": 10
         },
         "obligationType": "business_license",
         "checkedOn": "2026-12-04",
@@ -29716,7 +30231,7 @@
         "title": "Get a Waterford building permit before construction work",
         "category": "permit",
         "authority": "City of Waterford",
-        "description": "Waterford's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Waterford's website states when a building permit is required. Confirm that it covers your work, and the fee, before starting.",
         "frequency": "per_event",
         "url": ["https://cityofwaterford.org/departments/city-managers-office/building-department/"],
         "appliesTo": ["all"],
@@ -29729,7 +30244,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       }
     ],
@@ -29800,7 +30314,9 @@
         ],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "unknown"
+          "basis": "flat",
+          "amount": 29,
+          "note": "Non-refundable application fee for a new certificate."
         },
         "penalty": {
           "basis": "unknown"
@@ -29853,6 +30369,26 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "right_of_way_work"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "west-hollywood.minimum-wage",
+        "title": "Pay at least the West Hollywood minimum wage",
+        "category": "payment",
+        "authority": "City of West Hollywood",
+        "description": "West Hollywood has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "frequency": "ongoing",
+        "url": ["https://www.weho.org/business/operate-your-business/minimum-wage"],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-04",
+        "obligationType": "minimum_wage"
       }
     ],
     "sourceUrl": [
@@ -30105,7 +30641,7 @@
         "title": "Get a Willows building permit before construction work",
         "category": "permit",
         "authority": "City of Willows",
-        "description": "Willows's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Willows's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
         "frequency": "per_event",
         "url": ["https://cityofwillows.org/departments/community-development-services/building-division/"],
         "appliesTo": ["all"],
@@ -30118,7 +30654,6 @@
         "checkedOn": "2026-12-04",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
       },
       {
@@ -30311,7 +30846,9 @@
         "url": ["https://www.yrekaca.gov/244/Business-Licenses"],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "unknown"
+          "basis": "flat",
+          "amount": 34,
+          "note": "Yearly fee for a business inside city limits."
         },
         "penalty": {
           "basis": "unknown"

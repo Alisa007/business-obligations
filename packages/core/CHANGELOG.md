@@ -8,6 +8,21 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 ### Added
 
 - **data:** Confirm Naples business tax receipt renewal; identify Silver Spring and Jamaica as nonmunicipal places.
+- **data:** 30 more California city and county permits confirmed from the linked page.
+- **data:** 53 California city building and encroachment permits confirmed from the city page.
+- **data:** 16 California fees and penalties read from the linked pages.
+
+### Fixed
+
+- **data:** California vehicle dealer licences no longer show for trucking and passenger carriers, and carrier items no longer show for vehicle dealers.
+
+### Added
+
+- **data:** Export standalone city and county data files by state without changing the default engine.
+- **profile:** `projectTypes`, `buildingYearBuilt`, `buildingUse` and `disturbsPaint`, with permit, inspection, lead, asbestos, training and California excavation items for a construction project.
+- **data:** Local minimum wage requirements for 28 California cities, with the `minimum_wage` obligation type.
+- **data:** California LLC contractor bond and insurance, IIPP, construction Code of Safe Practices, EPA lead-safe certification, home improvement contract, asbestos registration and CALGreen debris requirements.
+- **data:** Renewal dates and penalties for some California city business licenses, and ten more county business licenses.
 
 - **data:** Further California permit pages and confirmed business license requirements; Aliso Viejo and Mission Viejo recorded as not requiring a business license.
 - Obligation types `sign_permit`, `grading_permit`, `demolition_permit` and `trade_permit`.
