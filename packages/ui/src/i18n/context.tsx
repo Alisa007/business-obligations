@@ -39,6 +39,8 @@ export function WithLocale({
   children: ReactNode;
 }) {
   const i18n = useMemo(() => createI18n(locale, messages), [locale, messages]);
-  if (locale === undefined && messages === undefined) return <>{children}</>;
+  if (locale === undefined && messages === undefined) {
+    return <>{children}</>;
+  }
   return <I18nContext.Provider value={i18n}>{children}</I18nContext.Provider>;
 }

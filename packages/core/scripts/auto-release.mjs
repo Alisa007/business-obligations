@@ -38,7 +38,9 @@ const SECTIONS = [
 /** Parses `type(scope)!: description (#123)`; returns undefined for subjects that are not conventional. */
 export function parseSubject(subject, body = "") {
   const m = /^(\w+)(?:\(([^)]+)\))?(!)?:\s+(.+)$/.exec(subject.trim());
-  if (!m) return undefined;
+  if (!m) {
+    return undefined;
+  }
   const [, type, scope, bang, rest] = m;
   const description = rest.replace(/\s*\(#\d+\)\s*$/, "").trim();
   const breaking = Boolean(bang) || /^BREAKING[ -]CHANGE:/m.test(body);
@@ -50,20 +52,33 @@ export function decideBump(commits, version) {
   const preMajor = /^0\./.test(version);
   let bump = null;
   for (const c of commits) {
-    if (c.breaking) return preMajor ? "minor" : "major";
-    if (c.type === "feat") bump = "minor";
-    else if (RELEASING.has(c.type) && bump === null) bump = "patch";
+    if (c.breaking) {
+      return preMajor ? "minor" : "major";
+    }
+    if (c.type === "feat") {
+      bump = "minor";
+    } else if (RELEASING.has(c.type) && bump === null) {
+      bump = "patch";
+    }
   }
   return bump;
 }
 
 export function bumpVersion(version, bump) {
   const m = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
-  if (!m) throw new Error(`"${version}" is not X.Y.Z`);
+  if (!m) {
+    throw new Error(`"${version}" is not X.Y.Z`);
+  }
   const [maj, min, pat] = m.slice(1).map(Number);
-  if (bump === "major") return `${maj + 1}.0.0`;
-  if (bump === "minor") return `${maj}.${min + 1}.0`;
-  if (bump === "patch") return `${maj}.${min}.${pat + 1}`;
+  if (bump === "major") {
+    return `${maj + 1}.0.0`;
+  }
+  if (bump === "minor") {
+    return `${maj}.${min + 1}.0`;
+  }
+  if (bump === "patch") {
+    return `${maj}.${min}.${pat + 1}`;
+  }
   throw new Error(`Unknown bump "${bump}"`);
 }
 
@@ -72,9 +87,13 @@ export function renderGenerated(commits) {
   const out = [];
   for (const [title, pick] of SECTIONS) {
     const items = commits.filter((c) => RELEASING.has(c.type) || c.breaking).filter(pick);
-    if (!items.length) continue;
+    if (!items.length) {
+      continue;
+    }
     out.push(`### ${title}\n`);
-    for (const c of items) out.push(`- ${c.scope ? `**${c.scope}:** ` : ""}${c.description}`);
+    for (const c of items) {
+      out.push(`- ${c.scope ? `**${c.scope}:** ` : ""}${c.description}`);
+    }
     out.push("");
   }
   return out.join("\n").trim();
@@ -84,7 +103,9 @@ export function renderGenerated(commits) {
 export function applyChangelog(log, version, date, commits) {
   const marker = "## [Unreleased]";
   const start = log.indexOf(marker);
-  if (start < 0) throw new Error("CHANGELOG.md has no [Unreleased] section");
+  if (start < 0) {
+    throw new Error("CHANGELOG.md has no [Unreleased] section");
+  }
   const after = start + marker.length;
   const next = log.indexOf("\n## [", after);
   const manual = log.slice(after, next < 0 ? undefined : next).trim();
@@ -139,7 +160,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     writeFileSync(pkgPath, `${JSON.stringify({ ...pkg, version }, null, 2)}\n`);
   }
   const notesAt = process.argv.indexOf("--notes");
-  if (version && notesAt > -1)
+  if (version && notesAt > -1) {
     writeFileSync(process.argv[notesAt + 1], `${renderGenerated(commits) || "Maintenance release."}\n`);
+  }
   console.log(JSON.stringify({ current, bump, version, commits: commits.length }));
 }

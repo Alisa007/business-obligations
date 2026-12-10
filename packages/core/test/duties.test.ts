@@ -27,11 +27,12 @@ describe("state duties", () => {
       .readdirSync(path.join(root, "data/states"))
       .map((f) => f.replace(".json", ""))
       .sort();
-    for (const s of states)
+    for (const s of states) {
       expect(
         DUTY_ITEMS[s]?.some((i) => i.id === `${s.toLowerCase()}.unclaimed-property-report`),
         s,
       ).toBe(true);
+    }
   });
 
   for (const [state, items] of Object.entries(DUTY_ITEMS)) {
@@ -46,7 +47,9 @@ describe("state duties", () => {
         expect(new Set(ids).size).toBe(ids.length);
         for (const it of items) {
           expect(it.id).toMatch(new RegExp(`^${state.toLowerCase()}\\.`));
-          if (it.rrule) expect(() => parseRRule(it.rrule!, it.anchor)).not.toThrow();
+          if (it.rrule) {
+            expect(() => parseRRule(it.rrule!, it.anchor)).not.toThrow();
+          }
         }
       });
     });
@@ -66,7 +69,7 @@ describe("the state duties rule", () => {
     evaluate(p, { asOf: "2026-10-16" }).items.filter((i) => i.ruleId === "state.duties");
 
   it("gives every business its home state's unclaimed property report", () => {
-    const report = found(base("DE")).find((i) => /unclaimed property/.test(i.title));
+    const report = found(base("DE")).find((i) => i.title.includes("unclaimed property"));
     expect(report?.title).toBe("File the annual unclaimed property holder report (Delaware)");
     expect(report?.nextDue).toBe("2027-03-01");
   });
@@ -99,7 +102,7 @@ describe("contractor duties follow what the business pays freelancers", () => {
   });
 
   it("flags contractor classification only for a business that pays contractors", () => {
-    expect(titles(base("CA", 0)).some((t) => /ABC test/.test(t))).toBe(false);
-    expect(titles(base("CA", 1000)).some((t) => /ABC test/.test(t))).toBe(true);
+    expect(titles(base("CA", 0)).some((t) => t.includes("ABC test"))).toBe(false);
+    expect(titles(base("CA", 1000)).some((t) => t.includes("ABC test"))).toBe(true);
   });
 });

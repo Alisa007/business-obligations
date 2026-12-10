@@ -41,6 +41,14 @@ const FIELDS: Record<string, Kind> = {
   llcTaxClassification: "enum",
   sCorpElection: "boolean",
   formationDate: "date",
+  californiaRegistrationDate: "date",
+  californiaDoingBusiness: "boolean",
+  firstTaxYearStartDate: "date",
+  californiaLlcTotalIncomeUsd: "number",
+  californiaMarketplaceOnly: "boolean",
+  californiaQuarterlyWagesUsd: "number",
+  californiaPayrollThresholdDate: "date",
+  californiaPayrollRegistered: "boolean",
   dissolutionDate: "date",
   fiscalYearEndMonth: "integer",
   isFormed: "boolean",
@@ -105,7 +113,9 @@ function closest(value: string, candidates: readonly string[]): string | undefin
     const lc = c.toLowerCase();
     // A truncated name ("employes") is close to the start of the real one.
     const d = Math.min(distance(v, lc), distance(v, lc.slice(0, v.length)) + 1);
-    if (!best || d < best.d) best = { c, d };
+    if (!best || d < best.d) {
+      best = { c, d };
+    }
   }
   return best && best.d <= Math.max(2, Math.floor(v.length / 4)) ? best.c : undefined;
 }
@@ -117,9 +127,12 @@ function checkValue(field: string, kind: Kind, value: unknown, issues: ProfileIs
     issues.push({ field, message, ...(suggestion ? { suggestion } : {}) });
   switch (kind) {
     case "string":
-      if (typeof value !== "string") add(`\`${field}\` must be a string, got ${typeName(value)}`);
-      else if (/(^|\.)(state|formationState)$/.test(field)) {
-        if (!STATE.test(value)) add(`\`${field}\` must be a two-letter state code, got "${value}"`);
+      if (typeof value !== "string") {
+        add(`\`${field}\` must be a string, got ${typeName(value)}`);
+      } else if (/(^|\.)(state|formationState)$/.test(field)) {
+        if (!STATE.test(value)) {
+          add(`\`${field}\` must be a two-letter state code, got "${value}"`);
+        }
       }
       break;
     case "boolean":
@@ -136,11 +149,16 @@ function checkValue(field: string, kind: Kind, value: unknown, issues: ProfileIs
           `\`${field}\` must be a number, got ${typeName(value)}`,
           Number.isNaN(parsed) ? undefined : String(parsed),
         );
-      } else if (value < 0) add(`\`${field}\` must not be negative`);
-      else if (kind === "integer" && !Number.isInteger(value)) add(`\`${field}\` must be a whole number`);
+      } else if (value < 0) {
+        add(`\`${field}\` must not be negative`);
+      } else if (kind === "integer" && !Number.isInteger(value)) {
+        add(`\`${field}\` must be a whole number`);
+      }
       break;
     case "date":
-      if (!isIsoDate(value)) add(`\`${field}\` must be a date in YYYY-MM-DD form`);
+      if (!isIsoDate(value)) {
+        add(`\`${field}\` must be a date in YYYY-MM-DD form`);
+      }
       break;
     case "enum": {
       const allowed = ENUMS[field.split(".").pop()!]!;
@@ -151,8 +169,9 @@ function checkValue(field: string, kind: Kind, value: unknown, issues: ProfileIs
       break;
     }
     case "stringArray":
-      if (!Array.isArray(value) || value.some((v) => typeof v !== "string"))
+      if (!Array.isArray(value) || value.some((v) => typeof v !== "string")) {
         add(`\`${field}\` must be an array of strings`);
+      }
       break;
     case "multistate":
       if (!Array.isArray(value)) {
@@ -161,17 +180,23 @@ function checkValue(field: string, kind: Kind, value: unknown, issues: ProfileIs
       }
       value.forEach((entry, i) => {
         const p = `${field}[${i}]`;
-        if (typeof entry !== "object" || entry === null) return add(`\`${p}\` must be an object`);
-        const e = entry as Record<string, unknown>;
-        if (typeof e.state !== "string" || !STATE.test(e.state))
-          issues.push({ field: `${p}.state`, message: `\`${p}.state\` must be a two-letter state code` });
-        for (const k of ["employeeCount", "salesUsd"]) {
-          if (e[k] !== undefined)
-            checkValue(`${p}.${k}`, k === "employeeCount" ? "integer" : "number", e[k], issues);
+        if (typeof entry !== "object" || entry === null) {
+          return add(`\`${p}\` must be an object`);
         }
-        if (e.hasProperty !== undefined) checkValue(`${p}.hasProperty`, "boolean", e.hasProperty, issues);
+        const e = entry as Record<string, unknown>;
+        if (typeof e.state !== "string" || !STATE.test(e.state)) {
+          issues.push({ field: `${p}.state`, message: `\`${p}.state\` must be a two-letter state code` });
+        }
+        for (const k of ["employeeCount", "salesUsd"]) {
+          if (e[k] !== undefined) {
+            checkValue(`${p}.${k}`, k === "employeeCount" ? "integer" : "number", e[k], issues);
+          }
+        }
+        if (e.hasProperty !== undefined) {
+          checkValue(`${p}.hasProperty`, "boolean", e.hasProperty, issues);
+        }
         for (const k of Object.keys(e)) {
-          if (!["state", "employeeCount", "salesUsd", "hasProperty"].includes(k))
+          if (!["state", "employeeCount", "salesUsd", "hasProperty"].includes(k)) {
             issues.push({
               field: `${p}.${k}`,
               message: `Unknown field \`${p}.${k}\``,
@@ -179,6 +204,7 @@ function checkValue(field: string, kind: Kind, value: unknown, issues: ProfileIs
                 ? { suggestion: closest(k, ["state", "employeeCount", "salesUsd", "hasProperty"]) }
                 : {}),
             });
+          }
         }
       });
       break;
@@ -188,15 +214,22 @@ function checkValue(field: string, kind: Kind, value: unknown, issues: ProfileIs
         break;
       }
       const v = value as Record<string, unknown>;
-      if (typeof v.interstate !== "boolean")
+      if (typeof v.interstate !== "boolean") {
         issues.push({
           field: `${field}.interstate`,
           message: `\`${field}.interstate\` is required and must be true or false`,
         });
-      for (const k of ["grossWeightLbs", "passengerCapacity"])
-        if (v[k] !== undefined) checkValue(`${field}.${k}`, "number", v[k], issues);
-      for (const k of ["carriesHazmat", "forHire"])
-        if (v[k] !== undefined) checkValue(`${field}.${k}`, "boolean", v[k], issues);
+      }
+      for (const k of ["grossWeightLbs", "passengerCapacity"]) {
+        if (v[k] !== undefined) {
+          checkValue(`${field}.${k}`, "number", v[k], issues);
+        }
+      }
+      for (const k of ["carriesHazmat", "forHire"]) {
+        if (v[k] !== undefined) {
+          checkValue(`${field}.${k}`, "boolean", v[k], issues);
+        }
+      }
       break;
     }
   }
@@ -208,20 +241,25 @@ function checkValue(field: string, kind: Kind, value: unknown, issues: ProfileIs
  * `entityType: "LLC"`. Unknown fields are reported with a suggestion when one is close.
  */
 export function validateProfile(input: unknown, options: { scope?: "federal" } = {}): ProfileIssue[] {
-  if (typeof input !== "object" || input === null || Array.isArray(input))
+  if (typeof input !== "object" || input === null || Array.isArray(input)) {
     return [{ field: "", message: "A business profile must be an object" }];
+  }
   const issues: ProfileIssue[] = [];
   const profile = input as Record<string, unknown>;
   const federal = options.scope === "federal";
   for (const required of federal ? ["entityType"] : ["entityType", "city", "county"]) {
-    if (profile[required] === undefined || profile[required] === "")
+    if (profile[required] === undefined || profile[required] === "") {
       issues.push({ field: required, message: `\`${required}\` is required` });
+    }
   }
   const missing = (key: string) => profile[key] === undefined || profile[key] === "";
-  if (!federal && missing("zip") && missing("state"))
+  if (!federal && missing("zip") && missing("state")) {
     issues.push({ field: "zip", message: "`zip` is required unless `state` is given" });
+  }
   for (const [key, value] of Object.entries(profile)) {
-    if (value === undefined) continue;
+    if (value === undefined) {
+      continue;
+    }
     const kind = FIELDS[key];
     if (!kind) {
       const s = closest(key, PROFILE_FIELDS);

@@ -30,7 +30,9 @@ const COARSE = "(pointer: coarse)";
 const onCoarseChange = (notify: () => void) => {
   const query = window.matchMedia(COARSE);
   query.addEventListener("change", notify);
-  return () => query.removeEventListener("change", notify);
+  return () => {
+    query.removeEventListener("change", notify);
+  };
 };
 
 /** Whether the main pointer is a finger. False on the server and while hydrating, so the markup matches. */
@@ -69,19 +71,29 @@ export function Select({
   const chosen = options.find((option) => option.value === value);
   const clearable = Boolean(onClear && chosen);
   useEffect(() => {
-    if (touch) return;
+    if (touch) {
+      return;
+    }
     // The button itself (by its id), not the element the ref points at: that one is a little wider than what is seen.
     const trigger = document.getElementById(id) ?? (triggerRef.current as HTMLElement | null);
-    if (!trigger) return;
-    const update = () => setControlWidth(trigger.getBoundingClientRect().width);
+    if (!trigger) {
+      return;
+    }
+    const update = () => {
+      setControlWidth(trigger.getBoundingClientRect().width);
+    };
     update();
     if (typeof ResizeObserver !== "undefined") {
       const observer = new ResizeObserver(update);
       observer.observe(trigger);
-      return () => observer.disconnect();
+      return () => {
+        observer.disconnect();
+      };
     }
     window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
+    return () => {
+      window.removeEventListener("resize", update);
+    };
   }, [touch, id]);
   if (touch) {
     return (
@@ -100,7 +112,9 @@ export function Select({
         <select
           id={id}
           value={value}
-          onChange={(event) => onChange(event.target.value)}
+          onChange={(event) => {
+            onChange(event.target.value);
+          }}
           aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
           style={{

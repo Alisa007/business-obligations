@@ -71,7 +71,7 @@ const DEFAULT_ALLOWANCE: Record<Exclude<LaunchPhaseId, "operate">, number> = {
   employ: 7,
 };
 
-const PHASES: Array<{ id: LaunchPhaseId; title: string; description: string }> = [
+const PHASES: { id: LaunchPhaseId; title: string; description: string }[] = [
   {
     id: "prepare",
     title: "Prepare to file",
@@ -150,22 +150,38 @@ const baseRule = (item: ComplianceItem) => item.ruleId;
 
 function phaseOf(item: ComplianceItem): LaunchPhaseId {
   // The sales tax permit comes first; the returns that follow are recurring.
-  if (item.ruleId === "state.sales-tax" && item.category === "payment") return "operate";
+  if (item.ruleId === "state.sales-tax" && item.category === "payment") {
+    return "operate";
+  }
   const fixed = PHASE_OF[baseRule(item)];
-  if (fixed) return fixed;
+  if (fixed) {
+    return fixed;
+  }
   const rule = baseRule(item);
-  if (rule === "fed.payroll-deposits" && item.title.startsWith("Complete Form I-9")) return "employ";
+  if (rule === "fed.payroll-deposits" && item.title.startsWith("Complete Form I-9")) {
+    return "employ";
+  }
   if (rule === "state.employer") {
-    if (item.category === "registration") return "register";
-    if (item.frequency === "per_event" || item.category === "insurance") return "employ";
+    if (item.category === "registration") {
+      return "register";
+    }
+    if (item.frequency === "per_event" || item.category === "insurance") {
+      return "employ";
+    }
     return "operate";
   }
   if (item.frequency === "once" || item.frequency === "per_event") {
-    if (item.category === "license" || item.category === "permit") return "license";
+    if (item.category === "license" || item.category === "permit") {
+      return "license";
+    }
     return "register";
   }
-  if (item.category === "license" || item.category === "permit") return "license";
-  if (item.category === "recordkeeping" || item.category === "insurance") return "employ";
+  if (item.category === "license" || item.category === "permit") {
+    return "license";
+  }
+  if (item.category === "recordkeeping" || item.category === "insurance") {
+    return "employ";
+  }
   return "operate";
 }
 
@@ -180,9 +196,12 @@ const daysBetween = (a: string, b: string) =>
  */
 export function planLaunch(input: BusinessProfile, options: LaunchOptions = {}): LaunchPlan {
   const startDate = options.startDate ?? todayIso();
-  if (!isIsoDate(startDate)) throw new InvalidProfileError("`startDate` must be YYYY-MM-DD");
-  if (options.openingDate !== undefined && !isIsoDate(options.openingDate))
+  if (!isIsoDate(startDate)) {
+    throw new InvalidProfileError("`startDate` must be YYYY-MM-DD");
+  }
+  if (options.openingDate !== undefined && !isIsoDate(options.openingDate)) {
     throw new InvalidProfileError("`openingDate` must be YYYY-MM-DD");
+  }
   const allowance = { ...DEFAULT_ALLOWANCE, ...options.allowanceDays };
 
   // Window per phase, scheduled back to back.
@@ -241,11 +260,14 @@ export function planLaunch(input: BusinessProfile, options: LaunchOptions = {}):
   const phases: LaunchPhase[] = [];
   for (const meta of PHASES) {
     const group = (byPhase.get(meta.id) ?? []).slice().sort((a, b) => {
-      if (meta.id === "operate")
+      if (meta.id === "operate") {
         return (a.nextDue ?? "9999").localeCompare(b.nextDue ?? "9999") || a.id.localeCompare(b.id);
+      }
       return rank(a) - rank(b) || a.id.localeCompare(b.id);
     });
-    if (!group.length) continue;
+    if (!group.length) {
+      continue;
+    }
     const w = windows.get(meta.id)!;
     const steps = group.map((item): LaunchStep => {
       const operate = meta.id === "operate";
@@ -257,7 +279,9 @@ export function planLaunch(input: BusinessProfile, options: LaunchOptions = {}):
         start: w.start,
         ...(operate ? (item.nextDue ? { target: item.nextDue } : {}) : { target: w.end }),
       };
-      if (!operate && item.nextDue && item.nextDue <= (w.end as string)) step.legalDeadline = item.nextDue;
+      if (!operate && item.nextDue && item.nextDue <= w.end!) {
+        step.legalDeadline = item.nextDue;
+      }
       return step;
     });
     phases.push({

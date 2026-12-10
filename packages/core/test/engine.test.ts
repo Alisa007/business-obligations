@@ -22,9 +22,13 @@ describe("stateFromZip", () => {
     ["21201", "MD"],
     ["99501", "AK"],
     ["96813", "HI"],
-  ])("%s -> %s", (zip, st) => expect(stateFromZip(zip)).toBe(st));
+  ])("%s -> %s", (zip, st) => {
+    expect(stateFromZip(zip)).toBe(st);
+  });
 
-  it("rejects malformed ZIPs", () => expect(stateFromZip("9410")).toBeUndefined());
+  it("rejects malformed ZIPs", () => {
+    expect(stateFromZip("9410")).toBeUndefined();
+  });
 });
 
 describe("input validation", () => {
@@ -184,10 +188,12 @@ describe("federal", () => {
 });
 
 describe("state", () => {
-  it("California LLC franchise tax and gross receipts fee", () => {
-    const items = getComplianceItems(profile({ entityType: "llc", zip: "90001", annualRevenue: 500_000 }));
-    expect(titles(items).some((t) => t.includes("$800"))).toBe(true);
-    expect(titles(items).some((t) => t.includes("Form 3536"))).toBe(true);
+  it("California LLC annual tax and California-source income fee", () => {
+    const items = getComplianceItems(
+      profile({ entityType: "llc", zip: "90001", californiaLlcTotalIncomeUsd: 500_000 }),
+    );
+    expect(items.find((i) => i.title === "Pay California annual entity tax")?.description).toContain("$800");
+    expect(items.find((i) => i.title.includes("Form 3536"))?.cost.amount).toBe(2_500);
   });
 
   it("workers' comp is derived from employee count and state thresholds", () => {
@@ -228,7 +234,7 @@ describe("state", () => {
         t.includes("income tax withholding"),
       );
     expect(has("77002")).toBe(false); // TX
-    expect(has("94105")).toBe(true);
+    expect(has("10001")).toBe(true); // NY; California uses one combined EDD account
   });
 
   it("formed elsewhere: foreign registration and foreign annual report in the operating state", () => {
@@ -320,18 +326,22 @@ describe("state", () => {
 describe("state coverage", () => {
   const codes = Object.keys(STATES);
 
-  it("covers the 50 states and DC", () => expect(codes).toHaveLength(51));
+  it("covers the 50 states and DC", () => {
+    expect(codes).toHaveLength(51);
+  });
 
   it.each(codes)("%s has complete data", (code) => {
     const s = STATES[code]!;
     for (const a of [s.filing, s.revenue, s.labor]) {
       expect(a.name.length).toBeGreaterThan(3);
-      expect(a.url.every((url) => /^https:\/\//.test(url))).toBe(true);
+      expect(a.url.every((url) => url.startsWith("https://"))).toBe(true);
     }
     expect(s.workersComp.agency).toBeTruthy();
     expect(s.entityTax).toBeTruthy();
     expect(s.local.authority).toBeTruthy();
-    if (!s.salesTax.statewide) expect(s.salesTax.alternative).toBeTruthy();
+    if (!s.salesTax.statewide) {
+      expect(s.salesTax.alternative).toBeTruthy();
+    }
     const ind = s.industry;
     expect([ind.realEstate, ind.alcohol, ind.childCare, ind.health].every(Boolean)).toBe(true);
     expect(s.dbaFiling).toBeTruthy();
@@ -404,7 +414,11 @@ describe("recurrence of rule output", () => {
         } as never,
         { asOf: "2026-01-01" },
       ).items;
-      for (const i of items) if (i.recurrence) expect(i.recurrence, i.id).toMatch(/^FREQ=/);
+      for (const i of items) {
+        if (i.recurrence) {
+          expect(i.recurrence, i.id).toMatch(/^FREQ=/);
+        }
+      }
     }
   });
 });

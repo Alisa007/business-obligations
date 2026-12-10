@@ -13,15 +13,22 @@ const profile = {
 // Optional: check the shape first. Typos are reported with a suggestion.
 const problems = validateProfile(profile);
 if (problems.length) {
-  for (const p of problems) console.error(`${p.field}: ${p.message}`);
+  for (const p of problems) {
+    console.error(`${p.field}: ${p.message}`);
+  }
   process.exit(1);
 }
 
 try {
   const { items } = evaluate(profile);
   console.log(`${items.length} obligations; first three:`);
-  for (const item of items.slice(0, 3)) console.log(`- ${item.title} (${item.authority})`);
+  for (const item of items.slice(0, 3)) {
+    console.log(`- ${item.title} (${item.authority})`);
+  }
 } catch (error) {
-  if (error instanceof InvalidProfileError) console.error(error.message);
-  else throw error;
+  if (error instanceof InvalidProfileError) {
+    console.error(error.message);
+  } else {
+    throw error;
+  }
 }

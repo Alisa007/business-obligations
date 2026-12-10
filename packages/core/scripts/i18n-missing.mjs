@@ -34,15 +34,20 @@ const corpus = JSON.parse(fs.readFileSync(corpusFile, "utf8"));
 const missing = {};
 let total = 0;
 for (const [text, meta] of Object.entries(corpus)) {
-  if (only ? meta.field !== only : meta.field === "authority") continue;
+  if (only ? meta.field !== only : meta.field === "authority") {
+    continue;
+  }
   total++;
-  if (localizeText(text, catalog) === text && !/^[\d\s$.,%()/-]*$/.test(text))
+  if (localizeText(text, catalog) === text && !/^[\d\s$.,%()/-]*$/.test(text)) {
     (missing[meta.field] ??= []).push([text, meta.ruleId]);
+  }
 }
 const count = Object.values(missing).reduce((n, l) => n + l.length, 0);
 for (const [field, list] of Object.entries(missing)) {
   console.log(`\n## ${field}: ${list.length} missing`);
-  for (const [text, rule] of list.slice(0, limit)) console.log(`- [${rule}] ${text}`);
+  for (const [text, rule] of list.slice(0, limit)) {
+    console.log(`- [${rule}] ${text}`);
+  }
 }
 console.log(`\n${count} of ${total} texts have no ${locale} translation`);
 process.exit(count ? 1 : 0);

@@ -78,10 +78,16 @@ export function jurisdictionId(
   item: Pick<ComplianceItem, "jurisdiction" | "state">,
   place: { city: string; county: string },
 ): string {
-  if (item.jurisdiction === "federal" || !item.state) return "US";
+  if (item.jurisdiction === "federal" || !item.state) {
+    return "US";
+  }
   const base = `US-${item.state}`;
-  if (item.jurisdiction === "county") return `${base}/county/${countySlug(place.county)}`;
-  if (item.jurisdiction === "city") return `${base}/city/${slug(place.city)}`;
+  if (item.jurisdiction === "county") {
+    return `${base}/county/${countySlug(place.county)}`;
+  }
+  if (item.jurisdiction === "city") {
+    return `${base}/city/${slug(place.city)}`;
+  }
   return base;
 }
 
@@ -93,7 +99,9 @@ export function placeFacts(
   const st = item.state;
   const fp = st ? STATE_FIPS[st] : undefined;
   const table = st ? PLACES[st] : undefined;
-  if (!fp || !table) return undefined;
+  if (!fp || !table) {
+    return undefined;
+  }
   if (item.jurisdiction === "county") {
     const code = table.c[countySlug(place.county)];
     return code ? { fips: fp + code } : undefined;
@@ -103,4 +111,12 @@ export function placeFacts(
     return code ? { fips: fp + code.slice(0, 5), incorporated: code.endsWith("i") } : undefined;
   }
   return undefined;
+}
+
+/** User-facing county-equivalent label; leave canonical lookup keys untouched. */
+export function countyLabel(name: string, state: string): string {
+  if (state === "LA") {
+    return / parish$/i.test(name) ? name : `${name} Parish`;
+  }
+  return `${name} County`;
 }

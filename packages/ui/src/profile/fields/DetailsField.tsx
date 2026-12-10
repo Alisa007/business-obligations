@@ -48,7 +48,9 @@ function AnswerBox({
       <CheckBox
         id={id}
         checked={shown === undefined ? "mixed" : shown}
-        onChange={() => onAnswer(next)}
+        onChange={() => {
+          onAnswer(next);
+        }}
         dashed={shown === undefined}
         // "no" is a box with a mark, not an answer to be won: only "yes" takes the accent color
         mark={shown === undefined ? "–" : shown ? "✓" : "✕"}
@@ -80,7 +82,13 @@ function NotFormedBox({ id }: { id: string }) {
   const [choices, set] = useProfileChoices();
   return (
     <XStack gap="3" alignItems="flex-start" paddingVertical="1" data-bo-field="isFormed">
-      <CheckBox id={id} checked={!choices.isFormed} onChange={() => set({ isFormed: !choices.isFormed })} />
+      <CheckBox
+        id={id}
+        checked={!choices.isFormed}
+        onChange={() => {
+          set({ isFormed: !choices.isFormed });
+        }}
+      />
       <Label htmlFor={id} flex={1} cursor="pointer" fontSize="base">
         {m.profileForm.notFormed}
       </Label>
@@ -100,7 +108,9 @@ function DetailChecks({ legend }: { legend: boolean }) {
         (choices.entityType !== undefined && S_ELECTION_TYPES.includes(choices.entityType))),
   );
   const askFormed = !fixed.has("isFormed");
-  if (shown.length === 0 && !askFormed) return null;
+  if (shown.length === 0 && !askFormed) {
+    return null;
+  }
   return (
     <YStack render="fieldset" margin={0} padding={0} borderWidth={0} minWidth={0}>
       <Text
@@ -128,7 +138,9 @@ function DetailChecks({ legend }: { legend: boolean }) {
             field={field}
             label={m.profile.detailLabels[field]}
             answer={choices[field]}
-            onAnswer={(answer) => set({ [field]: answer })}
+            onAnswer={(answer) => {
+              set({ [field]: answer });
+            }}
           />
         ))}
         {askFormed && <NotFormedBox id={`${prefix}-isNew`} />}

@@ -16,7 +16,9 @@ export const hasProfileField = (field: string): boolean => rowOf(field) !== null
  */
 export function focusProfileField(field: string): boolean {
   const row = rowOf(field);
-  if (!row) return false;
+  if (!row) {
+    return false;
+  }
   // A closed section hides its content; its header is the button that controls it.
   const region = row.closest<HTMLElement>('[role="region"]');
   if (region && region.style.visibility === "hidden") {

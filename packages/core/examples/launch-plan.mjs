@@ -20,5 +20,7 @@ console.log(
 );
 for (const phase of plan.phases) {
   console.log(`${phase.title} (${phase.start}${phase.end ? ` -> ${phase.end}` : ""})`);
-  for (const step of phase.steps) console.log(`  ${step.order}. ${step.item.title}`);
+  for (const step of phase.steps) {
+    console.log(`  ${step.order}. ${step.item.title}`);
+  }
 }

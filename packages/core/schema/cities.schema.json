@@ -56,6 +56,34 @@
           "type": "string",
           "minLength": 2
         }
+      },
+      "notRequired": {
+        "type": "array",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": {
+          "enum": [
+            "business_license",
+            "building_permit",
+            "encroachment_permit",
+            "home_occupation",
+            "certificate_of_occupancy",
+            "property_tax_return",
+            "lodging_tax",
+            "hazardous_materials",
+            "air_permit",
+            "fire_permit",
+            "food_permit",
+            "weights_measures",
+            "zoning",
+            "sign_permit",
+            "grading_permit",
+            "demolition_permit",
+            "trade_permit",
+            "other"
+          ]
+        },
+        "description": "Obligation types an official source says the place does not require."
       }
     },
     "allOf": [

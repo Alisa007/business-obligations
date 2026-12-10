@@ -13,7 +13,9 @@ export function InfoTip({ label, children }: { label: string; children: string }
     <Popover
       open={open}
       onOpenChange={(next) => {
-        if (next || !hovered.current) setOpen(next);
+        if (next || !hovered.current) {
+          setOpen(next);
+        }
       }}
       placement="top-start"
       allowFlip

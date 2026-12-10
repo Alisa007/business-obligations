@@ -10,7 +10,9 @@ describe("data/verified-items.json", () => {
       expect(id, id).toMatch(/^(fed|state|local)\.[a-z0-9-]+(:[A-Z]{2})?(#\d+)?$/);
       expect(v.checkedOn, id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(v.sources.length, id).toBeGreaterThan(0);
-      for (const url of v.sources) expect(url, id).toMatch(/^https:\/\/[^\s]+$/);
+      for (const url of v.sources) {
+        expect(url, id).toMatch(/^https:\/\/[^\s]+$/);
+      }
     }
   });
 
@@ -22,6 +24,8 @@ describe("data/verified-items.json", () => {
       city: "Dover",
       county: "Kent",
     }).items.find((i) => i.id in verified);
-    if (item) expect(item.provenance?.confidence).toBe("checked");
+    if (item) {
+      expect(item.provenance?.confidence).toBe("checked");
+    }
   });
 });

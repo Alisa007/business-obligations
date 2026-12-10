@@ -13,9 +13,13 @@ function firstOccurrence(
 ): string | undefined {
   const startYear = Number(asOf.slice(0, 4));
   for (let y = startYear; y <= startYear + 3; y++) {
-    if (!ok(y)) continue;
+    if (!ok(y)) {
+      continue;
+    }
     const d = iso(y, month, Math.min(day, lastDay(y, month)));
-    if (d >= asOf) return d;
+    if (d >= asOf) {
+      return d;
+    }
   }
   return undefined;
 }
@@ -25,7 +29,9 @@ function quarterDate(
   due: Extract<Due, { type: "multi" }>,
   formationDate: string | undefined,
 ): { month: number; day: number } | undefined {
-  if (!formationDate) return undefined;
+  if (!formationDate) {
+    return undefined;
+  }
   const month = Math.ceil(Number(formationDate.slice(5, 7)) / 3) * 3;
   return due.dates.find((d) => d.month === month);
 }
@@ -48,10 +54,14 @@ export function nextDueDate(due: Due, ctx: DueContext): string | undefined {
   switch (due.type) {
     case "fixed": {
       let ok = (_y: number) => true;
-      if (due.parity) ok = (y) => (due.parity === "odd" ? y % 2 === 1 : y % 2 === 0);
-      else if (ctx.intervalYears && ctx.intervalYears > 2) return undefined;
-      else if (ctx.biennial) {
-        if (!due.cycleFrom || !ctx.formationDate) return undefined;
+      if (due.parity) {
+        ok = (y) => (due.parity === "odd" ? y % 2 === 1 : y % 2 === 0);
+      } else if (ctx.intervalYears && ctx.intervalYears > 2) {
+        return undefined;
+      } else if (ctx.biennial) {
+        if (!due.cycleFrom || !ctx.formationDate) {
+          return undefined;
+        }
         const base =
           Number(ctx.formationDate.slice(0, 4)) + (due.cycleFrom === "year_after_formation" ? 1 : 0);
         ok = (y) => y >= base && (y - base) % 2 === 0;
@@ -63,12 +73,16 @@ export function nextDueDate(due: Due, ctx: DueContext): string | undefined {
     case "multi": {
       if (due.quarterOf) {
         const d = quarterDate(due, ctx.formationDate);
-        if (!d) return undefined;
+        if (!d) {
+          return undefined;
+        }
         // Annual reports are first due in the year after formation.
         const fy = Number(ctx.formationDate!.slice(0, 4));
         for (let y = fy + 1; y <= Number(ctx.asOf.slice(0, 4)) + 2; y++) {
           const out = iso(y, d.month, Math.min(d.day, lastDay(y, d.month)));
-          if (out >= ctx.asOf) return out;
+          if (out >= ctx.asOf) {
+            return out;
+          }
         }
         return undefined;
       }
@@ -86,7 +100,9 @@ export function nextDueDate(due: Due, ctx: DueContext): string | undefined {
         .sort()[0];
     }
     case "anniversary": {
-      if (!ctx.formationDate) return undefined;
+      if (!ctx.formationDate) {
+        return undefined;
+      }
       const fm = Number(ctx.formationDate.slice(5, 7));
       const fd = Number(ctx.formationDate.slice(8, 10));
       const fy = Number(ctx.formationDate.slice(0, 4));
@@ -99,7 +115,9 @@ export function nextDueDate(due: Due, ctx: DueContext): string | undefined {
       const startYear = Number(ctx.asOf.slice(0, 4));
       for (let y = fy + step; y <= startYear + step + 2; y += step) {
         const d = iso(y, fm, Math.min(day(y), lastDay(y, fm)));
-        if (d >= ctx.asOf) return d;
+        if (d >= ctx.asOf) {
+          return d;
+        }
       }
       return undefined;
     }
@@ -118,7 +136,9 @@ const addDays = (date: string, days: number) => {
  * business's own anniversaries start the year after the reference date, like the formation anniversary.
  */
 function relativeDates(due: RelativeDue, ctx: Partial<DueContext>, from: number, to: number): string[] {
-  if (due.from === "announced" || due.from === "assigned") return [];
+  if (due.from === "announced" || due.from === "assigned") {
+    return [];
+  }
   const monthsAfter = due.monthsAfter ?? 0;
   const out: string[] = [];
   const emit = (year: number, month: number, dayOfReference: number) => {
@@ -130,18 +150,26 @@ function relativeDates(due: RelativeDue, ctx: Partial<DueContext>, from: number,
     out.push(due.daysAfter ? addDays(date, due.daysAfter) : date);
   };
   if (due.from === "fiscal_year_start" || due.from === "fiscal_year_end") {
-    if (ctx.biennial || (ctx.intervalYears ?? 0) > 2) return [];
+    if (ctx.biennial || (ctx.intervalYears ?? 0) > 2) {
+      return [];
+    }
     const end = ctx.fiscalYearEndMonth ?? 12;
     const month = due.from === "fiscal_year_end" ? end : (end % 12) + 1;
-    for (let y = from - 2; y <= to; y++) emit(y, month, 1);
+    for (let y = from - 2; y <= to; y++) {
+      emit(y, month, 1);
+    }
     return out;
   }
   const reference = due.from === "formation" ? ctx.formationDate : ctx.licenseIssuedOn;
-  if (!reference) return [];
+  if (!reference) {
+    return [];
+  }
   const step = (ctx.intervalYears ?? 0) > 2 ? ctx.intervalYears! : ctx.biennial ? 2 : 1;
   const month = Number(reference.slice(5, 7));
   const dayOfReference = Number(reference.slice(8, 10));
-  for (let y = Number(reference.slice(0, 4)) + step; y <= to; y += step) emit(y, month, dayOfReference);
+  for (let y = Number(reference.slice(0, 4)) + step; y <= to; y += step) {
+    emit(y, month, dayOfReference);
+  }
   return out;
 }
 
@@ -159,22 +187,31 @@ export function occurrencesBetween(
   const y0 = Number(from.slice(0, 4));
   const y1 = Number(to.slice(0, 4));
   const push = (d: string) => {
-    if (d >= from && d <= to) out.push(d);
+    if (d >= from && d <= to) {
+      out.push(d);
+    }
   };
   const long = ctx.intervalYears !== undefined && ctx.intervalYears > 2;
   switch (due.type) {
     case "fixed": {
       let ok = (_y: number) => true;
-      if (due.parity) ok = (y) => (due.parity === "odd" ? y % 2 === 1 : y % 2 === 0);
-      else if (long) return [];
-      else if (ctx.biennial) {
-        if (!due.cycleFrom || !ctx.formationDate) return [];
+      if (due.parity) {
+        ok = (y) => (due.parity === "odd" ? y % 2 === 1 : y % 2 === 0);
+      } else if (long) {
+        return [];
+      } else if (ctx.biennial) {
+        if (!due.cycleFrom || !ctx.formationDate) {
+          return [];
+        }
         const base =
           Number(ctx.formationDate.slice(0, 4)) + (due.cycleFrom === "year_after_formation" ? 1 : 0);
         ok = (y) => y >= base && (y - base) % 2 === 0;
       }
-      for (let y = y0; y <= y1; y++)
-        if (ok(y)) push(iso(y, due.month, Math.min(due.day, lastDay(y, due.month))));
+      for (let y = y0; y <= y1; y++) {
+        if (ok(y)) {
+          push(iso(y, due.month, Math.min(due.day, lastDay(y, due.month))));
+        }
+      }
       break;
     }
     case "date":
@@ -183,26 +220,38 @@ export function occurrencesBetween(
     case "multi":
       if (due.quarterOf) {
         const d = quarterDate(due, ctx.formationDate);
-        if (!d) return [];
-        for (let y = Number(ctx.formationDate!.slice(0, 4)) + 1; y <= y1; y++)
+        if (!d) {
+          return [];
+        }
+        for (let y = Number(ctx.formationDate!.slice(0, 4)) + 1; y <= y1; y++) {
           push(iso(y, d.month, Math.min(d.day, lastDay(y, d.month))));
+        }
         break;
       }
-      for (let y = y0; y <= y1; y++)
-        for (const d of due.dates) push(iso(y, d.month, Math.min(d.day, lastDay(y, d.month))));
+      for (let y = y0; y <= y1; y++) {
+        for (const d of due.dates) {
+          push(iso(y, d.month, Math.min(d.day, lastDay(y, d.month))));
+        }
+      }
       break;
     case "relative":
-      for (const date of relativeDates(due, ctx, y0, y1)) push(date);
+      for (const date of relativeDates(due, ctx, y0, y1)) {
+        push(date);
+      }
       break;
     case "anniversary": {
-      if (!ctx.formationDate) return [];
+      if (!ctx.formationDate) {
+        return [];
+      }
       const fm = Number(ctx.formationDate.slice(5, 7));
       const fd = Number(ctx.formationDate.slice(8, 10));
       const fy = Number(ctx.formationDate.slice(0, 4));
       const day = (y: number) =>
         due.point === "start_of_month" ? 1 : due.point === "end_of_month" ? lastDay(y, fm) : fd;
       const step = long ? ctx.intervalYears! : ctx.biennial ? 2 : 1;
-      for (let y = fy + step; y <= y1; y += step) push(iso(y, fm, Math.min(day(y), lastDay(y, fm))));
+      for (let y = fy + step; y <= y1; y += step) {
+        push(iso(y, fm, Math.min(day(y), lastDay(y, fm))));
+      }
       break;
     }
   }

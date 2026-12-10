@@ -185,7 +185,9 @@ describe("result summary", () => {
     expect(s.total).toBe(data.result.items.length);
     expect(s.verified).toBeGreaterThan(0);
     expect(s.verified).toBeLessThanOrEqual(s.total);
-    if (s.next) expect(s.next.nextDue >= data.result.asOf).toBe(true);
+    if (s.next) {
+      expect(s.next.nextDue >= data.result.asOf).toBe(true);
+    }
   });
 
   it("treats a checked item past its review date as unverified", () => {

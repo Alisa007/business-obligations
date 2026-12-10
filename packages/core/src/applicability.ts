@@ -44,33 +44,43 @@ const INTEGER_FIELDS = new Set([
 
 /** Returns a data-authoring error when a condition cannot be evaluated from a profile field. */
 export function validateApplicability(c: Applicability): string | undefined {
-  if (!PROFILE_FIELDS.includes(c.field)) return `unknown profile field "${c.field}"`;
-  if (UNSUPPORTED_FIELDS.has(c.field)) return `field "${c.field}" cannot be used in a condition`;
+  if (!PROFILE_FIELDS.includes(c.field)) {
+    return `unknown profile field "${c.field}"`;
+  }
+  if (UNSUPPORTED_FIELDS.has(c.field)) {
+    return `field "${c.field}" cannot be used in a condition`;
+  }
   if (c.op === "in") {
-    if (!Array.isArray(c.value) || c.value.length === 0 || c.value.some((v) => typeof v !== "string"))
+    if (!Array.isArray(c.value) || c.value.length === 0 || c.value.some((v) => typeof v !== "string")) {
       return `"in" requires a non-empty string array`;
+    }
   } else if (Array.isArray(c.value)) {
     return `operator "${c.op}" requires a scalar value`;
   }
   if (NUMBER_FIELDS.has(c.field)) {
-    if (!SCALAR_COMPARISONS.has(c.op) || typeof c.value !== "number")
+    if (!SCALAR_COMPARISONS.has(c.op) || typeof c.value !== "number") {
       return `field "${c.field}" requires a scalar numeric comparison`;
-    if (INTEGER_FIELDS.has(c.field) && !Number.isInteger(c.value))
+    }
+    if (INTEGER_FIELDS.has(c.field) && !Number.isInteger(c.value)) {
       return `field "${c.field}" requires an integer value`;
+    }
   } else if (BOOLEAN_FIELDS.has(c.field)) {
-    if (!["==", "!="].includes(c.op) || typeof c.value !== "boolean")
+    if (!["==", "!="].includes(c.op) || typeof c.value !== "boolean") {
       return `field "${c.field}" only supports ==/!= with a boolean value`;
+    }
   } else if (ARRAY_FIELDS.has(c.field)) {
-    if (c.op !== "in" && typeof c.value !== "string")
+    if (c.op !== "in" && typeof c.value !== "string") {
       return `field "${c.field}" requires a string or string array`;
+    }
   } else if (c.op !== "in" && typeof c.value !== "string") {
     return `field "${c.field}" requires a string value`;
   }
   const enumValues = PROFILE_ENUMS[c.field];
   if (enumValues) {
     const values = Array.isArray(c.value) ? c.value : [c.value];
-    if (values.some((v) => typeof v !== "string" || !enumValues.includes(v)))
+    if (values.some((v) => typeof v !== "string" || !enumValues.includes(v))) {
       return `condition value is not valid for enum field "${c.field}"`;
+    }
   }
   return undefined;
 }
@@ -78,7 +88,9 @@ export function validateApplicability(c: Applicability): string | undefined {
 /** True when a profile field satisfies one condition. A list-valued field (such as `activities`) matches when any of its entries does. */
 export function holds(c: Applicability, p: ResolvedProfile): boolean {
   const actual = (p as unknown as Record<string, unknown>)[c.field];
-  if (actual === undefined || actual === null) return c.op === "!=";
+  if (actual === undefined || actual === null) {
+    return c.op === "!=";
+  }
   const values = Array.isArray(actual) ? actual : [actual];
   switch (c.op) {
     case "==":

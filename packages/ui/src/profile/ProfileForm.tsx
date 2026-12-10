@@ -64,14 +64,17 @@ function Section({
   children: ReactNode;
 }) {
   const compact = useContext(CompactContext);
-  if (!show) return null;
-  if (!compact)
+  if (!show) {
+    return null;
+  }
+  if (!compact) {
     return (
       <>
         <SectionLabel>{title}</SectionLabel>
         {children}
       </>
     );
+  }
   return (
     <Full>
       <Collapse
@@ -189,9 +192,14 @@ function ProfileFormBody({
   useEffect(() => {
     const previous = before.current;
     before.current = choices;
-    if (!previous || !onFieldUsed) return;
-    for (const key of Object.keys(choices) as (keyof ProfileChoices)[])
-      if (!Object.is(previous[key], choices[key])) onFieldUsed(key);
+    if (!previous || !onFieldUsed) {
+      return;
+    }
+    for (const key of Object.keys(choices) as (keyof ProfileChoices)[]) {
+      if (!Object.is(previous[key], choices[key])) {
+        onFieldUsed(key);
+      }
+    }
   }, [choices, onFieldUsed]);
 
   const shows = (...keys: (keyof ProfileChoices)[]) => keys.some((key) => !fixed.has(key));
@@ -259,7 +267,9 @@ function ProfileFormBody({
                 value={choices.fiscalYearEndMonth === undefined ? "" : String(choices.fiscalYearEndMonth)}
                 blank={f.calendarYear}
                 options={Array.from({ length: 11 }, (_, month) => [String(month + 1), monthName(month)])}
-                onChange={(value) => set({ fiscalYearEndMonth: value ? Number(value) : undefined })}
+                onChange={(value) => {
+                  set({ fiscalYearEndMonth: value ? Number(value) : undefined });
+                }}
               />
             </div>
           )}
@@ -272,11 +282,11 @@ function ProfileFormBody({
                 value={choices.llcTaxClassification ?? ""}
                 blank={f.notSure}
                 options={LLC_TAX_CLASSIFICATIONS.map((kind) => [kind, f.llcTaxClassifications[kind]])}
-                onChange={(value) =>
+                onChange={(value) => {
                   set({
                     llcTaxClassification: (value || undefined) as ProfileChoices["llcTaxClassification"],
-                  })
-                }
+                  });
+                }}
               />
             </div>
           )}
@@ -305,7 +315,9 @@ function ProfileFormBody({
                 label={f.formationDate}
                 hint={f.hints.formationDate}
                 value={choices.formationDate}
-                onChange={(value) => set({ formationDate: value })}
+                onChange={(value) => {
+                  set({ formationDate: value });
+                }}
                 max={asOf}
               />
             </div>
@@ -317,7 +329,9 @@ function ProfileFormBody({
                 label={f.startToday}
                 hint={f.hints.startToday}
                 value={asOf}
-                onChange={(value) => set({ asOf: value === now ? "" : value })}
+                onChange={(value) => {
+                  set({ asOf: value === now ? "" : value });
+                }}
               />
             </div>
           )}
@@ -328,7 +342,9 @@ function ProfileFormBody({
                 label={f.targetOpening}
                 hint={f.hints.targetOpening}
                 value={choices.openingDate}
-                onChange={(value) => set({ openingDate: value })}
+                onChange={(value) => {
+                  set({ openingDate: value });
+                }}
                 min={asOf}
                 clearable
               />
@@ -367,9 +383,9 @@ function ProfileFormBody({
                   value={choices.profession ?? ""}
                   blank={f.professionPlaceholder}
                   options={PROFESSIONS.map((profession) => [profession, f.professions[profession]])}
-                  onChange={(value) =>
-                    set({ profession: (value || undefined) as ProfileChoices["profession"] })
-                  }
+                  onChange={(value) => {
+                    set({ profession: (value || undefined) as ProfileChoices["profession"] });
+                  }}
                 />
               </div>
             )}
@@ -435,7 +451,13 @@ export function ProfileForm({ locale, messages, values, today, compact, onFieldU
   return (
     <WithLocale locale={locale} messages={messages}>
       {/* Nothing is submitted, but Enter in a field must not reload the page. */}
-      <form className="bo-form" data-ready={ready} onSubmit={(event) => event.preventDefault()}>
+      <form
+        className="bo-form"
+        data-ready={ready}
+        onSubmit={(event) => {
+          event.preventDefault();
+        }}
+      >
         <style>{FORM_CSS}</style>
         {/* Without JavaScript the form is not going to become ready; show it as it is. */}
         <noscript>

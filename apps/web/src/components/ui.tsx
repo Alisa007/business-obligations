@@ -24,7 +24,7 @@ export function ListRow({ children, ...rest }: ComponentProps<typeof XStack>) {
 }
 
 /** Label/value pairs; each pair wraps to a stacked layout when there is no room beside the label. */
-export function DefinitionList({ items }: { items: Array<[string, ReactNode]> }) {
+export function DefinitionList({ items }: { items: [string, ReactNode][] }) {
   return (
     <YStack gap="2">
       {items.map(([label, value]) => (

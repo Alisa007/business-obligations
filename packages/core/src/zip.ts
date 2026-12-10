@@ -1,5 +1,5 @@
 /** [first ZIP3, last ZIP3, state] — USPS 3-digit prefix ranges. Later entries override earlier ones. */
-const RANGES: Array<[number, number, string]> = [
+const RANGES: [number, number, string][] = [
   [5, 5, "NY"],
   [10, 27, "MA"],
   [28, 29, "RI"],
@@ -63,9 +63,15 @@ const RANGES: Array<[number, number, string]> = [
  * state borders, so callers should pass `state` explicitly when known.
  */
 export function stateFromZip(zip: string): string | undefined {
-  if (!/^\d{5}(-\d{4})?$/.test(zip)) return undefined;
+  if (!/^\d{5}(-\d{4})?$/.test(zip)) {
+    return undefined;
+  }
   const z3 = Number(zip.slice(0, 3));
   let found: string | undefined;
-  for (const [lo, hi, st] of RANGES) if (z3 >= lo && z3 <= hi) found = st;
+  for (const [lo, hi, st] of RANGES) {
+    if (z3 >= lo && z3 <= hi) {
+      found = st;
+    }
+  }
   return found;
 }

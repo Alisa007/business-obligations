@@ -14,7 +14,7 @@ export function ChoiceField({
   id: string;
   label: string;
   value: string;
-  options: Array<[string, string]>;
+  options: [string, string][];
   /** Text shown while nothing is chosen. */
   blank: string;
   onChange: (value: string) => void;
@@ -31,7 +31,9 @@ export function ChoiceField({
         placeholder={blank}
         clearLabel={m.profile.clear}
         onChange={onChange}
-        onClear={() => onChange("")}
+        onClear={() => {
+          onChange("");
+        }}
       />
     </Labeled>
   );

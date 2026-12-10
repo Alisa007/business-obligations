@@ -60,15 +60,15 @@ describe("the employer mandates rule", () => {
       .map((i) => i.title);
 
   it("applies headcount thresholds in the state", () => {
-    expect(titles(base("CA", 3)).some((t) => /CalSavers/.test(t))).toBe(true);
-    expect(titles(base("CA", 3)).some((t) => /harassment/.test(t))).toBe(false);
-    expect(titles(base("CA", 5)).some((t) => /harassment/.test(t))).toBe(true);
+    expect(titles(base("CA", 3)).some((t) => t.includes("CalSavers"))).toBe(true);
+    expect(titles(base("CA", 3)).some((t) => t.includes("harassment"))).toBe(false);
+    expect(titles(base("CA", 5)).some((t) => t.includes("harassment"))).toBe(true);
   });
 
   it("requires E-Verify in Florida only from 25 employees", () => {
-    expect(titles(base("FL", 10)).some((t) => /E-Verify/.test(t))).toBe(false);
-    expect(titles(base("FL", 25)).some((t) => /E-Verify/.test(t))).toBe(true);
-    expect(titles(base("AZ", 1)).some((t) => /E-Verify/.test(t))).toBe(true);
+    expect(titles(base("FL", 10)).some((t) => t.includes("E-Verify"))).toBe(false);
+    expect(titles(base("FL", 25)).some((t) => t.includes("E-Verify"))).toBe(true);
+    expect(titles(base("AZ", 1)).some((t) => t.includes("E-Verify"))).toBe(true);
   });
 
   it("adds nothing without employees or in states with no mandate", () => {

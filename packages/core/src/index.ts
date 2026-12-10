@@ -58,3 +58,5 @@ export { planLaunch } from "./launch";
 export type { LaunchPlan, LaunchPhase, LaunchStep, LaunchOptions, LaunchPhaseId } from "./launch";
 export { validateProfile, PROFILE_FIELDS, PROFILE_ENUMS } from "./validate";
 export type { ProfileIssue } from "./validate";
+export { localCoverage, type CoverageStatus } from "./local-coverage";
+export { OBLIGATION_TYPES, VERIFICATION_LEVELS } from "./enums";

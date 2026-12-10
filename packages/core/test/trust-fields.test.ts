@@ -12,15 +12,15 @@ describe("provenance review dates", () => {
     )!;
 
   it("sets reviewBy a year after checkedOn and flags staleness against asOf", () => {
-    const fresh = find("2026-10-14").provenance!;
+    const fresh = find("2026-10-14").provenance;
     expect(fresh.reviewBy! > fresh.checkedOn!).toBe(true);
     expect(fresh.stale).toBe(false);
-    const old = find("2030-01-01").provenance!;
+    const old = find("2030-01-01").provenance;
     expect(old.stale).toBe(true);
   });
 
   it("describes each source with kind, retrieval date and an archive link", () => {
-    const p = find("2026-10-14").provenance!;
+    const p = find("2026-10-14").provenance;
     expect(p.sourceDetails).toHaveLength(p.sources.length);
     for (const s of p.sourceDetails!) {
       expect(s.archiveUrl).toBe(`https://web.archive.org/web/${s.url}`);
@@ -122,10 +122,10 @@ describe("compiledOn and review dates for every item", () => {
       }),
     };
     const compiled = evaluate(austin, { rules: [compiledRule] }).items[0]!;
-    expect(compiled.provenance!.checkedOn).toBeUndefined();
-    expect(compiled.provenance!.stale).toBe(false);
+    expect(compiled.provenance.checkedOn).toBeUndefined();
+    expect(compiled.provenance.stale).toBe(false);
     const later = evaluate(austin, { asOf: "2028-01-01", rules: [compiledRule] }).items[0]!;
-    expect(later.provenance!.stale).toBe(true);
+    expect(later.provenance.stale).toBe(true);
   });
 
   it("gives every state industry item an official link and checked provenance", () => {
@@ -139,7 +139,7 @@ describe("compiledOn and review dates for every item", () => {
       { industry: "cannabis", cannabisActivity: "retail" },
       { industry: "transportation", commercialVehicles: { interstate: true, grossWeightLbs: 10001 } },
     ] as const;
-    for (const state of Object.keys(STATES))
+    for (const state of Object.keys(STATES)) {
       for (const profile of profiles) {
         const items = evaluate({
           entityType: "llc",
@@ -154,6 +154,7 @@ describe("compiledOn and review dates for every item", () => {
           expect(item.provenance?.confidence, `${state} ${item.id}`).toBe("checked");
         }
       }
+    }
   });
 
   it("lets seeded city items inherit the seed's checked date", () => {

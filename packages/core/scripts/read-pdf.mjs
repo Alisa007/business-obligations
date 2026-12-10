@@ -28,10 +28,14 @@ export function isPrivateAddress(ip) {
   if (net.isIPv6(ip)) {
     const v = ip.toLowerCase();
     const mapped = v.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
-    if (mapped) return isPrivateAddress(mapped[1]);
+    if (mapped) {
+      return isPrivateAddress(mapped[1]);
+    }
     return v === "::" || v === "::1" || v.startsWith("fc") || v.startsWith("fd") || /^fe[89ab]/.test(v);
   }
-  if (!net.isIPv4(ip)) return true;
+  if (!net.isIPv4(ip)) {
+    return true;
+  }
   const [a, b] = ip.split(".").map(Number);
   return (
     a === 0 ||
@@ -53,12 +57,17 @@ export async function assertPublicHttps(url, lookup = dnsLookup) {
   } catch {
     throw new Error(`Not a URL: ${url}`);
   }
-  if (u.protocol !== "https:") throw new Error("Only https URLs are allowed");
-  if (u.username || u.password) throw new Error("URLs with credentials are not allowed");
+  if (u.protocol !== "https:") {
+    throw new Error("Only https URLs are allowed");
+  }
+  if (u.username || u.password) {
+    throw new Error("URLs with credentials are not allowed");
+  }
   const host = u.hostname.replace(/^\[|\]$/g, "");
   const addresses = net.isIP(host) ? [host] : (await lookup(host, { all: true })).map((a) => a.address);
-  if (!addresses.length || addresses.some(isPrivateAddress))
+  if (!addresses.length || addresses.some(isPrivateAddress)) {
     throw new Error(`Refusing non-public host ${host}`);
+  }
   return u;
 }
 
@@ -68,13 +77,18 @@ export function findContext(text, term, context = 3) {
   const needle = term.toLowerCase();
   const keep = new Set();
   lines.forEach((line, i) => {
-    if (line.toLowerCase().includes(needle))
-      for (let j = Math.max(0, i - context); j <= Math.min(lines.length - 1, i + context); j++) keep.add(j);
+    if (line.toLowerCase().includes(needle)) {
+      for (let j = Math.max(0, i - context); j <= Math.min(lines.length - 1, i + context); j++) {
+        keep.add(j);
+      }
+    }
   });
   const out = [];
   let prev = -2;
   for (const i of [...keep].sort((a, b) => a - b)) {
-    if (i !== prev + 1 && out.length) out.push("--");
+    if (i !== prev + 1 && out.length) {
+      out.push("--");
+    }
     out.push(lines[i]);
     prev = i;
   }
@@ -95,18 +109,26 @@ async function download(url) {
       current = await assertPublicHttps(new URL(res.headers.get("location"), current).href);
       continue;
     }
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${current.href}`);
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} for ${current.href}`);
+    }
     const length = Number(res.headers.get("content-length") ?? 0);
-    if (length > MAX_BYTES) throw new Error(`File is too large (${length} bytes)`);
+    if (length > MAX_BYTES) {
+      throw new Error(`File is too large (${length} bytes)`);
+    }
     const chunks = [];
     let size = 0;
     for await (const chunk of res.body) {
       size += chunk.length;
-      if (size > MAX_BYTES) throw new Error("File is too large");
+      if (size > MAX_BYTES) {
+        throw new Error("File is too large");
+      }
       chunks.push(chunk);
     }
     const buffer = Buffer.concat(chunks);
-    if (buffer.subarray(0, 1024).indexOf("%PDF") === -1) throw new Error("Not a PDF (no %PDF signature)");
+    if (buffer.subarray(0, 1024).indexOf("%PDF") === -1) {
+      throw new Error("Not a PDF (no %PDF signature)");
+    }
     return buffer;
   }
   throw new Error("Too many redirects");
@@ -121,7 +143,9 @@ export async function pdfText(url, pages) {
     const args = ["-layout"];
     if (pages) {
       const m = pages.match(/^(\d+)(?:-(\d+))?$/);
-      if (!m) throw new Error("--pages must look like 3 or 3-7");
+      if (!m) {
+        throw new Error("--pages must look like 3 or 3-7");
+      }
       args.push("-f", m[1], "-l", m[2] ?? m[1]);
     }
     const { stdout } = await run("pdftotext", [...args, file, "-"], {
@@ -151,8 +175,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     } else {
       console.log(`[${pageCount} pages, ${text.length} characters]`);
       console.log(text.slice(0, MAX_CHARS));
-      if (text.length > MAX_CHARS)
+      if (text.length > MAX_CHARS) {
         console.log(`\n[truncated: use --find "term" or --pages N-M for the rest]`);
+      }
     }
   } catch (e) {
     console.error(`read-pdf failed: ${e.message}`);

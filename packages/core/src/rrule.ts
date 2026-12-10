@@ -89,7 +89,9 @@ function parts(rrule: string): Map<string, string> {
   const out = new Map<string, string>();
   for (const part of rrule.split(";")) {
     const [k, v] = part.split("=");
-    if (!k || v === undefined || out.has(k)) throw new Error(`Invalid recurrence rule "${rrule}"`);
+    if (!k || v === undefined || out.has(k)) {
+      throw new Error(`Invalid recurrence rule "${rrule}"`);
+    }
     out.set(k, v);
   }
   return out;
@@ -97,39 +99,52 @@ function parts(rrule: string): Map<string, string> {
 
 const int = (rrule: string, v: string | undefined, min: number, max: number): number => {
   const n = Number(v);
-  if (v === undefined || !/^-?\d+$/.test(v) || n < min || n > max)
+  if (v === undefined || !/^-?\d+$/.test(v) || n < min || n > max) {
     throw new Error(`Invalid recurrence rule "${rrule}"`);
+  }
   return n;
 };
 
 /** Reads a schedule from a recurrence rule; throws on a rule outside the supported subset. */
 export function parseRRule(rrule: string, anchor?: ScheduleAnchor): Schedule {
   const p = parts(rrule);
-  for (const k of p.keys())
-    if (!["FREQ", "INTERVAL", "BYMONTH", "BYMONTHDAY", "X-MONTHS", "X-DAYS"].includes(k))
+  for (const k of p.keys()) {
+    if (!["FREQ", "INTERVAL", "BYMONTH", "BYMONTHDAY", "X-MONTHS", "X-DAYS"].includes(k)) {
       throw new Error(`Unsupported part ${k} in recurrence rule "${rrule}"`);
+    }
+  }
   const bad = () => new Error(`Invalid recurrence rule "${rrule}"`);
   const freq = p.get("FREQ");
-  if (freq === "MONTHLY")
+  if (freq === "MONTHLY") {
     throw new Error(
       `Recurrence rule "${rrule}": a monthly or quarterly deadline gives its day, as FREQ=YEARLY with all twelve or four months in BYMONTH`,
     );
-  if (freq !== "YEARLY") throw new Error(`Recurrence rule "${rrule}" must have FREQ=YEARLY`);
+  }
+  if (freq !== "YEARLY") {
+    throw new Error(`Recurrence rule "${rrule}" must have FREQ=YEARLY`);
+  }
   const interval = p.has("INTERVAL") ? int(rrule, p.get("INTERVAL"), 1, 5) : 1;
   const frequency = INTERVAL_FREQUENCY[interval];
   const offsets = p.has("X-MONTHS") || p.has("X-DAYS");
   if (!p.has("BYMONTH")) {
-    if (!frequency) throw bad();
+    if (!frequency) {
+      throw bad();
+    }
     const day = p.has("BYMONTHDAY") ? int(rrule, p.get("BYMONTHDAY"), -1, 31) : undefined;
-    if (day === 0) throw bad();
+    if (day === 0) {
+      throw bad();
+    }
     const reference = anchor !== undefined && (REFERENCES.includes(anchor) || anchor === "formation");
-    if (anchor !== undefined && !reference)
+    if (anchor !== undefined && !reference) {
       throw new Error(`Invalid anchor "${anchor}" for recurrence rule "${rrule}"`);
+    }
     if (reference && !(anchor === "formation" && day === undefined && !offsets)) {
       // Counted from a reference date: the anniversary itself, or a day of a month counted from it.
       const from = anchor as RelativeDue["from"];
       if (from === "announced" || from === "assigned") {
-        if (day !== undefined || offsets) throw bad();
+        if (day !== undefined || offsets) {
+          throw bad();
+        }
         return { due: { type: "relative", from }, frequency };
       }
       const monthsAfter = p.has("X-MONTHS") ? int(rrule, p.get("X-MONTHS"), 1, 11) : undefined;
@@ -138,16 +153,20 @@ export function parseRRule(rrule: string, anchor?: ScheduleAnchor): Schedule {
       if (
         (from === "fiscal_year_start" || from === "fiscal_year_end" || monthsAfter !== undefined) &&
         day === undefined
-      )
+      ) {
         throw bad();
+      }
       if (
         from === "fiscal_year_end" &&
         monthsAfter === undefined &&
         daysAfter === undefined &&
         day === undefined
-      )
+      ) {
         throw bad();
-      if (interval > 1 && (from === "fiscal_year_start" || from === "fiscal_year_end")) throw bad();
+      }
+      if (interval > 1 && (from === "fiscal_year_start" || from === "fiscal_year_end")) {
+        throw bad();
+      }
       return {
         due: {
           type: "relative",
@@ -160,13 +179,21 @@ export function parseRRule(rrule: string, anchor?: ScheduleAnchor): Schedule {
       };
     }
     // The formation anniversary itself (anchor "formation"), or the first or last day of its month.
-    if (offsets) throw bad();
-    if (day !== undefined && day !== 1 && day !== -1) throw bad();
-    if (day === undefined && !anchor) throw bad();
+    if (offsets) {
+      throw bad();
+    }
+    if (day !== undefined && day !== 1 && day !== -1) {
+      throw bad();
+    }
+    if (day === undefined && !anchor) {
+      throw bad();
+    }
     const point = day === 1 ? "start_of_month" : day === -1 ? "end_of_month" : "date";
     return { due: { type: "anniversary", point }, frequency };
   }
-  if (offsets) throw bad();
+  if (offsets) {
+    throw bad();
+  }
   const months = p
     .get("BYMONTH")!
     .split(",")
@@ -174,17 +201,25 @@ export function parseRRule(rrule: string, anchor?: ScheduleAnchor): Schedule {
   if (!p.has("BYMONTHDAY")) {
     // The months of a cycle whose day the agency sets: monthly or quarterly returns on a due date it assigns.
     const from = anchor === "assigned" ? "assigned" : anchor === "announced" ? "announced" : undefined;
-    if (!from) throw bad();
+    if (!from) {
+      throw bad();
+    }
     const cycle = ({ 2: "semiannual", 4: "quarterly", 12: "monthly" } as Record<number, ScheduleFrequency>)[
       months.length
     ];
-    if (!cycle || interval !== 1 || new Set(months).size !== months.length) throw bad();
+    if (!cycle || interval !== 1 || new Set(months).size !== months.length) {
+      throw bad();
+    }
     return { due: { type: "relative", from }, frequency: cycle };
   }
   const rawDay = int(rrule, p.get("BYMONTHDAY"), -1, 31);
-  if (rawDay === 0) throw bad();
+  if (rawDay === 0) {
+    throw bad();
+  }
   if (months.length > 1) {
-    if (interval !== 1 || new Set(months).size !== months.length) throw bad();
+    if (interval !== 1 || new Set(months).size !== months.length) {
+      throw bad();
+    }
     const sorted = [...months].sort((a, b) => a - b);
     const cycle =
       sorted.length === 2
@@ -194,28 +229,38 @@ export function parseRRule(rrule: string, anchor?: ScheduleAnchor): Schedule {
           : sorted.length === 12
             ? "monthly"
             : undefined;
-    if (!cycle) throw bad();
+    if (!cycle) {
+      throw bad();
+    }
     const dates = sorted.map((month) => ({
       month,
       day: rawDay === -1 ? (month === 2 ? 31 : lastDay(month)) : rawDay,
     }));
     if (anchor === "formation_quarter") {
       // One date a year: the one in the quarter that contains the formation month.
-      if (cycle !== "quarterly" || sorted.join() !== "3,6,9,12") throw bad();
+      if (cycle !== "quarterly" || sorted.join() !== "3,6,9,12") {
+        throw bad();
+      }
       return { due: { type: "multi", dates, quarterOf: "formation" }, frequency: "annual" };
     }
-    if (anchor) throw new Error(`Invalid anchor "${anchor}" for recurrence rule "${rrule}"`);
+    if (anchor) {
+      throw new Error(`Invalid anchor "${anchor}" for recurrence rule "${rrule}"`);
+    }
     return { due: { type: "multi", dates }, frequency: cycle };
   }
   const month = months[0]!;
   const due: Extract<Due, { type: "fixed" }> = { type: "fixed", month, day: rawDay === -1 ? 31 : rawDay };
-  if (!frequency) throw bad();
+  if (!frequency) {
+    throw bad();
+  }
   if (interval > 1 && anchor) {
-    if (anchor === "formation_year" || anchor === "year_after_formation")
+    if (anchor === "formation_year" || anchor === "year_after_formation") {
       due.cycleFrom = anchor as "formation_year" | "year_after_formation";
-    else if (interval === 2 && ISO.test(anchor))
+    } else if (interval === 2 && ISO.test(anchor)) {
       due.parity = Number(anchor.slice(0, 4)) % 2 === 1 ? "odd" : "even";
-    else throw new Error(`Invalid anchor "${anchor}" for recurrence rule "${rrule}"`);
+    } else {
+      throw new Error(`Invalid anchor "${anchor}" for recurrence rule "${rrule}"`);
+    }
   }
   return { due, frequency };
 }
@@ -226,7 +271,9 @@ export function toRRule(
   frequency: string,
 ): { rrule: string; anchor?: ScheduleAnchor } | undefined {
   // A schedule without a due date has no rule: a rule always says when.
-  if (!due) return undefined;
+  if (!due) {
+    return undefined;
+  }
   const interval = Object.entries(INTERVAL_FREQUENCY).find(([, f]) => f === frequency)?.[0];
   const every = interval && interval !== "1" ? `;INTERVAL=${interval}` : "";
   if (due.type === "relative") {
@@ -235,21 +282,31 @@ export function toRRule(
       const months = { semiannual: "1,7", quarterly: "1,4,7,10", monthly: "1,2,3,4,5,6,7,8,9,10,11,12" }[
         frequency as "semiannual" | "quarterly" | "monthly"
       ];
-      if (months) return { rrule: `FREQ=YEARLY;BYMONTH=${months}`, anchor: due.from };
+      if (months) {
+        return { rrule: `FREQ=YEARLY;BYMONTH=${months}`, anchor: due.from };
+      }
     }
-    if (!interval) return undefined;
+    if (!interval) {
+      return undefined;
+    }
     const day = due.day !== undefined ? `;BYMONTHDAY=${due.day}` : "";
     const months = due.monthsAfter ? `;X-MONTHS=${due.monthsAfter}` : "";
     const days = due.daysAfter ? `;X-DAYS=${due.daysAfter}` : "";
     return { rrule: `FREQ=YEARLY${every}${day}${months}${days}`, anchor: due.from };
   }
   if (due.type === "anniversary") {
-    if (!interval) return undefined;
-    if (due.point === "date") return { rrule: `FREQ=YEARLY${every}`, anchor: "formation" };
+    if (!interval) {
+      return undefined;
+    }
+    if (due.point === "date") {
+      return { rrule: `FREQ=YEARLY${every}`, anchor: "formation" };
+    }
     return { rrule: `FREQ=YEARLY${every};BYMONTHDAY=${due.point === "start_of_month" ? 1 : -1}` };
   }
   if (due.type === "fixed") {
-    if (!interval) return undefined;
+    if (!interval) {
+      return undefined;
+    }
     const day = due.day > lastDay(due.month) ? -1 : due.day;
     const rrule = `FREQ=YEARLY${every};BYMONTH=${due.month};BYMONTHDAY=${day}`;
     if (due.parity) {
@@ -270,7 +327,9 @@ export function toRRule(
             : frequency === "monthly"
               ? 12
               : 0;
-    if (due.dates.length !== cycle || (due.quarterOf && frequency !== "annual")) return undefined;
+    if (due.dates.length !== cycle || (due.quarterOf && frequency !== "annual")) {
+      return undefined;
+    }
     const months = due.dates.map((d) => d.month).sort((a, b) => a - b);
     const day = due.dates.every((d) => isLast(d.month, d.day))
       ? -1
@@ -289,20 +348,25 @@ export function toRRule(
 
 /** What a due date counted from a reference date says, in words: the same words in every item that has it. */
 function describeRelative(due: RelativeDue): string {
-  if (due.from === "announced") return "Date the agency announces each year";
-  if (due.from === "assigned") return "Date the agency sets for you";
+  if (due.from === "announced") {
+    return "Date the agency announces each year";
+  }
+  if (due.from === "assigned") {
+    return "Date the agency sets for you";
+  }
   const months = due.monthsAfter ?? 0;
   const day = due.day === undefined ? undefined : due.day === -1 ? "Last day" : `Day ${due.day}`;
   let text: string;
-  if (due.from === "fiscal_year_start") text = `${day} of month ${months + 1} of the tax year`;
-  else if (due.from === "fiscal_year_end")
+  if (due.from === "fiscal_year_start") {
+    text = `${day} of month ${months + 1} of the tax year`;
+  } else if (due.from === "fiscal_year_end") {
     text =
       months === 0
         ? `${day} of the month the fiscal year ends`
         : months === 1
           ? `${day} of the month after the fiscal year ends`
           : `${day} of month ${months} after the fiscal year ends`;
-  else {
+  } else {
     const reference = due.from === "formation" ? "anniversary" : "license anniversary";
     text =
       day === undefined
@@ -340,7 +404,9 @@ const listText = (items: string[]) =>
  * `opens` is the day a filing window opens, giving "January 1 – May 1".
  */
 export function describeSchedule({ due, frequency }: Schedule, opens?: MonthDay): string | undefined {
-  if (!due) return undefined;
+  if (!due) {
+    return undefined;
+  }
   if (due.type === "relative") {
     const base = describeRelative(due);
     const every = { biennial: "second", every_three_years: "third", every_five_years: "fifth" }[
@@ -348,46 +414,66 @@ export function describeSchedule({ due, frequency }: Schedule, opens?: MonthDay)
     ];
     return every ? `${base}, every ${every} year` : base;
   }
-  if (due.type === "anniversary" && frequency === "biennial" && due.point !== "date")
+  if (due.type === "anniversary" && frequency === "biennial" && due.point !== "date") {
     return `${describeSchedule({ due, frequency: "annual" })}, every second year`;
-  if (due.type === "anniversary" && frequency === "annual")
+  }
+  if (due.type === "anniversary" && frequency === "annual") {
     return due.point === "date"
       ? "On the anniversary of formation"
       : due.point === "end_of_month"
         ? "Last day of the anniversary month"
         : "First day of the anniversary month";
-  if (due.type === "multi" && due.quarterOf)
+  }
+  if (due.type === "multi" && due.quarterOf) {
     return due.dates.every((d) => d.day > lastDay(d.month) || d.day === lastDay(d.month))
       ? "Last day of the quarter that contains the anniversary month"
       : undefined;
-  if (due.type === "multi" && (frequency === "semiannual" || frequency === "quarterly") && !opens)
+  }
+  if (due.type === "multi" && (frequency === "semiannual" || frequency === "quarterly") && !opens) {
     return listText(due.dates.map((d) => dayText(d.month, d.day)));
+  }
   if (due.type === "multi" && frequency === "monthly" && !opens) {
-    if (due.dates.every((d) => isLast(d.month, d.day))) return "Last day of each month";
+    if (due.dates.every((d) => isLast(d.month, d.day))) {
+      return "Last day of each month";
+    }
     const day = due.dates[0]!.day;
     return due.dates.every((d) => d.day === day) ? `${ordinal(day)} of each month` : undefined;
   }
-  if (due.type === "multi") return undefined;
-  if (due.type !== "fixed") return undefined;
+  if (due.type === "multi") {
+    return undefined;
+  }
+  if (due.type !== "fixed") {
+    return undefined;
+  }
   const date = dayText(due.month, due.day);
-  if (opens)
+  if (opens) {
     return frequency === "annual" && !due.cycleFrom
       ? `${dayText(opens.month, opens.day)} – ${date}`
       : undefined;
-  if (due.cycleFrom && frequency === "biennial")
+  }
+  if (due.cycleFrom && frequency === "biennial") {
     return due.cycleFrom === "year_after_formation"
       ? `${date} of every second year after formation`
       : `${date} of every second year, starting with the formation year`;
-  if (due.cycleFrom) return undefined;
-  if (frequency === "annual") return date;
-  if (frequency === "biennial" && due.parity) return `${date} of ${due.parity}-numbered years`;
+  }
+  if (due.cycleFrom) {
+    return undefined;
+  }
+  if (frequency === "annual") {
+    return date;
+  }
+  if (frequency === "biennial" && due.parity) {
+    return `${date} of ${due.parity}-numbered years`;
+  }
   return undefined;
 }
 
 /** The recurrence rule to hand to a calendar app: only rules that stand alone, without a start date. */
 export function dueToRRule(due: Due | undefined, frequency: string): string | undefined {
   const out = toRRule(due, frequency);
-  if (!out || out.anchor || due?.type === "anniversary" || /INTERVAL/.test(out.rrule)) return undefined;
+  if (!out || out.anchor || due?.type === "anniversary" || out.rrule.includes("INTERVAL")) {
+    return undefined;
+  }
   return out.rrule;
 }
 
@@ -413,7 +499,9 @@ export interface ScheduleFields {
 export function resolveSchedule<F extends string>(
   it: ScheduleFields & { frequency?: F },
 ): { frequency: F | ScheduleFrequency; deadline?: string; due?: Due } {
-  if (!it.rrule) return { frequency: it.frequency as F, deadline: it.deadline, due: it.due };
+  if (!it.rrule) {
+    return { frequency: it.frequency!, deadline: it.deadline, due: it.due };
+  }
   const s = parseRRule(it.rrule, it.anchor);
   const generated = describeSchedule(s, it.opens);
   const text = generated && it.deadlineNote ? `${generated} (${it.deadlineNote})` : generated;
@@ -437,7 +525,8 @@ export function draftSchedule(it: ScheduleFields): DraftSchedule {
     };
   }
   const frequency = it.frequency === "periodic" ? "ongoing" : it.frequency;
-  if (frequency !== "once" && frequency !== "per_event" && frequency !== "ongoing")
+  if (frequency !== "once" && frequency !== "per_event" && frequency !== "ongoing") {
     throw new Error(`Data entry has neither an rrule nor a non-recurring frequency (${it.frequency})`);
+  }
   return { frequency, deadline: it.deadline, due: it.due };
 }

@@ -75,7 +75,9 @@ describe("business-obligations-ui", () => {
 
   it("shows items that apply only under conditions inside the group of their level, with what would bring them in", () => {
     const item = items[0];
-    if (!item) throw new Error("expected launch fixture to contain an obligation");
+    if (!item) {
+      throw new Error("expected launch fixture to contain an obligation");
+    }
     const maybe = { ...item, id: "maybe-1", title: "Only with a payroll" };
     const render = (locale?: "es", query = "") =>
       renderToStaticMarkup(
@@ -123,7 +125,9 @@ describe("business-obligations-ui", () => {
 
   it("shows conditionally applicable items in the launch list too, grouped by level, without a checkbox", () => {
     const item = items[0];
-    if (!item) throw new Error("expected launch fixture to contain an obligation");
+    if (!item) {
+      throw new Error("expected launch fixture to contain an obligation");
+    }
     const maybe = { ...item, id: "maybe-2", title: "Only with a payroll" };
     const conditional = [{ item: maybe, when: [{ field: "employeeCount", values: [1, 2] }] }];
     const html = render(<LaunchList plan={plan} costs={plan.costs} conditional={conditional} />);
@@ -143,7 +147,7 @@ describe("business-obligations-ui", () => {
     const headings = ["City", "County", "State", "Federal"]
       .map(
         (level) =>
-          html.indexOf(`<h2`, html.indexOf(`>${level}</h2>`) - 400) >= 0 && html.indexOf(`>${level}</h2>`),
+          html.includes(`<h2`, html.indexOf(`>${level}</h2>`) - 400) && html.indexOf(`>${level}</h2>`),
       )
       .filter((index): index is number => typeof index === "number" && index >= 0);
     expect(headings.length).toBeGreaterThan(1);
@@ -152,7 +156,9 @@ describe("business-obligations-ui", () => {
 
   it("filters by category and combines category with search", () => {
     const item = items[0];
-    if (!item) throw new Error("expected launch fixture to contain an obligation");
+    if (!item) {
+      throw new Error("expected launch fixture to contain an obligation");
+    }
 
     const categoryItems = filterObligations(items, filters({ category: item.category }));
     expect(categoryItems.length).toBeGreaterThan(0);
@@ -195,7 +201,9 @@ describe("business-obligations-ui", () => {
 
   it("renders the obligation context, text deadlines, and category counts", () => {
     const first = items[0];
-    if (!first) throw new Error("expected launch fixture to contain an obligation");
+    if (!first) {
+      throw new Error("expected launch fixture to contain an obligation");
+    }
     const item = { ...first, penalty: undefined };
     const withTextDeadline = {
       ...item,
@@ -302,7 +310,9 @@ describe("business-obligations-ui in Spanish", () => {
 
   it("finds Spanish text typed without accents", () => {
     const item = spanish.result.items.find((i) => /[áéíóúñ]/i.test(i.title));
-    if (!item) throw new Error("expected a Spanish title with an accent");
+    if (!item) {
+      throw new Error("expected a Spanish title with an accent");
+    }
     const plain = item.title.normalize("NFD").replace(/\p{M}/gu, "").slice(0, 12);
     const found = filterObligations(spanish.result.items, filters({ query: plain }));
     expect(found.some((candidate) => candidate.id === item.id)).toBe(true);

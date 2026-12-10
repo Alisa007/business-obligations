@@ -55,9 +55,15 @@ async function pool(items, worker, size = 8) {
 function collectDataUrls(root = "data") {
   const found = new Map();
   const walk = (v, where) => {
-    if (typeof v === "string" && /^https?:\/\//.test(v)) found.set(v, [...(found.get(v) ?? []), where]);
-    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${where}[${i}]`));
-    else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) walk(x, `${where}.${k}`);
+    if (typeof v === "string" && /^https?:\/\//.test(v)) {
+      found.set(v, [...(found.get(v) ?? []), where]);
+    } else if (Array.isArray(v)) {
+      v.forEach((x, i) => walk(x, `${where}[${i}]`));
+    } else if (v && typeof v === "object") {
+      for (const [k, x] of Object.entries(v)) {
+        walk(x, `${where}.${k}`);
+      }
+    }
   };
   const files = [
     ...readdirSync(join(root, "states")).map((f) => join(root, "states", f)),
@@ -66,7 +72,9 @@ function collectDataUrls(root = "data") {
     join(root, "professions.json"),
     join(root, "changes.json"),
   ];
-  for (const f of files) walk(JSON.parse(readFileSync(f, "utf8")), f.replace(`${root}/`, ""));
+  for (const f of files) {
+    walk(JSON.parse(readFileSync(f, "utf8")), f.replace(`${root}/`, ""));
+  }
   return found;
 }
 
@@ -82,9 +90,15 @@ async function main() {
     const isSoft = (r) => SOFT.has(r.status) || (r.status === 0 && TLS.test(String(r.error)));
     const blocked = results.filter((r) => (r.status === 0 || r.status >= 400) && isSoft(r));
     const broken = results.filter((r) => (r.status === 0 || r.status >= 400) && !isSoft(r));
-    for (const u of bare) console.log(`BARE    ${u}  (${urls.get(u)[0]})`);
-    for (const r of broken) console.log(`BROKEN  ${r.status || r.error}  ${r.url}  (${urls.get(r.url)[0]})`);
-    for (const r of blocked) console.log(`BLOCKED ${r.status || r.error}  ${r.url}`);
+    for (const u of bare) {
+      console.log(`BARE    ${u}  (${urls.get(u)[0]})`);
+    }
+    for (const r of broken) {
+      console.log(`BROKEN  ${r.status || r.error}  ${r.url}  (${urls.get(r.url)[0]})`);
+    }
+    for (const r of blocked) {
+      console.log(`BLOCKED ${r.status || r.error}  ${r.url}`);
+    }
     console.log(
       `${urls.size} urls, ${bare.length} bare domains, ${broken.length} broken, ${blocked.length} blocked or unreachable (not counted)`,
     );
@@ -103,4 +117,6 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main();
+}

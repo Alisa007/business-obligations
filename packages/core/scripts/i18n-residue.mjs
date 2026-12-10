@@ -27,13 +27,20 @@ const ENGLISH =
 const corpus = JSON.parse(fs.readFileSync(corpusFile, "utf8"));
 const hits = [];
 for (const [text, meta] of Object.entries(corpus)) {
-  if (meta.field === "authority") continue;
+  if (meta.field === "authority") {
+    continue;
+  }
   const translated = localizeText(text, catalog);
-  if (translated === text) continue;
+  if (translated === text) {
+    continue;
+  }
   const words = translated.match(ENGLISH);
-  if (words?.length) hits.push({ words: words.length, meta, translated });
+  if (words?.length) {
+    hits.push({ words: words.length, meta, translated });
+  }
 }
 hits.sort((a, b) => b.words - a.words);
-for (const h of hits.slice(0, limit))
+for (const h of hits.slice(0, limit)) {
   console.log(`[${h.meta.ruleId}] (${h.words}) ${h.translated.slice(0, 220)}`);
+}
 console.log(`\n${hits.length} translated texts contain English words`);
