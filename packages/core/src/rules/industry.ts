@@ -1,3 +1,5 @@
+import { evaluationDate } from "../changes";
+import { countyLabel } from "../jurisdiction";
 import type { Rule } from "../types";
 import { stateName } from "../states";
 import { industryAuthorities, stateInfo } from "../data";
@@ -50,84 +52,142 @@ export const industryRules: Rule[] = [
     description: "Food service permits",
     inputs: californiaFoodInputs,
     when: (p) => p.industry === "restaurant" && !californiaHomeFood(p),
-    items: (p) => [
-      ...(californiaIndependentFoodOffice(p)
-        ? []
-        : [
+    items: (p) =>
+      p.state === "LA"
+        ? [
             {
-              title: "Obtain food service establishment / health permit",
+              title: "Obtain the Louisiana retail food permit before opening",
               category: "permit",
-              jurisdiction: "county",
+              jurisdiction: "state",
+              state: "LA",
+              authority: "Louisiana Department of Health",
+              description:
+                "Apply to the Office of Public Health for plan review and inspection before opening a restaurant. New plans and substantial renovations generally have a $100 standard review fee or $1,000 expedited review fee, separate from operating permit fees. A prior operator's permit is not transferable; use the state renewal instructions for the permit you receive.",
+              frequency: "once",
+              cost: { basis: "varies", currency: "USD" },
+              url: [
+                "https://ldh.la.gov/page/632",
+                "https://ldh.la.gov/page/for-existing-businesses",
+                "https://ldh.la.gov/assets/oph/center-phch/center-ph/tuber/louisianaadministrativecodetitle51publichealthsanitarycodejan2010.pdf#page=584",
+              ],
+              reason: "Industry is restaurant / food service",
+            },
+            {
+              title: "Post the Louisiana food safety manager certificate when required",
+              category: "license",
+              jurisdiction: "state",
+              state: "LA",
+              authority: "Louisiana Department of Health",
+              description:
+                "A covered retail food establishment generally needs one owner, manager or employee with the Louisiana Department of Health food safety certificate posted at that location. This is separate from the training company's certificate or a food handler card. Check the state exemptions and use a separate certificate holder for each covered location.",
+              frequency: "ongoing",
+              cost: { basis: "flat", amount: 25, currency: "USD" },
+              url: [
+                "https://ldh.la.gov/page/food-safety-certification",
+                "https://ldh.la.gov/assets/oph/Center-EH/sanitarian/retailfood/FSC-FAQs-8-2025.pdf",
+              ],
+              reason: "Industry is restaurant / food service",
+            },
+          ]
+        : [
+            ...(californiaIndependentFoodOffice(p)
+              ? []
+              : [
+                  {
+                    title: "Obtain food service establishment / health permit",
+                    category: "permit",
+                    jurisdiction: "county",
+                    state: p.state,
+                    authority: `${countyLabel(p.county, p.state)} health department (${stateName(p.state)})`,
+                    description: "Plan review, inspection and operating permit for food service.",
+                    cost: {
+                      basis: "varies",
+                      currency: "USD",
+                      note: "The health department sets plan-review and permit fees by facility type and size.",
+                    },
+                    rrule: "FREQ=YEARLY",
+                    anchor: "license_issued",
+                    url: statePermitLinks(p.state),
+                    reason: "Industry is restaurant / food service",
+                  } as const,
+                ]),
+            {
+              title: "Ensure certified food protection manager on staff",
+              category: "license",
+              jurisdiction: "state",
               state: p.state,
-              authority: `${p.county} County health department (${stateName(p.state)})`,
-              description: "Plan review, inspection and operating permit for food service.",
+              authority: auth(p.state).health,
+              description:
+                "Most jurisdictions require at least one certified food protection manager and food handler cards for staff.",
+              frequency: "ongoing",
               cost: {
                 basis: "varies",
                 currency: "USD",
-                note: "The health department sets plan-review and permit fees by facility type and size.",
+                note: "Course and exam prices are set by the training provider.",
               },
-              rrule: "FREQ=YEARLY",
-              anchor: "license_issued",
               url: statePermitLinks(p.state),
               reason: "Industry is restaurant / food service",
-            } as const,
-          ]),
-      {
-        title: "Ensure certified food protection manager on staff",
-        category: "license",
-        jurisdiction: "state",
-        state: p.state,
-        authority: auth(p.state).health,
-        description:
-          "Most jurisdictions require at least one certified food protection manager and food handler cards for staff.",
-        frequency: "ongoing",
-        cost: {
-          basis: "varies",
-          currency: "USD",
-          note: "Course and exam prices are set by the training provider.",
-        },
-        url: statePermitLinks(p.state),
-        reason: "Industry is restaurant / food service",
-      },
-    ],
+            },
+          ],
   },
   {
     id: "industry.construction",
     description: "Contractor licensing",
     inputs: ["industry", "state", "zip", "licenseClass"],
     when: (p) => p.industry === "construction",
-    items: (p) => ({
-      title: auth(p.state).contractor
-        ? `Obtain contractor license or registration (${stateName(p.state)})`
-        : `Obtain local/trade contractor licenses (${stateName(p.state)} has no statewide general contractor license)`,
-      category: "license",
-      jurisdiction: auth(p.state).contractor ? "state" : "city",
-      state: p.state,
-      authority:
-        auth(p.state).contractor ??
-        `${p.city} building department and state trade boards (${stateName(p.state)})`,
-      description:
-        "Contractors generally need a license or registration, bonding and proof of insurance; thresholds and classifications vary." +
-        (p.licenseClass ? ` Classification requested: ${p.licenseClass}.` : ""),
-      rrule: "FREQ=YEARLY;INTERVAL=2",
-      anchor: "license_issued",
-      cost: {
-        basis: "varies",
-        currency: "USD",
-        note: "License, exam, bond and insurance costs depend on the classification and the licensing board.",
-      },
-      url: statePermitLinks(p.state),
-      // Florida s. 163.211, F.S. (ch. 2021-214): occupational licensing is preempted to the state, so cities and
-      // counties cannot license scopes outside the Construction Industry Licensing Board's categories.
-      ...(p.state === "FL"
+    items: (p) =>
+      p.state === "LA" && (evaluationDate() ?? "2026-08-01") >= "2026-08-01"
         ? {
-            exemptions: [
-              "Cities and counties cannot require their own license for work outside the state contractor categories, such as painting, flooring, cabinetry, interior remodeling or handyman work (s. 163.211 and s. 489.117(4)(a), Florida Statutes)",
+            title: "Check current Louisiana contractor classifications and insurance",
+            category: "license",
+            jurisdiction: "state",
+            state: "LA",
+            authority: "Louisiana State Licensing Board for Contractors",
+            description:
+              "Check the state classification for your project before bidding or performing work; commercial, residential, and home improvement have separate thresholds. From August 1, 2026, covered residential roofing jobs of $7,500 or more require the Residential Roofing or Residential Construction classification. Residential construction and its specialties, mold remediation and home improvement require at least $500,000 in liability insurance or qualifying trust-fund coverage. The latest rules also require appropriate licensing for covered water-well work. Check the current classification and license term rather than assuming a biennial renewal.",
+            frequency: "once",
+            kind: "prompt",
+            verificationLevel: "page_only",
+            cost: { basis: "varies", currency: "USD" },
+            url: [
+              "https://lslbc.louisiana.gov/rules-and-regulations/",
+              "https://lslbc.louisiana.gov/wp-content/uploads/LSLBC_Memorandum_Statutory_Changes_July_13_2026_REVISED.pdf",
+              "https://www.lslbc.louisiana.gov/types-of-licenses/",
             ],
+            reason: "Industry is construction",
           }
-        : {}),
-      reason: "Industry is construction",
-    }),
+        : {
+            title: auth(p.state).contractor
+              ? `Obtain contractor license or registration (${stateName(p.state)})`
+              : `Obtain local/trade contractor licenses (${stateName(p.state)} has no statewide general contractor license)`,
+            category: "license",
+            jurisdiction: auth(p.state).contractor ? "state" : "city",
+            state: p.state,
+            authority:
+              auth(p.state).contractor ??
+              `${p.city} building department and state trade boards (${stateName(p.state)})`,
+            description:
+              "Contractors generally need a license or registration, bonding and proof of insurance; thresholds and classifications vary." +
+              (p.licenseClass ? ` Classification requested: ${p.licenseClass}.` : ""),
+            rrule: "FREQ=YEARLY;INTERVAL=2",
+            anchor: "license_issued",
+            cost: {
+              basis: "varies",
+              currency: "USD",
+              note: "License, exam, bond and insurance costs depend on the classification and the licensing board.",
+            },
+            url: statePermitLinks(p.state),
+            // Florida s. 163.211, F.S. (ch. 2021-214): occupational licensing is preempted to the state, so cities and
+            // counties cannot license scopes outside the Construction Industry Licensing Board's categories.
+            ...(p.state === "FL"
+              ? {
+                  exemptions: [
+                    "Cities and counties cannot require their own license for work outside the state contractor categories, such as painting, flooring, cabinetry, interior remodeling or handyman work (s. 163.211 and s. 489.117(4)(a), Florida Statutes)",
+                  ],
+                }
+              : {}),
+            reason: "Industry is construction",
+          },
   },
   {
     id: "industry.construction-stormwater",
@@ -170,7 +230,7 @@ export const industryRules: Rule[] = [
       category: "permit",
       jurisdiction: "city",
       state: p.state,
-      authority: `${p.city} building department (or ${p.county} County where unincorporated)`,
+      authority: `${p.city} building department (or ${countyLabel(p.county, p.state)} where unincorporated)`,
       description:
         "Most jurisdictions require a building permit, plan review and inspections before work starts; fees are usually based on project valuation, and separate trade permits (electrical, plumbing, mechanical) are common.",
       frequency: "per_event",
@@ -200,7 +260,7 @@ export const industryRules: Rule[] = [
       category: "permit",
       jurisdiction: "county",
       state: p.state,
-      authority: `${p.county} County health department (${stateName(p.state)})`,
+      authority: `${countyLabel(p.county, p.state)} health department (${stateName(p.state)})`,
       description:
         "Businesses that prepare or serve food (cafes inside retail, caterers, bars with food) generally need a health department permit and inspection, even when food is not their main activity.",
       rrule: "FREQ=YEARLY",
