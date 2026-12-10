@@ -4461,11 +4461,14 @@
       },
       {
         "id": "orange.local-building",
-        "title": "Check the building and construction permit (Orange County)",
+        "title": "Check construction permits for unincorporated Orange County",
         "category": "permit",
-        "authority": "County of Orange",
-        "description": "The state's CalGOLD permit database lists a building and construction permit for Orange County. It covers the unincorporated area; inside a city, ask the city.",
-        "url": ["https://myoceservices.ocgov.com/LMS_Link"],
+        "authority": "OC Development Services",
+        "description": "OC Development Services handles permits for covered building work on private sites outside city limits. For a site in an incorporated city, use that city’s building authority. Check the actual parcel jurisdiction and the work proposed.",
+        "url": [
+          "https://pwds.oc.gov/service-areas/oc-development-services/building-safety",
+          "https://ocpwocds.oc.prod.acquia.prometdev.com/service-areas/oc-development-services/permitting-services/faqs"
+        ],
         "appliesTo": ["all"],
         "frequency": "per_event",
         "feeDetail": {
@@ -4474,18 +4477,21 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "orange.local-zoning",
-        "title": "Check the land use and zoning approval (Orange County)",
+        "title": "Check zoning approval for unincorporated Orange County",
         "category": "permit",
-        "authority": "County of Orange",
-        "description": "The state's CalGOLD permit database lists a land use and zoning approval for Orange County. It covers the unincorporated area; inside a city, ask the city.",
-        "url": ["https://myoceservices.ocgov.com/LMS_Link"],
+        "authority": "OC Development Services",
+        "description": "For a site outside city limits, check the proposed use with OC Development Services before opening or signing a lease. Incorporated cities handle zoning on property within their boundaries. Verify the address rather than relying on its mailing city.",
+        "url": [
+          "https://pwds.oc.gov/service-areas/oc-development-services/planning-development",
+          "https://ocpwocds.oc.prod.acquia.prometdev.com/service-areas/oc-development-services/permitting-services/faqs"
+        ],
         "appliesTo": ["all"],
         "frequency": "once",
         "feeDetail": {
@@ -4494,9 +4500,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "obligationType": "zoning",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "orange.local-hazmat",
@@ -4543,12 +4549,14 @@
       },
       {
         "id": "orange.local-fire",
-        "title": "Check the fire inspection or permit (Orange County)",
+        "title": "Check Orange County Fire Authority permits or inspections",
         "category": "permit",
-        "authority": "County of Orange",
-        "description": "The state's CalGOLD permit database lists a fire inspection or permit for Orange County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Orange County Fire Authority",
+        "description": "Contact OCFA about plan review, permits or inspections for covered activities in its member cities or unincorporated Orange County. OCFA does not serve every city; places such as Anaheim, Orange and Newport Beach have separate fire authorities. Confirm the actual site and whether its proposed use or operations need approval.",
         "url": [
-          "https://www.ocfa.org/AboutUs/Departments/CommunityRiskReductionDirectory/PreventionFieldServices.aspx"
+          "https://ocfa.org/about-us/member-cities/",
+          "https://ocfa.org/about-us/departments/community-risk-reduction/planning-development-services/",
+          "https://www.ocgov.com/residents/law-justice/law-enforcement-fire-public-safety/fire-departments"
         ],
         "appliesTo": ["all"],
         "frequency": "once",
@@ -4558,9 +4566,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "obligationType": "fire_permit",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only",
+        "issuerLevel": "district"
       },
       {
         "id": "orange-ca.business-license",
@@ -6103,6 +6112,87 @@
         "obligationType": "weights_measures",
         "naics": ["44", "45"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "san-mateo-ca.foodware-aware-jurisdictions",
+        "title": "Check San Mateo County area foodware rules for the actual site",
+        "authority": "San Mateo County Environmental Health and the adopting jurisdiction",
+        "description": "The County’s Foodware Aware rules cover its unincorporated area and cities that adopted the model ordinance, not every city in the county. Use approved fiber-based compostable foodware for covered disposables rather than conventional plastic, compostable plastic or foam; check glass, aluminum, lid and accessibility exceptions. Reusable dine-in requirements are stricter in Daly City, Half Moon Bay and Pacifica; check the city’s exceptions.",
+        "url": [
+          "https://www.smcsustainability.org/waste-reduction/food-service-ware-ordinance/",
+          "https://www.smcsustainability.org/waste-reduction/food-service-ware-ordinance/resources-for-local-jurisdictions/"
+        ],
+        "category": "recordkeeping",
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "verificationLevel": "page_only",
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhenAny": [
+          {
+            "field": "foodService",
+            "op": "==",
+            "value": true,
+            "description": "Prepares or serves food"
+          },
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "restaurant",
+            "description": "Operates a restaurant"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": [
+              "722",
+              "7223",
+              "7224",
+              "7225",
+              "72231",
+              "72232",
+              "72233",
+              "72241",
+              "72251",
+              "722310",
+              "722320",
+              "722330",
+              "722410",
+              "722511",
+              "722513",
+              "722514",
+              "722515",
+              "445110",
+              "445120",
+              "445131",
+              "445132",
+              "445291",
+              "311811"
+            ],
+            "description": "Operates in a relevant food service or retail category"
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": [
+              "restaurant",
+              "prepared-food",
+              "food-service",
+              "food-truck",
+              "catering",
+              "cafe",
+              "retail-food",
+              "bakery",
+              "food-delivery"
+            ],
+            "description": "Runs a food service or delivery activity"
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-16",

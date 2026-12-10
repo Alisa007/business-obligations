@@ -8,6 +8,7 @@ import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
 import { isCorpLike, isUnincorporated } from "../entity";
 import { californiaIndependentFoodOffice, californiaHomeFood } from "./california-permits";
+import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
 
 /**
  * The seed items that apply to this business: one of the item's `appliesTo` tags matches the profile, and every
@@ -190,6 +191,7 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
       const j = lookup(p.state, p.county)!;
       return applicable(j.items, p)
         .filter((it) => countyItemAtPlace(it, p))
+        .filter((it) => matchesCaliforniaCountyServiceArea(it.id, p))
         .map((it) => ({
           title: it.title,
           category: it.category,
