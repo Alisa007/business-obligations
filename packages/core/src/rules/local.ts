@@ -4,7 +4,14 @@ import { alamedaFireSeedMatches } from "./alameda-fire";
 import { feeCost, penaltyOf } from "../fee";
 import { draftSchedule } from "../rrule";
 import type { Rule } from "../types";
-import { findCity, findCounty, stateInfo, type CityLookup, type CountyLookup } from "../data";
+import {
+  findCity,
+  findCounty,
+  normalizeCounty,
+  stateInfo,
+  type CityLookup,
+  type CountyLookup,
+} from "../data";
 import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
 import { isCorpLike, isUnincorporated } from "../entity";
@@ -228,12 +235,11 @@ export const localRules: Rule[] = [
     when: (p) => {
       if (p.state === "CA") {
         const city = findCity(p.state, p.city, p.county);
-        // These entries have a confirmed replacement, not a second licensing requirement.
-        if (
-          city?.items.some(
-            (it) => it.id === "martinez.business-license" || it.id === "piedmont.business-license",
-          )
-        ) {
+        const matchingCounty = city?.counties.some(
+          (county) => normalizeCounty(county) === normalizeCounty(p.county),
+        );
+        // Only an affirmative city finding can remove the generic card; empty or unresearched is not enough.
+        if (matchingCounty && city?.notRequired?.includes("business_license")) {
           return false;
         }
       }

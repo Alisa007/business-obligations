@@ -2,6 +2,7 @@ import type { Catalog } from "../../i18n";
 import { labels } from "./labels";
 import californiaEmployerAndRenewalAudit from "./strings/california-employer-and-renewal-audit.json";
 import californiaWorksiteAndPayroll from "./strings/california-worksite-and-payroll-audit.json";
+import californiaLocalLicense from "./strings/california-local-license-audit.json";
 import deadlines from "./strings/deadlines.json";
 import authority from "./strings/authority.json";
 import californiaAudit from "./strings/california-audit.json";
@@ -18,6 +19,7 @@ import californiaEmployerAudit from "./strings/california-employer-audit.json";
 import notes from "./strings/notes.json";
 import californiaRegionalRetail from "./strings/california-regional-retail-audit.json";
 import places from "./strings/places.json";
+import californiaLodgingEmployment from "./strings/california-lodging-and-employment-audit.json";
 import reasons from "./strings/reasons.json";
 import rulesExtra from "./strings/rules-extra.json";
 import stateTaxes from "./strings/state-taxes.json";
@@ -47,6 +49,7 @@ export const es: Catalog = {
   locale: "es",
   strings: {
     [ENGLISH_DISCLAIMER]: labels.disclaimer!,
+    ...californiaLocalLicense,
     ...stateNames,
     ...californiaEmployerAndRenewalAudit,
     ...californiaWorksiteAndPayroll,
@@ -69,6 +72,7 @@ export const es: Catalog = {
     ...californiaFoodService,
     ...localDescriptions,
     ...californiaRentalReporting,
+    ...californiaLodgingEmployment,
     ...terms,
     ...rulesExtra,
     ...montanaAudit,
