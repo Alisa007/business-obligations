@@ -584,7 +584,9 @@ export const stateRules: Rule[] = [
     when: (p) => p.usesTradeName && info(p.state).dbaFiling !== "none",
     items: (p) => {
       const s = info(p.state);
-      if (p.state === "CA") return californiaFictitiousName(p);
+      if (p.state === "CA") {
+        return californiaFictitiousName(p);
+      }
       const where = s.dbaFiling;
       // Registered entities (LLCs, corporations, LPs) register their assumed names with the state filing agency.
       const entityRegisters = isSeparateEntity(p) && !s.dbaEntitiesFileLocally;
