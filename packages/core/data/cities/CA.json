@@ -16951,9 +16951,10 @@
     "counties": ["Contra Costa"],
     "status": "none",
     "items": [],
-    "checkedOn": "2026-10-21",
-    "sourceUrl": ["https://www.moraga.ca.us/m/faq?cat=28"],
-    "note": "Moraga states that the town does not require or issue business licenses; planning, zoning, and activity-specific requirements may still apply."
+    "checkedOn": "2026-12-10",
+    "sourceUrl": ["https://www.moraga.ca.us/m/faq?cat=15"],
+    "note": "Moraga states that the town does not require or issue business licenses; planning, zoning, and activity-specific requirements may still apply.",
+    "notRequired": ["business_license"]
   },
   {
     "city": "San Gabriel",
@@ -26320,11 +26321,32 @@
   {
     "city": "Hillsborough",
     "counties": ["San Mateo"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "hillsborough.business-license",
+        "title": "Obtain a Hillsborough business license for covered activity",
+        "category": "license",
+        "authority": "Town of Hillsborough",
+        "description": "Use Hillsborough's license application if your activity is subject to the town's business tax. Local work by visiting vendors or contractors can require a license. The town's provider handles new applications and annual renewals. A license does not authorize commercial activity barred by the town's land-use rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.hillsborough.net/181/Business-Licensing",
+          "https://hillsborough.hdlgov.com/Home/Index"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      }
+    ],
+    "sourceUrl": ["https://www.hillsborough.net/181/Business-Licensing", "https://calgold.ca.gov/Home/Index"],
+    "checkedOn": "2026-12-10",
+    "status": "rules"
   },
   {
     "city": "Holtville",
@@ -26999,16 +27021,59 @@
   {
     "city": "Laguna Woods",
     "counties": ["Orange"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "laguna-woods.business-license",
+        "title": "Check fixed-location business registration in Laguna Woods",
+        "category": "license",
+        "authority": "City of Laguna Woods",
+        "description": "If you own or lease a fixed location in a commercial zone and do business there, register within 30 calendar days of starting or acquiring the business. Renew within 30 calendar days of each subsequent September 1. A mailbox alone is not a fixed location, and registration does not replace any separate license or permit.",
+        "frequency": "ongoing",
+        "url": [
+          "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/13829/1297693/pdf#page=6"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
+      }
+    ],
+    "sourceUrl": [
+      "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/13829/1297693/pdf#page=6",
+      "https://calgold.ca.gov/Home/Index"
+    ],
+    "checkedOn": "2026-12-10",
+    "status": "rules"
   },
   {
     "city": "La Habra Heights",
     "counties": ["Los Angeles"],
     "items": [
+      {
+        "id": "la-habra-heights.business-license",
+        "title": "Obtain a La Habra Heights business license",
+        "category": "license",
+        "authority": "City of La Habra Heights",
+        "description": "Get the city license before doing covered business, including building and landscape contracting. The code lists exemptions and distinguishes a license exemption from a fee exemption. Obtain any separate municipal permits before starting the work they cover.",
+        "frequency": "ongoing",
+        "url": ["https://ecode360.com/50198978"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      },
       {
         "id": "la-habra-heights.building-permit",
         "title": "Check the La Habra Heights building permit rules",
@@ -27031,7 +27096,7 @@
         "verificationLevel": "page_only"
       }
     ],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
+    "sourceUrl": ["https://ecode360.com/50198978", "https://calgold.ca.gov/Home/Index"],
     "checkedOn": "2026-12-04",
     "status": "rules"
   },
@@ -27240,11 +27305,35 @@
   {
     "city": "Livingston",
     "counties": ["Merced"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "livingston.business-license",
+        "title": "Obtain and renew a Livingston business license",
+        "category": "license",
+        "authority": "City of Livingston",
+        "description": "Apply for a Livingston city license for covered activity, including home-based and commercial businesses, mobile food vendors and solicitors. Annual licenses follow the July 1 through June 30 fiscal year. For ordinary annual renewals, July 1 is the payment due date and unpaid licenses become delinquent after July 15. Other license classes can have different schedules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://livingston.govoffice2.com/index.asp?SEC=636054EC-29A0-438D-9006-D163B915276D",
+          "https://codelibrary.amlegal.com/codes/livingstonca/latest/livingston_ca/0-0-0-1413"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      }
+    ],
+    "sourceUrl": [
+      "https://livingston.govoffice2.com/index.asp?SEC=636054EC-29A0-438D-9006-D163B915276D",
+      "https://calgold.ca.gov/Home/Index"
+    ],
+    "checkedOn": "2026-12-10",
+    "status": "rules"
   },
   {
     "city": "Lomita",
@@ -28624,11 +28713,36 @@
   {
     "city": "Palos Verdes Estates",
     "counties": ["Los Angeles"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "palos-verdes-estates.business-license",
+        "title": "Obtain a Palos Verdes Estates business license",
+        "category": "license",
+        "authority": "City of Palos Verdes Estates",
+        "description": "Obtain the city license before conducting covered business in Palos Verdes Estates, including work in the city by businesses based elsewhere. Use the city's licensing portal. Do not confuse this license with the separate process for Rolling Hills Estates or another city on the peninsula.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.pvestates.org/government/finance/business-licensing",
+          "https://www.pvestates.org/home/showpublisheddocument/17720/638693571775900000",
+          "https://palosverdesestates.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      }
+    ],
+    "sourceUrl": [
+      "https://www.pvestates.org/government/finance/business-licensing",
+      "https://calgold.ca.gov/Home/Index"
+    ],
+    "checkedOn": "2026-12-10",
+    "status": "rules"
   },
   {
     "city": "Parlier",
@@ -29519,12 +29633,15 @@
     "items": [
       {
         "id": "rolling-hills-estates.business-license",
-        "title": "Obtain a Rolling Hills Estates business license or tax certificate",
+        "title": "Obtain and renew a Rolling Hills Estates business license",
         "category": "license",
         "authority": "City of Rolling Hills Estates",
-        "description": "Rolling Hills Estates's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.rollinghillsestates.gov/departments/administrative-services/business-license"],
+        "description": "File before starting business. For the annual license, December 31 is the expiration date, while January 31 is the city's cutoff to renew without a late fee. Check the period for your particular license class before assuming it follows the annual schedule.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.rollinghillsestates.gov/departments/administrative-services/business-license",
+          "https://rollinghillsestates.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -29532,7 +29649,7 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
         "obligationType": "business_license"
       },
       {
@@ -29578,7 +29695,10 @@
         "verificationLevel": "page_only"
       }
     ],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
+    "sourceUrl": [
+      "https://www.rollinghillsestates.gov/departments/administrative-services/business-license",
+      "https://calgold.ca.gov/Home/Index"
+    ],
     "checkedOn": "2026-12-04",
     "status": "rules"
   },
@@ -29975,11 +30095,35 @@
   {
     "city": "San Joaquin",
     "counties": ["Fresno"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "san-joaquin.business-license",
+        "title": "Obtain a City of San Joaquin business license",
+        "category": "license",
+        "authority": "City of San Joaquin",
+        "description": "Use the City of San Joaquin application before starting covered business in the city. The city is in Fresno County, so the San Joaquin County licensing process is not the right application. The license does not certify that your premises satisfy zoning or building requirements.",
+        "frequency": "ongoing",
+        "url": [
+          "https://codelibrary.amlegal.com/codes/sanjoaquin/latest/sanjoaquin_ca/0-0-0-2531",
+          "https://cityofsanjoaquin.org/wp-content/uploads/2023/08/Business-License-Checklist.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      }
+    ],
+    "sourceUrl": [
+      "https://codelibrary.amlegal.com/codes/sanjoaquin/latest/sanjoaquin_ca/0-0-0-2531",
+      "https://calgold.ca.gov/Home/Index"
+    ],
+    "checkedOn": "2026-12-10",
+    "status": "rules"
   },
   {
     "city": "San Juan Bautista",
@@ -30788,12 +30932,15 @@
     "items": [
       {
         "id": "tiburon.business-license",
-        "title": "Obtain a Tiburon business license or tax certificate",
+        "title": "Obtain and renew a Tiburon business license",
         "category": "license",
-        "authority": "City of Tiburon",
-        "description": "Tiburon's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.townoftiburon.gov/599/Business-Licenses"],
+        "authority": "Town of Tiburon",
+        "description": "Obtain a Tiburon license for covered business based in town or performed there, including rentals and out-of-town operations. Annual renewals may use gross receipts, rental units or vehicles, depending on the business. Annual licenses expire at year-end; follow the current renewal notice for the payment cutoff, rather than relying on an older notice.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.townoftiburon.gov/599/Business-Licenses",
+          "https://tiburon.hdlgov.com/Home/Home/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -30801,7 +30948,7 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
         "obligationType": "business_license"
       },
       {
@@ -30853,7 +31000,7 @@
         "verificationLevel": "page_only"
       }
     ],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
+    "sourceUrl": ["https://www.townoftiburon.gov/599/Business-Licenses", "https://calgold.ca.gov/Home/Index"],
     "checkedOn": "2026-12-04",
     "status": "rules"
   },
