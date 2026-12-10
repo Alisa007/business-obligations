@@ -18970,10 +18970,20 @@
           "basis": "not_stated",
           "note": "The cited city sources do not state one universal late penalty."
         },
-        "obligationType": "other"
+        "obligationType": "certificate_of_occupancy",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true,
+            "description": "Address is not explicitly outside city limits"
+          }
+        ],
+        "checkedOn": "2026-12-10"
       }
     ],
-    "checkedOn": "2026-10-21"
+    "checkedOn": "2026-10-21",
+    "notRequired": ["business_license"]
   },
   {
     "city": "Larkspur",
@@ -23490,11 +23500,47 @@
   {
     "city": "Buellton",
     "counties": ["Santa Barbara"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
+    "items": [
+      {
+        "id": "buellton.home-occupation-zoning",
+        "title": "Get zoning clearance for a Buellton home occupation",
+        "category": "permit",
+        "authority": "City of Buellton Planning Department",
+        "description": "Obtain Planning Department zoning clearance before starting a home occupation in a residential zone. An occupation outside the ordinary standards may need a minor use permit. This approval does not establish whether any separate business license applies.",
+        "frequency": "once",
+        "url": ["https://ecode360.com/43123685", "https://cityofbuellton.com/departments/planning/"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true,
+            "description": "Address is not explicitly outside city limits"
+          },
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates from home"
+          }
+        ]
+      }
+    ],
+    "sourceUrl": [
+      "https://ecode360.com/43123685",
+      "https://cityofbuellton.com/departments/planning/",
+      "https://calgold.ca.gov/Home/Index"
+    ],
     "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "status": "rules"
   },
   {
     "city": "Calimesa",
@@ -25195,11 +25241,35 @@
   {
     "city": "Etna",
     "counties": ["Siskiyou"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
+    "items": [
+      {
+        "id": "etna.business-license",
+        "title": "Check your Etna business license class and payment schedule",
+        "category": "license",
+        "authority": "City of Etna City Clerk",
+        "description": "Etna taxes covered businesses operating in the city, including permanent businesses and certain itinerant or transient activities. Its general provision names January 1 and July 1 for semiannual payments, but some categories have daily or quarterly charges or exemptions. Use the city application and verify your specific class before starting.",
+        "frequency": "ongoing",
+        "url": ["https://www.etnaca.com/forms-documents/", "https://ecode360.com/47999274"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
+      }
+    ],
+    "sourceUrl": [
+      "https://www.etnaca.com/forms-documents/",
+      "https://ecode360.com/47999274",
+      "https://calgold.ca.gov/Home/Index"
+    ],
     "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "status": "rules"
   },
   {
     "city": "Exeter",
@@ -30491,12 +30561,16 @@
     "items": [
       {
         "id": "solana-beach.business-license",
-        "title": "Obtain a Solana Beach business license or tax certificate",
+        "title": "Obtain and renew a Solana Beach business certificate",
         "category": "license",
         "authority": "City of Solana Beach",
-        "description": "Solana Beach's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://cityofsolanabeach.ca.gov/en/business-certificates"],
+        "description": "Get a business certificate if your business is based in or operates in Solana Beach. Certificates generally follow the calendar year; new certificates issued October through December also cover the following calendar year. The city lists January 31, 2027 as the payment cutoff for its current renewal cycle.",
+        "frequency": "ongoing",
+        "url": [
+          "https://cityofsolanabeach.ca.gov/en/business-certificates",
+          "https://www.cityofsolanabeach.ca.gov/en/node/3861",
+          "https://cityofsolanabeach.ca.gov/sites/default/files/Solana%20Beach/Finance/Business%20Certificates/2026%20Business%20Certificate%20Application.pdf"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -30504,7 +30578,7 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
         "obligationType": "business_license"
       },
       {
@@ -30551,7 +30625,12 @@
         "activities": ["construction", "remodeling"]
       }
     ],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
+    "sourceUrl": [
+      "https://cityofsolanabeach.ca.gov/en/business-certificates",
+      "https://www.cityofsolanabeach.ca.gov/en/node/3861",
+      "https://cityofsolanabeach.ca.gov/sites/default/files/Solana%20Beach/Finance/Business%20Certificates/2026%20Business%20Certificate%20Application.pdf",
+      "https://calgold.ca.gov/Home/Index"
+    ],
     "checkedOn": "2026-12-04",
     "status": "rules"
   },

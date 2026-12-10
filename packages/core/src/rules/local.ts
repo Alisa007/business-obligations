@@ -201,6 +201,10 @@ const INCORPORATED_JEFFERSON = new Set([
 ]);
 
 function countyItemAtPlace(it: LocalItem, p: ResolvedProfile): boolean {
+  if (it.id === "duson-acadia-la.hotel-occupancy-report") {
+    return p.inUnincorporatedArea !== true && p.city.trim().toLowerCase() === "duson";
+  }
+
   if (p.state === "LA" && p.inUnincorporatedArea !== true) {
     const city = p.city.trim().toLowerCase();
     if (
