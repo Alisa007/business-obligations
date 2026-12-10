@@ -1,9 +1,16 @@
 import { normalizeCity } from "../data";
 import type { ResolvedProfile } from "../types";
-import { californiaHomeFood } from "./california-permits";
+import { matchesCaliforniaFixedFoodProfile } from "./california-permits";
 
 // These seeds replace broad retail listings; do not apply their fixed-site workflow to a mobile or home-only operation.
 const fixedFoodIds = new Set([
+  "los-angeles-ca.food-establishment-permit",
+  "el-dorado.local-food-health",
+  "colusa.local-food-health",
+  "amador.local-food-health",
+  "madera-ca.fixed-food-permit",
+  "calaveras.local-food-health",
+  "sutter.local-food-health",
   "butte-ca.fixed-food-permit",
   "glenn.local-food-health",
   "siskiyou-ca.fixed-food-permit",
@@ -45,16 +52,6 @@ const fixedFoodIds = new Set([
   "ventura.local-food-health",
   "berkeley-ca.fixed-food-permit",
 ]);
-const mobileFood = new Set([
-  "mobile-food",
-  "mobile-food-facility",
-  "food-truck",
-  "food-cart",
-  "compact-mobile-food",
-  "cmfo",
-]);
-const fixedFood = new Set(["fixed-food-facility", "retail-food-facility", "food-market", "restaurant"]);
-
 export function isCaliforniaFixedFoodSeed(id: string): boolean {
   return fixedFoodIds.has(id);
 }
@@ -66,16 +63,5 @@ export function matchesCaliforniaFixedFoodSeed(id: string, p: ResolvedProfile): 
   if (id === "alameda-ca.fixed-food-permit" && normalizeCity(p.city) === "berkeley") {
     return false;
   }
-  const tags = (p.activities ?? []).map((name) => name.toLowerCase().replace(/_/g, "-"));
-  if (tags.some((name) => fixedFood.has(name))) {
-    return true;
-  }
-  if (
-    californiaHomeFood(p) ||
-    tags.some((name) => mobileFood.has(name) || ["cottage-food", "mehko", "home-kitchen"].includes(name)) ||
-    p.naics?.startsWith("722330")
-  ) {
-    return false;
-  }
-  return /^(445|722)/.test(p.naics ?? "") || p.industry === "restaurant" || p.foodService === true;
+  return matchesCaliforniaFixedFoodProfile(p);
 }
