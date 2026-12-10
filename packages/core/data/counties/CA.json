@@ -56,7 +56,8 @@
           "rate": 25,
           "note": "The county's remittance form states a 25% penalty on tax remitted after the deadline, plus 1% interest a month on tax and penalty."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "alameda.local-building",
@@ -2943,7 +2944,8 @@
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "los-angeles-ca.food-establishment-permit",
@@ -3195,7 +3197,8 @@
           "rate": 20,
           "note": "10% up to 30 days late and a second 10% after, plus 0.5% monthly interest."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "marin.local-home-occupation",
@@ -3887,7 +3890,8 @@
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "monterey.local-zoning",
@@ -4535,7 +4539,8 @@
           "rate": 10,
           "note": "County instructions: 10% if paid within 30 days after the delinquent date and a further 10% after that, plus 1.5% interest a month."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "orange.local-building",
@@ -4705,9 +4710,11 @@
         "title": "File the Placer County transient occupancy tax return",
         "category": "filing",
         "authority": "Placer County Revenue Services",
-        "description": "Applies to hotels, motels and short-term rentals in the unincorporated area. Returns are quarterly, due on or before the last day of the month after each quarter (a county table lists the 1st as due and the month's end as the delinquency date); operators collecting more than $400,000 in a fiscal year file monthly the next year. A return is required even with no rentals.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-        "url": ["https://www.placer.ca.gov/faq.aspx?TID=22"],
+        "description": "Applies to lodging in unincorporated Placer County. Returns are normally quarterly. An operator who collected more than $400,000 in transient occupancy tax in the preceding fiscal year remits monthly this fiscal year. Paying no tax does not remove the filing requirement. Confirm the county deadline when the post office is closed.",
+        "url": [
+          "https://www.placer.ca.gov/1435/Pay-Transient-Occupancy-Tax",
+          "https://www.placer.ca.gov/DocumentCenter/View/91136/Transient-Occupancy-Tax-Booklet---2025#page=11"
+        ],
         "appliesTo": ["all"],
         "appliesWhen": [
           {
@@ -4726,7 +4733,10 @@
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "frequency": "ongoing",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "placer.local-hazmat",
@@ -5048,7 +5058,8 @@
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "riverside.local-food-health",
@@ -5152,7 +5163,8 @@
           "rate": 20,
           "note": "10% penalty, 20% after 30 days, plus 1.5% monthly interest."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "sacramento.local-building",
@@ -5642,7 +5654,8 @@
           "rate": 5,
           "note": "The county's TOT reporting form lists a 5% penalty for late payment and a second 5% for continued delinquency, plus 1% interest a month."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "san-diego.local-building",
@@ -5775,12 +5788,12 @@
       },
       {
         "id": "san-diego-ca.business-license",
-        "title": "Check the business license rules (San Diego County)",
+        "title": "Check activity-specific permits in unincorporated San Diego County",
         "category": "license",
         "authority": "County of San Diego",
-        "description": "The website of San Diego County has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "description": "Unincorporated San Diego County does not require a general business license. Confirm activity-specific permits or registrations with the relevant agency; inside a city, check that city’s rules.",
         "frequency": "once",
-        "url": ["https://www.sandiegocounty.gov/content/sdc/cosd/business-licenses.html"],
+        "url": ["https://www.sandiegocounty.gov/content/sdc/cosd/businesslicenses.html"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -5788,9 +5801,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "obligationType": "business_license",
-        "verificationLevel": "page_only"
+        "verificationLevel": "page_only",
+        "requiresUnincorporatedLocation": true
       }
     ],
     "checkedOn": "2026-10-16",
@@ -5987,7 +6001,8 @@
           "rate": 10,
           "note": "The county's TOT return form adds 10% for late payment and a second 10% once more than 30 days late, plus 0.5% interest a month."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "san-joaquin.local-hazmat",
@@ -6592,7 +6607,8 @@
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "santa-cruz.local-cottage-food",
@@ -7038,7 +7054,8 @@
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "solano.local-air",
@@ -7120,7 +7137,8 @@
           "rate": 10,
           "note": "The county's TOT return form adds 10% of the tax for a late return, with a further monthly charge for returns two or more months late."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "sonoma.local-food-health",
@@ -7295,7 +7313,8 @@
           "rate": 20,
           "note": "10% within 30 days and 20% after, plus 0.5% monthly interest."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "stanislaus.local-hazmat",
@@ -7823,7 +7842,8 @@
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "tulare.local-cottage-food",
@@ -8007,7 +8027,8 @@
           "rate": 10,
           "note": "County ordinance: 10% of the tax for late remittance and a second 10% if still unpaid after 30 days; 25% where nonpayment is fraudulent."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "ventura.local-building",

@@ -1,9 +1,9 @@
-import { countyLabel } from "../jurisdiction";
+import { countyLabel, placeFacts } from "../jurisdiction";
 import { allHold, anyHold, validateApplicability } from "../applicability";
 import { alamedaFireSeedMatches } from "./alameda-fire";
 import { feeCost, penaltyOf } from "../fee";
 import { draftSchedule } from "../rrule";
-import type { Rule } from "../types";
+import type { ItemDraft, Rule } from "../types";
 import {
   findCity,
   findCounty,
@@ -196,6 +196,35 @@ function countyItemAtPlace(it: LocalItem, p: ResolvedProfile): boolean {
   );
 }
 
+/** A postal alias or ZIP is not evidence that an address is outside municipal limits. */
+const unincorporatedLocation = (p: ResolvedProfile): boolean | undefined => {
+  if (p.inUnincorporatedArea !== undefined) {
+    return p.inUnincorporatedArea;
+  }
+  const place = { ...p, city: findCity(p.state, p.city, p.county)?.city ?? p.city };
+  return placeFacts({ jurisdiction: "city", state: p.state }, place)?.incorporated === true
+    ? false
+    : undefined;
+};
+
+function countyItemSchedule(it: LocalItem, p: ResolvedProfile) {
+  if (it.id !== "placer-ca.transient-occupancy-tax-return") {
+    return draftSchedule(it);
+  }
+  const amount = p.placerTotCollectedPriorFiscalYearUsd;
+  if (amount === undefined) {
+    return {
+      frequency: "ongoing" as const,
+      deadline: "Normally quarterly; monthly if prior fiscal-year occupancy tax collected exceeded $400,000",
+    };
+  }
+  const byMonth = amount > 400_000 ? "1,2,3,4,5,6,7,8,9,10,11,12" : "1,4,7,10";
+  return draftSchedule({
+    rrule: `FREQ=YEARLY;BYMONTH=${byMonth};BYMONTHDAY=-1`,
+    deadlineNote: "confirm the county date if the post office is closed",
+  });
+}
+
 /**
  * A rule that emits county-level items from county seeds (for example business personal property returns filed
  * with the county assessor). Pass your own list with `seededCountyRule(indexCounties(seeds), "my.counties")`.
@@ -204,25 +233,47 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
   return {
     id,
     description: "County-level filings and licences for seeded counties (see data/counties/)",
-    inputs: [...INPUTS],
+    inputs: [...INPUTS, "inUnincorporatedArea", "placerTotCollectedPriorFiscalYearUsd"],
     when: (p) => (lookup(p.state, p.county)?.items.length ?? 0) > 0,
     items: (p) => {
       const j = lookup(p.state, p.county)!;
       return applicable(j.items, p)
         .filter((it) => countyItemAtPlace(it, p))
         .filter((it) => matchesCaliforniaCountyServiceArea(it.id, p))
-        .map((it) => ({
-          title: it.title,
-          category: it.category,
-          jurisdiction: "county" as const,
-          state: p.state,
-          authority: it.authority,
-          description: it.description,
-          ...draftSchedule(it),
-          url: it.url ? [...it.url] : undefined,
-          ...extras(it, j.checkedOn),
-          reason: `Business is located in ${countyLabel(j.county, j.state)}, ${j.state}`,
-        }));
+        .flatMap((it): ItemDraft[] => {
+          const unincorporated = it.requiresUnincorporatedLocation ? unincorporatedLocation(p) : true;
+          if (unincorporated === false) {
+            return [];
+          }
+          const detail = extras(it, j.checkedOn);
+          return [
+            {
+              title:
+                unincorporated === undefined && it.obligationType === "lodging_tax"
+                  ? "Check whether county lodging tax applies to your address"
+                  : it.title,
+              category: it.category,
+              jurisdiction: "county",
+              state: p.state,
+              authority: it.authority,
+              description: it.description,
+              url: it.url ? [...it.url] : undefined,
+              reason: `Business is located in ${countyLabel(j.county, j.state)}, ${j.state}`,
+              ...detail,
+              ...(unincorporated === undefined
+                ? {
+                    kind: "prompt" as const,
+                    verificationLevel: "page_only" as const,
+                    frequency: "ongoing" as const,
+                    penalty: undefined,
+                    provenance: detail.provenance
+                      ? { ...detail.provenance, confidence: "unconfirmed" as const }
+                      : undefined,
+                  }
+                : countyItemSchedule(it, p)),
+            },
+          ];
+        });
     },
   };
 }
@@ -261,6 +312,32 @@ export const localRules: Rule[] = [
     },
     items: (p) => {
       const s = stateInfo(p.state);
+      if (p.state === "CA") {
+        const outsideCity = unincorporatedLocation(p);
+        const hasCityRequirement =
+          outsideCity !== true &&
+          applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some(
+            (it) =>
+              it.obligationType === "business_license" &&
+              (it.verificationLevel ?? "requirement") === "requirement",
+          );
+        if (hasCityRequirement) {
+          return [];
+        }
+        return {
+          title: "Check whether a local business license is required",
+          category: "license",
+          jurisdiction: outsideCity === true ? "county" : "city",
+          state: p.state,
+          authority: "Local city or county licensing office",
+          description: s.local.description,
+          frequency: "once",
+          kind: "prompt",
+          verificationLevel: "page_only",
+          reason: `Business is located in ${p.city}, ${p.state}`,
+          url: s.local.url,
+        };
+      }
       return {
         title: `${s.local.title} — ${p.city}, ${countyLabel(p.county, p.state)}, ${s.name}`,
         category: "license",

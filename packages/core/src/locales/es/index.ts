@@ -20,6 +20,7 @@ import notes from "./strings/notes.json";
 import californiaRegionalRetail from "./strings/california-regional-retail-audit.json";
 import places from "./strings/places.json";
 import californiaLodgingEmployment from "./strings/california-lodging-and-employment-audit.json";
+import californiaLocalAudit from "./strings/california-local-audit.json";
 import reasons from "./strings/reasons.json";
 import rulesExtra from "./strings/rules-extra.json";
 import stateTaxes from "./strings/state-taxes.json";
@@ -27,6 +28,7 @@ import californiaPermitAudit from "./strings/california-permit-audit.json";
 import terms from "./strings/terms.json";
 import californiaRentalReporting from "./strings/california-rental-reporting-audit.json";
 import titles from "./strings/titles.json";
+import californiaRentalsAndSalesTax from "./strings/california-rental-and-sales-tax-audit.json";
 import { rulePatterns } from "./patterns-rules";
 import { authorityPatterns } from "./patterns-authority";
 import { patterns } from "./patterns";
@@ -54,6 +56,7 @@ export const es: Catalog = {
     ...californiaEmployerAndRenewalAudit,
     ...californiaWorksiteAndPayroll,
     ...places,
+    ...californiaLocalAudit,
     ...stateTaxes,
     ...californiaEmployerAudit,
     ...californiaPermitsAndEmployment,
@@ -73,6 +76,7 @@ export const es: Catalog = {
     ...localDescriptions,
     ...californiaRentalReporting,
     ...californiaLodgingEmployment,
+    ...californiaRentalsAndSalesTax,
     ...terms,
     ...rulesExtra,
     ...montanaAudit,

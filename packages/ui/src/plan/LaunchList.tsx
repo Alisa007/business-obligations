@@ -218,8 +218,12 @@ function LaunchListBody({
                   .filter((item): item is ComplianceItem => Boolean(item))
                   .slice(0, 2)
                   .map((item) => item.title);
-                // A date from the rules (a legal deadline or a filing schedule) is statutory; any other date is a planning allowance.
-                const statutory = Boolean(step.legalDeadline || (step.target && step.item.deadline));
+                // Deadline prose does not make a phase-end planning target a legal date.
+                const statutoryDate =
+                  step.legalDeadline ??
+                  (phase.id === "operate" && step.target === step.item.nextDue
+                    ? step.item.nextDue
+                    : undefined);
                 return (
                   <YStack key={step.item.id} gap="1">
                     <CheckStep
@@ -231,12 +235,9 @@ function LaunchListBody({
                       }}
                     />
                     <XStack flexWrap="wrap" gap="1.5" paddingLeft="8">
-                      {statutory ? (
+                      {statutoryDate ? (
                         <Chip outline tone="bad">
-                          {m.dueOn(
-                            date(step.legalDeadline ?? step.target),
-                            relativeDays(step.legalDeadline ?? step.target, plan.startDate),
-                          )}
+                          {m.dueOn(date(statutoryDate), relativeDays(statutoryDate, plan.startDate))}
                         </Chip>
                       ) : step.target ? (
                         <Chip>{m.by(date(step.target))}</Chip>
@@ -245,7 +246,7 @@ function LaunchListBody({
                       <Chip>{m.frequencies[step.item.frequency] ?? step.item.frequency}</Chip>
                       <Confidence item={step.item} />
                     </XStack>
-                    {statutory && (
+                    {statutoryDate && (
                       <Text fontSize="sm" color="placeholder-color" paddingLeft="8">
                         {m.triggeredBy(step.item.reason, step.item.deadline)}
                       </Text>

@@ -20,16 +20,12 @@ const runTogether = (url: string) => {
 
 // No working replacement was found for these yet; remove each from the list as it is fixed.
 const KNOWN: string[] = [
-  "https://corp.delaware.gov/howtoform//alt-entitytaxinstructions/",
-  "https://corp.delaware.gov/howtoform//paytaxes/",
   "https://doli.virginia.gov/resources/required-posters//employers",
   "https://dws.wyo.gov/dws-division/labor-standards/forms-and-resources/labor-law-poster//dws-division/unemployment-insurance/",
   "https://labor.delaware.gov/divisions/industrial-affairs-old/labor-law//divisions/unemployment-insurance/",
   "https://labor.nv.gov/Employer/Employer_Posters//Page/UI_Information_for_Employers",
   "https://revenue.delaware.gov/frequently-asked-questions/corporate-income-tax-faqs//business-tax-forms/",
-  "https://revenue.delaware.gov/frequently-asked-questions/corporate-income-tax-faqs//frequently-asked-questions/business-licenses-faqs/",
   "https://revenue.delaware.gov/frequently-asked-questions/corporate-income-tax-faqs//frequently-asked-questions/gross-receipts-tax-faqs/",
-  "https://revenue.delaware.gov/frequently-asked-questions/corporate-income-tax-faqs//frequently-asked-questions/withholding-tax-faqs/",
   "https://revenue.delaware.gov/frequently-asked-questions/corporate-income-tax-faqs//trade-names-faqs",
   "https://revenue.delaware.gov/frequently-asked-questions/corporate-income-tax-faqs//trade-names-faqs/",
   "https://stax.latax.la.gov/API//v1/UploadDocuments/853",
@@ -42,8 +38,6 @@ const KNOWN: string[] = [
   "https://workforce.alabama.gov/employers/posters//uc/employer.aspx",
   "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration//office/taxes/excise-tax-administration/sales-use-tax/sales-and-use-tax-faqs/",
   "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration//office/taxes/income-tax-administration/withholding-tax-branch/",
-  "https://www.in.gov/sos/business//business-filings/business-entityreport",
-  "https://www.in.gov/sos/business//taxes-fees/tax-registration",
   "https://www.labor.idaho.gov/businesses/labor-laws/required-posters//businesses/",
   "https://www.pacareerlink.pa.gov/jponline//Common/LandingPage/ReportNewHires",
   "https://www.tax.newmexico.gov/businesses/gross-receipts-overview//businesses/",

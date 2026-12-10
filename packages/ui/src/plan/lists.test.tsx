@@ -363,6 +363,26 @@ describe("business-obligations-ui in Spanish", () => {
     expect(list).toContain("<h3");
   });
 
+  it("does not label a phase-end license target as statutory merely because the item has deadline prose", () => {
+    const plan = planLaunch(
+      { entityType: "llc", state: "CA", city: "Bakersfield", county: "Kern" },
+      { startDate: "2026-12-09" },
+    );
+    const licensePhase = plan.phases.find((phase) => phase.id === "license")!;
+    const license = licensePhase.steps.find((step) => step.item.title.includes("Bakersfield business tax"))!;
+    expect(license.item.deadline).toBeTruthy();
+    expect(license.legalDeadline).toBeUndefined();
+    expect(license.target).toBe(licensePhase.end);
+    const html = render(
+      <LaunchList
+        plan={{ ...plan, steps: [license], phases: [{ ...licensePhase, steps: [license] }] }}
+        locale="en"
+      />,
+    );
+    expect(html).toContain("Suggested planning date:");
+    expect(html).not.toContain("Statutory deadline:");
+  });
+
   it("labels each date as a suggested planning date or a statutory deadline, with what triggers the deadline", () => {
     const html = render(<LaunchList plan={plan} locale="en" />);
     expect(html).toContain("Suggested planning date:");

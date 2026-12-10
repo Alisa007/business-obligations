@@ -57,7 +57,7 @@ export const en: Messages = {
   ifLate: "If late",
   sources: "Sources",
   pdf: " (PDF)",
-  archivedCopy: "archived copy",
+  archivedCopy: "archive history",
   data: "Data",
   checkedAgainst: (date) => `Checked against official pages on ${date}`,
   compiledFrom: (date) =>

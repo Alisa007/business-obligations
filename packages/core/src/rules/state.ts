@@ -1,3 +1,4 @@
+import { californiaFictitiousName } from "./state-california-fictitious-name";
 import { employerItems } from "./state-employer";
 import { louisianaIncomeReturns, louisianaSalesTax } from "./state-louisiana";
 import { describeFee, feeCost, penaltyOf } from "../fee";
@@ -522,19 +523,31 @@ export const stateRules: Rule[] = [
             jurisdiction: "state" as const,
             state: x.state,
             authority: agency.name,
-            description: `Collect sales tax from customers and remit on the filing frequency assigned by the state.${
-              s.localSalesTax === "state_administered"
-                ? " Local sales taxes are collected and remitted on the same state return; the rate depends on the delivery location."
-                : ""
-            }`,
-            rrule: "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12",
-            anchor: "assigned",
+            description:
+              x.state === "CA"
+                ? "Collect California sales or use tax as applicable and file on CDTFA’s assigned monthly, quarterly, quarterly-prepayment, fiscal-yearly or calendar-yearly schedule. Quarterly prepayment applies if CDTFA notifies you; generally make two prepayments in addition to the return. Most prepayments are due on the 24th of the following month, with special May–June timing. Applicable district tax is reported on the same state return."
+                : `Collect sales tax from customers and remit on the filing frequency assigned by the state.${
+                    s.localSalesTax === "state_administered"
+                      ? " Local sales taxes are collected and remitted on the same state return; the rate depends on the delivery location."
+                      : ""
+                  }`,
+            ...(x.state === "CA"
+              ? { frequency: "ongoing" as const }
+              : { rrule: "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12", anchor: "assigned" as const }),
             ...penaltyOf(s.salesTax),
             cost: FREE("There is no fee to file; the tax is the amount the return reports."),
             deadline:
-              "As assigned by the state (monthly, quarterly or yearly, by the amount of tax collected)",
+              x.state === "CA"
+                ? "As assigned by CDTFA; check prepayment dates if notified"
+                : "As assigned by the state (monthly, quarterly or yearly, by the amount of tax collected)",
             reason,
-            url: s.links.salesTax ?? agency.url,
+            url:
+              x.state === "CA"
+                ? [
+                    "https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-returns-filing-dates.htm",
+                    "https://cdtfa.ca.gov/services/make-a-prepayment.htm",
+                  ]
+                : (s.links.salesTax ?? agency.url),
           },
           ...local,
         ];
@@ -566,10 +579,11 @@ export const stateRules: Rule[] = [
   {
     id: "state.trade-name",
     description: "Assumed name / DBA registration at the level the state requires",
-    inputs: ["usesTradeName", "entityType", "state", "county", "city"],
+    inputs: ["usesTradeName", "entityType", "state", "county", "city", "californiaFictitiousNameFiledOn"],
     when: (p) => p.usesTradeName && info(p.state).dbaFiling !== "none",
     items: (p) => {
       const s = info(p.state);
+      if (p.state === "CA") return californiaFictitiousName(p);
       const where = s.dbaFiling;
       // Registered entities (LLCs, corporations, LPs) register their assumed names with the state filing agency.
       const entityRegisters = isSeparateEntity(p) && !s.dbaEntitiesFileLocally;

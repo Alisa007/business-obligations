@@ -141,10 +141,11 @@
         "title": "Renew Bakersfield business tax certificate",
         "category": "license",
         "authority": "City of Bakersfield Finance Department, Treasury Division",
-        "description": "The business tax certificate is valid until June 30 each year. The tax is due July 1 and must be paid before July 31 to avoid penalties; the city does not rely on courtesy reminders.",
-        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=31",
+        "description": "The annual business tax is due July 1 after the certificate expires on June 30. Renew by July 31 to avoid delinquency penalties.",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
         "url": [
-          "https://content.civicplus.com/api/assets/ca-bakersfield/67052738-18cd-4bc7-a3b5-03ea0bc76146"
+          "https://content.civicplus.com/api/assets/ca-bakersfield/c290897a-b8be-4bcd-85b7-6d1b81a4615b?cache=1800#page=1",
+          "https://content.civicplus.com/api/assets/6b5cc510-aa6e-4b74-8573-f1e9fd1c16fe?cache=1800#page=1"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -155,7 +156,9 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "deadlineNote": "renew by July 31 to avoid delinquency",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "bakersfield.building-permit",
@@ -213,11 +216,11 @@
         "title": "Renew Berkeley business license tax",
         "category": "license",
         "authority": "City of Berkeley Finance Department",
-        "description": "Business licenses expire December 31; renewal must be filed and paid before March 1, after which a 10% penalty and 1% monthly interest apply, with a further 40% penalty from April 1.",
-        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1",
-        "deadline": "Before March 1",
+        "description": "The annual renewal is due January 1 after the prior license expires December 31. Pay in full before March 1 to avoid penalties and interest.",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
         "url": [
-          "https://berkeleyca.gov/doing-business/operating-berkeley/business-tax/business-tax-certificate-renewals-changes"
+          "https://berkeleyca.gov/doing-business/operating-berkeley/business-tax/business-tax-certificate-renewals-changes-and-closures",
+          "https://berkeleyca.gov/sites/default/files/documents/online-business-license-portal-user-guide.pdf#page=37"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -229,7 +232,9 @@
           "rate": 50,
           "note": "10% after March 1 plus 1% monthly interest, and a further 40% penalty from April 1."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "deadlineNote": "pay before March 1 to avoid penalties and interest",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "berkeley.local-fire",
@@ -1544,11 +1549,11 @@
         "title": "Renew Fresno business tax certificate",
         "category": "license",
         "authority": "City of Fresno Finance Department, Business Tax Division",
-        "description": "Businesses in Fresno hold a business tax certificate. Most renew every six months and some annually; the tax is due within 30 days after each renewal period ends, with penalties after that.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "deadline": "30 days after the end of each renewal period",
-        "url": ["https://www.fresno.gov/finance/business-license/"],
+        "description": "The city assigns the renewal period. Most certificates renew every six months; some renew annually. Use the expiration shown on your certificate or the city-assigned schedule. The general payment rule is within 30 days after the renewal period ends, with some exceptions.",
+        "deadline": "Usually within 30 days after the assigned renewal period ends",
+        "url": [
+          "https://www.fresno.gov/finance/business-license-and-tax-certificate/frequently-asked-questions/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -1558,7 +1563,9 @@
           "basis": "not_stated",
           "note": "The city's page says penalties apply but gives no amount: late compliance may result in penalty fees."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "frequency": "ongoing",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "fresno.building-permit",
@@ -2066,11 +2073,14 @@
         "title": "Renew Irvine business license",
         "category": "license",
         "authority": "City of Irvine Business Licensing",
-        "description": "Licenses run for 12 months from the first day of the application month. The city mails a courtesy notice 45 days before expiration and assesses a penalty 60 days after.",
+        "description": "Licenses generally run for 12 months from the first day of the application month. Renew by the printed expiration date. A late penalty is assessed 60 days after the license expires; this is not the renewal deadline.",
         "rrule": "FREQ=YEARLY",
         "anchor": "license_issued",
-        "deadline": "Within 60 days after the 12-month term ends",
-        "url": ["https://cityofirvine.org/business-licensing"],
+        "deadline": "Renew by the expiration date on the license",
+        "url": [
+          "https://cityofirvine.gov/community-development/business-licensing",
+          "https://irvine.granicus.com/MetaViewer.php?event_id=1456&meta_id=94144&view_id=#page=8"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -2080,7 +2090,8 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "irvine.building-permit",
@@ -2328,13 +2339,16 @@
         "title": "Obtain and renew Los Angeles Business Tax Registration Certificate",
         "category": "license",
         "authority": "Los Angeles Office of Finance",
-        "description": "Businesses operating in the City of Los Angeles register for the business tax and renew annually; tax is based on gross receipts and business class.",
-        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1",
+        "description": "Register for the Los Angeles business tax and file an annual renewal even if no tax is due. The tax is due January 1; confirm the current penalty-free filing cutoff with the Office of Finance, normally the last day of February. A registered small business may qualify for an exemption if prior-year worldwide gross receipts were $100,000 or less and it files the renewal on time.",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
+        "deadlineNote": "confirm the current February filing cutoff",
         "url": [
-          "https://finance.lacity.gov/tax-education/business-tax-registration-renewal/renewal-deadlines-forms-and-online-services"
+          "https://finance.lacity.gov/register-new-business",
+          "https://finance.lacity.gov/business-tax-renewal-instructions",
+          "https://finance.lacity.gov/small-business-exemption-faq"
         ],
         "appliesTo": ["all"],
-        "checkedOn": "2026-10-19",
+        "checkedOn": "2026-12-09",
         "feeDetail": {
           "basis": "varies",
           "note": "The tax depends on the business classification and gross receipts under the Los Angeles business tax ordinance."
@@ -2468,6 +2482,25 @@
           "motel",
           "bed-and-breakfast"
         ]
+      },
+      {
+        "id": "los-angeles.city-home-sharing",
+        "title": "Check City of Los Angeles Home-Sharing registration",
+        "authority": "Los Angeles City Planning",
+        "category": "registration",
+        "description": "For stays of 30 consecutive days or less, check primary-residence eligibility before listing. Eligible regular hosts may operate up to 120 days per calendar year; hosting more requires Extended Home-Sharing approval. Check restrictions for rent-stabilized and other ineligible units, written landlord permission where applicable, and placement of the city registration number on listings. Renew the registration every 12 months.",
+        "url": ["https://planning.lacity.gov/node/134625", "https://planning.lacity.gov/node/133666"],
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only",
+        "activities": ["short-term-rental", "home-sharing", "short-term-residential-rental"]
       }
     ],
     "sourceUrl": ["https://finance.lacity.gov/register-new-business"],
@@ -4074,6 +4107,58 @@
           "motel",
           "bed-and-breakfast"
         ]
+      },
+      {
+        "id": "sandiego.rental-unit-business-tax",
+        "title": "Check San Diego Rental Unit Business Tax",
+        "authority": "City of San Diego Office of the City Treasurer",
+        "category": "payment",
+        "description": "Check the separate city tax on residential rental property, including property held out for rent for more than six days in the calendar year. Existing owners generally pay by March 1; new owners generally pay within 30 days after the bill is mailed. Verify your exemptions, property and bill. This is not the short-term rental license or transient occupancy tax.",
+        "url": [
+          "https://www.sandiego.gov/treasurer/taxesfees/btax/rtaxfaq",
+          "https://www.sandiego.gov/treasurer/taxesfees/btax/rtaxinfo"
+        ],
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only",
+        "naics": ["531110"],
+        "activities": [
+          "short-term-rental",
+          "home-sharing",
+          "short-term-residential-rental",
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property"
+        ]
+      },
+      {
+        "id": "sandiego.short-term-residential-occupancy",
+        "title": "Check San Diego Short-Term Residential Occupancy licensing",
+        "authority": "City of San Diego Office of the City Treasurer",
+        "category": "license",
+        "description": "For a city dwelling unit or portion rented to a guest for less than one month, check the Short-Term Residential Occupancy license and applicable tier. A host generally can hold one license and operate one dwelling unit. Licenses expire two years from issuance and do not transfer between hosts or properties. Check the transient occupancy tax certificate and separate quarterly reports for Tier 3 or Tier 4.",
+        "url": [
+          "https://www.sandiego.gov/treasurer/short-term-residential-occupancy",
+          "https://docs.sandiego.gov/municode/MuniCodeChapter05/Ch05Art10Division01.pdf"
+        ],
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only",
+        "activities": ["short-term-rental", "home-sharing", "short-term-residential-rental"]
       }
     ],
     "sourceUrl": ["https://www.sandiego.gov/treasurer/taxesfees/btax"],
@@ -4429,6 +4514,29 @@
         "frequency": "ongoing",
         "activities": ["short-term-rental", "home-sharing", "short-term-residential-rental"],
         "formId": "BOE-571-STR"
+      },
+      {
+        "id": "sf.certified-short-term-host",
+        "title": "Check San Francisco short-term rental host certification",
+        "authority": "San Francisco Office of Short-Term Rentals",
+        "category": "registration",
+        "description": "For stays of fewer than 30 nights in a residential unit, check permanent residency, normally at least 275 nights a year in that unit, and the 90-night annual limit on unhosted stays. Obtain a business registration certificate before applying to the Office of Short-Term Rentals. Check the narrow rules for a pending application and renew the host certificate every two years. Hotels and longer stays follow separate rules.",
+        "url": [
+          "https://sfplanning.org/str/become-certified-host",
+          "https://sfplanning.org/str/faqs-short-term-rentals",
+          "https://sfplanning.org/str/maintain-your-certified-host-status"
+        ],
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only",
+        "activities": ["short-term-rental", "home-sharing", "short-term-residential-rental"]
       }
     ],
     "sourceUrl": ["https://sftreasurer.org/business"],
