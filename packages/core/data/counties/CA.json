@@ -83,8 +83,11 @@
         "title": "Check the zoning rules (Alameda County)",
         "category": "permit",
         "authority": "County of Alameda",
-        "description": "The website of Alameda County has a page about zoning. Confirm whether it applies to your work or premises, and any fee, with the county.",
-        "url": ["https://www.acgov.org/cda/planning/ordinance/ordinance-links.htm"],
+        "description": "Alameda County Planning administers zoning for unincorporated addresses. Confirm the parcel and required approvals before committing to a site or changing its use. Inside an incorporated city, check city zoning instead.",
+        "url": [
+          "https://permit.acgov.org/LandUsePermit.aspx",
+          "https://acgov.org/cda/planning/ordinance/maps.htm"
+        ],
         "appliesTo": ["all"],
         "frequency": "once",
         "feeDetail": {
@@ -93,7 +96,7 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "obligationType": "zoning",
         "verificationLevel": "page_only"
       },
@@ -3001,6 +3004,59 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "listing"
+      },
+      {
+        "id": "los-angeles-ca.unincorporated-minimum-wage",
+        "title": "Check unincorporated Los Angeles County minimum wage",
+        "authority": "Los Angeles County Department of Consumer and Business Affairs",
+        "category": "recordkeeping",
+        "description": "The general rate is $18.47 per hour beginning July 1, 2026. It applies to covered employees who work at least two hours in a week in unincorporated Los Angeles County, for the hours worked there. Verify the actual work address, any higher applicable standard and the next July 1 update. This is not the City of Los Angeles rate.",
+        "url": [
+          "https://dcba.lacounty.gov/minimum-wage-for-businesses/",
+          "https://dcba.lacounty.gov/newsroom/2026-new-minimum-wage/",
+          "https://planning.lacounty.gov/how-do-i/find-my-zoning/"
+        ],
+        "frequency": "ongoing",
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "los-angeles-ca.unincorporated-hotel-worker-protections",
+        "title": "Check unincorporated Los Angeles County hotel worker protections",
+        "authority": "Los Angeles County Department of Consumer and Business Affairs",
+        "category": "recordkeeping",
+        "description": "For covered hotels at unincorporated worksites, safety devices for workers assigned to guest rooms or restrooms alone, paid reporting time and room-cleaning workload rules began April 1, 2026. The standard eight-hour cleaning limits are 4,500 square feet below 40 guest rooms and 3,500 square feet with 40 or more, subject to adjustments; exceeding the applicable limit triggers double pay for the workday. Check the six-hour housekeeping training requirement that began October 1, 2026.",
+        "url": [
+          "https://dcba.lacounty.gov/hotel-worker-protections/",
+          "https://file.lacounty.gov/SDSInter/bos/supdocs/208485.pdf",
+          "https://planning.lacounty.gov/how-do-i/find-my-zoning/"
+        ],
+        "frequency": "ongoing",
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only",
+        "naics": ["721110", "721120"],
+        "activities": [
+          "hotel",
+          "motel",
+          "hotel-operations",
+          "motel-operations",
+          "hotel-housekeeping-contractor",
+          "commercial-lodging"
+        ]
       }
     ],
     "checkedOn": "2026-10-16",
@@ -4461,11 +4517,14 @@
       },
       {
         "id": "orange.local-building",
-        "title": "Check the building and construction permit (Orange County)",
+        "title": "Check construction permits for unincorporated Orange County",
         "category": "permit",
-        "authority": "County of Orange",
-        "description": "The state's CalGOLD permit database lists a building and construction permit for Orange County. It covers the unincorporated area; inside a city, ask the city.",
-        "url": ["https://myoceservices.ocgov.com/LMS_Link"],
+        "authority": "OC Development Services",
+        "description": "OC Development Services handles permits for covered building work on private sites outside city limits. For a site in an incorporated city, use that city’s building authority. Check the actual parcel jurisdiction and the work proposed.",
+        "url": [
+          "https://pwds.oc.gov/service-areas/oc-development-services/building-safety",
+          "https://ocpwocds.oc.prod.acquia.prometdev.com/service-areas/oc-development-services/permitting-services/faqs"
+        ],
         "appliesTo": ["all"],
         "frequency": "per_event",
         "feeDetail": {
@@ -4474,18 +4533,21 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "orange.local-zoning",
-        "title": "Check the land use and zoning approval (Orange County)",
+        "title": "Check zoning approval for unincorporated Orange County",
         "category": "permit",
-        "authority": "County of Orange",
-        "description": "The state's CalGOLD permit database lists a land use and zoning approval for Orange County. It covers the unincorporated area; inside a city, ask the city.",
-        "url": ["https://myoceservices.ocgov.com/LMS_Link"],
+        "authority": "OC Development Services",
+        "description": "For a site outside city limits, check the proposed use with OC Development Services before opening or signing a lease. Incorporated cities handle zoning on property within their boundaries. Verify the address rather than relying on its mailing city.",
+        "url": [
+          "https://pwds.oc.gov/service-areas/oc-development-services/planning-development",
+          "https://ocpwocds.oc.prod.acquia.prometdev.com/service-areas/oc-development-services/permitting-services/faqs"
+        ],
         "appliesTo": ["all"],
         "frequency": "once",
         "feeDetail": {
@@ -4494,9 +4556,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "obligationType": "zoning",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "orange.local-hazmat",
@@ -4543,12 +4605,14 @@
       },
       {
         "id": "orange.local-fire",
-        "title": "Check the fire inspection or permit (Orange County)",
+        "title": "Check Orange County Fire Authority permits or inspections",
         "category": "permit",
-        "authority": "County of Orange",
-        "description": "The state's CalGOLD permit database lists a fire inspection or permit for Orange County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Orange County Fire Authority",
+        "description": "Contact OCFA about plan review, permits or inspections for covered activities in its member cities or unincorporated Orange County. OCFA does not serve every city; places such as Anaheim, Orange and Newport Beach have separate fire authorities. Confirm the actual site and whether its proposed use or operations need approval.",
         "url": [
-          "https://www.ocfa.org/AboutUs/Departments/CommunityRiskReductionDirectory/PreventionFieldServices.aspx"
+          "https://ocfa.org/about-us/member-cities/",
+          "https://ocfa.org/about-us/departments/community-risk-reduction/planning-development-services/",
+          "https://www.ocgov.com/residents/law-justice/law-enforcement-fire-public-safety/fire-departments"
         ],
         "appliesTo": ["all"],
         "frequency": "once",
@@ -4558,9 +4622,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "obligationType": "fire_permit",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only",
+        "issuerLevel": "district"
       },
       {
         "id": "orange-ca.business-license",
@@ -6103,6 +6168,87 @@
         "obligationType": "weights_measures",
         "naics": ["44", "45"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "san-mateo-ca.foodware-aware-jurisdictions",
+        "title": "Check San Mateo County area foodware rules for the actual site",
+        "authority": "San Mateo County Environmental Health and the adopting jurisdiction",
+        "description": "The County’s Foodware Aware rules cover its unincorporated area and cities that adopted the model ordinance, not every city in the county. Use approved fiber-based compostable foodware for covered disposables rather than conventional plastic, compostable plastic or foam; check glass, aluminum, lid and accessibility exceptions. Reusable dine-in requirements are stricter in Daly City, Half Moon Bay and Pacifica; check the city’s exceptions.",
+        "url": [
+          "https://www.smcsustainability.org/waste-reduction/food-service-ware-ordinance/",
+          "https://www.smcsustainability.org/waste-reduction/food-service-ware-ordinance/resources-for-local-jurisdictions/"
+        ],
+        "category": "recordkeeping",
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "verificationLevel": "page_only",
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhenAny": [
+          {
+            "field": "foodService",
+            "op": "==",
+            "value": true,
+            "description": "Prepares or serves food"
+          },
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "restaurant",
+            "description": "Operates a restaurant"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": [
+              "722",
+              "7223",
+              "7224",
+              "7225",
+              "72231",
+              "72232",
+              "72233",
+              "72241",
+              "72251",
+              "722310",
+              "722320",
+              "722330",
+              "722410",
+              "722511",
+              "722513",
+              "722514",
+              "722515",
+              "445110",
+              "445120",
+              "445131",
+              "445132",
+              "445291",
+              "311811"
+            ],
+            "description": "Operates in a relevant food service or retail category"
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": [
+              "restaurant",
+              "prepared-food",
+              "food-service",
+              "food-truck",
+              "catering",
+              "cafe",
+              "retail-food",
+              "bakery",
+              "food-delivery"
+            ],
+            "description": "Runs a food service or delivery activity"
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-16",

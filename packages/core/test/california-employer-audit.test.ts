@@ -58,7 +58,7 @@ describe("California employer and reporting audit", () => {
   });
 
   it("keeps CA SDI payment timing assigned while retaining quarterly wage reporting", () => {
-    const p = { ...ca, employeeCount: 1 };
+    const p = { ...ca, employeeCount: 1, californiaPayrollRegistered: true };
     const sdi = get(p, "State Disability Insurance and Paid Family Leave");
     expect(sdi?.description).toContain("DE 88");
     expect(sdi?.description).toContain("can be due sooner");

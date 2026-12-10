@@ -149,6 +149,15 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
   if (input.formationDate !== undefined && !isIsoDate(input.formationDate)) {
     throw new InvalidProfileError("`formationDate` must be YYYY-MM-DD");
   }
+  for (const field of [
+    "californiaRegistrationDate",
+    "firstTaxYearStartDate",
+    "californiaPayrollThresholdDate",
+  ] as const) {
+    if (input[field] !== undefined && !isIsoDate(input[field])) {
+      throw new InvalidProfileError(`\`${field}\` must be YYYY-MM-DD`);
+    }
+  }
   const fye = input.fiscalYearEndMonth ?? 12;
   if (!Number.isInteger(fye) || fye < 1 || fye > 12) {
     throw new InvalidProfileError("`fiscalYearEndMonth` must be an integer 1–12");
@@ -158,6 +167,8 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
       throw new InvalidProfileError(`\`${name}\` must be a non-negative number`);
     }
   };
+  nonNeg("californiaLlcTotalIncomeUsd", input.californiaLlcTotalIncomeUsd);
+  nonNeg("californiaQuarterlyWagesUsd", input.californiaQuarterlyWagesUsd);
   nonNeg("employeeCount", input.employeeCount);
   nonNeg("fullTimeEmployeeCount", input.fullTimeEmployeeCount);
   if (input.ownerCount !== undefined && !(Number.isInteger(input.ownerCount) && input.ownerCount >= 1)) {
