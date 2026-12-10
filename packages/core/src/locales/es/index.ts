@@ -4,6 +4,7 @@ import californiaEmployerAndRenewalAudit from "./strings/california-employer-and
 import californiaWorksiteAndPayroll from "./strings/california-worksite-and-payroll-audit.json";
 import caCountyMobileFood43 from "./strings/california-county-mobile-food-audit-43.json";
 import caCountyMobileFood44 from "./strings/california-county-mobile-food-audit-44.json";
+import caCountyMobileFood45 from "./strings/california-county-mobile-food-audit-45.json";
 import caCountyCottageFood42 from "./strings/california-county-cottage-food-audit-42.json";
 import caCountyCottageFood41 from "./strings/california-county-cottage-food-audit-41.json";
 import caCountyHomeOccupation40 from "./strings/california-county-home-occupation-audit-40.json";
@@ -79,6 +80,7 @@ export const es: Catalog = {
     ...caCountyCottageFood42,
     ...caCountyMobileFood43,
     ...caCountyMobileFood44,
+    ...caCountyMobileFood45,
     ...caCityLicense36,
     ...caCountyLicense35,
     ...caCityLicense34,
