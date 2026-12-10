@@ -62,7 +62,10 @@ describe("California rental and sales tax data", () => {
   });
 
   it("shows CDTFA's assigned schedule and prepayments without silently assigning every seller monthly", () => {
-    const profile = p("San Diego", "San Diego", { sellsTaxableGoods: true });
+    const profile = p("San Diego", "San Diego", {
+      sellsTaxableGoods: true,
+      californiaMarketplaceOnly: false,
+    });
     const sale = locate(profile, /File sales tax returns/);
     expect(sale?.frequency).toBe("ongoing");
     expect(sale?.description).toMatch(/quarterly-prepayment.*notifies you.*two prepayments.*24th/);

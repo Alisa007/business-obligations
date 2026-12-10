@@ -344,6 +344,86 @@
           "https://berkeleyca.gov/doing-business/operating-berkeley/business-tax/new-business-tax-certificates"
         ],
         "checkedOn": "2026-12-09"
+      },
+      {
+        "id": "berkeley.single-use-foodware",
+        "title": "Check Berkeley dine-in reusables, takeout materials and disposable cup charge",
+        "authority": "City of Berkeley Zero Waste Division",
+        "description": "Use reusable foodware for on-site dining unless an exception or city waiver applies. Covered disposable takeout foodware generally must be BPI-certified compostable. Separately itemize a $0.25 charge on disposable beverage cups and disclose it before purchase; customers showing a WIC card or voucher or an EBT card are exempt. Offer single-use accessories only upon request or at a self-service station and allow opt-in on delivery platforms.",
+        "url": [
+          "https://berkeleyca.gov/doing-business/operating-berkeley/food-service/single-use-foodware-rules"
+        ],
+        "category": "recordkeeping",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhenAny": [
+          {
+            "field": "foodService",
+            "op": "==",
+            "value": true,
+            "description": "Prepares or serves food"
+          },
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "restaurant",
+            "description": "Operates a restaurant"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": [
+              "722",
+              "7223",
+              "7224",
+              "7225",
+              "72231",
+              "72232",
+              "72233",
+              "72241",
+              "72251",
+              "722310",
+              "722320",
+              "722330",
+              "722410",
+              "722511",
+              "722513",
+              "722514",
+              "722515",
+              "445110",
+              "445120",
+              "445131",
+              "445132",
+              "445291",
+              "311811"
+            ],
+            "description": "Operates in a relevant food service or retail category"
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": [
+              "restaurant",
+              "prepared-food",
+              "food-service",
+              "food-truck",
+              "catering",
+              "cafe",
+              "retail-food",
+              "bakery",
+              "food-delivery"
+            ],
+            "description": "Runs a food service or delivery activity"
+          }
+        ]
       }
     ],
     "sourceUrl": [
@@ -2314,6 +2394,50 @@
         ]
       },
       {
+        "id": "los-angeles.city-fair-work-week",
+        "title": "Check City of Los Angeles Fair Work Week scheduling rules",
+        "authority": "City of Los Angeles Office of Wage Standards",
+        "category": "recordkeeping",
+        "description": "This city law generally covers retail businesses in NAICS sectors 44 and 45 with at least 300 employees worldwide, for minimum-wage-eligible workers working at least two hours in a week in the city. Give a good-faith schedule estimate and schedules at least 14 days in advance; check predictability pay, offers of available hours and the special rules for shifts less than 10 hours apart.",
+        "url": [
+          "https://wagesla.lacity.gov/fair-work-week-information",
+          "https://wagesla.lacity.org/sites/g/files/wph1941/files/2023-09/FWWO-RulesandRegulations-2023-09.pdf"
+        ],
+        "frequency": "ongoing",
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only",
+        "naics": ["44", "45"],
+        "activities": ["retail", "retail-operations"]
+      },
+      {
+        "id": "los-angeles.city-fair-chance-hiring",
+        "title": "Check City of Los Angeles Fair Chance Initiative for Hiring",
+        "authority": "City of Los Angeles Office of Wage Standards",
+        "category": "recordkeeping",
+        "description": "The city’s private-employer ordinance generally applies at 10 or more qualifying employees, counting minimum-wage-eligible employees who work at least two hours a week on average in the city. For covered hiring, wait until a conditional offer before asking about criminal history. Follow the city’s assessment and notice process, and keep the position open at least five business days after the applicant receives a proposed adverse-action notice. Apply the separate state rule as well.",
+        "url": [
+          "https://bca.lacity.gov/fair-chance",
+          "https://codelibrary.amlegal.com/codes/los_angeles/latest/lamc/0-0-0-293441"
+        ],
+        "frequency": "per_event",
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only"
+      },
+      {
         "id": "los-angeles.city-home-sharing",
         "title": "Check City of Los Angeles Home-Sharing registration",
         "authority": "Los Angeles City Planning",
@@ -2339,6 +2463,7 @@
   },
   {
     "city": "Menifee",
+    "aliases": ["Sun City"],
     "status": "rules",
     "note": "Menifee requires all businesses operating in the city to be licensed and requires certificates of occupancy for businesses operating from commercial or industrial buildings.",
     "counties": ["Riverside"],
@@ -2348,10 +2473,13 @@
         "title": "Renew a Menifee business license",
         "category": "license",
         "authority": "City of Menifee Finance Department",
-        "description": "Menifee requires all businesses located in or operating within the city to obtain a business license and provides an annual renewal season.",
+        "description": "Menifee requires businesses located in or operating within the city to obtain a business license and provides an annual renewal season. Sun City is an incorporated Menifee neighborhood; confirm the business address is within city limits rather than relying on the postal name.",
         "rrule": "FREQ=YEARLY",
         "anchor": "license_issued",
-        "url": ["https://www.cityofmenifee.us/BusinessLicense"],
+        "url": [
+          "https://www.cityofmenifee.us/BusinessLicense",
+          "https://cityofmenifee.us/Archive.aspx?ADID=905#page=45"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -2421,7 +2549,10 @@
         "verificationLevel": "page_only"
       }
     ],
-    "sourceUrl": ["https://www.cityofmenifee.us/BusinessLicense"],
+    "sourceUrl": [
+      "https://www.cityofmenifee.us/BusinessLicense",
+      "https://cityofmenifee.us/Archive.aspx?ADID=905#page=45"
+    ],
     "checkedOn": "2026-10-13"
   },
   {
@@ -2788,6 +2919,88 @@
         "verificationLevel": "page_only",
         "naics": ["531110"],
         "activities": ["residential-rental", "residential-property-leasing", "residential-rental-property"]
+      },
+      {
+        "id": "oakland.reusable-foodware",
+        "title": "Check Oakland reusable foodware for dine-in and takeout",
+        "authority": "City of Oakland",
+        "description": "Since July 1, 2025, covered Oakland prepared-food vendors generally must use reusable foodware for on-site dining. For takeout, accommodate customer-provided reusable containers when clean and safe, and provide single-use accessories only upon request or at a self-service station. Check Oakland’s approved disposable materials and accessibility rules. These are City foodware rules, separate from reusable shopping-bag rules.",
+        "url": [
+          "https://www.oaklandca.gov/Business/For-Business-Owners/Business-Resources/Oakland-Food-Business-and-Restaurant-Resources",
+          "https://oakland.legistar.com/LegislationDetail.aspx?GUID=7CFB5B14-3DF2-4F19-A7CB-BD29E54865A2&ID=6393013&Options=&Search=",
+          "https://www.oaklandca.gov/files/assets/city/v/1/city-administrator/documents/sustainability/july-2025-newsletter.pdf"
+        ],
+        "category": "recordkeeping",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhenAny": [
+          {
+            "field": "foodService",
+            "op": "==",
+            "value": true,
+            "description": "Prepares or serves food"
+          },
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "restaurant",
+            "description": "Operates a restaurant"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": [
+              "722",
+              "7223",
+              "7224",
+              "7225",
+              "72231",
+              "72232",
+              "72233",
+              "72241",
+              "72251",
+              "722310",
+              "722320",
+              "722330",
+              "722410",
+              "722511",
+              "722513",
+              "722514",
+              "722515",
+              "445110",
+              "445120",
+              "445131",
+              "445132",
+              "445291",
+              "311811"
+            ],
+            "description": "Operates in a relevant food service or retail category"
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": [
+              "restaurant",
+              "prepared-food",
+              "food-service",
+              "food-truck",
+              "catering",
+              "cafe",
+              "retail-food",
+              "bakery",
+              "food-delivery"
+            ],
+            "description": "Runs a food service or delivery activity"
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://www.oaklandca.gov/services/apply-for-a-business-tax-certificate"],
@@ -4133,6 +4346,28 @@
         "checkedOn": "2026-12-09"
       },
       {
+        "id": "sf.public-health-emergency-leave",
+        "title": "Check San Francisco Public Health Emergency Leave",
+        "authority": "San Francisco Office of Labor Standards Enforcement",
+        "category": "recordkeeping",
+        "description": "Employers with 100 or more employees worldwide must make up to 80 hours of paid Public Health Emergency Leave available per calendar year to covered employees working in San Francisco, based on their work schedule. Allocate it on January 1 for existing staff; employees hired later are allocated leave at their first qualifying emergency. It is not ordinary paid sick leave. Post the city notice and report the available balance as required; check limited exceptions for health care providers and emergency responders.",
+        "url": [
+          "https://www.sfgov.org/olse/public-health-emergency-leave-ordinance",
+          "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_laboremployment/0-0-0-491",
+          "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_laboremployment/0-0-0-534"
+        ],
+        "frequency": "ongoing",
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only"
+      },
+      {
         "id": "sf.certified-short-term-host",
         "title": "Check San Francisco short-term rental host certification",
         "authority": "San Francisco Office of Short-Term Rentals",
@@ -4376,6 +4611,89 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "san-mateo.disposable-food-service-ware",
+        "title": "Check San Mateo disposable foodware materials and purchase records",
+        "authority": "City of San Mateo and San Mateo County Environmental Health",
+        "description": "When providing prepared food in the City of San Mateo, do not use disposable polystyrene serviceware. Use compliant compostable options for covered disposable cups, plates, utensils and containers, and check the current approved-product and exemption lists. Keep records of compliant disposable foodware purchases for at least three years. Confirm accessibility exceptions, including noncompostable straws requested for medical needs or disabilities.",
+        "url": [
+          "https://www.cityofsanmateo.org/4551/Disposable-Food-Service-Ware-Ordinance",
+          "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/5.89.030",
+          "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/5.89.040",
+          "https://law.cityofsanmateo.org/us/ca/cities/san-mateo/code/5.89.050"
+        ],
+        "category": "recordkeeping",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhenAny": [
+          {
+            "field": "foodService",
+            "op": "==",
+            "value": true,
+            "description": "Prepares or serves food"
+          },
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "restaurant",
+            "description": "Operates a restaurant"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": [
+              "722",
+              "7223",
+              "7224",
+              "7225",
+              "72231",
+              "72232",
+              "72233",
+              "72241",
+              "72251",
+              "722310",
+              "722320",
+              "722330",
+              "722410",
+              "722511",
+              "722513",
+              "722514",
+              "722515",
+              "445110",
+              "445120",
+              "445131",
+              "445132",
+              "445291",
+              "311811"
+            ],
+            "description": "Operates in a relevant food service or retail category"
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": [
+              "restaurant",
+              "prepared-food",
+              "food-service",
+              "food-truck",
+              "catering",
+              "cafe",
+              "retail-food",
+              "bakery",
+              "food-delivery"
+            ],
+            "description": "Runs a food service or delivery activity"
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://cityofsanmateo.org/index.aspx?NID=304"],
@@ -7041,6 +7359,37 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "right_of_way_work"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "mission-viejo.commercial-certificate-of-occupancy",
+        "title": "Check Mission Viejo’s commercial certificate of occupancy",
+        "authority": "Mission Viejo Building Services Division",
+        "description": "A new business in a commercial building generally needs a City certificate of occupancy before occupying its space, even when it does not need tenant improvements. Check the proposed use with Planning and submit the certificate application, site or floor plan, and use description. Home-based businesses follow separate home-occupation standards. This is not a general City business license.",
+        "url": [
+          "https://www.missionviejo.gov/departments/economic-development/business-questions",
+          "https://www.missionviejo.gov/departments/community-development/client-self-service",
+          "https://www.missionviejo.gov/file/11618/download?token=wgS6ePXw"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": false,
+            "description": "Not a home-based business"
+          }
+        ],
+        "obligationType": "certificate_of_occupancy"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -7060,8 +7409,12 @@
         "title": "Review applicable local licenses and permits in Santa Monica",
         "category": "license",
         "authority": "Santa Monica local licensing authority",
-        "description": "Santa Monica requires businesses to obtain a city business license and pay the applicable tax before commencing; new businesses must apply within 30 days of starting and annual renewals are due by August 31, with late penalties after the delinquency date.",
-        "url": ["https://www.santamonica.gov/topic-explainers/how-to-apply-for-a-business-license"],
+        "description": "Santa Monica requires an applicable city business license and tax for new businesses. Annual renewal is due July 1. August 31 is the last day to renew before the account is delinquent on September 1.",
+        "url": [
+          "https://www.santamonica.gov/topic-explainers/how-to-apply-for-a-business-license",
+          "https://businesslicense.smgov.net/PrimeWeb/Renew/Renew1/BusinessLicense",
+          "https://ecode360.com/46037709"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -7071,7 +7424,9 @@
           "basis": "not_stated",
           "note": "The city's page says penalties apply but gives no amount: sources describe a range of 20% to 100%, which could not be confirmed against the city's current schedule."
         },
-        "rrule": "FREQ=YEARLY;BYMONTH=8;BYMONTHDAY=31",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
+        "deadlineNote": "renew by August 31 to avoid delinquency",
+        "checkedOn": "2026-12-09",
         "obligationType": "business_license",
         "verificationLevel": "link_only"
       },
@@ -13179,6 +13534,32 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "aliso-viejo.commercial-business-registration",
+        "title": "Check Aliso Viejo’s commercial business registration before opening",
+        "authority": "Aliso Viejo Planning Division",
+        "description": "Aliso Viejo has no City business license, but it generally requires a business registration form and floor plan for a new business in a commercial tenant space, a move, an ownership change, or a business name change. Confirm zoning and get required approvals before operating. Home-based businesses and established businesses based outside the City that only do work there do not file this form. Confirm whether the existing certificate of occupancy removes the need to re-register.",
+        "url": ["https://avcity.org/442/Business-Registration"],
+        "category": "registration",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": false,
+            "description": "Not a home-based business"
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -20166,41 +20547,6 @@
     "checkedOn": "2026-10-21"
   },
   {
-    "city": "Sun City",
-    "counties": ["Riverside"],
-    "status": "rules",
-    "sourceUrl": [
-      "https://rivco.gov/business-licenses-and-permits",
-      "https://rivco.gov/starting-business-riverside-county"
-    ],
-    "items": [
-      {
-        "id": "sun-city.riverside-business-registration",
-        "title": "Register a business in unincorporated Sun City",
-        "category": "license",
-        "authority": "Riverside County Transportation and Land Management Agency",
-        "description": "Sun City is an unincorporated Riverside County community; businesses there must follow the county's unincorporated-area business registration and licensing program and obtain applicable land-use permits.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": [
-          "https://rivco.gov/business-licenses-and-permits",
-          "https://rivco.gov/starting-business-riverside-county"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "Registration and permit requirements depend on business activity and county review."
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": "The county pages do not state one universal late penalty."
-        },
-        "obligationType": "business_license"
-      }
-    ],
-    "checkedOn": "2026-10-21"
-  },
-  {
     "city": "Sun Valley",
     "counties": ["Los Angeles"],
     "status": "rules",
@@ -21005,6 +21351,87 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "albany.sustainable-foodware",
+        "title": "Check Albany dine-in reusables, takeout materials and disposable cup charge",
+        "authority": "City of Albany Community Development Department",
+        "description": "Under Albany’s Sustainable Foodware Ordinance, covered dine-in service uses reusable foodware and utensils, with limited exceptions. Offer reusable takeout items or compliant disposables made from compostable natural fiber, glass or aluminum, not compostable plastic. Accept suitable clean customer containers and itemize the $0.25 disposable cup charge, which the vendor retains. Customers showing WIC or EBT credentials and people with disabilities are exempt from the cup charge.",
+        "url": [
+          "https://www.albanyca.gov/Departments/Community-Development/Solid-Waste-Recycling/Foodware",
+          "https://ecode360.com/45465438"
+        ],
+        "category": "recordkeeping",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhenAny": [
+          {
+            "field": "foodService",
+            "op": "==",
+            "value": true,
+            "description": "Prepares or serves food"
+          },
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "restaurant",
+            "description": "Operates a restaurant"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": [
+              "722",
+              "7223",
+              "7224",
+              "7225",
+              "72231",
+              "72232",
+              "72233",
+              "72241",
+              "72251",
+              "722310",
+              "722320",
+              "722330",
+              "722410",
+              "722511",
+              "722513",
+              "722514",
+              "722515",
+              "445110",
+              "445120",
+              "445131",
+              "445132",
+              "445291",
+              "311811"
+            ],
+            "description": "Operates in a relevant food service or retail category"
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": [
+              "restaurant",
+              "prepared-food",
+              "food-service",
+              "food-truck",
+              "catering",
+              "cafe",
+              "retail-food",
+              "bakery",
+              "food-delivery"
+            ],
+            "description": "Runs a food service or delivery activity"
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
@@ -23112,6 +23539,36 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "grading"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "dana-point.conditional-certificate-of-occupancy",
+        "title": "Check whether Dana Point requires a new certificate of occupancy",
+        "authority": "Dana Point Building and Safety",
+        "description": "Dana Point generally requires a certificate for a change in use or occupancy classification, or for tenant improvements that need a building permit. A move into space with the same use and no work requiring a permit generally does not require a new certificate. A change of owner or business name alone is not a trigger. Verify the existing approved use with the City. Its separate commercial business registration program is voluntary.",
+        "url": [
+          "https://www.danapoint.org/Services/Permit-Center/Certificate-of-Occupancy",
+          "https://www.danapoint.org/Services/Permit-Center/Business-Registration"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": false,
+            "description": "Not a home-based business"
+          }
+        ],
+        "obligationType": "certificate_of_occupancy"
       }
     ],
     "sourceUrl": ["https://www.danapoint.org/businesses/business-registration"],
