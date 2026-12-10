@@ -17,6 +17,7 @@ import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
 import { isCorpLike, isUnincorporated } from "../entity";
 import { californiaIndependentFoodOffice, californiaHomeFood } from "./california-permits";
+import { isCaliforniaFixedFoodSeed, matchesCaliforniaFixedFoodSeed } from "./california-fixed-food";
 import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
 import {
   californiaRetailWithoutNaics,
@@ -59,12 +60,13 @@ export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] 
         (it.id !== "alameda-ca.mobile-food-permit" || normalizeCity(p.city) !== "berkeley")
       );
     })
-    .filter(
-      (it) =>
-        (!it.naics && !it.activities) ||
-        it.naics?.some((prefix) => p.naics?.startsWith(prefix)) ||
-        californiaRetailWithoutNaics(it.id, p) ||
-        it.activities?.some((activity) => p.activities?.includes(activity)),
+    .filter((it) =>
+      isCaliforniaFixedFoodSeed(it.id)
+        ? matchesCaliforniaFixedFoodSeed(it.id, p)
+        : (!it.naics && !it.activities) ||
+          it.naics?.some((prefix) => p.naics?.startsWith(prefix)) ||
+          californiaRetailWithoutNaics(it.id, p) ||
+          it.activities?.some((activity) => p.activities?.includes(activity)),
     )
     .filter(
       (it) => allHold(it.appliesWhen, p) && anyHold(it.appliesWhenAny, p) && worksiteScopeMatches(it.id, p),
