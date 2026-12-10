@@ -3,6 +3,7 @@ import { labels } from "./labels";
 import californiaEmployerAndRenewalAudit from "./strings/california-employer-and-renewal-audit.json";
 import deadlines from "./strings/deadlines.json";
 import authority from "./strings/authority.json";
+import californiaAudit from "./strings/california-audit.json";
 import descriptions from "./strings/descriptions.json";
 import californiaRenewalsAndEmployer from "./strings/california-renewals-and-employer-audit.json";
 import industries from "./strings/industries.json";
@@ -66,6 +67,7 @@ export const es: Catalog = {
     ...montanaAudit19,
     ...laMtAudit20,
     ...laAudit21,
+    ...californiaAudit,
   },
   patterns: [
     ...localPatterns,
