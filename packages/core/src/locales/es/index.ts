@@ -1,3 +1,4 @@
+import caFixedFood51 from "./strings/california-fixed-food-audit-51.json";
 import caFixedFood50 from "./strings/california-fixed-food-audit-50.json";
 import caFixedFood49 from "./strings/california-fixed-food-audit-49.json";
 import caFixedFood48 from "./strings/california-fixed-food-audit-48.json";
@@ -91,6 +92,7 @@ export const es: Catalog = {
     ...caFixedFood48,
     ...caFixedFood49,
     ...caFixedFood50,
+    ...caFixedFood51,
     ...caCityLicense36,
     ...caCountyLicense35,
     ...caCityLicense34,

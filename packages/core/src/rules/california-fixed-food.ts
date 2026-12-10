@@ -4,6 +4,16 @@ import { californiaHomeFood } from "./california-permits";
 
 // These seeds replace broad retail listings; do not apply their fixed-site workflow to a mobile or home-only operation.
 const fixedFoodIds = new Set([
+  "butte-ca.fixed-food-permit",
+  "glenn.local-food-health",
+  "siskiyou-ca.fixed-food-permit",
+  "tuolumne-ca.fixed-food-permit",
+  "lake-ca.local-food-health",
+  "nevada-ca.local-food-health",
+  "shasta-ca.fixed-food-permit",
+  "san-joaquin-ca.fixed-food-permit",
+  "imperial-ca.fixed-food-permit",
+  "inyo-ca.fixed-food-permit",
   "kern-ca.fixed-food-permit",
   "humboldt.local-food-health",
   "placer-ca.fixed-food-permit",
