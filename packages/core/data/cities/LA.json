@@ -175,29 +175,58 @@
   {
     "city": "Kenner",
     "status": "rules",
-    "reason": "city-license-unconfirmed",
     "items": [
       {
         "id": "kenner.local-licenses",
-        "title": "Review applicable local licenses and permits in Kenner",
+        "title": "Obtain a Kenner occupational business license before opening",
         "category": "license",
-        "authority": "Kenner local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.la.gov/business-services/file-business-documents"],
+        "authority": "City of Kenner Office of Occupational Licenses",
+        "description": "Apply to Kenner before starting business inside the city. Ask the city about zoning and agency approvals for your premises. Contractors or tradespeople may need to supply the applicable state contractor license or trade credential with the city application. The city license is not the parish tax registration.",
+        "url": [
+          "https://www.kenner.la.us/201/Occupational-Business-Licenses",
+          "https://kenner.la.us/206/Contractors-Tradesmen"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "basis": "unknown"
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
-        }
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
+      },
+      {
+        "id": "kenner.occupational-license-renewal",
+        "title": "Renew your Kenner occupational business license",
+        "category": "filing",
+        "authority": "City of Kenner Office of Occupational Licenses",
+        "description": "The annual city occupational license tax is due January 1 and is delinquent March 1. Use the city’s filing instructions and renewal notice. Confirm whether a move, ownership change, or change of business activity requires a new application.",
+        "url": [
+          "https://www.kenner.la.us/201/Occupational-Business-Licenses",
+          "https://www.kenner.la.us/DocumentCenter/View/1086/Rev-Instructions-for-Applying-for-Occupational-License-PDF"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "assigned",
+        "deadline": "January 1; becomes delinquent March 1",
+        "obligationType": "business_license"
       }
     ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.la.gov/business-services/file-business-documents"],
+    "checkedOn": "2026-12-09",
+    "sourceUrl": [
+      "https://www.kenner.la.us/201/Occupational-Business-Licenses",
+      "https://www.kenner.la.us/DocumentCenter/View/1086/Rev-Instructions-for-Applying-for-Occupational-License-PDF"
+    ],
     "counties": ["Jefferson Parish"]
   },
   {
