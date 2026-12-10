@@ -1,18 +1,27 @@
 import type { Catalog } from "../../i18n";
 import { labels } from "./labels";
+import californiaEmployerAndRenewalAudit from "./strings/california-employer-and-renewal-audit.json";
 import deadlines from "./strings/deadlines.json";
 import authority from "./strings/authority.json";
 import descriptions from "./strings/descriptions.json";
+import californiaRenewalsAndEmployer from "./strings/california-renewals-and-employer-audit.json";
 import industries from "./strings/industries.json";
 import localDescriptions from "./strings/local-descriptions.json";
 import local from "./strings/local.json";
+import montanaAudit from "./strings/montana-audit.json";
+import montanaAudit19 from "./strings/montana-audit-19.json";
+import laMtAudit20 from "./strings/la-mt-audit-20.json";
+import laAudit21 from "./strings/la-audit-21.json";
 import californiaWorkplaceAndLocalAudit from "./strings/california-workplace-and-local-audit.json";
 import notes from "./strings/notes.json";
+import californiaRegionalRetail from "./strings/california-regional-retail-audit.json";
 import places from "./strings/places.json";
 import reasons from "./strings/reasons.json";
 import rulesExtra from "./strings/rules-extra.json";
 import stateTaxes from "./strings/state-taxes.json";
+import californiaPermitAudit from "./strings/california-permit-audit.json";
 import terms from "./strings/terms.json";
+import californiaRentalReporting from "./strings/california-rental-reporting-audit.json";
 import titles from "./strings/titles.json";
 import { rulePatterns } from "./patterns-rules";
 import { authorityPatterns } from "./patterns-authority";
@@ -35,21 +44,30 @@ export const es: Catalog = {
   strings: {
     [ENGLISH_DISCLAIMER]: labels.disclaimer!,
     ...stateNames,
+    ...californiaEmployerAndRenewalAudit,
     ...places,
     ...stateTaxes,
     sole_prop: "empresa individual",
     ...californiaWorkplaceAndLocalAudit,
     ...notes,
+    ...californiaRegionalRetail,
     ...deadlines,
+    ...californiaPermitAudit,
     ...titles,
+    ...californiaRenewalsAndEmployer,
     ...reasons,
     ...descriptions,
     ...local,
     ...industries,
     ...authority,
     ...localDescriptions,
+    ...californiaRentalReporting,
     ...terms,
     ...rulesExtra,
+    ...montanaAudit,
+    ...montanaAudit19,
+    ...laMtAudit20,
+    ...laAudit21,
   },
   patterns: [
     ...localPatterns,
