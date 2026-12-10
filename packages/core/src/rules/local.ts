@@ -63,7 +63,7 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
   const level = it.verificationLevel ?? "requirement";
   const confirmed = level === "requirement";
   return {
-    ...(confirmed ? {} : { kind: "prompt" as const, verificationLevel: level }),
+    ...(!confirmed || it.kind === "prompt" ? { kind: "prompt" as const, verificationLevel: level } : {}),
     ...(it.obligationType ? { obligationType: it.obligationType } : {}),
     ...(it.classification ? { classification: it.classification } : {}),
     ...(it.issuerLevel ? { issuerLevel: it.issuerLevel } : {}),
@@ -207,13 +207,19 @@ export const localRules: Rule[] = [
     description: "General local business license for the state's licensing regime",
     inputs: ["state", "city", "county", "zip", "homeBased"],
     when: (p) =>
-      !["MT", "LA"].includes(p.state) ||
+      !["MT", "LA", "CA"].includes(p.state) ||
       ![
         ...(findCity(p.state, p.city, p.county)?.items ?? []),
         ...(p.state === "LA"
           ? (findCounty(p.state, p.county)?.items ?? []).filter((it) => countyItemAtPlace(it, p))
           : []),
-      ].some((it) => it.supersedes?.includes("local.business-license") && applicable([it], p).length > 0),
+      ].some(
+        (it) =>
+          it.supersedes?.includes("local.business-license") &&
+          applicable([it], p).length > 0 &&
+          (p.state !== "CA" ||
+            (it.kind !== "prompt" && (it.verificationLevel ?? "requirement") === "requirement")),
+      ),
     items: (p) => {
       const s = stateInfo(p.state);
       return {
