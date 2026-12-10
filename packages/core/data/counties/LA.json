@@ -1433,9 +1433,56 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "lafourche-la.parish-sales-tax-return",
+        "title": "File the Lafourche Parish sales and use tax return",
+        "category": "filing",
+        "authority": "Lafourche Parish School Board Sales and Use Tax Department",
+        "description": "Register and file with the school board’s central sales and use tax department, including covered local transactions in Thibodaux. The current parish return uses jurisdiction columns and the collector’s assigned filing period. Use the collector’s form and check the reporting-date exceptions before the usual 20th-day cutoff.",
+        "url": [
+          "https://lpsd.ss13.sharpschool.com/departments/sales_tax",
+          "https://lulstb.com/lafourche/",
+          "https://parishe-file.revenue.louisiana.gov/FaqPDFs/ReportingDateRule.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "deadline": "Assigned reporting period; generally by the 20th after the period ends",
+        "formId": "Lafourche Parish Sales and Use Tax Return",
+        "appliesWhenAny": [
+          {
+            "field": "sellsTaxableGoods",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "industry",
+            "op": "in",
+            "value": ["retail", "restaurant"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["taxable_services", "taxable_use_purchases", "taxable_rentals"]
+          }
+        ],
+        "appliesWhen": [
+          {
+            "field": "activities",
+            "op": "!=",
+            "value": "marketplace_only"
+          }
+        ]
       }
     ],
-    "checkedOn": "2026-10-18",
+    "checkedOn": "2026-12-10",
     "status": "rules"
   },
   {
@@ -1603,9 +1650,57 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "natchitoches-la.parish-sales-tax-return",
+        "title": "File the Natchitoches Parish sales and use tax return",
+        "category": "filing",
+        "authority": "Natchitoches Parish Tax Commission",
+        "description": "Use the parish collector and the current return for your assigned reporting period. Report sales and use by the applicable jurisdiction or district, including transactions in the City of Natchitoches. The collector’s return lists the 20th as the usual timely filing cutoff. Check the current district table and weekend or holiday adjustments before filing.",
+        "url": [
+          "https://lulstb.com/natchitoches/",
+          "https://lataonline.org/wp-content/uploads/2025/07/Sales-Use-Tax-Report-07.2025.pdf",
+          "https://lataonline.org/for-taxpayers/city-to-parish-index/natchitoches/",
+          "https://parishe-file.revenue.louisiana.gov/FaqPDFs/ReportingDateRule.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "deadline": "Assigned reporting period; generally by the 20th after the period ends",
+        "formId": "Natchitoches Parish Sales and Use Tax Return",
+        "appliesWhenAny": [
+          {
+            "field": "sellsTaxableGoods",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "industry",
+            "op": "in",
+            "value": ["retail", "restaurant"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["taxable_services", "taxable_use_purchases", "taxable_rentals"]
+          }
+        ],
+        "appliesWhen": [
+          {
+            "field": "activities",
+            "op": "!=",
+            "value": "marketplace_only"
+          }
+        ]
       }
     ],
-    "checkedOn": "2026-10-18",
+    "checkedOn": "2026-12-10",
     "status": "rules"
   },
   {
