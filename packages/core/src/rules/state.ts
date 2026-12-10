@@ -1,4 +1,5 @@
-import { evaluationDate } from "../changes";
+import { employerItems } from "./state-employer";
+import { louisianaIncomeReturns, louisianaSalesTax } from "./state-louisiana";
 import { describeFee, feeCost, penaltyOf } from "../fee";
 import { addDays } from "../iso";
 import { draftSchedule, resolveSchedule } from "../rrule";
@@ -60,7 +61,6 @@ const CA_LLC = "https://www.ftb.ca.gov/file/business/types/limited-liability-com
 const CA_FTB_NEXUS = "https://www.ftb.ca.gov/file/business/doing-business-in-california.html";
 const CA_CORPORATIONS = "https://www.ftb.ca.gov/forms/misc/1060.html";
 const CA_SB122 = "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/index.html";
-const CA_EDD_REG = "https://edd.ca.gov/en/payroll_taxes/step-1-register-as-an-employer/";
 const CA_MARKETPLACE = "https://cdtfa.ca.gov/formspubs/pub51/getting-started-and-filing-your-return.htm";
 const CA_SOS_STATEMENT = "https://www.sos.ca.gov/business-programs/business-entities/statements";
 
@@ -94,179 +94,6 @@ const registeredAgent = (state: string, reason: string): ItemDraft => {
     url: s.links.formation,
   };
 };
-
-function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
-  const s = info(x.state);
-  const n = x.employeeCount;
-  const reason = `${n} employee${n === 1 ? "" : "s"} in ${s.name}`;
-  const items: ItemDraft[] = [
-    {
-      title: `Register for unemployment insurance (${s.name})`,
-      category: "registration",
-      jurisdiction: "state",
-      state: x.state,
-      authority: s.labor.name,
-      description: "Employer account for state unemployment insurance contributions.",
-      cost: FREE("There is no fee to register; the tax is paid with the wage reports."),
-      ...penaltyOf({ penalty: s.penalties.unemployment }),
-      frequency: "once",
-      reason,
-      url: s.links.uiRegistration,
-    },
-    {
-      title: `File wage reports and pay unemployment insurance contributions (${s.name})`,
-      category: "payment",
-      jurisdiction: "state",
-      state: x.state,
-      authority: s.labor.name,
-      description: `Quarterly wage report and contribution payment. ${s.name} taxes the first $${s.unemployment.wageBase.toLocaleString("en-US")} of each employee's wages (${s.unemployment.year}); ${
-        s.unemployment.newEmployerRate === null
-          ? "new employers pay the industry average rate"
-          : `new employers pay ${s.unemployment.newEmployerRate}%`
-      }, and experience-rated rates range from ${s.unemployment.minRate}% to ${s.unemployment.maxRate}%.${s.unemployment.note ? ` ${s.unemployment.note}` : ""}`,
-      rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-      ...(s.unemployment.newEmployerRate !== null
-        ? {
-            cost: {
-              basis: "percent" as const,
-              rate: s.unemployment.newEmployerRate,
-              base: s.unemployment.wageBase,
-              estimate: true,
-              note: "New-employer rate on wages up to the wage base, per employee; experience rating changes it after the first years.",
-              currency: "USD" as const,
-            },
-          }
-        : {}),
-      ...penaltyOf({ penalty: s.penalties.unemployment }),
-      reason,
-      url: s.links.uiRegistration,
-    },
-    {
-      title: `Report new hires to the ${s.name} new hire directory`,
-      category: "filing",
-      jurisdiction: "state",
-      state: x.state,
-      authority: `${s.name} new hire reporting center`,
-      description:
-        "Federal law requires reporting each new hire within 20 days of hire (some states require sooner).",
-      frequency: "per_event",
-      cost: FREE("There is no fee to report a new hire."),
-      ...penaltyOf({ penalty: s.penalties.newHire }),
-      reason,
-      url: ["https://www.acf.hhs.gov/css/employers"],
-    },
-  ];
-  if (x.state === "CA") {
-    // California opens one payroll account for UI and withholding. Do not use headcount
-    // or annual/global payroll as a substitute for California wages paid this quarter.
-    const wages = p.californiaQuarterlyWagesUsd;
-    const crossed = p.californiaPayrollThresholdDate;
-    if (p.californiaPayrollRegistered || (wages !== undefined && wages <= 100 && !crossed)) {
-      items.shift();
-    } else {
-      const confirmed = crossed !== undefined || (wages !== undefined && wages > 100);
-      items[0] = {
-        ...items[0]!,
-        title: confirmed
-          ? "Register for a California employer payroll tax account"
-          : "Check whether to register for California employer payroll taxes",
-        description:
-          "A commercial employer registers with EDD within 15 days after paying more than $100 in wages in a calendar quarter. Household and other special employer types should check their own rules.",
-        deadline: "Within 15 days after crossing the applicable wage threshold",
-        url: [CA_EDD_REG],
-        ...(confirmed ? {} : CONDITIONAL),
-        ...(crossed ? { due: { type: "date", date: addDays(crossed, 15) } } : {}),
-      };
-    }
-    // Continuing returns remain due for registered employers even in a low-wage quarter.
-    const report = items.find((item) => item.category === "payment")!;
-    if (!p.californiaPayrollRegistered && !crossed && !(wages !== undefined && wages > 100)) {
-      const index = items.indexOf(report);
-      items[index] = {
-        title: "Check whether California quarterly payroll returns apply",
-        category: "filing",
-        jurisdiction: "state",
-        state: "CA",
-        authority: s.labor.name,
-        description:
-          "Employers with an open EDD payroll tax account must file quarterly reports even if they did not pay wages that quarter.",
-        frequency: "ongoing",
-        reason,
-        url: ["https://edd.ca.gov/en/payroll_taxes/required_filings_and_due_dates/"],
-        ...CONDITIONAL,
-      };
-    }
-  }
-  if (x.state === "CA" && n === 0) {
-    return items.filter((item) => item.category === "payment");
-  }
-  if (s.wageWithholding && x.state !== "CA") {
-    items.splice(1, 0, {
-      title: `Register for state income tax withholding (${s.name})`,
-      category: "registration",
-      jurisdiction: "state",
-      state: x.state,
-      authority: s.revenue.name,
-      description:
-        "Withhold state income tax from wages and remit on the assigned deposit schedule; file annual reconciliation and W-2s.",
-      frequency: "once",
-      cost: FREE("There is no fee to register; the tax withheld is remitted on the deposit schedule."),
-      reason: `${s.name} levies income tax on wages; ${reason}`,
-      url: s.links.withholding ?? s.revenue.url,
-    });
-  }
-
-  const wc = s.workersComp.trigger;
-  const payroll = x.home ? p.annualPayroll : 0;
-  const minEmployees =
-    p.industry === "construction" && wc.constructionMinEmployees
-      ? wc.constructionMinEmployees
-      : wc.minEmployees;
-  const fullTime = x.home ? p.fullTimeEmployeeCount : n;
-  const wcRequired =
-    (n >= minEmployees &&
-      (wc.andAnnualPayrollOver === undefined || payroll > wc.andAnnualPayrollOver) &&
-      (wc.andAnnualPayrollAtLeast === undefined || payroll >= wc.andAnnualPayrollAtLeast)) ||
-    (wc.orAnnualPayroll !== undefined && x.home && n >= 1 && payroll >= wc.orAnnualPayroll) ||
-    (wc.orFullTimeEmployees !== undefined && fullTime >= wc.orFullTimeEmployees);
-  if (wcRequired) {
-    items.push({
-      title: wc.elective
-        ? `Decide whether to subscribe to workers' compensation insurance (${s.name}; elective)`
-        : `Carry workers' compensation insurance (${s.name})`,
-      category: "insurance",
-      jurisdiction: "state",
-      state: x.state,
-      authority: s.workersComp.agency,
-      description: wc.elective
-        ? `Coverage is optional for most private employers; non-subscribers lose common-law defenses in injury suits. Rule: ${s.workersComp.threshold}.`
-        : s.workersComp.stateFund
-          ? `Coverage must be purchased from the exclusive state fund. Required at: ${s.workersComp.threshold}.`
-          : `Required at: ${s.workersComp.threshold}.`,
-      frequency: "ongoing",
-      cost: VARIES("The premium depends on payroll, job classifications and the insurer's rates."),
-      ...penaltyOf({ penalty: s.penalties.workersComp }),
-      reason: `${reason} meets the ${s.name} threshold (${s.workersComp.threshold})`,
-      url: s.links.laborPosters,
-    });
-  }
-
-  if (s.paidLeave && n >= s.paidLeave.minEmployees) {
-    items.push({
-      title: s.paidLeave.title,
-      category: "payment",
-      jurisdiction: "state",
-      state: x.state,
-      authority: s.paidLeave.agency,
-      description: s.paidLeave.description,
-      rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-      cost: VARIES("Contributions are a share of payroll at the program's rate."),
-      reason: `${s.name} has a mandatory paid leave/disability program; ${reason}`,
-      url: s.links.laborPosters,
-    });
-  }
-  return items;
-}
 
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
@@ -459,7 +286,9 @@ export const stateRules: Rule[] = [
       }
       return states.flatMap((x): ItemDraft[] => {
         const s = info(x.state);
-        if (x.state === "LA") return louisianaIncomeReturns(x, p, s);
+        if (x.state === "LA") {
+          return louisianaIncomeReturns(x, p, s);
+        }
         return [
           {
             title: `Register for and file ${s.name} entity-level taxes`,
@@ -772,151 +601,6 @@ export const stateRules: Rule[] = [
   },
 ];
 
-function louisianaIncomeReturns(x: Presence, p: ResolvedProfile, s: ReturnType<typeof info>): ItemDraft[] {
-  if (p.taxTreatment === "sole_prop") {
-    // Federally disregarded entities are not separate Louisiana corporations.
-    return [];
-  }
-  const statutory = "https://www.legis.la.gov/legis/Law.aspx?d=101072";
-  const nominal = "15th day of the fifth month after year-end; next business day if necessary";
-  const base = {
-    category: "filing" as const,
-    jurisdiction: "state" as const,
-    state: "LA",
-    authority: s.revenue.name,
-    rrule: "FREQ=YEARLY",
-    anchor: "assigned",
-    deadline: nominal,
-    reason: x.home ? "Business operates in LA" : "Business has employees or property in LA",
-  };
-  if (p.taxTreatment === "partnership") {
-    return [
-      {
-        ...base,
-        title: "File the Louisiana partnership informational return (IT-565)",
-        description:
-          "A partnership doing business in Louisiana generally files IT-565 as an informational return. The partnership usually does not pay corporate income tax. Review Form R-6922 composite reporting for nonresident partners and its exceptions, including qualifying agreements to file separately; review any state pass-through entity tax election separately.",
-        url: [
-          "https://www.legis.la.gov/legis/Law.aspx?d=101459",
-          statutory,
-          "https://revenue.louisiana.gov/businesses/widely-used-tax-types/partnership-tax/",
-        ],
-        formId: "IT-565",
-      },
-    ];
-  }
-  if (p.taxTreatment === "s_corp" && (evaluationDate() ?? "2026-01-01") >= "2026-01-01") {
-    return [
-      {
-        ...base,
-        title: "File the Louisiana S corporation information return (CIT-620Si)",
-        description:
-          "Louisiana treats an S corporation as a flow-through entity for tax periods beginning on or after January 1, 2026. File the state informational return and consider optional composite filing for nonresident shareholders. For a tax period that began before January 1, 2026, use the prior rules instead.",
-        url: [
-          "https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax/",
-          "https://dam.ldr.la.gov/lawspolicies/RIB%2025-032-S%20corp.%20changes.pdf",
-          statutory,
-        ],
-        formId: "CIT-620Si",
-        filingMethod: ["online"],
-      },
-    ];
-  }
-  if (p.taxTreatment === "nonprofit" || p.hasTaxExemptStatus) {
-    return [
-      {
-        ...base,
-        title: "Check Louisiana corporation income filing and exemption for nonprofits",
-        description:
-          "A nonprofit should verify Louisiana income tax exemption with the Department of Revenue rather than assuming federal recognition removes all Louisiana filing duties. If not exempt, confirm the applicable return and deadline.",
-        kind: "prompt",
-        verificationLevel: "page_only",
-        url: s.links.entityTax,
-      },
-    ];
-  }
-  return [
-    {
-      ...base,
-      title: "File the Louisiana corporation income tax return (CIT-620)",
-      description:
-        "Louisiana's corporate income tax rate is 5.5% for tax periods beginning on or after January 1, 2025. File and pay by the 15th day of the fifth month after the accounting period closes (normally May 15 for calendar-year filers). Make estimated payments if expected tax after credits is $1,000 or more. The separate corporation franchise tax was repealed for periods beginning on or after January 1, 2026.",
-      url: [...s.links.entityTax, statutory],
-      formId: "CIT-620",
-    },
-  ];
-}
-
-function louisianaSalesTax(x: Presence, reason: string, s: ReturnType<typeof info>): ItemDraft[] {
-  const remote = !physical(x);
-  const links = remote
-    ? [
-        "https://remotesellers.louisiana.gov/",
-        "https://legis.la.gov/Legis/Law.aspx?d=101815&p=y",
-        "https://www.legis.la.gov/legis/Law.aspx?d=1186690",
-      ]
-    : [
-        "https://revenue.louisiana.gov/businesses/general-sales-and-use-taxes/general-sales-use-tax/",
-        "https://parishe-file.revenue.louisiana.gov/default_1.aspx",
-      ];
-  const agency = remote ? "Louisiana Sales and Use Tax Commission for Remote Sellers" : s.revenue.name;
-  return [
-    {
-      title: remote
-        ? "Register with the Louisiana Remote Sellers Commission"
-        : "Louisiana sales tax account (LaTAP) (Louisiana)",
-      category: "permit",
-      jurisdiction: "state",
-      state: "LA",
-      authority: agency,
-      description: remote
-        ? "An out-of-state seller without physical Louisiana presence generally registers with the Commission after gross delivered Louisiana sales exceed $100,000 in the current or prior calendar year. Do not apply the old 200-transaction test. A marketplace facilitator handles collection on qualifying facilitated sales; review your own sales separately."
-        : "Register for Louisiana state sales and use tax through LaTAP before making taxable sales. Confirm separate registration with any applicable parish collector. Digital products and specified software access or information services may also be taxable.",
-      frequency: "once",
-      ...(remote ? {} : feeCost({ feeDetail: s.salesTax.permitFee })),
-      reason,
-      url: links,
-    },
-    {
-      title: remote
-        ? "File combined Louisiana remote sales and use tax returns"
-        : "File sales tax returns and remit tax (Louisiana)",
-      category: "payment",
-      jurisdiction: "state",
-      state: "LA",
-      authority: agency,
-      description: remote
-        ? "Use the Commission's combined state and local return for your qualifying direct remote sales, following your assigned filing period and the Commission calendar. Apply the rates and bases for the destination. Do not file a separate parish return for those remote sales."
-        : "The state sales tax rate is 5% for current periods through December 31, 2029, plus applicable local rates. File and pay electronically by the 20th of the month after your assigned monthly or quarterly period; check the department calendar for nonbusiness days. Confirm applicable parish reporting before filing.",
-      frequency: "ongoing",
-      deadline: remote
-        ? "Follow the Commission's assigned filing period and calendar"
-        : "20th of the following month after the assigned monthly or quarterly period",
-      ...penaltyOf(s.salesTax),
-      cost: FREE("There is no fee to file; the tax is the amount the return reports."),
-      reason,
-      url: links,
-    },
-    ...(remote
-      ? []
-      : [
-          {
-            title: "Register with applicable Louisiana parish sales tax collectors",
-            category: "registration" as const,
-            jurisdiction: "county" as const,
-            state: "LA",
-            authority: "Applicable Louisiana parish sales tax collector",
-            description:
-              "A Louisiana physical seller confirms registration and filing with the applicable local parish collector. Parish E-File can submit covered state and local returns after registration; use the parish's assigned schedule.",
-            frequency: "once" as const,
-            reason,
-            url: ["https://parishe-file.revenue.louisiana.gov/default_1.aspx"],
-          },
-        ]),
-  ];
-}
-
-/** Presence entries that must register to collect sales tax, with the reason. */
 export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }[] {
   const out: { x: Presence; reason: string }[] = [];
   for (const x of p.presence) {
