@@ -329,5 +329,141 @@
         "description": "Runs a food service or delivery activity"
       }
     ]
+  },
+  {
+    "id": "ca.single-use-foodware-accessories-on-request",
+    "title": "Check California’s on-request rules for single-use foodware accessories",
+    "authority": "California Department of Public Health",
+    "description": "California AB 1276 limits when retail food facilities may provide single-use accessories and standard condiments with ready-to-eat food, regardless of material. Do not automatically include or bundle them. Allow individual requests and, for third-party online delivery, provide only the items a customer selects. Check limited drive-through and delivery spill-prevention allowances and any stricter local rules. This is not a ban on all disposable food containers.",
+    "url": [
+      "https://www.cdph.ca.gov/Programs/CEH/DFDCS/CDPH%20Document%20Library/FDB/FoodSafetyProgram/RetailFood/AB1276Facts.pdf",
+      "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB1276"
+    ],
+    "category": "recordkeeping",
+    "frequency": "ongoing",
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "verificationLevel": "page_only",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhenAny": [
+      {
+        "field": "foodService",
+        "op": "==",
+        "value": true,
+        "description": "Prepares or serves food"
+      },
+      {
+        "field": "industry",
+        "op": "==",
+        "value": "restaurant",
+        "description": "Operates a restaurant"
+      },
+      {
+        "field": "naics",
+        "op": "in",
+        "value": [
+          "722",
+          "7223",
+          "7224",
+          "7225",
+          "72231",
+          "72232",
+          "72233",
+          "72241",
+          "72251",
+          "722310",
+          "722320",
+          "722330",
+          "722410",
+          "722511",
+          "722513",
+          "722514",
+          "722515",
+          "445110",
+          "445120",
+          "445131",
+          "445132",
+          "445291",
+          "311811"
+        ],
+        "description": "Operates in a relevant food service or retail category"
+      },
+      {
+        "field": "activities",
+        "op": "in",
+        "value": [
+          "restaurant",
+          "prepared-food",
+          "food-service",
+          "food-truck",
+          "catering",
+          "cafe",
+          "retail-food",
+          "bakery",
+          "food-delivery"
+        ],
+        "description": "Runs a food service or delivery activity"
+      }
+    ]
+  },
+  {
+    "id": "ca.commercial-edible-food-recovery",
+    "title": "Check California commercial edible food recovery under SB 1383",
+    "authority": "CalRecycle and local food-recovery enforcement agency",
+    "description": "Check whether your operation is a Tier 1 or Tier 2 commercial edible food generator. Examples include supermarkets, grocery stores with at least 10,000 square feet, and restaurants with at least 5,000 square feet or 250 seats. A covered donor must arrange recovery of the maximum amount of edible food that would otherwise be discarded, using contracts or written agreements. Keep records of pickups and monthly pounds by recipient. This is distinct from sorting organic waste; confirm local reporting requirements.",
+    "url": [
+      "https://calrecycle.ca.gov/organics/slcp/foodrecovery/donors/",
+      "https://calrecycle.ca.gov/organics/slcp/foodrecovery/jurisdictions/"
+    ],
+    "category": "recordkeeping",
+    "frequency": "ongoing",
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "verificationLevel": "page_only",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["7225", "445110", "445120", "445131", "445132", "4244", "721110", "622", "611110", "7113"],
+    "activities": [
+      "restaurant",
+      "food-distributor",
+      "food-wholesaler",
+      "supermarket",
+      "grocery-store",
+      "food-service-provider",
+      "large-venue",
+      "hotel-food-facility"
+    ]
+  },
+  {
+    "id": "ca.retail-carryout-bag-restrictions",
+    "title": "Check California grocery and retail checkout bag restrictions",
+    "authority": "CalRecycle and local enforcement agencies",
+    "description": "Since January 1, 2026, covered stores that provide carryout bags at checkout, pickup or delivery may provide only qualifying recycled paper bags and generally charge at least $0.10 per bag, subject to statutory customer exemptions. The rule covers qualifying grocery stores, retail stores with pharmacies, and certain convenience or liquor stores, not all retailers. Pre-checkout produce bags and prescription bags have separate rules. Beginning January 1, 2028, qualifying paper carryout bags must contain at least 50% postconsumer recycled material.",
+    "url": [
+      "https://calrecycle.ca.gov/plastics/bagrequirements/",
+      "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB1053"
+    ],
+    "category": "recordkeeping",
+    "frequency": "ongoing",
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "verificationLevel": "page_only",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["445110", "445120", "445131", "445132", "445310", "445320", "456110", "455211"],
+    "activities": ["grocery-store", "supermarket", "convenience-store", "liquor-store", "retail-pharmacy"]
   }
 ]

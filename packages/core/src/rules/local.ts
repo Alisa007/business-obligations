@@ -10,6 +10,11 @@ import type { ResolvedProfile } from "../types";
 import { isCorpLike, isUnincorporated } from "../entity";
 import { californiaIndependentFoodOffice, californiaHomeFood } from "./california-permits";
 import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
+import {
+  californiaRetailWithoutNaics,
+  worksiteScopeMatches,
+  stableWorksiteItemKey,
+} from "./california-worksite";
 
 /**
  * The seed items that apply to this business: one of the item's `appliesTo` tags matches the profile, and every
@@ -46,9 +51,12 @@ export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] 
       (it) =>
         (!it.naics && !it.activities) ||
         it.naics?.some((prefix) => p.naics?.startsWith(prefix)) ||
+        californiaRetailWithoutNaics(it.id, p) ||
         it.activities?.some((activity) => p.activities?.includes(activity)),
     )
-    .filter((it) => allHold(it.appliesWhen, p) && anyHold(it.appliesWhenAny, p))
+    .filter(
+      (it) => allHold(it.appliesWhen, p) && anyHold(it.appliesWhenAny, p) && worksiteScopeMatches(it.id, p),
+    )
     .filter((it) =>
       it.appliesTo.some(
         (tag) =>
@@ -69,7 +77,9 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
   const checkedOn = it.checkedOn ?? entryCheckedOn;
   const level = it.verificationLevel ?? "requirement";
   const confirmed = level === "requirement";
+  const key = stableWorksiteItemKey(it.id);
   return {
+    ...(key ? { key } : {}),
     ...(!confirmed || it.kind === "prompt" ? { kind: "prompt" as const, verificationLevel: level } : {}),
     ...(it.obligationType ? { obligationType: it.obligationType } : {}),
     ...(it.classification ? { classification: it.classification } : {}),

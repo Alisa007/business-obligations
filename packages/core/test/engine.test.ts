@@ -188,10 +188,12 @@ describe("federal", () => {
 });
 
 describe("state", () => {
-  it("California LLC franchise tax and gross receipts fee", () => {
-    const items = getComplianceItems(profile({ entityType: "llc", zip: "90001", annualRevenue: 500_000 }));
-    expect(titles(items).some((t) => t.includes("$800"))).toBe(true);
-    expect(titles(items).some((t) => t.includes("Form 3536"))).toBe(true);
+  it("California LLC annual tax and California-source income fee", () => {
+    const items = getComplianceItems(
+      profile({ entityType: "llc", zip: "90001", californiaLlcTotalIncomeUsd: 500_000 }),
+    );
+    expect(items.find((i) => i.title === "Pay California annual entity tax")?.description).toContain("$800");
+    expect(items.find((i) => i.title.includes("Form 3536"))?.cost.amount).toBe(2_500);
   });
 
   it("workers' comp is derived from employee count and state thresholds", () => {
@@ -232,7 +234,7 @@ describe("state", () => {
         t.includes("income tax withholding"),
       );
     expect(has("77002")).toBe(false); // TX
-    expect(has("94105")).toBe(true);
+    expect(has("10001")).toBe(true); // NY; California uses one combined EDD account
   });
 
   it("formed elsewhere: foreign registration and foreign annual report in the operating state", () => {

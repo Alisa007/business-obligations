@@ -87,6 +87,32 @@
     "formationDate": {
       "$ref": "common.schema.json#/$defs/isoDate"
     },
+    "californiaRegistrationDate": {
+      "$ref": "common.schema.json#/$defs/isoDate"
+    },
+    "californiaDoingBusiness": {
+      "type": "boolean"
+    },
+    "firstTaxYearStartDate": {
+      "$ref": "common.schema.json#/$defs/isoDate"
+    },
+    "californiaLlcTotalIncomeUsd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "californiaMarketplaceOnly": {
+      "type": "boolean"
+    },
+    "californiaQuarterlyWagesUsd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "californiaPayrollThresholdDate": {
+      "$ref": "common.schema.json#/$defs/isoDate"
+    },
+    "californiaPayrollRegistered": {
+      "type": "boolean"
+    },
     "fiscalYearEndMonth": {
       "type": "integer",
       "minimum": 1,
