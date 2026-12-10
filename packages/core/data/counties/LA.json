@@ -1399,21 +1399,13 @@
       },
       {
         "id": "orleans-la.lodging-tax-return",
-        "title": "File the Orleans Parish hotel/motel sales and room occupancy tax return",
+        "title": "File the Louisiana hotel/motel return for Orleans Parish properties",
         "category": "filing",
         "authority": "Louisiana Department of Revenue",
-        "description": "Hotels in Orleans Parish register for and report the sales and room occupancy taxes monthly on Form R-1029DSO, due by the 20th of the month for the preceding month (next business day if a weekend or holiday), filed and paid electronically through LaTAP. Hotels with ten or more guest rooms also file the Exhibition Hall Authority tax (Form R-1325).",
+        "description": "Use Form R-1029DSO and LaTAP for the Louisiana hotel/motel filing. The state return is separate from the city hotel return. The state instructions identify when Form R-1325 for the Exhibition Hall Authority also applies and describe separate marketplace collection rules.",
         "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
         "url": ["https://dam.ldr.la.gov/taxforms/1029DSOi-1-26.pdf"],
         "appliesTo": ["all"],
-        "appliesWhen": [
-          {
-            "field": "activities",
-            "op": "in",
-            "value": ["lodging"],
-            "description": "Operates a hotel, motel or short-term rental"
-          }
-        ],
         "feeDetail": {
           "basis": "none",
           "amount": 0,
@@ -1422,29 +1414,125 @@
         "penalty": {
           "basis": "not_stated",
           "note": "The parish's published pages for this item give no late-penalty amount."
-        }
+        },
+        "activities": ["lodging", "hotel", "motel", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "checkedOn": "2026-12-09",
+        "formId": "R-1029DSO"
       },
       {
         "id": "orleans-la.parish-sales-tax-return",
         "title": "File the Orleans Parish sales and use tax return",
         "category": "filing",
-        "authority": "Louisiana Uniform Local Sales Tax Board / parish tax collector",
-        "description": "Louisiana parishes levy their own sales and use taxes on top of the state's. Returns are due on the 20th of the month after the period. The Louisiana Department of Revenue states that Parish E-File supports electronic state, parish and city sales-tax returns; the parish tax collector's current instructions control any local filing details.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
+        "authority": "City of New Orleans Bureau of Revenue",
+        "description": "Use New Orleans eServices or Form 8071 for taxable local sales, rentals, specified services and purchases subject to use tax. The tax is nominally due on the first day after the period; the return and remittance are generally timely through the 20th of that month. Verify whether the Bureau assigned monthly or quarterly filing or granted a different schedule. Marketplace facilitators and qualifying remote-only sellers follow separate rules.",
         "url": [
-          "https://www.revenue.la.gov/news-and-announcements/2025/to-reduce-costs-ldr-to-cease-mailing-state-sales-tax-returns-to-businesses/"
+          "https://nola.gov/pay-sales-tax/",
+          "https://nola.gov/nola/media/311/Files/379219_372982_CNORB_8071_REV_PROOF6.pdf",
+          "https://www.legis.la.gov/legis/Law.aspx?d=208511",
+          "https://parishe-file.revenue.louisiana.gov/FaqPDFs/ReportingDateRule.pdf"
         ],
-        "checkedOn": "2026-10-18",
-        "appliesTo": ["sells_goods"],
+        "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+          "amount": 0
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
-        }
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "ongoing",
+        "deadline": "Assigned period; generally file by the 20th of the following month",
+        "appliesWhenAny": [
+          { "field": "sellsTaxableGoods", "op": "==", "value": true },
+          { "field": "industry", "op": "in", "value": ["restaurant", "retail"] },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["taxable_services", "taxable_use_purchases", "taxable_rentals"]
+          }
+        ],
+        "formId": "8071",
+        "appliesWhen": [
+          {
+            "field": "activities",
+            "op": "!=",
+            "value": "marketplace_only"
+          }
+        ]
+      },
+      {
+        "id": "orleans-la.edd-sales-tax",
+        "title": "Check additional New Orleans sales tax for your district address",
+        "category": "filing",
+        "authority": "City of New Orleans Bureau of Revenue",
+        "description": "Check the outlet address with the Bureau of Revenue. In the Riverwalk–Spanish Plaza district, covered merchants pay an extra 2% separately on Form 8000-R. In Magnolia Marketplace, covered merchants file Form 8000-G for an additional 1%. Neither rate applies throughout the parish. The French Quarter district is reported in a separate section of Form 8071 when applicable.",
+        "url": ["https://nola.gov/pay-sales-tax/", "https://nola.gov/sales-tax-rate/"],
+        "appliesTo": ["sells_goods"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "ongoing",
+        "verificationLevel": "page_only",
+        "appliesWhen": [
+          {
+            "field": "activities",
+            "op": "!=",
+            "value": "marketplace_only"
+          }
+        ]
+      },
+      {
+        "id": "orleans-la.local-hotel-occupancy",
+        "title": "File the New Orleans hotel and motel occupancy return",
+        "category": "filing",
+        "authority": "City of New Orleans Bureau of Revenue",
+        "description": "File city Form 8010 for qualifying transient lodging, including hotels, motels and bed and breakfasts. The city sales tax applies from one sleeping room; the separate occupancy privilege tax depends on room features and room count. Do not substitute the state return or the city STR form.",
+        "url": [
+          "https://nola.gov/pay-sales-tax/",
+          "https://nola.gov/nola/media/Revenue/Form_8010_Effective_01-01-2024.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
+        "formId": "8010",
+        "activities": ["lodging", "hotel", "motel", "bed_and_breakfast"],
+        "naics": ["721110", "721191"]
+      },
+      {
+        "id": "orleans-la.short-term-rental-tax",
+        "title": "File the New Orleans short-term rental tax return",
+        "category": "filing",
+        "authority": "City of New Orleans Bureau of Revenue",
+        "description": "Use city Form 8010 STR-R/C and its instructions for the rental period. The current form, effective October 15, 2026, shows 11.75% combined local sales and occupancy taxes, a separate occupancy privilege tax and a revised $20 occupancy fee. Report gross rentals and room stays, then deduct only amounts the platform collected, reported and filed. Use the prior form for earlier periods; confirm the occupancy fee calculation for your permit with the city.",
+        "url": [
+          "https://nola.gov/pay-sales-tax/",
+          "https://nola.gov/nola/media/Revenue/8010STR_EFFECTIVE-10-15-2026.pdf",
+          "https://council.nola.gov/news/october-2026/city-council-regular-meeting-summary-%281%29/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
+        "formId": "8010 STR-R/C",
+        "activities": ["short_term_rental"]
       }
     ],
     "checkedOn": "2026-10-18",

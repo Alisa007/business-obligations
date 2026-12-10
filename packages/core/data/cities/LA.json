@@ -60,30 +60,178 @@
   {
     "city": "New Orleans",
     "counties": ["Orleans"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://onestopapp.nola.gov/Apply.aspx"],
+    "checkedOn": "2026-12-09",
+    "sourceUrl": [
+      "https://nola.gov/occupational-license/",
+      "https://nola.gov/occupational-license-renewal/",
+      "https://nola.gov/certificate-of-occupancy-no-work/",
+      "https://nola.gov/short-term-rentals/"
+    ],
     "items": [
       {
         "id": "neworleans.occupational-license",
-        "title": "Obtain and renew New Orleans occupational license",
+        "title": "Obtain a New Orleans occupational license before opening",
         "category": "license",
         "authority": "City of New Orleans Safety and Permits (zoning review) and Bureau of Revenue",
-        "description": "Any business in Orleans Parish needs an occupational license, with zoning approval first and fees set by business type and gross sales; licenses expire December 31.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "deadlineNote": "licenses expire",
-        "url": ["https://onestopapp.nola.gov/Apply.aspx"],
+        "description": "Apply through One Stop before beginning business at a New Orleans location. After the temporary license is issued, submit the amended return to the Bureau of Revenue within the first 40 days of operation as directed by the city. Confirm zoning and any additional approvals for the activity and address.",
+        "url": ["https://nola.gov/occupational-license/"],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "varies",
-          "note": "The tax depends on the business's gross receipts and classification in the city's tax tables."
+          "basis": "unknown"
         },
         "penalty": {
-          "basis": "percent",
-          "rate": 5,
-          "percentPerMonth": 5,
-          "max": 25,
-          "note": "The city's electronic renewal instructions: 5% of the amount owed for each 30-day period after March 1, up to 25%, plus 1.25% interest per period."
-        }
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
+      },
+      {
+        "id": "neworleans.occupational-license-renewal",
+        "title": "Renew the New Orleans occupational license and pay the annual tax",
+        "category": "filing",
+        "authority": "City of New Orleans Bureau of Revenue",
+        "description": "Licenses expire December 31. For an ongoing business, the annual occupational license tax is payable January 1 and becomes delinquent March 1. Use Form 8030 and the current classification and receipts tables; the first license is due when a new business starts.",
+        "url": [
+          "https://nola.gov/occupational-license-renewal/",
+          "https://services.nola.gov/CNO/Services/Revenue/Forms/8030inst.htm",
+          "https://nola.gov/nola/media/Office-Of-Cultural-Economy/Documents/Bus-Guide-11-2019.pdf#page=34"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
+        "deadline": "January 1 for ongoing businesses; delinquent March 1",
+        "formId": "8030",
+        "obligationType": "business_license"
+      },
+      {
+        "id": "neworleans.commercial-occupancy",
+        "title": "Verify New Orleans commercial occupancy before opening",
+        "category": "permit",
+        "authority": "City of New Orleans Department of Safety and Permits",
+        "description": "Check the existing certificate of occupancy for the proposed use. The city requires an inspection when the use or occupant changes. A change of use requires a permit even without construction; a new certificate may also be needed if the building does not meet the applicable standards or if it was out of use for more than six months.",
+        "url": [
+          "https://nola.gov/certificate-of-occupancy-no-work/",
+          "https://nola.gov/change-of-use-permit/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "verificationLevel": "page_only",
+        "supersedes": ["local.certificate-of-occupancy"]
+      },
+      {
+        "id": "neworleans.food-truck",
+        "title": "Obtain the New Orleans mobile food truck permit",
+        "category": "permit",
+        "authority": "City of New Orleans Bureau of Revenue",
+        "description": "Check the city operating map before vending. For vending in designated public areas, obtain the food truck mayoralty permit and occupational license, and show the required state health permit, vehicle documentation and insurance. The city publishes annual renewal requirements for the mayoralty and occupational approvals. Check private-site or event rules separately.",
+        "url": [
+          "https://nola.gov/food-truck-permit/",
+          "https://nola.gov/nola/media/Licensing-Regulation/Mobile-Food-Truck-Vendor-Permit-Checklist-March-2025v2.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "naics": ["722330"],
+        "activities": ["food_truck", "mobile_food_vending"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "neworleans.food-pop-up",
+        "title": "Check New Orleans food pop-up host and vendor permits",
+        "category": "permit",
+        "authority": "City of New Orleans Department of Safety and Permits",
+        "description": "The city has separate approvals for the venue hosting the food pop-up and the vendor operating it. The vendor application calls for the host permit. Use an approved kitchen: if the host lacks a licensed commercial kitchen, prepare food at another kitchen approved by the city and licensed by the Louisiana Department of Health.",
+        "url": [
+          "https://nola.gov/pop-up-host/",
+          "https://nola.gov/pop-up-vendor/",
+          "https://czo.nola.gov/article-21/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "activities": ["food_pop_up", "food_pop_up_host", "food_pop_up_vendor"]
+      },
+      {
+        "id": "neworleans.alcoholic-beverage-outlet",
+        "title": "Obtain the New Orleans alcoholic beverage outlet license",
+        "category": "license",
+        "authority": "City of New Orleans Department of Safety and Permits",
+        "description": "Obtain the city alcoholic beverage outlet (ABO) license to distribute or sell alcohol in Orleans Parish. Follow the separate Louisiana ATC process. City licenses expire May 31; use the city renewal instructions and submit early enough to avoid April late fees. Do not treat the state permit as satisfying city licensing.",
+        "url": ["https://nola.gov/abo-license/", "https://nola.gov/alcoholic-beverage-license-renewal/"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "appliesWhenAny": [
+          { "field": "naics", "op": "in", "value": ["445320", "722410"] },
+          { "field": "industry", "op": "==", "value": "alcohol" },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["alcohol", "alcohol_sales", "serve_alcohol", "sell_alcohol"]
+          }
+        ]
+      },
+      {
+        "id": "neworleans.str-permits",
+        "title": "Secure New Orleans short-term rental owner and operator permits",
+        "category": "permit",
+        "authority": "City of New Orleans Short-Term Rental Administration",
+        "description": "Before renting, confirm eligibility for the address and obtain an owner permit linked to a permitted operator. A permitted owner may be the operator; non-commercial rentals have residency and lottery rules. The city no longer accepts new commercial owner applications. Check the current application and renewal windows for your permit type instead of assuming a fixed annual date.",
+        "url": [
+          "https://nola.gov/str-operators-permit/",
+          "https://nola.gov/commercial-owners-permit/",
+          "https://nola.gov/short-term-rentals/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "activities": ["short_term_rental"]
       }
     ],
     "status": "rules"
