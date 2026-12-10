@@ -171,13 +171,13 @@ export function seededCityRule(lookup: CityLookup, id = "local.seeded-city"): Ru
       const j = lookup(p.state, p.city, p.county)!;
       return (
         applicable(j.items, p)
-          // An address outside the legal city limits must not inherit a license from its postal city.
+          // An address outside city limits must not inherit a business license or lodging-tax filing from its postal city.
           .filter(
             (it) =>
               !(
                 p.state === "CA" &&
                 p.inUnincorporatedArea === true &&
-                it.obligationType === "business_license"
+                (it.obligationType === "business_license" || it.obligationType === "lodging_tax")
               ),
           )
           .map((it) => ({
