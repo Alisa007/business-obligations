@@ -93,6 +93,8 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
 }
 
 const INPUTS = [
+  "industry",
+  "naics",
   "state",
   "employeeCount",
   "sellsTaxableGoods",
@@ -204,8 +206,9 @@ export const localRules: Rule[] = [
           city?.items.some(
             (it) => it.id === "martinez.business-license" || it.id === "piedmont.business-license",
           )
-        )
+        ) {
           return false;
+        }
       }
       return (
         !["MT", "LA", "CA"].includes(p.state) ||
@@ -296,8 +299,8 @@ export const localRules: Rule[] = [
     when: (p) =>
       !p.homeBased &&
       p.industry !== "transportation" &&
-      (p.state !== "MT" ||
-        !findCity(p.state, p.city, p.county)?.items.some((it) =>
+      ((p.state !== "MT" && p.state !== "LA") ||
+        !applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some((it) =>
           it.supersedes?.includes("local.certificate-of-occupancy"),
         )),
     items: (p) => {
