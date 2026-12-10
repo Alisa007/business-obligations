@@ -172,8 +172,12 @@ export const localRules: Rule[] = [
   {
     id: "local.business-license",
     description: "General local business license for the state's licensing regime",
-    inputs: ["state", "city", "county", "zip"],
-    when: () => true,
+    inputs: ["state", "city", "county", "zip", "homeBased"],
+    when: (p) =>
+      p.state !== "MT" ||
+      !applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some((it) =>
+        it.supersedes?.includes("local.business-license"),
+      ),
     items: (p) => {
       const s = stateInfo(p.state);
       return {
@@ -208,7 +212,12 @@ export const localRules: Rule[] = [
     id: "local.home-occupation",
     description: "Home occupation permit",
     inputs: ["homeBased", "city", "county", "state"],
-    when: (p) => p.homeBased,
+    when: (p) =>
+      p.homeBased &&
+      (p.state !== "MT" ||
+        !applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some((it) =>
+          it.supersedes?.includes("local.home-occupation"),
+        )),
     items: (p) => {
       const url = stateInfo(p.state).local.url;
       return {
@@ -239,7 +248,13 @@ export const localRules: Rule[] = [
     id: "local.certificate-of-occupancy",
     description: "Certificate of occupancy for commercial premises",
     inputs: ["homeBased", "industry", "city", "county", "state", "floorAreaSqFt"],
-    when: (p) => !p.homeBased && p.industry !== "transportation",
+    when: (p) =>
+      !p.homeBased &&
+      p.industry !== "transportation" &&
+      (p.state !== "MT" ||
+        !findCity(p.state, p.city, p.county)?.items.some((it) =>
+          it.supersedes?.includes("local.certificate-of-occupancy"),
+        )),
     items: (p) => {
       const url = stateInfo(p.state).local.url;
       return {
