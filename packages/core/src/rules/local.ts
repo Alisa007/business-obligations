@@ -241,7 +241,7 @@ export const localRules: Rule[] = [
     inputs: ["homeBased", "city", "county", "state"],
     when: (p) =>
       p.homeBased &&
-      (p.state !== "MT" ||
+      ((p.state !== "MT" && p.state !== "LA") ||
         !applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some((it) =>
           it.supersedes?.includes("local.home-occupation"),
         )),
