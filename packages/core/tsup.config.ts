@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { defineConfig } from "tsup";
 
@@ -10,6 +11,12 @@ export default defineConfig([
       "locales/index": "src/locales/index.ts",
       "locales/en": "src/locales/en.ts",
       "locales/es": "src/locales/es/index.ts",
+      "local/index": "src/local/index.ts",
+      ...Object.fromEntries(
+        readdirSync("src/local")
+          .filter((f) => /^[A-Z]{2}\.ts$/.test(f))
+          .map((f) => [`local/${f.slice(0, 2)}`, `src/local/${f}`]),
+      ),
     },
     format: ["esm", "cjs"],
     dts: true,
