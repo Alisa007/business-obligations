@@ -324,8 +324,24 @@ export const localRules: Rule[] = [
         const matchingCounty = city?.counties.some(
           (county) => normalizeCounty(county) === normalizeCounty(p.county),
         );
-        // Only an affirmative city finding can remove the generic card; empty or unresearched is not enough.
-        if (matchingCounty && city?.notRequired?.includes("business_license")) {
+        const outsideCity = unincorporatedLocation(p);
+        // Only an authoritative finding in the actual jurisdiction can remove the generic card.
+        if (outsideCity === true) {
+          const county = findCounty(p.state, p.county);
+          if (
+            county?.notRequired?.includes("business_license") ||
+            applicable(county?.items ?? [], p).some(
+              (it) =>
+                it.obligationType === "business_license" &&
+                it.requiresUnincorporatedLocation === true &&
+                it.kind !== "prompt" &&
+                (it.verificationLevel ?? "requirement") === "requirement" &&
+                matchesCaliforniaCountyServiceArea(it.id, p),
+            )
+          ) {
+            return false;
+          }
+        } else if (matchingCounty && city?.notRequired?.includes("business_license")) {
           return false;
         }
       }

@@ -567,7 +567,12 @@
       }
     ],
     "checkedOn": "2026-12-04",
-    "status": "rules"
+    "status": "rules",
+    "notRequired": ["business_license"],
+    "sourceUrl": [
+      "https://www.amadorcounty.gov/government/recorder-clerk/clerk-s-office/fictitious-business-name-statments",
+      "https://www.amadorcounty.gov/home/showpublisheddocument/56573/639027911908070000"
+    ]
   },
   {
     "county": "Butte",
@@ -739,6 +744,28 @@
         "kind": "prompt"
       },
       {
+        "id": "calaveras.unincorporated-business-license",
+        "title": "Obtain a Calaveras County business license for an unincorporated location",
+        "category": "license",
+        "authority": "County of Calaveras",
+        "description": "Use the Calaveras County license application for business conducted in unincorporated areas. If you are a contractor seeking a county building permit and already hold a valid Angels Camp city license, the county says you may show it instead of obtaining the county license for that permit.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.calaverascounty.gov/Quick-Links/How-Do-I",
+          "https://www.calaverascounty.gov/building/Building-Department/FAQs"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "id": "calaveras.building-permit",
         "title": "Check the building permit rules (Calaveras County)",
         "category": "permit",
@@ -874,9 +901,9 @@
         "title": "Obtain the Colusa County business license",
         "category": "license",
         "authority": "County of Colusa",
-        "description": "The website of Colusa County states that a license is required to do business in the unincorporated area. Confirm the fee, renewal date and exemptions with the county.",
-        "frequency": "once",
-        "url": ["https://www.countyofcolusaca.gov/716/Business-License"],
+        "description": "Obtain the county license before starting covered activity outside incorporated city limits. The county application requires workers' compensation, zoning and stormwater declarations. An address inside an incorporated city does not trigger this unincorporated license.",
+        "frequency": "ongoing",
+        "url": ["https://www.countyofcolusaca.gov/716/Business-License", "https://ecode360.com/50853041"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -884,8 +911,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "colusa.local-home-occupation",
@@ -1933,12 +1961,12 @@
       },
       {
         "id": "humboldt.unincorporated-business-license",
-        "title": "Check the Humboldt County business license for unincorporated areas",
+        "title": "Obtain a Humboldt County business license for an unincorporated location",
         "category": "license",
         "authority": "County of Humboldt",
-        "description": "The state's CalGOLD permit database lists a Humboldt County business license or tax certificate. It is for businesses in the unincorporated area; inside a city, follow the city's rule. Confirm with the county.",
-        "frequency": "once",
-        "url": ["https://humboldtgov.org/265/Business-Licenses"],
+        "description": "Use the Humboldt County license process for an unincorporated business location. The county offers different applications for businesses such as storefronts, mobile businesses and home-based businesses. A city-based business working outside city limits or contracting with the county should check the county's separate rules for those activities.",
+        "frequency": "ongoing",
+        "url": ["https://www.humboldtgov.org/265/Business-Licenses"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -1946,9 +1974,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
         "obligationType": "business_license",
-        "verificationLevel": "listing"
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "humboldt.local-zoning",
@@ -3132,6 +3160,28 @@
         "kind": "prompt"
       },
       {
+        "id": "madera.unincorporated-business-license",
+        "title": "Obtain a Madera County business license for an unincorporated location",
+        "category": "license",
+        "authority": "County of Madera Treasurer-Tax Collector",
+        "description": "Apply through the county Treasurer-Tax Collector for an unincorporated Madera County business location. If you already hold a county license, follow the expiration date and instructions on the county renewal materials. Some fee exemptions do not remove state charges.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.maderacounty.com/government/treasurer-tax-collector/business-license",
+          "https://www.maderacounty.com/government/treasurer-tax-collector/business-license/business-license-packet"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "id": "madera.local-hazmat",
         "title": "Check the hazardous materials permit (CUPA) (Madera County)",
         "category": "permit",
@@ -3470,7 +3520,9 @@
       }
     ],
     "checkedOn": "2026-12-04",
-    "status": "rules"
+    "status": "rules",
+    "notRequired": ["business_license"],
+    "sourceUrl": ["https://www.mariposacounty.gov/1483/Business-Startup"]
   },
   {
     "county": "Mendocino",
@@ -3664,6 +3716,26 @@
         "kind": "prompt"
       },
       {
+        "id": "merced.unincorporated-business-license",
+        "title": "Obtain and renew a Merced County business license",
+        "category": "license",
+        "authority": "Merced County Community and Economic Development",
+        "description": "A business located or operating in unincorporated Merced County needs a county business license. The annual fee is due on the approved license anniversary. A change of address or ownership requires a new application. A mailing address in an incorporated city is not proof that the business location is inside city limits.",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued",
+        "url": ["https://www.countyofmerced.com/1206/County-Business-License"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "id": "merced.local-hazmat",
         "title": "Check the hazardous materials permit (CUPA) (Merced County)",
         "category": "permit",
@@ -3824,6 +3896,28 @@
         },
         "obligationType": "property_tax_return",
         "kind": "prompt"
+      },
+      {
+        "id": "mono.unincorporated-business-license",
+        "title": "Obtain and renew a Mono County business license",
+        "category": "license",
+        "authority": "Mono County Treasurer-Tax Collector",
+        "description": "Apply for a separate county license for each business and location in unincorporated Mono County. The county license fee covers July 1 through June 30; return the renewal notice by August 5. For a business in the Town of Mammoth Lakes, use the town's separate tax certificate process.",
+        "rrule": "FREQ=YEARLY;BYMONTH=8;BYMONTHDAY=5",
+        "url": [
+          "https://www.monocounty.ca.gov/2194/Business-Licenses",
+          "https://monocounty.ca.gov/1298/Open-a-Business"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "mono.local-hazmat",
@@ -5018,7 +5112,12 @@
       }
     ],
     "checkedOn": "2026-12-04",
-    "status": "rules"
+    "status": "rules",
+    "notRequired": ["business_license"],
+    "sourceUrl": [
+      "https://www.plumascounty.us/195/Fictitious-Business-Name-Information",
+      "https://library.municode.com/ca/plumas_county/codes/code_of_ordinances?nodeId=TIT5PUWE_CH1BULI"
+    ]
   },
   {
     "county": "Riverside",
@@ -6810,7 +6909,12 @@
       }
     ],
     "checkedOn": "2026-12-04",
-    "status": "rules"
+    "status": "rules",
+    "notRequired": ["business_license"],
+    "sourceUrl": [
+      "https://files.cityofredding.gov/government/departments/city_clerk/business_licenses/faq.php",
+      "https://www.shastacounty.gov/media/52426"
+    ]
   },
   {
     "county": "Sierra",
