@@ -28,6 +28,31 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "duson-acadia-la.hotel-occupancy-report",
+        "title": "Check the Duson hotel return for an Acadia Parish property",
+        "description": "If the lodging property is inside Duson town limits on the Acadia Parish side, use the Lafayette collector’s Duson form specifically for Acadia Parish. The Lafayette Parish side has a different form. Confirm the actual parcel, not just the mailing city, before filing.",
+        "category": "filing",
+        "authority": "Lafayette Parish School System Sales Tax Division",
+        "frequency": "ongoing",
+        "url": [
+          "https://lataonline.org/wp-content/uploads/2026/05/Duson-Hotel-Motel-within-Acadia-Par-TAX-FORM-Rev-050126.pdf",
+          "https://lataonline.org/for-taxpayers/city-to-parish-index/lafayette/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"],
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -313,6 +338,102 @@
             "value": "marketplace_only"
           }
         ]
+      },
+      {
+        "id": "bossier-la.parish-alcohol",
+        "title": "Check the unincorporated Bossier Parish alcohol approval route",
+        "category": "permit",
+        "authority": "Bossier Parish Police Jury and applicable planning authority",
+        "description": "Confirm the physical location is in unincorporated Bossier Parish. Inside the Bossier City-Parish MPC’s covered unincorporated area use its Parish-Alcohol application, not its city application. Outside that MPC area, ask the Parish Police Jury which local authority and license application apply. Confirm the separate state ATC permit and local renewal requirements.",
+        "url": [
+          "https://www.bossiercity.org/484/Alcohol",
+          "https://bossierparishla.gov/news/2026/02/05/february-4-regular-agenda-meeting-notes"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "requiresUnincorporatedLocation": true,
+        "verificationLevel": "page_only",
+        "appliesWhenAny": [
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "alcohol"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": ["445320", "722410"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["alcohol", "alcohol_sales", "serve_alcohol", "sell_alcohol"]
+          }
+        ]
+      },
+      {
+        "id": "bossier-la.parish-building-permit",
+        "title": "Check the unincorporated Bossier Parish building permit",
+        "category": "permit",
+        "authority": "Bossier Parish building permitting authority",
+        "description": "For work at an unincorporated Bossier Parish address, check which building permits and inspections are needed before beginning. The parish directs unincorporated applicants to My Government Online for building permits. Confirm the physical parcel and scope of work rather than using the City of Bossier City route automatically.",
+        "url": ["https://www.bossierparishla.gov/residents/parish-building-permits"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "requiresUnincorporatedLocation": true,
+        "verificationLevel": "page_only",
+        "appliesWhen": [
+          {
+            "field": "projectTypes",
+            "op": "in",
+            "value": [
+              "new_construction",
+              "addition",
+              "alteration",
+              "demolition",
+              "electrical",
+              "plumbing",
+              "mechanical"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bossier-la.hotel-occupancy-report",
+        "title": "File the Bossier hotel, motel and overnight camping occupancy report",
+        "category": "filing",
+        "authority": "Bossier City-Parish Sales and Use Tax Division",
+        "description": "Use the collector’s current separate occupancy report for covered Bossier Parish hotels, motels and overnight camping properties. Confirm the actual parcel jurisdiction and the current period’s form, rate and reporting schedule. The general parish sales and use tax return does not replace this report.",
+        "url": [
+          "https://www.bossiercity.org/171/Tax-Division",
+          "https://lataonline.org/for-taxpayers/city-to-parish-index/bossier/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "overnight_camping", "campground", "rv_park"],
+        "naics": ["721110", "721211"]
       }
     ],
     "checkedOn": "2026-12-10",
@@ -437,6 +558,44 @@
         "checkedOn": "2026-12-10",
         "frequency": "once",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "caddo-la.parish-alcohol",
+        "title": "Obtain the unincorporated Caddo Parish alcohol license",
+        "category": "license",
+        "authority": "Parish of Caddo Department of Finance",
+        "description": "For an unincorporated Caddo Parish address, file the sworn alcohol application and submit the required certified payment to Parish Finance. This parish license is separate from the state ATC permit and the parish occupational license. Annual renewal opens October 1 for the coming year. The parish lists December 1 as the delinquency date; confirm receipt by then. Do not substitute the Shreveport city process.",
+        "url": [
+          "https://caddo.gov/accounting/",
+          "https://caddo.gov/if-i-intend-to-sell-alcohol-what-permits-or-licenses-do-i-need/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhenAny": [
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "alcohol"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": ["445320", "722410"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["alcohol", "alcohol_sales", "serve_alcohol", "sell_alcohol"]
+          }
+        ]
       }
     ],
     "checkedOn": "2026-12-10",
@@ -519,6 +678,26 @@
             "value": "marketplace_only"
           }
         ]
+      },
+      {
+        "id": "calcasieu-la.hotel-occupancy-report",
+        "title": "File the Calcasieu hotel and motel tax report",
+        "category": "filing",
+        "authority": "Calcasieu Parish School Board Sales and Use Tax Department",
+        "description": "Use the collector’s hotel and motel report and applicable schedule for covered lodging in Calcasieu Parish. Match the form version to the reporting period and choose the column for the physical property. The collector identifies a distinct Opelram Economic Development District column. Confirm any district and period-specific instructions before filing.",
+        "url": ["https://www.cpsb.org/depts/salestax"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -723,6 +902,28 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "desoto-la.hotel-occupancy-report",
+        "title": "Check the De Soto hotel and motel occupancy return",
+        "category": "filing",
+        "authority": "DeSoto Parish Sales and Use Tax Commission",
+        "description": "Use the separate occupancy report for covered hotel rooms and overnight camping. Select the column that applies to the property's physical location: the form distinguishes parishwide, municipal and tourist bureau entries, including Mansfield.",
+        "url": ["https://lataonline.org/wp-content/uploads/2025/01/Occupancy-Tax-Report_Revised_0125.pdf"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "overnight_camping", "campground", "rv_park"],
+        "naics": ["721110", "721211"],
+        "deadline": "Due on the 1st of the month after the reporting period; delinquent on the 21st",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -812,10 +1013,11 @@
         "title": "File the East Baton Rouge hotel and motel occupancy report",
         "category": "filing",
         "authority": "City of Baton Rouge and East Baton Rouge Parish Finance Department, Revenue Division",
-        "description": "File the separate City-Parish monthly hotel and motel report for covered transient lodging. Choose the row for the actual property address because rates and economic development districts differ. Use the April 2026 version for periods it covers. Follow the form for receipts collected and reported by an accommodation intermediary. The tax is nominally due on the first of the next month; remittance is generally timely through the 20th or the next business day when applicable.",
+        "description": "File the separate City-Parish monthly hotel and motel report for covered transient lodging. Choose the row for the actual property address. Keep using the April 2026 version for periods it covers; use the January 2027 version starting with the January 2027 tax period, not with a December return filed in January. Check district rows and intermediary reporting instructions. Tax is due on the first of the following month; payment is generally timely through the 20th or the next business day when applicable.",
         "url": [
           "https://www.brla.gov/799/Tax-Forms",
-          "https://www.brla.gov/DocumentCenter/View/23162/Hotel-Motel-Form-Instructions-April-2026-PDF"
+          "https://www.brla.gov/DocumentCenter/View/23162/Hotel-Motel-Form-Instructions-April-2026-PDF",
+          "https://lataonline.org/wp-content/uploads/2026/12/Hotel-Motel-Return-after-January-1-2027.pdf"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -825,7 +1027,7 @@
         "penalty": {
           "basis": "not_stated"
         },
-        "checkedOn": "2026-12-09",
+        "checkedOn": "2026-12-10",
         "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12",
         "anchor": "assigned",
         "deadline": "Monthly; normally file by the 20th of the following month",
@@ -1002,6 +1204,27 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "grant-la.hotel-occupancy-report",
+        "title": "File the Grant hotel and motel occupancy return",
+        "category": "filing",
+        "authority": "Grant Parish Sales and Use Tax Department",
+        "description": "Use Grant Parish's separate occupancy return for covered hotel, motel and overnight camping rentals. Do not substitute the general parish sales and use tax return.",
+        "url": ["https://lataonline.org/wp-content/uploads/2022/01/Hotel-Motel-Occupancy-Tax-Report.pdf"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "overnight_camping", "campground", "rv_park"],
+        "naics": ["721110", "721211"],
+        "deadline": "Due on the 1st of the month after the reporting period; delinquent on the 21st"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -1036,6 +1259,30 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "iberia-la.hotel-occupancy-report",
+        "title": "File the Iberia hotel and motel occupancy return",
+        "category": "filing",
+        "authority": "Iberia Parish Sales and Use Tax Department",
+        "description": "Use the local hotel and motel occupancy return and keep payment separate from the general sales tax payment, as the form directs. Verify the applicable property district and current rate with the collector rather than copying a general sales tax rate.",
+        "url": [
+          "https://lataonline.org/wp-content/uploads/attachments/IberiaHMrep.pdf",
+          "https://www.legis.la.gov/legis/Law.aspx?d=763454"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"],
+        "deadline": "Due on the 1st of the month after the reporting period; delinquent on the 21st"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -1070,6 +1317,26 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "iberville-la.hotel-occupancy-report",
+        "title": "File the Iberville hotel and motel occupancy return",
+        "category": "filing",
+        "authority": "Iberville Parish Sales Tax Department",
+        "description": "The parish publishes a separate hotel and motel occupancy report. Use the occupancy form and confirm its rate and deductions with the collector rather than copying from the general sales and use tax return.",
+        "url": ["https://lataonline.org/wp-content/uploads/attachments/Iberville_HM_Report_042015.pdf"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -1138,6 +1405,27 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "jefferson-davis-la.hotel-occupancy-report",
+        "title": "File the Jefferson Davis hotel and motel occupancy return",
+        "category": "filing",
+        "authority": "Jefferson Davis Parish School Board",
+        "description": "The Board publishes a separate hotel and motel tax report and directs filers to make a separate payment from sales tax. Use the current form instructions when claiming deductions for extended stays or qualifying government rentals.",
+        "url": ["https://lataonline.org/wp-content/uploads/attachments/HOTEL_MOTEL_TAX_REPORT.pdf"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"],
+        "deadline": "Transmit by the 20th of the following month to avoid penalties, per the local form"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -1399,6 +1687,30 @@
             "value": "marketplace_only"
           }
         ]
+      },
+      {
+        "id": "lafayette-la.hotel-occupancy-report",
+        "title": "Use the hotel or motel occupancy forms in Lafayette Parish",
+        "category": "filing",
+        "authority": "Lafayette Parish School System Sales Tax Division",
+        "description": "Use the Lafayette collector’s hotel and motel occupancy forms rather than the ordinary sales tax return. For a property inside Duson on the Lafayette Parish side, use the form specifically marked for that side; a separate form covers the Acadia Parish side. Check the physical parcel and use separate guidance for bed and breakfasts, campgrounds and short-term rentals.",
+        "url": [
+          "https://www.lpssonline.com/departments/business-services/sales-tax",
+          "https://lataonline.org/wp-content/uploads/2026/05/Duson-Hotel-Motel-within-Laf-Par-TAX-FORM-Rev-050126.pdf",
+          "https://lataonline.org/for-taxpayers/city-to-parish-index/lafayette/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -1480,6 +1792,29 @@
             "value": "marketplace_only"
           }
         ]
+      },
+      {
+        "id": "lafourche-la.hotel-occupancy-report",
+        "title": "Register and file the Lafourche hotel and campground occupancy tax",
+        "category": "filing",
+        "authority": "Lafourche Parish School Board Sales and Use Tax Department",
+        "description": "The parish collector lists a separate hotel or motel application in addition to general sales tax registration, and a separate report for covered lodging. Its instructions include hotels, motels, campgrounds and RV parks. Do not assume longer stays or annual contracts are exempt; confirm the collector’s rules for those rentals and your filing period.",
+        "url": [
+          "https://lpsd.ss13.sharpschool.com/departments/sales_tax/sales_use_occupancy_taxes",
+          "https://lulstb.com/lafourche/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "overnight_camping", "campground", "rv_park"],
+        "naics": ["721110", "721211"]
       }
     ],
     "checkedOn": "2026-12-10",
@@ -1514,6 +1849,29 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "lincoln-la.hotel-occupancy-report",
+        "title": "File the Lincoln hotel and motel occupancy return",
+        "category": "filing",
+        "authority": "Lincoln Parish Sales and Use Tax Commission",
+        "description": "Report covered hotel and motel rentals on the commission's occupancy tax report, separate from the regular sales and use tax return. Use the collector's version applicable to your period.",
+        "url": [
+          "https://lataonline.org/wp-content/uploads/2025/01/Hotel-Motel_Lincoln-Parish-01-01-2025.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"],
+        "deadline": "Due on the 1st of the month after the reporting period; delinquent on the 21st"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -1698,6 +2056,56 @@
             "value": "marketplace_only"
           }
         ]
+      },
+      {
+        "id": "natchitoches-la.parish-commercial-zoning",
+        "title": "Check commercial zoning and permits in unincorporated Natchitoches Parish",
+        "category": "permit",
+        "authority": "Natchitoches Parish Planning and Zoning",
+        "description": "For a commercial construction, alteration or change of use in unincorporated Natchitoches Parish, check the parcel’s district with Parish Planning and Zoning. The parish may require Planning Commission approval if the proposed use is not already approved there. Use the parish commercial permit information and confirm the construction route, rather than assuming the City of Natchitoches process applies.",
+        "url": ["https://www.npgov.org/departments/planning-zoning/"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "requiresUnincorporatedLocation": true,
+        "verificationLevel": "page_only",
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "natchitoches-la.hotel-occupancy-report",
+        "title": "Check the Natchitoches hotel and motel occupancy return",
+        "category": "filing",
+        "authority": "Natchitoches Tax Commission",
+        "description": "Use the commission's separate hotel and motel tax report. Match the physical lodging address to the parish, city or economic development district columns on the current form; the ordinary parish sales and use return is not the hotel tax report.",
+        "url": [
+          "https://lataonline.org/wp-content/uploads/2024/04/New-Hotel-Motel-Report-effect-4.1.2024.pdf",
+          "https://www.natchitochesla.gov/government/city-departments/finance/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"],
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-12-10",
@@ -1957,6 +2365,30 @@
             "value": "marketplace_only"
           }
         ]
+      },
+      {
+        "id": "ouachita-la.hotel-occupancy-report",
+        "title": "File the Ouachita hotel and motel occupancy report",
+        "category": "filing",
+        "authority": "City of Monroe Taxation & Revenue Division",
+        "description": "Use Monroe Taxation and Revenue’s separate monthly report for a covered lodging property in Ouachita Parish. Choose the column for the actual property district, including any applicable Monroe or West Monroe economic development district. The form distinguishes the first-day due date from delinquency on the 21st and lists allowable deductions.",
+        "url": [
+          "https://monroela.us/departments/administration/taxation-revenue/",
+          "https://monroela.us/wp-content/uploads/2026/03/Hotel-Motel-form-4-1-25-present.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"],
+        "deadline": "Monthly; due on the 1st after the period and delinquent on the 21st"
       }
     ],
     "checkedOn": "2026-12-10",
@@ -1991,6 +2423,30 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "plaquemines-la.hotel-occupancy-report",
+        "title": "Report Plaquemines Parish hotel occupancy tax in Column C",
+        "description": "Report covered room rentals in Occupancy Tax Column C of the combined Plaquemines Parish sales, use and hotel occupancy return. Use the form for the period being reported; the current form is effective July 1, 2026. Do not use the general sales tax column in place of the occupancy column.",
+        "category": "filing",
+        "authority": "Plaquemines Parish Sales Tax Division",
+        "frequency": "ongoing",
+        "url": [
+          "https://lataonline.org/wp-content/uploads/2026/06/Plaquemines-Sales-and-Use-Tax-Form-Effective-July-1-2026.pdf",
+          "https://lataonline.org/for-taxpayers/city-to-parish-index/plaquemines/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"],
+        "deadline": "Due the 1st of the following month; delinquent on the 21st"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -2106,6 +2562,30 @@
             "value": "marketplace_only"
           }
         ]
+      },
+      {
+        "id": "rapides-la.hotel-occupancy-report",
+        "title": "File the Rapides hotel and motel occupancy report",
+        "category": "filing",
+        "authority": "Rapides Parish Police Jury Sales and Use Tax Department",
+        "description": "Use the separate Rapides Parish Hotel/Motel Occupancy Tax Report for covered rooms, including properties in Alexandria and Pineville. The report lists the first of the following month as the due date and the 21st as the delinquency date. Use the lodging account and the current collector instructions rather than the ordinary parish sales tax form.",
+        "url": [
+          "https://lataonline.org/for-taxpayers/city-to-parish-index/rapides/",
+          "https://lataonline.org/wp-content/uploads/attachments/Hotel_Motel_Report.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"],
+        "deadline": "Monthly; due on the 1st after the period and delinquent on the 21st"
       }
     ],
     "checkedOn": "2026-12-10",
@@ -2208,6 +2688,29 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "sabine-la.hotel-occupancy-report",
+        "title": "File the separate Sabine Parish lodging tax report",
+        "description": "Report covered hotel and campsite rentals on the Sabine Parish hotel-motel return. The collector directs filers to make a separate payment, not include it with the sales tax check. The return is due on the first of the following month and delinquent if not postmarked by the 20th.",
+        "category": "filing",
+        "authority": "Sabine Parish Sales and Use Tax Commission",
+        "frequency": "ongoing",
+        "url": [
+          "https://lataonline.org/wp-content/uploads/2025/02/Sabine-2025-HOTEL-MOTEL-TAX-REPORT.pdf",
+          "https://lataonline.org/for-taxpayers/city-to-parish-index/sabine/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "overnight_camping"],
+        "naics": ["721110", "721211"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -2276,6 +2779,26 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "st-charles-la.hotel-occupancy-report",
+        "title": "File the separate St. Charles hotel and motel tax form",
+        "category": "filing",
+        "authority": "St. Charles Parish Sales Tax Department",
+        "description": "The parish tax department publishes a hotel and motel form separately from the general sales tax return. Use its current occupancy-tax instructions for the period and confirm the applicable account and reporting schedule for the physical lodging property.",
+        "url": ["https://scpsalestax.com/tax-forms", "https://scpsalestax.com/faqs"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -2344,6 +2867,26 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "st-james-la.hotel-occupancy-report",
+        "title": "File the St. James hotel and motel occupancy return",
+        "category": "filing",
+        "authority": "St. James Parish School Board Sales and Use Tax Department",
+        "description": "Use the department's consolidated hotel and motel return. The department identifies Column H for the River Parishes Tourist Commission occupancy tax, distinct from the ordinary local sales and use tax columns. Confirm the current electronic setup or paper form with the collector.",
+        "url": ["https://www.stjames.k12.la.us/departments/sales-and-use-tax"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -2412,6 +2955,30 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "st-landry-la.hotel-occupancy-report",
+        "title": "Check the St. Landry hotel and motel occupancy return for your account",
+        "category": "filing",
+        "authority": "St. Landry Parish local tax collector and Tourist Commission",
+        "description": "The St. Landry sources publish separate occupancy registration and remittance forms for covered lodging. Confirm the correct account, collector and form for your property before filing. Do not treat the general sales tax return as a substitute or assume every occupancy form applies to the same property.",
+        "url": [
+          "https://lataonline.org/for-taxpayers/city-to-parish-index/st-landry/",
+          "https://cajuntravel.com/about-st-landry-parish-louisiana/partner-resources/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"],
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -2446,6 +3013,27 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "st-martin-la.hotel-occupancy-report",
+        "title": "Check the St. Martin hotel and motel occupancy return",
+        "category": "filing",
+        "authority": "St. Martin Parish School District Sales Tax Department",
+        "description": "The department lists a separate parish hotel and motel return and separately identifies a Town of Henderson hotel and motel return. Verify the lodging property's physical jurisdiction and ask the collector which return or combination of returns applies. Do not assume ordinary sales tax filing covers occupancy tax.",
+        "url": ["https://www.saintmartinschools.org/departments/sales-tax"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"],
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -2536,6 +3124,30 @@
           "basis": "not_stated",
           "note": "The state page this entry cites gives no penalty amount."
         }
+      },
+      {
+        "id": "st-tammany-la.hotel-occupancy-report",
+        "title": "Check the St. Tammany lodging tax lines for your property",
+        "category": "filing",
+        "authority": "St. Tammany Parish Sheriff's Office Sales Tax Division",
+        "description": "Use the parish collector’s current return and confirm which lodging lines and district columns apply to the physical address. The motel and campground rental line is distinct from the special hotel occupancy line for Wards 8 and 9. Do not apply the ward-specific charge parish-wide or assume older forms reflect current rates.",
+        "url": [
+          "https://www.stpso.com/images/uploads/MULTI_JURISDICTION_RETURN.pdf",
+          "https://www3.stpgov.org/agenda/DEC%202017.2/doc-4731-1529503014.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "overnight_camping", "campground", "rv_park"],
+        "naics": ["721110", "721211"],
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -2638,6 +3250,134 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "terrebonne-la.occupational-license",
+        "title": "Apply for and renew the Terrebonne Parish occupational license",
+        "category": "license",
+        "authority": "Terrebonne Parish Sales Tax Department",
+        "description": "For a business with a physical location in Terrebonne Parish, including Houma, apply at commencement and check any exemption. The license expires December 31 and the parish says penalty and interest apply after February 28. Confirm the renewal timing for your account; the license is separate from the sales tax return.",
+        "url": [
+          "https://www.tpcg.org/salestax/business",
+          "https://www.tpcg.org/salestax/occupationallicenses"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"],
+        "deadline": "Apply at commencement; renew annually and confirm the parish’s February cutoff"
+      },
+      {
+        "id": "terrebonne-la.liquor-license",
+        "title": "Obtain the Terrebonne Parish beer or liquor license",
+        "category": "license",
+        "authority": "Terrebonne Parish Bill Pay and Licensing",
+        "description": "Before selling or serving alcohol at a covered premises in Terrebonne Parish, including Houma, apply to Bill Pay and Licensing. The parish lists a $25 application fee separate from the applicable license and permit fees. Obtain the separate Louisiana ATC approval; the occupational license alone does not authorize alcohol sales.",
+        "url": ["https://www.tpcg.org/BillPay/LiquorLicense", "https://www.tpcg.org/salestax/business"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "appliesWhenAny": [
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "alcohol"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": ["445320", "722410"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["alcohol", "alcohol_sales", "serve_alcohol", "sell_alcohol"]
+          }
+        ]
+      },
+      {
+        "id": "terrebonne-la.sales-use-tax",
+        "title": "File the Terrebonne Parish sales and use tax return",
+        "category": "filing",
+        "authority": "Terrebonne Parish Sales and Use Tax Department",
+        "description": "Register and report covered local transactions to the Terrebonne Parish collector. The parish uses a consolidated levy; use the current form for your assigned period and verify exceptions to the usual 20th-day filing cutoff. This local return does not substitute for a Louisiana state return.",
+        "url": [
+          "https://tpcg.org/SalesTax/Returns",
+          "https://new.tpcg.org/SalesTax/Rates",
+          "https://www.tpcg.org/files/salestax/SalesTaxReturn01-01-2025.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "deadline": "Assigned reporting period; generally by the 20th after the period ends",
+        "formId": "Terrebonne Parish Sales and Use Tax Return",
+        "appliesWhenAny": [
+          {
+            "field": "sellsTaxableGoods",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "industry",
+            "op": "in",
+            "value": ["retail", "restaurant"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["taxable_services", "taxable_use_purchases", "taxable_rentals"]
+          }
+        ],
+        "appliesWhen": [
+          {
+            "field": "activities",
+            "op": "!=",
+            "value": "marketplace_only"
+          }
+        ]
+      },
+      {
+        "id": "terrebonne-la.hotel-occupancy-report",
+        "title": "File the Terrebonne hotel and motel occupancy report",
+        "category": "filing",
+        "authority": "Terrebonne Parish Sales and Use Tax Department",
+        "description": "Report paid occupancy of covered hotel and motel rooms in Terrebonne Parish using the separate occupancy report, not the ordinary parish sales tax return. The report lists the first of the following month as the due date and the 21st as the delinquency date. Use Parish E-File or confirm the current paper form with the collector.",
+        "url": [
+          "https://new.tpcg.org/SalesTax/Rates",
+          "https://tpcg.org/files/salestax/HotelMotelReturn01-01-2014.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"],
+        "deadline": "Monthly; due on the 1st after the period and delinquent on the 21st"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -2706,6 +3446,29 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "vermilion-la.hotel-occupancy-report",
+        "title": "File the Vermilion hotel and motel occupancy return",
+        "category": "filing",
+        "authority": "Vermilion Parish School Board Sales Tax Division",
+        "description": "Use the separate hotel and motel tax report for covered room rentals in addition to the applicable columns on the parish sales and use return. Follow the current report for the tourist commission line and deductions; do not omit the lodging form when filing the general return.",
+        "url": [
+          "https://lataonline.org/wp-content/uploads/attachments/Hotel_Motel_Tax_Report_Form.pdf",
+          "https://www.vpsb.net/page/business"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel"],
+        "naics": ["721110"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -2740,6 +3503,30 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "vernon-la.hotel-occupancy-report",
+        "title": "File the Vernon Parish hotel, motel and campsite return",
+        "description": "Use the separate Vernon Parish tourism return for covered hotel, motel and campsite rentals. The collector lists a revised tourism form and directs filers not to include its payment with ordinary sales tax.",
+        "category": "filing",
+        "authority": "Vernon Parish Sales Tax Department",
+        "frequency": "ongoing",
+        "url": [
+          "https://lataonline.org/wp-content/uploads/2026/05/VERNON-PARISH-TOURISM-FORM-5-22-28.pdf",
+          "https://lataonline.org/for-taxpayers/city-to-parish-index/vernon/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "overnight_camping"],
+        "naics": ["721110", "721211"],
+        "deadline": "Due the 1st of the following month; delinquent on the 21st"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -2774,6 +3561,29 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "washington-la.hotel-occupancy-report",
+        "title": "File Washington Parish occupancy tax separately in Parish E-File",
+        "description": "The Washington Parish Tourism Commission levy covers transient hotel, motel and overnight camping rentals, including campgrounds. The collector directs operators to file in the separate occupancy tax section of Parish E-File, not on the ordinary sales tax return.",
+        "category": "filing",
+        "authority": "Washington Parish Sheriff Sales and Use Tax Department",
+        "frequency": "ongoing",
+        "url": [
+          "https://lataonline.org/wp-content/uploads/2025/12/Washington-Notice-Occupancy-Tax-Levy-06.02.2025.pdf",
+          "https://lataonline.org/for-taxpayers/city-to-parish-index/washington/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "overnight_camping"],
+        "naics": ["721110", "721211"]
       }
     ],
     "checkedOn": "2026-10-18",

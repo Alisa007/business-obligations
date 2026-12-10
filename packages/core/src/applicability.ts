@@ -30,6 +30,7 @@ const BOOLEAN_FIELDS = new Set([
   "isFormed",
   "sellsTaxableGoods",
   "homeBased",
+  "inUnincorporatedArea",
   "usesTradeName",
   "hasTaxExemptStatus",
   "hasSignage",

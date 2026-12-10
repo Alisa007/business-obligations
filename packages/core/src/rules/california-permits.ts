@@ -38,6 +38,57 @@ export function californiaHomeFood(p: ResolvedProfile) {
   return undefined;
 }
 
+const mobileFood = new Set([
+  "mobile-food",
+  "mobile-food-facility",
+  "food-truck",
+  "food-cart",
+  "compact-mobile-food",
+  "cmfo",
+]);
+const fixedFood = new Set(["fixed-food-facility", "retail-food-facility", "food-market", "restaurant"]);
+
+export function matchesCaliforniaFixedFoodProfile(p: ResolvedProfile): boolean {
+  if (p.state !== "CA") {
+    return false;
+  }
+  const tags = (p.activities ?? []).map((name) => name.toLowerCase().replace(/_/g, "-"));
+  if (tags.some((name) => fixedFood.has(name))) {
+    return true;
+  }
+  if (
+    californiaHomeFood(p) ||
+    tags.some((name) => mobileFood.has(name) || ["cottage-food", "mehko", "home-kitchen"].includes(name)) ||
+    p.naics?.startsWith("722330")
+  ) {
+    return false;
+  }
+  return /^(445|722)/.test(p.naics ?? "") || p.industry === "restaurant" || p.foodService === true;
+}
+
+const cityFixedFoodDetails: Partial<Record<string, { description: string; url: string[] }>> = {
+  "long beach": {
+    description:
+      "Use the city’s Environmental Health Bureau for approval before opening a fixed food facility. Its plan check list includes owners taking over inactive or closed premises, new facilities and applicable renovations. Confirm city health and building clearances rather than using Los Angeles County’s application.",
+    url: [
+      "https://www.longbeach.gov/health/inspections-and-reporting/inspections/environmental-health-bureau/plan-check/",
+    ],
+  },
+  pasadena: {
+    description:
+      "Pasadena’s city plan review is not required for a currently permitted business that has stayed open if the menu, operations, equipment and services do not change. That does not transfer the seller’s health permit. New facilities and applicable changes use the city’s plan review before construction and the local health permit process before opening.",
+    url: ["https://www.cityofpasadena.net/public-health/environmental-health/"],
+  },
+  vernon: {
+    description:
+      "For a fixed food facility in Vernon, use the city Food Safety program’s plan check and operating permit instructions. Vernon issues a consolidated fiscal-year public health permit covering applicable program elements. Confirm the health approval with Vernon before opening rather than relying on a Los Angeles County application.",
+    url: [
+      "https://www.cityofvernonca.gov/government/health-and-environmental-control/food-safety-defense-and-consumer-protection",
+      "https://www.cityofvernonca.gov/government/health-and-environmental-control/permits-and-invoices",
+    ],
+  },
+};
+
 export const californiaFoodInputs: Rule["inputs"] = [
   "state",
   "city",
@@ -53,18 +104,17 @@ export const californiaLocalFoodRule: Rule = {
   id: "industry.california-local-food-office",
   description: "Retail food permits issued by independent Los Angeles County city health departments",
   inputs: californiaFoodInputs,
-  when: (p) =>
-    !!californiaIndependentFoodOffice(p) &&
-    !californiaHomeFood(p) &&
-    (p.industry === "restaurant" || p.foodService === true || /^(445|722)/.test(p.naics ?? "")),
+  when: (p) => !!californiaIndependentFoodOffice(p) && matchesCaliforniaFixedFoodProfile(p),
   items: (p) => {
     const office = californiaIndependentFoodOffice(p)!;
+    const details = cityFixedFoodDetails[normalizeCity(p.city)]!;
     return {
       title: "Obtain the local retail food health permit",
-      description:
-        "Use the city's own environmental health department rather than Los Angeles County. Confirm plan review for new or altered premises and the operating permit for your retail food facility.",
+      description: details.description,
       authority: office.authority,
-      url: [office.url],
+      url: details.url,
+      provenance: { confidence: "checked", checkedOn: "2026-12-10", sources: details.url },
+      obligationType: "food_permit",
       category: "permit",
       jurisdiction: "city",
       state: "CA",

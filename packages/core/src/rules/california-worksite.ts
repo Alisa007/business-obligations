@@ -111,6 +111,15 @@ const incorporatedAlamedaCities = [
   "union city",
 ];
 
+/** A known Alameda municipality resolves the named city, not an address or secondary worksite. */
+export function isIncorporatedAlamedaCity(p: ResolvedProfile): boolean {
+  const city = findCity(p.state, p.city, p.county)?.city ?? p.city;
+  const name = normalizeCity(city).replace(/^city of /, "");
+  return (
+    p.state === "CA" && normalizeCounty(p.county) === "alameda" && incorporatedAlamedaCities.includes(name)
+  );
+}
+
 const hasUnincorporatedLAWorksite = (p: ResolvedProfile): boolean =>
   p.activities?.includes("unincorporated-la-county-worksite") === true;
 

@@ -8,6 +8,7 @@ import {
   findCity,
   findCounty,
   normalizeCounty,
+  normalizeCity,
   stateInfo,
   type CityLookup,
   type CountyLookup,
@@ -16,9 +17,11 @@ import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
 import { isCorpLike, isUnincorporated } from "../entity";
 import { californiaIndependentFoodOffice, californiaHomeFood } from "./california-permits";
+import { isCaliforniaFixedFoodSeed, matchesCaliforniaFixedFoodSeed } from "./california-fixed-food";
 import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
 import {
   californiaRetailWithoutNaics,
+  isIncorporatedAlamedaCity,
   worksiteScopeMatches,
   stableWorksiteItemKey,
 } from "./california-worksite";
@@ -52,15 +55,18 @@ export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] 
       return (
         alamedaFireSeedMatches(it.id, p) &&
         (it.id !== "los-angeles-ca.food-establishment-permit" ||
-          (!californiaIndependentFoodOffice(p) && !californiaHomeFood(p)))
+          (!californiaIndependentFoodOffice(p) && !californiaHomeFood(p))) &&
+        (it.id !== "los-angeles-ca.mobile-food-permit" || !californiaIndependentFoodOffice(p)) &&
+        (it.id !== "alameda-ca.mobile-food-permit" || normalizeCity(p.city) !== "berkeley")
       );
     })
-    .filter(
-      (it) =>
-        (!it.naics && !it.activities) ||
-        it.naics?.some((prefix) => p.naics?.startsWith(prefix)) ||
-        californiaRetailWithoutNaics(it.id, p) ||
-        it.activities?.some((activity) => p.activities?.includes(activity)),
+    .filter((it) =>
+      isCaliforniaFixedFoodSeed(it.id)
+        ? matchesCaliforniaFixedFoodSeed(it.id, p)
+        : (!it.naics && !it.activities) ||
+          it.naics?.some((prefix) => p.naics?.startsWith(prefix)) ||
+          californiaRetailWithoutNaics(it.id, p) ||
+          it.activities?.some((activity) => p.activities?.includes(activity)),
     )
     .filter(
       (it) => allHold(it.appliesWhen, p) && anyHold(it.appliesWhenAny, p) && worksiteScopeMatches(it.id, p),
@@ -144,6 +150,13 @@ const INPUTS = [
   "county",
 ] as const;
 
+// An explicitly unincorporated parcel can still use one of these municipal mailing names.
+const LA_MUNICIPAL_MAILING_NAMES = new Set(["shreveport", "bossier city", "natchitoches", "houma"]);
+const usesLaCitySeed = (p: ResolvedProfile): boolean =>
+  p.state !== "LA" ||
+  p.inUnincorporatedArea !== true ||
+  !LA_MUNICIPAL_MAILING_NAMES.has(p.city.trim().toLowerCase());
+
 /**
  * A rule that emits city-specific items from city seeds. The bundled rule uses the bundled seeds; pass your own
  * list (`seededCityRule(indexCities(seeds), "my.cities")`) to add cities without bundling them.
@@ -152,22 +165,34 @@ export function seededCityRule(lookup: CityLookup, id = "local.seeded-city"): Ru
   return {
     id,
     description: "City-specific licences and taxes for seeded cities (see data/cities/)",
-    inputs: [...INPUTS],
-    when: (p) => (lookup(p.state, p.city, p.county)?.items.length ?? 0) > 0,
+    inputs: [...INPUTS, "inUnincorporatedArea"],
+    when: (p) => usesLaCitySeed(p) && (lookup(p.state, p.city, p.county)?.items.length ?? 0) > 0,
     items: (p) => {
       const j = lookup(p.state, p.city, p.county)!;
-      return applicable(j.items, p).map((it) => ({
-        title: it.title,
-        category: it.category,
-        jurisdiction: "city" as const,
-        state: p.state,
-        authority: it.authority,
-        description: it.description,
-        ...draftSchedule(it),
-        url: it.url ? [...it.url] : undefined,
-        ...extras(it, j.checkedOn),
-        reason: `Business is located in ${j.city}, ${j.state}`,
-      }));
+      return (
+        applicable(j.items, p)
+          // An address outside city limits must not inherit a business license or lodging-tax filing from its postal city.
+          .filter(
+            (it) =>
+              !(
+                p.state === "CA" &&
+                p.inUnincorporatedArea === true &&
+                (it.obligationType === "business_license" || it.obligationType === "lodging_tax")
+              ),
+          )
+          .map((it) => ({
+            title: it.title,
+            category: it.category,
+            jurisdiction: "city" as const,
+            state: p.state,
+            authority: it.authority,
+            description: it.description,
+            ...draftSchedule(it),
+            url: it.url ? [...it.url] : undefined,
+            ...extras(it, j.checkedOn),
+            reason: `Business is located in ${j.city}, ${j.state}`,
+          }))
+      );
     },
   };
 }
@@ -182,6 +207,22 @@ const INCORPORATED_JEFFERSON = new Set([
 ]);
 
 function countyItemAtPlace(it: LocalItem, p: ResolvedProfile): boolean {
+  if (it.id === "duson-acadia-la.hotel-occupancy-report") {
+    return p.inUnincorporatedArea !== true && p.city.trim().toLowerCase() === "duson";
+  }
+
+  if (p.state === "LA" && p.inUnincorporatedArea !== true) {
+    const city = p.city.trim().toLowerCase();
+    if (
+      (it.id === "caddo-la.parish-alcohol" && city === "shreveport") ||
+      ((it.id === "bossier-la.parish-alcohol" || it.id === "bossier-la.parish-building-permit") &&
+        city === "bossier city") ||
+      (it.id === "natchitoches-la.parish-commercial-zoning" && city === "natchitoches")
+    ) {
+      return false;
+    }
+  }
+
   if (
     (it.id === "caddo-la.unincorporated-occupational-license" || it.id === "caddo-la.mpc-occupancy") &&
     p.city.trim().toLowerCase() === "shreveport"
@@ -245,7 +286,13 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
         .filter((it) => countyItemAtPlace(it, p))
         .filter((it) => matchesCaliforniaCountyServiceArea(it.id, p))
         .flatMap((it): ItemDraft[] => {
-          const unincorporated = it.requiresUnincorporatedLocation ? unincorporatedLocation(p) : true;
+          const alamedaLicense = p.state === "CA" && it.id === "alameda-ca.business-license";
+          const alamedaWorksite = alamedaLicense && p.activities?.includes("unincorporated-alameda-site");
+          let unincorporated =
+            alamedaWorksite || !it.requiresUnincorporatedLocation ? true : unincorporatedLocation(p);
+          if (unincorporated === undefined && alamedaLicense && isIncorporatedAlamedaCity(p)) {
+            unincorporated = false;
+          }
           if (unincorporated === false) {
             return [];
           }
@@ -255,14 +302,18 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
               title:
                 unincorporated === undefined && it.obligationType === "lodging_tax"
                   ? "Check whether county lodging tax applies to your address"
-                  : it.title,
+                  : unincorporated === undefined && it.supersedes?.includes("local.home-occupation")
+                    ? "Check whether county home occupation rules apply to your address"
+                    : it.title,
               category: it.category,
               jurisdiction: "county",
               state: p.state,
               authority: it.authority,
               description: it.description,
               url: it.url ? [...it.url] : undefined,
-              reason: `Business is located in ${countyLabel(j.county, j.state)}, ${j.state}`,
+              reason: alamedaWorksite
+                ? "Business conducts work at an unincorporated site in Alameda County, CA"
+                : `Business is located in ${countyLabel(j.county, j.state)}, ${j.state}`,
               ...detail,
               ...(unincorporated === undefined
                 ? {
@@ -286,22 +337,38 @@ export const localRules: Rule[] = [
   {
     id: "local.business-license",
     description: "General local business license for the state's licensing regime",
-    inputs: ["state", "city", "county", "zip", "homeBased"],
+    inputs: ["state", "city", "county", "zip", "homeBased", "inUnincorporatedArea"],
     when: (p) => {
       if (p.state === "CA") {
         const city = findCity(p.state, p.city, p.county);
         const matchingCounty = city?.counties.some(
           (county) => normalizeCounty(county) === normalizeCounty(p.county),
         );
-        // Only an affirmative city finding can remove the generic card; empty or unresearched is not enough.
-        if (matchingCounty && city?.notRequired?.includes("business_license")) {
+        const outsideCity = unincorporatedLocation(p);
+        // Only an authoritative finding in the actual jurisdiction can remove the generic card.
+        if (outsideCity === true) {
+          const county = findCounty(p.state, p.county);
+          if (
+            county?.notRequired?.includes("business_license") ||
+            applicable(county?.items ?? [], p).some(
+              (it) =>
+                it.obligationType === "business_license" &&
+                it.requiresUnincorporatedLocation === true &&
+                it.kind !== "prompt" &&
+                (it.verificationLevel ?? "requirement") === "requirement" &&
+                matchesCaliforniaCountyServiceArea(it.id, p),
+            )
+          ) {
+            return false;
+          }
+        } else if (matchingCounty && city?.notRequired?.includes("business_license")) {
           return false;
         }
       }
       return (
         !["MT", "LA", "CA"].includes(p.state) ||
         ![
-          ...(findCity(p.state, p.city, p.county)?.items ?? []),
+          ...(usesLaCitySeed(p) ? (findCity(p.state, p.city, p.county)?.items ?? []) : []),
           ...(p.state === "LA"
             ? (findCounty(p.state, p.county)?.items ?? []).filter((it) => countyItemAtPlace(it, p))
             : []),
@@ -373,10 +440,21 @@ export const localRules: Rule[] = [
   {
     id: "local.home-occupation",
     description: "Home occupation permit",
-    inputs: ["homeBased", "city", "county", "state"],
+    inputs: ["homeBased", "city", "county", "state", "inUnincorporatedArea"],
     when: (p) =>
       p.homeBased &&
+      !(
+        p.state === "CA" &&
+        unincorporatedLocation(p) === true &&
+        applicable(findCounty(p.state, p.county)?.items ?? [], p).some(
+          (it) =>
+            it.requiresUnincorporatedLocation &&
+            it.supersedes?.includes("local.home-occupation") &&
+            matchesCaliforniaCountyServiceArea(it.id, p),
+        )
+      ) &&
       ((p.state !== "MT" && p.state !== "LA") ||
+        !usesLaCitySeed(p) ||
         !applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some((it) =>
           it.supersedes?.includes("local.home-occupation"),
         )),
@@ -437,11 +515,12 @@ export const localRules: Rule[] = [
   {
     id: "local.certificate-of-occupancy",
     description: "Certificate of occupancy for commercial premises",
-    inputs: ["homeBased", "industry", "city", "county", "state", "floorAreaSqFt"],
+    inputs: ["homeBased", "industry", "city", "county", "state", "floorAreaSqFt", "inUnincorporatedArea"],
     when: (p) =>
       !p.homeBased &&
       p.industry !== "transportation" &&
       ((p.state !== "MT" && p.state !== "LA") ||
+        !usesLaCitySeed(p) ||
         !applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some((it) =>
           it.supersedes?.includes("local.certificate-of-occupancy"),
         )),

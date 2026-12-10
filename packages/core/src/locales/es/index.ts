@@ -1,7 +1,39 @@
+import caCityLodging58 from "./strings/california-city-hotel-tax-audit-58.json";
+import caCityLodging59 from "./strings/california-city-hotel-tax-audit-59.json";
+import caCityLodging60 from "./strings/california-city-hotel-tax-audit-60.json";
+import caCityLodging61 from "./strings/california-city-hotel-tax-audit-61.json";
+import caCityLodging62 from "./strings/california-city-hotel-tax-audit-62.json";
+import caCityLodging57 from "./strings/california-city-hotel-tax-audit-57.json";
+import caCityLodging56 from "./strings/california-city-hotel-tax-audit-56.json";
+import caCityLodging55 from "./strings/california-city-hotel-tax-audit-55.json";
+import caCityLodging54 from "./strings/california-city-hotel-tax-audit-54.json";
+import caFixedFood53 from "./strings/california-fixed-food-audit-53.json";
+import caFixedFood52 from "./strings/california-fixed-food-audit-52.json";
+import caFixedFood51 from "./strings/california-fixed-food-audit-51.json";
+import caFixedFood50 from "./strings/california-fixed-food-audit-50.json";
+import caFixedFood49 from "./strings/california-fixed-food-audit-49.json";
+import caFixedFood48 from "./strings/california-fixed-food-audit-48.json";
+import caCountyLicense47 from "./strings/california-county-license-audit-47.json";
+import caCountyLicense46 from "./strings/california-county-license-audit-46.json";
 import type { Catalog } from "../../i18n";
 import { labels } from "./labels";
 import californiaEmployerAndRenewalAudit from "./strings/california-employer-and-renewal-audit.json";
 import californiaWorksiteAndPayroll from "./strings/california-worksite-and-payroll-audit.json";
+import caCountyMobileFood43 from "./strings/california-county-mobile-food-audit-43.json";
+import caCountyMobileFood44 from "./strings/california-county-mobile-food-audit-44.json";
+import caCountyMobileFood45 from "./strings/california-county-mobile-food-audit-45.json";
+import caCountyCottageFood42 from "./strings/california-county-cottage-food-audit-42.json";
+import caCountyCottageFood41 from "./strings/california-county-cottage-food-audit-41.json";
+import caCountyHomeOccupation40 from "./strings/california-county-home-occupation-audit-40.json";
+import caCountyHomeOccupation39 from "./strings/california-county-home-occupation-audit-39.json";
+import localAudit38 from "./strings/local-jurisdiction-audit-38.json";
+import caCityLicense37 from "./strings/california-city-license-audit-37.json";
+import caCityLicense36 from "./strings/california-city-license-audit-36.json";
+import caCountyLicense35 from "./strings/california-county-license-audit-35.json";
+import caCityLicense34 from "./strings/california-city-license-audit-34.json";
+import caCityLicense33 from "./strings/california-city-license-audit-33.json";
+import caCityLicense32 from "./strings/california-city-license-audit-32.json";
+import caCityLicense31 from "./strings/california-city-license-audit-31.json";
 import californiaLocalLicense from "./strings/california-local-license-audit.json";
 import deadlines from "./strings/deadlines.json";
 import californiaWageAndLocalAudit from "./strings/california-wage-and-local-audit.json";
@@ -12,9 +44,11 @@ import californiaRenewalsAndEmployer from "./strings/california-renewals-and-emp
 import industries from "./strings/industries.json";
 import localDescriptions from "./strings/local-descriptions.json";
 import local from "./strings/local.json";
+import californiaConstructionAudit from "./strings/california-construction-audit.json";
 import montanaAudit from "./strings/montana-audit.json";
 import montanaAudit19 from "./strings/montana-audit-19.json";
 import laMtAudit20 from "./strings/la-mt-audit-20.json";
+import laLodgingAudit30 from "./strings/la-lodging-audit-30.json";
 import laAudit21 from "./strings/la-audit-21.json";
 import californiaEmployerAudit from "./strings/california-employer-audit.json";
 import californiaWorkplaceAndLocalAudit from "./strings/california-workplace-and-local-audit.json";
@@ -54,6 +88,38 @@ export const es: Catalog = {
   strings: {
     [ENGLISH_DISCLAIMER]: labels.disclaimer!,
     ...californiaLocalLicense,
+    ...caCityLicense31,
+    ...caCityLicense37,
+    ...localAudit38,
+    ...caCountyHomeOccupation39,
+    ...caCountyHomeOccupation40,
+    ...caCountyCottageFood41,
+    ...caCountyCottageFood42,
+    ...caCountyMobileFood43,
+    ...caCountyMobileFood44,
+    ...caCountyMobileFood45,
+    ...caCountyLicense46,
+    ...caCountyLicense47,
+    ...caFixedFood48,
+    ...caFixedFood49,
+    ...caFixedFood50,
+    ...caFixedFood51,
+    ...caFixedFood52,
+    ...caFixedFood53,
+    ...caCityLodging54,
+    ...caCityLodging55,
+    ...caCityLodging56,
+    ...caCityLodging57,
+    ...caCityLodging58,
+    ...caCityLodging59,
+    ...caCityLodging60,
+    ...caCityLodging61,
+    ...caCityLodging62,
+    ...caCityLicense36,
+    ...caCountyLicense35,
+    ...caCityLicense34,
+    ...caCityLicense33,
+    ...caCityLicense32,
     ...stateNames,
     ...californiaEmployerAndRenewalAudit,
     ...californiaWorksiteAndPayroll,
@@ -87,7 +153,9 @@ export const es: Catalog = {
     ...montanaAudit19,
     ...laMtAudit20,
     ...laAudit21,
+    ...laLodgingAudit30,
     ...californiaAudit,
+    ...californiaConstructionAudit,
   },
   patterns: [
     ...localPatterns,
