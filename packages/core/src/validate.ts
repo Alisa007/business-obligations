@@ -24,6 +24,7 @@ const ENUMS: Record<string, readonly string[]> = {
   alcoholActivity: ALCOHOL_ACTIVITIES,
   cannabisActivity: CANNABIS_ACTIVITIES,
   profession: PROFESSIONS,
+  californiaUnclaimedPropertySchedule: ["none", "general", "life_insurance"],
 };
 
 type Kind =
@@ -67,6 +68,11 @@ const FIELDS: Record<string, Kind> = {
   hasQualifiedRetirementPlan: "boolean",
   priorYearPayrollTaxLiability: "number",
   largestContractorPaymentUsd: "number",
+  californiaUnclaimedPropertySchedule: "enum",
+  californiaFreelanceContractTotalUsd: "number",
+  californiaIndependentContractorReportRequired: "boolean",
+  hasCaliforniaNotifiableDataBreach: "boolean",
+  californiaHarassmentCoveredWorkerCount: "integer",
   sellsTaxableGoods: "boolean",
   homeBased: "boolean",
   usesTradeName: "boolean",

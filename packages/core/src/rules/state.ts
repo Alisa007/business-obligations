@@ -648,6 +648,56 @@ const californiaMarketDutyIds = new Set([
 
 const stateDutyPresence = (p: ResolvedProfile) =>
   p.presence.filter((x) => physical(x) || (x.state === "CA" && (x.salesUsd ?? 0) > 0));
+/** These California reports can apply even to businesses with no physical California presence. */
+function californiaRemoteDuty(p: ResolvedProfile) {
+  const property = p.californiaUnclaimedPropertySchedule;
+  return (
+    (property !== undefined && property !== "none") ||
+    p.hasCaliforniaNotifiableDataBreach === true ||
+    p.californiaIndependentContractorReportRequired === true
+  );
+}
+
+function dutyPlaces(p: ResolvedProfile): Presence[] {
+  const states = stateDutyPresence(p);
+  if (californiaRemoteDuty(p) && !states.some((x) => x.state === "CA")) {
+    states.push({ state: "CA", home: false, hasProperty: false, employeeCount: 0 });
+  }
+  return states;
+}
+
+function californiaDutyFilter(it: { id: string }, x: Presence, p: ResolvedProfile): boolean {
+  if (x.state !== "CA") {
+    return true;
+  }
+  if (it.id === "ca.freelance-written-contract-check") {
+    return physical(x) && p.californiaFreelanceContractTotalUsd === undefined;
+  }
+  if (it.id === "ca.independent-contractor-report-check") {
+    return physical(x) && p.californiaIndependentContractorReportRequired === undefined;
+  }
+  if (physical(x)) {
+    return true;
+  }
+  // On a synthetic California presence, don't ascribe additional workplace or contractor obligations.
+  if (it.id === "ca.independent-contractor-report" || it.id === "ca.data-breach-notification") {
+    return true;
+  }
+  return it.id !== "ca.unclaimed-property-report" && it.id.includes("unclaimed-property");
+}
+
+function employerRuleItems(x: Presence, p: ResolvedProfile) {
+  const total = p.presence.reduce((count, at) => count + at.employeeCount, 0);
+  return (EMPLOYER_ITEMS[x.state] ?? []).flatMap((it) => {
+    const employeeCount =
+      it.id === "ca.harassment-prevention-training"
+        ? (p.californiaHarassmentCoveredWorkerCount ?? total)
+        : it.id === "ca.job-posting-pay-scale"
+          ? total
+          : x.employeeCount;
+    return applicable([it], { ...p, state: x.state, employeeCount, hasEmployees: true });
+  });
+}
 
 export const extraStateRules: Rule[] = [
   {
@@ -664,10 +714,14 @@ export const extraStateRules: Rule[] = [
       "largestContractorPaymentUsd",
       "industry",
       "foodService",
+      "californiaUnclaimedPropertySchedule",
+      "californiaFreelanceContractTotalUsd",
+      "californiaIndependentContractorReportRequired",
+      "hasCaliforniaNotifiableDataBreach",
     ],
-    when: (p) => stateDutyPresence(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
+    when: (p) => dutyPlaces(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
     items: (p) =>
-      stateDutyPresence(p).flatMap((x) =>
+      dutyPlaces(p).flatMap((x) =>
         applicable(
           (DUTY_ITEMS[x.state] ?? []).filter((it) => {
             // A remote employee does not mean the business offers accommodations in Montana.
@@ -692,7 +746,10 @@ export const extraStateRules: Rule[] = [
             if (it.id.startsWith("mt.business-equipment-")) {
               return x.home && p.presence.length === 1;
             }
-            return physical(x) || californiaMarketDutyIds.has(it.id);
+            return (
+              californiaDutyFilter(it, x, p) ||
+              (x.state === "CA" && (x.salesUsd ?? 0) > 0 && californiaMarketDutyIds.has(it.id))
+            );
           }),
           {
             ...p,
@@ -715,7 +772,9 @@ export const extraStateRules: Rule[] = [
             ? `Business operates in ${x.state}`
             : physical(x)
               ? `Business has employees or property in ${x.state}`
-              : "Business reports sales into California",
+              : (x.salesUsd ?? 0) > 0
+                ? "Business reports sales into California"
+                : "The reporting requirement applies to California",
         })),
       ),
   },
@@ -729,6 +788,7 @@ export const extraStateRules: Rule[] = [
       "naics",
       "multistate",
       "businessAgeYears",
+      "californiaHarassmentCoveredWorkerCount",
       "hasAutomatedPayrollSystem",
       "hasQualifiedRetirementPlan",
     ],
@@ -737,12 +797,7 @@ export const extraStateRules: Rule[] = [
       p.presence
         .filter((x) => x.employeeCount > 0)
         .flatMap((x) =>
-          applicable(EMPLOYER_ITEMS[x.state] ?? [], {
-            ...p,
-            state: x.state,
-            employeeCount: x.employeeCount,
-            hasEmployees: true,
-          }).map((it) => ({
+          employerRuleItems(x, p).map((it) => ({
             key: it.id,
             title: it.title,
             category: it.category,
