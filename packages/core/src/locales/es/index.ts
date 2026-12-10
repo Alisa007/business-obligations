@@ -14,6 +14,7 @@ import montanaAudit from "./strings/montana-audit.json";
 import montanaAudit19 from "./strings/montana-audit-19.json";
 import laMtAudit20 from "./strings/la-mt-audit-20.json";
 import laAudit21 from "./strings/la-audit-21.json";
+import californiaEmployerAudit from "./strings/california-employer-audit.json";
 import californiaWorkplaceAndLocalAudit from "./strings/california-workplace-and-local-audit.json";
 import notes from "./strings/notes.json";
 import californiaRegionalRetail from "./strings/california-regional-retail-audit.json";
@@ -51,6 +52,7 @@ export const es: Catalog = {
     ...californiaWorksiteAndPayroll,
     ...places,
     ...stateTaxes,
+    ...californiaEmployerAudit,
     sole_prop: "empresa individual",
     ...californiaWorkplaceAndLocalAudit,
     ...notes,
