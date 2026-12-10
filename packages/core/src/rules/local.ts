@@ -3,11 +3,24 @@ import { allHold, anyHold, validateApplicability } from "../applicability";
 import { feeCost, penaltyOf } from "../fee";
 import { draftSchedule } from "../rrule";
 import type { Rule } from "../types";
-import { findCity, findCounty, stateInfo, type CityLookup, type CountyLookup } from "../data";
+import {
+  findCity,
+  findCounty,
+  normalizeCounty,
+  stateInfo,
+  type CityLookup,
+  type CountyLookup,
+} from "../data";
 import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
 import { isCorpLike, isUnincorporated } from "../entity";
 import { californiaIndependentFoodOffice, californiaHomeFood } from "./california-permits";
+import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
+import {
+  californiaRetailWithoutNaics,
+  worksiteScopeMatches,
+  stableWorksiteItemKey,
+} from "./california-worksite";
 
 /**
  * The seed items that apply to this business: one of the item's `appliesTo` tags matches the profile, and every
@@ -44,9 +57,12 @@ export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] 
       (it) =>
         (!it.naics && !it.activities) ||
         it.naics?.some((prefix) => p.naics?.startsWith(prefix)) ||
+        californiaRetailWithoutNaics(it.id, p) ||
         it.activities?.some((activity) => p.activities?.includes(activity)),
     )
-    .filter((it) => allHold(it.appliesWhen, p) && anyHold(it.appliesWhenAny, p))
+    .filter(
+      (it) => allHold(it.appliesWhen, p) && anyHold(it.appliesWhenAny, p) && worksiteScopeMatches(it.id, p),
+    )
     .filter((it) =>
       it.appliesTo.some(
         (tag) =>
@@ -67,7 +83,9 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
   const checkedOn = it.checkedOn ?? entryCheckedOn;
   const level = it.verificationLevel ?? "requirement";
   const confirmed = level === "requirement";
+  const key = stableWorksiteItemKey(it.id);
   return {
+    ...(key ? { key } : {}),
     ...(!confirmed || it.kind === "prompt" ? { kind: "prompt" as const, verificationLevel: level } : {}),
     ...(it.obligationType ? { obligationType: it.obligationType } : {}),
     ...(it.classification ? { classification: it.classification } : {}),
@@ -190,6 +208,7 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
       const j = lookup(p.state, p.county)!;
       return applicable(j.items, p)
         .filter((it) => countyItemAtPlace(it, p))
+        .filter((it) => matchesCaliforniaCountyServiceArea(it.id, p))
         .map((it) => ({
           title: it.title,
           category: it.category,
@@ -211,20 +230,33 @@ export const localRules: Rule[] = [
     id: "local.business-license",
     description: "General local business license for the state's licensing regime",
     inputs: ["state", "city", "county", "zip", "homeBased"],
-    when: (p) =>
-      !["MT", "LA", "CA"].includes(p.state) ||
-      ![
-        ...(findCity(p.state, p.city, p.county)?.items ?? []),
-        ...(p.state === "LA"
-          ? (findCounty(p.state, p.county)?.items ?? []).filter((it) => countyItemAtPlace(it, p))
-          : []),
-      ].some(
-        (it) =>
-          it.supersedes?.includes("local.business-license") &&
-          applicable([it], p).length > 0 &&
-          (p.state !== "CA" ||
-            (it.kind !== "prompt" && (it.verificationLevel ?? "requirement") === "requirement")),
-      ),
+    when: (p) => {
+      if (p.state === "CA") {
+        const city = findCity(p.state, p.city, p.county);
+        const matchingCounty = city?.counties.some(
+          (county) => normalizeCounty(county) === normalizeCounty(p.county),
+        );
+        // Only an affirmative city finding can remove the generic card; empty or unresearched is not enough.
+        if (matchingCounty && city?.notRequired?.includes("business_license")) {
+          return false;
+        }
+      }
+      return (
+        !["MT", "LA", "CA"].includes(p.state) ||
+        ![
+          ...(findCity(p.state, p.city, p.county)?.items ?? []),
+          ...(p.state === "LA"
+            ? (findCounty(p.state, p.county)?.items ?? []).filter((it) => countyItemAtPlace(it, p))
+            : []),
+        ].some(
+          (it) =>
+            it.supersedes?.includes("local.business-license") &&
+            applicable([it], p).length > 0 &&
+            (p.state !== "CA" ||
+              (it.kind !== "prompt" && (it.verificationLevel ?? "requirement") === "requirement")),
+        )
+      );
+    },
     items: (p) => {
       const s = stateInfo(p.state);
       return {

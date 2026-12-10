@@ -4,28 +4,28 @@
     "title": "Register with CalSavers or certify a retirement plan exemption",
     "category": "registration",
     "authority": "CalSavers Retirement Savings Program (California State Treasurer)",
-    "description": "Employers with at least one W-2 employee that do not offer a qualified plan must register and enroll eligible employees, or certify an exemption. The 1 to 4 employee deadline was December 31, 2025; a secondary source says employers that first have an employee in 2026 have until December 31, 2026. Penalty reported as $250 per eligible employee after 90 days of noncompliance, and another $500 after 180 days.",
-    "frequency": "ongoing",
-    "url": ["https://www.calsavers.com/employers"],
-    "appliesTo": ["employees"],
-    "appliesWhen": [
-      {
-        "field": "hasQualifiedRetirementPlan",
-        "op": "!=",
-        "value": true,
-        "description": "Does not sponsor a qualified retirement plan"
-      }
+    "description": "CalSavers assesses most employers each spring using prior-year California EDD employee filings. A business generally qualifies if it averaged at least one California employee, at least one is age 18 or older, and it does not sponsor a qualified retirement plan. Owners-only employers and government, religious and tribal entities are exempt. If the program finds you newly subject, follow its notice or confirm the due date in the employer portal; the ordinary annual assessment deadline is December 31. An employer already past its deadline should act now. Employers with a qualified plan certify their exemption rather than enrolling.",
+    "frequency": "once",
+    "verificationLevel": "page_only",
+    "url": [
+      "https://www.calsavers.com/home/frequently-asked-questions.html?language=en",
+      "https://employer.calsavers.com/home/help-center/registration.html"
     ],
-    "checkedOn": "2026-10-16",
-    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "exemptions": [
+      "Qualified retirement plans",
+      "Owners-only businesses",
+      "Government, religious and tribal entities"
+    ],
     "feeDetail": {
       "basis": "none",
       "amount": 0,
-      "note": "There is no fee to file or register."
+      "note": "There is no fee to enroll or certify an exemption."
     },
     "penalty": {
       "basis": "per_item",
-      "note": "$250 per eligible employee after 90 days of noncompliance, and another $500 after 180 days.",
+      "note": "$250 per eligible employee if the employer has not complied within 90 days after service of notice, plus $500 per eligible employee if the employer has not complied within 180 days after notice.",
       "perUnit": 250
     }
   },
@@ -34,17 +34,19 @@
     "title": "Train supervisors and employees on sexual harassment prevention",
     "category": "recordkeeping",
     "authority": "California Civil Rights Department",
-    "description": "Employers with five or more employees must give supervisors two hours and other employees one hour of harassment prevention training every two years, and to new hires within six months of hire or promotion to supervisor (Government Code 12950.1).",
+    "description": "Count covered workers in and outside California toward the five-worker employer threshold. Provide California supervisors two hours of training and other California employees one hour every two years. Training is generally due within six months of hire or promotion; covered hires for less than six months generally train within 30 calendar days or 100 hours worked, whichever comes first. Check the Civil Rights Department for which workers count and staffing-agency rules.",
     "frequency": "ongoing",
-    "url": ["https://calcivilrights.ca.gov/shpt/"],
+    "url": [
+      "https://calcivilrights.ca.gov/wp-content/uploads/sites/32/2022/11/Sexual-Harassment-Prevention-Training-For-Employers-FAQ_ENG.pdf#page=2"
+    ],
     "appliesTo": ["employees"],
-    "checkedOn": "2026-10-16",
+    "checkedOn": "2026-12-09",
     "appliesWhen": [
       {
         "field": "employeeCount",
         "op": ">=",
         "value": 5,
-        "description": "5 or more employees in the state"
+        "description": "At least five covered workers across locations"
       }
     ],
     "feeDetail": {
@@ -177,5 +179,262 @@
       "basis": "unknown"
     },
     "verificationLevel": "page_only"
+  },
+  {
+    "id": "ca.final-wages-at-separation",
+    "title": "Pay final California wages when employment ends",
+    "authority": "California Labor Commissioner",
+    "category": "recordkeeping",
+    "description": "Generally pay a discharged employee immediately. For a resignation without a definite-term written contract, pay at departure if the employee gave at least 72 hours of notice; otherwise pay within 72 hours. Include earned unused vacation when required. Check industry-specific exceptions and the waiting-time penalty for willful delay, which can run up to 30 days.",
+    "url": [
+      "https://www.dir.ca.gov/dlse/faq_paydays.html",
+      "https://dir.ca.gov/dlse/FAQ_WaitingTimePenalty.htm"
+    ],
+    "frequency": "per_event",
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    }
+  },
+  {
+    "id": "ca.new-hire-wage-notice",
+    "title": "Check California written wage notices at hire and after changes",
+    "authority": "California Labor Commissioner",
+    "category": "recordkeeping",
+    "description": "Give covered employees the Labor Code wage notice by their first day of work in the language normally used to communicate employment information. Use the state template for pay, payday, employer details and required disclosures. Update required details within seven calendar days unless a timely compliant wage statement or other required written notice supplies the change. Check the overtime-exempt and qualifying union exceptions.",
+    "url": [
+      "https://www.dir.ca.gov/dlse/faqs-noticetoemployee.html",
+      "https://www.dir.ca.gov/dlse/LC_2810.5_Notice.pdf"
+    ],
+    "frequency": "per_event",
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "verificationLevel": "page_only"
+  },
+  {
+    "id": "ca.itemized-wage-statements",
+    "title": "Provide California itemized wage statements",
+    "authority": "California Labor Commissioner",
+    "category": "recordkeeping",
+    "description": "Give employees accurate written wage statements semimonthly or with each wage payment. List the required items, including the pay period, gross and net pay, deductions, employer information and applicable hours and rates. Use only the last four digits of the Social Security number or an alternative employee ID. The hours disclosure has exceptions; verify piece-rate and temporary-services rules if applicable.",
+    "url": [
+      "https://www.dir.ca.gov/dlse/faq_paydays.html",
+      "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=226."
+    ],
+    "frequency": "ongoing",
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    }
+  },
+  {
+    "id": "ca.indoor-heat-illness-prevention",
+    "title": "Check California indoor heat illness prevention",
+    "authority": "Cal/OSHA",
+    "category": "recordkeeping",
+    "description": "Check indoor work areas that reach 82°F while employees are present. When the rule applies, provide water, cool-down areas, training and a written plan. Assessment and controls generally start at a temperature or heat index of 87°F, or at 82°F with heat-restricting clothing or high radiant heat. Check the narrow incidental-exposure exception and assess outdoor work under its separate standard.",
+    "url": [
+      "https://www.dir.ca.gov/Title8/3396.html",
+      "https://www.dir.ca.gov/dosh/heat-illness/indoor.html"
+    ],
+    "frequency": "ongoing",
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "verificationLevel": "page_only"
+  },
+  {
+    "id": "ca.job-posting-pay-scale",
+    "title": "Include the pay scale in California job postings",
+    "category": "recordkeeping",
+    "authority": "California Labor Commissioner",
+    "description": "Employers with 15 or more employees and at least one employee in California must include the pay scale for jobs that could be filled in California, including remote jobs. Provide the scale to third parties posting on your behalf.",
+    "url": ["https://dir.ca.gov/dlse/california_equal_pay_act.htm"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "per_event",
+    "appliesWhen": [
+      {
+        "field": "employeeCount",
+        "op": ">=",
+        "value": 15,
+        "description": "At least 15 employees across locations"
+      }
+    ]
+  },
+  {
+    "id": "ca.workplace-violence-prevention",
+    "title": "Check California workplace violence prevention plan requirements",
+    "category": "recordkeeping",
+    "authority": "Cal/OSHA",
+    "description": "Covered California workplaces need a written Workplace Violence Prevention Plan, training and required records. A worksite with fewer than ten employees working there at any given time is not automatically exempt: it must also be closed to the public and comply with the Injury and Illness Prevention Program rule. Some telework and workplaces subject to the separate health-care standard are excepted.",
+    "url": ["https://www.dir.ca.gov/dosh/Workplace-Violence/FAQ.html"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "ongoing",
+    "verificationLevel": "page_only"
+  },
+  {
+    "id": "ca.workplace-rights-notice",
+    "title": "Give workers their annual California workplace rights notice",
+    "category": "recordkeeping",
+    "authority": "California Labor Commissioner",
+    "description": "Provide California employees the stand-alone Workplace Know Your Rights notice by February 1 each year. Use the Labor Commissioner’s current notice and check the separate new-hire, authorized-representative and language requirements. Posting alone does not deliver the notice.",
+    "url": ["https://dir.ca.gov/DIRNews/2026/2026-14.html", "https://www.dir.ca.gov/dlse/"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=1"
+  },
+  {
+    "id": "ca.minimum-wage",
+    "title": "Pay at least the applicable California minimum wage",
+    "category": "payment",
+    "authority": "California Labor Commissioner",
+    "description": "The state minimum is $16.90 per hour in 2026 and $17.40 per hour starting January 1, 2027. A higher local or industry wage can apply. Starting January 1, 2027, $72,384 per year is the state salary threshold for certain overtime exemptions; duties and other criteria must also be met.",
+    "url": ["https://dir.ca.gov/DIRNews/2026/2026-66.html", "https://www.dir.ca.gov/dlse/minimum_wage.htm"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "ongoing"
+  },
+  {
+    "id": "ca.salary-history-and-wage-records",
+    "title": "Follow California salary-history and wage-record rules",
+    "category": "recordkeeping",
+    "authority": "California Labor Commissioner",
+    "description": "Do not ask applicants for pay history or use it in deciding whether to offer employment or what to pay, subject to the rules for unsolicited disclosures and public records. Keep each employee’s job title and wage-rate history during employment and for three years after it ends. These duties are separate from the 15-employee job-posting threshold.",
+    "url": ["https://www.dir.ca.gov/dlse/California_Equal_Pay_Act.htm"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "ongoing"
+  },
+  {
+    "id": "ca.cal-warn-event-notice",
+    "title": "Check California WARN notice before layoffs, closure or relocation",
+    "category": "filing",
+    "authority": "California Employment Development Department",
+    "description": "Check whether the establishment employed at least 75 people now or in the preceding 12 months and is planning a covered termination, a relocation of at least 100 miles, or a layoff of at least 50 covered employees in 30 days. With limited exceptions, send written notice at least 60 days in advance to affected employees, EDD, the local workforce board, and the relevant city and county officials. Check service eligibility, any representative notice, and the 2026 workforce-support and CalFresh notice disclosures.",
+    "url": ["https://edd.ca.gov/warn", "https://edd.ca.gov/en/jobs_and_training/Layoff_Services_WARN/"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "verificationLevel": "page_only",
+    "frequency": "per_event",
+    "appliesWhenAny": [
+      {
+        "field": "employeeCount",
+        "op": ">=",
+        "value": 75
+      },
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["mass-layoff", "plant-closure", "business-relocation", "cal-warn"]
+      }
+    ]
+  },
+  {
+    "id": "ca.written-commission-agreement",
+    "title": "Check California written commission agreements",
+    "category": "recordkeeping",
+    "authority": "California Labor Commissioner",
+    "description": "When a covered employee is paid commissions for services rendered in California, put the agreement in writing and specify how commissions are calculated and paid. Give the employee a signed copy and obtain a signed receipt. Check the statutory difference between commissions and excluded short-term bonuses or other incentive pay.",
+    "url": [
+      "https://www.leginfo.ca.gov/pub/11-12/bill/asm/ab_2651-2700/ab_2675_bill_20120930_chaptered.pdf",
+      "https://dir.ca.gov/dlse/DLSEManual/dlse_enfcmanual.pdf"
+    ],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "verificationLevel": "page_only",
+    "frequency": "per_event",
+    "activities": ["commission-pay", "commissioned-sales", "sales-commissions"]
+  },
+  {
+    "id": "ca.stay-or-pay-worker-contract",
+    "title": "Review California stay-or-pay terms for 2027 worker contracts",
+    "category": "recordkeeping",
+    "authority": "California Labor Commissioner",
+    "description": "California’s revised stay-or-pay restrictions apply to covered contracts made on or after January 1, 2027. Review terms that charge a worker a fee or start or resume debt collection or end forbearance when a work relationship ends. Check the exact statutory exceptions and conditions before using any reimbursement, education or retention provision. Earlier contracts may be subject to other laws; this is not a statement that their terms are enforceable.",
+    "url": [
+      "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1697",
+      "https://sjud.senate.ca.gov/system/files/2026-06/ab-1697-kalra-sjud-analysis.pdf"
+    ],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "verificationLevel": "page_only",
+    "frequency": "per_event"
   }
 ]
