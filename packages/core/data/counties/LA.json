@@ -959,58 +959,118 @@
       },
       {
         "id": "jefferson-parish-la.lodging-tax-return",
-        "title": "File the Jefferson Parish hotel/motel sales and room occupancy tax return",
+        "title": "File the Louisiana hotel/motel sales and room tax return for Jefferson Parish properties",
         "category": "filing",
         "authority": "Louisiana Department of Revenue",
-        "description": "Hotels and motels in Jefferson Parish report the sales and room occupancy taxes monthly on Form R-1029DSO, due by the 20th of the following month, filed electronically through LaTAP. The parish Sheriff and Tax Collector separately issues a 3% east bank hotel occupancy return (filed with the regular sales tax return); its due date was not found.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
-        "url": ["https://dam.ldr.la.gov/taxforms/1029DSOi-1-26.pdf"],
-        "appliesTo": ["all"],
-        "appliesWhen": [
-          {
-            "field": "activities",
-            "op": "in",
-            "value": ["lodging"],
-            "description": "Operates a hotel, motel or short-term rental"
-          }
+        "description": "Traditional hotels, motels and qualifying accommodations in Jefferson Parish use the state hotel/motel LaTAP filing, ordinarily due the 20th of the following month, or the next business day if needed. Online hotel reservation businesses instead use the Remote Sellers Commission beginning with the January 2026 period. Confirm which accommodations meet the state definition and file any separate Sheriff occupancy return as well.",
+        "url": [
+          "https://dam.ldr.la.gov/taxforms/1029DSOi-1-26.pdf",
+          "https://www.jpso.com/342/Sales-Use-Occupancy-Taxes"
         ],
+        "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+          "basis": "unknown"
         },
         "penalty": {
-          "basis": "percent",
-          "rate": 5,
-          "percentPerMonth": 5,
-          "max": 25,
-          "note": "The parish's East Bank occupancy tax return: 5% for each 30 days or fraction, up to 25%, plus 1% interest."
-        }
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "ongoing",
+        "deadline": "Generally the 20th of the following month, adjusted for weekends and holidays",
+        "activities": ["lodging", "short_term_rental"],
+        "naics": ["721110", "721191"]
       },
       {
         "id": "jefferson-la.parish-sales-tax-return",
         "title": "File the Jefferson Parish sales and use tax return",
         "category": "filing",
-        "authority": "Louisiana Uniform Local Sales Tax Board / parish tax collector",
-        "description": "Louisiana parishes levy their own sales and use taxes on top of the state's. Returns are due on the 20th of the month after the period. The Louisiana Department of Revenue states that Parish E-File supports electronic state, parish and city sales-tax returns; the parish tax collector's current instructions control any local filing details.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
+        "authority": "Jefferson Parish Sheriff and Tax Collector",
+        "description": "File with the Sheriff and Tax Collector for each assigned period, using the applicable local forms and rates. The collector lists the first day after the period as the due date; returns become delinquent after the 20th of that month, extended to the next business day when the 20th falls on a weekend or holiday. Monthly filers file even if they owe zero. The parish has different filing periods; do not assume everyone files monthly.",
         "url": [
-          "https://www.revenue.la.gov/news-and-announcements/2025/to-reduce-costs-ldr-to-cease-mailing-state-sales-tax-returns-to-businesses/"
+          "https://www.jpso.com/342/Sales-Use-Occupancy-Taxes",
+          "https://jpso.com/m/faq?cat=17",
+          "https://www.jpso.com/DocumentCenter/View/1498/JPSO_GS_FD_Return_01-01-2025-Final"
         ],
-        "checkedOn": "2026-10-18",
         "appliesTo": ["sells_goods"],
         "feeDetail": {
           "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+          "amount": 0
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
-        }
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "ongoing",
+        "deadline": "Assigned reporting period; delinquent after the 20th of the following month, subject to business-day adjustment"
+      },
+      {
+        "id": "jefferson-parish-la.occupational-license",
+        "title": "Check Jefferson Parish occupational licensing for an unincorporated business location",
+        "category": "license",
+        "authority": "Jefferson Parish Sheriff and Tax Collector",
+        "description": "For a physical business location in unincorporated Jefferson Parish, check the parish occupational license tax and apply before starting where required. Renewals are due January 1 and delinquent March 1. If the physical address is inside an incorporated city, verify the city’s license instead; the parish may still require general registration. Do not use a postal city alone to decide.",
+        "url": [
+          "https://www.jpso.com/343/Occupational-License-Taxes",
+          "https://www.jpso.com/344/Cities-Towns"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "verificationLevel": "page_only",
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
+      },
+      {
+        "id": "jefferson-parish-la.lodging-license",
+        "title": "Confirm Jefferson Parish lodging zoning and license before operating",
+        "category": "license",
+        "authority": "Jefferson Parish Department of Code Compliance and Enforcement",
+        "description": "For lodging at an unincorporated Jefferson Parish address, confirm zoning and obtain the parish lodging accommodation license before operating. Short-term rentals need zoning clearance and a separate annual $750 license processing fee. Renew the parish lodging license on or before November 1 for the following year. Verify city rules instead if the address is incorporated.",
+        "url": [
+          "https://www.jeffparish.gov/212/Hotel-Motel-Short-Term-Rental-Permits-an",
+          "https://www.jeffparish.gov/915/Common-Violations-and-Enforcement"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "verificationLevel": "page_only",
+        "activities": ["lodging", "short_term_rental"],
+        "naics": ["721110", "721191"]
+      },
+      {
+        "id": "jefferson-parish-la.local-occupancy-return",
+        "title": "Check the separate Jefferson Parish occupancy tax return",
+        "category": "filing",
+        "authority": "Jefferson Parish Sheriff and Tax Collector",
+        "description": "The Sheriff uses separate Eastbank (3%) and Westbank (2%) lodging occupancy returns in addition to applicable sales taxes. Some special districts have their own additional occupancy levy. Verify the lodging address, whether a platform collects for you, the correct forms and the reporting period; do not apply an Eastbank return or rate parishwide.",
+        "url": ["https://www.jpso.com/342/Sales-Use-Occupancy-Taxes", "https://www.jpso.com/440/Forms"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "ongoing",
+        "verificationLevel": "page_only",
+        "activities": ["lodging", "short_term_rental"],
+        "naics": ["721110", "721191"]
       }
     ],
-    "checkedOn": "2026-10-18",
+    "checkedOn": "2026-12-09",
     "status": "rules"
   },
   {
