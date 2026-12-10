@@ -172,10 +172,18 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       state: x.state,
       authority: s.paidLeave.agency,
       description: s.paidLeave.description,
-      rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+      ...(x.state === "CA"
+        ? {
+            frequency: "ongoing" as const,
+            deadline: "Deposit on the EDD schedule assigned from federal timing and California withholding",
+          }
+        : { rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1" }),
       cost: VARIES("Contributions are a share of payroll at the program's rate."),
       reason: `${s.name} has a mandatory paid leave/disability program; ${reason}`,
-      url: s.links.laborPosters,
+      url:
+        x.state === "CA"
+          ? ["https://edd.ca.gov/en/payroll_taxes/timely_payroll_tax_deposits"]
+          : s.links.laborPosters,
     });
   }
   return items;
