@@ -7,6 +7,7 @@ import industries from "./strings/industries.json";
 import localDescriptions from "./strings/local-descriptions.json";
 import local from "./strings/local.json";
 import montanaAudit from "./strings/montana-audit.json";
+import montanaAudit19 from "./strings/montana-audit-19.json";
 import notes from "./strings/notes.json";
 import places from "./strings/places.json";
 import reasons from "./strings/reasons.json";
@@ -50,6 +51,7 @@ export const es: Catalog = {
     ...terms,
     ...rulesExtra,
     ...montanaAudit,
+    ...montanaAudit19,
   },
   patterns: [
     ...localPatterns,

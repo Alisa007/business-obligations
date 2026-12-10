@@ -18,6 +18,7 @@ export const patterns: NonNullable<Catalog["patterns"]> = [
   ["Entity is doing business in {1}", "La entidad hace negocios en {1}"],
   ["Business operates in {1}", "El negocio opera en {1}"],
   ["Business is located in City of {1}, {2:c}", "El negocio se encuentra en la ciudad de {1}, {2}"],
+  ["Business is located in {1} Parish, {2:c}", "El negocio se encuentra en la parroquia de {1}, {2}"],
   ["Business is located in {1} County, {2:c}", "El negocio se encuentra en el condado de {1}, {2}"],
   ["Business is located in {1}, {2:c}", "El negocio se encuentra en {1}, {2}"],
   ["{1:w} with its principal place of business in {2:c}", "{1} con su sede principal en {2}"],
@@ -378,5 +379,6 @@ export const patterns: NonNullable<Catalog["patterns"]> = [
     "Obtain certificate of occupancy for premises in {1}",
     "Obtener el certificado de ocupación del local en {1}",
   ],
+  ["{1!} — {2}, {3} Parish, {4}", "{1} — {2}, parroquia de {3}, {4}"],
   ["{1!} — {2}, {3} County, {4}", "{1} — {2}, condado de {3}, {4}"],
 ];

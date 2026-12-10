@@ -1,3 +1,4 @@
+import { countyLabel } from "../jurisdiction";
 import { allHold, anyHold, validateApplicability } from "../applicability";
 import { feeCost, penaltyOf } from "../fee";
 import { draftSchedule } from "../rrule";
@@ -162,7 +163,7 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
         ...draftSchedule(it),
         url: it.url ? [...it.url] : undefined,
         ...extras(it, j.checkedOn),
-        reason: `Business is located in ${j.county} County, ${j.state}`,
+        reason: `Business is located in ${countyLabel(j.county, j.state)}, ${j.state}`,
       }));
     },
   };
@@ -181,11 +182,11 @@ export const localRules: Rule[] = [
     items: (p) => {
       const s = stateInfo(p.state);
       return {
-        title: `${s.local.title} — ${p.city}, ${p.county} County, ${s.name}`,
+        title: `${s.local.title} — ${p.city}, ${countyLabel(p.county, p.state)}, ${s.name}`,
         category: "license",
         jurisdiction: "city",
         state: p.state,
-        authority: `${s.local.authority}: ${p.city} / ${p.county} County${p.zip ? ` (ZIP ${p.zip})` : ""}`,
+        authority: `${s.local.authority}: ${p.city} / ${countyLabel(p.county, p.state)}${p.zip ? ` (ZIP ${p.zip})` : ""}`,
         description: s.local.description,
         rrule: "FREQ=YEARLY",
         anchor: "license_issued",
@@ -225,7 +226,7 @@ export const localRules: Rule[] = [
         category: "permit",
         jurisdiction: "city",
         state: p.state,
-        authority: `${p.city} (${p.county} County) planning/zoning department`,
+        authority: `${p.city} (${countyLabel(p.county, p.state)}) planning/zoning department`,
         description:
           "Home-based businesses need a home occupation permit and must comply with zoning limits (signage, customers, employees).",
         frequency: "once",
@@ -262,7 +263,7 @@ export const localRules: Rule[] = [
         category: "permit",
         jurisdiction: "city",
         state: p.state,
-        authority: `${p.city} (${p.county} County) building department`,
+        authority: `${p.city} (${countyLabel(p.county, p.state)}) building department`,
         description: "The commercial space must be approved for its intended use before operating.",
         frequency: "once",
         cost: {

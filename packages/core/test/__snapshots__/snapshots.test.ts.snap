@@ -4005,7 +4005,7 @@ exports[`snapshot LA > c corp formed in the state with no employees 1`] = `
   "state.annual-report:LA | File Annual Report (Louisiana) | On the anniversary of formation | 2027-03-10",
   "state.entity-tax:LA | Register for and file Louisiana entity-level taxes |  | ",
   "state.duties:LA:la.unclaimed-property-report | File the annual unclaimed property holder report (Louisiana) | November 1 | 2026-11-01",
-  "local.business-license:LA | Parish/municipal occupational license — Sampletown, Sample County, Louisiana |  | ",
+  "local.business-license:LA | Parish/municipal occupational license — Sampletown, Sample Parish, Louisiana |  | ",
   "local.certificate-of-occupancy:LA | Obtain certificate of occupancy for premises in Sampletown |  | ",
 ]
 `;
@@ -4205,15 +4205,15 @@ exports[`snapshot LA > llc with employees, sales and a trade name 1`] = `
     "title": "Display required Louisiana workplace notices",
   },
   {
-    "authority": "Parish or city: Sampletown / Sample County (ZIP 00000)",
+    "authority": "Parish or city: Sampletown / Sample Parish (ZIP 00000)",
     "deadline": undefined,
     "frequency": "annual",
     "id": "local.business-license:LA",
     "nextDue": undefined,
-    "title": "Parish/municipal occupational license — Sampletown, Sample County, Louisiana",
+    "title": "Parish/municipal occupational license — Sampletown, Sample Parish, Louisiana",
   },
   {
-    "authority": "Sampletown (Sample County) building department",
+    "authority": "Sampletown (Sample Parish) building department",
     "deadline": undefined,
     "frequency": "once",
     "id": "local.certificate-of-occupancy:LA",
@@ -5939,6 +5939,14 @@ exports[`snapshot MT > llc with employees, sales and a trade name 1`] = `
     "id": "state.duties:MT:mt.wage-withholding-returns",
     "nextDue": undefined,
     "title": "File Montana wage withholding reconciliation and pay on your schedule",
+  },
+  {
+    "authority": "Montana Secretary of State",
+    "deadline": "Before the five-year assumed business name registration expires",
+    "frequency": "every_five_years",
+    "id": "state.duties:MT:mt.assumed-name-renewal",
+    "nextDue": undefined,
+    "title": "Renew your Montana assumed business name",
   },
   {
     "authority": "Montana Department of Labor & Industry",

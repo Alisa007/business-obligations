@@ -75,12 +75,35 @@
         "anchor": "assigned",
         "deadline": "At least 30 days before the license expires",
         "obligationType": "business_license"
+      },
+      {
+        "id": "billings.str-permit",
+        "title": "Obtain a Billings short-term rental permit",
+        "category": "permit",
+        "authority": "City of Billings Planning Division",
+        "description": "Before renting a residence in Billings for a stay under 30 days, get the city short-term rental permit and the separate city business license. The permit is annual; submit renewal at least 30 calendar days before the permit expires.",
+        "url": [
+          "https://billingsmt.gov/755/Zoning-Information",
+          "https://www.billingsmt.gov/DocumentCenter/View/47977/Short-Term-Rental-Permit-Zoning-Code-Regulations"
+        ],
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "frequency": "once",
+        "activities": ["short_term_rental"]
       }
     ],
     "checkedOn": "2026-12-09",
     "sourceUrl": [
       "https://www.billingsmt.gov/981/Business-License-Information",
-      "https://www.billingsmt.gov/m/faq?cat=50"
+      "https://www.billingsmt.gov/m/faq?cat=50",
+      "https://billingsmt.gov/755/Zoning-Information",
+      "https://www.billingsmt.gov/DocumentCenter/View/47977/Short-Term-Rental-Permit-Zoning-Code-Regulations"
     ],
     "status": "rules"
   },
@@ -109,12 +132,32 @@
         "supersedes": ["local.business-license"],
         "frequency": "once",
         "obligationType": "business_license"
+      },
+      {
+        "id": "missoula.str-registration",
+        "title": "Check and renew Missoula tourist-home registration if required",
+        "category": "registration",
+        "authority": "City of Missoula Permit and Business Licensing",
+        "description": "Register Type 1 tourist homes and Type 2 whole-home rentals where the host is away, subject to zoning and unit limits. A shared room in the owner-occupied home (Type 3) does not require registration. If registered, renew by January 31 each year. Check the type before relying on the deadline.",
+        "url": ["https://www.missoula.gov/3289/Short-Term-Rental-Registration"],
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "frequency": "once",
+        "verificationLevel": "page_only",
+        "activities": ["short_term_rental"]
       }
     ],
     "checkedOn": "2026-12-09",
     "sourceUrl": [
       "https://www.missoula.gov/3288/Business-Licensing",
-      "https://www.ci.missoula.mt.us/m/faq?cat=123"
+      "https://www.ci.missoula.mt.us/m/faq?cat=123",
+      "https://www.missoula.gov/3289/Short-Term-Rental-Registration"
     ],
     "counties": ["Missoula"]
   },
@@ -268,6 +311,25 @@
         "rrule": "FREQ=YEARLY",
         "anchor": "assigned",
         "obligationType": "business_license"
+      },
+      {
+        "id": "bozeman.str-registration",
+        "title": "Check Bozeman short-term rental eligibility and registration",
+        "category": "registration",
+        "authority": "City of Bozeman Planning Division",
+        "description": "Verify your property type and zoning before listing a short-term rental in Bozeman. Owner-present and owner-occupied rentals follow different rules, and non-owner-occupied Type 3 rentals require an eligible location or valid legacy status. Obtain the city registration and state public accommodations license when applicable; renew before the expiration on your registration.",
+        "url": ["https://www.bozemanmt.gov/departments/community-development/planning/short-term-rentals"],
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "frequency": "once",
+        "verificationLevel": "page_only",
+        "activities": ["short_term_rental"]
       }
     ],
     "checkedOn": "2026-12-09",
@@ -275,8 +337,50 @@
       "https://www.bozemanmt.gov/services/licensing-and-permits",
       "https://www.bozemanmt.gov/departments/administration/neighborhood-services-parking/code-compliance",
       "https://www.bozemanmt.gov/departments/community-development/business-licenses/business-license-renewal",
-      "https://library.municode.com/mt/bozeman/codes/code_of_ordinances?nodeId=PTIICOOR_CH12BULI_ART2GEBULI"
+      "https://library.municode.com/mt/bozeman/codes/code_of_ordinances?nodeId=PTIICOOR_CH12BULI_ART2GEBULI",
+      "https://www.bozemanmt.gov/departments/community-development/planning/short-term-rentals"
     ],
     "counties": ["Gallatin"]
+  },
+  {
+    "city": "Big Sky",
+    "counties": ["Gallatin", "Madison"],
+    "status": "rules",
+    "checkedOn": "2026-12-09",
+    "sourceUrl": ["https://resorttax.org/collections/", "https://resorttax.org/frequently-asked-questions/"],
+    "items": [
+      {
+        "id": "big-sky.resort-tax",
+        "title": "Check Big Sky Resort Area District tax and reporting",
+        "category": "registration",
+        "authority": "Big Sky Resort Area District",
+        "description": "Confirm that your address is inside the Big Sky Resort Area District and your sales are taxable there. The district collects 4% on qualifying sales and short stays, separate from the Montana lodging taxes. Check your filing schedule; collections under $1,000 annually are remitted quarterly and collections of $1,000 or more are ordinarily remitted monthly. Remit by the last day of the month following the period and file a zero return when required. Platforms may collect on covered bookings; direct bookings can still require remittance.",
+        "url": ["https://resorttax.org/collections/", "https://resorttax.org/frequently-asked-questions/"],
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "frequency": "ongoing",
+        "verificationLevel": "page_only",
+        "appliesWhenAny": [
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["short_term_rental", "lodging"],
+            "description": "Offers lodging or short-term rentals"
+          },
+          {
+            "field": "sellsTaxableGoods",
+            "op": "==",
+            "value": true,
+            "description": "Sells goods potentially subject to district tax"
+          }
+        ]
+      }
+    ]
   }
 ]
