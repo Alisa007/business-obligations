@@ -266,9 +266,56 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "bossier-la.parish-sales-tax-return",
+        "title": "File the Bossier Parish sales and use tax return",
+        "category": "filing",
+        "authority": "Bossier City-Parish Sales and Use Tax Division",
+        "description": "Register and file with the central parish collector, including taxable activity outside Bossier City. The collector distinguishes monthly, quarterly, and occasional or irregular filers. Use your assigned reporting period and the correct district for each transaction. Monthly and quarterly returns ordinarily become delinquent on the 21st after the period ends.",
+        "url": [
+          "https://www.bossiercity.org/171/Tax-Division",
+          "https://www.bossiercity.org/DocumentCenter/View/1784/Sales-and-Use-Tax-Report-Instructions-1-1-25",
+          "https://www.bossiercity.org/DocumentCenter/View/71/Application-for-Tax-Registration-PDF"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "formId": "Bossier Parish Sales and Use Tax Return",
+        "deadline": "Assigned reporting period; generally file by the 20th after the period ends",
+        "appliesWhenAny": [
+          {
+            "field": "sellsTaxableGoods",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "industry",
+            "op": "in",
+            "value": ["retail", "restaurant"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["taxable_services", "taxable_use_purchases", "taxable_rentals"]
+          }
+        ],
+        "appliesWhen": [
+          {
+            "field": "activities",
+            "op": "!=",
+            "value": "marketplace_only"
+          }
+        ]
       }
     ],
-    "checkedOn": "2026-10-18",
+    "checkedOn": "2026-12-10",
     "status": "rules"
   },
   {
@@ -347,9 +394,52 @@
             "value": "marketplace_only"
           }
         ]
+      },
+      {
+        "id": "caddo-la.unincorporated-occupational-license",
+        "title": "Check occupational licensing for an unincorporated Caddo Parish address",
+        "category": "license",
+        "authority": "Caddo Parish Department of Finance",
+        "description": "If the physical business address is outside incorporated municipalities in Caddo Parish, use Parish Finance for the occupational license at commencement. Ask about a 30-day temporary license when needed. Licenses expire December 31; renewals for the following year open October 1 and become delinquent March 1. For an incorporated address confirm the municipal process instead; a Shreveport mailing address is not conclusive.",
+        "url": [
+          "https://caddo.gov/accounting/",
+          "https://caddo.gov/wp-content/uploads/2024/05/2024-New-OLT-Application.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "verificationLevel": "page_only",
+        "obligationType": "business_license"
+      },
+      {
+        "id": "caddo-la.mpc-occupancy",
+        "title": "Check the MPC certificate of occupancy for an unincorporated Caddo address",
+        "category": "permit",
+        "authority": "Shreveport-Caddo Metropolitan Planning Commission",
+        "description": "Confirm the physical parcel is in unincorporated Caddo Parish and within the Metropolitan Planning Commission boundary. Within that boundary the parish requires a certificate of occupancy before applying for a parish occupational license, including for a home business. Outside the boundary, check the actual parish or municipal permitting authority; a postal city or estimated distance does not establish jurisdiction.",
+        "url": [
+          "https://caddo.gov/accounting/",
+          "https://caddo.gov/wp-content/uploads/2024/03/New-Business-Caddo-Parish-Full-Packet.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "verificationLevel": "page_only"
       }
     ],
-    "checkedOn": "2026-10-18",
+    "checkedOn": "2026-12-10",
     "status": "rules"
   },
   {
@@ -1595,8 +1685,16 @@
         "frequency": "ongoing",
         "deadline": "Assigned period; generally file by the 20th of the following month",
         "appliesWhenAny": [
-          { "field": "sellsTaxableGoods", "op": "==", "value": true },
-          { "field": "industry", "op": "in", "value": ["restaurant", "retail"] },
+          {
+            "field": "sellsTaxableGoods",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "industry",
+            "op": "in",
+            "value": ["restaurant", "retail"]
+          },
           {
             "field": "activities",
             "op": "in",
@@ -1718,9 +1816,55 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "ouachita-la.parish-sales-tax-return",
+        "title": "File the Ouachita Parish sales and use tax return",
+        "category": "filing",
+        "authority": "City of Monroe Tax and Revenue Division",
+        "description": "File with Monroe Tax and Revenue, the central local collector for Ouachita Parish, including West Monroe and participating towns. Use the current parish return and the correct jurisdiction column. Use your assigned filing period; monthly and quarterly filers still file a zero return when there is no activity. The collector treats returns after the 20th as delinquent, subject to its reporting-date rules.",
+        "url": [
+          "https://monroela.us/departments/administration/taxation-revenue/",
+          "https://parishe-file.revenue.louisiana.gov/FaqPDFs/ReportingDateRule.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "formId": "Ouachita Parish Sales and Use Tax Return",
+        "deadline": "Assigned reporting period; generally file by the 20th after the period ends",
+        "appliesWhenAny": [
+          {
+            "field": "sellsTaxableGoods",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "industry",
+            "op": "in",
+            "value": ["retail", "restaurant"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["taxable_services", "taxable_use_purchases", "taxable_rentals"]
+          }
+        ],
+        "appliesWhen": [
+          {
+            "field": "activities",
+            "op": "!=",
+            "value": "marketplace_only"
+          }
+        ]
       }
     ],
-    "checkedOn": "2026-10-18",
+    "checkedOn": "2026-12-10",
     "status": "rules"
   },
   {
@@ -1820,9 +1964,56 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "rapides-la.parish-sales-tax-return",
+        "title": "File the Rapides Parish sales and use tax return",
+        "category": "filing",
+        "authority": "Rapides Parish Sales and Use Tax Department",
+        "description": "Use the Rapides Parish collector for local sales and use tax, including Alexandria. Report each taxable transaction using the correct domicile code; the city and other districts have distinct columns. Follow your assigned filing period. The local return calls for a postmark by the 20th after the period covered to avoid penalties, subject to applicable reporting-date exceptions.",
+        "url": [
+          "https://lataonline.org/for-taxpayers/city-to-parish-index/rapides/",
+          "https://lataonline.org/wp-content/uploads/2023/12/Sales-Tax-Form-Eff-1-1-2024.pdf",
+          "https://parishe-file.revenue.louisiana.gov/FaqPDFs/ReportingDateRule.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "formId": "Rapides Parish Sales and Use Tax Return",
+        "deadline": "Assigned reporting period; generally file by the 20th after the period ends",
+        "appliesWhenAny": [
+          {
+            "field": "sellsTaxableGoods",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "industry",
+            "op": "in",
+            "value": ["retail", "restaurant"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["taxable_services", "taxable_use_purchases", "taxable_rentals"]
+          }
+        ],
+        "appliesWhen": [
+          {
+            "field": "activities",
+            "op": "!=",
+            "value": "marketplace_only"
+          }
+        ]
       }
     ],
-    "checkedOn": "2026-10-18",
+    "checkedOn": "2026-12-10",
     "status": "rules"
   },
   {
