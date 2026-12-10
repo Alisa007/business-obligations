@@ -8,6 +8,7 @@ import localDescriptions from "./strings/local-descriptions.json";
 import local from "./strings/local.json";
 import montanaAudit from "./strings/montana-audit.json";
 import montanaAudit19 from "./strings/montana-audit-19.json";
+import laMtAudit20 from "./strings/la-mt-audit-20.json";
 import notes from "./strings/notes.json";
 import places from "./strings/places.json";
 import reasons from "./strings/reasons.json";
@@ -52,6 +53,7 @@ export const es: Catalog = {
     ...rulesExtra,
     ...montanaAudit,
     ...montanaAudit19,
+    ...laMtAudit20,
   },
   patterns: [
     ...localPatterns,
