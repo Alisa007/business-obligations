@@ -4,6 +4,28 @@
     "counties": ["East Baton Rouge"],
     "items": [
       {
+        "id": "batonrouge.occupational-license-initial",
+        "title": "Obtain the Baton Rouge occupational license before doing business",
+        "category": "license",
+        "authority": "City of Baton Rouge and East Baton Rouge Parish Finance Department, Revenue Division",
+        "description": "Complete the City-Parish business registration for occupational license tax. The initial fee for a new business is $50 when opening from January through June or $25 from July through December. Fees for later periods are based on classification and receipts; verify exemptions and the jurisdiction of the actual business location.",
+        "url": [
+          "https://www.brla.gov/1461/Occupational-License-Tax",
+          "https://www.brla.gov/731/Online-Business-Registration"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
+      },
+      {
         "id": "batonrouge.occupational-license",
         "title": "Renew Baton Rouge occupational license",
         "category": "license",
@@ -23,10 +45,77 @@
           "percentPerMonth": 5,
           "note": "5% per month up to 25%, plus interest of 15% a year."
         }
+      },
+      {
+        "id": "batonrouge.commercial-occupancy",
+        "title": "Check the Baton Rouge permit for your commercial occupancy",
+        "category": "permit",
+        "authority": "Baton Rouge Permit and Inspection Division",
+        "description": "A new tenant or change of business ownership in existing commercial space requires the commercial occupancy permit. A different building occupancy classification or construction work calls for the appropriate change-of-classification or remodel permit instead. A clean-and-show permit is for showing a vacant space and does not authorize a tenant to occupy it.",
+        "url": [
+          "https://www.brla.gov/DocumentCenter/View/13068/Occupancy-Permit-Information",
+          "https://www.brla.gov/2688/Permits-Inspections"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "supersedes": ["local.certificate-of-occupancy"],
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "batonrouge.alcohol-license",
+        "title": "Apply for the Baton Rouge local alcoholic beverage license",
+        "category": "license",
+        "authority": "Baton Rouge Office of Alcoholic Beverage Control",
+        "description": "For a Baton Rouge location, obtain the local alcoholic beverage license as well as the applicable Louisiana ATC permit. The city distinguishes on-premises and packaged off-premises retail classes and has separate wholesale instructions. Use the licensing office forms for your activity and address.",
+        "url": ["https://www.brla.gov/469/Licensing", "https://www.brla.gov/1503/License-Forms-Information"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "appliesWhenAny": [
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "alcohol"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": ["445320", "722410"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["alcohol", "alcohol_sales", "serve_alcohol", "sell_alcohol"]
+          }
+        ]
       }
     ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.brla.gov/1461/Occupational-License-Tax"],
+    "checkedOn": "2026-12-09",
+    "sourceUrl": [
+      "https://www.brla.gov/1461/Occupational-License-Tax",
+      "https://www.brla.gov/DocumentCenter/View/13068/Occupancy-Permit-Information",
+      "https://www.brla.gov/469/Licensing"
+    ],
     "status": "rules"
   },
   {
@@ -60,30 +149,178 @@
   {
     "city": "New Orleans",
     "counties": ["Orleans"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://onestopapp.nola.gov/Apply.aspx"],
+    "checkedOn": "2026-12-09",
+    "sourceUrl": [
+      "https://nola.gov/occupational-license/",
+      "https://nola.gov/occupational-license-renewal/",
+      "https://nola.gov/certificate-of-occupancy-no-work/",
+      "https://nola.gov/short-term-rentals/"
+    ],
     "items": [
       {
         "id": "neworleans.occupational-license",
-        "title": "Obtain and renew New Orleans occupational license",
+        "title": "Obtain a New Orleans occupational license before opening",
         "category": "license",
         "authority": "City of New Orleans Safety and Permits (zoning review) and Bureau of Revenue",
-        "description": "Any business in Orleans Parish needs an occupational license, with zoning approval first and fees set by business type and gross sales; licenses expire December 31.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "deadlineNote": "licenses expire",
-        "url": ["https://onestopapp.nola.gov/Apply.aspx"],
+        "description": "Apply through One Stop before beginning business at a New Orleans location. After the temporary license is issued, submit the amended return to the Bureau of Revenue within the first 40 days of operation as directed by the city. Confirm zoning and any additional approvals for the activity and address.",
+        "url": ["https://nola.gov/occupational-license/"],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "varies",
-          "note": "The tax depends on the business's gross receipts and classification in the city's tax tables."
+          "basis": "unknown"
         },
         "penalty": {
-          "basis": "percent",
-          "rate": 5,
-          "percentPerMonth": 5,
-          "max": 25,
-          "note": "The city's electronic renewal instructions: 5% of the amount owed for each 30-day period after March 1, up to 25%, plus 1.25% interest per period."
-        }
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
+      },
+      {
+        "id": "neworleans.occupational-license-renewal",
+        "title": "Renew the New Orleans occupational license and pay the annual tax",
+        "category": "filing",
+        "authority": "City of New Orleans Bureau of Revenue",
+        "description": "Licenses expire December 31. For an ongoing business, the annual occupational license tax is payable January 1 and becomes delinquent March 1. Use Form 8030 and the current classification and receipts tables; the first license is due when a new business starts.",
+        "url": [
+          "https://nola.gov/occupational-license-renewal/",
+          "https://services.nola.gov/CNO/Services/Revenue/Forms/8030inst.htm",
+          "https://nola.gov/nola/media/Office-Of-Cultural-Economy/Documents/Bus-Guide-11-2019.pdf#page=34"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
+        "deadline": "January 1 for ongoing businesses; delinquent March 1",
+        "formId": "8030",
+        "obligationType": "business_license"
+      },
+      {
+        "id": "neworleans.commercial-occupancy",
+        "title": "Verify New Orleans commercial occupancy before opening",
+        "category": "permit",
+        "authority": "City of New Orleans Department of Safety and Permits",
+        "description": "Check the existing certificate of occupancy for the proposed use. The city requires an inspection when the use or occupant changes. A change of use requires a permit even without construction; a new certificate may also be needed if the building does not meet the applicable standards or if it was out of use for more than six months.",
+        "url": [
+          "https://nola.gov/certificate-of-occupancy-no-work/",
+          "https://nola.gov/change-of-use-permit/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "verificationLevel": "page_only",
+        "supersedes": ["local.certificate-of-occupancy"]
+      },
+      {
+        "id": "neworleans.food-truck",
+        "title": "Obtain the New Orleans mobile food truck permit",
+        "category": "permit",
+        "authority": "City of New Orleans Bureau of Revenue",
+        "description": "Check the city operating map before vending. For vending in designated public areas, obtain the food truck mayoralty permit and occupational license, and show the required state health permit, vehicle documentation and insurance. The city publishes annual renewal requirements for the mayoralty and occupational approvals. Check private-site or event rules separately.",
+        "url": [
+          "https://nola.gov/food-truck-permit/",
+          "https://nola.gov/nola/media/Licensing-Regulation/Mobile-Food-Truck-Vendor-Permit-Checklist-March-2025v2.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "naics": ["722330"],
+        "activities": ["food_truck", "mobile_food_vending"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "neworleans.food-pop-up",
+        "title": "Check New Orleans food pop-up host and vendor permits",
+        "category": "permit",
+        "authority": "City of New Orleans Department of Safety and Permits",
+        "description": "The city has separate approvals for the venue hosting the food pop-up and the vendor operating it. The vendor application calls for the host permit. Use an approved kitchen: if the host lacks a licensed commercial kitchen, prepare food at another kitchen approved by the city and licensed by the Louisiana Department of Health.",
+        "url": [
+          "https://nola.gov/pop-up-host/",
+          "https://nola.gov/pop-up-vendor/",
+          "https://czo.nola.gov/article-21/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "activities": ["food_pop_up", "food_pop_up_host", "food_pop_up_vendor"]
+      },
+      {
+        "id": "neworleans.alcoholic-beverage-outlet",
+        "title": "Obtain the New Orleans alcoholic beverage outlet license",
+        "category": "license",
+        "authority": "City of New Orleans Department of Safety and Permits",
+        "description": "Obtain the city alcoholic beverage outlet (ABO) license to distribute or sell alcohol in Orleans Parish. Follow the separate Louisiana ATC process. City licenses expire May 31; use the city renewal instructions and submit early enough to avoid April late fees. Do not treat the state permit as satisfying city licensing.",
+        "url": ["https://nola.gov/abo-license/", "https://nola.gov/alcoholic-beverage-license-renewal/"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "appliesWhenAny": [
+          { "field": "naics", "op": "in", "value": ["445320", "722410"] },
+          { "field": "industry", "op": "==", "value": "alcohol" },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["alcohol", "alcohol_sales", "serve_alcohol", "sell_alcohol"]
+          }
+        ]
+      },
+      {
+        "id": "neworleans.str-permits",
+        "title": "Secure New Orleans short-term rental owner and operator permits",
+        "category": "permit",
+        "authority": "City of New Orleans Short-Term Rental Administration",
+        "description": "Before renting, confirm eligibility for the address and obtain an owner permit linked to a permitted operator. A permitted owner may be the operator; non-commercial rentals have residency and lottery rules. The city no longer accepts new commercial owner applications. Check the current application and renewal windows for your permit type instead of assuming a fixed annual date.",
+        "url": [
+          "https://nola.gov/str-operators-permit/",
+          "https://nola.gov/commercial-owners-permit/",
+          "https://nola.gov/short-term-rentals/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "activities": ["short_term_rental"]
       }
     ],
     "status": "rules"
@@ -119,57 +356,130 @@
   {
     "city": "Lake Charles",
     "status": "rules",
-    "reason": "city-license-unconfirmed",
     "items": [
       {
         "id": "lake-charles.local-licenses",
-        "title": "Review applicable local licenses and permits in Lake Charles",
+        "title": "Obtain the Lake Charles occupational license",
         "category": "license",
-        "authority": "Lake Charles local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.la.gov/business-services/file-business-documents"],
+        "authority": "City of Lake Charles Department of Finance",
+        "description": "Apply to the City of Lake Charles occupational license office for business inside the city. Finance uses the application and survey to determine your license classification and fees; obtain required zoning or occupancy clearance for the location. Verify the annual renewal through the city, not the Secretary of State.",
+        "url": [
+          "https://www.cityoflakecharles.com/189/Occupational-License-Tax",
+          "https://www.cityoflakecharles.com/267/Occupational-License",
+          "https://www.cityoflakecharles.com/DocumentCenter/View/594/Occupational-License-Procedures-PDF"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "basis": "unknown"
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
-        }
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
+      },
+      {
+        "id": "lake-charles.occupancy",
+        "title": "Check Lake Charles zoning and occupancy for the proposed premises",
+        "category": "permit",
+        "authority": "City of Lake Charles Permit Center and Zoning Office",
+        "description": "Use the city building and land use survey. A new building or changed use generally needs a certificate of occupancy and the required inspections. For an existing space with the same use and only a change of occupant or owner, the city survey distinguishes vacancies of six months or less, six months to one year with zoning approval, and over a year requiring a new certificate.",
+        "url": [
+          "https://www.cityoflakecharles.com/egov/apps/document/center.egov?id=1871&view=item",
+          "https://www.cityoflakecharles.com/DocumentCenter/View/594/Occupational-License-Procedures-PDF"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "supersedes": ["local.certificate-of-occupancy"],
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "verificationLevel": "page_only"
       }
     ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.la.gov/business-services/file-business-documents"],
+    "checkedOn": "2026-12-09",
+    "sourceUrl": [
+      "https://www.cityoflakecharles.com/189/Occupational-License-Tax",
+      "https://www.cityoflakecharles.com/egov/apps/document/center.egov?id=1871&view=item"
+    ],
     "counties": ["Calcasieu"]
   },
   {
     "city": "St. George",
     "status": "rules",
-    "reason": "city-license-unconfirmed",
     "items": [
       {
         "id": "st-george-la.local-licenses",
-        "title": "Review applicable local licenses and permits in St. George",
+        "title": "Obtain a St. George occupational license for a location inside city limits",
         "category": "license",
-        "authority": "St. George local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.la.gov/business-services/file-business-documents"],
+        "authority": "City of St. George Finance Department",
+        "description": "Confirm the physical business address is inside St. George city limits; a Baton Rouge mailing address or a ZIP code alone is not determinative. Apply to St. George before opening. Its Finance Department publishes $50 or $25 minimums depending on opening date and a separate flat fee for food trucks. Licenses expire December 31 and must be renewed before March 1.",
+        "url": [
+          "https://stgeorgela.gov/departments/finance/",
+          "https://stgeorgela.gov/media/pxcn3cio/ordinance-2024-019-title-9-chpt-1-occupational-licensing.pdf",
+          "https://stgeorgela.gov/resource-center/faqs/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
-          "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "basis": "unknown"
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
-        }
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
+      },
+      {
+        "id": "st-george-la.occupancy",
+        "title": "Check St. George occupancy and building approval before use",
+        "category": "permit",
+        "authority": "City of St. George Building Department",
+        "description": "For premises inside St. George, work with the city Building Department before occupying new premises or changing their use or occupancy. A change in occupancy classification calls for plan approval, including the Louisiana State Fire Marshal as directed by the city. Confirm whether the city needs a certificate of occupancy or completion and use its application portal.",
+        "url": [
+          "https://stgeorgela.gov/departments/community-development/building-permits/",
+          "https://stgeorgela.gov/apply-for-a-permit/",
+          "https://stgeorgela.gov/media/li1dehfs/sg-udc.pdf#page=65"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-09",
+        "frequency": "once",
+        "supersedes": ["local.certificate-of-occupancy"],
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "verificationLevel": "page_only"
       }
     ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.la.gov/business-services/file-business-documents"],
+    "checkedOn": "2026-12-09",
+    "sourceUrl": [
+      "https://stgeorgela.gov/departments/finance/",
+      "https://stgeorgela.gov/departments/community-development/building-permits/"
+    ],
     "counties": ["East Baton Rouge"]
   },
   {
