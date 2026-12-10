@@ -9,7 +9,7 @@
   <a href="https://www.npmjs.com/package/business-obligations"><img alt="npm version" src="https://img.shields.io/npm/v/business-obligations.svg" /></a>
   <a href="https://www.npmjs.com/package/business-obligations"><img alt="npm downloads" src="https://img.shields.io/npm/dm/business-obligations.svg" /></a>
   <img alt="Node 20+" src="https://img.shields.io/node/v/business-obligations.svg" />
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg" /></a>
+  <a href="LICENSE"><img alt="License: CC BY-NC 4.0" src="https://img.shields.io/badge/License-CC_BY--NC_4.0-blue.svg" /></a>
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6.svg" />
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen.svg" />
   <a href="https://alisa007.github.io/business-obligations/"><img alt="Live demo" src="https://img.shields.io/badge/demo-try%20it%20in%20your%20browser-1f5f4a.svg" /></a>
@@ -393,7 +393,7 @@ The tests validate real results against it.
 
 This is general information, not legal, tax or accounting advice. The disclaimer text in each result is a plain-language
 summary and has not been reviewed by a lawyer; if you build a product on this library, have counsel review the wording
-shown to your users. The MIT license disclaims all warranties.
+shown to your users. The project license disclaims warranties; see [LICENSE](LICENSE).
 
 ## Repository layout
 
@@ -458,5 +458,11 @@ npm run build
 
 ## License
 
-[MIT](LICENSE). The bundled ZIP dataset derives from [GeoNames](https://www.geonames.org) (CC BY 4.0); see
-[NOTICE](NOTICE).
+Original project code, documentation, and data in this distribution are licensed under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). You can share and adapt them for noncommercial use with attribution,
+subject to the license terms. For attribution, identify Business Obligations and Alisa Belousova,
+link to this repository and the license, and indicate changes. See [LICENSE](LICENSE) for the legal terms.
+
+Earlier releases distributed under MIT retain their original permissions. Third-party materials remain under
+their own terms, including the ZIP dataset derived from [GeoNames](https://www.geonames.org) under CC BY 4.0.
+See [NOTICE](NOTICE).

@@ -266,7 +266,7 @@ describe("local sales tax administration", () => {
   });
   it("notes state-collected local taxes on the return", () => {
     const ret = items("94105").find((i) => i.title.startsWith("File sales tax returns"));
-    expect(ret?.description).toMatch(/Local sales taxes are collected/);
+    expect(ret?.description).toMatch(/Applicable district tax is reported on the same state return/);
   });
 });
 

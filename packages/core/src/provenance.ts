@@ -34,7 +34,8 @@ export function describeProvenance(p: Provenance, asOf: string, compiledOn: stri
     url,
     kind: sourceKind(url),
     ...(p.checkedOn ? { retrievedOn: p.checkedOn } : {}),
-    archiveUrl: `https://web.archive.org/web/${url}`,
+    // Link to the capture calendar, not to a presumed snapshot (which can return 404).
+    archiveUrl: `https://web.archive.org/web/*/${url.replace(/#.*$/, "")}`,
   }));
   return out;
 }
