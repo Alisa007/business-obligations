@@ -136,6 +136,10 @@ const INPUTS = [
   "foodService",
   "homeBased",
   "hasSignage",
+  "projectTypes",
+  "buildingYearBuilt",
+  "buildingUse",
+  "disturbsPaint",
   "city",
   "county",
 ] as const;

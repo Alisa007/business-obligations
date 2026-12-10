@@ -5,6 +5,8 @@ import {
   INDUSTRIES,
   LLC_TAX_CLASSIFICATIONS,
   PROFESSIONS,
+  BUILDING_USES,
+  PROJECT_TYPES,
 } from "./enums";
 import { isIsoDate } from "./iso";
 
@@ -25,6 +27,8 @@ const ENUMS: Record<string, readonly string[]> = {
   cannabisActivity: CANNABIS_ACTIVITIES,
   profession: PROFESSIONS,
   californiaUnclaimedPropertySchedule: ["none", "general", "life_insurance"],
+  buildingUse: BUILDING_USES,
+  projectTypes: PROJECT_TYPES,
 };
 
 type Kind =
@@ -90,6 +94,10 @@ const FIELDS: Record<string, Kind> = {
   licenseClass: "string",
   floorAreaSqFt: "number",
   hasSignage: "boolean",
+  projectTypes: "stringArray",
+  buildingYearBuilt: "integer",
+  buildingUse: "enum",
+  disturbsPaint: "boolean",
   foodService: "boolean",
 };
 
@@ -180,6 +188,12 @@ function checkValue(field: string, kind: Kind, value: unknown, issues: ProfileIs
     case "stringArray":
       if (!Array.isArray(value) || value.some((v) => typeof v !== "string")) {
         add(`\`${field}\` must be an array of strings`);
+      } else if (ENUMS[field]) {
+        for (const v of value as string[]) {
+          if (!ENUMS[field].includes(v)) {
+            add(`\`${field}\` has an unknown value "${v}"`, closest(v, ENUMS[field]));
+          }
+        }
       }
       break;
     case "multistate":
