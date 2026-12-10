@@ -5,6 +5,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-10
+
 ### Added
 
 - **data:** Confirm Naples business tax receipt renewal; identify Silver Spring and Jamaica as nonmunicipal places.
@@ -46,6 +48,41 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 ### Removed
 
 - **data:** Seven California county permit prompts that linked to a city's website.
+
+### Breaking changes
+
+- adopt CC BY-NC 4.0 and update ten Louisiana rules
+
+### Added
+
+- **data:** California contractor requirements, county licenses and renewal details (part of #269)
+- **core:** fill California license and permit gaps (part of #269)
+- **core:** mark unconfirmed local items, add obligation types, coverage and activity triggers
+
+### Fixed
+
+- **data:** correct California filing and deadline rules
+- **data:** correct California rental and sales tax checklists
+- **data:** correct 10 California lodging, LLC filing, and employer data gaps
+- **data:** verify California city licensing and landlord rules
+- **data:** seed missing cities and counties (local coverage bot)
+- **data:** correct ten California employer and reporting obligations
+- **data:** correct California worksite and payroll checklists
+- **data:** verify California premises and food-service rules
+- **data:** correct ten California compliance rules
+- **data:** verify California service areas and product compliance
+- **data:** correct California tax renewals and incident checklists
+- **data:** correct California employer and city filing checklists
+- **data:** correct California local permits and renewals
+- **data:** correct northern Louisiana and Lafayette requirements (batch 24)
+- **data:** correct New Orleans licensing and local tax requirements (batch 22)
+- **data:** correct verified California compliance rules
+- **data:** correct Louisiana tax filings and Jefferson Parish licensing (batch 21)
+- **data:** correct 10 California lodging and rental reporting gaps
+- **data:** correct Louisiana filings and Montana worker rules
+- **data:** correct Palo Alto county assignment
+- **data:** clarify Montana filing and lodging rules and Louisiana parish labels
+- **data:** correct Montana business and food licenses, withholding, and lodging tax
 
 ## [0.18.1] - 2026-12-04
 
