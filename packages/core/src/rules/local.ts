@@ -163,18 +163,30 @@ export function seededCityRule(lookup: CityLookup, id = "local.seeded-city"): Ru
     when: (p) => usesLaCitySeed(p) && (lookup(p.state, p.city, p.county)?.items.length ?? 0) > 0,
     items: (p) => {
       const j = lookup(p.state, p.city, p.county)!;
-      return applicable(j.items, p).map((it) => ({
-        title: it.title,
-        category: it.category,
-        jurisdiction: "city" as const,
-        state: p.state,
-        authority: it.authority,
-        description: it.description,
-        ...draftSchedule(it),
-        url: it.url ? [...it.url] : undefined,
-        ...extras(it, j.checkedOn),
-        reason: `Business is located in ${j.city}, ${j.state}`,
-      }));
+      return (
+        applicable(j.items, p)
+          // An address outside the legal city limits must not inherit a license from its postal city.
+          .filter(
+            (it) =>
+              !(
+                p.state === "CA" &&
+                p.inUnincorporatedArea === true &&
+                it.obligationType === "business_license"
+              ),
+          )
+          .map((it) => ({
+            title: it.title,
+            category: it.category,
+            jurisdiction: "city" as const,
+            state: p.state,
+            authority: it.authority,
+            description: it.description,
+            ...draftSchedule(it),
+            url: it.url ? [...it.url] : undefined,
+            ...extras(it, j.checkedOn),
+            reason: `Business is located in ${j.city}, ${j.state}`,
+          }))
+      );
     },
   };
 }
