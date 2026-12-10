@@ -334,6 +334,10 @@ describe("city data files", () => {
       expect(j.status ?? "rules").toBe("rules");
     }
   });
+  it("keeps Palo Alto and East Palo Alto in their respective counties", () => {
+    expect(findCity("CA", "Palo Alto")?.counties).toEqual(["Santa Clara"]);
+    expect(findCity("CA", "East Palo Alto")?.counties).toEqual(["San Mateo"]);
+  });
   it("looks cities up regardless of punctuation and aliases", () => {
     expect(findCity("MO", "Saint Louis")?.city).toBe("St. Louis");
     expect(findCity("NY", "brooklyn")?.city).toBe("New York");
