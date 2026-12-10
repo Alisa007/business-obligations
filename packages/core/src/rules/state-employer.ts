@@ -1,0 +1,194 @@
+import { stateInfo as info } from "../data";
+import { penaltyOf } from "../fee";
+import { addDays } from "../iso";
+import type { ItemDraft, Presence, ResolvedProfile } from "../types";
+
+const FREE = (note: string) => ({ basis: "none" as const, amount: 0, currency: "USD" as const, note });
+const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
+const CONDITIONAL = { kind: "prompt", verificationLevel: "page_only" } as const;
+const CA_EDD_REG = "https://edd.ca.gov/en/payroll_taxes/step-1-register-as-an-employer/";
+
+export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
+  const s = info(x.state);
+  const n = x.employeeCount;
+  const reason = `${String(n)} employee${n === 1 ? "" : "s"} in ${s.name}`;
+  const items: ItemDraft[] = [
+    {
+      title: `Register for unemployment insurance (${s.name})`,
+      category: "registration",
+      jurisdiction: "state",
+      state: x.state,
+      authority: s.labor.name,
+      description: "Employer account for state unemployment insurance contributions.",
+      cost: FREE("There is no fee to register; the tax is paid with the wage reports."),
+      ...penaltyOf({ penalty: s.penalties.unemployment }),
+      frequency: "once",
+      reason,
+      url: s.links.uiRegistration,
+    },
+    {
+      title: `File wage reports and pay unemployment insurance contributions (${s.name})`,
+      category: "payment",
+      jurisdiction: "state",
+      state: x.state,
+      authority: s.labor.name,
+      description: `Quarterly wage report and contribution payment. ${s.name} taxes the first $${s.unemployment.wageBase.toLocaleString("en-US")} of each employee's wages (${String(s.unemployment.year)}); ${
+        s.unemployment.newEmployerRate === null
+          ? "new employers pay the industry average rate"
+          : `new employers pay ${String(s.unemployment.newEmployerRate)}%`
+      }, and experience-rated rates range from ${String(s.unemployment.minRate)}% to ${String(s.unemployment.maxRate)}%.${s.unemployment.note ? ` ${s.unemployment.note}` : ""}`,
+      rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+      ...(s.unemployment.newEmployerRate !== null
+        ? {
+            cost: {
+              basis: "percent" as const,
+              rate: s.unemployment.newEmployerRate,
+              base: s.unemployment.wageBase,
+              estimate: true,
+              note: "New-employer rate on wages up to the wage base, per employee; experience rating changes it after the first years.",
+              currency: "USD" as const,
+            },
+          }
+        : {}),
+      ...penaltyOf({ penalty: s.penalties.unemployment }),
+      reason,
+      url: s.links.uiRegistration,
+    },
+    {
+      title:
+        x.state === "CA"
+          ? "Report new and qualifying rehired California employees (DE 34)"
+          : `Report new hires to the ${s.name} new hire directory`,
+      category: "filing",
+      jurisdiction: "state",
+      state: x.state,
+      authority:
+        x.state === "CA"
+          ? "California Employment Development Department"
+          : `${s.name} new hire reporting center`,
+      description:
+        x.state === "CA"
+          ? "Report each new employee who works in California to EDD within 20 calendar days of their first day performing services for pay. Also report rehires after at least 60 consecutive days of separation within 20 calendar days of their return to paid work. File Form DE 34 through e-Services for Business or use the other EDD filing options."
+          : "Federal law requires reporting each new hire within 20 days of hire (some states require sooner).",
+      frequency: "per_event",
+      cost: FREE("There is no fee to report a new hire."),
+      ...penaltyOf({ penalty: s.penalties.newHire }),
+      reason,
+      ...(x.state === "CA" ? { formId: "DE 34" } : {}),
+      url:
+        x.state === "CA"
+          ? ["https://edd.ca.gov/new_hire_reporting"]
+          : ["https://www.acf.hhs.gov/css/employers"],
+    },
+  ];
+  if (x.state === "CA") {
+    // California opens one payroll account for UI and withholding. Do not use headcount
+    // or annual/global payroll as a substitute for California wages paid this quarter.
+    const wages = p.californiaQuarterlyWagesUsd;
+    const crossed = p.californiaPayrollThresholdDate;
+    if (p.californiaPayrollRegistered || (wages !== undefined && wages <= 100 && !crossed)) {
+      items.shift();
+    } else {
+      const confirmed = crossed !== undefined || (wages !== undefined && wages > 100);
+      items[0] = {
+        ...items[0]!,
+        title: confirmed
+          ? "Register for a California employer payroll tax account"
+          : "Check whether to register for California employer payroll taxes",
+        description:
+          "A commercial employer registers with EDD within 15 days after paying more than $100 in wages in a calendar quarter. Household and other special employer types should check their own rules.",
+        deadline: "Within 15 days after crossing the applicable wage threshold",
+        url: [CA_EDD_REG],
+        ...(confirmed ? {} : CONDITIONAL),
+        ...(crossed ? { due: { type: "date", date: addDays(crossed, 15) } } : {}),
+      };
+    }
+    // Continuing returns remain due for registered employers even in a low-wage quarter.
+    const report = items.find((item) => item.category === "payment")!;
+    if (!p.californiaPayrollRegistered && !crossed && !(wages !== undefined && wages > 100)) {
+      const index = items.indexOf(report);
+      items[index] = {
+        title: "Check whether California quarterly payroll returns apply",
+        category: "filing",
+        jurisdiction: "state",
+        state: "CA",
+        authority: s.labor.name,
+        description:
+          "Employers with an open EDD payroll tax account must file quarterly reports even if they did not pay wages that quarter.",
+        frequency: "ongoing",
+        reason,
+        url: ["https://edd.ca.gov/en/payroll_taxes/required_filings_and_due_dates/"],
+        ...CONDITIONAL,
+      };
+    }
+  }
+  if (x.state === "CA" && n === 0) {
+    return items.filter((item) => item.category === "payment");
+  }
+  if (s.wageWithholding && x.state !== "CA") {
+    items.splice(1, 0, {
+      title: `Register for state income tax withholding (${s.name})`,
+      category: "registration",
+      jurisdiction: "state",
+      state: x.state,
+      authority: s.revenue.name,
+      description:
+        "Withhold state income tax from wages and remit on the assigned deposit schedule; file annual reconciliation and W-2s.",
+      frequency: "once",
+      cost: FREE("There is no fee to register; the tax withheld is remitted on the deposit schedule."),
+      reason: `${s.name} levies income tax on wages; ${reason}`,
+      url: s.links.withholding,
+    });
+  }
+
+  const wc = s.workersComp.trigger;
+  const payroll = x.home ? p.annualPayroll : 0;
+  const minEmployees =
+    p.industry === "construction" && wc.constructionMinEmployees
+      ? wc.constructionMinEmployees
+      : wc.minEmployees;
+  const fullTime = x.home ? p.fullTimeEmployeeCount : n;
+  const wcRequired =
+    (n >= minEmployees &&
+      (wc.andAnnualPayrollOver === undefined || payroll > wc.andAnnualPayrollOver) &&
+      (wc.andAnnualPayrollAtLeast === undefined || payroll >= wc.andAnnualPayrollAtLeast)) ||
+    (wc.orAnnualPayroll !== undefined && x.home && n >= 1 && payroll >= wc.orAnnualPayroll) ||
+    (wc.orFullTimeEmployees !== undefined && fullTime >= wc.orFullTimeEmployees);
+  if (wcRequired) {
+    items.push({
+      title: wc.elective
+        ? `Decide whether to subscribe to workers' compensation insurance (${s.name}; elective)`
+        : `Carry workers' compensation insurance (${s.name})`,
+      category: "insurance",
+      jurisdiction: "state",
+      state: x.state,
+      authority: s.workersComp.agency,
+      description: wc.elective
+        ? `Coverage is optional for most private employers; non-subscribers lose common-law defenses in injury suits. Rule: ${s.workersComp.threshold}.`
+        : s.workersComp.stateFund
+          ? `Coverage must be purchased from the exclusive state fund. Required at: ${s.workersComp.threshold}.`
+          : `Required at: ${s.workersComp.threshold}.`,
+      frequency: "ongoing",
+      cost: VARIES("The premium depends on payroll, job classifications and the insurer's rates."),
+      ...penaltyOf({ penalty: s.penalties.workersComp }),
+      reason: `${reason} meets the ${s.name} threshold (${s.workersComp.threshold})`,
+      url: s.links.laborPosters,
+    });
+  }
+
+  if (s.paidLeave && n >= s.paidLeave.minEmployees) {
+    items.push({
+      title: s.paidLeave.title,
+      category: "payment",
+      jurisdiction: "state",
+      state: x.state,
+      authority: s.paidLeave.agency,
+      description: s.paidLeave.description,
+      rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+      cost: VARIES("Contributions are a share of payroll at the program's rate."),
+      reason: `${s.name} has a mandatory paid leave/disability program; ${reason}`,
+      url: s.links.laborPosters,
+    });
+  }
+  return items;
+}
