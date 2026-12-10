@@ -203,6 +203,7 @@ export interface SourceRef {
   /** Date the source was last retrieved and read (the provenance's `checkedOn`). */
   retrievedOn?: string;
   /** Internet Archive link that resolves to the latest snapshot, for pages and PDFs that move or disappear. */
+  /** Wayback Machine capture history. A snapshot may not exist. */
   archiveUrl: string;
 }
 

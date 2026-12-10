@@ -960,6 +960,45 @@
         "checkedOn": "2026-12-10",
         "frequency": "once",
         "supersedes": ["local.certificate-of-occupancy", "local.home-occupation"]
+      },
+      {
+        "id": "alexandria-la.alcohol",
+        "title": "Obtain the applicable Alexandria local alcohol permit",
+        "category": "permit",
+        "authority": "Rapides Parish Sales and Use Tax Department for the City of Alexandria",
+        "description": "Check that the Alexandria premises qualifies under the city’s zoning and distance rules. Apply for the appropriate city alcoholic beverage permit through the Rapides Parish sales and use tax department as well as the separate Louisiana ATC permit. The city’s startup guide lists a 30-day notice-of-intent waiting period; confirm the current forms and timing for the permit class before choosing an opening date.",
+        "url": [
+          "https://www.cityofalexandriala.com/wp-content/uploads/2024/10/GUIDELINES-BUSINESS.pdf",
+          "https://lataonline.org/for-taxpayers/city-to-parish-index/rapides/",
+          "https://growwithalexandria.com/business-resources/guidelines-on-opening-your-business/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "appliesWhenAny": [
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "alcohol"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": ["445320", "722410"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["alcohol", "alcohol_sales", "serve_alcohol", "sell_alcohol"]
+          }
+        ],
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-12-10",
@@ -969,5 +1008,227 @@
       "https://lataonline.org/for-taxpayers/city-to-parish-index/rapides/"
     ],
     "counties": ["Rapides"]
+  },
+  {
+    "city": "Natchitoches",
+    "counties": ["Natchitoches"],
+    "items": [
+      {
+        "id": "natchitoches-la.occupational-license",
+        "title": "Apply for the Natchitoches occupational license",
+        "category": "license",
+        "authority": "Natchitoches Parish Tax Commission",
+        "description": "For a business address inside the City of Natchitoches, use the commission’s occupational license application and online filing route. Confirm the proper business class and startup charge with the commission. Check the physical address before using the city procedure; a Natchitoches mailing address does not establish that a site is inside the city.",
+        "url": [
+          "https://lulstb.com/natchitoches/",
+          "https://lataonline.org/wp-content/uploads/attachments/natchitochesOLTApp.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
+      },
+      {
+        "id": "natchitoches-la.occupancy",
+        "title": "Obtain the City of Natchitoches certificate of occupancy",
+        "category": "permit",
+        "authority": "City of Natchitoches Planning and Zoning",
+        "description": "Check with City Planning and Zoning before occupying a building or changing its occupancy classification. The commercial new-construction or renovation instructions require the State Fire Marshal certificate and city close-out before the city certificate. Do not use the city process automatically for unincorporated parish locations.",
+        "url": [
+          "https://www.natchitochesla.gov/wp-content/uploads/2023/05/Development-Review-and-Construction-Permit-Instructions.pdf",
+          "https://www.natchitochesla.gov/government/city-departments/planning-zoning/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "obligationType": "certificate_of_occupancy",
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": false
+          }
+        ],
+        "supersedes": ["local.certificate-of-occupancy"]
+      }
+    ],
+    "checkedOn": "2026-12-10",
+    "sourceUrl": [
+      "https://lulstb.com/natchitoches/",
+      "https://lataonline.org/wp-content/uploads/attachments/natchitochesOLTApp.pdf",
+      "https://www.natchitochesla.gov/wp-content/uploads/2023/05/Development-Review-and-Construction-Permit-Instructions.pdf"
+    ],
+    "status": "rules"
+  },
+  {
+    "city": "Pineville",
+    "counties": ["Rapides"],
+    "items": [
+      {
+        "id": "pineville-la.business-license",
+        "title": "Obtain the City of Pineville business license",
+        "category": "license",
+        "authority": "City of Pineville",
+        "description": "Confirm the work or business address is physically inside the city; a Pineville mailing address alone is not enough. Use the city business-license application and its fee schedule. The city form says licenses are for the calendar year and are purchased annually by January 31; the fee varies with the business and any existing contract.",
+        "url": [
+          "https://thecityofpineville.com/business-filings/",
+          "https://thecityofpineville.com/wp-content/uploads/2026/08/2020-and-later-Business-License-Application-FILLABLE-3-8-19-2026.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
+      },
+      {
+        "id": "pineville-la.employee-license-fee",
+        "title": "Withhold and report the Pineville employee license fee",
+        "category": "filing",
+        "authority": "City of Pineville",
+        "description": "The city’s return applies a 1.5% employee license fee to covered wages for work inside the city. Use the assigned monthly or quarterly reporting period and the city reconciliation form, filed with the fourth-quarter return by January 31 where applicable. This is separate from state withholding and the city business license. Check whether employee work locations and exemptions apply.",
+        "url": [
+          "https://thecityofpineville.com/business-filings/",
+          "https://thecityofpineville.com/wp-content/uploads/2026/08/Occupational-Tax-Form-08-19-2026.pdf",
+          "https://thecityofpineville.com/wp-content/uploads/2020/07/Annual-Reconciliation-of-License-Fee-Withheld.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "appliesWhen": [
+          {
+            "field": "employeeCount",
+            "op": ">",
+            "value": 0
+          }
+        ],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "pineville-la.net-profit-return",
+        "title": "Check the Pineville annual net-profit return",
+        "category": "filing",
+        "authority": "City of Pineville",
+        "description": "Pineville directs for-profit businesses remitting its occupational taxes to also submit an annual net-profit return. The city’s form applies a 1.5% license fee to adjusted net business income allocable to Pineville. Confirm the city allocation, exemptions and applicable due date rather than treating the employee wage return or parish sales return as a substitute.",
+        "url": [
+          "https://thecityofpineville.com/business-filings/",
+          "https://thecityofpineville.com/wp-content/uploads/2026/08/Occupational-Tax-Form-08-19-2026.pdf",
+          "https://thecityofpineville.com/wp-content/uploads/2020/09/Net-Profit-Return-2020.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "appliesWhen": [
+          {
+            "field": "entityType",
+            "op": "!=",
+            "value": "nonprofit"
+          }
+        ],
+        "verificationLevel": "page_only",
+        "formId": "Pineville Net Profit Return"
+      }
+    ],
+    "checkedOn": "2026-12-10",
+    "sourceUrl": [
+      "https://thecityofpineville.com/business-filings/",
+      "https://thecityofpineville.com/wp-content/uploads/2026/08/2020-and-later-Business-License-Application-FILLABLE-3-8-19-2026.pdf",
+      "https://thecityofpineville.com/wp-content/uploads/2026/08/Occupational-Tax-Form-08-19-2026.pdf",
+      "https://thecityofpineville.com/wp-content/uploads/2020/09/Net-Profit-Return-2020.pdf"
+    ],
+    "status": "rules"
+  },
+  {
+    "city": "Thibodaux",
+    "counties": ["Lafourche"],
+    "items": [
+      {
+        "id": "thibodaux-la.occupancy",
+        "title": "Obtain the applicable Thibodaux certificate of occupancy",
+        "category": "permit",
+        "authority": "City of Thibodaux Permit and Inspection Office",
+        "description": "Contact the city Permit and Inspection Office for a commercial occupancy application. The packet describes when a State Fire Marshal report is needed and when local inspections may be unnecessary, such as eligible unchanged use without significant alterations. Confirm which documents and inspections are required for the specific premises before opening.",
+        "url": [
+          "https://ci.thibodaux.la.us/forms/departments/pw/buildingpermits/General%20Information/Occupancy%20Permit%20Information.pdf",
+          "https://ci.thibodaux.la.us/Directory"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "obligationType": "certificate_of_occupancy",
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": false
+          }
+        ],
+        "supersedes": ["local.certificate-of-occupancy"]
+      },
+      {
+        "id": "thibodaux-la.occupational-license",
+        "title": "Apply for the Thibodaux occupational license",
+        "category": "license",
+        "authority": "City of Thibodaux Tax and License Department",
+        "description": "Apply to the city Tax and License Department for the occupational license. The city occupancy instructions tell commercial applicants to take the issued certificate to Tax and License so that the license can be released. Confirm the city boundary and any separate industry permit, fee or renewal instructions with that department.",
+        "url": [
+          "https://ci.thibodaux.la.us/forms/departments/pw/buildingpermits/General%20Information/Occupancy%20Permit%20Information.pdf",
+          "https://ci.thibodaux.la.us/Directory"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
+      }
+    ],
+    "checkedOn": "2026-12-10",
+    "sourceUrl": [
+      "https://ci.thibodaux.la.us/forms/departments/pw/buildingpermits/General%20Information/Occupancy%20Permit%20Information.pdf",
+      "https://ci.thibodaux.la.us/Directory"
+    ],
+    "status": "rules"
   }
 ]

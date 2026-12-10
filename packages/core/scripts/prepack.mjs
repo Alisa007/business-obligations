@@ -13,7 +13,8 @@ export function absolutizeLinks(markdown, repo = REPO) {
     const [path, hash = ""] = target.split(/(?=#)/);
     const clean = path.replace(/^\.\//, "").replace(/^\//, "");
     const last = clean.split("/").pop() ?? "";
-    const kind = clean.endsWith("/") || !last.includes(".") ? "tree" : "blob";
+    const kind =
+      clean.endsWith("/") || (!last.includes(".") && !["LICENSE", "NOTICE"].includes(last)) ? "tree" : "blob";
     return `](${repo}/${kind}/main/${clean}${hash})`;
   });
 }
