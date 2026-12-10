@@ -1,5 +1,6 @@
 import { countyLabel, placeFacts } from "../jurisdiction";
 import { allHold, anyHold, validateApplicability } from "../applicability";
+import { alamedaFireSeedMatches } from "./alameda-fire";
 import { feeCost, penaltyOf } from "../fee";
 import { draftSchedule } from "../rrule";
 import type { ItemDraft, Rule } from "../types";
@@ -49,8 +50,9 @@ export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] 
       }
       // The county seed doesn't govern the three independent city health jurisdictions or home-food programs.
       return (
-        it.id !== "los-angeles-ca.food-establishment-permit" ||
-        (!californiaIndependentFoodOffice(p) && !californiaHomeFood(p))
+        alamedaFireSeedMatches(it.id, p) &&
+        (it.id !== "los-angeles-ca.food-establishment-permit" ||
+          (!californiaIndependentFoodOffice(p) && !californiaHomeFood(p)))
       );
     })
     .filter(

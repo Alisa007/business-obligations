@@ -798,10 +798,11 @@ export const extraStateRules: Rule[] = [
   {
     id: "state.employer-mandates",
     description:
-      "State employer mandates that depend on headcount: retirement plan registration, E-Verify and harassment training (see data/employers/)",
+      "State employer mandates such as retirement plan registration, E-Verify and worker protections (see data/employers/)",
     inputs: [
       "employeeCount",
       "activities",
+      "naics",
       "multistate",
       "businessAgeYears",
       "californiaHarassmentCoveredWorkerCount",

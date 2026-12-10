@@ -3264,6 +3264,28 @@
         },
         "checkedOn": "2026-12-04",
         "obligationType": "minimum_wage"
+      },
+      {
+        "id": "oakland.business-zoning-clearance",
+        "title": "Obtain Oakland zoning clearance for a business location",
+        "authority": "City of Oakland Planning and Building Department",
+        "category": "permit",
+        "description": "Obtain city zoning clearance for your Oakland business address before applying for a Business Tax Certificate. This generally includes home businesses. The clearance is for the activity at the address, not an annual tax renewal. A qualifying family child care home is exempt from the local zoning clearance.",
+        "url": [
+          "https://www.oaklandca.gov/Planning-Building/Your-Commercial-Projects-Permits/Zoning-Clearance-Permit",
+          "https://www.oaklandca.gov/Business/Business-Taxes-Licenses-Permits/Apply-or-Renew-for-a-Business-License-or-Certificate"
+        ],
+        "frequency": "once",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "obligationType": "zoning",
+        "supersedes": ["local.home-occupation"]
       }
     ],
     "sourceUrl": ["https://www.oaklandca.gov/services/apply-for-a-business-tax-certificate"],
@@ -4779,6 +4801,31 @@
         },
         "checkedOn": "2026-12-04",
         "obligationType": "minimum_wage"
+      },
+      {
+        "id": "sf.commercial-rents-tax-check",
+        "title": "Check San Francisco Commercial Rents Tax",
+        "authority": "San Francisco Office of the Treasurer & Tax Collector",
+        "category": "payment",
+        "description": "This is a tax on qualifying businesses that rent or sublet commercial space to others in San Francisco, not on tenants merely paying rent. For tax year 2025 the small-business threshold was $2,325,000 in combined taxable San Francisco gross receipts from all activities; it is indexed from 2026. Check exemptions and rates for your tax year separately from the general Gross Receipts Tax. If filing is required, the regular deadline is the last day of the following February, subject to the city’s annual instructions.",
+        "url": [
+          "https://sftreasurer.org/business/taxes-fees/commercial-rents-tax-cr-0",
+          "https://sftreasurer.org/annual-business-registration-and-tax-form-instructions-25-27",
+          "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_business/0-0-0-48165",
+          "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_business/0-0-0-1108"
+        ],
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only",
+        "naics": ["53112"],
+        "activities": ["commercial-property-leasing", "commercial-subleasing"]
       },
       {
         "id": "sf.health-care-security-check",
@@ -27137,11 +27184,43 @@
   {
     "city": "Martinez",
     "counties": ["Contra Costa"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "martinez.business-license",
+        "title": "Obtain and renew a Martinez business license",
+        "authority": "City of Martinez Finance Division",
+        "category": "license",
+        "description": "Obtain the city business license and pay applicable business license tax before operating in Martinez, including for most home businesses and contractors. Standard licenses expire December 31. Annual license tax is generally due January 1; check whether a different period or exemption applies.",
+        "url": [
+          "https://www.cityofmartinez.org/home/showdocument?id=5406",
+          "https://martinez.hdlgov.com/Home/Home",
+          "https://martinez.hdlgov.com/Apply/GettingStarted/BusinessLicense",
+          "https://ecode360.com/47052645"
+        ],
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "varies",
+          "note": "The city calculates the business license tax based on business type and employee count."
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 10,
+          "note": "The city adds 10% at the end of each late month, up to 25% of tax due."
+        },
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
+        "deadlineNote": "Standard annual license tax; license expires December 31",
+        "supersedes": ["local.business-license"]
+      }
+    ],
+    "sourceUrl": [
+      "https://www.cityofmartinez.org/departments/finance",
+      "https://martinez.hdlgov.com/Home/Home"
+    ],
+    "checkedOn": "2026-12-09",
+    "status": "rules",
+    "note": "The city requires a business license for businesses operating in Martinez, with applicable exemptions."
   },
   {
     "city": "Marysville",
@@ -28022,20 +28101,30 @@
     "items": [
       {
         "id": "piedmont.business-license",
-        "title": "Obtain a Piedmont business license or tax certificate",
+        "title": "Obtain and renew a Piedmont business license",
+        "authority": "City of Piedmont Finance Department",
         "category": "license",
-        "authority": "City of Piedmont",
-        "description": "Piedmont's own website has a page for its business license or business tax. Confirm whether your activity needs one, and the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.ci.piedmont.ca.us/cms/one.aspx?pageId=19962785"],
+        "description": "Piedmont generally requires a city business license and annual tax for businesses operating in the city, including home businesses and rentals. Most businesses renew the day before the license issue anniversary; rental property tax is due March 1. Working from home solely as a W-2 employee does not require a business license. Check the renewal date and tier on your account.",
+        "url": [
+          "https://ci.piedmont.ca.us/services/permits/business/renew-business-license",
+          "https://ci.piedmont.ca.us/cms/One.aspx?pageId=20799085&portalId=13659823"
+        ],
         "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
         "feeDetail": {
-          "basis": "unknown"
+          "basis": "varies",
+          "note": "Tax depends on gross receipts and the applicable schedule."
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "percent",
+          "rate": 25,
+          "note": "25% of tax owed at 1 to 30 days late, 50% at 31 to 60 days and 100% beyond 60 days."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "assigned",
+        "deadlineNote": "Most businesses: day before the license issue anniversary; rental property: March 1",
+        "supersedes": ["local.business-license"]
       },
       {
         "id": "piedmont.building-permit",
@@ -28106,8 +28195,11 @@
         "verificationLevel": "page_only"
       }
     ],
-    "sourceUrl": ["https://www.ci.piedmont.ca.us/cms/one.aspx?pageId=19962785"],
-    "checkedOn": "2026-12-04",
+    "sourceUrl": [
+      "https://ci.piedmont.ca.us/services/permits/business/renew-business-license",
+      "https://ci.piedmont.ca.us/cms/One.aspx?pageId=20799085&portalId=13659823"
+    ],
+    "checkedOn": "2026-12-09",
     "status": "rules"
   },
   {
