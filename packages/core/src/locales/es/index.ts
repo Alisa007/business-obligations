@@ -19,6 +19,7 @@ import californiaEmployerAudit from "./strings/california-employer-audit.json";
 import notes from "./strings/notes.json";
 import californiaRegionalRetail from "./strings/california-regional-retail-audit.json";
 import places from "./strings/places.json";
+import californiaLodgingEmployment from "./strings/california-lodging-and-employment-audit.json";
 import reasons from "./strings/reasons.json";
 import rulesExtra from "./strings/rules-extra.json";
 import stateTaxes from "./strings/state-taxes.json";
@@ -69,6 +70,7 @@ export const es: Catalog = {
     ...californiaFoodService,
     ...localDescriptions,
     ...californiaRentalReporting,
+    ...californiaLodgingEmployment,
     ...terms,
     ...rulesExtra,
     ...montanaAudit,
