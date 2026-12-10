@@ -1,3 +1,4 @@
+import caCountyLicense47 from "./strings/california-county-license-audit-47.json";
 import caCountyLicense46 from "./strings/california-county-license-audit-46.json";
 import type { Catalog } from "../../i18n";
 import { labels } from "./labels";
@@ -83,6 +84,7 @@ export const es: Catalog = {
     ...caCountyMobileFood44,
     ...caCountyMobileFood45,
     ...caCountyLicense46,
+    ...caCountyLicense47,
     ...caCityLicense36,
     ...caCountyLicense35,
     ...caCityLicense34,

@@ -267,21 +267,26 @@
       },
       {
         "id": "alpine.unincorporated-business-license",
-        "title": "Check the business license rules (Alpine County)",
+        "title": "Use Alpine County Planning for business licensing and renewal",
         "category": "license",
-        "authority": "County of Alpine",
-        "description": "The website of Alpine County has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the county.",
-        "frequency": "once",
-        "url": ["https://www.alpinecountyca.gov/781/Business-License-Processing-at-Community"],
+        "authority": "Alpine County Community Development Planning Division",
+        "description": "Starting in 2026 the county Planning Division handles business license renewals and payments previously processed by Finance. For an unincorporated Alpine County location, use Planning’s new application or separate renewal form as appropriate. Check the short-term rental process separately if applicable.",
+        "frequency": "ongoing",
+        "url": [
+          "https://alpinecountyca.gov/781/Business-License-Processing-at-Community",
+          "https://alpinecountyca.gov/DocumentCenter/View/9345/Non-STR-Business-License-Application"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "not_stated"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
         "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true,
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -825,7 +830,12 @@
       }
     ],
     "checkedOn": "2026-12-04",
-    "status": "rules"
+    "status": "rules",
+    "notRequired": ["business_license"],
+    "sourceUrl": [
+      "https://www.buttecounty.net/207/Business-Licenses-Permits",
+      "https://www.buttecounty.net/1948/Frequently-Asked-Questions"
+    ]
   },
   {
     "county": "Calaveras",
@@ -2726,21 +2736,27 @@
       },
       {
         "id": "kern-ca.business-license",
+        "title": "Check Kern County Sheriff licensing for regulated business activities",
         "category": "license",
-        "authority": "County of Kern",
-        "frequency": "once",
+        "authority": "Kern County Sheriff’s Office Licensing Unit",
+        "description": "For business activity in unincorporated Kern County, use the Sheriff’s business application only if your activity is in a category covered by the county ordinance. Select your regulated license class from the application before checking initial or renewal requirements. If operating only inside a city, use that city’s licensing office.",
+        "frequency": "ongoing",
+        "url": [
+          "https://kernsheriff.org/licensing-unit",
+          "https://www.kernsheriff.org/KCSO_Document/application_for_business_license.pdf"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "not_stated"
         },
+        "checkedOn": "2026-12-10",
         "obligationType": "business_license",
-        "title": "Check whether you need a Kern County business license",
-        "description": "The website of Kern County states that certain types of business need a county license in the unincorporated area. Check whether yours is one of them.",
-        "url": ["https://www.kernsheriff.org/licensing-unit"],
-        "checkedOn": "2026-12-04"
+        "requiresUnincorporatedLocation": true,
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "kern-ca.cottage-food-application",
@@ -3965,12 +3981,13 @@
       },
       {
         "id": "mendocino.unincorporated-business-license",
-        "title": "Check the business license rules (Mendocino County)",
+        "title": "Choose the Mendocino County business license intake for your operation",
         "category": "license",
-        "authority": "County of Mendocino",
-        "description": "The website of Mendocino County has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the county.",
-        "frequency": "once",
+        "authority": "Mendocino County Treasurer-Tax Collector and Planning and Building",
+        "description": "For covered business activity in unincorporated Mendocino County, apply through Planning and Building if you have a fixed commercial or home location there. Out-of-county, mobile and no-fixed-location businesses operating there use the Treasurer-Tax Collector’s separate intake. The Tax Collector issues approved licenses. Businesses operating only inside a city should use its licensing process.",
+        "frequency": "ongoing",
         "url": [
+          "https://www.mendocinocounty.gov/Permits-and-Licenses",
           "https://www.mendocinocounty.gov/All-Departments/Treasurer-Tax-Collector/Apply-for-a-Business-License"
         ],
         "appliesTo": ["all"],
@@ -3978,11 +3995,11 @@
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "not_stated"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
         "obligationType": "business_license",
-        "verificationLevel": "page_only"
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "mendocino.local-cottage-food",
@@ -5761,6 +5778,28 @@
         "naics": ["722330"],
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "placer-ca.business-license",
+        "title": "Obtain the Placer County business license for unincorporated activity",
+        "category": "license",
+        "authority": "Placer County Treasurer-Tax Collector",
+        "description": "Obtain a county license before conducting business in unincorporated Placer County, including if your business is based elsewhere. The county has general home and commercial applications and a separate special license review for regulated operations. Renew annually on the applicable county schedule; use city licensing for activity only within city limits.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.placer.ca.gov/1389/Business-Licenses",
+          "https://www.placer.ca.gov/1390/Apply-or-Renew"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true
       }
     ],
     "checkedOn": "2026-10-16",
@@ -8955,6 +8994,27 @@
         "naics": ["722330"],
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "solano-ca.business-license",
+        "title": "Check Solano County licensing and obtain zoning clearance before applying",
+        "category": "license",
+        "authority": "Solano County Department of Resource Management",
+        "description": "For a covered business location in unincorporated Solano County, obtain Planning’s Business License Zoning Clearance before submitting the county business license application. Check the county’s exemptions: certain service providers with no fixed unincorporated location and a valid California city or county license, and some agricultural businesses, are exempt.",
+        "frequency": "ongoing",
+        "url": ["https://www.solanocounty.gov/government/resource-management/business-licenses"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true,
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -9268,6 +9328,28 @@
         "checkedOn": "2026-12-04",
         "obligationType": "building_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "stanislaus-ca.business-license",
+        "title": "Apply for a Stanislaus County business license at a covered unincorporated location",
+        "category": "license",
+        "authority": "Stanislaus County Treasurer-Tax Collector",
+        "description": "For a covered business physically based in unincorporated Stanislaus County, apply for the county license. Check the location and proposed use with County Planning first. The County Tax Collector handles renewals for locations outside city limits; a location inside a city uses that city’s licensing office.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.stancounty.com/planning/faq.shtm",
+          "https://www.stancounty.com/tr-tax/business.shtm"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true
       }
     ],
     "checkedOn": "2026-10-16",
@@ -9954,7 +10036,9 @@
       }
     ],
     "checkedOn": "2026-12-04",
-    "status": "rules"
+    "status": "rules",
+    "notRequired": ["business_license"],
+    "sourceUrl": ["https://www.tuolumnecounty.ca.gov/1680/Starting-a-Business-Toolkit"]
   },
   {
     "county": "Ventura",
@@ -10245,6 +10329,28 @@
         "naics": ["722330"],
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "ventura-ca.business-tax-certificate",
+        "title": "Obtain the Ventura County business tax certificate for unincorporated operations",
+        "category": "license",
+        "authority": "Ventura County Treasurer-Tax Collector",
+        "description": "Use the county business tax certificate application for covered activity in unincorporated Ventura County. This can include businesses based in a city that deliver, solicit, or operate in unincorporated areas. A regulatory license for a specified activity is separate; use the county’s routing guidance rather than assuming the certificate is that approval.",
+        "frequency": "ongoing",
+        "url": [
+          "https://rma.venturacounty.gov/divisions/environmental-health/restaurant-market/",
+          "https://venturacounty.gov/ttc/wp-content/uploads/sites/22/2025/07/BTC-Application-Rate-Sheet-7-2025-1.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true
       }
     ],
     "checkedOn": "2026-10-16",
@@ -10540,21 +10646,24 @@
       },
       {
         "id": "yuba.business-license",
+        "title": "Check Yuba County’s limited list of licensed unincorporated business types",
         "category": "license",
-        "authority": "County of Yuba",
-        "frequency": "once",
+        "authority": "Yuba County Treasurer-Tax Collector",
+        "description": "Yuba County offers business licenses or permits only for specified activity types in unincorporated areas. Check the county list and use the applicable application; the county says other business types do not need this license. In Marysville or Wheatland, use the respective city process. Health, zoning and other permits may still apply.",
+        "frequency": "ongoing",
+        "url": ["https://yuba.gov/departments/treasurer_tax_collector/business_licenses.php"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "not_stated"
         },
+        "checkedOn": "2026-12-10",
         "obligationType": "business_license",
-        "title": "Check whether you need a Yuba County business license",
-        "description": "The website of Yuba County states that certain types of business need a county license in the unincorporated area. Check whether yours is one of them.",
-        "url": ["https://www.yuba.gov/departments/treasurer_tax_collector/business_licenses.php"],
-        "checkedOn": "2026-12-04"
+        "requiresUnincorporatedLocation": true,
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "yuba-ca.mobile-food-permit",
