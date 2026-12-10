@@ -907,6 +907,44 @@
         "checkedOn": "2026-12-10",
         "frequency": "once",
         "supersedes": ["local.certificate-of-occupancy"]
+      },
+      {
+        "id": "monroe-la.alcohol",
+        "title": "Check the City of Monroe alcoholic beverage permit",
+        "category": "license",
+        "authority": "City of Monroe Tax and Revenue Division",
+        "description": "Contact the City of Monroe Tax and Revenue Division for the establishment permit and the correct class. The city reviews new applications and renewals separately; depending on the class and premises, occupancy and distance checks may apply. Obtain any separate Louisiana ATC approval. The city occupational license is not the alcohol permit.",
+        "url": [
+          "https://monroela.us/departments/administration/taxation-revenue/",
+          "https://monroela.us/wp-content/uploads/2026/11/City-Council-Meeting-Packet-11242026.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "verificationLevel": "page_only",
+        "appliesWhenAny": [
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "alcohol"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": ["445320", "722410"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["alcohol", "alcohol_sales", "serve_alcohol", "sell_alcohol"]
+          }
+        ]
       }
     ],
     "checkedOn": "2026-12-10",
@@ -1230,5 +1268,67 @@
       "https://ci.thibodaux.la.us/Directory"
     ],
     "status": "rules"
+  },
+  {
+    "city": "Houma",
+    "counties": ["Terrebonne"],
+    "items": [
+      {
+        "id": "houma-la.change-of-occupancy",
+        "title": "Check commercial change-of-occupancy approval in Houma",
+        "category": "permit",
+        "authority": "Terrebonne Parish Consolidated Government Permits Division",
+        "description": "For a commercial space in Houma, check approval before changing the building’s use or occupancy. Use the Parish change-of-occupancy checklist and confirm whether prior approval covers the intended use. Work involving regulated alterations may require a separate commercial renovation permit; a tenant change alone is not proof that a new certificate is required.",
+        "url": [
+          "https://www.tpcg.org/Permits/Building",
+          "https://www.tpcg.org/files/Permits/Change-of-Occupancy-checklist.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "verificationLevel": "page_only",
+        "obligationType": "certificate_of_occupancy",
+        "supersedes": ["local.certificate-of-occupancy"],
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "houma-la.home-zoning",
+        "title": "Check zoning approval for a Houma home business",
+        "category": "permit",
+        "authority": "Houma-Terrebonne Regional Zoning and Land Use Commission and Houma Board of Adjustment",
+        "description": "Confirm the parcel’s zoning and proposed use. The Terrebonne planning office distinguishes the Home Occupation approval and Special Exception paths and describes which body hears each. Confirm that your business qualifies before applying; do not assume every home business uses the same approval.",
+        "url": ["https://www.tpcg.org/Zoning"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "verificationLevel": "page_only",
+        "supersedes": ["local.home-occupation"],
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true
+          }
+        ]
+      }
+    ]
   }
 ]

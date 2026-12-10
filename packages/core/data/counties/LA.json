@@ -313,6 +313,79 @@
             "value": "marketplace_only"
           }
         ]
+      },
+      {
+        "id": "bossier-la.parish-alcohol",
+        "title": "Check the unincorporated Bossier Parish alcohol approval route",
+        "category": "permit",
+        "authority": "Bossier Parish Police Jury and applicable planning authority",
+        "description": "Confirm the physical location is in unincorporated Bossier Parish. Inside the Bossier City-Parish MPC’s covered unincorporated area use its Parish-Alcohol application, not its city application. Outside that MPC area, ask the Parish Police Jury which local authority and license application apply. Confirm the separate state ATC permit and local renewal requirements.",
+        "url": [
+          "https://www.bossiercity.org/484/Alcohol",
+          "https://bossierparishla.gov/news/2026/02/05/february-4-regular-agenda-meeting-notes"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "requiresUnincorporatedLocation": true,
+        "verificationLevel": "page_only",
+        "appliesWhenAny": [
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "alcohol"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": ["445320", "722410"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["alcohol", "alcohol_sales", "serve_alcohol", "sell_alcohol"]
+          }
+        ]
+      },
+      {
+        "id": "bossier-la.parish-building-permit",
+        "title": "Check the unincorporated Bossier Parish building permit",
+        "category": "permit",
+        "authority": "Bossier Parish building permitting authority",
+        "description": "For work at an unincorporated Bossier Parish address, check which building permits and inspections are needed before beginning. The parish directs unincorporated applicants to My Government Online for building permits. Confirm the physical parcel and scope of work rather than using the City of Bossier City route automatically.",
+        "url": ["https://www.bossierparishla.gov/residents/parish-building-permits"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "requiresUnincorporatedLocation": true,
+        "verificationLevel": "page_only",
+        "appliesWhen": [
+          {
+            "field": "projectTypes",
+            "op": "in",
+            "value": [
+              "new_construction",
+              "addition",
+              "alteration",
+              "demolition",
+              "electrical",
+              "plumbing",
+              "mechanical"
+            ]
+          }
+        ]
       }
     ],
     "checkedOn": "2026-12-10",
@@ -437,6 +510,44 @@
         "checkedOn": "2026-12-10",
         "frequency": "once",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "caddo-la.parish-alcohol",
+        "title": "Obtain the unincorporated Caddo Parish alcohol license",
+        "category": "license",
+        "authority": "Parish of Caddo Department of Finance",
+        "description": "For an unincorporated Caddo Parish address, file the sworn alcohol application and submit the required certified payment to Parish Finance. This parish license is separate from the state ATC permit and the parish occupational license. Annual renewal opens October 1 for the coming year. The parish lists December 1 as the delinquency date; confirm receipt by then. Do not substitute the Shreveport city process.",
+        "url": [
+          "https://caddo.gov/accounting/",
+          "https://caddo.gov/if-i-intend-to-sell-alcohol-what-permits-or-licenses-do-i-need/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhenAny": [
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "alcohol"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": ["445320", "722410"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["alcohol", "alcohol_sales", "serve_alcohol", "sell_alcohol"]
+          }
+        ]
       }
     ],
     "checkedOn": "2026-12-10",
@@ -1698,6 +1809,32 @@
             "value": "marketplace_only"
           }
         ]
+      },
+      {
+        "id": "natchitoches-la.parish-commercial-zoning",
+        "title": "Check commercial zoning and permits in unincorporated Natchitoches Parish",
+        "category": "permit",
+        "authority": "Natchitoches Parish Planning and Zoning",
+        "description": "For a commercial construction, alteration or change of use in unincorporated Natchitoches Parish, check the parcel’s district with Parish Planning and Zoning. The parish may require Planning Commission approval if the proposed use is not already approved there. Use the parish commercial permit information and confirm the construction route, rather than assuming the City of Natchitoches process applies.",
+        "url": ["https://www.npgov.org/departments/planning-zoning/"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "requiresUnincorporatedLocation": true,
+        "verificationLevel": "page_only",
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": false
+          }
+        ]
       }
     ],
     "checkedOn": "2026-12-10",
@@ -2638,6 +2775,110 @@
         "formId": "LAT 5",
         "checkedOn": "2026-12-09",
         "deadline": "April 1 or 45 days after receipt, whichever is later"
+      },
+      {
+        "id": "terrebonne-la.occupational-license",
+        "title": "Apply for and renew the Terrebonne Parish occupational license",
+        "category": "license",
+        "authority": "Terrebonne Parish Sales Tax Department",
+        "description": "For a business with a physical location in Terrebonne Parish, including Houma, apply at commencement and check any exemption. The license expires December 31 and the parish says penalty and interest apply after February 28. Confirm the renewal timing for your account; the license is separate from the sales tax return.",
+        "url": [
+          "https://www.tpcg.org/salestax/business",
+          "https://www.tpcg.org/salestax/occupationallicenses"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"],
+        "deadline": "Apply at commencement; renew annually and confirm the parish’s February cutoff"
+      },
+      {
+        "id": "terrebonne-la.liquor-license",
+        "title": "Obtain the Terrebonne Parish beer or liquor license",
+        "category": "license",
+        "authority": "Terrebonne Parish Bill Pay and Licensing",
+        "description": "Before selling or serving alcohol at a covered premises in Terrebonne Parish, including Houma, apply to Bill Pay and Licensing. The parish lists a $25 application fee separate from the applicable license and permit fees. Obtain the separate Louisiana ATC approval; the occupational license alone does not authorize alcohol sales.",
+        "url": ["https://www.tpcg.org/BillPay/LiquorLicense", "https://www.tpcg.org/salestax/business"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "appliesWhenAny": [
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "alcohol"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": ["445320", "722410"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["alcohol", "alcohol_sales", "serve_alcohol", "sell_alcohol"]
+          }
+        ]
+      },
+      {
+        "id": "terrebonne-la.sales-use-tax",
+        "title": "File the Terrebonne Parish sales and use tax return",
+        "category": "filing",
+        "authority": "Terrebonne Parish Sales and Use Tax Department",
+        "description": "Register and report covered local transactions to the Terrebonne Parish collector. The parish uses a consolidated levy; use the current form for your assigned period and verify exceptions to the usual 20th-day filing cutoff. This local return does not substitute for a Louisiana state return.",
+        "url": [
+          "https://tpcg.org/SalesTax/Returns",
+          "https://new.tpcg.org/SalesTax/Rates",
+          "https://www.tpcg.org/files/salestax/SalesTaxReturn01-01-2025.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "deadline": "Assigned reporting period; generally by the 20th after the period ends",
+        "formId": "Terrebonne Parish Sales and Use Tax Return",
+        "appliesWhenAny": [
+          {
+            "field": "sellsTaxableGoods",
+            "op": "==",
+            "value": true
+          },
+          {
+            "field": "industry",
+            "op": "in",
+            "value": ["retail", "restaurant"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["taxable_services", "taxable_use_purchases", "taxable_rentals"]
+          }
+        ],
+        "appliesWhen": [
+          {
+            "field": "activities",
+            "op": "!=",
+            "value": "marketplace_only"
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-18",
