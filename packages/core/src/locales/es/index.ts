@@ -1,4 +1,5 @@
 import caCityLodging58 from "./strings/california-city-hotel-tax-audit-58.json";
+import caCityLodging59 from "./strings/california-city-hotel-tax-audit-59.json";
 import caCityLodging57 from "./strings/california-city-hotel-tax-audit-57.json";
 import caCityLodging56 from "./strings/california-city-hotel-tax-audit-56.json";
 import caCityLodging55 from "./strings/california-city-hotel-tax-audit-55.json";
@@ -107,6 +108,7 @@ export const es: Catalog = {
     ...caCityLodging56,
     ...caCityLodging57,
     ...caCityLodging58,
+    ...caCityLodging59,
     ...caCityLicense36,
     ...caCountyLicense35,
     ...caCityLicense34,
