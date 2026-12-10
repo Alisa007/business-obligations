@@ -5,6 +5,15 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.19.1] - 2026-12-10
+
+### Fixed
+
+- **data:** correct ten Louisiana parish and city licensing gaps
+- **data:** correct California wage, leave, and Palo Alto rules
+- **data:** correct California licenses, fire permits, and employer rules
+- **data:** correct California child care and workplace checklists
+
 ## [0.19.0] - 2026-12-10
 
 ### Added
