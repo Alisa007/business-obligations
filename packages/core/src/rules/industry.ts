@@ -6,6 +6,15 @@ import { industryAuthorities, stateInfo } from "../data";
 import { INDUSTRY_ITEMS } from "../data/industries";
 import { draftSchedule } from "../rrule";
 import { applicable, extras } from "./local";
+import {
+  californiaFoodInputs,
+  californiaHomeFood,
+  californiaIndependentFoodOffice,
+  californiaLocalFoodRule,
+  californiaHomeFoodRule,
+  californiaCottageFoodSafetyRule,
+  californiaStormwaterLicenseRule,
+} from "./california-permits";
 
 const auth = industryAuthorities;
 
@@ -34,11 +43,15 @@ const naicsLicences: Rule = {
 
 export const industryRules: Rule[] = [
   naicsLicences,
+  californiaLocalFoodRule,
+  californiaHomeFoodRule,
+  californiaCottageFoodSafetyRule,
+  californiaStormwaterLicenseRule,
   {
     id: "industry.food-service",
     description: "Food service permits",
-    inputs: ["industry", "county", "state"],
-    when: (p) => p.industry === "restaurant",
+    inputs: californiaFoodInputs,
+    when: (p) => p.industry === "restaurant" && !californiaHomeFood(p),
     items: (p) =>
       p.state === "LA"
         ? [
@@ -77,23 +90,27 @@ export const industryRules: Rule[] = [
             },
           ]
         : [
-            {
-              title: "Obtain food service establishment / health permit",
-              category: "permit",
-              jurisdiction: "county",
-              state: p.state,
-              authority: `${countyLabel(p.county, p.state)} health department (${stateName(p.state)})`,
-              description: "Plan review, inspection and operating permit for food service.",
-              cost: {
-                basis: "varies",
-                currency: "USD",
-                note: "The health department sets plan-review and permit fees by facility type and size.",
-              },
-              rrule: "FREQ=YEARLY",
-              anchor: "license_issued",
-              url: statePermitLinks(p.state),
-              reason: "Industry is restaurant / food service",
-            },
+            ...(californiaIndependentFoodOffice(p)
+              ? []
+              : [
+                  {
+                    title: "Obtain food service establishment / health permit",
+                    category: "permit",
+                    jurisdiction: "county",
+                    state: p.state,
+                    authority: `${countyLabel(p.county, p.state)} health department (${stateName(p.state)})`,
+                    description: "Plan review, inspection and operating permit for food service.",
+                    cost: {
+                      basis: "varies",
+                      currency: "USD",
+                      note: "The health department sets plan-review and permit fees by facility type and size.",
+                    },
+                    rrule: "FREQ=YEARLY",
+                    anchor: "license_issued",
+                    url: statePermitLinks(p.state),
+                    reason: "Industry is restaurant / food service",
+                  } as const,
+                ]),
             {
               title: "Ensure certified food protection manager on staff",
               category: "license",
@@ -232,8 +249,12 @@ export const industryRules: Rule[] = [
   {
     id: "industry.food-service-premises",
     description: "Food permits for businesses that serve food but are not restaurants",
-    inputs: ["foodService", "industry", "county", "state"],
-    when: (p) => p.foodService === true && p.industry !== "restaurant",
+    inputs: californiaFoodInputs,
+    when: (p) =>
+      p.foodService === true &&
+      p.industry !== "restaurant" &&
+      !californiaHomeFood(p) &&
+      !californiaIndependentFoodOffice(p),
     items: (p) => ({
       title: "Obtain food establishment / health permit",
       category: "permit",
