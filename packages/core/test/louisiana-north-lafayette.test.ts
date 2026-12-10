@@ -16,7 +16,7 @@ const asOf = "2026-12-09";
 const items = (p: BusinessProfile) => evaluate(p, { asOf }).items;
 const find = (p: BusinessProfile, title: string) => items(p).find((i) => i.title === title);
 const form = (p: BusinessProfile, id: string) => items(p).find((i) => i.formId === id);
-const cal = (p: BusinessProfile, year = 2027) =>
+const cal = (p: BusinessProfile, year = "2027") =>
   buildCalendar(p, { from: `${year}-01-01`, to: `${year}-03-31` }).events;
 const onsite = "local.certificate-of-occupancy";
 const home = "local.home-occupation";
@@ -87,7 +87,7 @@ describe("Bossier City and Monroe", () => {
     expect(i?.description).toMatch(/Inspection Approval Certificate.*Monroe Taxation and Revenue/);
     const renew = find(mo, "Renew the Monroe occupational license");
     expect(renew?.nextDue).toBe("2027-02-28");
-    expect(cal(mo, 2028).some((e) => e.title === renew?.title && e.date === "2028-02-29")).toBe(true);
+    expect(cal(mo, "2028").some((e) => e.title === renew?.title && e.date === "2028-02-29")).toBe(true);
   });
 });
 
