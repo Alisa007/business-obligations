@@ -2,6 +2,7 @@ import type { Catalog } from "../../i18n";
 import { labels } from "./labels";
 import californiaEmployerAndRenewalAudit from "./strings/california-employer-and-renewal-audit.json";
 import californiaWorksiteAndPayroll from "./strings/california-worksite-and-payroll-audit.json";
+import caCountyCottageFood42 from "./strings/california-county-cottage-food-audit-42.json";
 import caCountyCottageFood41 from "./strings/california-county-cottage-food-audit-41.json";
 import caCountyHomeOccupation40 from "./strings/california-county-home-occupation-audit-40.json";
 import caCountyHomeOccupation39 from "./strings/california-county-home-occupation-audit-39.json";
@@ -73,6 +74,7 @@ export const es: Catalog = {
     ...caCountyHomeOccupation39,
     ...caCountyHomeOccupation40,
     ...caCountyCottageFood41,
+    ...caCountyCottageFood42,
     ...caCityLicense36,
     ...caCountyLicense35,
     ...caCityLicense34,
