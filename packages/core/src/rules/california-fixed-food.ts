@@ -4,6 +4,16 @@ import { matchesCaliforniaFixedFoodProfile } from "./california-permits";
 
 // These seeds replace broad retail listings; do not apply their fixed-site workflow to a mobile or home-only operation.
 const fixedFoodIds = new Set([
+  "san-francisco.local-food-health",
+  "san-benito-ca.fixed-food-permit",
+  "mariposa.local-food-health",
+  "plumas.local-food-health",
+  "del-norte-ca.fixed-food-permit",
+  "trinity-ca.local-food-health",
+  "modoc-ca.fixed-food-permit",
+  "lassen.local-food-health",
+  "tehama-ca.fixed-food-permit",
+  "sf.food-wastewater-takeover",
   "los-angeles-ca.food-establishment-permit",
   "el-dorado.local-food-health",
   "colusa.local-food-health",
