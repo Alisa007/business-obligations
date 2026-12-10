@@ -4229,6 +4229,40 @@
           "note": "10% or $10 per month, whichever is greater, up to 50%."
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "oxnard-ca.lodging-tax-guide",
+        "title": "Check Oxnard’s lodging tax schedule and 15-day closing return",
+        "description": "The city ordinarily requires a report by the last day of the month following the reporting month, or at the end of another period set by the collector. If operations stop, submit the written report and full tax payment within 15 days of closure.",
+        "category": "filing",
+        "authority": "City of Oxnard",
+        "url": ["https://codelibrary.amlegal.com/codes/oxnard/latest/oxnard_ca/0-0-0-72777"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "homeshare",
+          "homestay",
+          "lodging"
+        ],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "sourceUrl": ["https://oxnard.gov/finance/business-licensing"],
@@ -7213,6 +7247,31 @@
           "homestay",
           "homeshare"
         ],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "ventura-ca.hotel-lodging-tax-guide",
+        "title": "Use Ventura’s monthly hotel lodging tax return",
+        "description": "Hotels use the city’s monthly hotel return, not the separate quarterly vacation-rental form. Follow the due date on the hotel form. The instructions accept receipt or a U.S. Postal Service postmark on the next business day if the due date is a weekend or national holiday. File and pay immediately on closure.",
+        "category": "filing",
+        "authority": "City of Ventura",
+        "url": [
+          "https://www.cityofventura.ca.gov/159/Treasury",
+          "https://www.cityofventura.ca.gov/DocumentCenter/View/16191/Blank-Non-Fillable"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
@@ -13449,6 +13508,40 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "hanford-ca.lodging-tax-guide",
+        "title": "Check Hanford’s quarterly lodging tax return",
+        "description": "Use Hanford’s quarterly return for covered lodging. The normal cutoff is the last day of the month after the quarter closes, but Finance can set a shorter reporting period. Check the period assigned to your account.",
+        "category": "filing",
+        "authority": "City of Hanford",
+        "url": ["https://www.ci.hanford.ca.us/1450/Transient-Occupancy-Tax", "https://ecode360.com/43885967"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "homeshare",
+          "homestay",
+          "lodging"
+        ],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -17186,6 +17279,32 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "right_of_way_work"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "morgan-hill-ca.lodging-tax-guide",
+        "title": "Check Morgan Hill’s hotel lodging tax return even when no tax is due",
+        "description": "The city form requires a monthly return even when no tax is due, ordinarily by the last day of the following month. Follow any shorter period assigned by the city and check the separate tourism district assessment instructions.",
+        "category": "filing",
+        "authority": "City of Morgan Hill",
+        "url": [
+          "https://www.morganhill.ca.gov/1311/Transient-Occupancy-Tax-and-TBID",
+          "https://ca-morganhill2.civicplus.com/DocumentCenter/View/19777",
+          "https://gocodebook.com/library/us/ca/morgan-hill/title-3-revenue-and-finance/chapter-3.24-transient-occupancy-tax-2"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -18735,8 +18854,46 @@
   {
     "city": "Malibu",
     "counties": ["Los Angeles"],
-    "status": "none",
-    "items": [],
+    "status": "rules",
+    "items": [
+      {
+        "id": "malibu-ca.lodging-tax-guide",
+        "title": "Check Malibu’s city lodging tax reporting period",
+        "description": "File Malibu’s lodging tax return and remit the tax by the last day of the month after the calendar quarter, unless the city assigns a different reporting period. Use the Malibu report, not the return for unincorporated Los Angeles County.",
+        "category": "filing",
+        "authority": "City of Malibu",
+        "url": [
+          "https://ecode360.com/44331872",
+          "https://www.malibucity.org/DocumentCenter/View/133/Transient-Occupancy-Tax-TOT-Remittance-Form"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "homeshare",
+          "homestay",
+          "lodging"
+        ],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
+      }
+    ],
     "checkedOn": "2026-10-21",
     "sourceUrl": ["https://malibucity.org/550/Business-License"],
     "note": "Malibu does not issue city business licenses; businesses use the Los Angeles County business-license process."
@@ -23925,6 +24082,37 @@
         "obligationType": "building_permit",
         "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
+      },
+      {
+        "id": "twentynine-palms-ca.vacation-lodging-tax-guide",
+        "title": "File Twentynine Palms’ quarterly vacation rental report even with no bookings",
+        "description": "Submit the city’s online quarterly report even when you have no rental activity or book exclusively through Airbnb or Vrbo. The platforms may remit tax but do not submit the host’s report. Check the city schedule; the ordinary cutoff is the end of the month after each quarter.",
+        "category": "filing",
+        "authority": "City of Twentynine Palms",
+        "url": [
+          "https://www.ci.twentynine-palms.ca.us/index.asp?DE=46F64F7E-DCA5-4D47-B0E8-84B6581604F2&SEC=EB1D27E0-F23C-40D0-9CEA-4C59CE57EF38",
+          "https://library.municode.com/ca/twentynine_palms/codes/code_of_ordinances?nodeId=CD_ORD_TIT3REFI_CH3.24UNTROCTA"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "homeshare",
+          "homestay"
+        ],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-21"
@@ -25224,6 +25412,28 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "benicia-ca.lodging-tax-guide",
+        "title": "Check Benicia’s city hotel lodging tax reporting period",
+        "description": "File the city return and remit tax by the last day of the month following each calendar quarter, unless the tax administrator assigns a shorter period. Submit payment with the return rather than treating the return alone as remittance.",
+        "category": "filing",
+        "authority": "City of Benicia",
+        "url": ["https://ecode360.com/49789714"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "sourceUrl": ["https://www.ci.benicia.ca.us/businesslicenses"],
@@ -25587,6 +25797,40 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "grading"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "brisbane-ca.lodging-tax-guide",
+        "title": "File Brisbane’s monthly lodging tax return",
+        "description": "File the city return for the prior month by the last day of the following month. If you use a booking platform, check whether it has a voluntary collection agreement with Brisbane and what it remits; do not assume the platform covers your city return.",
+        "category": "filing",
+        "authority": "City of Brisbane",
+        "url": [
+          "https://library.municode.com/CA/Brisbane/codes/Municipal_Code?nodeId=TIT3REFI_CH3.24UNTROCTA"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "homeshare",
+          "homestay",
+          "lodging"
+        ],
+        "naics": ["721110", "721191"],
+        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
@@ -30546,6 +30790,37 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "right_of_way_work"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "nevada-city-ca.vacation-lodging-tax-guide",
+        "title": "File Nevada City’s quarterly hosted rental tax and activity reports",
+        "description": "Submit city tax and activity reports within 30 days after each quarter ends, with earnings reports from booking platforms. Nevada City says Airbnb pays city tax automatically but still requires the host’s activity report. Vrbo does not pay it automatically; the owner reports and pays the city.",
+        "category": "filing",
+        "authority": "City of Nevada City",
+        "url": [
+          "https://www.nevadacityca.gov/302/Short-Term-Rentals",
+          "https://nevadacityca.gov/DocumentCenter/View/1335/Hosted-Short-Term-Rentals---Annual-Application"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "homeshare",
+          "homestay"
+        ],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "sourceUrl": [
@@ -34302,6 +34577,28 @@
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "winters-ca.lodging-tax-guide",
+        "title": "Check Winters’ hotel lodging tax and closing return",
+        "description": "File with Winters Financial Management by the last day of the month following the quarter, or at the end of a shorter period if the city assigns one. File the return and pay immediately if the lodging business stops operating.",
+        "category": "filing",
+        "authority": "City of Winters",
+        "url": ["https://ecode360.com/48060333"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       }
     ],
