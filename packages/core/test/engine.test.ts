@@ -276,7 +276,7 @@ describe("state", () => {
     const dba = (zip: string) =>
       getComplianceItems(
         profile({ entityType: "sole_proprietorship", zip, usesTradeName: true, county: "Kings" }),
-      ).find((i) => i.title.includes("DBA"));
+      ).find((i) => i.ruleId === "state.trade-name");
     expect(dba("94105")?.authority).toMatch(/Kings County — County clerk/);
     expect(dba("33101")?.authority).toMatch(/Florida/);
     expect(dba("29401")).toBeUndefined(); // SC: none
@@ -298,7 +298,9 @@ describe("state", () => {
         industry: "restaurant",
       }),
     );
-    expect(items.find((i) => i.id === "local.business-license:CA")?.title).toMatch(/San Francisco/);
+    expect(
+      items.find((i) => i.title === "Renew San Francisco Business Registration Certificate")?.authority,
+    ).toMatch(/San Francisco/);
     expect(items.find((i) => i.id === "industry.food-service:CA")?.authority).toMatch(
       /San Francisco County health department/,
     );
