@@ -2211,7 +2211,8 @@
       "Encino",
       "San Pedro",
       "Sherman Oaks",
-      "Woodland Hills"
+      "Woodland Hills",
+      "North Hills"
     ],
     "counties": ["Los Angeles"],
     "items": [
@@ -2235,7 +2236,8 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
       },
       {
         "id": "los-angeles.local-fire",
@@ -3692,19 +3694,20 @@
         "title": "Renew San Francisco Business Registration Certificate",
         "category": "license",
         "authority": "San Francisco Office of the Treasurer & Tax Collector",
-        "description": "Every business operating in San Francisco must register and renew annually; fee depends on gross receipts.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=31",
-        "url": ["https://sftreasurer.org/business"],
+        "description": "Most businesses operating in San Francisco must register and renew annually. Starting in 2026, renewal is due on the last day of February through the unified Annual Business Registration and Tax Form.",
+        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1",
+        "url": ["https://www.sftreasurer.org/business/renew-business-registration"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
-          "note": "The city's page does not publish fee amounts: the first year's registration fee is waived for qualifying businesses."
+          "note": "The city publishes tiered fees based on San Francisco gross receipts."
         },
         "penalty": {
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "sf.gross-receipts-tax",
@@ -3712,32 +3715,12 @@
         "category": "payment",
         "authority": "San Francisco Office of the Treasurer & Tax Collector",
         "description": "Businesses over the small-business exemption threshold file the annual gross receipts tax return.",
-        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=28",
-        "url": ["https://sftreasurer.org/business"],
+        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1",
+        "url": ["https://sftreasurer.org/business/taxes-fees/gross-receipts-tax-gr-0"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
           "note": "The tax depends on the business type and gross receipts under the city's published schedule."
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
-        },
-        "obligationType": "other"
-      },
-      {
-        "id": "sf.payroll-expense-tax",
-        "title": "File San Francisco payroll expense tax return",
-        "category": "payment",
-        "authority": "San Francisco Office of the Treasurer & Tax Collector",
-        "description": "Payroll expense tax applies to businesses whose San Francisco payroll exceeds the exclusion amount.",
-        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=28",
-        "url": ["https://sftreasurer.org/business"],
-        "appliesTo": ["employees"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
         },
         "penalty": {
           "basis": "not_stated",
@@ -5445,7 +5428,7 @@
     "checkedOn": "2026-10-18",
     "sourceUrl": ["https://bl.fontana.org/Apply/GettingStarted/BusinessLicense"],
     "note": "Fontana requires businesses operating in the city to obtain a business license; licenses renew annually and expire one year from issuance, with a $36 application fee and $4 state CASp fee listed on the city application.",
-    "counties": ["Imperial", "San Bernardino"]
+    "counties": ["San Bernardino"]
   },
   {
     "city": "Modesto",
@@ -9613,7 +9596,7 @@
     "sourceUrl": [
       "https://calosba.ca.gov/for-small-businesses-and-non-profits/set-up-your-business-in-california/"
     ],
-    "counties": ["Merced", "Madera"]
+    "counties": ["Madera"]
   },
   {
     "city": "Baldwin Park",
@@ -18295,15 +18278,6 @@
     "note": "Newhall is a community within the Santa Clarita Valley and ZIP-based matching must use the actual city or unincorporated county jurisdiction."
   },
   {
-    "city": "North Hills",
-    "counties": ["Los Angeles"],
-    "status": "none",
-    "sourceUrl": ["https://lacounty.gov/muas/"],
-    "items": [],
-    "checkedOn": "2026-10-21",
-    "note": "North Hills is primarily within the City of Los Angeles; ZIP-based matching must use the business address jurisdiction rather than a separate North Hills city license."
-  },
-  {
     "city": "Oceano",
     "counties": ["San Luis Obispo"],
     "status": "none",
@@ -23125,11 +23099,31 @@
   {
     "city": "East Palo Alto",
     "counties": ["San Mateo"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "sourceUrl": ["https://www.cityofepa.org/finance/page/business-license"],
+    "checkedOn": "2026-12-09",
+    "status": "rules",
+    "items": [
+      {
+        "id": "east-palo-alto.business-license",
+        "title": "Obtain and renew an East Palo Alto business license",
+        "category": "license",
+        "authority": "City of East Palo Alto Business License Division",
+        "description": "Obtain a business license before starting operations in East Palo Alto. Licenses expire December 31; the city's licensing page lists December 31 for payment and a grace period through February 1.",
+        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
+        "url": [
+          "https://www.cityofepa.org/finance/page/business-license",
+          "https://eastpaloalto.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "varies",
+          "note": "Check the official license application for the tax and fees for your activity."
+        },
+        "penalty": { "basis": "unknown" },
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
+      }
+    ]
   },
   {
     "city": "El Cerrito",
