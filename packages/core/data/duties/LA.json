@@ -20,5 +20,110 @@
       "perUnit": 200,
       "max": 5000
     }
+  },
+  {
+    "id": "la.withholding-l1",
+    "title": "File Louisiana withholding returns and remit withheld wages (L-1)",
+    "category": "filing",
+    "authority": "Louisiana Department of Revenue",
+    "description": "File Form L-1 for every assigned quarter, including quarters with zero withholding while the account is open. Monthly or quarterly payers normally file by the last day of the month following the quarter; semi-monthly payers follow the earlier department schedule. Remit on the assigned quarterly, monthly or semi-monthly schedule; file and pay electronically.",
+    "url": [
+      "https://revenue.louisiana.gov/businesses/widely-used-tax-types/withholding/",
+      "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/withholding-tax/when-must-i-file-form-l1/",
+      "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/withholding-tax/when-are-my-payments-due/"
+    ],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "frequency": "ongoing",
+    "formId": "L-1",
+    "filingMethod": ["online"],
+    "deadline": "Each assigned quarter; use the schedule for your payment frequency"
+  },
+  {
+    "id": "la.withholding-l3",
+    "title": "File Louisiana annual payroll withholding reconciliation (L-3)",
+    "category": "filing",
+    "authority": "Louisiana Department of Revenue",
+    "description": "File Form L-3 and the required W-2s and withholding information returns electronically. The usual due date is January 31. If the business terminates during the year, the L-3 is due within 30 days of the final wage payment. Check the department calendar for the actual filing date.",
+    "url": [
+      "https://revenue.louisiana.gov/businesses/e-services/lawage-w2-l3/",
+      "https://revenue.louisiana.gov/businesses/widely-used-tax-types/withholding/"
+    ],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "rrule": "FREQ=YEARLY",
+    "anchor": "assigned",
+    "deadline": "Normally January 31; earlier filing applies at closure",
+    "formId": "L-3",
+    "filingMethod": ["online"]
+  },
+  {
+    "id": "la.separation-notice",
+    "title": "File the Louisiana employee separation notice when required (Form 77)",
+    "category": "filing",
+    "authority": "Louisiana Works",
+    "description": "When an employee leaves for a reason that may disqualify them from unemployment benefits, file Form 77 electronically and provide a copy to the former employee within 10 calendar days after separation. Keep the separation date, reason and payment facts available.",
+    "url": [
+      "https://legis.la.gov/legis/LawPrint.aspx?d=83603",
+      "https://www.laworks.net/Downloads/PR/LWCPressRelease_20250728.pdf"
+    ],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "frequency": "per_event",
+    "deadline": "Within 10 calendar days of a potentially disqualifying separation",
+    "formId": "77",
+    "filingMethod": ["online"]
+  },
+  {
+    "id": "la.1099-nec",
+    "title": "Check Louisiana filing for Form 1099-NEC",
+    "category": "filing",
+    "authority": "Louisiana Department of Revenue",
+    "description": "If you must file Form 1099-NEC federally for services performed in Louisiana or by a Louisiana resident, report the form to Louisiana electronically, generally by February 28. A timely IRS Combined Federal/State filing accepted for Louisiana can satisfy this requirement; otherwise use LaWage. A return that reports Louisiana withholding may also belong with Form L-3.",
+    "url": [
+      "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/filing-form-1099-misc-1099-nec/what-is-the-due-date-to-file-federal-form-1099nec/",
+      "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/la-wage/do-i-have-to-submit-1099s-to-the-louisiana-department-of-revenue-ldr-even-though-i-have-already-submitted-them-to-the-irs/",
+      "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/filing-form-1099-misc-1099-nec/how-can-i-file-a-federal-form-1099nec-with-the-department/"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "not_stated"
+    },
+    "rrule": "FREQ=YEARLY",
+    "anchor": "assigned",
+    "deadline": "Generally February 28; confirm the electronic filing calendar",
+    "verificationLevel": "page_only",
+    "filingMethod": ["online"],
+    "formId": "1099-NEC",
+    "appliesWhen": [
+      {
+        "field": "largestContractorPaymentUsd",
+        "op": ">",
+        "value": 0,
+        "description": "Reports paying a contractor"
+      }
+    ]
   }
 ]
