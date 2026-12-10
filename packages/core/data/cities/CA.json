@@ -21286,12 +21286,12 @@
         "title": "Obtain and renew a Solvang business certificate",
         "category": "license",
         "authority": "City of Solvang",
-        "description": "All businesses operating within Solvang city limits must obtain and maintain a valid city business certificate through the city portal.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Obtain a city business certificate before operating in Solvang. The certificate expires December 31 and renews for the calendar year starting January 1, regardless of the initial issue date. Apply before the current certificate expires and follow the payment date on the city renewal notice.",
+        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
         "url": [
           "https://cityofsolvang.com/318/Business-Certificates",
-          "https://ci-solvang-ca.smartgovcommunity.com/Public/Home"
+          "https://ci-solvang-ca.smartgovcommunity.com/Public/Home",
+          "https://ecode360.com/43827813"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -21302,7 +21302,8 @@
           "basis": "not_stated",
           "note": "The city page does not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10"
       },
       {
         "id": "solvang.building-permit",
@@ -22336,20 +22337,59 @@
   {
     "city": "Alturas",
     "counties": ["Modoc"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "The business license link CalGOLD lists did not open; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "alturas.business-license",
+        "title": "Obtain an Alturas business license",
+        "category": "license",
+        "authority": "City of Alturas",
+        "description": "Obtain an active Alturas business license before doing business in the city unless the local ordinance exempts you. A separate branch or place of business generally needs its own license.",
+        "frequency": "ongoing",
+        "url": ["https://library.municode.com/ca/alturas/codes/code_of_ordinances"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      }
+    ],
+    "sourceUrl": [
+      "https://library.municode.com/ca/alturas/codes/code_of_ordinances",
+      "https://calgold.ca.gov/Home/Index"
+    ],
+    "checkedOn": "2026-12-10",
+    "status": "rules"
   },
   {
     "city": "Amador City",
     "counties": ["Amador"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "amador-city.business-license",
+        "title": "Obtain an Amador City business license",
+        "category": "license",
+        "authority": "City of Amador City",
+        "description": "Obtain a city business license and pay the applicable license charge for covered activity in Amador City. The separate Amador County policy for businesses in unincorporated areas does not replace the city license.",
+        "frequency": "ongoing",
+        "url": ["https://amador-city.com/government-municipal-code/"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      }
+    ],
+    "sourceUrl": ["https://amador-city.com/government-municipal-code/", "https://calgold.ca.gov/Home/Index"],
+    "checkedOn": "2026-12-10",
+    "status": "rules"
   },
   {
     "city": "American Canyon",
@@ -24648,11 +24688,33 @@
   {
     "city": "Del Rey Oaks",
     "counties": ["Monterey"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "del-rey-oaks.business-license",
+        "title": "Obtain and renew a Del Rey Oaks business license",
+        "category": "license",
+        "authority": "City of Del Rey Oaks",
+        "description": "Use the city business license application for covered activity in Del Rey Oaks and renew annually. The city treats the document as a revenue license, not an approval of the proposed use or site. Confirm the class and renewal date with the city.",
+        "frequency": "ongoing",
+        "url": ["https://www.delreyoaks.org/media/10566", "https://library.municode.com/ca/del_rey_oaks"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      }
+    ],
+    "sourceUrl": [
+      "https://www.delreyoaks.org/media/10566",
+      "https://library.municode.com/ca/del_rey_oaks",
+      "https://calgold.ca.gov/Home/Index"
+    ],
+    "checkedOn": "2026-12-10",
+    "status": "rules"
   },
   {
     "city": "Dinuba",
@@ -25339,11 +25401,36 @@
   {
     "city": "Fort Jones",
     "counties": ["Siskiyou"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "fort-jones.business-license",
+        "title": "Apply for a Fort Jones business license determination",
+        "category": "license",
+        "authority": "Town of Fort Jones",
+        "description": "Apply to the Town Clerk before engaging in business in Fort Jones. If your activity does not need a license, the town code provides for a certificate confirming that instead. Do not assume every applicant owes a license tax.",
+        "frequency": "once",
+        "url": [
+          "https://fortjonesca.org/wp-content/uploads/2022/04/5-Title-Business-Taxes-Licenses-and-Regulations.pdf#page=8",
+          "https://fortjonesca.org/forms-permits/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      }
+    ],
+    "sourceUrl": [
+      "https://fortjonesca.org/wp-content/uploads/2022/04/5-Title-Business-Taxes-Licenses-and-Regulations.pdf#page=8",
+      "https://fortjonesca.org/forms-permits/",
+      "https://calgold.ca.gov/Home/Index"
+    ],
+    "checkedOn": "2026-12-10",
+    "status": "rules"
   },
   {
     "city": "Fortuna",
@@ -27309,6 +27396,27 @@
     "counties": ["Santa Clara"],
     "items": [
       {
+        "id": "los-altos-hills.business-license",
+        "title": "Obtain a Los Altos Hills business license",
+        "category": "license",
+        "authority": "Town of Los Altos Hills",
+        "description": "Apply through the Town of Los Altos Hills for business covered by its local licensing ordinance. Use the town application, not the separate City of Los Altos system. Verify any exemption and any separate building or encroachment permit.",
+        "frequency": "ongoing",
+        "url": [
+          "https://ecode360.com/43813916",
+          "https://losaltoshills.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      },
+      {
         "id": "los-altos-hills.building-permit",
         "title": "Get a Los Altos Hills building permit before construction work",
         "category": "permit",
@@ -27351,10 +27459,13 @@
         "activities": ["construction", "right_of_way_work"]
       }
     ],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
+    "sourceUrl": [
+      "https://ecode360.com/43813916",
+      "https://losaltoshills.hdlgov.com/Apply/GettingStarted/BusinessLicense",
+      "https://calgold.ca.gov/Home/Index"
+    ],
     "checkedOn": "2026-12-04",
-    "status": "rules",
-    "note": "The city business license requirement has not been confirmed. Only the permits listed were found."
+    "status": "rules"
   },
   {
     "city": "Loyalton",
@@ -27467,11 +27578,36 @@
   {
     "city": "Maricopa",
     "counties": ["Kern"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "maricopa.business-license",
+        "title": "Obtain a Maricopa business license",
+        "category": "license",
+        "authority": "City of Maricopa",
+        "description": "Apply to the City of Maricopa, California if your business is based in the city or comes into the city to do business. Use the city's business license application, not the licensing process for Maricopa, Arizona.",
+        "frequency": "ongoing",
+        "url": [
+          "https://cityofmaricopa.org/community-service-programs/",
+          "https://cityofmaricopa.org/wp-content/uploads/2024/09/2024-Business-License-App.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      }
+    ],
+    "sourceUrl": [
+      "https://cityofmaricopa.org/community-service-programs/",
+      "https://cityofmaricopa.org/wp-content/uploads/2024/09/2024-Business-License-App.pdf",
+      "https://calgold.ca.gov/Home/Index"
+    ],
+    "checkedOn": "2026-12-10",
+    "status": "rules"
   },
   {
     "city": "Marina",
@@ -28497,11 +28633,33 @@
   {
     "city": "Parlier",
     "counties": ["Fresno"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "The business license link CalGOLD lists did not open; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "parlier.business-license",
+        "title": "Obtain a Parlier business license for covered activity",
+        "category": "license",
+        "authority": "City of Parlier",
+        "description": "Obtain the applicable Parlier business license for activities covered by the city's business license tax ordinance. A separate branch or establishment generally requires its own license. Confirm the classification and any exemption with city finance.",
+        "frequency": "ongoing",
+        "url": ["https://library.municode.com/ca/parlier", "https://parlier.ca.us/158/Finance"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      }
+    ],
+    "sourceUrl": [
+      "https://library.municode.com/ca/parlier",
+      "https://parlier.ca.us/158/Finance",
+      "https://calgold.ca.gov/Home/Index"
+    ],
+    "checkedOn": "2026-12-10",
+    "status": "rules"
   },
   {
     "city": "Patterson",
@@ -28930,11 +29088,36 @@
   {
     "city": "Portola Valley",
     "counties": ["San Mateo"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "portola-valley.business-license",
+        "title": "Obtain a Portola Valley business license",
+        "category": "license",
+        "authority": "Town of Portola Valley",
+        "description": "Obtain a town license and pay the applicable fee before transacting business in Portola Valley. Use the town's online application or renewal portal, and have any requested contractor or industrial stormwater documentation ready if it applies.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.portolavalley.net/business/apply-for-a-business-license",
+          "https://portolavalleyca.portal.opengov.com/categories/1079"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      }
+    ],
+    "sourceUrl": [
+      "https://www.portolavalley.net/business/apply-for-a-business-license",
+      "https://portolavalleyca.portal.opengov.com/categories/1079",
+      "https://calgold.ca.gov/Home/Index"
+    ],
+    "checkedOn": "2026-12-10",
+    "status": "rules"
   },
   {
     "city": "Rancho Mirage",
@@ -31502,11 +31685,36 @@
   {
     "city": "Windsor",
     "counties": ["Sonoma"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "items": [
+      {
+        "id": "windsor.business-license",
+        "title": "Obtain and renew a Windsor business license",
+        "category": "license",
+        "authority": "Town of Windsor",
+        "description": "Obtain a town license for covered business in Windsor. This includes businesses based in town and contractors issued town permits. An outside supplier does not need a license just for selling to a Windsor business without coming into town to do business. Town licenses expire December 31; use the town renewal notice.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.townofwindsor.ca.gov/1204/General-Requirements",
+          "https://www.townofwindsor.ca.gov/425/Business-License"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      }
+    ],
+    "sourceUrl": [
+      "https://www.townofwindsor.ca.gov/1204/General-Requirements",
+      "https://www.townofwindsor.ca.gov/425/Business-License",
+      "https://calgold.ca.gov/Home/Index"
+    ],
+    "checkedOn": "2026-12-10",
+    "status": "rules"
   },
   {
     "city": "Winters",
