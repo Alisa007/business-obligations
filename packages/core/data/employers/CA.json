@@ -34,17 +34,19 @@
     "title": "Train supervisors and employees on sexual harassment prevention",
     "category": "recordkeeping",
     "authority": "California Civil Rights Department",
-    "description": "Employers with five or more employees must give supervisors two hours and other employees one hour of harassment prevention training every two years, and to new hires within six months of hire or promotion to supervisor (Government Code 12950.1).",
+    "description": "Count covered workers in and outside California toward the five-worker employer threshold. Provide California supervisors two hours of training and other California employees one hour every two years. Training is generally due within six months of hire or promotion; covered hires for less than six months generally train within 30 calendar days or 100 hours worked, whichever comes first. Check the Civil Rights Department for which workers count and staffing-agency rules.",
     "frequency": "ongoing",
-    "url": ["https://calcivilrights.ca.gov/shpt/"],
+    "url": [
+      "https://calcivilrights.ca.gov/wp-content/uploads/sites/32/2022/11/Sexual-Harassment-Prevention-Training-For-Employers-FAQ_ENG.pdf#page=2"
+    ],
     "appliesTo": ["employees"],
-    "checkedOn": "2026-10-16",
+    "checkedOn": "2026-12-09",
     "appliesWhen": [
       {
         "field": "employeeCount",
         "op": ">=",
         "value": 5,
-        "description": "5 or more employees in the state"
+        "description": "At least five covered workers across locations"
       }
     ],
     "feeDetail": {
@@ -259,6 +261,91 @@
       "basis": "unknown"
     },
     "verificationLevel": "page_only"
+  },
+  {
+    "id": "ca.job-posting-pay-scale",
+    "title": "Include the pay scale in California job postings",
+    "category": "recordkeeping",
+    "authority": "California Labor Commissioner",
+    "description": "Employers with 15 or more employees and at least one employee in California must include the pay scale for jobs that could be filled in California, including remote jobs. Provide the scale to third parties posting on your behalf.",
+    "url": ["https://dir.ca.gov/dlse/california_equal_pay_act.htm"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "per_event",
+    "appliesWhen": [
+      {
+        "field": "employeeCount",
+        "op": ">=",
+        "value": 15,
+        "description": "At least 15 employees across locations"
+      }
+    ]
+  },
+  {
+    "id": "ca.workplace-violence-prevention",
+    "title": "Check California workplace violence prevention plan requirements",
+    "category": "recordkeeping",
+    "authority": "Cal/OSHA",
+    "description": "Covered California workplaces need a written Workplace Violence Prevention Plan, training and required records. A worksite with fewer than ten employees working there at any given time is not automatically exempt: it must also be closed to the public and comply with the Injury and Illness Prevention Program rule. Some telework and workplaces subject to the separate health-care standard are excepted.",
+    "url": ["https://www.dir.ca.gov/dosh/Workplace-Violence/FAQ.html"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "ongoing",
+    "verificationLevel": "page_only"
+  },
+  {
+    "id": "ca.workplace-rights-notice",
+    "title": "Give workers their annual California workplace rights notice",
+    "category": "recordkeeping",
+    "authority": "California Labor Commissioner",
+    "description": "Provide California employees the stand-alone Workplace Know Your Rights notice by February 1 each year. Use the Labor Commissioner’s current notice and check the separate new-hire, authorized-representative and language requirements. Posting alone does not deliver the notice.",
+    "url": ["https://dir.ca.gov/DIRNews/2026/2026-14.html", "https://www.dir.ca.gov/dlse/"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=1"
+  },
+  {
+    "id": "ca.minimum-wage",
+    "title": "Pay at least the applicable California minimum wage",
+    "category": "payment",
+    "authority": "California Labor Commissioner",
+    "description": "The state minimum is $16.90 per hour in 2026 and $17.40 per hour starting January 1, 2027. A higher local or industry wage can apply. Starting January 1, 2027, $72,384 per year is the state salary threshold for certain overtime exemptions; duties and other criteria must also be met.",
+    "url": ["https://dir.ca.gov/DIRNews/2026/2026-66.html", "https://www.dir.ca.gov/dlse/minimum_wage.htm"],
+    "appliesTo": ["employees"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "ongoing"
   },
   {
     "id": "ca.employee-record-inspection-notices",
