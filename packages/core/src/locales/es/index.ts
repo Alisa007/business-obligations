@@ -1,5 +1,6 @@
 import type { Catalog } from "../../i18n";
 import { labels } from "./labels";
+import californiaEmployerAndRenewalAudit from "./strings/california-employer-and-renewal-audit.json";
 import deadlines from "./strings/deadlines.json";
 import authority from "./strings/authority.json";
 import descriptions from "./strings/descriptions.json";
@@ -16,6 +17,7 @@ import places from "./strings/places.json";
 import reasons from "./strings/reasons.json";
 import rulesExtra from "./strings/rules-extra.json";
 import stateTaxes from "./strings/state-taxes.json";
+import californiaPermitAudit from "./strings/california-permit-audit.json";
 import terms from "./strings/terms.json";
 import californiaRentalReporting from "./strings/california-rental-reporting-audit.json";
 import titles from "./strings/titles.json";
@@ -40,12 +42,14 @@ export const es: Catalog = {
   strings: {
     [ENGLISH_DISCLAIMER]: labels.disclaimer!,
     ...stateNames,
+    ...californiaEmployerAndRenewalAudit,
     ...places,
     ...stateTaxes,
     sole_prop: "empresa individual",
     ...notes,
     ...californiaRegionalRetail,
     ...deadlines,
+    ...californiaPermitAudit,
     ...titles,
     ...reasons,
     ...descriptions,
