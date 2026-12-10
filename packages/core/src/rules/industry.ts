@@ -15,6 +15,7 @@ import {
   californiaCottageFoodSafetyRule,
   californiaStormwaterLicenseRule,
 } from "./california-permits";
+import { californiaChildCareChecklist, isCaliforniaFamilyChildCareHome } from "./california-local-audit";
 
 const auth = industryAuthorities;
 
@@ -408,20 +409,23 @@ export const industryRules: Rule[] = [
   {
     id: "industry.childcare",
     description: "Child care facility licensing",
-    inputs: ["industry", "state"],
-    when: (p) => p.industry === "childcare",
-    items: (p) => ({
-      title: `Obtain child care facility license (${stateName(p.state)})`,
-      category: "license",
-      jurisdiction: "state",
-      state: p.state,
-      authority: auth(p.state).childCare,
-      description: "Facility licensing with background checks, staff ratios and inspections.",
-      rrule: "FREQ=YEARLY",
-      anchor: "license_issued",
-      reason: "Industry is child care",
-      url: stateInfo(p.state).local.url,
-    }),
+    inputs: ["industry", "state", "homeBased", "activities"],
+    when: (p) => p.industry === "childcare" || isCaliforniaFamilyChildCareHome(p),
+    items: (p) =>
+      p.state === "CA"
+        ? californiaChildCareChecklist(p)
+        : {
+            title: `Obtain child care facility license (${stateName(p.state)})`,
+            category: "license",
+            jurisdiction: "state",
+            state: p.state,
+            authority: auth(p.state).childCare,
+            description: "Facility licensing with background checks, staff ratios and inspections.",
+            rrule: "FREQ=YEARLY",
+            anchor: "license_issued",
+            reason: "Industry is child care",
+            url: stateInfo(p.state).local.url,
+          },
   },
   {
     id: "industry.transportation",

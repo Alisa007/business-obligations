@@ -1,4 +1,5 @@
 import { readdirSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { defineConfig } from "tsup";
 
 export default defineConfig([
@@ -21,6 +22,21 @@ export default defineConfig([
     dts: true,
     clean: true,
     sourcemap: true,
+    esbuildPlugins: [
+      {
+        name: "compact-local-data",
+        setup(build) {
+          build.onLoad(
+            { filter: /[\\/]data[\\/](cities|counties)[\\/][A-Z]{2}\.json$/ },
+            async ({ path }) => {
+              const data: unknown = JSON.parse(await readFile(path, "utf8"));
+              const payload = JSON.stringify(JSON.stringify(data));
+              return { contents: `export default /* @__PURE__ */ JSON.parse(${payload});`, loader: "js" };
+            },
+          );
+        },
+      },
+    ],
     target: "es2022",
   },
   {

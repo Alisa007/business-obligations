@@ -224,6 +224,8 @@ Machine-readable: [`schema/business-profile.schema.json`](packages/core/schema/b
 | `annualNetIncome`, `annualRevenue`                                                                | estimated tax; California LLC fee                                                                                                                                                                                               |
 | `sellsTaxableGoods`, `homeBased`, `usesTradeName`, `isFormed`, `hasTaxExemptStatus`, `profession` | flags                                                                                                                                                                                                                           |
 
+For California activity-specific checks, use `homeBased: true` with `activities: ["family-child-care-home"]` only for a qualifying small or large family child care home, not a center or mixed business. `commercial-property-leasing` and `commercial-subleasing` identify lessor activity in San Francisco. Use `unincorporated-la-county-worksite` when a worksite is confirmed to be unincorporated despite an incorporated city in the mailing address.
+
 ## What is covered
 
 - **Federal:** EIN, income tax return by tax treatment and fiscal year, estimated tax, payroll deposits and returns
