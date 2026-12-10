@@ -99,6 +99,8 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
 }
 
 const INPUTS = [
+  "industry",
+  "naics",
   "state",
   "employeeCount",
   "sellsTaxableGoods",
@@ -209,7 +211,9 @@ export const localRules: Rule[] = [
           (county) => normalizeCounty(county) === normalizeCounty(p.county),
         );
         // Only an affirmative city finding can remove the generic card; empty or unresearched is not enough.
-        if (matchingCounty && city?.notRequired?.includes("business_license")) return false;
+        if (matchingCounty && city?.notRequired?.includes("business_license")) {
+          return false;
+        }
       }
       return (
         !["MT", "LA", "CA"].includes(p.state) ||
@@ -300,8 +304,8 @@ export const localRules: Rule[] = [
     when: (p) =>
       !p.homeBased &&
       p.industry !== "transportation" &&
-      (p.state !== "MT" ||
-        !findCity(p.state, p.city, p.county)?.items.some((it) =>
+      ((p.state !== "MT" && p.state !== "LA") ||
+        !applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some((it) =>
           it.supersedes?.includes("local.certificate-of-occupancy"),
         )),
     items: (p) => {
