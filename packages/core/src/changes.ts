@@ -95,6 +95,11 @@ export function withContext<T>(asOf: string, changes: readonly RuleChange[], fn:
   }
 }
 
+/** Date of the current evaluation when a requirement depends on the period in force. */
+export function evaluationDate(): string | undefined {
+  return active?.asOf;
+}
+
 /** State data as of the active evaluation date (the bundled base data outside an evaluation). */
 export function resolveState(code: string, base: StateInfo): StateInfo {
   if (!active) {
