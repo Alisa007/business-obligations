@@ -639,6 +639,16 @@ export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }
   return out;
 }
 
+// These California product rules apply to the California market, even without an in-state facility.
+const californiaMarketDutyIds = new Set([
+  "ca.packaging-producer-responsibility",
+  "ca.expanded-polystyrene-foodware-sales",
+  "ca.food-packaging-pfas-cookware-disclosure",
+]);
+
+const stateDutyPresence = (p: ResolvedProfile) =>
+  p.presence.filter((x) => physical(x) || (x.state === "CA" && (x.salesUsd ?? 0) > 0));
+
 export const extraStateRules: Rule[] = [
   {
     id: "state.duties",
@@ -653,10 +663,11 @@ export const extraStateRules: Rule[] = [
       "businessPropertyValueUsd",
       "largestContractorPaymentUsd",
       "industry",
+      "foodService",
     ],
-    when: (p) => operating(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
+    when: (p) => stateDutyPresence(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
     items: (p) =>
-      operating(p).flatMap((x) =>
+      stateDutyPresence(p).flatMap((x) =>
         applicable(
           (DUTY_ITEMS[x.state] ?? []).filter((it) => {
             // A remote employee does not mean the business offers accommodations in Montana.
@@ -681,7 +692,7 @@ export const extraStateRules: Rule[] = [
             if (it.id.startsWith("mt.business-equipment-")) {
               return x.home && p.presence.length === 1;
             }
-            return true;
+            return physical(x) || californiaMarketDutyIds.has(it.id);
           }),
           {
             ...p,
@@ -702,7 +713,9 @@ export const extraStateRules: Rule[] = [
           ...extras(it, undefined),
           reason: x.home
             ? `Business operates in ${x.state}`
-            : `Business has employees or property in ${x.state}`,
+            : physical(x)
+              ? `Business has employees or property in ${x.state}`
+              : "Business reports sales into California",
         })),
       ),
   },
