@@ -160,6 +160,40 @@
         },
         "verificationLevel": "page_only",
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "alameda-ca.home-occupation",
+        "title": "Check client visits and home business zoning in Alameda County",
+        "category": "permit",
+        "authority": "Alameda County Community Development Agency Planning Department",
+        "description": "For a home business in unincorporated Alameda County, confirm the parcel’s zoning with Planning. Rules differ by zoning district and specific plan. In the Ashland and Cherryland Business District, the plan distinguishes home occupations without clients from those with clients, for which it lists a Minor Use Permit in eligible zones. Do not apply that plan outside its boundaries.",
+        "frequency": "once",
+        "url": [
+          "https://www.acgov.org/cda/planning/starting-a-business.htm",
+          "https://www.acgov.org/board/bos_calendar/documents/DocsAgendaPlan_01_05_16/7SecondReadingACBD.pdf#page=51",
+          "https://www.acgov.org/cda/planning/documents/ACBD-Specific-Plan-Final-DEIR.pdf#page=53"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"],
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -1429,30 +1463,35 @@
       },
       {
         "id": "el-dorado.local-home-occupation",
-        "title": "Check the home occupation permit (El Dorado County)",
+        "title": "Check El Dorado County’s home occupation permit matrix",
         "category": "permit",
-        "authority": "County of El Dorado",
-        "description": "The state's CalGOLD permit database lists a home occupation permit for El Dorado County. It covers the unincorporated area; inside a city, ask the city.",
-        "url": ["https://www.edcgov.us/Government/planning/documents/pcagn081006_Application.pdf"],
-        "appliesTo": ["all"],
+        "authority": "El Dorado County Planning Division",
+        "description": "In unincorporated El Dorado County, use the county home occupation matrix to check approval by parcel size, zone and activity rather than assuming every business needs the same permit. Certain activities that exceed the usual standards require an administrative or use permit. A county business license is a separate step.",
         "frequency": "once",
+        "url": [
+          "https://www.eldoradocounty.ca.gov/files/assets/county/v/2/documents/land-use/planning-amp-zoning/zoning-ordinance/title-130-master-complete-adopted-08-14-18-amd-3.28.24.pdf#page=318"
+        ],
+        "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "not_stated"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
         "appliesWhen": [
           {
             "field": "homeBased",
             "op": "==",
             "value": true,
-            "description": "Works from home"
+            "description": "Operates a business from home"
           }
         ],
-        "obligationType": "home_occupation",
-        "verificationLevel": "listing"
+        "supersedes": ["local.home-occupation"],
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       },
       {
         "id": "el-dorado.local-food-health",
@@ -4309,6 +4348,40 @@
         "checkedOn": "2026-12-04",
         "obligationType": "grading_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "monterey-ca.home-occupation",
+        "title": "Check coastal or inland home occupation rules in Monterey County",
+        "category": "permit",
+        "authority": "Monterey County Housing and Community Development",
+        "description": "For an unincorporated Monterey County address, check whether the parcel is in the coastal or inland zoning area. The coastal code and inland code have separate home occupation standards and different administrative permit routes for modifications. Review the applicable standards before using a home or accessory structure for a business.",
+        "frequency": "once",
+        "url": [
+          "https://www2.co.monterey.ca.us/planning/docs/ordinances/Title20/20.64.090%20HOME%20OCCs.htm",
+          "https://www2.co.monterey.ca.us/planning/docs/resolutions/pc_2013/RESpc_13-019_REF120083_050813.pdf#page=6",
+          "https://www.countyofmonterey.gov/government/departments-a-h/housing-community-development/development-services/building-services/building-planning-services-faqs"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"],
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -4914,6 +4987,39 @@
         "checkedOn": "2026-12-04",
         "obligationType": "business_license",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "orange-ca.home-occupation",
+        "title": "Verify Orange County home occupation zoning and client limits",
+        "category": "permit",
+        "authority": "OC Development Services",
+        "description": "At an unincorporated Orange County address, use OC Public Works’ home occupation verification form to check the residential zoning standards. The form limits simultaneous client or customer visits, and activity-specific health approvals remain separate. Do not use an incorporated city’s business permit as the county verification.",
+        "frequency": "once",
+        "url": [
+          "https://pwds.oc.gov/sites/ocpwocds/files/2024-08/Home%20Occupation%20Verification%20Form%208-28-24.pdf",
+          "https://pwds.oc.gov/service-areas/oc-development-services/planning-development/applications-and-forms"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"],
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -5564,6 +5670,39 @@
         "naics": ["44", "45"],
         "obligationType": "weights_measures",
         "verificationLevel": "listing"
+      },
+      {
+        "id": "sacramento-ca.home-occupation",
+        "title": "Check Sacramento County zoning before operating from home",
+        "category": "permit",
+        "authority": "Sacramento County Planning and Environmental Review",
+        "description": "For an unincorporated Sacramento County address, review the county Home Occupation Standards. Ordinary, part-time and specially regulated activities have different limits; some uses need zoning approval. Check with Planning before applying for the business license if it is unclear whether your activity meets the standards.",
+        "frequency": "once",
+        "url": [
+          "https://landuse.saccounty.gov/szc/ch3/",
+          "https://finance.saccounty.gov/us/en/tax/business-licensing/faqs.html"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"],
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -5762,30 +5901,36 @@
       },
       {
         "id": "san-bernardino.local-home-occupation",
-        "title": "Check the home occupation rules (San Bernardino County)",
+        "title": "Check San Bernardino County home occupation class and permit",
         "category": "permit",
-        "authority": "County of San Bernardino",
-        "description": "The website of San Bernardino County has a page about home occupation. Confirm whether it applies to your work or premises, and any fee, with the county.",
-        "url": ["https://main.sbcounty.gov/faqs/are-home-based-businesses-eligible/"],
-        "appliesTo": ["all"],
+        "authority": "San Bernardino County Land Use Services",
+        "description": "In unincorporated San Bernardino County residential zones, a qualifying Class I home occupation does not need a permit. Class II requires a Special Use Permit renewable every 24 months, and Class III has the same permit cycle but is limited to eligible Desert Region parcels. Confirm the class and region before assuming a permit is needed or exempt.",
         "frequency": "once",
+        "url": [
+          "https://lus.sbcounty.gov/code-enforcement-home/home-occupation-permits/",
+          "https://lus.sbcounty.gov/wp-content/uploads/sites/48/2023/09/HomeOccupation.pdf"
+        ],
+        "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "not_stated"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
         "appliesWhen": [
           {
             "field": "homeBased",
             "op": "==",
             "value": true,
-            "description": "Works from home"
+            "description": "Operates a business from home"
           }
         ],
-        "obligationType": "home_occupation",
-        "verificationLevel": "page_only"
+        "supersedes": ["local.home-occupation"],
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       },
       {
         "id": "san-bernardino.local-food-health",
@@ -6081,6 +6226,39 @@
         "obligationType": "business_license",
         "verificationLevel": "page_only",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "san-diego-ca.home-occupation",
+        "title": "Check San Diego County’s home occupation standards",
+        "category": "permit",
+        "authority": "San Diego County Planning and Development Services",
+        "description": "At an unincorporated San Diego County address, check the county home occupation standards before operating. The county allows no more than one nonresident employee under these standards. On-premises sales of goods are restricted; internet sales are not treated as on-premises sales, and covered cottage-food sales require a valid health permit.",
+        "frequency": "once",
+        "url": [
+          "https://www.sandiegocounty.gov/content/dam/sdc/pds/zoning/formfields/PDS-PLN-304.pdf",
+          "https://www.sandiegocounty.gov/content/sdc/pds/ce5/home/investigate.html"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"],
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-10-16",
@@ -7133,6 +7311,40 @@
         "obligationType": "air_permit",
         "verificationLevel": "listing",
         "issuerLevel": "district"
+      },
+      {
+        "id": "shasta-ca.home-occupation",
+        "title": "Check the Shasta County home occupation permit route",
+        "category": "permit",
+        "authority": "Shasta County Planning Division",
+        "description": "At an unincorporated Shasta County address, check the zoning permit route for home occupations without customer vehicle trips. A business that generates customer vehicle trips uses the administrative permit route instead. This is zoning review, not a general county business license.",
+        "frequency": "once",
+        "url": [
+          "https://www.shastacounty.gov/media/26051",
+          "https://www.shastacounty.gov/media/61651#page=9",
+          "https://www.shastacounty.gov/media/69286"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"],
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-12-04",
@@ -8622,6 +8834,37 @@
         "checkedOn": "2026-12-04",
         "obligationType": "zoning",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "ventura-ca.home-occupation",
+        "title": "Get Ventura County zoning clearance for a home occupation",
+        "category": "permit",
+        "authority": "Ventura County Resource Management Agency Planning Division",
+        "description": "For a home occupation at an unincorporated Ventura County address, complete the county Home Occupation Zoning Clearance packet and the business license form. The county distinguishes coastal and non-coastal zoning rules. The clearance is a planning step and is not the business license.",
+        "frequency": "once",
+        "url": [
+          "https://rma.venturacounty.gov/divisions/planning/home-occupation-business/",
+          "https://rmadocs.venturacounty.gov/planning/forms/planning-home-occupation-zoning-clearance-application-packet.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"]
       }
     ],
     "checkedOn": "2026-10-16",
@@ -8762,6 +9005,37 @@
         "obligationType": "weights_measures",
         "naics": ["44", "45"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "yolo-ca.home-occupation",
+        "title": "Include the home occupation supplement with a Yolo County business license filing",
+        "category": "permit",
+        "authority": "Yolo County Planning Division",
+        "description": "For a home-based business in unincorporated Yolo County, submit the Home Occupation supplemental application with the county business license paperwork and confirm the parcel’s zoning compliance. This is a separate part of the county application, not a city permit.",
+        "frequency": "once",
+        "url": [
+          "https://www.yolocounty.gov/government/general-government-departments/community-services/planning-division/business-license",
+          "https://www.yolocounty.gov/home/showpublisheddocument/70546/637653972796270000"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": true,
+            "description": "Operates a business from home"
+          }
+        ],
+        "supersedes": ["local.home-occupation"]
       }
     ],
     "checkedOn": "2026-12-04",
