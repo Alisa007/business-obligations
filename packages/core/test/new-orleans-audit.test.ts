@@ -30,7 +30,7 @@ describe("New Orleans local approvals and tax returns", () => {
   it("points to the city's certificate of occupancy and distinguishes inspection from a new certificate", () => {
     const title = "Verify New Orleans commercial occupancy before opening";
     const result = find(orleans, title);
-    expect(result?.url?.[0]).toBe("https://nola.gov/certificate-of-occupancy-no-work/");
+    expect(result?.url[0]).toBe("https://nola.gov/certificate-of-occupancy-no-work/");
     expect(result?.description).toContain("when the use or occupant changes");
     expect(find({ ...orleans, homeBased: true }, title)).toBeUndefined();
     expect(items().some((i) => i.ruleId === "local.certificate-of-occupancy" && !i.preemptedBy)).toBe(false);
