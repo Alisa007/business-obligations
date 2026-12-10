@@ -426,7 +426,9 @@ describe("county data files", () => {
       (i) => i.jurisdiction === "county" && /business personal property/i.test(i.title),
     );
     expect(item?.url?.every((url) => url.startsWith("https://"))).toBe(true);
-    expect(item?.nextDue).toBe("2027-04-01");
+    expect(item?.kind).toBe("prompt");
+    expect(item?.nextDue).toBeUndefined();
+    expect(item?.description).toContain("if the assessor requests it");
   });
 });
 
