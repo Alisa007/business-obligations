@@ -112,6 +112,28 @@
       "summary": "Kansas Secretary of State announced reduced fees for biennial information reports; the new amounts are not yet reflected in the bundled data.",
       "scope": { "state": "KS", "rules": ["state.annual-report"] },
       "source": "https://sos.ks.gov/media/press-releases/2026/05-26-26-secretary-of-state-reduces-fees-for-kansans.html"
+    },
+    {
+      "id": "mt-ui-wage-base-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "Montana unemployment insurance taxable wages rise to $49,600 per employee for 2027, from $47,300 in 2026.",
+      "scope": {
+        "state": "MT",
+        "rules": ["state.employer:MT#2"]
+      },
+      "source": "https://uid.dli.mt.gov/employers/",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 49600
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        }
+      ]
     }
   ]
 }

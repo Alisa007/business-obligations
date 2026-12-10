@@ -7,12 +7,17 @@ import descriptions from "./strings/descriptions.json";
 import industries from "./strings/industries.json";
 import localDescriptions from "./strings/local-descriptions.json";
 import local from "./strings/local.json";
+import montanaAudit from "./strings/montana-audit.json";
+import montanaAudit19 from "./strings/montana-audit-19.json";
+import laMtAudit20 from "./strings/la-mt-audit-20.json";
+import laAudit21 from "./strings/la-audit-21.json";
 import notes from "./strings/notes.json";
 import places from "./strings/places.json";
 import reasons from "./strings/reasons.json";
 import rulesExtra from "./strings/rules-extra.json";
 import stateTaxes from "./strings/state-taxes.json";
 import terms from "./strings/terms.json";
+import californiaRentalReporting from "./strings/california-rental-reporting-audit.json";
 import titles from "./strings/titles.json";
 import { rulePatterns } from "./patterns-rules";
 import { authorityPatterns } from "./patterns-authority";
@@ -47,8 +52,13 @@ export const es: Catalog = {
     ...industries,
     ...authority,
     ...localDescriptions,
+    ...californiaRentalReporting,
     ...terms,
     ...rulesExtra,
+    ...montanaAudit,
+    ...montanaAudit19,
+    ...laMtAudit20,
+    ...laAudit21,
     ...californiaAudit,
   },
   patterns: [
