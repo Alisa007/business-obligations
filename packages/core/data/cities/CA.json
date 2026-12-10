@@ -2535,10 +2535,12 @@
         "title": "Register for and renew Oakland Business Tax Certificate",
         "category": "license",
         "authority": "City of Oakland Finance Department, Business Tax Office",
-        "description": "Anyone conducting business in Oakland registers and pays the annual business tax (rates vary by business class on gross receipts); certificates expire December 31.",
+        "description": "Register your business and pay the initial registration fee and applicable special fees within 30 days of starting business or rental activity in Oakland. The annual business tax renewal is generally due by March 1. The certificate expires December 31. Rates vary by business class; check applicable rental or other exemptions with the city.",
         "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1",
         "deadlineNote": "certificate expires December 31",
-        "url": ["https://www.oaklandca.gov/services/apply-for-a-business-tax-certificate"],
+        "url": [
+          "https://www.oaklandca.gov/Business/Business-Taxes-Licenses-Permits/Apply-or-Renew-for-a-Business-License-or-Certificate"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -2549,7 +2551,8 @@
           "rate": 35,
           "note": "Add 10% when 31 to 60 days late and an additional 25% at 61 days or more, plus 1% simple interest a month and a $50 late filing fee."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "oakland.building-permit",
@@ -2743,6 +2746,29 @@
           "motel",
           "bed-and-breakfast"
         ]
+      },
+      {
+        "id": "oakland.residential-rent-registration",
+        "title": "Check Oakland’s annual residential rent registry",
+        "authority": "City of Oakland Rent Adjustment Program",
+        "category": "registration",
+        "description": "Residential units subject to the Rent Adjustment Program fee generally must be registered. Owners update or confirm covered tenancy information each year, ordinarily by March 1; check this year’s city notice for calendar adjustments. Claim a qualifying exemption through the registry when applicable. This is separate from renewing the Business Tax Certificate or paying the program fee.",
+        "url": [
+          "https://www.oaklandca.gov/Community/Housing-Programs-Support/Rent-Adjustment-Program-RAP/For-Property-Owners/Rental-Unit-Registration",
+          "https://www.oaklandca.gov/Community/Housing-Programs-Support/For-Landlords/Do-I-Need-To-Register-My-Unit"
+        ],
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only",
+        "naics": ["531110"],
+        "activities": ["residential-rental", "residential-property-leasing", "residential-rental-property"]
       }
     ],
     "sourceUrl": ["https://www.oaklandca.gov/services/apply-for-a-business-tax-certificate"],
@@ -3417,20 +3443,28 @@
         "title": "Pay Sacramento business operations tax",
         "category": "license",
         "authority": "City of Sacramento Department of Finance, Revenue Division",
-        "description": "Businesses operating in the city of Sacramento must hold a business operations tax certificate and renew it annually; apply or renew online.",
+        "description": "Apply for the City of Sacramento Business Operations Tax certificate. Most businesses pay annually, on the first day of the quarter after the existing certificate expires. The city mails notices in February, May, August or November for the different renewal groups; those mailings do not make every business pay quarterly. Check the date on your own certificate and any special schedule, such as tax payable when a contractor’s city permit is issued.",
         "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.cityofsacramento.gov/finance/revenue/business-operations-tax"],
+        "anchor": "assigned",
+        "url": [
+          "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax",
+          "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax/renew-your-BOT",
+          "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4852",
+          "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4860"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
           "note": "A flat annual tax for small businesses plus a per-dollar charge above a gross-receipts threshold, with higher flat rates for some professions."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "basis": "flat",
+          "amount": 15,
+          "note": "On unpaid annual tax, $15 after 30 days; another $100 after 30 additional days."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09",
+        "deadline": "Typically the first day of the quarter following certificate expiration"
       },
       {
         "id": "sacramento.building-permit",
@@ -3564,20 +3598,28 @@
         "title": "Obtain and renew San Diego Business Tax Certificate",
         "category": "license",
         "authority": "City of San Diego Office of the City Treasurer",
-        "description": "Every business operating in the City of San Diego, including home-based and self-employed businesses, needs a Business Tax Certificate for each business location; the annual tax depends on headcount.",
+        "description": "Obtain a City of San Diego Business Tax Certificate for each business location. Tax for a new business is due when business begins; apply and pay promptly to avoid the 15-day late threshold. Annual renewal tax is generally due the first day of the month after certificate expiration. Use the actual expiration and confirm your payment window; a missing city reminder does not extend it.",
         "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.sandiego.gov/treasurer/taxesfees/btax"],
+        "anchor": "assigned",
+        "url": [
+          "https://www.sandiego.gov/treasurer/taxesfees/btax/btaxhow",
+          "https://docs.sandiego.gov/municode/municodechapter03/ch03art01division01.pdf",
+          "https://www.sandiego.gov/treasurer/taxesfees/btax/btaxfees"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
           "note": "The city's page does not publish fee amounts: separate Business Tax Rates and Fees pages are linked."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "basis": "percent",
+          "rate": 10,
+          "min": 25,
+          "note": "Late charge is $25 or 10% of tax due, whichever is greater. Check the 15-day late threshold and the additional monthly penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09",
+        "deadline": "Generally the first day of the month after certificate expiration"
       },
       {
         "id": "san-diego.building-permit",
@@ -4033,12 +4075,14 @@
         "title": "Register for and renew San José Business Tax Certificate",
         "category": "license",
         "authority": "City of San José Finance Department, Business Tax Registration",
-        "description": "Businesses operating in San José register within 90 days of starting and renew the business tax annually, due the 15th of the month the business started.",
+        "description": "Register for the San José Business Tax Certificate within 90 days of starting. The first business tax is legally due when business begins; full payment within 90 days of that due date generally waives the first-payment penalty and interest. Most annual renewals are due the 15th of the calendar month in which the business first operated, but some accounts have an assigned quarter-based schedule. Confirm the date on your account.",
         "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "deadline": "15th of the month the business started",
+        "anchor": "assigned",
+        "deadline": "Generally the 15th of the original business-start month; some accounts have an assigned schedule",
         "url": [
-          "https://www.sanjoseca.gov/your-government/departments-offices/finance/business-tax-registration"
+          "https://www.sanjoseca.gov/your-government/departments-offices/finance/business-tax-registration/register-for-a-business-tax-certificate",
+          "https://www.sanjoseca.gov/your-government/departments-offices/finance/business-tax-registration",
+          "https://library.municode.com/ca/san_jose/codes/code_of_ordinances?nodeId=TIT4REFI_CH4.76BUTAGE"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -4050,7 +4094,8 @@
           "rate": 50,
           "note": "25% when unpaid by the due date and another 25% if unpaid a calendar month later, plus 1.5% monthly interest."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "san-jose.building-permit",
@@ -4353,12 +4398,13 @@
         "title": "Renew Santa Clara business tax certificate",
         "category": "license",
         "authority": "City of Santa Clara Finance Department, Business Tax Unit",
-        "description": "Businesses have 30 days after the renewal date to pay the business license tax; a certificate is treated as revoked if the tax is unpaid 90 days after it becomes due.",
+        "description": "Renew the Santa Clara Business License Tax at certificate expiration. The city gives a 30-day grace period after expiration to pay without a late penalty; the grace period is not the legal due date. Check the expiration listed on your account and the city’s rules for new or delinquent businesses.",
         "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "deadline": "30 days after the renewal date",
+        "anchor": "assigned",
+        "deadline": "At certificate expiration; 30-day penalty-free grace period",
         "url": [
-          "https://santaclaraca.gov/our-city/departments-a-f/finance/business-tax-license/business-tax-faq"
+          "https://www.santaclaraca.gov/our-city/departments-a-f/finance/business-tax-license/business-tax-faq",
+          "https://ecode360.com/47546987"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -4366,10 +4412,12 @@
           "note": "A per-employee tax ($46.22 per employee for July 1, 2025 and $47.37 from July 1, 2026), $15.78 per rental unit, with an annual cap per business."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "No renewal penalty amount was found; a new business that fails to apply within 30 days faces a 100% penalty."
+          "basis": "percent",
+          "rate": 25,
+          "note": "The 25% annual tax penalty applies if unpaid within 30 days after expiration. A new business also faces 25% if it does not apply and pay within 30 days of starting. If annual renewal remains unpaid after 90 days from the due date, the certificate is considered revoked."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "santa-clara.building-permit",
