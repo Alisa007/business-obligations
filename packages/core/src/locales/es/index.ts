@@ -1,24 +1,41 @@
 import type { Catalog } from "../../i18n";
 import { labels } from "./labels";
+import californiaEmployerAndRenewalAudit from "./strings/california-employer-and-renewal-audit.json";
+import californiaWorksiteAndPayroll from "./strings/california-worksite-and-payroll-audit.json";
+import californiaLocalLicense from "./strings/california-local-license-audit.json";
 import deadlines from "./strings/deadlines.json";
 import authority from "./strings/authority.json";
+import californiaAudit from "./strings/california-audit.json";
 import descriptions from "./strings/descriptions.json";
+import californiaRenewalsAndEmployer from "./strings/california-renewals-and-employer-audit.json";
 import industries from "./strings/industries.json";
 import localDescriptions from "./strings/local-descriptions.json";
 import local from "./strings/local.json";
+import montanaAudit from "./strings/montana-audit.json";
+import montanaAudit19 from "./strings/montana-audit-19.json";
+import laMtAudit20 from "./strings/la-mt-audit-20.json";
+import laAudit21 from "./strings/la-audit-21.json";
+import californiaEmployerAudit from "./strings/california-employer-audit.json";
 import notes from "./strings/notes.json";
+import californiaRegionalRetail from "./strings/california-regional-retail-audit.json";
 import places from "./strings/places.json";
+import californiaLodgingEmployment from "./strings/california-lodging-and-employment-audit.json";
+import californiaLocalAudit from "./strings/california-local-audit.json";
 import reasons from "./strings/reasons.json";
 import rulesExtra from "./strings/rules-extra.json";
 import stateTaxes from "./strings/state-taxes.json";
+import californiaPermitAudit from "./strings/california-permit-audit.json";
 import terms from "./strings/terms.json";
+import californiaRentalReporting from "./strings/california-rental-reporting-audit.json";
 import titles from "./strings/titles.json";
+import californiaRentalsAndSalesTax from "./strings/california-rental-and-sales-tax-audit.json";
 import { rulePatterns } from "./patterns-rules";
 import { authorityPatterns } from "./patterns-authority";
 import { patterns } from "./patterns";
 import { localPatterns } from "./patterns-local";
 import { statePatterns } from "./patterns-state";
 import { stateNames } from "./states";
+import californiaFoodService from "./strings/california-food-service-audit.json";
 
 // The engine's DISCLAIMER, spelled out so that this module does not import the engine.
 const ENGLISH_DISCLAIMER =
@@ -33,21 +50,38 @@ export const es: Catalog = {
   locale: "es",
   strings: {
     [ENGLISH_DISCLAIMER]: labels.disclaimer!,
+    ...californiaLocalLicense,
     ...stateNames,
+    ...californiaEmployerAndRenewalAudit,
+    ...californiaWorksiteAndPayroll,
     ...places,
+    ...californiaLocalAudit,
     ...stateTaxes,
+    ...californiaEmployerAudit,
     sole_prop: "empresa individual",
     ...notes,
+    ...californiaRegionalRetail,
     ...deadlines,
+    ...californiaPermitAudit,
     ...titles,
+    ...californiaRenewalsAndEmployer,
     ...reasons,
     ...descriptions,
     ...local,
     ...industries,
     ...authority,
+    ...californiaFoodService,
     ...localDescriptions,
+    ...californiaRentalReporting,
+    ...californiaLodgingEmployment,
+    ...californiaRentalsAndSalesTax,
     ...terms,
     ...rulesExtra,
+    ...montanaAudit,
+    ...montanaAudit19,
+    ...laMtAudit20,
+    ...laAudit21,
+    ...californiaAudit,
   },
   patterns: [
     ...localPatterns,

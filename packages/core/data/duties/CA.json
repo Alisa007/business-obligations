@@ -1,51 +1,73 @@
 [
   {
     "id": "ca.unclaimed-property-report",
-    "title": "File the annual unclaimed property holder report (California)",
+    "title": "Check whether you must report unclaimed property to California",
     "category": "filing",
-    "authority": "California unclaimed property program",
-    "description": "Businesses holding property that has gone unclaimed — uncashed payroll or vendor checks, customer credits and refunds, unused gift cards, deposits — must report and turn it over to the state each year, after sending the owner a due diligence notice before the deadline. The annual report and payment are due October 31 for general property. California splits the filing: a preliminary report is due October 31 and the final remittance between June 1 and June 15. Which state's law applies depends on the owner's last known address, or the business's state of incorporation when there is none, so a business can owe reports to several states.",
-    "rrule": "FREQ=YEARLY;BYMONTH=10;BYMONTHDAY=31",
-    "url": ["https://www.sco.ca.gov/upd_rptg.html"],
+    "authority": "California State Controller",
+    "description": "If you hold property reportable to California, send any required owner notices and file two separate reports. Most holders file a Notice Report before November 1, without payment, then a Remit Report with property or payment from June 1 to 15. Life insurers use the separate May and December schedule. The applicable state may depend on the owner’s address or where the holder is incorporated.",
+    "url": ["https://sco.ca.gov/upd_rptg.html", "https://sco.ca.gov/upd_how_to_report.html"],
     "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
+    "checkedOn": "2026-12-09",
     "feeDetail": {
       "basis": "none",
       "amount": 0,
-      "note": "There is no fee to file or register."
-    },
-    "penalty": {
-      "basis": "percent",
-      "note": "Interest of 12% a year from the original due date unless the failure was for reasonable cause (Code Civ. Proc. 1577).",
-      "rate": 12
-    }
-  },
-  {
-    "id": "ca.freelance-written-contract",
-    "title": "Put freelance work of $250 or more in a written contract (California)",
-    "category": "recordkeeping",
-    "authority": "California Labor Commissioner",
-    "description": "Under the Freelance Worker Protection Act (SB 988, from January 1, 2025), hiring a single-person freelancer for $250 or more, counting contracts in the previous 120 days, requires a written contract itemizing the services, their value and the rate and method of pay, with the parties' names and mailing addresses and the payment date. Give the freelancer a signed copy and keep it four years; pay by the contract date or within 30 days of completing the work. Retaliation is prohibited. Damages are in Business and Professions Code section 18100 and following.",
-    "frequency": "per_event",
-    "url": ["https://www.dir.ca.gov/dlse/"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "appliesWhen": [
-      {
-        "field": "largestContractorPaymentUsd",
-        "op": ">=",
-        "value": 250,
-        "description": "Paid a freelancer $250 or more"
-      }
-    ],
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee; this is a contracting requirement."
+      "note": "There is no separate filing fee for this requirement."
     },
     "penalty": {
       "basis": "unknown"
-    }
+    },
+    "frequency": "ongoing",
+    "appliesWhen": [
+      {
+        "field": "californiaUnclaimedPropertySchedule",
+        "op": "!=",
+        "value": "none",
+        "description": "Unclaimed-property reporting schedule has not been confirmed"
+      },
+      {
+        "field": "californiaUnclaimedPropertySchedule",
+        "op": "!=",
+        "value": "general",
+        "description": "Unclaimed-property reporting schedule has not been confirmed"
+      },
+      {
+        "field": "californiaUnclaimedPropertySchedule",
+        "op": "!=",
+        "value": "life_insurance",
+        "description": "Unclaimed-property reporting schedule has not been confirmed"
+      }
+    ],
+    "verificationLevel": "page_only"
+  },
+  {
+    "id": "ca.freelance-written-contract",
+    "title": "Put qualifying freelance work in a written contract (California)",
+    "category": "recordkeeping",
+    "authority": "California Labor Commissioner",
+    "description": "For covered California hiring parties, give a qualifying one-person professional-services freelancer a signed written contract if the agreed compensation reaches $250 under the contract alone or together with contracts between the same parties in the immediately preceding 120 days. Payment is due on the contract date or, if none is specified, within 30 days after completion. Keep the contract for at least four years.",
+    "url": [
+      "https://sjud.senate.ca.gov/system/files/2025-01/2023-24-sjud-legislative-summaries-final-pdf.pdf#page=129",
+      "https://slper.senate.ca.gov/sites/slper.senate.ca.gov/files/All%20Analyses%20%284.10.2024%29.pdf#page=5"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "per_event",
+    "appliesWhen": [
+      {
+        "field": "californiaFreelanceContractTotalUsd",
+        "op": ">=",
+        "value": 250,
+        "description": "Qualifying same-party contract total is at least $250"
+      }
+    ]
   },
   {
     "id": "ca.contractor-classification-abc-test",
@@ -76,21 +98,771 @@
   },
   {
     "id": "ca.data-breach-notification",
-    "title": "Notify residents and regulators of a data breach within 30 days (California)",
+    "title": "Notify affected California residents of a covered data breach",
     "category": "filing",
     "authority": "California Attorney General",
-    "description": "If personal information of residents of the state is acquired without authorization, notify affected residents within 30 days of discovering the breach and the Attorney General if more than 500 residents are affected (Cal. Civ. Code 1798.82 as amended effective January 1, 2026). This is an event-driven duty, so it has no calendar date. Sources in the PR describe the state's rule in different words; check the statute for the exact trigger and content of the notice.",
-    "frequency": "per_event",
-    "url": ["https://oag.ca.gov/privacy/databreach/reporting"],
+    "description": "If California breach notification law applies, notify affected residents within 30 calendar days of discovery or notice of the breach, subject to statutory delays. When a single breach requires notice to more than 500 California residents, submit an electronic sample without personal identifiers to the Attorney General within 15 calendar days after notifying consumers.",
+    "url": [
+      "https://www.oag.ca.gov/privacy/databreach/report-a-breach",
+      "https://dre.ca.gov/files/pdf/relaw/excerpts.pdf#page=109"
+    ],
     "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
+    "checkedOn": "2026-12-09",
     "feeDetail": {
       "basis": "none",
       "amount": 0,
-      "note": "There is no fee to file or register."
+      "note": "There is no separate filing fee for this requirement."
     },
     "penalty": {
       "basis": "unknown"
-    }
+    },
+    "frequency": "per_event",
+    "appliesWhen": [
+      {
+        "field": "hasCaliforniaNotifiableDataBreach",
+        "op": "==",
+        "value": true,
+        "description": "This incident requires California consumer notification"
+      }
+    ],
+    "deadline": "Residents: generally 30 calendar days; Attorney General if required: 15 calendar days after consumer notice"
+  },
+  {
+    "id": "ca.packaging-producer-responsibility",
+    "title": "Check California packaging producer registration and plan participation",
+    "authority": "CalRecycle",
+    "description": "Under SB 54, determine whether you are the statutory producer of covered single-use packaging or plastic food service ware sold or distributed in California. Responsibility can fall on a manufacturer, brand owner or importer, depending on the supply chain. A covered producer must register and apply to participate through Circular Action Alliance or seek an approved independent path or a small-producer exemption, as applicable. Check the current filing deadline with CalRecycle; it depends on when you became a producer and your compliance route. An out-of-state address does not by itself remove coverage.",
+    "url": [
+      "https://calrecycle.ca.gov/packaging/packaging-epr/producerguidance/",
+      "https://www2.calrecycle.ca.gov/Packaging-EPR/",
+      "https://www2.calrecycle.ca.gov/Docs/Web/138757"
+    ],
+    "category": "registration",
+    "appliesTo": ["all"],
+    "frequency": "ongoing",
+    "verificationLevel": "page_only",
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["32221", "32611", "32619", "42413", "311"],
+    "activities": [
+      "packaging-producer",
+      "packaged-goods-brand-owner",
+      "private-label-brand",
+      "imports-packaged-goods",
+      "foodware-producer"
+    ]
+  },
+  {
+    "id": "ca.expanded-polystyrene-foodware-sales",
+    "title": "Check California’s expanded polystyrene foodware sales restriction",
+    "authority": "CalRecycle",
+    "description": "California restricts statutory producers’ sale, offer for sale, distribution and import of expanded polystyrene food service ware, such as foam cups or takeout containers. The required 25% recycling rate for January 2025 has not been met according to CalRecycle. Verify whether you are a statutory producer; mere use as a restaurant is not sufficient. This foodware restriction is not a ban on foam packing peanuts or insulation.",
+    "url": ["https://calrecycle.ca.gov/packaging/packaging-epr/eps/"],
+    "category": "recordkeeping",
+    "appliesTo": ["all"],
+    "frequency": "ongoing",
+    "verificationLevel": "page_only",
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["326140"],
+    "activities": [
+      "eps-foodware-producer",
+      "expanded-polystyrene-foodware",
+      "foam-foodware",
+      "foodware-producer"
+    ]
+  },
+  {
+    "id": "ca.state-facility-food-service-packaging",
+    "title": "Check approved food service packaging for California state contracts and sites",
+    "authority": "CalRecycle",
+    "description": "California SB 1335 covers food service businesses operating in state-owned facilities, concessionaires on state property and businesses contracted to provide food service to state agencies. For covered packaged prepared food and drinks, use eligible items from CalRecycle’s current approved list or verify a specific exemption, such as qualifying durable items cleaned and reused by the facility. The list does not apply to an ordinary private restaurant just because it is located in California.",
+    "url": [
+      "https://calrecycle.ca.gov/packaging/statefoodservice/",
+      "https://www2.calrecycle.ca.gov/ListofApprovedFoodServicePackaging/"
+    ],
+    "category": "recordkeeping",
+    "appliesTo": ["all"],
+    "frequency": "ongoing",
+    "verificationLevel": "page_only",
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "activities": [
+      "state-agency-food-service-contract",
+      "state-property-food-concession",
+      "state-facility-food-service"
+    ]
+  },
+  {
+    "id": "ca.food-packaging-pfas-cookware-disclosure",
+    "title": "Check California’s plant-fiber food packaging and cookware chemical rules",
+    "authority": "California Department of Toxic Substances Control and Attorney General",
+    "description": "AB 1200 restricts sale or distribution in California of covered nondurable plant-fiber food packaging with regulated PFAS. For cookware sold in California, manufacturers must disclose designated chemicals intentionally added to food-contact surfaces or handles online and on applicable product labels; check the statutory exceptions. The plant-fiber packaging restriction and cookware disclosure have different triggers. Check a product’s role and materials rather than assuming all packaging or cookware is prohibited.",
+    "url": [
+      "https://dtsc.ca.gov/scp/safer-food-packaging-cookware-act-of-2021/",
+      "https://oag.ca.gov/system/files/attachments/press-docs/AB1200%20Enforcement%20Advisory%20%281%29.pdf"
+    ],
+    "category": "recordkeeping",
+    "appliesTo": ["all"],
+    "frequency": "ongoing",
+    "verificationLevel": "page_only",
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["32221", "332215"],
+    "activities": ["plant-fiber-food-packaging", "food-packaging-distributor", "cookware-manufacturer"]
+  },
+  {
+    "id": "ca.processed-food-registration",
+    "title": "Check California Processed Food Registration for processing or warehousing",
+    "authority": "California Department of Public Health Food and Drug Branch",
+    "description": "A California facility that manufactures, packs, labels or warehouses covered processed food generally needs a Processed Food Registration (PFR). Renew before the one-year registration expires; use the expiration shown on the registration. Direct-to-consumer retail facilities with a valid local food permit, raw agricultural products and operations covered by certain other licenses may be exempt. Brokers or importers alone do not need a PFR without covered handling or storage. Use the application for your facility’s county.",
+    "url": [
+      "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/ProcessedFoodRegistration.aspx",
+      "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/PFRFAQs.aspx",
+      "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/CertificatesandLicenses.aspx"
+    ],
+    "category": "registration",
+    "appliesTo": ["all"],
+    "frequency": "ongoing",
+    "verificationLevel": "page_only",
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["311", "493120", "493130"],
+    "activities": [
+      "processed-food-manufacturing",
+      "wholesale-food-processing",
+      "processed-food-warehousing",
+      "repackaged-food"
+    ]
+  },
+  {
+    "id": "ca.retail-precheckout-bag-materials",
+    "title": "Check California retail pre-checkout bag materials",
+    "authority": "CalRecycle and local enforcement agencies",
+    "description": "Since January 1, 2025, covered grocery stores and certain retail stores with pharmacies, convenience stores and liquor stores may provide only recycled paper or qualifying compostable pre-checkout bags, such as bags for loose produce or for preventing contamination. Verify the statute’s compostability and labeling criteria; qualifying compostable bags must have a mouth at least 15 inches wide. These are separate from the checkout carryout bags provided at the point of sale under SB 1053.",
+    "url": [
+      "https://calrecycle.ca.gov/plastics/bagrequirements/",
+      "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB1046"
+    ],
+    "category": "recordkeeping",
+    "appliesTo": ["all"],
+    "frequency": "ongoing",
+    "verificationLevel": "page_only",
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["445110", "445120", "445131", "445132", "445310", "445320", "456110", "455211"],
+    "activities": ["grocery-store", "supermarket", "convenience-store", "liquor-store", "retail-pharmacy"]
+  },
+  {
+    "id": "ca.chain-menu-major-allergens",
+    "title": "Check California menu allergen disclosures for covered chains",
+    "authority": "California Department of Public Health and local retail food enforcement agency",
+    "description": "From July 1, 2026, California SB 68 requires written notice of major food allergens, including sesame, known or reasonably expected as ingredients in menu items at facilities covered by federal chain menu-labeling rules. The federal threshold generally is 20 or more locations under the same name offering substantially the same menu items, regardless of franchise ownership. If you use a digital notice, offer an accessible written alternative such as a chart or allergen menu. Do not infer chain coverage from local employee count.",
+    "url": [
+      "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/SB68MajorFoodAllergens.aspx",
+      "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/RetailMenuLabelingNutritionalInformationRequirements.aspx"
+    ],
+    "category": "recordkeeping",
+    "appliesTo": ["all"],
+    "frequency": "ongoing",
+    "verificationLevel": "page_only",
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhenAny": [
+      {
+        "field": "foodService",
+        "op": "==",
+        "value": true,
+        "description": "Prepares or serves food"
+      },
+      {
+        "field": "industry",
+        "op": "==",
+        "value": "restaurant",
+        "description": "Operates a restaurant"
+      },
+      {
+        "field": "naics",
+        "op": "in",
+        "value": [
+          "722",
+          "7223",
+          "7224",
+          "7225",
+          "72231",
+          "72232",
+          "72233",
+          "72241",
+          "72251",
+          "722310",
+          "722320",
+          "722330",
+          "722410",
+          "722511",
+          "722513",
+          "722514",
+          "722515",
+          "445110",
+          "445120",
+          "445131",
+          "445132",
+          "445291",
+          "311811"
+        ],
+        "description": "Operates in a relevant food service or retail category"
+      },
+      {
+        "field": "activities",
+        "op": "in",
+        "value": [
+          "restaurant",
+          "prepared-food",
+          "food-service",
+          "food-truck",
+          "catering",
+          "cafe",
+          "retail-food",
+          "bakery",
+          "food-delivery"
+        ],
+        "description": "Runs a food service or delivery activity"
+      }
+    ]
+  },
+  {
+    "id": "ca.single-use-foodware-accessories-on-request",
+    "title": "Check California’s on-request rules for single-use foodware accessories",
+    "authority": "California Department of Public Health",
+    "description": "California AB 1276 limits when retail food facilities may provide single-use accessories and standard condiments with ready-to-eat food, regardless of material. Do not automatically include or bundle them. Allow individual requests and, for third-party online delivery, provide only the items a customer selects. Check limited drive-through and delivery spill-prevention allowances and any stricter local rules. This is not a ban on all disposable food containers.",
+    "url": [
+      "https://www.cdph.ca.gov/Programs/CEH/DFDCS/CDPH%20Document%20Library/FDB/FoodSafetyProgram/RetailFood/AB1276Facts.pdf",
+      "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB1276"
+    ],
+    "category": "recordkeeping",
+    "frequency": "ongoing",
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "verificationLevel": "page_only",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhenAny": [
+      {
+        "field": "foodService",
+        "op": "==",
+        "value": true,
+        "description": "Prepares or serves food"
+      },
+      {
+        "field": "industry",
+        "op": "==",
+        "value": "restaurant",
+        "description": "Operates a restaurant"
+      },
+      {
+        "field": "naics",
+        "op": "in",
+        "value": [
+          "722",
+          "7223",
+          "7224",
+          "7225",
+          "72231",
+          "72232",
+          "72233",
+          "72241",
+          "72251",
+          "722310",
+          "722320",
+          "722330",
+          "722410",
+          "722511",
+          "722513",
+          "722514",
+          "722515",
+          "445110",
+          "445120",
+          "445131",
+          "445132",
+          "445291",
+          "311811"
+        ],
+        "description": "Operates in a relevant food service or retail category"
+      },
+      {
+        "field": "activities",
+        "op": "in",
+        "value": [
+          "restaurant",
+          "prepared-food",
+          "food-service",
+          "food-truck",
+          "catering",
+          "cafe",
+          "retail-food",
+          "bakery",
+          "food-delivery"
+        ],
+        "description": "Runs a food service or delivery activity"
+      }
+    ]
+  },
+  {
+    "id": "ca.commercial-edible-food-recovery",
+    "title": "Check California commercial edible food recovery under SB 1383",
+    "authority": "CalRecycle and local food-recovery enforcement agency",
+    "description": "Check whether your operation is a Tier 1 or Tier 2 commercial edible food generator. Examples include supermarkets, grocery stores with at least 10,000 square feet, and restaurants with at least 5,000 square feet or 250 seats. A covered donor must arrange recovery of the maximum amount of edible food that would otherwise be discarded, using contracts or written agreements. Keep records of pickups and monthly pounds by recipient. This is distinct from sorting organic waste; confirm local reporting requirements.",
+    "url": [
+      "https://calrecycle.ca.gov/organics/slcp/foodrecovery/donors/",
+      "https://calrecycle.ca.gov/organics/slcp/foodrecovery/jurisdictions/"
+    ],
+    "category": "recordkeeping",
+    "frequency": "ongoing",
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "verificationLevel": "page_only",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["7225", "445110", "445120", "445131", "445132", "4244", "721110", "622", "611110", "7113"],
+    "activities": [
+      "restaurant",
+      "food-distributor",
+      "food-wholesaler",
+      "supermarket",
+      "grocery-store",
+      "food-service-provider",
+      "large-venue",
+      "hotel-food-facility"
+    ]
+  },
+  {
+    "id": "ca.retail-carryout-bag-restrictions",
+    "title": "Check California grocery and retail checkout bag restrictions",
+    "authority": "CalRecycle and local enforcement agencies",
+    "description": "Since January 1, 2026, covered stores that provide carryout bags at checkout, pickup or delivery may provide only qualifying recycled paper bags and generally charge at least $0.10 per bag, subject to statutory customer exemptions. The rule covers qualifying grocery stores, retail stores with pharmacies, and certain convenience or liquor stores, not all retailers. Pre-checkout produce bags and prescription bags have separate rules. Beginning January 1, 2028, qualifying paper carryout bags must contain at least 50% postconsumer recycled material.",
+    "url": [
+      "https://calrecycle.ca.gov/plastics/bagrequirements/",
+      "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB1053"
+    ],
+    "category": "recordkeeping",
+    "frequency": "ongoing",
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "verificationLevel": "page_only",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["445110", "445120", "445131", "445132", "445310", "445320", "456110", "455211"],
+    "activities": ["grocery-store", "supermarket", "convenience-store", "liquor-store", "retail-pharmacy"]
+  },
+  {
+    "id": "ca.unclaimed-property-notice",
+    "title": "File the California unclaimed property Notice Report",
+    "category": "filing",
+    "authority": "California State Controller",
+    "description": "For most holders, file the Notice Report before November 1 after any required owner contact. Do not send money or other property with this report.",
+    "url": [
+      "https://sco.ca.gov/upd_rptg.html",
+      "https://sco.ca.gov/upd_how_to_report.html",
+      "https://sco.ca.gov/Files-UPD/guide_upd_updlaw.pdf#page=41"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "percent",
+      "rate": 12,
+      "note": "Interest of 12% a year from the original due date unless the failure was for reasonable cause (Code Civ. Proc. 1577)."
+    },
+    "rrule": "FREQ=YEARLY;BYMONTH=10;BYMONTHDAY=31",
+    "appliesWhen": [
+      {
+        "field": "californiaUnclaimedPropertySchedule",
+        "op": "==",
+        "value": "general",
+        "description": "Most businesses with property reportable to California"
+      }
+    ]
+  },
+  {
+    "id": "ca.unclaimed-property-remit",
+    "title": "File the California unclaimed property Remit Report and send the property",
+    "category": "filing",
+    "authority": "California State Controller",
+    "description": "For most holders, submit the Remit Report and any property or payment still due between June 1 and June 15. Reunite owners with property when possible before remitting.",
+    "url": [
+      "https://sco.ca.gov/upd_rptg.html",
+      "https://sco.ca.gov/upd_how_to_report.html",
+      "https://sco.ca.gov/Files-UPD/guide_upd_updlaw.pdf#page=41"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "percent",
+      "rate": 12,
+      "note": "Interest of 12% a year from the original due date unless the failure was for reasonable cause (Code Civ. Proc. 1577)."
+    },
+    "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=15",
+    "appliesWhen": [
+      {
+        "field": "californiaUnclaimedPropertySchedule",
+        "op": "==",
+        "value": "general",
+        "description": "Most businesses with property reportable to California"
+      }
+    ],
+    "deadline": "June 1 to June 15"
+  },
+  {
+    "id": "ca.life-insurance-unclaimed-property-notice",
+    "title": "File the California life-insurance unclaimed property Notice Report",
+    "category": "filing",
+    "authority": "California State Controller",
+    "description": "Life insurers file the Notice Report before May 1, without payment or transfer of the property.",
+    "url": [
+      "https://sco.ca.gov/upd_rptg.html",
+      "https://sco.ca.gov/upd_how_to_report.html",
+      "https://sco.ca.gov/Files-UPD/guide_upd_updlaw.pdf#page=41"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "percent",
+      "rate": 12,
+      "note": "Interest of 12% a year from the original due date unless the failure was for reasonable cause (Code Civ. Proc. 1577)."
+    },
+    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+    "appliesWhen": [
+      {
+        "field": "californiaUnclaimedPropertySchedule",
+        "op": "==",
+        "value": "life_insurance",
+        "description": "Life insurer with property reportable to California"
+      }
+    ]
+  },
+  {
+    "id": "ca.life-insurance-unclaimed-property-remit",
+    "title": "File the California life-insurance unclaimed property Remit Report",
+    "category": "filing",
+    "authority": "California State Controller",
+    "description": "Life insurers submit the Remit Report and send the outstanding property or payment from December 1 to 15.",
+    "url": [
+      "https://sco.ca.gov/upd_rptg.html",
+      "https://sco.ca.gov/upd_how_to_report.html",
+      "https://sco.ca.gov/Files-UPD/guide_upd_updlaw.pdf#page=41"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "percent",
+      "rate": 12,
+      "note": "Interest of 12% a year from the original due date unless the failure was for reasonable cause (Code Civ. Proc. 1577)."
+    },
+    "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=15",
+    "appliesWhen": [
+      {
+        "field": "californiaUnclaimedPropertySchedule",
+        "op": "==",
+        "value": "life_insurance",
+        "description": "Life insurer with property reportable to California"
+      }
+    ],
+    "deadline": "December 1 to December 15"
+  },
+  {
+    "id": "ca.freelance-written-contract-check",
+    "title": "Check whether the California freelance contract rule applies",
+    "category": "recordkeeping",
+    "authority": "California Labor Commissioner",
+    "description": "For covered California hiring parties, give a qualifying one-person professional-services freelancer a signed written contract if the agreed compensation reaches $250 under the contract alone or together with contracts between the same parties in the immediately preceding 120 days. Payment is due on the contract date or, if none is specified, within 30 days after completion. Keep the contract for at least four years.",
+    "url": [
+      "https://sjud.senate.ca.gov/system/files/2025-01/2023-24-sjud-legislative-summaries-final-pdf.pdf#page=129",
+      "https://slper.senate.ca.gov/sites/slper.senate.ca.gov/files/All%20Analyses%20%284.10.2024%29.pdf#page=5"
+    ],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "per_event",
+    "appliesWhen": [
+      {
+        "field": "largestContractorPaymentUsd",
+        "op": ">",
+        "value": 0,
+        "description": "Business pays contractors"
+      }
+    ],
+    "verificationLevel": "page_only"
+  },
+  {
+    "id": "ca.independent-contractor-report",
+    "title": "Report the covered California independent contractor (DE 542)",
+    "category": "filing",
+    "authority": "California Employment Development Department",
+    "description": "For a covered independent contractor, file DE 542 within 20 calendar days of signing a contract for at least $600 or paying that contractor at least $600 in the calendar year, whichever comes first. Check the EDD requirements for the contractor type, California connection, and applicable federal information-return rules. This is separate from filing a federal Form 1099.",
+    "url": ["https://edd.ca.gov/en/payroll_taxes/independent_contractor_reporting"],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "per_event",
+    "appliesWhen": [
+      {
+        "field": "californiaIndependentContractorReportRequired",
+        "op": "==",
+        "value": true,
+        "description": "Covered DE 542 report required"
+      }
+    ],
+    "deadline": "Within 20 calendar days of the earlier qualifying contract or payment"
+  },
+  {
+    "id": "ca.independent-contractor-report-check",
+    "title": "Check whether to file the California independent contractor report (DE 542)",
+    "category": "filing",
+    "authority": "California Employment Development Department",
+    "description": "For a covered independent contractor, file DE 542 within 20 calendar days of signing a contract for at least $600 or paying that contractor at least $600 in the calendar year, whichever comes first. Check the EDD requirements for the contractor type, California connection, and applicable federal information-return rules. This is separate from filing a federal Form 1099.",
+    "url": ["https://edd.ca.gov/en/payroll_taxes/independent_contractor_reporting"],
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "none",
+      "amount": 0,
+      "note": "There is no separate filing fee for this requirement."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "frequency": "per_event",
+    "appliesWhen": [
+      {
+        "field": "largestContractorPaymentUsd",
+        "op": ">",
+        "value": 0,
+        "description": "Business pays contractors"
+      }
+    ],
+    "verificationLevel": "page_only"
+  },
+  {
+    "id": "ca.apartment-exterior-elevated-element-inspection",
+    "title": "Check California apartment balcony and exterior inspection requirements",
+    "authority": "Local building or code enforcement agency",
+    "description": "California Health and Safety Code section 17973 generally covers buildings with three or more multifamily dwelling units and qualifying wood-supported exterior elements, such as balconies, decks and stairs more than six feet above ground. Existing covered apartment buildings generally had an initial January 1, 2026 deadline, then inspections every six years. For buildings with permit applications submitted on or after January 1, 2019, the first inspection is due within six years after the certificate of occupancy. Verify the applicable due date, local rules and qualified inspector. Condominiums subject to the association inspection law use a separate schedule.",
+    "url": [
+      "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=17973.&lawCode=HSC",
+      "https://lcf.ca.gov/wp-content/uploads/2026/10/Exterior_Elevated_Elements_FAQS.pdf"
+    ],
+    "category": "recordkeeping",
+    "frequency": "ongoing",
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "verificationLevel": "page_only",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "naics": ["531110"],
+    "activities": [
+      "residential-rental",
+      "residential-property-leasing",
+      "residential-rental-property",
+      "long-term-residential-rental"
+    ]
+  },
+  {
+    "id": "ca.tobacco-retailer-license",
+    "title": "Check California cigarette and tobacco retailer licensing",
+    "authority": "California Department of Tax and Fee Administration",
+    "category": "license",
+    "description": "California tobacco retailers need a separate license for each retail location and renew it annually. New and renewal applications filed on or after July 1, 2026 have a $450 fee per retail location. Some electronic devices and vaping products are included. Check local licensing and any applicable excise-tax account separately.",
+    "url": [
+      "https://cdtfa.ca.gov/taxes-and-fees/cigarette-and-tobacco-guides/retailer/getting-started.htm",
+      "https://cdtfa.ca.gov/formspubs/L1021.pdf"
+    ],
+    "frequency": "ongoing",
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "varies",
+      "min": 450,
+      "note": "Per retail location for applications filed on or after July 1, 2026."
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "verificationLevel": "page_only",
+    "naics": ["459991", "453991"],
+    "activities": ["tobacco-retail", "vape-retail", "nicotine-e-cigarette-retail", "nicotine-vape-retail"]
+  },
+  {
+    "id": "ca.nicotine-electronic-cigarette-excise-tax",
+    "title": "Check California electronic cigarette excise tax registration",
+    "authority": "California Department of Tax and Fee Administration",
+    "category": "payment",
+    "description": "If you retail electronic cigarettes containing or sold with nicotine to California consumers, check the separate CECET account. Collect 12.5% of the retail selling price in addition to applicable sales tax. Returns and payment are normally electronic and due by the last day of the month after each calendar quarter, unless CDTFA assigns a different period. The tobacco license does not replace this account.",
+    "url": [
+      "https://cdtfa.ca.gov/taxes-and-fees/cigarette-and-tobacco-guides/retailer/california-electronic-cigarette-excise-tax.htm",
+      "https://cdtfa.ca.gov/online-filing-instructions/eCigarette-Tax-Return.htm"
+    ],
+    "frequency": "ongoing",
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "verificationLevel": "page_only",
+    "activities": ["nicotine-e-cigarette-retail", "nicotine-vape-retail"]
+  },
+  {
+    "id": "ca.qualified-purchaser-use-tax",
+    "title": "Check California qualified-purchaser use tax",
+    "authority": "California Department of Tax and Fee Administration",
+    "category": "filing",
+    "description": "If not already required to hold a seller’s permit or direct use-tax account, check the qualified-purchaser registration rules. For 2024 through 2028 the usual threshold is more than $10,000 in annual taxable purchases with unpaid use tax, excluding vehicles, vessels and aircraft, not gross sales. The statute reverts to $100,000 or more of annual gross business receipts in 2029. Qualified-purchaser returns generally cover the prior calendar year and are due April 15.",
+    "url": [
+      "https://cdtfa.ca.gov/taxes-and-fees/qualified-purchaser/",
+      "https://cdtfa.ca.gov/lawguides/vol1/sutl/6225.html"
+    ],
+    "frequency": "ongoing",
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "verificationLevel": "page_only",
+    "activities": [
+      "untaxed-business-purchases",
+      "out-of-state-equipment-purchases",
+      "qualified-purchaser-use-tax"
+    ]
+  },
+  {
+    "id": "ca.manufacturing-equipment-partial-sales-tax-exemption",
+    "title": "Check the California manufacturing equipment partial tax exemption",
+    "authority": "California Department of Tax and Fee Administration",
+    "category": "recordkeeping",
+    "description": "Eligible manufacturers, specified research and development businesses, and certain electric-power businesses may claim a partial sales and use tax exemption on qualifying equipment purchases or leases. Check the qualified business and use tests, the $200 million annual cap and certificate CDTFA-230-M. The exemption reduces the statewide tax rate by 3.9375 percentage points through June 30, 2030; applicable district taxes still apply.",
+    "url": [
+      "https://cdtfa.ca.gov/industry/manufacturing-and-research-and-development-equipment-exemption/qualifications.htm",
+      "https://cdtfa.ca.gov/industry/manufacturing-and-research-and-development-equipment-exemption/purchasers.htm",
+      "https://cdtfa.ca.gov/lawguides/vol1/sutr/1525-4.html"
+    ],
+    "frequency": "per_event",
+    "appliesTo": ["all"],
+    "checkedOn": "2026-12-09",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "verificationLevel": "page_only",
+    "naics": [
+      "31",
+      "32",
+      "33",
+      "541711",
+      "541712",
+      "221111",
+      "221112",
+      "221113",
+      "221114",
+      "221115",
+      "221116",
+      "221117",
+      "221118",
+      "221122"
+    ],
+    "activities": [
+      "qualified-manufacturing-equipment",
+      "qualified-r-and-d-equipment",
+      "qualified-electric-power-equipment"
+    ]
   }
 ]

@@ -49,6 +49,7 @@
       "pattern": "^\\S(.*[^\\s.])?$",
       "description": "Full deadline text, only for what the rule cannot say. Generated from rrule when omitted."
     },
+    "requiresUnincorporatedLocation": { "type": "boolean" },
     "deadlineNote": {
       "type": "string",
       "minLength": 3,
@@ -259,6 +260,10 @@
     "verificationLevel": {
       "enum": ["requirement", "page_only", "listing", "link_only", "search_excerpt"],
       "description": "How far the item was confirmed; requirement when omitted. Anything else is a prompt to check, not a confirmed obligation."
+    },
+    "kind": {
+      "const": "prompt",
+      "description": "Check applicability rather than present this item as an obligation."
     },
     "activities": {
       "type": "array",

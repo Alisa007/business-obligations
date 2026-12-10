@@ -1,11 +1,15 @@
 import type { IndustryAuthorities, StateInfo } from "./types";
 import { STATES } from "./states";
+import { CITIES } from "./cities";
+import { COUNTIES } from "./counties";
 import professionData from "../../data/professions.json";
 import type { CountyJurisdiction, LocalData, LocalJurisdiction } from "./types";
 import { resolveState } from "../changes";
 
 export { STATES };
 export const STATE_CODES = /* @__PURE__ */ Object.keys(STATES);
+export const LOCAL_JURISDICTIONS: LocalJurisdiction[] = /* @__PURE__ */ Object.values(CITIES).flat();
+export const COUNTY_JURISDICTIONS: CountyJurisdiction[] = /* @__PURE__ */ Object.values(COUNTIES).flat();
 
 /** Lowercased, punctuation-free city name used for lookups ("St. Louis" and "Saint Louis" match). */
 export const normalizeCity = (s: string) =>
@@ -69,13 +73,14 @@ const registry: {
   counties: Set<CountyJurisdiction>;
   findCity?: CityLookup;
   findCounty?: CountyLookup;
-} = { cities: /* @__PURE__ */ new Set(), counties: /* @__PURE__ */ new Set() };
+} = {
+  cities: /* @__PURE__ */ new Set(LOCAL_JURISDICTIONS),
+  counties: /* @__PURE__ */ new Set(COUNTY_JURISDICTIONS),
+};
 
 /**
- * Makes city and county seeds available to the bundled local rules and to `findCity` and `findCounty`. The data
- * is not bundled with the engine: load the states you need from `business-obligations/local/CA` (and so on), or
- * all of them from `business-obligations/local`. Without it no city- or county-specific items are returned.
- * Registering the same data twice has no effect.
+ * Adds optional local seeds to the built-in city and county data. Entries already present in the default data
+ * remain available; no registration is necessary for the built-in seeds.
  */
 export function registerLocalData(data: LocalData): void {
   for (const j of data.cities) registry.cities.add(j);

@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { evaluate, seededCityRule, validateProfile } from "../src";
 import type { Rule } from "../src/types";
-import { STATES, findCity } from "../src/data";
-import localData from "../src/local";
-
-const LOCAL_JURISDICTIONS = localData.cities;
+import { LOCAL_JURISDICTIONS, STATES, findCity } from "../src/data";
 
 const austin = { entityType: "llc", zip: "78701", city: "Austin", county: "Travis" } as const;
 
@@ -26,7 +23,7 @@ describe("provenance review dates", () => {
     const p = find("2026-10-14").provenance;
     expect(p.sourceDetails).toHaveLength(p.sources.length);
     for (const s of p.sourceDetails!) {
-      expect(s.archiveUrl).toBe(`https://web.archive.org/web/${s.url}`);
+      expect(s.archiveUrl).toBe(`https://web.archive.org/web/*/${s.url.replace(/#.*$/, "")}`);
       expect(s.retrievedOn).toBe(p.checkedOn);
     }
     expect(

@@ -4,13 +4,15 @@
     "items": [
       {
         "id": "alameda-ca.business-personal-property",
-        "title": "File Alameda County business personal property return",
+        "title": "Check whether to file the Alameda County business personal property return",
         "category": "filing",
         "authority": "Alameda County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.acgov.org/assessor/bpp/index.htm"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.acgov.org/assessor/bpp/index.htm",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -22,7 +24,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "alameda-ca.transient-occupancy-tax-return",
@@ -53,7 +56,8 @@
           "rate": 25,
           "note": "The county's remittance form states a 25% penalty on tax remitted after the deadline, plus 1% interest a month on tax and penalty."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "alameda.local-building",
@@ -80,8 +84,11 @@
         "title": "Check the zoning rules (Alameda County)",
         "category": "permit",
         "authority": "County of Alameda",
-        "description": "The website of Alameda County has a page about zoning. Confirm whether it applies to your work or premises, and any fee, with the county.",
-        "url": ["https://www.acgov.org/cda/planning/ordinance/ordinance-links.htm"],
+        "description": "Alameda County Planning administers zoning for unincorporated addresses. Confirm the parcel and required approvals before committing to a site or changing its use. Inside an incorporated city, check city zoning instead.",
+        "url": [
+          "https://permit.acgov.org/LandUsePermit.aspx",
+          "https://acgov.org/cda/planning/ordinance/maps.htm"
+        ],
         "appliesTo": ["all"],
         "frequency": "once",
         "feeDetail": {
@@ -90,7 +97,7 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "obligationType": "zoning",
         "verificationLevel": "page_only"
       },
@@ -141,13 +148,15 @@
     "items": [
       {
         "id": "alpine.business-personal-property",
-        "title": "File Alpine County business personal property return",
+        "title": "Check whether to file the Alpine County business personal property return",
         "category": "filing",
         "authority": "Alpine County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.alpinecountyca.gov/index.aspx?nid=141"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.alpinecountyca.gov/index.aspx?nid=141",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -159,7 +168,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "alpine.unincorporated-business-license",
@@ -295,13 +305,15 @@
     "items": [
       {
         "id": "amador.business-personal-property",
-        "title": "File Amador County business personal property return",
+        "title": "Check whether to file the Amador County business personal property return",
         "category": "filing",
         "authority": "Amador County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.amadorgov.org/government/assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.amadorgov.org/government/assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -313,7 +325,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "amador.local-building",
@@ -539,13 +552,15 @@
     "items": [
       {
         "id": "butte-ca.business-personal-property",
-        "title": "File Butte County business personal property return",
+        "title": "Check whether to file the Butte County business personal property return",
         "category": "filing",
         "authority": "Butte County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.buttecounty.net/222/Assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.buttecounty.net/222/Assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -557,7 +572,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "butte.local-zoning",
@@ -677,13 +693,15 @@
     "items": [
       {
         "id": "calaveras.business-personal-property",
-        "title": "File Calaveras County business personal property return",
+        "title": "Check whether to file the Calaveras County business personal property return",
         "category": "filing",
         "authority": "Calaveras County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://boe.ca.gov/proptaxes/countycontacts.htm"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://boe.ca.gov/proptaxes/countycontacts.htm",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -695,7 +713,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "calaveras.building-permit",
@@ -805,13 +824,15 @@
     "items": [
       {
         "id": "colusa.business-personal-property",
-        "title": "File Colusa County business personal property return",
+        "title": "Check whether to file the Colusa County business personal property return",
         "category": "filing",
         "authority": "Colusa County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.countyofcolusaca.gov/15/Assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.countyofcolusaca.gov/15/Assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -823,7 +844,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "colusa.unincorporated-business-license",
@@ -1027,13 +1049,15 @@
     "items": [
       {
         "id": "contra-costa-ca.business-personal-property",
-        "title": "File Contra Costa County business personal property return",
+        "title": "Check whether to file the Contra Costa County business personal property return",
         "category": "filing",
         "authority": "Contra Costa County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.contracosta.ca.gov/5498/Business-Personal-Property-e-File"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.contracosta.ca.gov/5498/Business-Personal-Property-e-File",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -1045,7 +1069,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "contra-costa.unincorporated-business-license",
@@ -1143,13 +1168,15 @@
     "items": [
       {
         "id": "del-norte.business-personal-property",
-        "title": "File Del Norte County business personal property return",
+        "title": "Check whether to file the Del Norte County business personal property return",
         "category": "filing",
         "authority": "Del Norte County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.co.del-norte.ca.us/departments/assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.co.del-norte.ca.us/departments/assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -1161,7 +1188,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "del-norte.local-zoning",
@@ -1252,13 +1280,15 @@
     "items": [
       {
         "id": "el-dorado.business-personal-property",
-        "title": "File El Dorado County business personal property return",
+        "title": "Check whether to file the El Dorado County business personal property return",
         "category": "filing",
         "authority": "El Dorado County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.edcgov.us/Assessor/"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.edcgov.us/Assessor/",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -1270,7 +1300,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "el-dorado.unincorporated-business-license",
@@ -1542,13 +1573,15 @@
     "items": [
       {
         "id": "fresno-ca.business-personal-property",
-        "title": "File Fresno County business personal property return",
+        "title": "Check whether to file the Fresno County business personal property return",
         "category": "filing",
         "authority": "Fresno County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.fresnocountyca.gov/Departments/Assessor/Business-Property"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.fresnocountyca.gov/Departments/Assessor/Business-Property",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -1560,7 +1593,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "fresno-ca.business-license",
@@ -1726,13 +1760,15 @@
     "items": [
       {
         "id": "glenn.business-personal-property",
-        "title": "File Glenn County business personal property return",
+        "title": "Check whether to file the Glenn County business personal property return",
         "category": "filing",
         "authority": "Glenn County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.countyofglenn.net/dept/assessor/welcome"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.countyofglenn.net/dept/assessor/welcome",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -1744,7 +1780,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "glenn.local-zoning",
@@ -1849,13 +1886,15 @@
     "items": [
       {
         "id": "humboldt-ca.business-personal-property",
-        "title": "File Humboldt County business personal property return",
+        "title": "Check whether to file the Humboldt County business personal property return",
         "category": "filing",
         "authority": "Humboldt County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://humboldtgov.org/220/Assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://humboldtgov.org/220/Assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -1867,7 +1906,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "humboldt.unincorporated-business-license",
@@ -2065,13 +2105,15 @@
     "items": [
       {
         "id": "imperial.business-personal-property",
-        "title": "File Imperial County business personal property return",
+        "title": "Check whether to file the Imperial County business personal property return",
         "category": "filing",
         "authority": "Imperial County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://boe.ca.gov/proptaxes/countycontacts.htm"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://boe.ca.gov/proptaxes/countycontacts.htm",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -2083,7 +2125,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "imperial.local-zoning",
@@ -2143,13 +2186,15 @@
     "items": [
       {
         "id": "inyo.business-personal-property",
-        "title": "File Inyo County business personal property return",
+        "title": "Check whether to file the Inyo County business personal property return",
         "category": "filing",
         "authority": "Inyo County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.inyocounty.us/Assessor/"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.inyocounty.us/Assessor/",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -2161,7 +2206,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "inyo.local-air",
@@ -2296,12 +2342,15 @@
     "items": [
       {
         "id": "kern-ca.business-personal-property",
-        "title": "File Kern County business personal property return",
+        "title": "Check whether to file the Kern County business personal property return",
         "category": "filing",
         "authority": "Kern County Assessor-Recorder",
-        "description": "California businesses whose taxable business property cost $100,000 or more on January 1 (or that the assessor asks) file the Business Property Statement (Form BOE-571-L) with the county assessor by April 1 (next business day if a weekend or holiday); a late or missing statement means an estimated value plus a 10% penalty (Revenue and Taxation Code 463). The county's own assessor page was not individually confirmed; the state rule applies. The link is the state Board of Equalization property tax forms page.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "url": ["https://www.boe.ca.gov/proptaxes/forms.htm"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.boe.ca.gov/proptaxes/forms.htm",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -2313,7 +2362,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "kern-ca.business-license",
@@ -2343,13 +2393,15 @@
     "items": [
       {
         "id": "kings.business-personal-property",
-        "title": "File Kings County business personal property return",
+        "title": "Check whether to file the Kings County business personal property return",
         "category": "filing",
         "authority": "Kings County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.countyofkings.com/departments/general-services/assessor-clerk-recorder"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.countyofkings.com/departments/general-services/assessor-clerk-recorder",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -2361,7 +2413,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "kings.local-building",
@@ -2500,13 +2553,15 @@
     "items": [
       {
         "id": "lake-ca.business-personal-property",
-        "title": "File Lake County business personal property return",
+        "title": "Check whether to file the Lake County business personal property return",
         "category": "filing",
         "authority": "Lake County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.lakecountyca.gov/271/Assessor---Recorder"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.lakecountyca.gov/271/Assessor---Recorder",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -2518,7 +2573,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "lake.local-hazmat",
@@ -2695,13 +2751,15 @@
     "items": [
       {
         "id": "lassen.business-personal-property",
-        "title": "File Lassen County business personal property return",
+        "title": "Check whether to file the Lassen County business personal property return",
         "category": "filing",
         "authority": "Lassen County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.lassencounty.gov/180/Assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.lassencounty.gov/180/Assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -2713,7 +2771,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "lassen.local-zoning",
@@ -2831,13 +2890,15 @@
     "items": [
       {
         "id": "los-angeles-ca.business-personal-property",
-        "title": "File Los Angeles County business personal property return",
+        "title": "Check whether to file the Los Angeles County business personal property return",
         "category": "filing",
         "authority": "Los Angeles County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://assessor.lacounty.gov/businessowners/business-prop-statement-filing"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://assessor.lacounty.gov/businessowners/business-prop-statement-filing",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -2849,7 +2910,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "los-angeles-ca.transient-occupancy-tax-return",
@@ -2877,7 +2939,8 @@
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "los-angeles-ca.food-establishment-permit",
@@ -2960,6 +3023,59 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "listing"
+      },
+      {
+        "id": "los-angeles-ca.unincorporated-minimum-wage",
+        "title": "Check unincorporated Los Angeles County minimum wage",
+        "authority": "Los Angeles County Department of Consumer and Business Affairs",
+        "category": "recordkeeping",
+        "description": "The general rate is $18.47 per hour beginning July 1, 2026. It applies to covered employees who work at least two hours in a week in unincorporated Los Angeles County, for the hours worked there. Verify the actual work address, any higher applicable standard and the next July 1 update. This is not the City of Los Angeles rate.",
+        "url": [
+          "https://dcba.lacounty.gov/minimum-wage-for-businesses/",
+          "https://dcba.lacounty.gov/newsroom/2026-new-minimum-wage/",
+          "https://planning.lacounty.gov/how-do-i/find-my-zoning/"
+        ],
+        "frequency": "ongoing",
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "los-angeles-ca.unincorporated-hotel-worker-protections",
+        "title": "Check unincorporated Los Angeles County hotel worker protections",
+        "authority": "Los Angeles County Department of Consumer and Business Affairs",
+        "category": "recordkeeping",
+        "description": "For covered hotels at unincorporated worksites, safety devices for workers assigned to guest rooms or restrooms alone, paid reporting time and room-cleaning workload rules began April 1, 2026. The standard eight-hour cleaning limits are 4,500 square feet below 40 guest rooms and 3,500 square feet with 40 or more, subject to adjustments; exceeding the applicable limit triggers double pay for the workday. Check the six-hour housekeeping training requirement that began October 1, 2026.",
+        "url": [
+          "https://dcba.lacounty.gov/hotel-worker-protections/",
+          "https://file.lacounty.gov/SDSInter/bos/supdocs/208485.pdf",
+          "https://planning.lacounty.gov/how-do-i/find-my-zoning/"
+        ],
+        "frequency": "ongoing",
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only",
+        "naics": ["721110", "721120"],
+        "activities": [
+          "hotel",
+          "motel",
+          "hotel-operations",
+          "motel-operations",
+          "hotel-housekeeping-contractor",
+          "commercial-lodging"
+        ]
       }
     ],
     "checkedOn": "2026-10-16",
@@ -2970,13 +3086,15 @@
     "items": [
       {
         "id": "madera.business-personal-property",
-        "title": "File Madera County business personal property return",
+        "title": "Check whether to file the Madera County business personal property return",
         "category": "filing",
         "authority": "Madera County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.maderacounty.com/government/assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.maderacounty.com/government/assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -2988,7 +3106,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "madera.local-hazmat",
@@ -3021,14 +3140,14 @@
     "items": [
       {
         "id": "marin-ca.business-personal-property",
-        "title": "File Marin County business personal property return",
+        "title": "Check whether to file the Marin County business personal property return",
         "category": "filing",
         "authority": "Marin County Assessor-Recorder-County Clerk",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
         "url": [
-          "https://www.arcc.marincounty.gov/property-information/property-types-and-assessment/business-property"
+          "https://www.arcc.marincounty.gov/property-information/property-types-and-assessment/business-property",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -3041,7 +3160,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "marin-ca.transient-occupancy-tax-return",
@@ -3072,7 +3192,8 @@
           "rate": 20,
           "note": "10% up to 30 days late and a second 10% after, plus 0.5% monthly interest."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "marin.local-home-occupation",
@@ -3203,13 +3324,15 @@
     "items": [
       {
         "id": "mariposa.business-personal-property",
-        "title": "File Mariposa County business personal property return",
+        "title": "Check whether to file the Mariposa County business personal property return",
         "category": "filing",
         "authority": "Mariposa County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.mariposacounty.org/index.aspx?NID=64"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.mariposacounty.org/index.aspx?NID=64",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -3221,7 +3344,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "mariposa.building-permit",
@@ -3331,13 +3455,15 @@
     "items": [
       {
         "id": "mendocino.business-personal-property",
-        "title": "File Mendocino County business personal property return",
+        "title": "Check whether to file the Mendocino County business personal property return",
         "category": "filing",
         "authority": "Mendocino County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.mendocinocounty.org/government/assessor-county-clerk-recorder-elections"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.mendocinocounty.org/government/assessor-county-clerk-recorder-elections",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -3349,7 +3475,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "mendocino.unincorporated-business-license",
@@ -3491,13 +3618,15 @@
     "items": [
       {
         "id": "merced-ca.business-personal-property",
-        "title": "File Merced County business personal property return",
+        "title": "Check whether to file the Merced County business personal property return",
         "category": "filing",
         "authority": "Merced County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.countyofmerced.com/179/Assessment-Information"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.countyofmerced.com/179/Assessment-Information",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -3509,7 +3638,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "merced.local-hazmat",
@@ -3540,13 +3670,15 @@
     "items": [
       {
         "id": "modoc.business-personal-property",
-        "title": "File Modoc County business personal property return",
+        "title": "Check whether to file the Modoc County business personal property return",
         "category": "filing",
         "authority": "Modoc County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.countyofmodoc.gov/523/Assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.countyofmodoc.gov/523/Assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -3558,7 +3690,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "modoc.local-hazmat",
@@ -3647,13 +3780,15 @@
     "items": [
       {
         "id": "mono.business-personal-property",
-        "title": "File Mono County business personal property return",
+        "title": "Check whether to file the Mono County business personal property return",
         "category": "filing",
         "authority": "Mono County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.monocounty.ca.gov/1640/Assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.monocounty.ca.gov/1640/Assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -3665,7 +3800,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "mono.local-hazmat",
@@ -3698,13 +3834,15 @@
     "items": [
       {
         "id": "monterey-ca.business-personal-property",
-        "title": "File Monterey County business personal property return",
+        "title": "Check whether to file the Monterey County business personal property return",
         "category": "filing",
         "authority": "Monterey County Assessor-County Clerk-Recorder",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://countyofmonterey.gov/government/departments-a-h/assessor/on-line-services"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://countyofmonterey.gov/government/departments-a-h/assessor/on-line-services",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -3716,7 +3854,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "monterey-ca.transient-occupancy-tax-return",
@@ -3746,7 +3885,8 @@
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "monterey.local-zoning",
@@ -3995,13 +4135,15 @@
     "items": [
       {
         "id": "napa.business-personal-property",
-        "title": "File Napa County business personal property return",
+        "title": "Check whether to file the Napa County business personal property return",
         "category": "filing",
         "authority": "Napa County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.countyofnapa.org/149/Assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.countyofnapa.org/149/Assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -4013,7 +4155,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "napa.local-zoning",
@@ -4122,13 +4265,15 @@
     "items": [
       {
         "id": "nevada-ca.business-personal-property",
-        "title": "File Nevada County business personal property return",
+        "title": "Check whether to file the Nevada County business personal property return",
         "category": "filing",
         "authority": "Nevada County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.mynevadacounty.com/163/Assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.mynevadacounty.com/163/Assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -4140,7 +4285,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "nevada.local-building",
@@ -4337,13 +4483,15 @@
     "items": [
       {
         "id": "orange-ca.business-personal-property",
-        "title": "File Orange County business personal property return",
+        "title": "Check whether to file the Orange County business personal property return",
         "category": "filing",
         "authority": "Orange County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.ocassessor.gov/page/business-property-statement-571-l-form-and-schedules"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.ocassessor.gov/page/business-property-statement-571-l-form-and-schedules",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -4355,7 +4503,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "orange-ca.transient-occupancy-tax-return",
@@ -4384,15 +4533,19 @@
           "rate": 10,
           "note": "County instructions: 10% if paid within 30 days after the delinquent date and a further 10% after that, plus 1.5% interest a month."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "orange.local-building",
-        "title": "Check the building and construction permit (Orange County)",
+        "title": "Check construction permits for unincorporated Orange County",
         "category": "permit",
-        "authority": "County of Orange",
-        "description": "The state's CalGOLD permit database lists a building and construction permit for Orange County. It covers the unincorporated area; inside a city, ask the city.",
-        "url": ["https://myoceservices.ocgov.com/LMS_Link"],
+        "authority": "OC Development Services",
+        "description": "OC Development Services handles permits for covered building work on private sites outside city limits. For a site in an incorporated city, use that city’s building authority. Check the actual parcel jurisdiction and the work proposed.",
+        "url": [
+          "https://pwds.oc.gov/service-areas/oc-development-services/building-safety",
+          "https://ocpwocds.oc.prod.acquia.prometdev.com/service-areas/oc-development-services/permitting-services/faqs"
+        ],
         "appliesTo": ["all"],
         "frequency": "per_event",
         "feeDetail": {
@@ -4401,18 +4554,21 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "orange.local-zoning",
-        "title": "Check the land use and zoning approval (Orange County)",
+        "title": "Check zoning approval for unincorporated Orange County",
         "category": "permit",
-        "authority": "County of Orange",
-        "description": "The state's CalGOLD permit database lists a land use and zoning approval for Orange County. It covers the unincorporated area; inside a city, ask the city.",
-        "url": ["https://myoceservices.ocgov.com/LMS_Link"],
+        "authority": "OC Development Services",
+        "description": "For a site outside city limits, check the proposed use with OC Development Services before opening or signing a lease. Incorporated cities handle zoning on property within their boundaries. Verify the address rather than relying on its mailing city.",
+        "url": [
+          "https://pwds.oc.gov/service-areas/oc-development-services/planning-development",
+          "https://ocpwocds.oc.prod.acquia.prometdev.com/service-areas/oc-development-services/permitting-services/faqs"
+        ],
         "appliesTo": ["all"],
         "frequency": "once",
         "feeDetail": {
@@ -4421,9 +4577,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "obligationType": "zoning",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only"
       },
       {
         "id": "orange.local-hazmat",
@@ -4470,12 +4626,14 @@
       },
       {
         "id": "orange.local-fire",
-        "title": "Check the fire inspection or permit (Orange County)",
+        "title": "Check Orange County Fire Authority permits or inspections",
         "category": "permit",
-        "authority": "County of Orange",
-        "description": "The state's CalGOLD permit database lists a fire inspection or permit for Orange County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Orange County Fire Authority",
+        "description": "Contact OCFA about plan review, permits or inspections for covered activities in its member cities or unincorporated Orange County. OCFA does not serve every city; places such as Anaheim, Orange and Newport Beach have separate fire authorities. Confirm the actual site and whether its proposed use or operations need approval.",
         "url": [
-          "https://www.ocfa.org/AboutUs/Departments/CommunityRiskReductionDirectory/PreventionFieldServices.aspx"
+          "https://ocfa.org/about-us/member-cities/",
+          "https://ocfa.org/about-us/departments/community-risk-reduction/planning-development-services/",
+          "https://www.ocgov.com/residents/law-justice/law-enforcement-fire-public-safety/fire-departments"
         ],
         "appliesTo": ["all"],
         "frequency": "once",
@@ -4485,9 +4643,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "obligationType": "fire_permit",
-        "verificationLevel": "listing"
+        "verificationLevel": "page_only",
+        "issuerLevel": "district"
       },
       {
         "id": "orange-ca.business-license",
@@ -4517,13 +4676,15 @@
     "items": [
       {
         "id": "placer-ca.business-personal-property",
-        "title": "File Placer County business personal property return",
+        "title": "Check whether to file the Placer County business personal property return",
         "category": "filing",
         "authority": "Placer County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.placer.ca.gov/5459/Business-Property-Statement"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.placer.ca.gov/5459/Business-Property-Statement",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -4535,16 +4696,19 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "placer-ca.transient-occupancy-tax-return",
         "title": "File the Placer County transient occupancy tax return",
         "category": "filing",
         "authority": "Placer County Revenue Services",
-        "description": "Applies to hotels, motels and short-term rentals in the unincorporated area. Returns are quarterly, due on or before the last day of the month after each quarter (a county table lists the 1st as due and the month's end as the delinquency date); operators collecting more than $400,000 in a fiscal year file monthly the next year. A return is required even with no rentals.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-        "url": ["https://www.placer.ca.gov/faq.aspx?TID=22"],
+        "description": "Applies to lodging in unincorporated Placer County. Returns are normally quarterly. An operator who collected more than $400,000 in transient occupancy tax in the preceding fiscal year remits monthly this fiscal year. Paying no tax does not remove the filing requirement. Confirm the county deadline when the post office is closed.",
+        "url": [
+          "https://www.placer.ca.gov/1435/Pay-Transient-Occupancy-Tax",
+          "https://www.placer.ca.gov/DocumentCenter/View/91136/Transient-Occupancy-Tax-Booklet---2025#page=11"
+        ],
         "appliesTo": ["all"],
         "appliesWhen": [
           {
@@ -4563,7 +4727,10 @@
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "frequency": "ongoing",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "placer.local-hazmat",
@@ -4619,13 +4786,15 @@
     "items": [
       {
         "id": "plumas.business-personal-property",
-        "title": "File Plumas County business personal property return",
+        "title": "Check whether to file the Plumas County business personal property return",
         "category": "filing",
         "authority": "Plumas County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.plumascounty.us/75/Assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.plumascounty.us/75/Assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -4637,7 +4806,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "plumas.local-cottage-food",
@@ -4833,13 +5003,15 @@
     "items": [
       {
         "id": "riverside-ca.business-personal-property",
-        "title": "File Riverside County business personal property return",
+        "title": "Check whether to file the Riverside County business personal property return",
         "category": "filing",
         "authority": "Riverside County Assessor-County Clerk-Recorder",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://rivcoacr.org/taxable-business-property"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://rivcoacr.org/taxable-business-property",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -4851,7 +5023,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "riverside-ca.transient-occupancy-tax-return",
@@ -4879,7 +5052,8 @@
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "riverside.local-food-health",
@@ -4933,14 +5107,14 @@
     "items": [
       {
         "id": "sacramento-ca.business-personal-property",
-        "title": "File Sacramento County business personal property return",
+        "title": "Check whether to file the Sacramento County business personal property return",
         "category": "filing",
         "authority": "Sacramento County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
         "url": [
-          "https://assessor.saccounty.gov/content/assessor/us/en/business-personal-property/frequently-asked-questions/statement-and-filing-requirements.html"
+          "https://assessor.saccounty.gov/content/assessor/us/en/business-personal-property/frequently-asked-questions/statement-and-filing-requirements.html",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -4953,7 +5127,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "sacramento-ca.transient-occupancy-tax-return",
@@ -4982,7 +5157,8 @@
           "rate": 20,
           "note": "10% penalty, 20% after 30 days, plus 1.5% monthly interest."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "sacramento.local-building",
@@ -5145,13 +5321,15 @@
     "items": [
       {
         "id": "san-benito.business-personal-property",
-        "title": "File San Benito County business personal property return",
+        "title": "Check whether to file the San Benito County business personal property return",
         "category": "filing",
         "authority": "San Benito County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.cosb.us/departments/assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.cosb.us/departments/assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -5163,7 +5341,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "san-benito.local-hazmat",
@@ -5256,13 +5435,15 @@
     "items": [
       {
         "id": "san-bernardino-ca.business-personal-property",
-        "title": "File San Bernardino County business personal property return",
+        "title": "Check whether to file the San Bernardino County business personal property return",
         "category": "filing",
         "authority": "San Bernardino County Assessor-Recorder-Clerk",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://arc.sbcounty.gov/file-your-business-property-statement-571-l/"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://arc.sbcounty.gov/file-your-business-property-statement-571-l/",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -5274,7 +5455,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "san-bernardino.local-zoning",
@@ -5414,14 +5596,15 @@
     "items": [
       {
         "id": "san-diego-ca.business-personal-property",
-        "title": "File San Diego County business personal property return",
+        "title": "Check whether to file the San Diego County business personal property return",
         "category": "filing",
         "authority": "San Diego County Assessor-Recorder-County Clerk",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. The county e-file opens February 1; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
         "deadline": "April 1 (penalty after May 7)",
         "url": [
-          "https://www.sdarcc.gov/content/arcc/home/divisions/assessor/business-vessels-aircraft/business-personal-property.html"
+          "https://www.sdarcc.gov/content/arcc/home/divisions/assessor/business-vessels-aircraft/business-personal-property.html",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -5434,7 +5617,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "san-diego-ca.transient-occupancy-tax-return",
@@ -5463,7 +5647,8 @@
           "rate": 5,
           "note": "The county's TOT reporting form lists a 5% penalty for late payment and a second 5% for continued delinquency, plus 1% interest a month."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "san-diego.local-building",
@@ -5596,12 +5781,12 @@
       },
       {
         "id": "san-diego-ca.business-license",
-        "title": "Check the business license rules (San Diego County)",
+        "title": "Check activity-specific permits in unincorporated San Diego County",
         "category": "license",
         "authority": "County of San Diego",
-        "description": "The website of San Diego County has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "description": "Unincorporated San Diego County does not require a general business license. Confirm activity-specific permits or registrations with the relevant agency; inside a city, check that city’s rules.",
         "frequency": "once",
-        "url": ["https://www.sandiegocounty.gov/content/sdc/cosd/business-licenses.html"],
+        "url": ["https://www.sandiegocounty.gov/content/sdc/cosd/businesslicenses.html"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -5609,9 +5794,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "obligationType": "business_license",
-        "verificationLevel": "page_only"
+        "verificationLevel": "page_only",
+        "requiresUnincorporatedLocation": true
       }
     ],
     "checkedOn": "2026-10-16",
@@ -5622,13 +5808,15 @@
     "items": [
       {
         "id": "san-francisco-ca.business-personal-property",
-        "title": "File San Francisco County business personal property return",
+        "title": "Check whether to file the San Francisco County business personal property return",
         "category": "filing",
         "authority": "San Francisco Assessor-Recorder",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://sfassessor.org/node/141"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://sfassessor.org/node/141",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -5640,7 +5828,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "san-francisco.local-zoning",
@@ -5753,14 +5942,14 @@
     "items": [
       {
         "id": "san-joaquin-ca.business-personal-property",
-        "title": "File San Joaquin County business personal property return",
+        "title": "Check whether to file the San Joaquin County business personal property return",
         "category": "filing",
         "authority": "San Joaquin County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
         "url": [
-          "https://www.sanjoaquin.gov/department/assessor/property-information/business-owners/business-property-assessment"
+          "https://www.sanjoaquin.gov/department/assessor/property-information/business-owners/business-property-assessment",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -5773,7 +5962,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "san-joaquin-ca.transient-occupancy-tax-return",
@@ -5804,7 +5994,8 @@
           "rate": 10,
           "note": "The county's TOT return form adds 10% for late payment and a second 10% once more than 30 days late, plus 0.5% interest a month."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "san-joaquin.local-hazmat",
@@ -5853,14 +6044,14 @@
     "items": [
       {
         "id": "san-luis-obispo-ca.business-personal-property",
-        "title": "File San Luis Obispo County business personal property return",
+        "title": "Check whether to file the San Luis Obispo County business personal property return",
         "category": "filing",
         "authority": "San Luis Obispo County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
         "url": [
-          "https://www.slocounty.ca.gov/Departments/Assessor/Services/Filing-Statements-and-Claims/File-a-Business-Property-Statement.aspx"
+          "https://www.slocounty.ca.gov/Departments/Assessor/Services/Filing-Statements-and-Claims/File-a-Business-Property-Statement.aspx",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -5873,7 +6064,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "san-luis-obispo.local-hazmat",
@@ -5925,13 +6117,15 @@
     "items": [
       {
         "id": "san-mateo-ca.business-personal-property",
-        "title": "File San Mateo County business personal property return",
+        "title": "Check whether to file the San Mateo County business personal property return",
         "category": "filing",
         "authority": "San Mateo County Assessor-County Clerk-Recorder",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://smcacre.gov/assessor/business-property-statement-form-571-l-faqs"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://smcacre.gov/assessor/business-property-statement-form-571-l-faqs",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -5943,7 +6137,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "san-mateo-ca.business-license",
@@ -6022,6 +6217,87 @@
         "obligationType": "weights_measures",
         "naics": ["44", "45"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "san-mateo-ca.foodware-aware-jurisdictions",
+        "title": "Check San Mateo County area foodware rules for the actual site",
+        "authority": "San Mateo County Environmental Health and the adopting jurisdiction",
+        "description": "The County’s Foodware Aware rules cover its unincorporated area and cities that adopted the model ordinance, not every city in the county. Use approved fiber-based compostable foodware for covered disposables rather than conventional plastic, compostable plastic or foam; check glass, aluminum, lid and accessibility exceptions. Reusable dine-in requirements are stricter in Daly City, Half Moon Bay and Pacifica; check the city’s exceptions.",
+        "url": [
+          "https://www.smcsustainability.org/waste-reduction/food-service-ware-ordinance/",
+          "https://www.smcsustainability.org/waste-reduction/food-service-ware-ordinance/resources-for-local-jurisdictions/"
+        ],
+        "category": "recordkeeping",
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "verificationLevel": "page_only",
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhenAny": [
+          {
+            "field": "foodService",
+            "op": "==",
+            "value": true,
+            "description": "Prepares or serves food"
+          },
+          {
+            "field": "industry",
+            "op": "==",
+            "value": "restaurant",
+            "description": "Operates a restaurant"
+          },
+          {
+            "field": "naics",
+            "op": "in",
+            "value": [
+              "722",
+              "7223",
+              "7224",
+              "7225",
+              "72231",
+              "72232",
+              "72233",
+              "72241",
+              "72251",
+              "722310",
+              "722320",
+              "722330",
+              "722410",
+              "722511",
+              "722513",
+              "722514",
+              "722515",
+              "445110",
+              "445120",
+              "445131",
+              "445132",
+              "445291",
+              "311811"
+            ],
+            "description": "Operates in a relevant food service or retail category"
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": [
+              "restaurant",
+              "prepared-food",
+              "food-service",
+              "food-truck",
+              "catering",
+              "cafe",
+              "retail-food",
+              "bakery",
+              "food-delivery"
+            ],
+            "description": "Runs a food service or delivery activity"
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-16",
@@ -6033,13 +6309,15 @@
     "items": [
       {
         "id": "santa-barbara-ca.business-personal-property",
-        "title": "File Santa Barbara County business personal property return",
+        "title": "Check whether to file the Santa Barbara County business personal property return",
         "category": "filing",
         "authority": "Santa Barbara County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.countyofsb.org/321/Business-Personal-Property"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.countyofsb.org/321/Business-Personal-Property",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -6051,7 +6329,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "santa-barbara.local-hazmat",
@@ -6220,14 +6499,14 @@
     "items": [
       {
         "id": "santa-clara-ca.business-personal-property",
-        "title": "File Santa Clara County business personal property return",
+        "title": "Check whether to file the Santa Clara County business personal property return",
         "category": "filing",
         "authority": "Santa Clara County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
         "url": [
-          "https://www.sccassessor.org/property-information/business-owner/business-property-statement-filing"
+          "https://www.sccassessor.org/property-information/business-owner/business-property-statement-filing",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -6240,7 +6519,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "santa-clara.local-hazmat",
@@ -6290,14 +6570,14 @@
     "items": [
       {
         "id": "santa-cruz-ca.business-personal-property",
-        "title": "File Santa Cruz County business personal property return",
+        "title": "Check whether to file the Santa Cruz County business personal property return",
         "category": "filing",
         "authority": "Santa Cruz County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
         "url": [
-          "https://santacruzcountyca.gov/Departments/AssessorsOffice/BusinessPersonalProperty/BusinessProperty.aspx"
+          "https://santacruzcountyca.gov/Departments/AssessorsOffice/BusinessPersonalProperty/BusinessProperty.aspx",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -6310,7 +6590,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "santa-cruz-ca.transient-occupancy-tax-return",
@@ -6338,7 +6619,8 @@
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "santa-cruz.local-cottage-food",
@@ -6438,13 +6720,15 @@
     "items": [
       {
         "id": "shasta.business-personal-property",
-        "title": "File Shasta County business personal property return",
+        "title": "Check whether to file the Shasta County business personal property return",
         "category": "filing",
         "authority": "Shasta County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.shastacounty.gov/assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.shastacounty.gov/assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -6456,7 +6740,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "shasta.local-hazmat",
@@ -6510,13 +6795,15 @@
     "items": [
       {
         "id": "sierra-ca.business-personal-property",
-        "title": "File Sierra County business personal property return",
+        "title": "Check whether to file the Sierra County business personal property return",
         "category": "filing",
         "authority": "Sierra County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.sierracounty.ca.gov/170/Assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.sierracounty.ca.gov/170/Assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -6528,7 +6815,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "sierra.local-hazmat",
@@ -6580,13 +6868,15 @@
     "items": [
       {
         "id": "siskiyou.business-personal-property",
-        "title": "File Siskiyou County business personal property return",
+        "title": "Check whether to file the Siskiyou County business personal property return",
         "category": "filing",
         "authority": "Siskiyou County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.co.siskiyou.ca.us/assessor-recorder"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.co.siskiyou.ca.us/assessor-recorder",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -6598,7 +6888,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "siskiyou.business-license",
@@ -6724,12 +7015,15 @@
     "items": [
       {
         "id": "solano-ca.business-personal-property",
-        "title": "File Solano County business personal property return",
+        "title": "Check whether to file the Solano County business personal property return",
         "category": "filing",
         "authority": "Solano County Assessor-Recorder",
-        "description": "California businesses whose taxable business property cost $100,000 or more on January 1 (or that the assessor asks) file the Business Property Statement (Form BOE-571-L) with the county assessor by April 1 (next business day if a weekend or holiday); a late or missing statement means an estimated value plus a 10% penalty (Revenue and Taxation Code 463). The county's own assessor page was not individually confirmed; the state rule applies. The link is the state Board of Equalization property tax forms page.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "url": ["https://www.boe.ca.gov/proptaxes/forms.htm"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.boe.ca.gov/proptaxes/forms.htm",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -6741,7 +7035,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "solano-ca.transient-occupancy-tax-return",
@@ -6769,7 +7064,8 @@
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "solano.local-air",
@@ -6801,14 +7097,14 @@
     "items": [
       {
         "id": "sonoma-ca.business-personal-property",
-        "title": "File Sonoma County business personal property return",
+        "title": "Check whether to file the Sonoma County business personal property return",
         "category": "filing",
         "authority": "Sonoma County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. The Assessor no longer mails paper forms; businesses receive a Notice to File with e-filing credentials.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
         "url": [
-          "https://sonomacounty.gov/administrative-support-and-fiscal-services/clerk-recorder-assessor/assessor/business-and-personal-property"
+          "https://sonomacounty.gov/administrative-support-and-fiscal-services/clerk-recorder-assessor/assessor/business-and-personal-property",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -6821,7 +7117,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "sonoma-ca.transient-occupancy-tax-return",
@@ -6850,7 +7147,8 @@
           "rate": 10,
           "note": "The county's TOT return form adds 10% of the tax for a late return, with a further monthly charge for returns two or more months late."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "sonoma.local-food-health",
@@ -6975,12 +7273,15 @@
     "items": [
       {
         "id": "stanislaus-ca.business-personal-property",
-        "title": "File Stanislaus County business personal property return",
+        "title": "Check whether to file the Stanislaus County business personal property return",
         "category": "filing",
         "authority": "Stanislaus County Assessor",
-        "description": "California businesses whose taxable business property cost $100,000 or more on January 1 (or that the assessor asks) file the Business Property Statement (Form BOE-571-L) with the county assessor by April 1 (next business day if a weekend or holiday); a late or missing statement means an estimated value plus a 10% penalty (Revenue and Taxation Code 463). Stanislaus's assessor page confirms April 1 and the 10% penalty and offers e-file, paper and Standard Data Record filing. The link is the state Board of Equalization property tax forms page.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "url": ["https://www.boe.ca.gov/proptaxes/forms.htm"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.boe.ca.gov/proptaxes/forms.htm",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -6992,7 +7293,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "stanislaus-ca.transient-occupancy-tax-return",
@@ -7021,7 +7323,8 @@
           "rate": 20,
           "note": "10% within 30 days and 20% after, plus 0.5% monthly interest."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "stanislaus.local-hazmat",
@@ -7071,13 +7374,15 @@
     "items": [
       {
         "id": "sutter.business-personal-property",
-        "title": "File Sutter County business personal property return",
+        "title": "Check whether to file the Sutter County business personal property return",
         "category": "filing",
         "authority": "Sutter County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.suttercounty.org/government/county-departments/assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.suttercounty.org/government/county-departments/assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -7089,7 +7394,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "sutter.local-hazmat",
@@ -7206,13 +7512,15 @@
     "items": [
       {
         "id": "tehama.business-personal-property",
-        "title": "File Tehama County business personal property return",
+        "title": "Check whether to file the Tehama County business personal property return",
         "category": "filing",
         "authority": "Tehama County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.tehama.gov/government/departments/assessor/"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.tehama.gov/government/departments/assessor/",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -7224,7 +7532,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "tehama.local-cottage-food",
@@ -7342,13 +7651,15 @@
     "items": [
       {
         "id": "trinity-ca.business-personal-property",
-        "title": "File Trinity County business personal property return",
+        "title": "Check whether to file the Trinity County business personal property return",
         "category": "filing",
         "authority": "Trinity County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.trinitycounty.org/Assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.trinitycounty.org/Assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -7360,7 +7671,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "trinity-ca.building-permit",
@@ -7487,14 +7799,14 @@
     "items": [
       {
         "id": "tulare-ca.business-personal-property",
-        "title": "File Tulare County business personal property return",
+        "title": "Check whether to file the Tulare County business personal property return",
         "category": "filing",
         "authority": "Tulare County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
         "url": [
-          "https://tularecounty.ca.gov/assessor/property-information/business-owners/property-statements"
+          "https://tularecounty.ca.gov/assessor/property-information/business-owners/property-statements",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -7507,7 +7819,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "tulare-ca.transient-occupancy-tax-return",
@@ -7538,7 +7851,8 @@
           "basis": "not_stated",
           "note": "The county's published pages for this return give no late-penalty amount."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "tulare.local-cottage-food",
@@ -7597,13 +7911,15 @@
     "items": [
       {
         "id": "tuolumne.business-personal-property",
-        "title": "File Tuolumne County business personal property return",
+        "title": "Check whether to file the Tuolumne County business personal property return",
         "category": "filing",
         "authority": "Tuolumne County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.tuolumnecounty.ca.gov/200/Assessor"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.tuolumnecounty.ca.gov/200/Assessor",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -7615,7 +7931,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "tuolumne.local-hazmat",
@@ -7669,14 +7986,14 @@
     "items": [
       {
         "id": "ventura-ca.business-personal-property",
-        "title": "File Ventura County business personal property return",
+        "title": "Check whether to file the Ventura County business personal property return",
         "category": "filing",
         "authority": "Ventura County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
         "url": [
-          "https://assessor.venturacounty.gov/property-information/business-owners/property-statement-filing/"
+          "https://assessor.venturacounty.gov/property-information/business-owners/property-statement-filing/",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -7689,7 +8006,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "ventura-ca.transient-occupancy-tax-return",
@@ -7718,7 +8036,8 @@
           "rate": 10,
           "note": "County ordinance: 10% of the tax for late remittance and a second 10% if still unpaid after 30 days; 25% where nonpayment is fraudulent."
         },
-        "obligationType": "lodging_tax"
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "ventura.local-building",
@@ -7896,13 +8215,15 @@
     "items": [
       {
         "id": "yolo.business-personal-property",
-        "title": "File Yolo County business personal property return",
+        "title": "Check whether to file the Yolo County business personal property return",
         "category": "filing",
         "authority": "Yolo County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://boe.ca.gov/proptaxes/countycontacts.htm"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://boe.ca.gov/proptaxes/countycontacts.htm",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -7914,7 +8235,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "yolo.local-hazmat",
@@ -8033,13 +8355,15 @@
     "items": [
       {
         "id": "yuba.business-personal-property",
-        "title": "File Yuba County business personal property return",
+        "title": "Check whether to file the Yuba County business personal property return",
         "category": "filing",
         "authority": "Yuba County Assessor",
-        "description": "California business property statements (Form 571-L) are due April 1 and a 10% penalty applies if not filed by May 7. This is the Business Property Statement; businesses with $100,000 or more of taxable property must file even without a request.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "deadlineNote": "penalty after May 7",
-        "url": ["https://www.yuba.gov/departments/assessor/index.php"],
+        "description": "File Form 571-L if the assessor requests it or if the aggregate cost of taxable personal property in the county is $100,000 or more. For required annual filings, the statement is generally due April 1; check the assessor for the applicable deadline and late-filing rules.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.yuba.gov/departments/assessor/index.php",
+          "https://www.boe.ca.gov/proptaxes/business-property-statement-program/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "none",
@@ -8051,7 +8375,8 @@
           "rate": 10,
           "note": "10% of the assessed value of the unreported property when the statement is filed late or not at all (Rev. & Tax. Code 463)."
         },
-        "obligationType": "property_tax_return"
+        "obligationType": "property_tax_return",
+        "kind": "prompt"
       },
       {
         "id": "yuba.local-air",

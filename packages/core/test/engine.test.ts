@@ -188,10 +188,12 @@ describe("federal", () => {
 });
 
 describe("state", () => {
-  it("California LLC franchise tax and gross receipts fee", () => {
-    const items = getComplianceItems(profile({ entityType: "llc", zip: "90001", annualRevenue: 500_000 }));
-    expect(titles(items).some((t) => t.includes("$800"))).toBe(true);
-    expect(titles(items).some((t) => t.includes("Form 3536"))).toBe(true);
+  it("California LLC annual tax and California-source income fee", () => {
+    const items = getComplianceItems(
+      profile({ entityType: "llc", zip: "90001", californiaLlcTotalIncomeUsd: 500_000 }),
+    );
+    expect(items.find((i) => i.title === "Pay California annual entity tax")?.description).toContain("$800");
+    expect(items.find((i) => i.title.includes("Form 3536"))?.cost.amount).toBe(2_500);
   });
 
   it("workers' comp is derived from employee count and state thresholds", () => {
@@ -232,7 +234,7 @@ describe("state", () => {
         t.includes("income tax withholding"),
       );
     expect(has("77002")).toBe(false); // TX
-    expect(has("94105")).toBe(true);
+    expect(has("10001")).toBe(true); // NY; California uses one combined EDD account
   });
 
   it("formed elsewhere: foreign registration and foreign annual report in the operating state", () => {
@@ -274,7 +276,7 @@ describe("state", () => {
     const dba = (zip: string) =>
       getComplianceItems(
         profile({ entityType: "sole_proprietorship", zip, usesTradeName: true, county: "Kings" }),
-      ).find((i) => i.title.includes("DBA"));
+      ).find((i) => i.ruleId === "state.trade-name");
     expect(dba("94105")?.authority).toMatch(/Kings County — County clerk/);
     expect(dba("33101")?.authority).toMatch(/Florida/);
     expect(dba("29401")).toBeUndefined(); // SC: none
@@ -296,7 +298,9 @@ describe("state", () => {
         industry: "restaurant",
       }),
     );
-    expect(items.find((i) => i.id === "local.business-license:CA")?.title).toMatch(/San Francisco/);
+    expect(
+      items.find((i) => i.title === "Renew San Francisco Business Registration Certificate")?.authority,
+    ).toMatch(/San Francisco/);
     expect(items.find((i) => i.id === "industry.food-service:CA")?.authority).toMatch(
       /San Francisco County health department/,
     );

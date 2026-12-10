@@ -5,13 +5,9 @@ import addFormats from "ajv-formats";
 import { describe, expect, it } from "vitest";
 import { evaluate, type BusinessProfile, validateApplicability } from "../src";
 import { INDUSTRIES, STATES } from "../src";
-import { findCity, findCounty } from "../src/data";
-import localData from "../src/local";
+import { COUNTY_JURISDICTIONS, LOCAL_JURISDICTIONS, findCity, findCounty } from "../src/data";
 import { describeFee, describePenalty, feeCost, penaltyOf } from "../src/fee";
 import { describeTrigger } from "../src/trigger";
-
-const COUNTY_JURISDICTIONS = localData.counties;
-const LOCAL_JURISDICTIONS = localData.cities;
 
 const root = path.resolve(__dirname, "..");
 const read = (p: string) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
@@ -338,6 +334,10 @@ describe("city data files", () => {
       expect(j.status ?? "rules").toBe("rules");
     }
   });
+  it("keeps Palo Alto and East Palo Alto in their respective counties", () => {
+    expect(findCity("CA", "Palo Alto")?.counties).toEqual(["Santa Clara"]);
+    expect(findCity("CA", "East Palo Alto")?.counties).toEqual(["San Mateo"]);
+  });
   it("looks cities up regardless of punctuation and aliases", () => {
     expect(findCity("MO", "Saint Louis")?.city).toBe("St. Louis");
     expect(findCity("NY", "brooklyn")?.city).toBe("New York");
@@ -426,7 +426,9 @@ describe("county data files", () => {
       (i) => i.jurisdiction === "county" && /business personal property/i.test(i.title),
     );
     expect(item?.url?.every((url) => url.startsWith("https://"))).toBe(true);
-    expect(item?.nextDue).toBe("2027-04-01");
+    expect(item?.kind).toBe("prompt");
+    expect(item?.nextDue).toBeUndefined();
+    expect(item?.description).toContain("if the assessor requests it");
   });
 });
 

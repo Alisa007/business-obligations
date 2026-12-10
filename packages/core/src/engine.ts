@@ -145,11 +145,26 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
       '`profession` is required for pllc, pc, llp and the "professional_services" industry (use "other" if unlisted)',
     );
   }
+  if (
+    input.californiaFictitiousNameFiledOn !== undefined &&
+    !isIsoDate(input.californiaFictitiousNameFiledOn)
+  ) {
+    throw new InvalidProfileError("`californiaFictitiousNameFiledOn` must be YYYY-MM-DD");
+  }
   if (input.dissolutionDate !== undefined && !isIsoDate(input.dissolutionDate)) {
     throw new InvalidProfileError("`dissolutionDate` must be YYYY-MM-DD");
   }
   if (input.formationDate !== undefined && !isIsoDate(input.formationDate)) {
     throw new InvalidProfileError("`formationDate` must be YYYY-MM-DD");
+  }
+  for (const field of [
+    "californiaRegistrationDate",
+    "firstTaxYearStartDate",
+    "californiaPayrollThresholdDate",
+  ] as const) {
+    if (input[field] !== undefined && !isIsoDate(input[field])) {
+      throw new InvalidProfileError(`\`${field}\` must be YYYY-MM-DD`);
+    }
   }
   const fye = input.fiscalYearEndMonth ?? 12;
   if (!Number.isInteger(fye) || fye < 1 || fye > 12) {
@@ -160,6 +175,8 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
       throw new InvalidProfileError(`\`${name}\` must be a non-negative number`);
     }
   };
+  nonNeg("californiaLlcTotalIncomeUsd", input.californiaLlcTotalIncomeUsd);
+  nonNeg("californiaQuarterlyWagesUsd", input.californiaQuarterlyWagesUsd);
   nonNeg("employeeCount", input.employeeCount);
   nonNeg("fullTimeEmployeeCount", input.fullTimeEmployeeCount);
   if (input.ownerCount !== undefined && !(Number.isInteger(input.ownerCount) && input.ownerCount >= 1)) {
@@ -177,9 +194,26 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
   nonNeg("businessPropertyValueUsd", input.businessPropertyValueUsd);
   nonNeg("quarterlyPayrollUsd", input.quarterlyPayrollUsd);
   nonNeg("businessAgeYears", input.businessAgeYears);
+  nonNeg("placerTotCollectedPriorFiscalYearUsd", input.placerTotCollectedPriorFiscalYearUsd);
   nonNeg("annualRevenue", input.annualRevenue);
   nonNeg("annualNetIncome", input.annualNetIncome);
   nonNeg("largestContractorPaymentUsd", input.largestContractorPaymentUsd);
+  nonNeg("californiaFreelanceContractTotalUsd", input.californiaFreelanceContractTotalUsd);
+  if (
+    input.californiaHarassmentCoveredWorkerCount !== undefined &&
+    (!Number.isInteger(input.californiaHarassmentCoveredWorkerCount) ||
+      input.californiaHarassmentCoveredWorkerCount < 0)
+  ) {
+    throw new InvalidProfileError("`californiaHarassmentCoveredWorkerCount` must be a non-negative integer");
+  }
+  if (
+    input.californiaUnclaimedPropertySchedule !== undefined &&
+    !["none", "general", "life_insurance"].includes(input.californiaUnclaimedPropertySchedule)
+  ) {
+    throw new InvalidProfileError(
+      "`californiaUnclaimedPropertySchedule` must be none, general or life_insurance",
+    );
+  }
   if (input.naics !== undefined && !/^\d{2,6}$/.test(input.naics)) {
     throw new InvalidProfileError("`naics` must be a 2 to 6 digit NAICS code");
   }

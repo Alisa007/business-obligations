@@ -1,8 +1,5 @@
 // An ordered plan for opening a restaurant LLC in Chicago.  node examples/launch-plan.mjs
-import { planLaunch, registerLocalData } from "business-obligations";
-import localData from "business-obligations/local";
-
-registerLocalData(localData);
+import { planLaunch } from "business-obligations";
 
 const plan = planLaunch(
   {

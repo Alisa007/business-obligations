@@ -1,11 +1,26 @@
+import { countyLabel, placeFacts } from "../jurisdiction";
 import { allHold, anyHold, validateApplicability } from "../applicability";
 import { feeCost, penaltyOf } from "../fee";
 import { draftSchedule } from "../rrule";
-import type { Rule } from "../types";
-import { findCity, findCounty, stateInfo, type CityLookup, type CountyLookup } from "../data";
+import type { ItemDraft, Rule } from "../types";
+import {
+  findCity,
+  findCounty,
+  normalizeCounty,
+  stateInfo,
+  type CityLookup,
+  type CountyLookup,
+} from "../data";
 import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
 import { isCorpLike, isUnincorporated } from "../entity";
+import { californiaIndependentFoodOffice, californiaHomeFood } from "./california-permits";
+import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
+import {
+  californiaRetailWithoutNaics,
+  worksiteScopeMatches,
+  stableWorksiteItemKey,
+} from "./california-worksite";
 
 /**
  * The seed items that apply to this business: one of the item's `appliesTo` tags matches the profile, and every
@@ -32,15 +47,22 @@ export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] 
           throw new Error(`Invalid appliesWhenAny on ${it.id}: ${issue}`);
         }
       }
-      return true;
+      // The county seed doesn't govern the three independent city health jurisdictions or home-food programs.
+      return (
+        it.id !== "los-angeles-ca.food-establishment-permit" ||
+        (!californiaIndependentFoodOffice(p) && !californiaHomeFood(p))
+      );
     })
     .filter(
       (it) =>
         (!it.naics && !it.activities) ||
         it.naics?.some((prefix) => p.naics?.startsWith(prefix)) ||
+        californiaRetailWithoutNaics(it.id, p) ||
         it.activities?.some((activity) => p.activities?.includes(activity)),
     )
-    .filter((it) => allHold(it.appliesWhen, p) && anyHold(it.appliesWhenAny, p))
+    .filter(
+      (it) => allHold(it.appliesWhen, p) && anyHold(it.appliesWhenAny, p) && worksiteScopeMatches(it.id, p),
+    )
     .filter((it) =>
       it.appliesTo.some(
         (tag) =>
@@ -61,8 +83,10 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
   const checkedOn = it.checkedOn ?? entryCheckedOn;
   const level = it.verificationLevel ?? "requirement";
   const confirmed = level === "requirement";
+  const key = stableWorksiteItemKey(it.id);
   return {
-    ...(confirmed ? {} : { kind: "prompt" as const, verificationLevel: level }),
+    ...(key ? { key } : {}),
+    ...(!confirmed || it.kind === "prompt" ? { kind: "prompt" as const, verificationLevel: level } : {}),
     ...(it.obligationType ? { obligationType: it.obligationType } : {}),
     ...(it.classification ? { classification: it.classification } : {}),
     ...(it.issuerLevel ? { issuerLevel: it.issuerLevel } : {}),
@@ -91,6 +115,8 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
 }
 
 const INPUTS = [
+  "industry",
+  "naics",
   "state",
   "employeeCount",
   "sellsTaxableGoods",
@@ -144,6 +170,63 @@ export function seededCityRule(lookup: CityLookup, id = "local.seeded-city"): Ru
   };
 }
 
+const INCORPORATED_JEFFERSON = new Set([
+  "grand isle",
+  "gretna",
+  "harahan",
+  "kenner",
+  "jean lafitte",
+  "westwego",
+]);
+
+function countyItemAtPlace(it: LocalItem, p: ResolvedProfile): boolean {
+  if (
+    (it.id === "caddo-la.unincorporated-occupational-license" || it.id === "caddo-la.mpc-occupancy") &&
+    p.city.trim().toLowerCase() === "shreveport"
+  ) {
+    // A Shreveport profile already receives the city pathway. Where the address
+    // is outside city limits, the local plan needs the actual parish location.
+    return false;
+  }
+
+  // Recognized municipalities have their own occupational and lodging permits. Other addresses
+  // get a boundary check, not a definitive unincorporated-area requirement.
+  return !(
+    (it.id === "jefferson-parish-la.occupational-license" ||
+      it.id === "jefferson-parish-la.lodging-license") &&
+    INCORPORATED_JEFFERSON.has(p.city.trim().toLowerCase())
+  );
+}
+
+/** A postal alias or ZIP is not evidence that an address is outside municipal limits. */
+const unincorporatedLocation = (p: ResolvedProfile): boolean | undefined => {
+  if (p.inUnincorporatedArea !== undefined) {
+    return p.inUnincorporatedArea;
+  }
+  const place = { ...p, city: findCity(p.state, p.city, p.county)?.city ?? p.city };
+  return placeFacts({ jurisdiction: "city", state: p.state }, place)?.incorporated === true
+    ? false
+    : undefined;
+};
+
+function countyItemSchedule(it: LocalItem, p: ResolvedProfile) {
+  if (it.id !== "placer-ca.transient-occupancy-tax-return") {
+    return draftSchedule(it);
+  }
+  const amount = p.placerTotCollectedPriorFiscalYearUsd;
+  if (amount === undefined) {
+    return {
+      frequency: "ongoing" as const,
+      deadline: "Normally quarterly; monthly if prior fiscal-year occupancy tax collected exceeded $400,000",
+    };
+  }
+  const byMonth = amount > 400_000 ? "1,2,3,4,5,6,7,8,9,10,11,12" : "1,4,7,10";
+  return draftSchedule({
+    rrule: `FREQ=YEARLY;BYMONTH=${byMonth};BYMONTHDAY=-1`,
+    deadlineNote: "confirm the county date if the post office is closed",
+  });
+}
+
 /**
  * A rule that emits county-level items from county seeds (for example business personal property returns filed
  * with the county assessor). Pass your own list with `seededCountyRule(indexCounties(seeds), "my.counties")`.
@@ -152,22 +235,47 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
   return {
     id,
     description: "County-level filings and licences for seeded counties (see data/counties/)",
-    inputs: [...INPUTS],
+    inputs: [...INPUTS, "inUnincorporatedArea", "placerTotCollectedPriorFiscalYearUsd"],
     when: (p) => (lookup(p.state, p.county)?.items.length ?? 0) > 0,
     items: (p) => {
       const j = lookup(p.state, p.county)!;
-      return applicable(j.items, p).map((it) => ({
-        title: it.title,
-        category: it.category,
-        jurisdiction: "county" as const,
-        state: p.state,
-        authority: it.authority,
-        description: it.description,
-        ...draftSchedule(it),
-        url: it.url ? [...it.url] : undefined,
-        ...extras(it, j.checkedOn),
-        reason: `Business is located in ${j.county} County, ${j.state}`,
-      }));
+      return applicable(j.items, p)
+        .filter((it) => countyItemAtPlace(it, p))
+        .filter((it) => matchesCaliforniaCountyServiceArea(it.id, p))
+        .flatMap((it): ItemDraft[] => {
+          const unincorporated = it.requiresUnincorporatedLocation ? unincorporatedLocation(p) : true;
+          if (unincorporated === false) {
+            return [];
+          }
+          const detail = extras(it, j.checkedOn);
+          return [
+            {
+              title:
+                unincorporated === undefined && it.obligationType === "lodging_tax"
+                  ? "Check whether county lodging tax applies to your address"
+                  : it.title,
+              category: it.category,
+              jurisdiction: "county",
+              state: p.state,
+              authority: it.authority,
+              description: it.description,
+              url: it.url ? [...it.url] : undefined,
+              reason: `Business is located in ${countyLabel(j.county, j.state)}, ${j.state}`,
+              ...detail,
+              ...(unincorporated === undefined
+                ? {
+                    kind: "prompt" as const,
+                    verificationLevel: "page_only" as const,
+                    frequency: "ongoing" as const,
+                    penalty: undefined,
+                    provenance: detail.provenance
+                      ? { ...detail.provenance, confidence: "unconfirmed" as const }
+                      : undefined,
+                  }
+                : countyItemSchedule(it, p)),
+            },
+          ];
+        });
     },
   };
 }
@@ -176,16 +284,68 @@ export const localRules: Rule[] = [
   {
     id: "local.business-license",
     description: "General local business license for the state's licensing regime",
-    inputs: ["state", "city", "county", "zip"],
-    when: () => true,
+    inputs: ["state", "city", "county", "zip", "homeBased"],
+    when: (p) => {
+      if (p.state === "CA") {
+        const city = findCity(p.state, p.city, p.county);
+        const matchingCounty = city?.counties.some(
+          (county) => normalizeCounty(county) === normalizeCounty(p.county),
+        );
+        // Only an affirmative city finding can remove the generic card; empty or unresearched is not enough.
+        if (matchingCounty && city?.notRequired?.includes("business_license")) {
+          return false;
+        }
+      }
+      return (
+        !["MT", "LA", "CA"].includes(p.state) ||
+        ![
+          ...(findCity(p.state, p.city, p.county)?.items ?? []),
+          ...(p.state === "LA"
+            ? (findCounty(p.state, p.county)?.items ?? []).filter((it) => countyItemAtPlace(it, p))
+            : []),
+        ].some(
+          (it) =>
+            it.supersedes?.includes("local.business-license") &&
+            applicable([it], p).length > 0 &&
+            (p.state !== "CA" ||
+              (it.kind !== "prompt" && (it.verificationLevel ?? "requirement") === "requirement")),
+        )
+      );
+    },
     items: (p) => {
       const s = stateInfo(p.state);
+      if (p.state === "CA") {
+        const outsideCity = unincorporatedLocation(p);
+        const hasCityRequirement =
+          outsideCity !== true &&
+          applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some(
+            (it) =>
+              it.obligationType === "business_license" &&
+              (it.verificationLevel ?? "requirement") === "requirement",
+          );
+        if (hasCityRequirement) {
+          return [];
+        }
+        return {
+          title: "Check whether a local business license is required",
+          category: "license",
+          jurisdiction: outsideCity === true ? "county" : "city",
+          state: p.state,
+          authority: "Local city or county licensing office",
+          description: s.local.description,
+          frequency: "once",
+          kind: "prompt",
+          verificationLevel: "page_only",
+          reason: `Business is located in ${p.city}, ${p.state}`,
+          url: s.local.url,
+        };
+      }
       return {
-        title: `${s.local.title} — ${p.city}, ${p.county} County, ${s.name}`,
+        title: `${s.local.title} — ${p.city}, ${countyLabel(p.county, p.state)}, ${s.name}`,
         category: "license",
         jurisdiction: "city",
         state: p.state,
-        authority: `${s.local.authority}: ${p.city} / ${p.county} County${p.zip ? ` (ZIP ${p.zip})` : ""}`,
+        authority: `${s.local.authority}: ${p.city} / ${countyLabel(p.county, p.state)}${p.zip ? ` (ZIP ${p.zip})` : ""}`,
         description: s.local.description,
         rrule: "FREQ=YEARLY",
         anchor: "license_issued",
@@ -212,7 +372,12 @@ export const localRules: Rule[] = [
     id: "local.home-occupation",
     description: "Home occupation permit",
     inputs: ["homeBased", "city", "county", "state"],
-    when: (p) => p.homeBased,
+    when: (p) =>
+      p.homeBased &&
+      ((p.state !== "MT" && p.state !== "LA") ||
+        !applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some((it) =>
+          it.supersedes?.includes("local.home-occupation"),
+        )),
     items: (p) => {
       const url = stateInfo(p.state).local.url;
       return {
@@ -220,7 +385,7 @@ export const localRules: Rule[] = [
         category: "permit",
         jurisdiction: "city",
         state: p.state,
-        authority: `${p.city} (${p.county} County) planning/zoning department`,
+        authority: `${p.city} (${countyLabel(p.county, p.state)}) planning/zoning department`,
         description:
           "Home-based businesses need a home occupation permit and must comply with zoning limits (signage, customers, employees).",
         frequency: "once",
@@ -243,15 +408,49 @@ export const localRules: Rule[] = [
     id: "local.certificate-of-occupancy",
     description: "Certificate of occupancy for commercial premises",
     inputs: ["homeBased", "industry", "city", "county", "state", "floorAreaSqFt"],
-    when: (p) => !p.homeBased && p.industry !== "transportation",
+    when: (p) =>
+      !p.homeBased &&
+      p.industry !== "transportation" &&
+      ((p.state !== "MT" && p.state !== "LA") ||
+        !applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some((it) =>
+          it.supersedes?.includes("local.certificate-of-occupancy"),
+        )),
     items: (p) => {
       const url = stateInfo(p.state).local.url;
+      if (p.state === "CA") {
+        const city = findCity(p.state, p.city, p.county);
+        if (
+          city?.items.some(
+            (it) => it.obligationType === "certificate_of_occupancy" && applicable([it], p).length > 0,
+          )
+        ) {
+          return [];
+        }
+        const sandiego = city?.city === "San Diego";
+        return {
+          title: "Check whether your premises need a new certificate of occupancy",
+          authority: "Local building department",
+          description: sandiego
+            ? "San Diego issues new certificates for projects such as new nonresidential buildings and changes in occupancy classification. It does not issue a new certificate solely for a change of tenant or owner, or remodeling that leaves occupancy and occupant load unchanged. Ask for the existing certificate when appropriate."
+            : "Confirm that the premises are already approved for your intended use. A new certificate may be required for new construction or a change in use or occupancy classification; a new tenant alone does not necessarily need a new certificate.",
+          category: "permit",
+          state: p.state,
+          jurisdiction: "city",
+          frequency: "once",
+          kind: "prompt",
+          verificationLevel: "page_only",
+          url: sandiego
+            ? ["https://www.sandiego.gov/development-services/forms-publications/information-bulletin/585"]
+            : url,
+          reason: "Business operates from commercial premises",
+        };
+      }
       return {
         title: `Obtain certificate of occupancy for premises in ${p.city}`,
         category: "permit",
         jurisdiction: "city",
         state: p.state,
-        authority: `${p.city} (${p.county} County) building department`,
+        authority: `${p.city} (${countyLabel(p.county, p.state)}) building department`,
         description: "The commercial space must be approved for its intended use before operating.",
         frequency: "once",
         cost: {
@@ -295,6 +494,26 @@ export const premisesRules: Rule[] = [
     when: (p) => p.hasSignage === true,
     items: (p) => {
       const url = stateInfo(p.state).local.url;
+      if (p.state === "CA") {
+        const city = findCity(p.state, p.city, p.county);
+        if (city?.items.some((it) => it.obligationType === "sign_permit" && applicable([it], p).length > 0)) {
+          return [];
+        }
+        return {
+          title: "Check whether exterior signage needs a permit",
+          authority: "Local planning or building department",
+          description:
+            "Check local sign rules before installation or alteration. Permit requirements depend on the sign type, size, lighting and location; some signs or changes are exempt. Zoning and design standards may still apply.",
+          category: "permit",
+          state: p.state,
+          jurisdiction: "city",
+          frequency: "once",
+          kind: "prompt",
+          verificationLevel: "page_only",
+          url,
+          reason: "Business displays exterior signage",
+        };
+      }
       return {
         title: "Obtain a sign permit before installing exterior signage",
         category: "permit",

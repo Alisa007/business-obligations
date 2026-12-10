@@ -66,6 +66,12 @@ export interface BusinessProfile {
   city?: string;
   /** County of the principal place of business (names the county clerk / health department). Required except for the `"federal"` scope. */
   county?: string;
+  /** The business address is outside incorporated municipal limits. Use an address-level determination, not a ZIP/postal city. */
+  inUnincorporatedArea?: boolean;
+  /** Placer County transient occupancy tax collected in the prior fiscal year, not gross lodging revenue. */
+  placerTotCollectedPriorFiscalYearUsd?: number;
+  /** ISO date of the most recent open California fictitious business name statement filing. */
+  californiaFictitiousNameFiledOn?: string;
   /** Two-letter code. Optional when `zip` is given (derived from it); required without a ZIP. */
   state?: string;
   /** State of formation if different from the operating state (e.g. a Delaware LLC operating in TX). */
@@ -78,6 +84,22 @@ export interface BusinessProfile {
   sCorpElection?: boolean;
   /** ISO date (YYYY-MM-DD) the entity was formed; enables anniversary-based due dates. */
   formationDate?: string;
+  /** First California Secretary of State formation/registration date if not already given as domestic formationDate. */
+  californiaRegistrationDate?: string;
+  /** Meets California FTB doing-business tests independently of physical presence; omit if not known. */
+  californiaDoingBusiness?: boolean;
+  /** Start of the entity's first taxable year, not necessarily the date it registers in California. */
+  firstTaxYearStartDate?: string;
+  /** Form 568 California-source total income (including applicable cost of goods sold), not worldwide revenue. */
+  californiaLlcTotalIncomeUsd?: number;
+  /** All California retail sales are covered by registered marketplace facilitators; no separate California sales-tax activity. */
+  californiaMarketplaceOnly?: boolean;
+  /** Wages paid by a commercial employer in California in the relevant calendar quarter. */
+  californiaQuarterlyWagesUsd?: number;
+  /** Date within the quarter the commercial employer first paid over $100 of California wages. */
+  californiaPayrollThresholdDate?: string;
+  /** Already has a California EDD employer payroll tax account. */
+  californiaPayrollRegistered?: boolean;
   /** Fiscal year-end month, 1–12. Defaults to 12 (calendar year). */
   fiscalYearEndMonth?: number;
   /**
@@ -123,6 +145,16 @@ export interface BusinessProfile {
   priorYearPayrollTaxLiability?: number;
   /** Largest amount paid to any single independent contractor in the year, USD. Defaults to 0. */
   largestContractorPaymentUsd?: number;
+  /** California reportable property status: none, general non-life-insurance schedule, or the separate life-insurance schedule. Omit if not confirmed. */
+  californiaUnclaimedPropertySchedule?: "none" | "general" | "life_insurance";
+  /** Qualifying professional-services contract amount plus covered same-party contracts in the immediately preceding 120 days. */
+  californiaFreelanceContractTotalUsd?: number;
+  /** The service recipient has confirmed this contractor requires California EDD form DE 542. */
+  californiaIndependentContractorReportRequired?: boolean;
+  /** An incident has occurred that requires notification of affected California residents. */
+  hasCaliforniaNotifiableDataBreach?: boolean;
+  /** Employer-wide count under California harassment-training rules, including countable nonemployees, when known. */
+  californiaHarassmentCoveredWorkerCount?: number;
   sellsTaxableGoods?: boolean;
   /** Operated from the owner's residence. */
   homeBased?: boolean;
@@ -185,6 +217,7 @@ export interface SourceRef {
   /** Date the source was last retrieved and read (the provenance's `checkedOn`). */
   retrievedOn?: string;
   /** Internet Archive link that resolves to the latest snapshot, for pages and PDFs that move or disappear. */
+  /** Wayback Machine capture history. A snapshot may not exist. */
   archiveUrl: string;
 }
 

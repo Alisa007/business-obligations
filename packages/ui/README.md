@@ -196,6 +196,7 @@ const fr: Messages = { ...messages.en, fileFormation: "Constitution", knownFees:
 `messages.en` and `messages.es` are the bundled tables, and `getMessages("es-MX")` picks one from a locale code.
 Text from the data stays in English until it goes through `localize` / `localizePlan`.
 
-## City and county data
+## License
 
-Call `registerLocalData` from `business-obligations` with `business-obligations/local/<STATE>` data before rendering; otherwise city and county details are missing.
+Original package material is available under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+Earlier versions distributed under MIT retain their original license. Third-party terms remain unchanged.

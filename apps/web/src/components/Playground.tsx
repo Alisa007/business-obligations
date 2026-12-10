@@ -1,6 +1,5 @@
 "use client";
 
-import "../lib/localData";
 import { useEffect, useRef, useState } from "react";
 import { H1, Paragraph, ScrollView, Tabs, Text, XStack, YStack } from "tamagui";
 import { DISCLAIMER } from "business-obligations";

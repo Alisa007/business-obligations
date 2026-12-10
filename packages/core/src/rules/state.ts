@@ -1,10 +1,15 @@
+import { californiaFictitiousName } from "./state-california-fictitious-name";
+import { employerItems } from "./state-employer";
+import { louisianaIncomeReturns, louisianaSalesTax } from "./state-louisiana";
 import { describeFee, feeCost, penaltyOf } from "../fee";
+import { addDays } from "../iso";
 import { draftSchedule, resolveSchedule } from "../rrule";
 import type { ItemDraft, Presence, ResolvedProfile, Rule } from "../types";
 import { professionBoard, stateInfo as info } from "../data";
 import { DUTY_ITEMS } from "../data/duties";
 import { EMPLOYER_ITEMS } from "../data/employers";
 import { applicable, extras } from "./local";
+import { countyLabel } from "../jurisdiction";
 import type { BoardRef } from "../data";
 import type { EntityTaxDetail, ReportRule } from "../data/types";
 import { isCorpLike, isLlcLike, isLlcSubtype, isProfessionalEntity, isSeparateEntity } from "../entity";
@@ -51,6 +56,28 @@ const reportFor = (p: ResolvedProfile, state: string): ReportRule | null =>
 const FREE = (note: string) => ({ basis: "none" as const, amount: 0, currency: "USD" as const, note });
 const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
 
+const CONDITIONAL = { kind: "prompt", verificationLevel: "page_only" } as const;
+const CA_FTB = "California Franchise Tax Board";
+const CA_LLC = "https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html";
+const CA_FTB_NEXUS = "https://www.ftb.ca.gov/file/business/doing-business-in-california.html";
+const CA_CORPORATIONS = "https://www.ftb.ca.gov/forms/misc/1060.html";
+const CA_SB122 = "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/index.html";
+const CA_MARKETPLACE = "https://cdtfa.ca.gov/formspubs/pub51/getting-started-and-filing-your-return.htm";
+const CA_SOS_STATEMENT = "https://www.sos.ca.gov/business-programs/business-entities/statements";
+
+const taxAsCorporation = (p: ResolvedProfile) => p.taxTreatment === "c_corp" || p.taxTreatment === "s_corp";
+const caRegistration = (p: ResolvedProfile) =>
+  p.californiaRegistrationDate ?? (p.formationState === "CA" ? p.formationDate : undefined);
+const caEntityTaxReason = (p: ResolvedProfile): string | undefined =>
+  p.formationState === "CA" || p.californiaRegistrationDate
+    ? "Entity formed or registered in California"
+    : operating(p).some((x) => x.state === "CA") || p.californiaDoingBusiness
+      ? "Entity does business in California"
+      : undefined;
+
+const californiaLLCFee = (income: number) =>
+  income >= 5_000_000 ? 11_790 : income >= 1_000_000 ? 6_000 : income >= 500_000 ? 2_500 : 900;
+
 const registeredAgent = (state: string, reason: string): ItemDraft => {
   const s = info(state);
   return {
@@ -68,135 +95,6 @@ const registeredAgent = (state: string, reason: string): ItemDraft => {
     url: s.links.formation,
   };
 };
-
-function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
-  const s = info(x.state);
-  const n = x.employeeCount;
-  const reason = `${n} employee${n === 1 ? "" : "s"} in ${s.name}`;
-  const items: ItemDraft[] = [
-    {
-      title: `Register for unemployment insurance (${s.name})`,
-      category: "registration",
-      jurisdiction: "state",
-      state: x.state,
-      authority: s.labor.name,
-      description: "Employer account for state unemployment insurance contributions.",
-      cost: FREE("There is no fee to register; the tax is paid with the wage reports."),
-      ...penaltyOf({ penalty: s.penalties.unemployment }),
-      frequency: "once",
-      reason,
-      url: s.links.uiRegistration,
-    },
-    {
-      title: `File wage reports and pay unemployment insurance contributions (${s.name})`,
-      category: "payment",
-      jurisdiction: "state",
-      state: x.state,
-      authority: s.labor.name,
-      description: `Quarterly wage report and contribution payment. ${s.name} taxes the first $${s.unemployment.wageBase.toLocaleString("en-US")} of each employee's wages (${s.unemployment.year}); ${
-        s.unemployment.newEmployerRate === null
-          ? "new employers pay the industry average rate"
-          : `new employers pay ${s.unemployment.newEmployerRate}%`
-      }, and experience-rated rates range from ${s.unemployment.minRate}% to ${s.unemployment.maxRate}%.${s.unemployment.note ? ` ${s.unemployment.note}` : ""}`,
-      rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-      ...(s.unemployment.newEmployerRate !== null
-        ? {
-            cost: {
-              basis: "percent" as const,
-              rate: s.unemployment.newEmployerRate,
-              base: s.unemployment.wageBase,
-              estimate: true,
-              note: "New-employer rate on wages up to the wage base, per employee; experience rating changes it after the first years.",
-              currency: "USD" as const,
-            },
-          }
-        : {}),
-      ...penaltyOf({ penalty: s.penalties.unemployment }),
-      reason,
-      url: s.links.uiRegistration,
-    },
-    {
-      title: `Report new hires to the ${s.name} new hire directory`,
-      category: "filing",
-      jurisdiction: "state",
-      state: x.state,
-      authority: `${s.name} new hire reporting center`,
-      description:
-        "Federal law requires reporting each new hire within 20 days of hire (some states require sooner).",
-      frequency: "per_event",
-      cost: FREE("There is no fee to report a new hire."),
-      ...penaltyOf({ penalty: s.penalties.newHire }),
-      reason,
-      url: ["https://www.acf.hhs.gov/css/employers"],
-    },
-  ];
-  if (s.wageWithholding) {
-    items.splice(1, 0, {
-      title: `Register for state income tax withholding (${s.name})`,
-      category: "registration",
-      jurisdiction: "state",
-      state: x.state,
-      authority: s.revenue.name,
-      description:
-        "Withhold state income tax from wages and remit on the assigned deposit schedule; file annual reconciliation and W-2s.",
-      frequency: "once",
-      cost: FREE("There is no fee to register; the tax withheld is remitted on the deposit schedule."),
-      reason: `${s.name} levies income tax on wages; ${reason}`,
-      url: s.links.withholding ?? s.revenue.url,
-    });
-  }
-
-  const wc = s.workersComp.trigger;
-  const payroll = x.home ? p.annualPayroll : 0;
-  const minEmployees =
-    p.industry === "construction" && wc.constructionMinEmployees
-      ? wc.constructionMinEmployees
-      : wc.minEmployees;
-  const fullTime = x.home ? p.fullTimeEmployeeCount : n;
-  const wcRequired =
-    (n >= minEmployees &&
-      (wc.andAnnualPayrollOver === undefined || payroll > wc.andAnnualPayrollOver) &&
-      (wc.andAnnualPayrollAtLeast === undefined || payroll >= wc.andAnnualPayrollAtLeast)) ||
-    (wc.orAnnualPayroll !== undefined && x.home && n >= 1 && payroll >= wc.orAnnualPayroll) ||
-    (wc.orFullTimeEmployees !== undefined && fullTime >= wc.orFullTimeEmployees);
-  if (wcRequired) {
-    items.push({
-      title: wc.elective
-        ? `Decide whether to subscribe to workers' compensation insurance (${s.name}; elective)`
-        : `Carry workers' compensation insurance (${s.name})`,
-      category: "insurance",
-      jurisdiction: "state",
-      state: x.state,
-      authority: s.workersComp.agency,
-      description: wc.elective
-        ? `Coverage is optional for most private employers; non-subscribers lose common-law defenses in injury suits. Rule: ${s.workersComp.threshold}.`
-        : s.workersComp.stateFund
-          ? `Coverage must be purchased from the exclusive state fund. Required at: ${s.workersComp.threshold}.`
-          : `Required at: ${s.workersComp.threshold}.`,
-      frequency: "ongoing",
-      cost: VARIES("The premium depends on payroll, job classifications and the insurer's rates."),
-      ...penaltyOf({ penalty: s.penalties.workersComp }),
-      reason: `${reason} meets the ${s.name} threshold (${s.workersComp.threshold})`,
-      url: s.links.laborPosters,
-    });
-  }
-
-  if (s.paidLeave && n >= s.paidLeave.minEmployees) {
-    items.push({
-      title: s.paidLeave.title,
-      category: "payment",
-      jurisdiction: "state",
-      state: x.state,
-      authority: s.paidLeave.agency,
-      description: s.paidLeave.description,
-      rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-      cost: VARIES("Contributions are a share of payroll at the program's rate."),
-      reason: `${s.name} has a mandatory paid leave/disability program; ${reason}`,
-      url: s.links.laborPosters,
-    });
-  }
-  return items;
-}
 
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
@@ -305,6 +203,39 @@ export const stateRules: Rule[] = [
     }),
   },
   {
+    id: "state.ca-initial-statement",
+    description: "California first Statement of Information for LLCs and stock corporations",
+    inputs: [
+      "entityType",
+      "isFormed",
+      "formationState",
+      "multistate",
+      "formationDate",
+      "californiaRegistrationDate",
+    ],
+    when: (p) =>
+      p.isFormed &&
+      (isLlcSubtype(p) || (isCorpLike(p) && p.entityType !== "nonprofit")) &&
+      (registeredIn(p).includes("CA") || !!p.californiaRegistrationDate),
+    items: (p) => {
+      const date = caRegistration(p);
+      return {
+        title: "File the initial California Statement of Information",
+        category: "filing",
+        jurisdiction: "state",
+        state: "CA",
+        authority: "California Secretary of State",
+        description:
+          "The initial filing is separate from the recurring Statement of Information. For a business formed elsewhere, count from its first California registration, not its formation elsewhere.",
+        frequency: "once",
+        deadline: "Within 90 days of initial California formation or registration",
+        ...(date ? { due: { type: "date", date: addDays(date, 90) } } : {}),
+        reason: "A California LLC or stock corporation, or an equivalent entity registering in California",
+        url: [CA_SOS_STATEMENT],
+      };
+    },
+  },
+  {
     id: "state.annual-report",
     description: "Annual or biennial entity report with fee and deadline",
     inputs: ["entityType", "formationState", "isFormed", "multistate", "formationDate"],
@@ -337,93 +268,150 @@ export const stateRules: Rule[] = [
   {
     id: "state.entity-tax",
     description: "Entity-level income, franchise or gross-receipts taxes",
-    inputs: ["entityType", "isFormed", "multistate"],
+    inputs: [
+      "entityType",
+      "isFormed",
+      "multistate",
+      "sCorpElection",
+      "ownerCount",
+      "hasTaxExemptStatus",
+      "formationState",
+      "californiaRegistrationDate",
+      "californiaDoingBusiness",
+    ],
     when: (p) => p.isFormed && p.entityType !== "sole_proprietorship",
-    items: (p) =>
-      operating(p).map((x) => {
+    items: (p) => {
+      const states = operating(p);
+      if (isSeparateEntity(p) && caEntityTaxReason(p) && !states.some((x) => x.state === "CA")) {
+        states.push({ state: "CA", home: false, hasProperty: false, employeeCount: 0 });
+      }
+      return states.flatMap((x): ItemDraft[] => {
         const s = info(x.state);
-        return {
-          title: `Register for and file ${s.name} entity-level taxes`,
-          category: "filing" as const,
-          jurisdiction: "state" as const,
-          state: x.state,
-          authority: s.revenue.name,
-          description: s.entityTaxDetail
-            ? `${s.entityTax}. ${s.entityTaxDetail.summary}. ${entityTaxStatus(p, s.entityTaxDetail)}`
-            : `${s.entityTax}.`,
-          rrule: "FREQ=YEARLY",
-          anchor: "announced",
-          cost: VARIES(
-            "The tax depends on the entity's income, receipts or capital; there is no separate filing fee.",
-          ),
-          reason: `${p.entityType} with ${x.home ? "its principal place of business" : "employees or property"} in ${x.state}`,
-          url: s.links.entityTax,
-        };
-      }),
+        if (x.state === "LA") {
+          return louisianaIncomeReturns(x, p, s);
+        }
+        return [
+          {
+            title: `Register for and file ${s.name} entity-level taxes`,
+            category: "filing" as const,
+            jurisdiction: "state" as const,
+            state: x.state,
+            authority: s.revenue.name,
+            description: s.entityTaxDetail
+              ? `${s.entityTax}. ${s.entityTaxDetail.summary}. ${entityTaxStatus(p, s.entityTaxDetail)}`
+              : `${s.entityTax}.`,
+            rrule: "FREQ=YEARLY",
+            anchor: "announced",
+            cost: VARIES(
+              "The tax depends on the entity's income, receipts or capital; there is no separate filing fee.",
+            ),
+            reason:
+              x.state === "CA" && caEntityTaxReason(p)
+                ? caEntityTaxReason(p)!
+                : `${p.entityType} with ${x.home ? "its principal place of business" : "employees or property"} in ${x.state}`,
+            url: x.state === "CA" ? [...s.links.entityTax, CA_FTB_NEXUS] : s.links.entityTax,
+          },
+        ];
+      });
+    },
   },
   {
     id: "state.ca-franchise-tax",
-    description: "California minimum franchise tax and LLC fee",
-    inputs: ["entityType", "state", "annualRevenue"],
+    description: "California minimum franchise tax, annual tax and LLC fee",
+    inputs: [
+      "entityType",
+      "state",
+      "isFormed",
+      "formationState",
+      "multistate",
+      "llcTaxClassification",
+      "sCorpElection",
+      "californiaRegistrationDate",
+      "californiaDoingBusiness",
+      "firstTaxYearStartDate",
+      "californiaLlcTotalIncomeUsd",
+    ],
     when: (p) =>
       p.isFormed &&
-      operating(p).some((x) => x.state === "CA") &&
-      (isLlcSubtype(p) ||
-        p.entityType === "c_corp" ||
-        p.entityType === "s_corp" ||
-        p.entityType === "pc" ||
-        p.entityType === "benefit_corp" ||
-        p.entityType === "pllc"),
+      !!caEntityTaxReason(p) &&
+      (isLlcLike(p) || (isCorpLike(p) && p.entityType !== "nonprofit")),
     items: (p) => {
+      const corp = taxAsCorporation(p);
+      const llc = isLlcSubtype(p);
+      const first = p.firstTaxYearStartDate;
+      const year = first ? Number(first.slice(0, 4)) : undefined;
+      const sb122 = !corp && year !== undefined && year >= 2027 && year <= 2029;
+      const reason = caEntityTaxReason(p)!;
       const out: ItemDraft[] = [
         {
-          title: "Pay California minimum franchise tax ($800)",
+          title: corp ? "Review California minimum franchise tax" : "Pay California annual entity tax",
           category: "payment",
           jurisdiction: "state",
           state: "CA",
-          authority: "California Franchise Tax Board",
-          description: isCorpLike(p)
-            ? "Minimum $800 franchise tax; S corporations pay the greater of $800 or 1.5% of net income."
-            : "Annual $800 minimum tax for LLCs (Form 3522), plus Form 568 / 100 / 100S return.",
-          rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=3",
-          anchor: "fiscal_year_start",
-          deadline:
-            "15th day of the 4th month of the tax year (estimated); return due 15th day of 3rd/4th month after year end",
-          cost: { basis: "flat", amount: 800, currency: "USD" },
-          reason: "Entity is doing business in California",
-          url: [
-            isCorpLike(p)
-              ? "https://www.ftb.ca.gov/file/business/types/corporations/index.html"
-              : "https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html",
-          ],
+          authority: CA_FTB,
+          description: corp
+            ? "The minimum is generally $800. A newly incorporated or qualified corporation generally does not owe the minimum in its first taxable year, but still owes any applicable income tax. LLCs taxed as corporations should verify their treatment with FTB."
+            : "The annual tax is generally $800. Under SB 122, qualifying newly formed LLCs not taxed as corporations, LPs and LLPs pay $400 for the first taxable year if it begins in 2027, 2028 or 2029, then $800 in later years. Verify short-year exceptions with FTB.",
+          ...(!corp && llc
+            ? {
+                rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=3",
+                anchor: "fiscal_year_start" as const,
+                deadline:
+                  "Generally the 15th day of the 4th month of the tax year; verify the initial short-year deadline",
+              }
+            : {
+                frequency: "ongoing" as const,
+                deadline: "Check the FTB instructions for your California entity type and tax year",
+              }),
+          cost: corp
+            ? VARIES("The first-year minimum may not apply; applicable income tax is separate.")
+            : sb122
+              ? VARIES(
+                  "The first taxable year provided is in the SB 122 window: $400 if the new entity qualifies, then $800 in later years.",
+                )
+              : VARIES(
+                  first === undefined
+                    ? "Generally $800; $400 for an eligible first taxable year beginning in 2027–2029."
+                    : "Generally $800; the first taxable year provided is outside the SB 122 reduction window.",
+                ),
+          reason,
+          url: corp
+            ? [CA_CORPORATIONS, CA_FTB_NEXUS]
+            : [
+                llc
+                  ? CA_LLC
+                  : p.entityType === "lp"
+                    ? "https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html"
+                    : "https://www.ftb.ca.gov/file/business/types/limited-liability-company/limited-liability-partnership.html",
+                CA_SB122,
+                CA_FTB_NEXUS,
+              ],
         },
       ];
-      if (isLlcSubtype(p) && p.annualRevenue >= 250_000) {
+      const income = p.californiaLlcTotalIncomeUsd;
+      if (llc && !corp && (income === undefined || income >= 250_000)) {
         out.push({
-          title: "Pay California LLC fee on gross receipts (Form 3536)",
+          key: "llc-fee",
+          title:
+            income === undefined
+              ? "Check whether the California LLC fee applies (Form 3536)"
+              : "Pay California LLC fee (Form 3536)",
           category: "payment",
           jurisdiction: "state",
           state: "CA",
-          authority: "California Franchise Tax Board",
+          authority: CA_FTB,
           description:
-            "Tiered annual fee for LLCs with California-source gross receipts of $250,000 or more.",
-          rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=5",
-          anchor: "fiscal_year_start",
-          deadline: "15th day of the 6th month of the tax year",
-          cost: {
-            basis: "flat",
-            amount:
-              p.annualRevenue >= 5_000_000
-                ? 11_790
-                : p.annualRevenue >= 1_000_000
-                  ? 6_000
-                  : p.annualRevenue >= 500_000
-                    ? 2_500
-                    : 900,
-            currency: "USD",
-          },
-          reason: `Annual revenue is ${p.annualRevenue}`,
-          url: ["https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html"],
+            "The tiered fee uses total income from or attributable to California, including applicable cost of goods sold, not total worldwide revenue. It applies at $250,000 or more.",
+          ...(income === undefined
+            ? { ...CONDITIONAL, frequency: "once" as const }
+            : { rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=5", anchor: "fiscal_year_start" as const }),
+          deadline: "Estimated fee due the 15th day of the 6th month of the tax year",
+          cost:
+            income === undefined
+              ? VARIES("Calculate California-source total income before choosing a fee tier.")
+              : { basis: "flat", amount: californiaLLCFee(income), currency: "USD" },
+          reason: income === undefined ? reason : `California-source total income is ${usd(income)}`,
+          url: [CA_LLC, "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2024/06.html"],
         });
       }
       return out;
@@ -457,12 +445,32 @@ export const stateRules: Rule[] = [
   {
     id: "state.sales-tax",
     description: "Sales tax registration and returns, including economic nexus",
-    inputs: ["sellsTaxableGoods", "industry", "multistate"],
+    inputs: ["sellsTaxableGoods", "industry", "multistate", "californiaMarketplaceOnly"],
     when: (p) => salesStates(p).length > 0,
     items: (p) =>
       salesStates(p).flatMap(({ x, reason }): ItemDraft[] => {
         const s = info(x.state);
         const agency = s.salesTax.agency ?? s.revenue;
+        if (x.state === "LA") {
+          return louisianaSalesTax(x, reason, s);
+        }
+        if (x.state === "CA" && p.californiaMarketplaceOnly === undefined) {
+          return [
+            {
+              ...CONDITIONAL,
+              title: "Check California seller registration and sales tax duties",
+              category: "registration",
+              jurisdiction: "state",
+              state: x.state,
+              authority: agency.name,
+              description:
+                "A seller with only California sales covered by a registered marketplace facilitator generally does not register or file for those sales. Direct sales and other taxable activities may require a seller's permit or use-tax registration. Existing account holders should confirm filing or closure with CDTFA.",
+              frequency: "once",
+              reason,
+              url: [CA_MARKETPLACE, ...s.links.salesTax],
+            },
+          ];
+        }
         if (!s.salesTax.statewide) {
           return [
             {
@@ -515,19 +523,31 @@ export const stateRules: Rule[] = [
             jurisdiction: "state" as const,
             state: x.state,
             authority: agency.name,
-            description: `Collect sales tax from customers and remit on the filing frequency assigned by the state.${
-              s.localSalesTax === "state_administered"
-                ? " Local sales taxes are collected and remitted on the same state return; the rate depends on the delivery location."
-                : ""
-            }`,
-            rrule: "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12",
-            anchor: "assigned",
+            description:
+              x.state === "CA"
+                ? "Collect California sales or use tax as applicable and file on CDTFA’s assigned monthly, quarterly, quarterly-prepayment, fiscal-yearly or calendar-yearly schedule. Quarterly prepayment applies if CDTFA notifies you; generally make two prepayments in addition to the return. Most prepayments are due on the 24th of the following month, with special May–June timing. Applicable district tax is reported on the same state return."
+                : `Collect sales tax from customers and remit on the filing frequency assigned by the state.${
+                    s.localSalesTax === "state_administered"
+                      ? " Local sales taxes are collected and remitted on the same state return; the rate depends on the delivery location."
+                      : ""
+                  }`,
+            ...(x.state === "CA"
+              ? { frequency: "ongoing" as const }
+              : { rrule: "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12", anchor: "assigned" as const }),
             ...penaltyOf(s.salesTax),
             cost: FREE("There is no fee to file; the tax is the amount the return reports."),
             deadline:
-              "As assigned by the state (monthly, quarterly or yearly, by the amount of tax collected)",
+              x.state === "CA"
+                ? "As assigned by CDTFA; check prepayment dates if notified"
+                : "As assigned by the state (monthly, quarterly or yearly, by the amount of tax collected)",
             reason,
-            url: s.links.salesTax ?? agency.url,
+            url:
+              x.state === "CA"
+                ? [
+                    "https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-returns-filing-dates.htm",
+                    "https://cdtfa.ca.gov/services/make-a-prepayment.htm",
+                  ]
+                : (s.links.salesTax ?? agency.url),
           },
           ...local,
         ];
@@ -536,17 +556,34 @@ export const stateRules: Rule[] = [
   {
     id: "state.employer",
     description: "Unemployment insurance, withholding, new hires, workers' comp and paid leave",
-    inputs: ["employeeCount", "annualPayroll", "industry", "multistate"],
-    when: (p) => p.presence.some((x) => x.employeeCount > 0),
-    items: (p) => p.presence.filter((x) => x.employeeCount > 0).flatMap((x) => employerItems(x, p)),
+    inputs: [
+      "employeeCount",
+      "annualPayroll",
+      "industry",
+      "multistate",
+      "californiaQuarterlyWagesUsd",
+      "californiaPayrollThresholdDate",
+      "californiaPayrollRegistered",
+    ],
+    when: (p) => !!p.californiaPayrollRegistered || p.presence.some((x) => x.employeeCount > 0),
+    items: (p) => {
+      const states = p.presence.filter(
+        (x) => x.employeeCount > 0 || (x.state === "CA" && p.californiaPayrollRegistered),
+      );
+      if (p.californiaPayrollRegistered && !states.some((x) => x.state === "CA")) {
+        states.push({ state: "CA", home: false, hasProperty: false, employeeCount: 0 });
+      }
+      return states.flatMap((x) => employerItems(x, p));
+    },
   },
   {
     id: "state.trade-name",
     description: "Assumed name / DBA registration at the level the state requires",
-    inputs: ["usesTradeName", "entityType", "state", "county", "city"],
+    inputs: ["usesTradeName", "entityType", "state", "county", "city", "californiaFictitiousNameFiledOn"],
     when: (p) => p.usesTradeName && info(p.state).dbaFiling !== "none",
     items: (p) => {
       const s = info(p.state);
+      if (p.state === "CA") return californiaFictitiousName(p);
       const where = s.dbaFiling;
       // Registered entities (LLCs, corporations, LPs) register their assumed names with the state filing agency.
       const entityRegisters = isSeparateEntity(p) && !s.dbaEntitiesFileLocally;
@@ -555,7 +592,7 @@ export const stateRules: Rule[] = [
       const authority = state
         ? agency.name
         : where === "county"
-          ? `${p.county} County — ${s.dbaOffice ?? "County clerk"} (${s.name})`
+          ? `${countyLabel(p.county, p.state)} — ${s.dbaOffice ?? "County clerk"} (${s.name})`
           : `${p.city} — ${s.dbaOffice ?? "Town clerk"} (${s.name})`;
       return {
         title: `Register assumed name / DBA with the ${authority}`,
@@ -578,10 +615,12 @@ export const stateRules: Rule[] = [
   },
 ];
 
-/** Presence entries that must register to collect sales tax, with the reason. */
 export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }[] {
   const out: { x: Presence; reason: string }[] = [];
   for (const x of p.presence) {
+    if (x.state === "CA" && p.californiaMarketplaceOnly === true) {
+      continue;
+    }
     if (x.home) {
       if (p.sellsTaxableGoods || p.industry === "retail" || p.industry === "restaurant") {
         out.push({ x, reason: "Business sells taxable goods" });
@@ -592,10 +631,20 @@ export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }
     const sales = x.salesUsd ?? 0;
     if (physical(x) && p.sellsTaxableGoods) {
       out.push({ x, reason: `Physical presence in ${x.state} and the business sells taxable goods` });
-    } else if (threshold !== null && sales >= threshold) {
+    } else if (
+      threshold !== null &&
+      (x.state === "LA"
+        ? !physical(x) && sales > threshold
+        : x.state === "CA"
+          ? sales > threshold
+          : sales >= threshold)
+    ) {
       out.push({
         x,
-        reason: `Sales of ${sales} into ${x.state} meet its economic nexus threshold of ${threshold}`,
+        reason:
+          x.state === "CA"
+            ? `Reported sales exceed ${usd(threshold)}; verify combined California sales of tangible personal property by you and related persons in the current or previous calendar year`
+            : `Sales of ${sales} into ${x.state} meet its economic nexus threshold of ${threshold}`,
       });
     } else if (threshold === null && sales > 0) {
       // No statewide sales tax; nothing to register for.
@@ -604,21 +653,125 @@ export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }
   return out;
 }
 
+// These California product rules apply to the California market, even without an in-state facility.
+const californiaMarketDutyIds = new Set([
+  "ca.packaging-producer-responsibility",
+  "ca.expanded-polystyrene-foodware-sales",
+  "ca.food-packaging-pfas-cookware-disclosure",
+]);
+
+const stateDutyPresence = (p: ResolvedProfile) =>
+  p.presence.filter((x) => physical(x) || (x.state === "CA" && (x.salesUsd ?? 0) > 0));
+/** These California reports can apply even to businesses with no physical California presence. */
+function californiaRemoteDuty(p: ResolvedProfile) {
+  const property = p.californiaUnclaimedPropertySchedule;
+  return (
+    (property !== undefined && property !== "none") ||
+    p.hasCaliforniaNotifiableDataBreach === true ||
+    p.californiaIndependentContractorReportRequired === true
+  );
+}
+
+function dutyPlaces(p: ResolvedProfile): Presence[] {
+  const states = stateDutyPresence(p);
+  if (californiaRemoteDuty(p) && !states.some((x) => x.state === "CA")) {
+    states.push({ state: "CA", home: false, hasProperty: false, employeeCount: 0 });
+  }
+  return states;
+}
+
+function californiaDutyFilter(it: { id: string }, x: Presence, p: ResolvedProfile): boolean {
+  if (x.state !== "CA") {
+    return true;
+  }
+  if (it.id === "ca.freelance-written-contract-check") {
+    return physical(x) && p.californiaFreelanceContractTotalUsd === undefined;
+  }
+  if (it.id === "ca.independent-contractor-report-check") {
+    return physical(x) && p.californiaIndependentContractorReportRequired === undefined;
+  }
+  if (physical(x)) {
+    return true;
+  }
+  // On a synthetic California presence, don't ascribe additional workplace or contractor obligations.
+  if (it.id === "ca.independent-contractor-report" || it.id === "ca.data-breach-notification") {
+    return true;
+  }
+  return it.id !== "ca.unclaimed-property-report" && it.id.includes("unclaimed-property");
+}
+
+function employerRuleItems(x: Presence, p: ResolvedProfile) {
+  const total = p.presence.reduce((count, at) => count + at.employeeCount, 0);
+  return (EMPLOYER_ITEMS[x.state] ?? []).flatMap((it) => {
+    const employeeCount =
+      it.id === "ca.harassment-prevention-training"
+        ? (p.californiaHarassmentCoveredWorkerCount ?? total)
+        : it.id === "ca.job-posting-pay-scale"
+          ? total
+          : x.employeeCount;
+    return applicable([it], { ...p, state: x.state, employeeCount, hasEmployees: true });
+  });
+}
+
 export const extraStateRules: Rule[] = [
   {
     id: "state.duties",
     description:
       "State duties that apply to any business operating in the state, such as unclaimed property reporting (see data/duties/)",
-    inputs: ["multistate"],
-    when: (p) => operating(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
+    inputs: [
+      "multistate",
+      "employeeCount",
+      "naics",
+      "activities",
+      "usesTradeName",
+      "businessPropertyValueUsd",
+      "largestContractorPaymentUsd",
+      "industry",
+      "foodService",
+      "californiaUnclaimedPropertySchedule",
+      "californiaFreelanceContractTotalUsd",
+      "californiaIndependentContractorReportRequired",
+      "hasCaliforniaNotifiableDataBreach",
+    ],
+    when: (p) => dutyPlaces(p).some((x) => (DUTY_ITEMS[x.state]?.length ?? 0) > 0),
     items: (p) =>
-      operating(p).flatMap((x) =>
-        applicable(DUTY_ITEMS[x.state] ?? [], {
-          ...p,
-          state: x.state,
-          employeeCount: x.employeeCount,
-          hasEmployees: x.employeeCount > 0,
-        }).map((it) => ({
+      dutyPlaces(p).flatMap((x) =>
+        applicable(
+          (DUTY_ITEMS[x.state] ?? []).filter((it) => {
+            // A remote employee does not mean the business offers accommodations in Montana.
+            if (it.id.startsWith("mt.lodging-") || it.id === "mt.public-accommodation-license") {
+              return x.home || x.hasProperty;
+            }
+            if (
+              it.id === "mt.unclaimed-property-report" ||
+              it.id === "mt.unclaimed-property-life-insurance"
+            ) {
+              const lifeInsurer =
+                p.naics?.startsWith("524113") === true || p.activities?.includes("life_insurance") === true;
+              return (it.id === "mt.unclaimed-property-life-insurance") === lifeInsurer;
+            }
+            if (it.id === "mt.contractor-wc-check") {
+              return x.home || x.hasProperty;
+            }
+            // A home-state trade name and a profile-wide equipment value are not state-by-state facts.
+            if (it.id === "mt.assumed-name-renewal") {
+              return x.home;
+            }
+            if (it.id.startsWith("mt.business-equipment-")) {
+              return x.home && p.presence.length === 1;
+            }
+            return (
+              californiaDutyFilter(it, x, p) ||
+              (x.state === "CA" && (x.salesUsd ?? 0) > 0 && californiaMarketDutyIds.has(it.id))
+            );
+          }),
+          {
+            ...p,
+            state: x.state,
+            employeeCount: x.employeeCount,
+            hasEmployees: x.employeeCount > 0,
+          },
+        ).map((it) => ({
           key: it.id,
           title: it.title,
           category: it.category,
@@ -631,7 +784,11 @@ export const extraStateRules: Rule[] = [
           ...extras(it, undefined),
           reason: x.home
             ? `Business operates in ${x.state}`
-            : `Business has employees or property in ${x.state}`,
+            : physical(x)
+              ? `Business has employees or property in ${x.state}`
+              : (x.salesUsd ?? 0) > 0
+                ? "Business reports sales into California"
+                : "The reporting requirement applies to California",
         })),
       ),
   },
@@ -641,8 +798,10 @@ export const extraStateRules: Rule[] = [
       "State employer mandates that depend on headcount: retirement plan registration, E-Verify and harassment training (see data/employers/)",
     inputs: [
       "employeeCount",
+      "activities",
       "multistate",
       "businessAgeYears",
+      "californiaHarassmentCoveredWorkerCount",
       "hasAutomatedPayrollSystem",
       "hasQualifiedRetirementPlan",
     ],
@@ -651,12 +810,7 @@ export const extraStateRules: Rule[] = [
       p.presence
         .filter((x) => x.employeeCount > 0)
         .flatMap((x) =>
-          applicable(EMPLOYER_ITEMS[x.state] ?? [], {
-            ...p,
-            state: x.state,
-            employeeCount: x.employeeCount,
-            hasEmployees: true,
-          }).map((it) => ({
+          employerRuleItems(x, p).map((it) => ({
             key: it.id,
             title: it.title,
             category: it.category,
@@ -696,6 +850,35 @@ export const extraStateRules: Rule[] = [
           reason: `${x.employeeCount} employees in ${x.state}, at or above the state's ${info(x.state).paidSickLeave!.minEmployees}-employee threshold`,
           url: info(x.state).links.laborPosters,
         })),
+  },
+  {
+    id: "state.ca-llc-return",
+    description: "California Form 568, separate from annual LLC tax and estimated fee",
+    inputs: ["entityType", "llcTaxClassification", "state", "formationState", "multistate", "isFormed"],
+    when: (p) =>
+      p.isFormed &&
+      isLlcSubtype(p) &&
+      (p.taxTreatment === "sole_prop" || p.taxTreatment === "partnership") &&
+      (p.formationState === "CA" || operating(p).some((x) => x.state === "CA")),
+    items: () => ({
+      title: "Check the California LLC return (Form 568)",
+      category: "filing",
+      jurisdiction: "state",
+      state: "CA",
+      authority: "California Franchise Tax Board",
+      kind: "prompt",
+      verificationLevel: "page_only",
+      description:
+        "An LLC classified as a partnership generally files Form 568 by the 15th day of the third month after its tax year ends. A disregarded single-member LLC generally files by the 15th day of the third month if its owner is a pass-through entity, or the fourth month for other owners, measured after the owner’s tax year ends. A weekend or holiday moves the deadline to the next business day. The return is separate from Form 3522 annual tax and any Form 3536 estimated fee.",
+      rrule: "FREQ=YEARLY",
+      anchor: "assigned",
+      deadline: "Original due date depends on tax classification and the tax year-end",
+      reason: "LLC registered or doing business in California",
+      url: [
+        "https://www.ftb.ca.gov/forms/2025/2025-568-booklet.html",
+        "https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html",
+      ],
+    }),
   },
   {
     id: "state.labor-posters",

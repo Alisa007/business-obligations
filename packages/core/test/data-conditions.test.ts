@@ -17,15 +17,12 @@ import {
   validateApplicability,
 } from "../src";
 import { PROFILE_FIELDS } from "../src";
-import localData from "../src/local";
+import { COUNTY_JURISDICTIONS, LOCAL_JURISDICTIONS } from "../src/data";
 import type { LocalItem } from "../src/data/types";
 import { applicable } from "../src/rules/local";
 import { EMPLOYER_ITEMS } from "../src/data/employers";
 import { INDUSTRY_ITEMS } from "../src/data/industries";
 import { describeSchedule, parseRRule, toRRule } from "../src/rrule";
-
-const COUNTY_JURISDICTIONS = localData.counties;
-const LOCAL_JURISDICTIONS = localData.cities;
 
 const root = path.resolve(__dirname, "..");
 const read = (p: string) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));

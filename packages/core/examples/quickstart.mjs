@@ -1,8 +1,5 @@
 // What does a small Austin LLC with two employees need?  node examples/quickstart.mjs
-import { evaluate, registerLocalData } from "business-obligations";
-import localData from "business-obligations/local";
-
-registerLocalData(localData);
+import { evaluate } from "business-obligations";
 
 const { items } = evaluate({
   entityType: "llc",
