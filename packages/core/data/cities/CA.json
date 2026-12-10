@@ -277,6 +277,56 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "berkeley.short-term-rental-host-registration",
+        "title": "Check Berkeley short-term rental host certification",
+        "authority": "City of Berkeley Planning & Development",
+        "description": "For covered short residential stays, obtain a short-term rental zoning certificate and put its number on listings. Check primary-residence and property-owner approval requirements, restrictions on eligible units, and the 90-day calendar-year limit for unhosted rentals. The city also directs registered hosts to remit the 12% transient occupancy tax and the separate 2% enforcement fee monthly. Stays of 14 consecutive days or more can trigger tenant protections.",
+        "url": [
+          "https://berkeleyca.gov/city-services/livable-neighborhoods/short-term-rentals",
+          "https://berkeleyca.gov/doing-business/operating-berkeley/business-tax/special-business-taxes"
+        ],
+        "category": "registration",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "activities": ["home-sharing", "short-term-rental", "short-term-residential-rental"]
+      },
+      {
+        "id": "berkeley.rent-board-registration",
+        "title": "Check Berkeley Rent Board registration and the annual fee",
+        "authority": "Berkeley Rent Board",
+        "description": "Check whether rental units are fully or partially covered and register them with the Rent Board, separately from the city business tax. The 2026–27 deadline was July 2, 2026. The Rent Board lists September 30 for the 2027–28 cycle under Measure X, subject to city certification in its guidance. Confirm the current cycle’s date and fees before filing; the two coverage categories can have different fees.",
+        "url": [
+          "https://rentboard.berkeleyca.gov/rights-responsibilities/registration",
+          "https://rentboard.berkeleyca.gov/laws-regulations/measure-x-changes-berkeleys-rent-ordinance"
+        ],
+        "category": "registration",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ]
       }
     ],
     "sourceUrl": [
@@ -2172,7 +2222,8 @@
       "Encino",
       "San Pedro",
       "Sherman Oaks",
-      "Woodland Hills"
+      "Woodland Hills",
+      "North Hills"
     ],
     "counties": ["Los Angeles"],
     "items": [
@@ -2199,7 +2250,8 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
       },
       {
         "id": "los-angeles.local-fire",
@@ -2219,6 +2271,34 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "los-angeles.commercial-tenant-listing",
+        "title": "Check Los Angeles commercial tenant listings with the business tax renewal",
+        "authority": "Los Angeles Office of Finance",
+        "description": "Owners, lessors and sublessors of office or commercial space in the City of Los Angeles must provide a list of their commercial tenants to the Office of Finance. Section VII of the business tax renewal asks for each tenant’s name, complete address including suite, and phone number. Follow the city’s renewal instructions for your filing period. This is not a requirement for an ordinary commercial tenant merely renting its own premises.",
+        "url": [
+          "https://finance.lacity.gov/commercial-tenant-listing",
+          "https://finance.lacity.gov/business-tax-renewal-instructions"
+        ],
+        "category": "filing",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "naics": ["531120"],
+        "activities": [
+          "commercial-property-leasing",
+          "commercial-landlord",
+          "commercial-subleasing",
+          "office-leasing"
+        ]
       }
     ],
     "sourceUrl": ["https://finance.lacity.gov/register-new-business"],
@@ -2619,6 +2699,37 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "oakland.city-lodging-tax-reporting-tiers",
+        "title": "Check Oakland lodging tax and receipt-based filing periods",
+        "authority": "Oakland Business Tax Division",
+        "description": "Taxable transient lodging is generally charged 14% for stays of up to 30 consecutive days. Oakland’s filing periods depend on prior calendar-year receipts: over $100,000 files by the 10th after each month; $5,000 to $99,999 files by the last day of the month after each quarter; under $5,000 files annually by January 31. Confirm treatment of any boundary or startup case not clearly covered by those brackets, registration and platform handling. Tax registration does not authorize the property’s land use.",
+        "url": [
+          "https://www.oaklandca.gov/Business/For-Business-Owners/Business-Taxes/Short-Term-Rental-or-Transient-Occupancy-Tax-TOT",
+          "https://library.municode.com/ca/oakland/codes/code_of_ordinances?nodeId=TIT4REFI_CH4.24TROCTA_4.24.070RERE"
+        ],
+        "category": "payment",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "naics": ["721110", "721120", "721191", "721199"],
+        "activities": [
+          "home-sharing",
+          "short-term-rental",
+          "short-term-residential-rental",
+          "lodging",
+          "hotel",
+          "motel",
+          "bed-and-breakfast"
+        ]
       }
     ],
     "sourceUrl": ["https://www.oaklandca.gov/services/apply-for-a-business-tax-certificate"],
@@ -3590,19 +3701,20 @@
         "title": "Renew San Francisco Business Registration Certificate",
         "category": "license",
         "authority": "San Francisco Office of the Treasurer & Tax Collector",
-        "description": "Every business operating in San Francisco must register and renew annually; fee depends on gross receipts.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=31",
-        "url": ["https://sftreasurer.org/business"],
+        "description": "Most businesses operating in San Francisco must register and renew annually. Starting in 2026, renewal is due on the last day of February through the unified Annual Business Registration and Tax Form.",
+        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1",
+        "url": ["https://www.sftreasurer.org/business/renew-business-registration"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
-          "note": "The city's page does not publish fee amounts: the first year's registration fee is waived for qualifying businesses."
+          "note": "The city publishes tiered fees based on San Francisco gross receipts."
         },
         "penalty": {
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "sf.gross-receipts-tax",
@@ -3610,32 +3722,12 @@
         "category": "payment",
         "authority": "San Francisco Office of the Treasurer & Tax Collector",
         "description": "Businesses over the small-business exemption threshold file the annual gross receipts tax return.",
-        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=28",
-        "url": ["https://sftreasurer.org/business"],
+        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1",
+        "url": ["https://sftreasurer.org/business/taxes-fees/gross-receipts-tax-gr-0"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
           "note": "The tax depends on the business type and gross receipts under the city's published schedule."
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
-        },
-        "obligationType": "other"
-      },
-      {
-        "id": "sf.payroll-expense-tax",
-        "title": "File San Francisco payroll expense tax return",
-        "category": "payment",
-        "authority": "San Francisco Office of the Treasurer & Tax Collector",
-        "description": "Payroll expense tax applies to businesses whose San Francisco payroll exceeds the exclusion amount.",
-        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=28",
-        "url": ["https://sftreasurer.org/business"],
-        "appliesTo": ["employees"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
         },
         "penalty": {
           "basis": "not_stated",
@@ -3730,6 +3822,88 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "sf.certified-host-quarterly-stay-report",
+        "title": "Check San Francisco’s quarterly report for certified short-term rental hosts",
+        "authority": "San Francisco Office of Short-Term Rentals",
+        "description": "Once your short-term rental certificate is approved, report hosted and unhosted stays to the Office of Short-Term Rentals at the end of January, April, July and October. File even when there were no stays and regardless of the booking platform. If your initial application is still pending, do not file yet. This report is separate from tax filings.",
+        "url": [
+          "https://sfplanning.org/fil/node/1994",
+          "https://sfplanning.org/str/maintain-your-certified-host-status"
+        ],
+        "category": "filing",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "activities": ["home-sharing", "short-term-rental", "short-term-residential-rental"]
+      },
+      {
+        "id": "sf.transient-occupancy-tax-filings",
+        "title": "Check San Francisco transient occupancy tax filings",
+        "authority": "San Francisco Treasurer & Tax Collector",
+        "description": "San Francisco generally charges 14% on stays of fewer than 30 days. Hotels and other regular operators generally file and pay by the last day of the next month. Short-term residential hosts generally file the uncovered portion of tax and tourism assessment annually by January 31; hosts booking exclusively through qualified website companies need not file that annual return. Residential hosts are not required to obtain a Certificate of Authority. These tax rules do not remove the separate quarterly report for certified hosts.",
+        "url": [
+          "https://sftreasurer.org/business/taxes-fees/transient-occupancy-tax-tot",
+          "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_business/0-0-0-1108",
+          "https://sfgov.legistar.com/LegislationDetail.aspx?GUID=0C912468-CE14-4B35-B2CF-8A4E561E7D75&ID=6478699"
+        ],
+        "category": "payment",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "naics": ["721110", "721120", "721191", "721199"],
+        "activities": [
+          "home-sharing",
+          "short-term-rental",
+          "short-term-residential-rental",
+          "lodging",
+          "hotel",
+          "motel",
+          "bed-and-breakfast"
+        ]
+      },
+      {
+        "id": "sf.rent-board-housing-inventory",
+        "title": "Check the San Francisco Rent Board Housing Inventory",
+        "authority": "San Francisco Rent Board",
+        "description": "Owners of covered residential units must update the Rent Board’s Housing Inventory annually by March 1. Check scope for the property and report each covered unit as needed. Substantial compliance is required for a license to impose an annual or banked rent increase where those rules apply. The inventory is separate from the Rent Board fee and short-term rental reporting.",
+        "url": [
+          "https://www.sf.gov/information/rent-board-housing-inventory-frequently-asked-questions-faq",
+          "https://data.sf.gov/Housing-and-Buildings/Rent-Board-Housing-Inventory/gdc7-dmcn"
+        ],
+        "category": "filing",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ]
       }
     ],
     "sourceUrl": ["https://sftreasurer.org/business"],
@@ -5261,7 +5435,7 @@
     "checkedOn": "2026-10-18",
     "sourceUrl": ["https://bl.fontana.org/Apply/GettingStarted/BusinessLicense"],
     "note": "Fontana requires businesses operating in the city to obtain a business license; licenses renew annually and expire one year from issuance, with a $36 application fee and $4 state CASp fee listed on the city application.",
-    "counties": ["Imperial", "San Bernardino"]
+    "counties": ["San Bernardino"]
   },
   {
     "city": "Modesto",
@@ -5454,6 +5628,34 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "pasadena.residential-rental-registry",
+        "title": "Check the Pasadena residential Rental Registry and housing fee",
+        "authority": "Pasadena Rent Stabilization Department",
+        "description": "Check which Pasadena residential rentals must be registered each year and whether the Rental Housing Fee or an exemption applies. The annual deadline is October 31; the 2026 window opened September 1 and late fees began November 8. The 2026–27 housing fee was $236.54 per covered unit; verify current fees and any announced grace period. Some changes to units or tenancies must also be reported within 30 days. This is not the city’s quarterly short-term rental lodging tax report.",
+        "url": [
+          "https://www.cityofpasadena.net/rent-stabilization/rental-registry/",
+          "https://www.cityofpasadena.net/rent-stabilization/tip-of-the-month/keeping-your-rental-registration-information-up-to-date/"
+        ],
+        "category": "registration",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -6629,6 +6831,34 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "santa-monica.transient-occupancy-tax",
+        "title": "Check Santa Monica’s separate lodging tax rates and monthly return",
+        "authority": "City of Santa Monica Finance Department",
+        "description": "Santa Monica’s ordinary transient occupancy rates are 15% for hotels and motels and 17% for home-sharing. Reports and remittance for the prior month are due on the first business day of the next month; tax not remitted by the last day of that month is delinquent. Verify platform collection, exemptions and any separately applicable tourism assessment or special-event rules.",
+        "url": ["https://www.santamonica.gov/Transient-Occupancy-Tax", "https://ecode360.com/42735851"],
+        "category": "payment",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "naics": ["721110", "721120", "721191", "721199"],
+        "activities": [
+          "home-sharing",
+          "short-term-rental",
+          "short-term-residential-rental",
+          "lodging",
+          "hotel",
+          "motel",
+          "bed-and-breakfast"
+        ]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -7741,6 +7971,28 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "alhambra.residential-short-term-rental-permit",
+        "title": "Check Alhambra short-term rental permit and business license",
+        "authority": "City of Alhambra Code Enforcement",
+        "description": "For residential rentals of 30 consecutive days or less, check eligibility and obtain both a residential rental business license and a short-term rental permit before listing or operating. Check the owner and dwelling eligibility rules, including restrictions on entities and accessory units. Submit the required inspection report for the initial application and renewal. The permit expires one year after issuance; the renewal application window does not authorize operation with an expired permit. The rental permit does not replace any tax reporting.",
+        "url": [
+          "https://www.alhambraca.gov/814/Short-Term-Rental-Regulations",
+          "https://www.alhambraca.gov/DocumentCenter/View/5863/STR-Ordinance-9232024O2M24-4836-posted-effective"
+        ],
+        "category": "license",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "verificationLevel": "page_only",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "activities": ["home-sharing", "short-term-rental", "short-term-residential-rental"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -9345,7 +9597,7 @@
     "sourceUrl": [
       "https://calosba.ca.gov/for-small-businesses-and-non-profits/set-up-your-business-in-california/"
     ],
-    "counties": ["Merced", "Madera"]
+    "counties": ["Madera"]
   },
   {
     "city": "Baldwin Park",
@@ -9533,7 +9785,7 @@
     "sourceUrl": [
       "https://calosba.ca.gov/for-small-businesses-and-non-profits/set-up-your-business-in-california/"
     ],
-    "counties": ["Santa Clara", "San Mateo"]
+    "counties": ["Santa Clara"]
   },
   {
     "city": "Redondo Beach",
@@ -18027,15 +18279,6 @@
     "note": "Newhall is a community within the Santa Clarita Valley and ZIP-based matching must use the actual city or unincorporated county jurisdiction."
   },
   {
-    "city": "North Hills",
-    "counties": ["Los Angeles"],
-    "status": "none",
-    "sourceUrl": ["https://lacounty.gov/muas/"],
-    "items": [],
-    "checkedOn": "2026-10-21",
-    "note": "North Hills is primarily within the City of Los Angeles; ZIP-based matching must use the business address jurisdiction rather than a separate North Hills city license."
-  },
-  {
     "city": "Oceano",
     "counties": ["San Luis Obispo"],
     "status": "none",
@@ -22892,11 +23135,31 @@
   {
     "city": "East Palo Alto",
     "counties": ["San Mateo"],
-    "items": [],
-    "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
-    "checkedOn": "2026-12-04",
-    "status": "unverified",
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "sourceUrl": ["https://www.cityofepa.org/finance/page/business-license"],
+    "checkedOn": "2026-12-09",
+    "status": "rules",
+    "items": [
+      {
+        "id": "east-palo-alto.business-license",
+        "title": "Obtain and renew an East Palo Alto business license",
+        "category": "license",
+        "authority": "City of East Palo Alto Business License Division",
+        "description": "Obtain a business license before starting operations in East Palo Alto. Licenses expire December 31; the city's licensing page lists December 31 for payment and a grace period through February 1.",
+        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
+        "url": [
+          "https://www.cityofepa.org/finance/page/business-license",
+          "https://eastpaloalto.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "varies",
+          "note": "Check the official license application for the tax and fees for your activity."
+        },
+        "penalty": { "basis": "unknown" },
+        "obligationType": "business_license",
+        "supersedes": ["local.business-license"]
+      }
+    ]
   },
   {
     "city": "El Cerrito",

@@ -334,6 +334,10 @@ describe("city data files", () => {
       expect(j.status ?? "rules").toBe("rules");
     }
   });
+  it("keeps Palo Alto and East Palo Alto in their respective counties", () => {
+    expect(findCity("CA", "Palo Alto")?.counties).toEqual(["Santa Clara"]);
+    expect(findCity("CA", "East Palo Alto")?.counties).toEqual(["San Mateo"]);
+  });
   it("looks cities up regardless of punctuation and aliases", () => {
     expect(findCity("MO", "Saint Louis")?.city).toBe("St. Louis");
     expect(findCity("NY", "brooklyn")?.city).toBe("New York");
@@ -422,7 +426,9 @@ describe("county data files", () => {
       (i) => i.jurisdiction === "county" && /business personal property/i.test(i.title),
     );
     expect(item?.url?.every((url) => url.startsWith("https://"))).toBe(true);
-    expect(item?.nextDue).toBe("2027-04-01");
+    expect(item?.kind).toBe("prompt");
+    expect(item?.nextDue).toBeUndefined();
+    expect(item?.description).toContain("if the assessor requests it");
   });
 });
 
