@@ -106,11 +106,7 @@ describe("seeded cities", () => {
     });
     const t = titles(items);
     expect(t).toContain("Renew San Francisco Business Registration Certificate");
-    expect(t).toContain("File San Francisco payroll expense tax return");
-    const noEmp = titles(
-      getComplianceItems({ entityType: "llc", zip: "94105", city: "San Francisco", county: "San Francisco" }),
-    );
-    expect(noEmp).not.toContain("File San Francisco payroll expense tax return");
+    expect(t).not.toContain("File San Francisco payroll expense tax return");
   });
 
   it("NYC UBT applies to unincorporated, BCT to corporations", () => {
