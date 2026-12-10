@@ -322,6 +322,28 @@
           "residential-rental-property",
           "long-term-residential-rental"
         ]
+      },
+      {
+        "id": "berkeley.business-location-zoning",
+        "title": "Obtain zoning approval for a Berkeley business location",
+        "category": "permit",
+        "authority": "City of Berkeley",
+        "description": "Obtain zoning approval before the city issues a business tax certificate for a Berkeley location. Depending on the use and address, this may be a Zoning Certificate, a home occupation Zoning Certificate, an Administrative Use Permit or a Use Permit with a public hearing. Check the use before committing to the location; a tax certificate does not authorize the use.",
+        "frequency": "once",
+        "appliesTo": ["all"],
+        "obligationType": "zoning",
+        "supersedes": ["local.home-occupation"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "url": [
+          "https://berkeleyca.gov/doing-business/operating-berkeley/zoning-approvals-your-business-location",
+          "https://berkeleyca.gov/doing-business/operating-berkeley/business-tax/new-business-tax-certificates"
+        ],
+        "checkedOn": "2026-12-09"
       }
     ],
     "sourceUrl": [
@@ -1888,12 +1910,15 @@
     "items": [
       {
         "id": "inglewood.business-tax-certificate",
-        "title": "Obtain an Inglewood business tax certificate",
+        "title": "Obtain and renew an Inglewood business tax certificate",
         "category": "license",
         "authority": "City of Inglewood Finance Department",
-        "description": "Inglewood requires a Business Tax Certificate for all persons conducting business in the city.",
-        "frequency": "once",
-        "url": ["https://www.cityofinglewood.org/371/Business-Licenses"],
+        "description": "Renew the business tax certificate annually. Standard annual flat-rate tax is due January 1; the related renewal statement is due by January 31. For tax computed on gross receipts, the statement is due the last day of February. Check your classification and exceptions. This is separate from the November 1 renewal for regulated businesses.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.cityofinglewood.org/417/Obtain-a-Business-Tax-Certificate",
+          "https://ecode360.com/43778781"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -1903,18 +1928,18 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "inglewood.business-license",
-        "title": "Renew an Inglewood business license when applicable",
+        "title": "Check whether an Inglewood regulatory business license applies",
         "category": "license",
         "authority": "City of Inglewood Finance Department",
-        "description": "Businesses requiring a regulatory Inglewood business license must submit renewal applications and fees annually by November 1.",
-        "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=1",
+        "description": "Only businesses in regulated categories need this separate license. If the city confirms your business needs one, file the renewal and fee by November 1 each year.",
         "url": ["https://www.cityofinglewood.org/371/Business-Licenses"],
         "appliesTo": ["all"],
-        "checkedOn": "2026-10-19",
+        "checkedOn": "2026-12-09",
         "feeDetail": {
           "basis": "varies",
           "note": "The city's page does not publish fee amounts: application fees vary by business category; a $15 move fee applies to a change of location."
@@ -1923,7 +1948,9 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "frequency": "ongoing",
+        "verificationLevel": "page_only"
       },
       {
         "id": "inglewood.building-permit",
@@ -2508,10 +2535,12 @@
         "title": "Register for and renew Oakland Business Tax Certificate",
         "category": "license",
         "authority": "City of Oakland Finance Department, Business Tax Office",
-        "description": "Anyone conducting business in Oakland registers and pays the annual business tax (rates vary by business class on gross receipts); certificates expire December 31.",
+        "description": "Register your business and pay the initial registration fee and applicable special fees within 30 days of starting business or rental activity in Oakland. The annual business tax renewal is generally due by March 1. The certificate expires December 31. Rates vary by business class; check applicable rental or other exemptions with the city.",
         "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1",
         "deadlineNote": "certificate expires December 31",
-        "url": ["https://www.oaklandca.gov/services/apply-for-a-business-tax-certificate"],
+        "url": [
+          "https://www.oaklandca.gov/Business/Business-Taxes-Licenses-Permits/Apply-or-Renew-for-a-Business-License-or-Certificate"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -2522,7 +2551,8 @@
           "rate": 35,
           "note": "Add 10% when 31 to 60 days late and an additional 25% at 61 days or more, plus 1% simple interest a month and a $50 late filing fee."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "oakland.building-permit",
@@ -2716,6 +2746,29 @@
           "motel",
           "bed-and-breakfast"
         ]
+      },
+      {
+        "id": "oakland.residential-rent-registration",
+        "title": "Check Oakland’s annual residential rent registry",
+        "authority": "City of Oakland Rent Adjustment Program",
+        "category": "registration",
+        "description": "Residential units subject to the Rent Adjustment Program fee generally must be registered. Owners update or confirm covered tenancy information each year, ordinarily by March 1; check this year’s city notice for calendar adjustments. Claim a qualifying exemption through the registry when applicable. This is separate from renewing the Business Tax Certificate or paying the program fee.",
+        "url": [
+          "https://www.oaklandca.gov/Community/Housing-Programs-Support/Rent-Adjustment-Program-RAP/For-Property-Owners/Rental-Unit-Registration",
+          "https://www.oaklandca.gov/Community/Housing-Programs-Support/For-Landlords/Do-I-Need-To-Register-My-Unit"
+        ],
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-09",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only",
+        "naics": ["531110"],
+        "activities": ["residential-rental", "residential-property-leasing", "residential-rental-property"]
       }
     ],
     "sourceUrl": ["https://www.oaklandca.gov/services/apply-for-a-business-tax-certificate"],
@@ -2828,12 +2881,14 @@
     "items": [
       {
         "id": "ontario.business-license",
-        "title": "Obtain an Ontario business license",
+        "title": "Obtain and renew an Ontario business license",
         "category": "license",
         "authority": "City of Ontario Business License Division",
-        "description": "Ontario requires businesses to apply for and receive a city business license before operating; retail and wholesale businesses must provide an Ontario seller's permit.",
-        "frequency": "once",
-        "url": ["https://www.ontarioca.gov/government/financial-services/business-license/getting-started"],
+        "description": "Obtain the city license before operating. The city renews licenses annually based on the date the business started in Ontario. For retail or wholesale, the city asks for a California seller's permit from CDTFA listing the Ontario business address, not a second city-issued seller's permit.",
+        "url": [
+          "https://www.ontarioca.gov/government/financial-services/business-license/getting-started",
+          "https://cdtfa.ca.gov/taxes-and-fees/faqseller.htm"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -2843,7 +2898,9 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09",
+        "frequency": "ongoing"
       },
       {
         "id": "ontario.home-occupation-permit",
@@ -2869,10 +2926,10 @@
       },
       {
         "id": "ontario.certificate-of-occupancy",
-        "title": "Obtain an Ontario certificate of occupancy when required",
+        "title": "Check whether Ontario needs a new certificate of occupancy",
         "category": "permit",
         "authority": "City of Ontario Building Department",
-        "description": "Ontario defines a certificate of occupancy as the Building Department document allowing a building to be occupied for the intended use stated in the building permit.",
+        "description": "Check with the Ontario Building Department whether the current certificate covers the premises and intended use, or whether a new certificate is required for the work or change of use. The city business license is separate.",
         "frequency": "once",
         "url": [
           "https://www.ontarioca.gov/government/community-development/building/general-requirements/building-permit-faqs"
@@ -2886,7 +2943,9 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "certificate_of_occupancy"
+        "obligationType": "certificate_of_occupancy",
+        "verificationLevel": "page_only",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "ontario.building-permit",
@@ -3326,9 +3385,13 @@
         "title": "Renew Roseville business license",
         "category": "license",
         "authority": "City of Roseville Finance Department",
-        "description": "The license is good for the calendar year in which it is issued and is renewed in January, with fees due by the date shown; late payments carry a penalty of 10% per month, capped at 60%.",
-        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=1",
-        "url": ["https://www.roseville.ca.gov/departments/finance/licensing/business.php"],
+        "description": "The annual business license tax is generally due January 1 under the municipal code. The city advises paying by January 31 to avoid penalties. The previous license expires December 31.",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
+        "url": [
+          "https://ecode360.com/42757272",
+          "https://roseville.hdlgov.com/Renew/Renew1/BusinessLicense",
+          "https://www.roseville.ca.gov/departments/finance/licensing/business.php"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -3336,12 +3399,12 @@
           "max": 250,
           "note": "depends on business type and size, per year"
         },
-        "checkedOn": "2026-10-19",
+        "checkedOn": "2026-12-09",
         "penalty": {
           "basis": "percent",
           "rate": 60,
-          "percentPerMonth": 10,
-          "note": "10% per month, capped at 60%."
+          "percentPerMonth": 20,
+          "note": "The municipal code lists 20% per month, capped at 60%."
         },
         "obligationType": "business_license"
       },
@@ -3380,20 +3443,28 @@
         "title": "Pay Sacramento business operations tax",
         "category": "license",
         "authority": "City of Sacramento Department of Finance, Revenue Division",
-        "description": "Businesses operating in the city of Sacramento must hold a business operations tax certificate and renew it annually; apply or renew online.",
+        "description": "Apply for the City of Sacramento Business Operations Tax certificate. Most businesses pay annually, on the first day of the quarter after the existing certificate expires. The city mails notices in February, May, August or November for the different renewal groups; those mailings do not make every business pay quarterly. Check the date on your own certificate and any special schedule, such as tax payable when a contractor’s city permit is issued.",
         "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.cityofsacramento.gov/finance/revenue/business-operations-tax"],
+        "anchor": "assigned",
+        "url": [
+          "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax",
+          "https://www.cityofsacramento.gov/finance/revenue/business-operations-tax/renew-your-BOT",
+          "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4852",
+          "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4860"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
           "note": "A flat annual tax for small businesses plus a per-dollar charge above a gross-receipts threshold, with higher flat rates for some professions."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "basis": "flat",
+          "amount": 15,
+          "note": "On unpaid annual tax, $15 after 30 days; another $100 after 30 additional days."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09",
+        "deadline": "Typically the first day of the quarter following certificate expiration"
       },
       {
         "id": "sacramento.building-permit",
@@ -3527,20 +3598,28 @@
         "title": "Obtain and renew San Diego Business Tax Certificate",
         "category": "license",
         "authority": "City of San Diego Office of the City Treasurer",
-        "description": "Every business operating in the City of San Diego, including home-based and self-employed businesses, needs a Business Tax Certificate for each business location; the annual tax depends on headcount.",
+        "description": "Obtain a City of San Diego Business Tax Certificate for each business location. Tax for a new business is due when business begins; apply and pay promptly to avoid the 15-day late threshold. Annual renewal tax is generally due the first day of the month after certificate expiration. Use the actual expiration and confirm your payment window; a missing city reminder does not extend it.",
         "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.sandiego.gov/treasurer/taxesfees/btax"],
+        "anchor": "assigned",
+        "url": [
+          "https://www.sandiego.gov/treasurer/taxesfees/btax/btaxhow",
+          "https://docs.sandiego.gov/municode/municodechapter03/ch03art01division01.pdf",
+          "https://www.sandiego.gov/treasurer/taxesfees/btax/btaxfees"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
           "note": "The city's page does not publish fee amounts: separate Business Tax Rates and Fees pages are linked."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "basis": "percent",
+          "rate": 10,
+          "min": 25,
+          "note": "Late charge is $25 or 10% of tax due, whichever is greater. Check the 15-day late threshold and the additional monthly penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09",
+        "deadline": "Generally the first day of the month after certificate expiration"
       },
       {
         "id": "san-diego.building-permit",
@@ -3568,7 +3647,7 @@
         "title": "Check the San Diego sign permit rules",
         "category": "permit",
         "authority": "City of San Diego",
-        "description": "San Diego's website has a page about sign permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Confirm whether San Diego requires a sign permit before installation or alteration. Certain unlit accessory warning signs of no more than 12 square feet that do not project over the public right-of-way are exempt. Replacing sign copy without changes to structure or wiring is also exempt under the city's rules.",
         "frequency": "per_event",
         "url": ["https://www.sandiego.gov/development-services/permits/sign-permit"],
         "appliesTo": ["all"],
@@ -3578,7 +3657,7 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-09",
         "obligationType": "sign_permit",
         "appliesWhen": [
           {
@@ -3704,12 +3783,16 @@
       },
       {
         "id": "sf.gross-receipts-tax",
-        "title": "File San Francisco gross receipts tax return",
+        "title": "Check whether to file San Francisco Gross Receipts Tax",
         "category": "payment",
         "authority": "San Francisco Office of the Treasurer & Tax Collector",
-        "description": "Businesses over the small-business exemption threshold file the annual gross receipts tax return.",
-        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1",
-        "url": ["https://sftreasurer.org/business/taxes-fees/gross-receipts-tax-gr-0"],
+        "description": "For most businesses, check combined taxable San Francisco gross receipts against the small-business exemption: $5 million for tax year 2025, adjusted annually from 2026. Residential lessors have separate rules by building, including a four-unit test. If you must file, the general deadline is the last day of February of the following year; confirm the posted date for your tax year. Renew business registration separately even if no Gross Receipts Tax return is required.",
+        "url": [
+          "https://sftreasurer.org/business/taxes-fees/gross-receipts-tax-gr-0",
+          "https://sftreasurer.org/information-lessors-residential-real-estate",
+          "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_business/0-0-0-4760",
+          "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_business/0-0-0-1108"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -3719,7 +3802,10 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "other"
+        "obligationType": "other",
+        "frequency": "ongoing",
+        "verificationLevel": "page_only",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "san-francisco.building-permit",
@@ -3890,6 +3976,90 @@
           "residential-rental-property",
           "long-term-residential-rental"
         ]
+      },
+      {
+        "id": "sf.fair-chance-ordinance",
+        "title": "Check San Francisco Fair Chance Ordinance hiring rules",
+        "category": "recordkeeping",
+        "authority": "San Francisco Office of Labor Standards Enforcement",
+        "description": "The city ordinance generally covers employers with five or more workers worldwide doing business in San Francisco and new or promotional positions involving at least eight hours of work a week in the city. City contracts can impose separate coverage. For covered roles, use the city posting and job-ad notices, wait until a conditional offer to run a background check, and give the applicant the city notice, a copy of the report and seven days to respond before a final adverse decision.",
+        "frequency": "per_event",
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only",
+        "url": [
+          "https://media.api.sf.gov/documents/FCO_Poster_2025_11.2025_Update_b4kz4E8.pdf",
+          "https://media.api.sf.gov/documents/Labor_Laws_for_City_Suppliers_Symposium_-_Final_2.9.26.pdf#page=102"
+        ],
+        "checkedOn": "2026-12-09"
+      },
+      {
+        "id": "sf.paid-parental-leave-ordinance",
+        "title": "Check San Francisco Paid Parental Leave supplemental pay",
+        "category": "payment",
+        "authority": "San Francisco Office of Labor Standards Enforcement",
+        "description": "Covered private employers with at least 20 employees worldwide generally supplement eligible California Paid Family Leave for bonding for up to eight weeks. Eligibility includes at least eight weekly work hours and at least 40% of weekly work hours in San Francisco. The minimum tenure is 180 days through 2026. It falls to 90 days on January 1, 2027 for employers with 100 or more employees worldwide, and on January 1, 2028 for employers with 20 to 99 employees worldwide.",
+        "frequency": "per_event",
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only",
+        "url": [
+          "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_laboremployment/0-0-0-639",
+          "https://sfgov.legistar.com/LegislationDetail.aspx?GUID=A72E747C-2388-4436-95A2-763E5D8FFC78&ID=8000223&Options=&Search="
+        ],
+        "checkedOn": "2026-12-09"
+      },
+      {
+        "id": "sf.family-friendly-workplace-ordinance",
+        "title": "Check San Francisco caregiver schedule accommodation rules",
+        "category": "recordkeeping",
+        "authority": "San Francisco Office of Labor Standards Enforcement",
+        "description": "Employers with 20 or more employees generally must consider flexible or predictable scheduling requests from eligible caregivers. The worker generally must have at least six months of employment and regularly work at least eight hours a week in San Francisco, including eligible telework assigned to a San Francisco office. If you cannot grant the request as submitted, follow the city’s interactive process, written response and reconsideration rules.",
+        "frequency": "per_event",
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only",
+        "url": [
+          "https://media.api.sf.gov/documents/267._FFWO_Rules_FINAL_Updated_2025.pdf",
+          "https://media.api.sf.gov/documents/270._FFWO_Employer_Process_Chart.pdf"
+        ],
+        "checkedOn": "2026-12-09"
+      },
+      {
+        "id": "sf.formula-retail-worker-rights",
+        "title": "Check San Francisco Formula Retail Employee Rights Ordinances",
+        "category": "recordkeeping",
+        "authority": "San Francisco Office of Labor Standards Enforcement",
+        "description": "The rules generally cover qualifying formula retail operations with at least 40 retail establishments worldwide and at least 20 covered employees in San Francisco. Some janitorial and security contractors are also covered. Covered employers generally post the notice, provide schedules two weeks in advance, pay for certain late changes or unused on-call shifts and offer qualifying existing part-time staff additional hours before hiring.",
+        "frequency": "ongoing",
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "verificationLevel": "page_only",
+        "url": [
+          "https://media.api.sf.gov/documents/FRERO_FAQs_8.8.25_9iS2npC.pdf",
+          "https://media.api.sf.gov/documents/FRERO_Poster_2016_04_06_O5E4bRd.pdf"
+        ],
+        "checkedOn": "2026-12-09"
       }
     ],
     "sourceUrl": ["https://sftreasurer.org/business"],
@@ -3905,12 +4075,14 @@
         "title": "Register for and renew San José Business Tax Certificate",
         "category": "license",
         "authority": "City of San José Finance Department, Business Tax Registration",
-        "description": "Businesses operating in San José register within 90 days of starting and renew the business tax annually, due the 15th of the month the business started.",
+        "description": "Register for the San José Business Tax Certificate within 90 days of starting. The first business tax is legally due when business begins; full payment within 90 days of that due date generally waives the first-payment penalty and interest. Most annual renewals are due the 15th of the calendar month in which the business first operated, but some accounts have an assigned quarter-based schedule. Confirm the date on your account.",
         "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "deadline": "15th of the month the business started",
+        "anchor": "assigned",
+        "deadline": "Generally the 15th of the original business-start month; some accounts have an assigned schedule",
         "url": [
-          "https://www.sanjoseca.gov/your-government/departments-offices/finance/business-tax-registration"
+          "https://www.sanjoseca.gov/your-government/departments-offices/finance/business-tax-registration/register-for-a-business-tax-certificate",
+          "https://www.sanjoseca.gov/your-government/departments-offices/finance/business-tax-registration",
+          "https://library.municode.com/ca/san_jose/codes/code_of_ordinances?nodeId=TIT4REFI_CH4.76BUTAGE"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -3922,7 +4094,8 @@
           "rate": 50,
           "note": "25% when unpaid by the due date and another 25% if unpaid a calendar month later, plus 1.5% monthly interest."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "san-jose.building-permit",
@@ -4225,12 +4398,13 @@
         "title": "Renew Santa Clara business tax certificate",
         "category": "license",
         "authority": "City of Santa Clara Finance Department, Business Tax Unit",
-        "description": "Businesses have 30 days after the renewal date to pay the business license tax; a certificate is treated as revoked if the tax is unpaid 90 days after it becomes due.",
+        "description": "Renew the Santa Clara Business License Tax at certificate expiration. The city gives a 30-day grace period after expiration to pay without a late penalty; the grace period is not the legal due date. Check the expiration listed on your account and the city’s rules for new or delinquent businesses.",
         "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "deadline": "30 days after the renewal date",
+        "anchor": "assigned",
+        "deadline": "At certificate expiration; 30-day penalty-free grace period",
         "url": [
-          "https://santaclaraca.gov/our-city/departments-a-f/finance/business-tax-license/business-tax-faq"
+          "https://www.santaclaraca.gov/our-city/departments-a-f/finance/business-tax-license/business-tax-faq",
+          "https://ecode360.com/47546987"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -4238,10 +4412,12 @@
           "note": "A per-employee tax ($46.22 per employee for July 1, 2025 and $47.37 from July 1, 2026), $15.78 per rental unit, with an annual cap per business."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "No renewal penalty amount was found; a new business that fails to apply within 30 days faces a 100% penalty."
+          "basis": "percent",
+          "rate": 25,
+          "note": "The 25% annual tax penalty applies if unpaid within 30 days after expiration. A new business also faces 25% if it does not apply and pay within 30 days of starting. If annual renewal remains unpaid after 90 days from the due date, the certificate is considered revoked."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "santa-clara.building-permit",
@@ -5106,9 +5282,12 @@
         "title": "Renew Ventura business license",
         "category": "license",
         "authority": "City of Ventura Business Tax Office",
-        "description": "Business licenses expire June 30 each year and renewals must be postmarked by July 31 to avoid penalties.",
-        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=31",
-        "url": ["https://www.cityofventura.ca.gov/1554/Renew-Your-Business-License"],
+        "description": "The prior certificate expires June 30. The annual renewal payment is due July 1 under Municipal Code section 4.155.270 and is delinquent if not paid before August 1.",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
+        "url": [
+          "https://sanbuenaventura.municipal.codes/SBMC/4.155.270",
+          "https://www.cityofventura.ca.gov/1554/Renew-Your-Business-License"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -5119,7 +5298,8 @@
           "amount": 100,
           "note": "$25 at 30 days past due, $50 at 60 days and $100 at 90 days, plus a $10 late fee per occurrence (FY 2026-27 schedule)."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-09"
       }
     ],
     "sourceUrl": ["https://www.cityofventura.ca.gov/1554/Renew-Your-Business-License"],
@@ -6244,19 +6424,21 @@
         "title": "Obtain and renew the Manteca business license certificate",
         "category": "license",
         "authority": "City of Manteca Finance Department",
-        "description": "Manteca requires an annual business license tax certificate for anyone selling, vending or providing goods or services in the city, including temporary and one-time events; most certificates expire June 30, while some classifications renew quarterly.",
-        "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30",
-        "url": ["https://www.manteca.gov/266/Business-Licenses"],
+        "description": "Pay the license tax before starting business in Manteca. Check your assigned billing period before renewing. Standard annual fees are due July 1; quarterly fees are due January 1, April 1, July 1 and October 1. The code lists separate due dates for other billing periods.",
+        "url": ["https://www.manteca.gov/m/faq?cat=34", "https://ecode360.com/44083675"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
           "note": "A $25 application fee plus an amount by classification and gross receipts set in the municipal code fee schedules."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "basis": "percent",
+          "rate": 100,
+          "note": "Annual and semiannual payments are delinquent after 5 p.m. on the last day of the due month; quarterly and monthly payments after 5 p.m. on the tenth. A 10% penalty applies after delinquency and another 10% at each later calendar month-end, up to the license fee."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "frequency": "ongoing",
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "manteca.building-permit",
@@ -9155,27 +9337,31 @@
   {
     "city": "Walnut Creek",
     "status": "rules",
-    "reason": "city-license-unconfirmed",
     "items": [
       {
         "id": "walnut-creek.local-licenses",
-        "title": "Obtain a Walnut Creek business license or tax certificate",
+        "title": "Obtain and renew the Walnut Creek Business License Tax Certificate",
         "category": "license",
-        "authority": "Walnut Creek local licensing authority",
-        "description": "Walnut Creek's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "url": ["https://www.walnutcreekconnected.com/business-support/business-license-process"],
+        "authority": "City of Walnut Creek Business License Division",
+        "description": "Get a city license before doing business in Walnut Creek, including when based outside the city. For a standard annual license, the certificate expires June 30 and the renewal application and tax are due July 1. Check the expiration shown on the certificate for any special license.",
+        "url": [
+          "https://ecode360.com/48491401",
+          "https://www.walnutcreekca.gov/business/business-licenses/frequently-asked-questions",
+          "https://walnutcreek.hdlgov.com/Home/Home"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
           "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city's page says penalties apply but gives no amount: penalties can reach up to 50% of the fee for a business that does not cancel its license."
+          "basis": "percent",
+          "rate": 50,
+          "note": "The city lists a 25% charge on August 1 and another 25% on September 1 for a July 1 renewal, up to 50% of the tax."
         },
-        "rrule": "FREQ=YEARLY;BYMONTH=8;BYMONTHDAY=1",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-09"
       },
       {
         "id": "walnut-creek.building-permit",
@@ -23141,7 +23327,9 @@
           "basis": "varies",
           "note": "Check the official license application for the tax and fees for your activity."
         },
-        "penalty": { "basis": "unknown" },
+        "penalty": {
+          "basis": "unknown"
+        },
         "obligationType": "business_license",
         "supersedes": ["local.business-license"]
       }
