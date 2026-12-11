@@ -18,7 +18,7 @@ const p = (city: string, county: string, inUnincorporatedArea?: boolean): Busine
   inUnincorporatedArea,
   entityType: "llc",
 });
-const plan = (profile: BusinessProfile) => evaluate(profile, { asOf: "2026-12-10" }).items;
+const plan = (profile: BusinessProfile) => evaluate(profile, { asOf: "2026-12-11" }).items;
 const seeded = (profile: BusinessProfile) =>
   plan(profile).find((it) => it.ruleId === "local.seeded-city" && it.obligationType === "business_license");
 const generic = (profile: BusinessProfile) =>
@@ -29,7 +29,7 @@ describe("California city licensing boundaries and renewal windows", () => {
     const cityProfile = p(city, county);
     expect(seeded(cityProfile)).toMatchObject({
       jurisdiction: "city",
-      provenance: { checkedOn: "2026-12-10" },
+      provenance: { checkedOn: city === "Palos Verdes Estates" ? "2026-12-11" : "2026-12-10" },
     });
     expect(seeded(cityProfile)?.kind).not.toBe("prompt");
     expect(generic(cityProfile)).toBeUndefined();

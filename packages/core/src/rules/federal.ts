@@ -502,4 +502,4 @@ const federalRuleDefinitions: Rule[] = [
   },
 ];
 
-export const federalRules: Rule[] = federalRuleDefinitions.map(federalAmounts);
+export const federalRules: Rule[] = /* @__PURE__ */ federalRuleDefinitions.map(federalAmounts);
