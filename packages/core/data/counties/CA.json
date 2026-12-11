@@ -8397,12 +8397,14 @@
       },
       {
         "id": "santa-barbara-ca.business-license",
-        "title": "Check the business license rules (Santa Barbara County)",
+        "title": "Check whether Santa Barbara County requires a business license",
         "category": "license",
         "authority": "County of Santa Barbara",
-        "description": "The website of Santa Barbara County has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the county.",
-        "frequency": "once",
-        "url": ["https://www.countyofsb.org/tt-business-license-information"],
+        "description": "For an unincorporated Santa Barbara County location, check whether the activity is one licensed under County Code Chapter 22. If it is, obtain the county license before operating; for a license tied to a specific site, the county must verify zoning first. A county license does not satisfy an incorporated city’s separate licensing requirements.",
+        "url": [
+          "https://www.countyofsb.org/tt-business-license-information",
+          "https://library.municode.com/ca/santa_barbara_county/codes/code_of_ordinances?nodeId=CH22LI_ARTIINGE"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -8410,9 +8412,11 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-11",
         "obligationType": "business_license",
-        "verificationLevel": "page_only"
+        "requiresUnincorporatedLocation": true,
+        "kind": "prompt",
+        "frequency": "ongoing"
       },
       {
         "id": "santa-barbara-ca.building-permit",
