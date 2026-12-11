@@ -39,6 +39,8 @@ export interface Messages {
   triggeredBy: (reason: string, schedule?: string) => string;
   /** Opens a step's less urgent information. */
   stepDetails: string;
+  /** A due date where there is little room. */
+  dueShort: (date: string) => string;
   // Chips
   fee: (amount: string) => string;
   checked: (date?: string) => string;
