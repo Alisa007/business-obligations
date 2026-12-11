@@ -11589,9 +11589,12 @@
         "title": "Check the Pittsburg business license rules",
         "category": "license",
         "authority": "Pittsburg local licensing authority",
-        "description": "Pittsburg's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.pittsburgca.gov/services/community-development/building/business-license"],
+        "description": "Obtain a city license before business starts, including when an outside business comes into Pittsburg to work. The code makes ordinary annual tax payable January 1. Submit the annual renewal by January 31 as instructed by the city; a new owner must apply in their own name.",
+        "url": [
+          "https://www.pittsburgca.gov/services/finance/business-license-division/renew-existing-business-license-1506",
+          "https://www.pittsburgca.gov/services/finance/business-license-division/faqs-1510",
+          "https://ecode360.com/47555422"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -11602,8 +11605,8 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -21061,12 +21064,11 @@
         "title": "Obtain and renew a Corte Madera business license",
         "category": "license",
         "authority": "Town of Corte Madera Business License Division",
-        "description": "Businesses operating in Corte Madera must obtain and renew the applicable town business license and post the issued license at the business location.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Obtain the town business license and post it at the business location. Unless a specific category provides otherwise, the annual tax is payable in advance on January 1, not one year after issuance.",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
         "url": [
-          "https://www.cortemadera.gov/DocumentCenter/View/6871/Corte-Madera-Business-Licenses-Flyers",
-          "https://www.cortemadera.gov/DocumentCenter/View/2201"
+          "https://www.cortemadera.gov/434/Business-License-Information",
+          "https://library.municode.com/ca/corte_madera/codes/municipal_code?nodeId=TIT5BULIRE_CH5.04BULI"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -21077,7 +21079,8 @@
           "basis": "not_stated",
           "note": "The cited town sources do not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11"
       },
       {
         "id": "corte-madera.building-permit",
@@ -22012,20 +22015,21 @@
         "title": "Obtain and renew a Larkspur business license",
         "category": "license",
         "authority": "City of Larkspur",
-        "description": "Everyone doing business in Larkspur must maintain a valid city business license; renewal payments are due during January, with delinquency beginning February 1.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.larkspur.ca.gov/249/Business-License-Information"],
+        "description": "Maintain a current city license for business in Larkspur. The city accepts annual renewals from January 1 through January 31; a payment on or after February 1 is delinquent.",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31",
+        "url": ["https://larkspur.ca.gov/249/Business-License-Information"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
           "note": "Fees depend on the city business-license classification and schedule."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city page identifies delinquency after January 31 but does not state one universal penalty amount."
+          "basis": "percent",
+          "rate": 10,
+          "note": "The city applies 10% per month on late renewals, capped at 100%."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11"
       },
       {
         "id": "larkspur.building-permit",
@@ -24088,12 +24092,9 @@
         "title": "Obtain and renew a Sausalito business license",
         "category": "license",
         "authority": "City of Sausalito Business Licensing",
-        "description": "Businesses operating in Sausalito, including home-based businesses, property owners, and contractors, must obtain a city business license; licenses expire December 31 and renewals are due January 31.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31",
-        "url": [
-          "https://sausalito.hdlgov.com/Home/Home",
-          "https://sausalito.hdlgov.com/docs/BL-APP-SAUSALITO.pdf"
-        ],
+        "description": "Obtain the city license before operating, including for covered property owners, home-based businesses, and contractors. The ordinary annual tax is payable January 1 under the code. The renewal administrator asks for payment postmarked by January 31 to avoid delinquency.",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
+        "url": ["https://ecode360.com/47133068", "https://sausalito.hdlgov.com/Home/Home/BusinessLicense"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -24103,7 +24104,8 @@
           "basis": "not_stated",
           "note": "The city states late penalty charges may apply but does not state one universal amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11"
       },
       {
         "id": "sausalito.building-permit",
@@ -24266,12 +24268,12 @@
         "title": "Obtain and renew a Sebastopol business license",
         "category": "license",
         "authority": "City of Sebastopol Administrative Services",
-        "description": "Businesses located within Sebastopol city limits must apply for a city business license and renew it through the city's online process; contractors and subcontractors use the building department process instead.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "For most annual city business licenses, the tax is due January 1 and becomes delinquent 30 days later. Use the city’s renewal portal; contractors and subcontractors should follow the Building Department’s instructions rather than the ordinary application.",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
         "url": [
           "https://www.cityofsebastopol.gov/city-services/business-licenses-2/",
-          "https://www.cityofsebastopol.gov/local-business/for-business-owners/"
+          "https://sebastopol.municipal.codes/SMC/5.04.170",
+          "https://sebastopol.municipal.codes/SMC/5.04.180"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -24282,7 +24284,8 @@
           "basis": "not_stated",
           "note": "The city pages do not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11"
       },
       {
         "id": "sebastopol.building-permit",
@@ -27877,9 +27880,8 @@
         "title": "Obtain a Cotati business license or tax certificate",
         "category": "license",
         "authority": "City of Cotati",
-        "description": "Cotati's own website has a page for its business license or business tax. Confirm whether your activity needs one, and the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://ca-cotati.civicplus.com/472/Business-License"],
+        "description": "Obtain the city business license before doing business. Standard annual license taxes are payable in advance on January 1. Submit the city’s signed renewal statement with information for the preceding year; special categories can have different terms.",
+        "url": ["https://ecode360.com/46692766", "https://ecode360.com/46692740"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -27887,7 +27889,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "cotati.encroachment-permit",
@@ -29199,9 +29203,12 @@
         "title": "Check the Galt business license rules",
         "category": "license",
         "authority": "City of Galt Finance - Business License",
-        "description": "Galt's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.cityofgalt.org/government/finance-department/business-licenses"],
+        "description": "Obtain a city license for covered business in Galt. Ordinary annual business licenses renew with payment due January 1; if you are a Galt Market vendor, follow the separate renewal process at the market office.",
+        "url": [
+          "https://www.cityofgalt.org/government/finance-department/business-licenses",
+          "https://ecode360.com/47798138",
+          "https://www.cityofgalt.org/Home/Components/News/News/1798/1331"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -29210,8 +29217,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "galt.building-permit",
@@ -29601,8 +29608,7 @@
         "title": "Obtain a Healdsburg business license or tax certificate",
         "category": "license",
         "authority": "City of Healdsburg",
-        "description": "Healdsburg's own website states that businesses operating there need a city business license or business tax certificate. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "The city license year runs from July 1 through June 30, and renewal payment is due by July 1. A change of location or ownership requires a new application.",
         "url": ["https://healdsburg.gov/155/Business-Licenses"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -29612,7 +29618,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
       },
       {
         "id": "healdsburg.building-permit",
@@ -33404,9 +33411,11 @@
         "title": "Obtain a Ross business license or tax certificate",
         "category": "license",
         "authority": "City of Ross",
-        "description": "Ross's own website has a page for its business license or business tax. Confirm whether your activity needs one, and the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.townofrossca.gov/businesslicenses"],
+        "description": "Obtain the town license and pay the tax before doing covered business in Ross, including work by an outside business. The ordinary annual license follows the calendar year and the tax is payable in advance; check the town notice if it assigns a different reporting schedule.",
+        "url": [
+          "https://www.townofrossca.gov/businesslicenses",
+          "https://www.townofrossca.gov/sites/default/files/fileattachments/administration/page/236/5.04_licenses.pdf"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -33414,7 +33423,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "ross.encroachment-permit",
@@ -34379,8 +34390,8 @@
         "title": "Obtain a Sonoma business license or tax certificate",
         "category": "license",
         "authority": "City of Sonoma",
-        "description": "Sonoma's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
-        "url": ["https://www.sonomacity.org/business-licenses"],
+        "description": "The city’s annual business license tax is due January 1 after the calendar-year license expires. Use the city’s HdL renewal portal; do not wait until February 1.",
+        "url": ["https://sonoma.hdlgov.com/Home/Home/", "https://www.sonomacity.org/business-licenses"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -34389,8 +34400,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=1"
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "sonoma-ca.lodging-tax-guide",
