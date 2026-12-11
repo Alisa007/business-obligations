@@ -135,7 +135,7 @@ export function Select({
             color: chosen ? "var(--color)" : "var(--placeholder-color)",
             // 16px stops iOS zooming on focus; the end padding leaves room for the chevron and the ✕
             fontSize: Math.max(16, metrics.fontSize),
-            padding: `0 ${clearable ? 60 : 36}px 0 12px`,
+            padding: `0 ${clearable ? 56 : 32}px 0 12px`,
           }}
         >
           {/* "none" is a choice only when the field can be emptied; otherwise it is just the placeholder */}
@@ -158,11 +158,11 @@ export function Select({
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          style={{ position: "absolute", right: 14, top: "50%", marginTop: -6, pointerEvents: "none" }}
+          style={{ position: "absolute", right: 10, top: "50%", marginTop: -6, pointerEvents: "none" }}
         >
           <path d="M2.5 4.5 6 8l3.5-3.5" />
         </svg>
-        {clearable ? <ClearButton label={clearLabel} right={30} onClear={onClear as () => void} /> : null}
+        {clearable ? <ClearButton label={clearLabel} right={26} onClear={onClear as () => void} /> : null}
       </div>
     );
   }
