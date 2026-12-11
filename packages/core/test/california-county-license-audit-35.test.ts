@@ -36,7 +36,7 @@ describe("California county license jurisdiction", () => {
     const outside = p(city, county, true);
     expect(countyLicense(outside)).toMatchObject({
       jurisdiction: "county",
-      provenance: { checkedOn: "2026-12-10" },
+      provenance: { checkedOn: county === "Colusa" ? "2026-12-11" : "2026-12-10" },
     });
     expect(countyLicense(outside)?.kind).not.toBe("prompt");
     expect(generic(outside)).toBeUndefined();
