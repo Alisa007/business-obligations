@@ -16416,9 +16416,12 @@
         "title": "Obtain a Delano business license or tax certificate",
         "category": "license",
         "authority": "Delano local licensing authority",
-        "description": "Delano's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.delanopd.org/209/Business-Licenses"],
+        "description": "Obtain a Delano business tax license before operating, including if you work in the city from an outside location. Ordinary annual licenses run January 1 through December 31; the annual tax is due January 1. Shorter license categories have their own dates.",
+        "url": [
+          "https://www.delanopd.org/209/Business-Licenses",
+          "https://www.cityofdelano.org/DocumentCenter/View/7559/1-Business-License-Application",
+          "https://gocodebook.com/library/us/ca/delano/chapter-5.04-general-provisions"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -16429,7 +16432,8 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -17096,8 +17100,7 @@
         "title": "Obtain a Los Banos business license or tax certificate",
         "category": "license",
         "authority": "Los Banos local licensing authority",
-        "description": "Los Banos's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Get the city license before operating, including for a home business. Annual licenses are valid for twelve months from issuance and expire on the last day of the month. Pay renewal charges by the expiration shown on the license, even if a courtesy notice does not arrive.",
         "url": ["https://losbanos.org/business-licenses/"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -17109,7 +17112,9 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "los-banos.encroachment-permit",
@@ -24968,12 +24973,11 @@
         "title": "Obtain and renew a Tehachapi business tax certificate",
         "category": "license",
         "authority": "City of Tehachapi",
-        "description": "Businesses operating in Tehachapi must obtain and renew the city business tax certificate; home occupations and certificate-of-occupancy requirements may also apply.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Obtain a city business tax certificate. The ordinary annual certificate expires June 30 and the next annual tax is due July 1, not on the issue-date anniversary. Other license periods, home occupation review and occupancy approvals may apply.",
         "url": [
-          "https://www.liveuptehachapi.com/373/Business-FormsLicenses",
-          "https://tehachapi.hdlgov.com/Home/Home/"
+          "https://liveuptehachapi.com/373/Business-FormsLicenses",
+          "https://tehachapi.hdlgov.com/Apply/GettingStarted/BusinessLicense",
+          "https://gocodebook.com/library/us/ca/tehachapi/title-5-business-licenses-taxes-and-regulations/chapter-5.08-business-taxes"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -24984,7 +24988,9 @@
           "basis": "not_stated",
           "note": "The city portal does not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
       },
       {
         "id": "tehachapi.building-permit",
@@ -25858,9 +25864,8 @@
         "title": "Check the Arvin business license rules",
         "category": "license",
         "authority": "City of Arvin City Clerk - Business Licensing",
-        "description": "Arvin's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.arvin.org/211/Business-Licenses"],
+        "description": "Obtain a city business license before operating. Submit the annual renewal application and fees on January 1 as directed by the city. An issued business license does not replace applicable land-use, health or safety approvals.",
+        "url": ["https://arvin.org/211/Business-Licenses"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -25870,8 +25875,9 @@
           "rate": 50
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "arvin.building-permit",
@@ -27510,9 +27516,12 @@
         "title": "Obtain a Coalinga business license or tax certificate",
         "category": "license",
         "authority": "City of Coalinga Finance Department - Business Licensing",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Coalinga for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.coalinga.com/DocumentCenter/View/254/Business-License-Application-PDF"],
+        "description": "Obtain the city business tax certificate even if you are based outside Coalinga but work in the city. Ordinary annual certificates follow the calendar year. Use the city’s January 1–March 1 renewal payment window; a first certificate or a special category may follow different rules.",
+        "url": [
+          "https://www.coalinga.com/312/Licenses-Permits-Taxes",
+          "https://www.coalinga.com/DocumentCenter/View/2619/Gross-Renewal-Sheet-2026pdf",
+          "https://library.municode.com/ca/coalinga/codes/code_of_ordinances?nodeId=CD_ORD_TIT3FI_CH1BULI"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -27521,7 +27530,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "verificationLevel": "listing"
+        "verificationLevel": "listing",
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
       },
       {
         "id": "coalinga.building-permit",
@@ -28440,10 +28451,10 @@
         "title": "Obtain a Dos Palos business license or tax certificate",
         "category": "license",
         "authority": "City of Dos Palos Community Development Department - Business Licensing",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Dos Palos for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Apply for a city business license before operating. Under the municipal code the ordinary annual license tax is due January 1. It treats an unpaid license as delinquent after 30 days; that period does not move the due date.",
         "url": [
-          "https://f5ca0191-561c-4909-b699-1919f897a4f9.filesusr.com/ugd/bd5ac3_1178b19fd1f3482e93f136bae7dec950.pdf"
+          "https://www.dospalos.gov/departments/community/business-licensing",
+          "https://www.dospalos.gov/government/documents/resident-forms/department-documents/community-affairs/planning/229-title-5-business-licenses/file"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -28453,7 +28464,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "verificationLevel": "listing"
+        "verificationLevel": "listing",
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
@@ -29221,9 +29234,11 @@
         "title": "Obtain a Fowler business license",
         "category": "license",
         "authority": "City of Fowler",
-        "description": "Submit the Fowler business license application before conducting business. For a physical location in Fowler, the city requires Planning and Building approvals. A change in ownership or location requires a new application.",
-        "frequency": "ongoing",
-        "url": ["https://www.fowlercity.org/media/3116"],
+        "description": "Submit the city application before doing business. A physical location needs Planning and Building approvals, and a change of location or ownership requires a new application. Ordinary annual fees are due January 1, with a penalty if unpaid within 30 days after the due date.",
+        "url": [
+          "https://www.fowlercity.org/media/3116",
+          "https://gocodebook.com/library/us/ca/fowler/title-3-finance/chapter-1-business-licenses/article-1-general-provisions"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -29231,8 +29246,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-10",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-11",
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       }
     ],
     "sourceUrl": ["https://www.fowlercity.org/media/3116", "https://calgold.ca.gov/Home/Index"],
@@ -33203,10 +33219,10 @@
         "title": "Obtain a Reedley business license or tax certificate",
         "category": "license",
         "authority": "City of Reedley Administrative Services Division - Business License",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Reedley for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Obtain the license before doing business. The ordinary annual term is July 1 through June 30 and fees are payable in advance. New businesses starting in a later fiscal quarter may qualify for quarterly proration.",
         "url": [
-          "https://reedley.ca.gov/wp-content/uploads/2024/01/02._Daily_Business_License_Permit_-_Fillable_PDF-1705950729.pdf"
+          "https://codelibrary.amlegal.com/codes/reedleyca/latest/reedley_ca/0-0-0-923",
+          "https://gocodebook.com/library/us/ca/reedley/title-3-business-regulations/chapter-2-licensing"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -33216,7 +33232,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "verificationLevel": "listing"
+        "verificationLevel": "listing",
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
@@ -33840,9 +33858,12 @@
         "title": "Obtain a Sanger business license or tax certificate",
         "category": "license",
         "authority": "City of Sanger",
-        "description": "Sanger's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.ci.sanger.ca.us/156/Business-Licensing-Information"],
+        "description": "Obtain a city business license. The city’s portal describes expiration based on the business start date, while the code generally makes the tax payable on the anniversary of issuance. Use the dates on your certificate and notice rather than assuming the two dates are the same.",
+        "url": [
+          "https://www.ci.sanger.ca.us/156/Business-Licensing-Information",
+          "https://sanger.hdlgov.com/Apply/GettingStarted/BusinessLicense",
+          "https://gocodebook.com/library/us/ca/sanger/chapter-18-businesses-1/article-ii-licenses-2/division-1-generally"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -33851,7 +33872,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "sanger.building-permit",
@@ -34153,10 +34176,11 @@
         "title": "Obtain a Selma business license or tax certificate",
         "category": "license",
         "authority": "City of Selma Finance Department - Business License",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Selma for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Obtain the license before starting business. The city’s renewal page describes expiration based on the business start date, while the code bases the ordinary annual fee on the anniversary of issuance. Verify your certificate and renewal notice if those dates differ. Some renewals also require a sworn business statement.",
         "url": [
-          "https://cms9files.revize.com/selma/Document_Center/Resources/Forms/Business%20Lic%20App.pdf"
+          "https://www.cityofselma.com/business/business_licenses.php",
+          "https://codelibrary.amlegal.com/codes/selmaca/latest/selma_ca/0-0-0-12455",
+          "https://codelibrary.amlegal.com/codes/selmaca/latest/selma_ca/0-0-0-12468"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -34166,7 +34190,10 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "verificationLevel": "listing"
+        "verificationLevel": "listing",
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "selma.local-fire",
