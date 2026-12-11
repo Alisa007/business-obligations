@@ -8426,13 +8426,14 @@
     "items": [
       {
         "id": "rialto.business-license",
-        "title": "Apply for or renew the Rialto business license",
+        "title": "Obtain and renew a Rialto business license",
         "category": "license",
         "authority": "City of Rialto Business Licensing Division",
-        "description": "Rialto requires business licensing and reviews applications or renewals before invoicing; commercial businesses pay a $47.30 new-application administration fee, $32.40 renewal administration fee and $4 state fee, while home occupations also need a $45.90 permit.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.rialtoca.gov/204/Business-Licensing"],
+        "description": "Obtain the Building Division's Business Compliance Certificate and pay the city before starting operations. Home occupations also need a $45.90 Home Occupation Permit from Planning. Ordinary business licenses expire on December 31; contractor renewal payments are instead due 12 months after the original payment date. Allow 20 business days for review before invoicing.",
+        "url": [
+          "https://www.rialtoca.gov/204/Business-Licensing",
+          "https://www.rialtoca.gov/DocumentCenter/View/3875/New-Business-License-FAQ-PDF#page=2"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "flat",
@@ -8443,7 +8444,9 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing"
       },
       {
         "id": "rialto.building-permit",
@@ -11252,12 +11255,11 @@
     "items": [
       {
         "id": "upland.local-licenses",
-        "title": "Review applicable local licenses and permits in Upland",
+        "title": "Obtain and renew an Upland business license tax certificate",
         "category": "license",
         "authority": "Upland local licensing authority",
-        "description": "Upland requires businesses to obtain a license and pay the business-license tax before operating; the application fee is $16, annual tax is based on gross receipts, and renewal payments are due June 30 or December 31 with penalties after 30 days.",
-        "frequency": "once",
-        "url": ["https://uplandca.gov/finance/finance/business_licenses/business_licenses"],
+        "description": "Before conducting business in Upland, obtain a separate city certificate for each business location where required, including when you operate at more than one address. Even tax-exempt nonprofits must obtain a certificate. The city assigns one permanent annual renewal date, June 30 or December 31; check the date for each account rather than paying on both dates.",
+        "url": ["https://www.uplandca.gov/finance/finance/business_licenses/business_licenses/index.php"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "flat",
@@ -11271,7 +11273,8 @@
           "note": "10% penalty after the 30-day grace period, plus a non-compliance fine of 20% of the original tax per month, capped at 100%."
         },
         "obligationType": "business_license",
-        "verificationLevel": "link_only"
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing"
       },
       {
         "id": "upland.building-permit",
@@ -13686,12 +13689,15 @@
     "items": [
       {
         "id": "yorba-linda.local-licenses",
-        "title": "Check the Yorba Linda business license rules",
+        "title": "Obtain and renew a Yorba Linda business license",
         "category": "license",
         "authority": "Yorba Linda local licensing authority",
-        "description": "Yorba Linda's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.yorbalindaca.gov/372/Apply-for-Renew-a-Business-License"],
+        "description": "The city's license year runs from July 1 through June 30. If your annual license tax is based on gross receipts, payment is due July 1 and remains penalty-free only before September 1. Submit the prior fiscal year's information on the city's renewal form under penalty of perjury.",
+        "url": [
+          "https://www.yorbalindaca.gov/372/Apply-for-Renew-a-Business-License",
+          "https://ecode360.com/44324022",
+          "https://yorbalinda.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -13702,8 +13708,8 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing"
       },
       {
         "id": "yorba-linda.encroachment-permit",
@@ -18216,24 +18222,28 @@
     "items": [
       {
         "id": "coachella.local-licenses",
-        "title": "Check the Coachella business license rules",
+        "title": "Obtain and renew a Coachella business license",
         "category": "license",
         "authority": "Coachella local licensing authority",
-        "description": "Coachella's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "url": ["https://www.coachella.org/departments/economic-development/apply-for-a-business-license"],
-        "frequency": "once",
+        "description": "Get a city license before conducting covered business in Coachella. The ordinary annual license tax is due January 1. If the city issues a monthly, quarterly or semiannual license for your activity, use that license's own payment schedule instead.",
+        "url": [
+          "https://www.coachella.org/departments/economic-development/apply-for-a-business-license",
+          "https://www.coachella.org/home/showpublisheddocument/8158/637521867680170000#page=1",
+          "https://library.municode.com/ca/coachella/codes/code_of_ordinances?nodeId=TIT5BULIRE_CH5.04BULIGE"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
           "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "basis": "percent",
+          "rate": 60,
+          "percentPerMonth": 15
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing"
       },
       {
         "id": "coachella.building-permit",
@@ -19577,20 +19587,25 @@
         "title": "Obtain and renew a Eureka business license",
         "category": "license",
         "authority": "City of Eureka Business Licensing",
-        "description": "Businesses operating within Eureka city limits must obtain a business license annually before operating.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.eurekaca.gov/486/Doing-Business-in-Eureka"],
+        "description": "Get a city business license before operating within Eureka. For renewal, submit the city's declaration signed under penalty of perjury or sworn before an authorized official, covering business activity during the preceding year. An ordinary license cannot run beyond December 31; the city uses OpenGov for applications and renewals, and some applicants qualify for a quarterly license instead.",
+        "url": [
+          "https://www.eurekaca.gov/426/Business-License",
+          "https://codelibrary.amlegal.com/codes/eureka/latest/eureka_ca/0-0-0-36522",
+          "https://codelibrary.amlegal.com/codes/eureka/latest/eureka_ca/0-0-0-36552"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
           "note": "Fees depend on business type and the city schedule."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city page does not state one universal late penalty."
+          "basis": "percent",
+          "percentPerMonth": 10,
+          "rate": 100
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing"
       },
       {
         "id": "eureka.building-permit",
@@ -27461,12 +27476,15 @@
     "items": [
       {
         "id": "clearlake.business-license",
-        "title": "Check the Clearlake business license rules",
+        "title": "Obtain and renew a Clearlake business license",
         "category": "license",
         "authority": "City of Clearlake Business License Assistance",
-        "description": "Clearlake's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.clearlake.ca.us/275/Business-Licenses"],
+        "description": "Apply and renew through the city's business license portal; the city no longer processes paper applications. For a standard annual business license, the license year is October 1 through September 30 and renewal is due by September 30.",
+        "url": [
+          "https://www.clearlake.ca.us/275/Business-Licenses",
+          "https://www.clearlake.ca.us/DocumentCenter/View/2716/Fee-Schedule-Effective-10-2-25#page=3",
+          "https://www.clearlake.ca.us/152/Codes-Ordinances"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -27475,8 +27493,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=9;BYMONTHDAY=30"
       },
       {
         "id": "clearlake.building-permit",
@@ -30175,12 +30193,11 @@
     "items": [
       {
         "id": "imperial.business-license",
-        "title": "Obtain a Imperial business license or tax certificate",
+        "title": "Obtain an Imperial city business license",
         "category": "license",
         "authority": "City of Imperial Administrative Services - Business License",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Imperial for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.cityofimperial.org/forms/business_license"],
+        "description": "Get the City of Imperial license before operating within city limits; a county license does not replace it. Use the city's business license application. If you stop doing business in Imperial, notify the city in writing.",
+        "url": ["https://www.imperial.ca.gov/283/Business-License"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -30189,7 +30206,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "verificationLevel": "listing"
+        "checkedOn": "2026-12-11",
+        "frequency": "once"
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
@@ -32401,21 +32419,26 @@
       },
       {
         "id": "orland.business-license",
-        "title": "Obtain a current Orland business license",
+        "title": "Obtain and renew an Orland business license",
         "category": "license",
         "authority": "City of Orland",
-        "description": "Hold a current Orland city license if your business is based in Orland or performs covered work there. Use the city application rather than treating a location outside the city as an exemption for work inside it. Confirm the applicable business class and renewal instructions.",
-        "frequency": "ongoing",
-        "url": ["https://www.cityoforland.com/business-licenses/"],
+        "description": "Obtain a license if based in Orland or doing covered work there. For an ordinary annual license, pay the city by January 1; January 31 is the delinquency date, not the payment due date. Check the city's instructions if your activity uses a different license period.",
+        "url": [
+          "https://www.cityoforland.com/business-licenses/",
+          "https://www.cityoforland.com/wp-content/uploads/2025/12/Business-License-app-2026-1.pdf#page=1",
+          "https://library.municode.com/ca/orland/codes/code_of_ordinances?nodeId=TIT5BULIRE_CH5.04BULIGE"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "percent",
+          "rate": 50
         },
-        "checkedOn": "2026-12-10",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-11",
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       }
     ],
     "sourceUrl": ["https://www.cityoforland.com/business-licenses/", "https://calgold.ca.gov/Home/Index"],
@@ -33376,12 +33399,14 @@
     "items": [
       {
         "id": "rio-vista.business-license",
-        "title": "Obtain a Rio Vista business license or tax certificate",
+        "title": "Obtain and renew a Rio Vista business license",
         "category": "license",
         "authority": "City of Rio Vista",
-        "description": "Rio Vista's own website has a page for its business license or business tax. Confirm whether your activity needs one, and the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.riovista.org/search?q=business+license"],
+        "description": "Submit the city's completed application for a new license or renewal. Renew by the expiration date even if you do not receive a notice, and include the annual fire inspection fee if it applies. Apply again if the owner, address or business activity changes.",
+        "url": [
+          "https://www.riovistacity.com/media/2941#page=1",
+          "https://www.riovistacity.com/media/9071#page=3"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -33389,7 +33414,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing"
       }
     ],
     "sourceUrl": ["https://www.riovista.org/search?q=business+license"],
@@ -35966,13 +35993,13 @@
     "items": [
       {
         "id": "winters.business-license",
-        "title": "Obtain a Winters business license",
+        "title": "Obtain and renew a Winters business license",
         "category": "license",
         "authority": "City of Winters",
-        "description": "Obtain the Winters business license for covered operations, including businesses without a fixed place in the city when covered by the code. The city portal calls for annual renewal. Use the expiration date on the issued license rather than assuming a calendar-year deadline.",
-        "frequency": "ongoing",
+        "description": "Obtain a city license for covered operations, including covered work without a fixed location in Winters. The ordinary annual license tax is due on the first day of the month in which the original license was issued, not on the anniversary day itself. The city generally treats payment as delinquent after 30 days.",
         "url": [
           "https://winters.hdlgov.com/Apply/GettingStarted/BusinessLicense",
+          "https://ecode360.com/48060445",
           "https://ecode360.com/48060475"
         ],
         "appliesTo": ["all"],
@@ -35982,8 +36009,9 @@
         "penalty": {
           "basis": "not_stated"
         },
-        "checkedOn": "2026-12-10",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-11",
+        "obligationType": "business_license",
+        "frequency": "ongoing"
       },
       {
         "id": "winters.building-permit",
