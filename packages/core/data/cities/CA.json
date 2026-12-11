@@ -2648,11 +2648,12 @@
         "title": "Obtain and renew a Huntington Beach business license",
         "category": "license",
         "authority": "City of Huntington Beach Business License Office",
-        "description": "Businesses operating in the city pay an annual business license tax, with a separate license for each branch or location. A license runs one year from the business start date, and the city mails a courtesy renewal notice about 30 days before it expires, but not receiving it does not excuse the owner. Operating without a license or renewing late costs a penalty of 10% of the tax per month. Nonprofits must still get a license, with an IRS 501(c)(3) determination letter, but pay no tax or fees.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Businesses pay an annual license tax, with a separate license for each location. The code starts annual flat-rate and A–D license terms on the first day of the issue month; use the printed expiration, not the exact business start-date anniversary. Renew even if no notice arrives. The city describes a 10% monthly late penalty. Qualifying nonprofits submit their IRS determination letter and still get a license, but pay no tax or fees.",
         "deadline": "Before opening, then renew before the one-year license expires",
-        "url": ["https://www.huntingtonbeachca.gov/Business/License_Permit_Codes/business_license.cfm"],
+        "url": [
+          "https://www.huntingtonbeachca.gov/Business/License_Permit_Codes/business_license.cfm",
+          "https://ecode360.com/43794005"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -2664,7 +2665,11 @@
           "percentPerMonth": 10,
           "note": "10% of the tax per month for operating without a license or renewing late."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "huntington-beach-ca.lodging-tax-guide",
@@ -6657,10 +6662,8 @@
         "title": "Obtain and renew a Santa Rosa business tax certificate",
         "category": "license",
         "authority": "City of Santa Rosa Finance Department",
-        "description": "All businesses operating in Santa Rosa must obtain a Business Tax Certificate; the city provides an online renewal process but the official page reviewed does not state one universal renewal date.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.srcity.org/4327/Where-to-Begin"],
+        "description": "Obtain a city business tax certificate. The city portal shows ordinary annual certificates expire December 31. The code sets January 1 as the annual tax due date and the end of February as the delinquency cutoff, unless another rule applies.",
+        "url": ["https://www.srcity.org/4327/Where-to-Begin", "https://ecode360.com/45923578"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -6670,7 +6673,10 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "santa-rosa.building-permit",
@@ -9919,10 +9925,10 @@
         "title": "Check the Westminster business license rules",
         "category": "license",
         "authority": "Westminster local licensing authority",
-        "description": "Westminster's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
+        "description": "Obtain and renew the applicable city license. The city portal says ordinary licenses expire one year after the start date, not necessarily one year after issuance. Check the certificate and choose Renew rather than Pay a Balance Due.",
         "url": [
-          "https://www.westminster-ca.gov/departments/community-development/building-division/business-license"
+          "https://www.westminster-ca.gov/departments/community-development/building-division/business-license",
+          "https://westminster.hdlgov.com/Apply/GettingStarted/BusinessLicense"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -9934,8 +9940,10 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "westminster.building-permit",
@@ -10937,13 +10945,13 @@
     "items": [
       {
         "id": "newport-beach.local-licenses",
-        "title": "Obtain a Newport Beach business license or tax certificate",
+        "title": "Obtain and renew a Newport Beach business license",
         "category": "license",
         "authority": "Newport Beach local licensing authority",
-        "description": "Newport Beach's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "File the applicable business license application before operating. The ordinary annual license runs twelve months from the date of issuance. Check the printed expiration: the city is not required to send a renewal bill, and not receiving one does not excuse payment.",
         "url": [
-          "https://newportbeachca.gov/government/departments/finance/revenue-division/business-license"
+          "https://newportbeachca.gov/government/departments/finance/revenue-division/business-license",
+          "https://ecode360.com/50708700"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -10955,7 +10963,10 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "newport-beach.local-fire",
@@ -11028,10 +11039,10 @@
         "title": "Review applicable local licenses and permits in Buena Park",
         "category": "license",
         "authority": "Buena Park local licensing authority",
-        "description": "Buena Park requires every individual, corporation, or sole proprietor conducting business in the city to obtain a business license before operating; a separate license is required for each branch or location and zoning approval may be required.",
-        "frequency": "once",
+        "description": "Obtain a license before operating, with a separate license for each branch or location and zoning approval when applicable. An ordinary annual license renews in the same assigned quarter the following year. Tax is due on the first day of the month after expiration and is delinquent 30 days after the due date.",
         "url": [
-          "https://cms7files1.revize.com/buenaparkca/Document_center/City%20Departments/Economic%20development/Business%20Assistance/GuideToEstablishingABusine.pdf"
+          "https://cms7files1.revize.com/buenaparkca/Document_center/City%20Departments/Economic%20development/Business%20Assistance/GuideToEstablishingABusine.pdf",
+          "https://ecode360.com/42919118"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -11043,7 +11054,10 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "verificationLevel": "link_only"
+        "verificationLevel": "page_only",
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "buena-park.building-permit",
@@ -11860,12 +11874,11 @@
     "items": [
       {
         "id": "napa.local-licenses",
-        "title": "Check the Napa business license rules",
+        "title": "Check Napa’s business license tax schedule",
         "category": "license",
         "authority": "Napa local licensing authority",
-        "description": "Napa's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.cityofnapa.org/157/Business-Licenses"],
+        "description": "Obtain a city business license. Annual fixed-fee licenses are payable January 1. For annual licenses calculated on gross receipts, February 15 is the delinquency date, not a universal renewal date. Quarterly fixed-fee and gross-receipts schedules also differ.",
+        "url": ["https://www.cityofnapa.org/157/Business-Licenses", "https://ecode360.com/43389639"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -11876,8 +11889,10 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "napa.building-permit",
@@ -14890,9 +14905,11 @@
         "title": "Review applicable local licenses and permits in Petaluma",
         "category": "license",
         "authority": "Petaluma local licensing authority",
-        "description": "Petaluma requires businesses to obtain a city business license and complete the applicable business requirements, permits, and zoning clearances before operating; approved licenses can be paid and renewed through the city's licensing services, with fees based on the business classification.",
-        "frequency": "once",
-        "url": ["https://storage.googleapis.com/proudcity/petalumaca/2025/01/Petaluma_Toolkit_Web_Jan25.pdf"],
+        "description": "Obtain the city business license and applicable zoning or permits before operating. The ordinary calendar-year renewal payment is due March 1. Transient or daily businesses pay in advance of the certificate period instead. Renew through city licensing services.",
+        "url": [
+          "https://storage.googleapis.com/proudcity/petalumaca/2025/01/Petaluma_Toolkit_Web_Jan25.pdf",
+          "https://gocodebook.com/library/us/ca/petaluma/title-6-business-regulations-and-licenses/chapter-6.01-business-tax"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -14905,7 +14922,9 @@
           "note": "25% initially plus 25% for each month or part of a month, capped at 100% of the estimated tax or $1,000, whichever is less, plus 1.5% monthly interest from 60 days after delinquency."
         },
         "obligationType": "business_license",
-        "verificationLevel": "link_only"
+        "verificationLevel": "page_only",
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -16026,12 +16045,11 @@
     "items": [
       {
         "id": "placentia.local-licenses",
-        "title": "Check the Placentia business license rules",
+        "title": "Check Placentia’s business license expiration by tax category",
         "category": "license",
         "authority": "Placentia local licensing authority",
-        "description": "Placentia's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://placentia.org/761/Business-License"],
+        "description": "Obtain a city business license. The code distinguishes annual gross-receipts licenses, which expire December 31, from other ordinary annual licenses, which expire June 30 following issuance. The portal describes an issue-date cycle more generally; confirm the classification and printed expiration instead of assuming a universal date.",
+        "url": ["https://placentia.org/761/Business-License", "https://ecode360.com/42698419"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "flat",
@@ -16043,8 +16061,10 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "placentia.building-permit",
@@ -21849,12 +21869,11 @@
         "title": "Obtain and renew a Laguna Beach business license",
         "category": "license",
         "authority": "City of Laguna Beach Business License Tax Division",
-        "description": "Businesses operating in Laguna Beach must obtain the applicable city business license tax certificate and renew it annually.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Obtain the applicable tax certificate. An ordinary annual renewal is payable on the last day of the month of the original opening date, not on the exact anniversary of license issuance. Check the printed expiration.",
         "url": [
           "https://www.lagunabeachcity.net/do-business-here",
-          "https://www.lagunabeachcity.net/home/showpublisheddocument/20746/638693287819100000"
+          "https://www.lagunabeachcity.net/home/showpublisheddocument/20746/638693287819100000",
+          "https://ecode360.com/42884882"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -21865,7 +21884,11 @@
           "basis": "not_stated",
           "note": "The cited city sources do not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "laguna-beach.local-fire",
@@ -22247,12 +22270,11 @@
         "title": "Obtain and renew a Los Alamitos business license",
         "category": "license",
         "authority": "City of Los Alamitos",
-        "description": "Businesses operating within Los Alamitos city limits, including property owners and independent contractors, must obtain and renew the city business license tax registration.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Obtain and renew the license if doing business within Los Alamitos, including applicable property owners and independent contractors. Renewal taxes are due August 1 and become delinquent September 1. Use the separate online renewal process.",
         "url": [
           "https://losalamitos.hdlgov.com/Home/Home/BusinessLicense",
-          "https://www.cityoflosalamitos.org/35/Business"
+          "https://www.cityoflosalamitos.org/35/Business",
+          "https://ecode360.com/42851546"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -22263,7 +22285,10 @@
           "basis": "not_stated",
           "note": "The cited city sources do not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "rrule": "FREQ=YEARLY;BYMONTH=8;BYMONTHDAY=1"
       },
       {
         "id": "los-alamitos.building-permit",
