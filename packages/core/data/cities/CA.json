@@ -688,13 +688,17 @@
     "items": [
       {
         "id": "burbank.business-license-tax",
-        "title": "Renew a Burbank business license or tax account",
+        "title": "Use Burbank’s new portal for business tax and license renewals",
         "category": "license",
         "authority": "City of Burbank Community Development",
-        "description": "All businesses located in Burbank or conducting business in Burbank must apply for a city business license or tax account; the city provides a business-license renewal process.",
+        "description": "All businesses located in Burbank or conducting business in Burbank must apply for a city business license or tax account; the city provides a business-license renewal process. Starting December 1, 2026, use the city's HdL portal for applications, renewals and payments. Contractors based outside Burbank instead pay the contractor business tax per city construction job when the building permit is issued.",
         "rrule": "FREQ=YEARLY",
         "anchor": "license_issued",
-        "url": ["https://www.burbankca.gov/web/community-development/business-license-tax"],
+        "url": [
+          "https://www.burbankca.gov/web/community-development/business-license-tax",
+          "https://www.burbankca.gov/newsroom/-/newsdetail/20124/new-business-tax-business-license-portal-launches-december-1",
+          "https://www.burbankca.gov/web/community-development/business-tax"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -705,7 +709,8 @@
           "rate": 25,
           "note": "10% (minimum $10) when one month delinquent and 25% (minimum $25) when two months delinquent."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10"
       },
       {
         "id": "burbank.building-permit",
@@ -746,6 +751,26 @@
           "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "burbank-ca.lodging-tax-guide",
+        "title": "File Burbank’s monthly hotel lodging tax return",
+        "description": "File and remit lodging tax for each month by the last day of the next month. If a hotel closes immediately or otherwise ceases business, the final return and payment are due when operations stop.",
+        "category": "filing",
+        "authority": "City of Burbank",
+        "url": ["https://ecode360.com/50602944"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
       }
     ],
     "checkedOn": "2026-10-13"
@@ -1523,6 +1548,28 @@
         },
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "downey-ca.lodging-tax-guide",
+        "title": "Check Downey’s hotel room tax return and reporting cycle",
+        "description": "Use Downey’s city hotel return and remit the tax by the last day of the month following each calendar quarter, unless the city sets a shorter reporting period. Use the City of Downey’s form rather than the form for unincorporated Los Angeles County.",
+        "category": "filing",
+        "authority": "City of Downey",
+        "url": ["https://ecode360.com/44396478"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       }
     ],
@@ -2354,15 +2401,16 @@
     "items": [
       {
         "id": "glendale-ca.business-registration",
-        "title": "Renew Glendale business registration certificate",
+        "title": "Renew Glendale’s business registration before it expires",
         "category": "license",
         "authority": "City of Glendale Community Development, Neighborhood Services",
-        "description": "The Business Registration Certificate must be renewed annually through the GlendalePermits portal and posted in view; renewal notices are a courtesy, not a deadline.",
+        "description": "The Business Registration Certificate must be renewed annually through the GlendalePermits portal and posted in view; renewal notices are a courtesy, not a deadline. The ordinary registration is valid for one year from issue. The code directs you to submit the renewal and fee within the 30 calendar days before expiration. Follow a different term only if it appears on the certificate.",
         "rrule": "FREQ=YEARLY",
         "anchor": "license_issued",
         "deadline": "Before the certificate expires",
         "url": [
-          "https://www.glendaleca.gov/government/departments/community-development/licenses-permits-and-applications/license-and-permit-applications/business-registration-certificate"
+          "https://www.glendaleca.gov/government/departments/community-development/licenses-permits-and-applications/license-and-permit-applications/business-registration-certificate",
+          "https://ecode360.com/43342639"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -2373,7 +2421,8 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10"
       },
       {
         "id": "glendale.local-fire",
@@ -2393,6 +2442,40 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "glendale-ca.lodging-tax-guide",
+        "title": "File Glendale’s hotel or home-sharing lodging tax by the 25th",
+        "description": "Report the previous month’s rents and remit collected lodging tax by the 25th. The ordinance covers hotels and regulated home-sharing. Use a different due date only if the city grants an extension.",
+        "category": "filing",
+        "authority": "City of Glendale",
+        "url": [
+          "https://www.glendaleca.gov/government/departments/finance/revenue/transient-occupancy-tax",
+          "https://ecode360.com/43341842"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "home-sharing",
+          "home_sharing"
+        ],
+        "naics": ["721110", "721191"],
+        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=25"
       }
     ],
     "sourceUrl": [
@@ -2652,6 +2735,42 @@
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "inglewood-ca.lodging-tax-guide",
+        "title": "Check Inglewood’s separate hotel and short-term rental reporting",
+        "description": "The city’s code generally puts hotel returns on a quarterly cycle unless a shorter period is assigned. Use the city’s monthly short-term rental schedule for permitted hosts and check the listed due and delinquency dates, including the receipt or postmark instructions.",
+        "category": "filing",
+        "authority": "City of Inglewood",
+        "url": [
+          "https://www.cityofinglewood.org/1686/STR-Transient-Occupancy-Tax",
+          "https://ecode360.com/43781473"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "home-sharing",
+          "home_sharing"
+        ],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       }
     ],
@@ -3379,12 +3498,11 @@
     "items": [
       {
         "id": "norwalk-ca.local-licenses",
-        "title": "Review applicable local licenses and permits in Norwalk",
+        "title": "Check Norwalk’s year-end city business license renewal",
         "category": "license",
         "authority": "Norwalk local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://ecode360.com/43486400"],
+        "description": "A city license is not valid after December 31 unless the tax for the next license year is paid as required. Use the city renewal process and check your statement for any filing or payment rules that apply to your business classification.",
+        "url": ["https://ecode360.com/43486400", "https://ecode360.com/43486407"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -3395,7 +3513,10 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "verificationLevel": "link_only"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "norwalk.building-permit",
@@ -3416,6 +3537,28 @@
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
         "activities": ["construction", "remodeling"]
+      },
+      {
+        "id": "norwalk-ca.lodging-tax-guide",
+        "title": "Check Norwalk’s lodging tax reporting period and exempt rents",
+        "description": "The ordinary city hotel return is due by the last day of the month after each quarter, unless the Finance Director sets a shorter period. Report rents for which you claim no lodging tax is due as well as taxable rents and tax collected.",
+        "category": "filing",
+        "authority": "City of Norwalk",
+        "url": ["https://ecode360.com/43486106"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "sourceUrl": ["https://ecode360.com/43486400"],
@@ -4439,6 +4582,39 @@
         "obligationType": "building_permit",
         "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
+      },
+      {
+        "id": "rancho-cucamonga-ca.lodging-tax-guide",
+        "title": "Check Rancho Cucamonga’s assigned lodging tax period",
+        "description": "The current municipal code describes a monthly return due by the end of the following month unless the tax administrator sets a shorter period. The city’s Business Licensing page still describes quarterly reporting. Check your assigned filing period with the city before relying on a quarterly date.",
+        "category": "filing",
+        "authority": "City of Rancho Cucamonga",
+        "url": ["https://ecode360.com/43284052", "https://www.cityofrc.us/businesslicensing"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "home-sharing",
+          "home_sharing"
+        ],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "sourceUrl": ["https://businesslicense.cityofrc.us/Apply/GettingStarted/BusinessLicense"],
@@ -4830,6 +5006,36 @@
         "naics": ["721110", "721191"],
         "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
         "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
+      },
+      {
+        "id": "sacramento-ca.str-occupancy-register",
+        "category": "recordkeeping",
+        "authority": "City of Sacramento Revenue Division",
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "activities": [
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "home-sharing",
+          "home_sharing"
+        ],
+        "title": "Keep Sacramento’s short-term rental occupancy register",
+        "description": "City permit holders record paid rental dates, guest counts and nightly rent, keep a printed register for at least three years and make it available to the city on request. If the rental is not your primary residence, submit an updated register in January, April, July and October using the city’s separate registry form or permit instructions.",
+        "url": [
+          "https://www.cityofsacramento.gov/finance/revenue/short-term-vacation-rentals",
+          "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-14050"
+        ],
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "sourceUrl": ["https://www.cityofsacramento.gov/finance/revenue/business-operations-tax"],
@@ -6578,6 +6784,38 @@
           }
         ],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "simi-valley-ca.lodging-tax-guide",
+        "title": "Check Simi Valley’s separate quarterly short-term rental permit report",
+        "description": "Short-term rental permit holders report the previous quarter’s nights rented, nightly rates and lodging tax due by the 15th of the following month, including stays booked through a platform. This permit report is separate from filing and paying lodging tax through the city’s tax portal.",
+        "category": "filing",
+        "authority": "City of Simi Valley",
+        "url": [
+          "https://www.simivalley.org/government/city-council/municipal-code",
+          "https://simivalley.granicus.com/MetaViewer.php?clip_id=2994&meta_id=241420&view_id=5#page=15",
+          "https://simivalley.hdlgov.com/Home/Home/TOT"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "home-sharing",
+          "home_sharing"
+        ],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "sourceUrl": [
@@ -7087,6 +7325,42 @@
         "obligationType": "grading_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "grading"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "torrance-ca.lodging-tax-guide",
+        "title": "Check Torrance’s lodging tax and Airbnb offset",
+        "description": "Torrance requires a quarterly lodging tax return. Short-term rental owners report gross rent from every source, then subtract tax Airbnb already collected and pay any remaining balance. Hotels use the separate quarterly form and follow any shorter period assigned by Finance.",
+        "category": "filing",
+        "authority": "City of Torrance",
+        "url": [
+          "https://www.torranceca.gov/Government/Departments-Offices/Departments-Offices/Finance/Fees-and-Taxes",
+          "https://ecode360.com/51569833"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "home-sharing",
+          "home_sharing"
+        ],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       }
     ],
@@ -8129,13 +8403,14 @@
     "items": [
       {
         "id": "west-covina.business-license",
-        "title": "Obtain and renew the West Covina business license",
+        "title": "Check West Covina’s calendar-year business license renewal",
         "category": "license",
         "authority": "City of West Covina Business License Division",
-        "description": "West Covina requires all businesses within city limits to obtain a business license and pay business license tax before commencing operations; the city provides separate application, renewal and fee-schedule processes.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://westcovina.hdlgov.com/Home/Home/"],
+        "description": "Get a city business license and pay the applicable tax before operating. Most licenses run on a calendar year and expire December 31, not on the anniversary of issuance. Use your renewal notice to confirm the date and any exception for your license type.",
+        "url": [
+          "https://westcovina.hdlgov.com/Apply/GettingStarted/BusinessLicense",
+          "https://library.municode.com/ca/west_covina/codes/code_of_ordinances?nodeId=MUCO_CH14LIBURE_ARTIIBULI_DIV1GE"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -8145,7 +8420,11 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "west-covina.building-permit",
@@ -8199,13 +8478,16 @@
     "items": [
       {
         "id": "hesperia.business-license",
-        "title": "Obtain and maintain the Hesperia business license",
+        "title": "Renew the Hesperia business license and check lapse rules",
         "category": "license",
         "authority": "City of Hesperia Business License Section",
-        "description": "All entities transacting business in Hesperia must obtain and maintain a valid business license; commercial or industrial locations also require a certificate of occupancy, and home businesses must complete the home-occupation requirements.",
+        "description": "All entities transacting business in Hesperia must obtain and maintain a valid business license; commercial or industrial locations also require a certificate of occupancy, and home businesses must complete the home-occupation requirements. Renew annually. For out-of-city businesses, a lapse of less than one year generally requires paying renewal and late fees. A lapse of more than one year with no evidence of unlicensed city operations instead requires a new license and new-license fee.",
         "rrule": "FREQ=YEARLY",
         "anchor": "license_issued",
-        "url": ["https://www.hesperiaca.gov/129/Business-Center"],
+        "url": [
+          "https://www.hesperiaca.gov/129/Business-Center",
+          "https://library.municode.com/HTML/16400/level2/TIT5BULIRE_CH5.04BULIGE.html/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -8215,7 +8497,8 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10"
       },
       {
         "id": "hesperia.building-permit",
@@ -8610,14 +8893,11 @@
     "items": [
       {
         "id": "chino.business-license",
-        "title": "Obtain the Chino business license",
+        "title": "Obtain and renew a Chino business license",
         "category": "license",
         "authority": "City of Chino Business License Division",
-        "description": "Anyone conducting business in Chino, including a business located outside the city but operating within it, must obtain a city business license before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.cityofchino.org/DocumentCenter/View/2709/Business-License-Application-PDF?bidId="
-        ],
+        "description": "Obtain a city license before doing business in Chino, even if you are based elsewhere. The license is valid for one year. Renew by the expiration date on your certificate; the city’s notice is a courtesy sent about 30 days before expiry.",
+        "url": ["https://cityofchino.org/458/Business-License"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -8627,7 +8907,11 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -9125,12 +9409,14 @@
     "items": [
       {
         "id": "carson-ca.local-licenses",
-        "title": "Check the Carson business license rules",
+        "title": "Check Carson’s business license renewal month",
         "category": "license",
         "authority": "Carson local licensing authority",
-        "description": "Carson's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://carsonca.gov/services/finance/revenue_business_license"],
+        "description": "The ordinary annual renewal is due on the first day of the twelfth calendar month after the month your business started in Carson, not the exact anniversary of the first day worked. Check a different schedule if your license category has one.",
+        "url": [
+          "https://carsonca.gov/services/finance/revenue_business_license",
+          "https://ecode360.com/47250081"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -9142,7 +9428,9 @@
           "note": "25% when renewal payment is more than two months late."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -10739,12 +11027,15 @@
     "items": [
       {
         "id": "alhambra.local-licenses",
-        "title": "Obtain a Alhambra business license or tax certificate",
+        "title": "Check Alhambra’s business license expiration and renewal payment",
         "category": "license",
         "authority": "Alhambra local licensing authority",
-        "description": "Alhambra's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.alhambraca.gov/171/Business-License"],
+        "description": "The ordinary annual license ends on the last day of the eleventh month after the month of issuance. The renewal tax is due on the first day of the month following expiration; a later penalty threshold is not the due date. Check the certificate for special terms.",
+        "url": [
+          "https://www.alhambraca.gov/171/Business-License",
+          "https://codelibrary.amlegal.com/codes/alhambra/latest/alhambra_ca/0-0-0-121267",
+          "https://codelibrary.amlegal.com/codes/alhambra/latest/alhambra_ca/0-0-0-121260"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -10755,7 +11046,10 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "alhambra.building-permit",
@@ -11105,6 +11399,40 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "lakewood-ca.lodging-tax-guide",
+        "title": "Check Lakewood’s hotel and home-sharing lodging tax return",
+        "description": "Lakewood’s city lodging tax applies to covered hotels and home-sharing rentals. File and remit by the last day of the month after each calendar quarter unless the city assigns a shorter period. A final return and payment are due immediately when business stops.",
+        "category": "filing",
+        "authority": "City of Lakewood",
+        "url": ["https://ecode360.com/45610275"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "homeshare",
+          "homestay",
+          "lodging"
+        ],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -11186,12 +11514,11 @@
     "items": [
       {
         "id": "chino-hills.local-licenses",
-        "title": "Check the Chino Hills business license rules",
+        "title": "Check Chino Hills’ one-year business license renewal",
         "category": "license",
         "authority": "Chino Hills local licensing authority",
-        "description": "Chino Hills's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.chinohills.org/36/Business-Licenses"],
+        "description": "For businesses requiring a city license, renew before the expiration shown on your one-year certificate. The city normally sends a notice roughly 30 days beforehand, but not receiving it does not remove your duty to renew. An on-time renewal also keeps an existing home occupation permit valid if the business has not moved.",
+        "url": ["https://www.chinohills.org/36/Business-Licenses", "https://www.chinohills.org/m/faq"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "flat",
@@ -11203,7 +11530,9 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -11733,12 +12062,14 @@
     "items": [
       {
         "id": "bellflower.local-licenses",
-        "title": "Review applicable local licenses and permits in Bellflower",
+        "title": "Renew Bellflower’s ordinary business license on its anniversary",
         "category": "license",
         "authority": "Bellflower local licensing authority",
-        "description": "Bellflower requires businesses to obtain a city business license; fees are calculated by business type, employees, rental units, vehicles, gross receipts, and applicable professional or contractor classifications, with zoning documentation required for the location.",
-        "frequency": "once",
-        "url": ["https://businesslicense.bellflower.ca.gov/Apply/Apply1/BusinessLicense"],
+        "description": "Bellflower requires businesses to obtain a city business license; fees are calculated by business type, employees, rental units, vehicles, gross receipts, and applicable professional or contractor classifications, with zoning documentation required for the location. The standard annual tax is due on the issuance anniversary unless another provision applies. The code treats unpaid tax as delinquent 30 days after that date; the later penalty threshold does not move the due date.",
+        "url": [
+          "https://businesslicense.bellflower.ca.gov/Apply/Apply1/BusinessLicense",
+          "https://ecode360.com/43102794"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -11749,7 +12080,9 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "verificationLevel": "link_only"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "bellflower.building-permit",
@@ -11770,6 +12103,28 @@
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "bellflower-ca.lodging-tax-guide",
+        "title": "Check Bellflower’s hotel lodging return and buyer’s first report",
+        "description": "The ordinary return and payment are due by the last day of the month after each calendar quarter, unless the city sets a shorter period. The seller files and pays immediately when operation stops; the city code directs the new owner or operator to report from the sale date through the close of the next calendar quarter.",
+        "category": "filing",
+        "authority": "City of Bellflower",
+        "url": ["https://ecode360.com/43102221"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       }
     ],
@@ -11821,12 +12176,15 @@
     "items": [
       {
         "id": "redlands.local-licenses",
-        "title": "Obtain a Redlands business license or tax certificate",
+        "title": "Check Redlands’ annual or semiannual license fee dates",
         "category": "license",
         "authority": "Redlands local licensing authority",
-        "description": "Redlands's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.redlands.gov/business-licenses/"],
+        "description": "Ordinary annual fees are due January 1. A semiannual license has January 1 and July 1 due dates unless another provision applies. Check your license type and do not use a later delinquency date as its payment due date.",
+        "url": [
+          "https://www.redlands.gov/business-licenses/",
+          "https://codelibrary.amlegal.com/codes/redlandsca/latest/redlands_ca/0-0-0-2575",
+          "https://codelibrary.amlegal.com/codes/redlandsca/latest/redlands_ca/0-0-0-2577"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -11837,7 +12195,10 @@
           "note": "The city's page says penalties apply but gives no amount: operating without a license may carry a 10% penalty; the 2025 amnesty has ended."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "redlands.building-permit",
@@ -12579,12 +12940,14 @@
     "items": [
       {
         "id": "baldwin-park.local-licenses",
-        "title": "Check the Baldwin Park business license rules",
+        "title": "Renew Baldwin Park’s business tax at the start of the anniversary month",
         "category": "license",
         "authority": "Baldwin Park local licensing authority",
-        "description": "Baldwin Park's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.baldwinpark.com/291/Business-License"],
+        "description": "For a standard annual business license, the tax is due in advance on the first day of the anniversary month of issuance, not the anniversary day itself. Check the license for any exception.",
+        "url": [
+          "https://www.baldwinpark.com/291/Business-License",
+          "https://codelibrary.amlegal.com/codes/baldwinpark/latest/baldwinpark_ca/0-0-0-4919"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -12597,8 +12960,9 @@
           "note": "10% per month when the tax is more than 30 days past due, up to 100% (Sec. 111.13)."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY;BYMONTHDAY=1",
+        "anchor": "license_issued"
       },
       {
         "id": "baldwin-park.building-permit",
@@ -12673,6 +13037,29 @@
         "obligationType": "building_permit",
         "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
+      },
+      {
+        "id": "camarillo-ca.lodging-tax-guide",
+        "title": "File Camarillo’s hotel lodging tax return by the 15th",
+        "description": "Report the previous month’s lodging tax on Camarillo’s city form by the 15th of the following month, and submit payment with the return. For mail filings, obtain a postmark on or before the 15th.",
+        "category": "filing",
+        "authority": "City of Camarillo",
+        "url": [
+          "https://library.municode.com/ca/camarillo/codes/code_of_ordinances?nodeId=TIT3REFI_CH3.16TROCTA",
+          "https://cms7files.revize.com/camarilloca/4.%20TOT%20Reporting%20Instructions.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=15"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -12837,12 +13224,14 @@
     "items": [
       {
         "id": "redondo-beach.local-licenses",
-        "title": "Check the Redondo Beach business license rules",
+        "title": "Check Redondo Beach’s annual business license renewal quarter",
         "category": "license",
         "authority": "Redondo Beach local licensing authority",
-        "description": "Redondo Beach's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.redondo.org/departments/financial_services/business_licenses.php"],
+        "description": "Standard annual business license tax is paid in advance. A license issued or validated in a calendar quarter renews the following year in that same quarter; check the date on your certificate and any special classification.",
+        "url": [
+          "https://www.redondo.org/departments/financial_services/business_licenses.php",
+          "https://ecode360.com/42662467"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -12853,7 +13242,9 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -14490,12 +14881,15 @@
     "items": [
       {
         "id": "pico-rivera.local-licenses",
-        "title": "Review applicable local licenses and permits in Pico Rivera",
+        "title": "Renew Pico Rivera’s ordinary business license on its anniversary",
         "category": "license",
         "authority": "Pico Rivera local licensing authority",
-        "description": "Pico Rivera requires a business license whenever revenue is generated or business, trade, or professional activity occurs in the city, including by out-of-city contractors; fees vary by business type and gross receipts, and a Certificate of Occupancy with Planning, Fire, Building, and Health approvals may be required before opening.",
-        "frequency": "once",
-        "url": ["https://www.pico-rivera.org/faqs/"],
+        "description": "Pico Rivera requires a business license whenever revenue is generated or business, trade, or professional activity occurs in the city, including by out-of-city contractors; fees vary by business type and gross receipts, and a Certificate of Occupancy with Planning, Fire, Building, and Health approvals may be required before opening. For a standard annual license, renewal and the fee are due on the license anniversary date. A special license or permit may have a different term.",
+        "url": [
+          "https://www.pico-rivera.org/faqs/",
+          "https://ecode360.com/44041224",
+          "https://picorivera.hdlgov.com/Home/Home/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -14506,7 +14900,9 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "verificationLevel": "link_only"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "pico-rivera.building-permit",
@@ -14528,6 +14924,28 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "pico-rivera-ca.lodging-tax-guide",
+        "title": "Check Pico Rivera’s hotel lodging tax and closing return",
+        "description": "File and pay by the last day of the month after each calendar quarter unless the city assigns a shorter reporting period. If you close immediately and permanently, do not wait for quarter-end: the final return and payment are due as soon as operations stop.",
+        "category": "filing",
+        "authority": "City of Pico Rivera",
+        "url": ["https://ecode360.com/44040220"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -14543,11 +14961,10 @@
     "items": [
       {
         "id": "gardena.local-licenses",
-        "title": "Obtain a Gardena business license or tax certificate",
+        "title": "Check Gardena’s flat-fee or gross-revenue renewal cutoff",
         "category": "license",
         "authority": "Gardena local licensing authority",
-        "description": "Gardena's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Gardena uses two different late-fee cutoffs: flat-fee businesses have 30 days after annual expiration, while gross-revenue businesses have through February 28. Check the classification and the renewal date on your notice; these cutoffs describe penalties.",
         "url": ["https://cityofgardena.org/business-license/"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -14559,7 +14976,10 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "gardena.encroachment-permit",
@@ -14908,12 +15328,11 @@
     "items": [
       {
         "id": "highland.local-licenses",
-        "title": "Check the Highland business license rules",
+        "title": "Renew Highland’s existing business license on January 1",
         "category": "license",
         "authority": "Highland local licensing authority",
-        "description": "Highland's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.highlandca.gov/185/Business-Licenses"],
+        "description": "Get the city license before opening. For existing businesses, the annual renewal fee is due January 1 under the city’s single renewal schedule. Check the city’s license guidance for first-time and activity-specific fees.",
+        "url": ["https://ecode360.com/48775158", "https://www.highlandca.gov/185/Business-Licenses"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -14924,8 +15343,8 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "highland.building-permit",
@@ -14981,12 +15400,14 @@
     "items": [
       {
         "id": "monterey-park.local-licenses",
-        "title": "Check the Monterey Park business license rules",
+        "title": "Check Monterey Park’s year-end business license renewal",
         "category": "license",
         "authority": "Monterey Park local licensing authority",
-        "description": "Monterey Park's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.montereypark.ca.gov/1468/Business-License"],
+        "description": "The city’s licensing portal says annual licenses expire at the end of December. Use Renew a Business License rather than Pay an Existing Balance, and check the expiration and instructions on your notice.",
+        "url": [
+          "https://www.montereypark.ca.gov/1468/Business-License",
+          "https://montereypark.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -14997,7 +15418,9 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -15343,16 +15766,18 @@
   {
     "city": "Yucaipa",
     "status": "rules",
-    "reason": "city-license-unconfirmed",
     "items": [
       {
         "id": "yucaipa.local-licenses",
-        "title": "Check the Yucaipa business license rules",
+        "title": "Check whether Yucaipa’s limited business licensing applies",
         "category": "license",
         "authority": "Yucaipa local licensing authority",
-        "description": "Yucaipa's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://yucaipa.gov/business-licenses/"],
+        "description": "Yucaipa does not require a general business license. The city lists licensing for sidewalk vendors, food truck operators, massage therapists, liquor stores and rental dwelling owners. For other businesses, check zoning clearance for the site and any permits specific to the activity.",
+        "url": [
+          "https://yucaipa.gov/business-licenses/",
+          "https://ecode360.com/50437266",
+          "https://yucaipa.gov/zoning-clearance/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -15363,7 +15788,9 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -15392,7 +15819,8 @@
     "sourceUrl": [
       "https://calosba.ca.gov/for-small-businesses-and-non-profits/set-up-your-business-in-california/"
     ],
-    "counties": ["San Bernardino"]
+    "counties": ["San Bernardino"],
+    "notRequired": ["business_license"]
   },
   {
     "city": "Placentia",
@@ -15529,11 +15957,10 @@
     "items": [
       {
         "id": "colton.local-licenses",
-        "title": "Check the Colton business license rules",
+        "title": "Check Colton’s two business license renewal cycles",
         "category": "license",
         "authority": "Colton local licensing authority",
-        "description": "Colton's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
+        "description": "Obtain the city license before operating. Check whether yours expires June 30 or December 31. The city lists September 1 and March 1, respectively, as the penalty-free renewal cutoffs; they do not change the expiration date. Renew even if the courtesy notice does not arrive.",
         "url": ["https://www.coltonca.gov/308/Business-License"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -15546,7 +15973,9 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       }
     ],
@@ -15844,12 +16273,14 @@
     "items": [
       {
         "id": "diamond-bar.local-licenses",
-        "title": "Obtain a Diamond Bar business license or tax certificate",
+        "title": "Check Diamond Bar’s business license renewal or fee exemption",
         "category": "license",
         "authority": "Diamond Bar local licensing authority",
-        "description": "Diamond Bar's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.diamondbarca.gov/161/Business-Licensing"],
+        "description": "Renew by the date shown on your license, not a citywide date. Nonprofits and businesses exempt from payment under state or federal law must still register; the exemption is from the fee, not registration.",
+        "url": [
+          "https://www.diamondbarca.gov/161/Business-Licensing",
+          "https://cityofdiamondbar.com/Index.aspx?page=852"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -15860,7 +16291,10 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "diamond-bar.building-permit",
@@ -15984,6 +16418,28 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "huntington-park-ca.lodging-tax-guide",
+        "title": "Check Huntington Park’s last working day for lodging tax",
+        "description": "File the monthly hotel return and remit tax by the last working day of the following month. The return includes rents charged or chargeable, even if not yet received, and rents for exempt occupancies.",
+        "category": "filing",
+        "authority": "City of Huntington Park",
+        "url": ["https://ecode360.com/44528627"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -15999,12 +16455,15 @@
     "items": [
       {
         "id": "paramount.local-licenses",
-        "title": "Review applicable local licenses and permits in Paramount",
+        "title": "Check Paramount’s business license renewal and payment dates",
         "category": "license",
         "authority": "Paramount local licensing authority",
-        "description": "Paramount requires businesses to complete pre-approval zoning verification before applying for a business license; in-city commercial businesses also need Fire Department intended-use review, industrial businesses may need an AQMD form, home businesses need a Home Occupation Permit, and a Conditional Use Permit may apply.",
-        "frequency": "once",
-        "url": ["https://paramount.hdlgov.com/Home/Home"],
+        "description": "Paramount requires businesses to complete pre-approval zoning verification before applying for a business license; in-city commercial businesses also need Fire Department intended-use review, industrial businesses may need an AQMD form, home businesses need a Home Occupation Permit, and a Conditional Use Permit may apply. For subsequent tax years, the code sets the renewal application deadline at 30 days after the first day of your tax year. Special licenses follow their own cycles, and the code separately addresses tax payment and delinquency; confirm the dates for your account.",
+        "url": [
+          "https://paramount.hdlgov.com/Home/Home",
+          "https://ecode360.com/46280975",
+          "https://paramount.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -16015,7 +16474,10 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "verificationLevel": "link_only"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -16322,12 +16784,15 @@
     "items": [
       {
         "id": "glendora.local-licenses",
-        "title": "Check the Glendora business license rules",
+        "title": "Check Glendora’s anniversary-month business tax renewal",
         "category": "license",
         "authority": "Glendora local licensing authority",
-        "description": "Glendora's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.cityofglendora.gov/Services/Business-License"],
+        "description": "Obtain the license and pay the tax before starting city operations, including if based outside Glendora. The city’s filing portal directs annual license holders to renew by the end of the anniversary month. The code’s 30-day delinquency rule after expiration is not a new expiration date.",
+        "url": [
+          "https://www.cityofglendora.gov/Services/Business-License",
+          "https://glendora.hdlgov.com/Home/Home/",
+          "https://ecode360.com/43759673"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -16338,7 +16803,9 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -16428,12 +16895,14 @@
     "items": [
       {
         "id": "rosemead.local-licenses",
-        "title": "Check the Rosemead business license rules",
+        "title": "Use the right Rosemead business license or registration form",
         "category": "license",
         "authority": "Rosemead local licensing authority",
-        "description": "Rosemead's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://rosemeadca.hosted.civiclive.com/cms/one.aspx?pageId=10874873"],
+        "description": "The city issues both a Business License and a Business Registration. Look up your activity on the city’s classification list before applying: the application and supporting documents differ, with separate routes such as home-business licensing and contractor registration.",
+        "url": [
+          "https://rosemeadca.hosted.civiclive.com/cms/one.aspx?pageId=10874873",
+          "https://rosemeadca.hosted.civiclive.com/government/city_departments/finance/business_license/apply_for_a_business_license_or_business_registry"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -16444,7 +16913,9 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -16507,11 +16978,14 @@
     "items": [
       {
         "id": "covina.local-licenses",
-        "title": "Obtain a Covina business license or tax certificate",
+        "title": "Obtain and renew Covina’s annual business license",
         "category": "license",
         "authority": "Covina local licensing authority",
-        "description": "Covina's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "url": ["https://covinaca.gov/city-departments/administrative-services/finance/"],
+        "description": "Obtain the city license before operating. The ordinary annual license expires December 31, and the next year’s tax is payable January 1 unless a separate schedule applies. Use the city’s renewal process; do not treat the expiration date as the statutory payment date.",
+        "url": [
+          "https://ecode360.com/46911196",
+          "https://covinaca.gov/city-departments/administrative-services/finance/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -16521,9 +16995,9 @@
           "basis": "not_stated",
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "covina.building-permit",
@@ -16945,12 +17419,14 @@
     "items": [
       {
         "id": "azusa.local-licenses",
-        "title": "Obtain a Azusa business license or tax certificate",
+        "title": "Obtain and renew an Azusa business license",
         "category": "license",
         "authority": "Azusa local licensing authority",
-        "description": "Azusa's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.azusaca.gov/247/Business-Licensing"],
+        "description": "Get the city license before conducting business in Azusa. The city’s licensing portal says annual licenses expire in their anniversary month. Verify the exact date on the certificate or renewal notice instead of assuming a calendar-year deadline.",
+        "url": [
+          "https://www.azusaca.gov/247/Business-Licensing",
+          "https://blweb.azusaca.gov/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -16961,7 +17437,10 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "azusa.building-permit",
@@ -17092,6 +17571,26 @@
         "naics": ["236", "237", "238"],
         "obligationType": "encroachment_permit",
         "activities": ["construction", "right_of_way_work"]
+      },
+      {
+        "id": "cerritos-ca.lodging-tax-guide",
+        "title": "File Cerritos’ hotel lodging tax return by the 10th",
+        "description": "Send the signed city lodging tax return and payment for the previous month by the 10th. The code’s separate later penalty threshold does not replace the filing deadline.",
+        "category": "filing",
+        "authority": "City of Cerritos",
+        "url": ["https://ecode360.com/50833345"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=10"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -18227,12 +18726,10 @@
     "items": [
       {
         "id": "culver-city.business-tax-certificate",
-        "title": "Obtain and renew a Culver City business tax certificate",
+        "title": "Check Culver City’s business tax notice and February delinquency cutoff",
         "category": "license",
         "authority": "City of Culver City Business Support Center",
-        "description": "Businesses and for-profit professions operating in Culver City must obtain a business tax certificate within 30 days of starting business and maintain it through the city's renewal process.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Businesses and for-profit professions operating in Culver City must obtain a business tax certificate within 30 days of starting business and maintain it through the city's renewal process. The certificate covers January through December. For renewal, business tax is due when you receive the notice mailed in early December and becomes delinquent if unpaid by the last day of February. Do not treat the February cutoff as the original due date.",
         "url": ["https://www.culvercity.gov/Services/Business-Resources/Business-License-Information"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -18243,7 +18740,11 @@
           "basis": "not_stated",
           "note": "The city's business-license page does not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "culver-city.building-permit",
@@ -18314,6 +18815,31 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "culver-city-ca.lodging-tax-guide",
+        "title": "Check Culver City’s hotel lodging tax filing period",
+        "description": "Use the city’s Self-Service site to file and pay. The usual deadline is the last day of the month after each calendar quarter; follow an assigned shorter reporting period if the city sets one.",
+        "category": "filing",
+        "authority": "City of Culver City",
+        "url": [
+          "https://www.culvercity.gov/Services/Business-Resources/Taxes-Fees",
+          "https://codelibrary.amlegal.com/codes/culvercity/latest/culvercity_ca/0-0-0-8168"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-21"
@@ -18378,12 +18904,14 @@
     "items": [
       {
         "id": "la-puente.business-license-review",
-        "title": "Check the La Puente business license rules",
+        "title": "Check La Puente’s quarter-based annual business license term",
         "category": "license",
         "authority": "City of La Puente Business License Division",
-        "description": "La Puente's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://lapuente.org/business-licenses/"],
+        "description": "The ordinary license is annual, but its fee and expiration follow the quarter in which it was issued. Use the date on your certificate rather than assuming all businesses renew at year-end or quarterly.",
+        "url": [
+          "https://lapuente.org/business-licenses/",
+          "https://codelibrary.amlegal.com/codes/lapuente/latest/lapuente_ca/0-0-0-20610"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -18394,7 +18922,9 @@
           "note": "The city's business-resource page does not state one universal late penalty."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -18707,14 +19237,13 @@
     "items": [
       {
         "id": "duarte.business-license",
-        "title": "Obtain and renew a Duarte business license",
+        "title": "Check Duarte’s month-end business license expiration",
         "category": "license",
         "authority": "City of Duarte Administrative Services",
-        "description": "Every person or company conducting business in Duarte must obtain and annually renew a city business license before operating.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Obtain the license before doing business in Duarte. The city’s portal says an ordinary annual license expires on the last day of the eleventh month after issuance, not on the exact one-year anniversary. Check your certificate for the actual expiration or a special license term.",
         "url": [
-          "https://www.cityofduarte.ca.gov/government/departments/administrative-services/business-license"
+          "https://www.cityofduarte.ca.gov/government/departments/administrative-services/business-license",
+          "https://duarte.hdlgov.com/Apply/GettingStarted/BusinessLicense"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -18725,7 +19254,11 @@
           "basis": "not_stated",
           "note": "The city page does not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "duarte.building-permit",
@@ -19040,13 +19573,15 @@
     "items": [
       {
         "id": "san-gabriel.business-license",
-        "title": "Obtain and renew a San Gabriel business license",
+        "title": "Renew San Gabriel’s annual business license on January 1",
         "category": "license",
         "authority": "City of San Gabriel Finance Department",
-        "description": "Businesses operating in San Gabriel must obtain and annually renew the city business license tax, regardless of the business's physical address.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.sangabrielcity.com/172/Business-Licenses"],
+        "description": "Businesses operating in San Gabriel must obtain and annually renew the city business license tax, regardless of the business's physical address. Standard annual licenses expire December 31 and renew January 1, rather than on the issue anniversary. Check for a different term on a special or temporary license.",
+        "url": [
+          "https://www.sangabrielcity.com/172/Business-Licenses",
+          "https://www.sangabrielcity.com/m/newsflash/home/detail/1368",
+          "https://codelibrary.amlegal.com/codes/sangabriel/latest/sangabriel_ca/0-0-0-4243"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -19056,7 +19591,9 @@
           "basis": "not_stated",
           "note": "The city page does not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "san-gabriel.building-permit",
@@ -20829,6 +21366,43 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "fillmore-ca.lodging-tax-guide",
+        "title": "Check Fillmore’s hotel or platform-based rental lodging tax cycle",
+        "description": "The usual city lodging return is due at the end of the month after each quarter unless the collector assigns another period. Fillmore requires monthly remittance when a short-term rental platform collects guest payments; both platform and owner are responsible. If the platform does not collect payment, the owner is responsible for collection and remittance.",
+        "category": "filing",
+        "authority": "City of Fillmore",
+        "url": [
+          "https://gocodebook.com/library/us/ca/fillmore/chapter-3.12-transient-occupancy-tax",
+          "https://library.municode.com/ca/fillmore/codes/code_of_ordinances?nodeId=TIT7BURELI_CH7.42SHRMVAREHOPLRE_7.42.030EN"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "homeshare",
+          "homestay",
+          "lodging"
+        ],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-21"
@@ -21871,12 +22445,10 @@
     "items": [
       {
         "id": "monrovia.business-license",
-        "title": "Obtain and renew a Monrovia business license",
+        "title": "Check Monrovia’s in-town and out-of-town license terms",
         "category": "license",
         "authority": "City of Monrovia Neighborhood and Business Services",
-        "description": "All businesses operating in or providing services to Monrovia must obtain and maintain a city business license; in-town licenses are valid for 12 months from issuance.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "All businesses operating in or providing services to Monrovia must obtain and maintain a city business license; in-town licenses are valid for 12 months from issuance. In-town licenses last 12 months from issuance. The city also offers one-month, three-month and one-year licenses to out-of-town operators; renew using the expiration shown on your own license rather than assuming every license is annual.",
         "url": [
           "https://www.monroviaca.gov/your-government/community-development/neighborhood-business-services/business-license"
         ],
@@ -21889,7 +22461,11 @@
           "basis": "not_stated",
           "note": "The city page does not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "monrovia.local-fire",
@@ -22608,6 +23184,40 @@
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"]
+      },
+      {
+        "id": "port-hueneme-ca.lodging-tax-guide",
+        "title": "Check Port Hueneme’s separate hotel and vacation rental returns",
+        "description": "Use the city’s filing portal and choose the form for your property. The portal lists a quarterly hotel or motel return and a monthly vacation rental return. For vacation rentals, check the last day of the following month and any instructions on your account before filing.",
+        "category": "filing",
+        "authority": "City of Port Hueneme",
+        "url": ["https://porthueneme.hdlgov.com/Home/Home/TOT"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "homeshare",
+          "homestay",
+          "lodging"
+        ],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-21"
@@ -23104,6 +23714,31 @@
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "santa-paula-ca.lodging-tax-guide",
+        "title": "Check Santa Paula’s hotel lodging tax and final return",
+        "description": "Use Santa Paula’s official return and confirm your reporting period; the form says tax becomes delinquent after one calendar month from the period’s close. File and pay immediately upon closure or sale of the property, rather than waiting for the usual cycle.",
+        "category": "filing",
+        "authority": "City of Santa Paula",
+        "url": [
+          "https://www.spcity.org/DocumentCenter/View/5591/Transient-Occupancy-Tax-TOT-Form--",
+          "https://codelibrary.amlegal.com/codes/santapaula/latest/santapaula_ca/0-0-0-73830"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       }
     ],
@@ -23728,15 +24363,14 @@
     "items": [
       {
         "id": "south-pasadena.business-license",
-        "title": "Obtain and renew a South Pasadena business license",
+        "title": "Renew the South Pasadena business license on the correct cycle",
         "category": "license",
         "authority": "City of South Pasadena Business Licensing",
-        "description": "Businesses operating within South Pasadena city limits must obtain a city business license before starting; most licenses are valid for one year and renew annually.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Businesses operating within South Pasadena city limits must obtain a city business license before starting; most licenses are valid for one year and renew annually. Renew ordinary annual licenses at the end of their one-year term. Annual licenses for business by vehicle or for vending machines follow a January 1 cycle instead; other short-term licenses follow their own periods.",
         "url": [
           "https://southpasadena.hdlgov.com/Home/Home/BusinessLicense",
-          "https://southpasadena.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+          "https://southpasadena.hdlgov.com/Apply/GettingStarted/BusinessLicense",
+          "https://ecode360.com/51660506"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -23747,7 +24381,11 @@
           "basis": "not_stated",
           "note": "The city portal states violations may be penalized but does not state one universal amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "south-pasadena.building-permit",
@@ -25312,13 +25950,14 @@
     "items": [
       {
         "id": "bell-gardens.business-license",
-        "title": "Obtain a Bell Gardens business license or tax certificate",
+        "title": "Check Bell Gardens’ assigned business license renewal cycle",
         "category": "license",
         "authority": "City of Bell Gardens",
-        "description": "Bell Gardens's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "The ordinary term starts on the application filing date. The city can instead place a business category on a calendar-year or fiscal-year cycle, and some licenses have shorter terms. Confirm your renewal date on the city certificate.",
         "url": [
-          "https://www.bellgardens.org/government/city-departments/community-development/business-licenses"
+          "https://www.bellgardens.org/government/city-departments/community-development/business-licenses",
+          "https://ecode360.com/48050850",
+          "https://ecode360.com/48050866"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -25327,8 +25966,11 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "bell-gardens.building-permit",
@@ -25351,6 +25993,28 @@
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"]
+      },
+      {
+        "id": "bell-gardens-ca.lodging-tax-guide",
+        "title": "Check Bell Gardens’ quarterly hotel lodging tax and closing return",
+        "description": "File and pay by the last day of the month after each calendar quarter unless the city assigns a shorter period. File and pay immediately when the hotel stops operating. Use Bell Gardens’ city instructions, not the City of Bell filing.",
+        "category": "filing",
+        "authority": "City of Bell Gardens",
+        "url": ["https://ecode360.com/48050567"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
@@ -26342,12 +27006,15 @@
     "items": [
       {
         "id": "claremont.business-license",
-        "title": "Check the Claremont business license rules",
+        "title": "Renew Claremont’s business tax certificate before it expires",
         "category": "license",
         "authority": "City of Claremont",
-        "description": "Claremont's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.claremontca.gov/Business-Development/Business/Business-License"],
+        "description": "Renew by the expiration on the certificate; the next annual term begins the first day of the following month. The city sends a courtesy notice, but nonreceipt does not extend the due date. The code gives no general grace period and provides a separate working-day rule when month-end is a weekend or holiday.",
+        "url": [
+          "https://www.claremontca.gov/Business-Development/Business/Business-License",
+          "https://ecode360.com/43832006",
+          "https://www.claremontca.gov/Business-Development/Business/Business-License/Renewal-Options"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -26356,7 +27023,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -27660,13 +28329,13 @@
     "items": [
       {
         "id": "el-segundo.business-license",
-        "title": "Check the El Segundo business license rules",
+        "title": "Check El Segundo’s business tax registration date",
         "category": "license",
         "authority": "City of El Segundo",
-        "description": "El Segundo's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
+        "description": "For a previously licensed business with a fixed location in the city, the registration tax is due January 1 and delinquent February 1. New businesses and operators without a fixed city location have first-day-of-activity rules instead. Use the city tax registration portal.",
         "url": [
-          "https://www.elsegundo.gov/government/departments/finance/business-services/business-tax-registration"
+          "https://www.elsegundo.gov/government/departments/finance/business-services/business-tax-registration",
+          "https://codelibrary.amlegal.com/codes/elsegundoca/latest/elsegundo_ca/0-0-0-1477"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -27676,7 +28345,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -27700,6 +28371,31 @@
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "right_of_way_work"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "el-segundo-ca.lodging-tax-guide",
+        "title": "Check El Segundo’s assigned lodging tax cycle before filing",
+        "description": "Use the city’s HdL filing portal. The municipal code sets a quarterly return due by the end of the following month unless a shorter reporting period is assigned. Check the period shown on your account and file and pay immediately when operations cease.",
+        "category": "filing",
+        "authority": "City of El Segundo",
+        "url": [
+          "https://www.elsegundo.gov/government/departments/finance/business-services/transient-occupancy-tax-tot",
+          "https://codelibrary.amlegal.com/codes/elsegundoca/latest/elsegundo_ca/0-0-0-1184"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       }
     ],
@@ -28800,12 +29496,14 @@
     "items": [
       {
         "id": "hermosa-beach.business-license",
-        "title": "Check the Hermosa Beach business license rules",
+        "title": "Check Hermosa Beach’s month-end business license expiration",
         "category": "license",
         "authority": "City of Hermosa Beach Community Development Department - Business License",
-        "description": "Hermosa Beach's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.hermosabeach.gov/doing-business/business-licenses-permits"],
+        "description": "The city portal describes an annual license that expires at the end of the twelfth month following issuance. Use the expiration printed on the license and the city’s renewal route rather than assuming all licenses expire in December.",
+        "url": [
+          "https://www.hermosabeach.gov/doing-business/business-licenses-permits",
+          "https://hermosabeach.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -28814,7 +29512,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -29169,12 +29869,15 @@
     "items": [
       {
         "id": "irwindale.business-license",
-        "title": "Obtain a Irwindale business license or tax certificate",
+        "title": "Check Irwindale’s occupancy permit before licensing",
         "category": "license",
         "authority": "City of Irwindale",
-        "description": "Irwindale's own website states that businesses operating there need a city business license or business tax certificate. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.irwindaleca.gov/186/Business-License"],
+        "description": "If the business is based in Irwindale, the city’s application portal directs you to obtain an occupancy permit before the business license. If you only enter Irwindale for work, check the appropriate license path for an out-of-city business instead.",
+        "url": [
+          "https://www.irwindaleca.gov/186/Business-License",
+          "https://www2.irwindaleca.gov/PrimeWeb/Apply/GettingStarted/BusinessLicense",
+          "https://irwindaleca.gov/186/Business-License"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -29183,6 +29886,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -29820,12 +30526,11 @@
     "items": [
       {
         "id": "la-verne.business-license",
-        "title": "Obtain a La Verne business license or tax certificate",
+        "title": "Renew La Verne’s ordinary business license tax on January 1",
         "category": "license",
         "authority": "City of La Verne",
-        "description": "La Verne's own website states that businesses operating there need a city business license or business tax certificate. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.laverneca.gov/337/Business-Licenses"],
+        "description": "Obtain the license before operating. The regular annual tax renewal is due January 1 and becomes delinquent 31 days later unless a specific rule applies. The delinquency threshold is not the due date.",
+        "url": ["https://www.laverneca.gov/337/Business-Licenses", "https://ecode360.com/44519200"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -29834,7 +30539,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "la-verne.local-fire",
@@ -30675,12 +31381,14 @@
     "items": [
       {
         "id": "montclair.business-license",
-        "title": "Obtain a Montclair business license or tax certificate",
+        "title": "Obtain and renew a Montclair business license",
         "category": "license",
         "authority": "City of Montclair Department of Finance - Business License",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Montclair for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.cityofmontclair.org/search-site/?term=business+license+application"],
+        "description": "Obtain the license before commencing operations. The city application says the ordinary license expires one year from its issue date unless the municipal code specifies a different term. Use the expiration printed on your license if it differs.",
+        "url": [
+          "https://www.cityofmontclair.org/search-site/?term=business+license+application",
+          "https://storage.googleapis.com/proudcity/montclairca/uploads/2021/03/ApplicationforBusinessLice.pdf#page=1"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -30689,7 +31397,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "verificationLevel": "listing"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "montclair.building-permit",
@@ -32703,13 +33413,13 @@
     "items": [
       {
         "id": "san-dimas.business-license",
-        "title": "Obtain a San Dimas business license or tax certificate",
+        "title": "Renew San Dimas’ ordinary business license on its anniversary",
         "category": "license",
         "authority": "City of San Dimas",
-        "description": "San Dimas's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Obtain the city license before operating. For the ordinary license, renewal and payment are due on the license anniversary date unless the code, permit or license specifies a different term.",
         "url": [
-          "https://sandimasca.gov/departments/administrative_services/finance_division/business_license___related_permits.php"
+          "https://sandimasca.gov/departments/administrative_services/finance_division/business_license___related_permits.php",
+          "https://ecode360.com/43683734"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -32719,7 +33429,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "san-dimas.building-permit",
