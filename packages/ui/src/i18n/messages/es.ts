@@ -21,6 +21,7 @@ export const es: Messages = {
   after: "Después de:",
   dueOn: (date, relative) => `Plazo legal: ${date} · ${relative}`,
   by: (date) => `Fecha de planificación sugerida: ${date}`,
+  stepDetails: "Detalles",
   triggeredBy: (reason, schedule) =>
     `Se aplica porque: ${reason}.${schedule ? ` Calendario: ${schedule}.` : ""}`,
   fee: (amount) => `tarifa ${amount}`,

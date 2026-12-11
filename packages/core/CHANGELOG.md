@@ -5,6 +5,11 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Fixed
+
+- **es:** every fee note and penalty note now has Spanish (946 were shown in English), as do two Georgia titles. Tests now fail when any text except an official agency name is left untranslated.
+- **data:** the California Statement of Information penalty note now says that the Franchise Tax Board assesses it for a statement not filed with the Secretary of State. The amount ($250) is unchanged and cites the Secretary of State's LLC-12 instructions.
+
 ### Changed
 
 - **license:** MIT again (was CC BY-NC 4.0). Releases already published keep their license.

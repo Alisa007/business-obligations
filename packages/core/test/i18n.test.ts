@@ -126,12 +126,22 @@ describe("es catalog", () => {
     // Official agency names (the `authority` field) stay as the agency writes them.
     const { corpus } = collectCorpus();
     const untranslated = [...corpus]
-      .filter(
-        ([text, meta]) =>
-          !["authority", "penaltyNote", "costNote"].includes(meta.field) && localizeText(text, es) === text,
-      )
+      .filter(([text, meta]) => meta.field !== "authority" && localizeText(text, es) === text)
       .map(([text, meta]) => `[${meta.ruleId}] ${meta.field}: ${text}`);
-    expect(untranslated).toEqual([]);
+    expect(untranslated, "add the Spanish to src/locales/es/strings").toEqual([]);
+  });
+
+  it("translates whole sentences, not only the dates or names inside them", { timeout: 120_000 }, () => {
+    // A text counts as changed once a date in it is translated, so also look for English words that are left over.
+    const english = /(?<![-\p{L}])(the|when|must|your|are|is|before|after|within|each|if)(?![-\p{L}])/u;
+    // Official names stay in English: "Secretary of the State", "Admissions to the Bar", "St. John the Baptist".
+    const officialName = /\b(of|to|for|John) the (?=\p{Lu})/gu;
+    const { corpus } = collectCorpus();
+    const half = [...corpus]
+      .filter(([, meta]) => meta.field !== "authority")
+      .map(([text]) => localizeText(text, es))
+      .filter((text) => english.test(text.replace(officialName, "")));
+    expect(half).toEqual([]);
   });
 
   it("leaves no English template word in a translated rule text", () => {

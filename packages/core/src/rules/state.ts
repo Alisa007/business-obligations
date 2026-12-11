@@ -1,3 +1,4 @@
+import { capitalized, ENTITY_NAMES } from "../entity-names";
 import { californiaFictitiousName } from "./state-california-fictitious-name";
 import { californiaIndustryWageChecks } from "./state-california-industry-wages";
 import { employerItems } from "./state-employer";
@@ -154,7 +155,7 @@ export const stateRules: Rule[] = [
         registeredAgent(
           code,
           code === p.formationState
-            ? `${p.entityType} formed in ${code}`
+            ? `${capitalized(ENTITY_NAMES[p.entityType])} formed in ${code}`
             : `Foreign registration in ${code} requires a local registered agent`,
         ),
       ),
@@ -264,8 +265,8 @@ export const stateRules: Rule[] = [
             ...feeCost(r),
             ...penaltyOf(r),
             reason: foreign
-              ? `Registered as a foreign ${p.entityType} in ${code}`
-              : `${p.entityType} formed in ${code}`,
+              ? `Registered as a foreign ${ENTITY_NAMES[p.entityType]} in ${code}`
+              : `${capitalized(ENTITY_NAMES[p.entityType])} formed in ${code}`,
             url: s.links.annualReport,
           };
         }),
@@ -963,7 +964,7 @@ export const extraStateRules: Rule[] = [
           "Professional entities must be owned by licensees and generally need a board-issued certificate of authorization, renewed periodically, in addition to the state filing.",
         rrule: "FREQ=YEARLY;INTERVAL=2",
         anchor: "license_issued",
-        reason: `Entity type ${p.entityType} is a professional entity`,
+        reason: `A ${ENTITY_NAMES[p.entityType]} is a professional entity`,
         url: board?.url ?? s.links.formation,
       };
     },
