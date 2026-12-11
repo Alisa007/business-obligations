@@ -8469,13 +8469,16 @@
     "items": [
       {
         "id": "hesperia.business-license",
-        "title": "Obtain and maintain the Hesperia business license",
+        "title": "Renew the Hesperia business license and check lapse rules",
         "category": "license",
         "authority": "City of Hesperia Business License Section",
-        "description": "All entities transacting business in Hesperia must obtain and maintain a valid business license; commercial or industrial locations also require a certificate of occupancy, and home businesses must complete the home-occupation requirements.",
+        "description": "All entities transacting business in Hesperia must obtain and maintain a valid business license; commercial or industrial locations also require a certificate of occupancy, and home businesses must complete the home-occupation requirements. Renew annually. For out-of-city businesses, a lapse of less than one year generally requires paying renewal and late fees. A lapse of more than one year with no evidence of unlicensed city operations instead requires a new license and new-license fee.",
         "rrule": "FREQ=YEARLY",
         "anchor": "license_issued",
-        "url": ["https://www.hesperiaca.gov/129/Business-Center"],
+        "url": [
+          "https://www.hesperiaca.gov/129/Business-Center",
+          "https://library.municode.com/HTML/16400/level2/TIT5BULIRE_CH5.04BULIGE.html/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -8485,7 +8488,8 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10"
       },
       {
         "id": "hesperia.building-permit",
@@ -12149,12 +12153,15 @@
     "items": [
       {
         "id": "redlands.local-licenses",
-        "title": "Obtain a Redlands business license or tax certificate",
+        "title": "Check Redlands’ annual or semiannual license fee dates",
         "category": "license",
         "authority": "Redlands local licensing authority",
-        "description": "Redlands's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.redlands.gov/business-licenses/"],
+        "description": "Ordinary annual fees are due January 1. A semiannual license has January 1 and July 1 due dates unless another provision applies. Check your license type and do not use a later delinquency date as its payment due date.",
+        "url": [
+          "https://www.redlands.gov/business-licenses/",
+          "https://codelibrary.amlegal.com/codes/redlandsca/latest/redlands_ca/0-0-0-2575",
+          "https://codelibrary.amlegal.com/codes/redlandsca/latest/redlands_ca/0-0-0-2577"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -12165,7 +12172,10 @@
           "note": "The city's page says penalties apply but gives no amount: operating without a license may carry a 10% penalty; the 2025 amnesty has ended."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "redlands.building-permit",
@@ -15715,16 +15725,18 @@
   {
     "city": "Yucaipa",
     "status": "rules",
-    "reason": "city-license-unconfirmed",
     "items": [
       {
         "id": "yucaipa.local-licenses",
-        "title": "Check the Yucaipa business license rules",
+        "title": "Check whether Yucaipa’s limited business licensing applies",
         "category": "license",
         "authority": "Yucaipa local licensing authority",
-        "description": "Yucaipa's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://yucaipa.gov/business-licenses/"],
+        "description": "Yucaipa does not require a general business license. The city lists licensing for sidewalk vendors, food truck operators, massage therapists, liquor stores and rental dwelling owners. For other businesses, check zoning clearance for the site and any permits specific to the activity.",
+        "url": [
+          "https://yucaipa.gov/business-licenses/",
+          "https://ecode360.com/50437266",
+          "https://yucaipa.gov/zoning-clearance/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -15735,7 +15747,9 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -15764,7 +15778,8 @@
     "sourceUrl": [
       "https://calosba.ca.gov/for-small-businesses-and-non-profits/set-up-your-business-in-california/"
     ],
-    "counties": ["San Bernardino"]
+    "counties": ["San Bernardino"],
+    "notRequired": ["business_license"]
   },
   {
     "city": "Placentia",
@@ -16217,12 +16232,14 @@
     "items": [
       {
         "id": "diamond-bar.local-licenses",
-        "title": "Obtain a Diamond Bar business license or tax certificate",
+        "title": "Check Diamond Bar’s business license renewal or fee exemption",
         "category": "license",
         "authority": "Diamond Bar local licensing authority",
-        "description": "Diamond Bar's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.diamondbarca.gov/161/Business-Licensing"],
+        "description": "Renew by the date shown on your license, not a citywide date. Nonprofits and businesses exempt from payment under state or federal law must still register; the exemption is from the fee, not registration.",
+        "url": [
+          "https://www.diamondbarca.gov/161/Business-Licensing",
+          "https://cityofdiamondbar.com/Index.aspx?page=852"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -16233,7 +16250,10 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "diamond-bar.building-permit",
@@ -22364,12 +22384,10 @@
     "items": [
       {
         "id": "monrovia.business-license",
-        "title": "Obtain and renew a Monrovia business license",
+        "title": "Check Monrovia’s in-town and out-of-town license terms",
         "category": "license",
         "authority": "City of Monrovia Neighborhood and Business Services",
-        "description": "All businesses operating in or providing services to Monrovia must obtain and maintain a city business license; in-town licenses are valid for 12 months from issuance.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "All businesses operating in or providing services to Monrovia must obtain and maintain a city business license; in-town licenses are valid for 12 months from issuance. In-town licenses last 12 months from issuance. The city also offers one-month, three-month and one-year licenses to out-of-town operators; renew using the expiration shown on your own license rather than assuming every license is annual.",
         "url": [
           "https://www.monroviaca.gov/your-government/community-development/neighborhood-business-services/business-license"
         ],
@@ -22382,7 +22400,11 @@
           "basis": "not_stated",
           "note": "The city page does not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "monrovia.local-fire",
@@ -24280,15 +24302,14 @@
     "items": [
       {
         "id": "south-pasadena.business-license",
-        "title": "Obtain and renew a South Pasadena business license",
+        "title": "Renew the South Pasadena business license on the correct cycle",
         "category": "license",
         "authority": "City of South Pasadena Business Licensing",
-        "description": "Businesses operating within South Pasadena city limits must obtain a city business license before starting; most licenses are valid for one year and renew annually.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Businesses operating within South Pasadena city limits must obtain a city business license before starting; most licenses are valid for one year and renew annually. Renew ordinary annual licenses at the end of their one-year term. Annual licenses for business by vehicle or for vending machines follow a January 1 cycle instead; other short-term licenses follow their own periods.",
         "url": [
           "https://southpasadena.hdlgov.com/Home/Home/BusinessLicense",
-          "https://southpasadena.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+          "https://southpasadena.hdlgov.com/Apply/GettingStarted/BusinessLicense",
+          "https://ecode360.com/51660506"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -24299,7 +24320,11 @@
           "basis": "not_stated",
           "note": "The city portal states violations may be penalized but does not state one universal amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "south-pasadena.building-permit",
@@ -26916,12 +26941,15 @@
     "items": [
       {
         "id": "claremont.business-license",
-        "title": "Check the Claremont business license rules",
+        "title": "Renew Claremont’s business tax certificate before it expires",
         "category": "license",
         "authority": "City of Claremont",
-        "description": "Claremont's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.claremontca.gov/Business-Development/Business/Business-License"],
+        "description": "Renew by the expiration on the certificate; the next annual term begins the first day of the following month. The city sends a courtesy notice, but nonreceipt does not extend the due date. The code gives no general grace period and provides a separate working-day rule when month-end is a weekend or holiday.",
+        "url": [
+          "https://www.claremontca.gov/Business-Development/Business/Business-License",
+          "https://ecode360.com/43832006",
+          "https://www.claremontca.gov/Business-Development/Business/Business-License/Renewal-Options"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -26930,7 +26958,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -30419,12 +30449,11 @@
     "items": [
       {
         "id": "la-verne.business-license",
-        "title": "Obtain a La Verne business license or tax certificate",
+        "title": "Renew La Verne’s ordinary business license tax on January 1",
         "category": "license",
         "authority": "City of La Verne",
-        "description": "La Verne's own website states that businesses operating there need a city business license or business tax certificate. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.laverneca.gov/337/Business-Licenses"],
+        "description": "Obtain the license before operating. The regular annual tax renewal is due January 1 and becomes delinquent 31 days later unless a specific rule applies. The delinquency threshold is not the due date.",
+        "url": ["https://www.laverneca.gov/337/Business-Licenses", "https://ecode360.com/44519200"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -30433,7 +30462,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "la-verne.local-fire",
@@ -31274,12 +31304,14 @@
     "items": [
       {
         "id": "montclair.business-license",
-        "title": "Obtain a Montclair business license or tax certificate",
+        "title": "Obtain and renew a Montclair business license",
         "category": "license",
         "authority": "City of Montclair Department of Finance - Business License",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Montclair for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.cityofmontclair.org/search-site/?term=business+license+application"],
+        "description": "Obtain the license before commencing operations. The city application says the ordinary license expires one year from its issue date unless the municipal code specifies a different term. Use the expiration printed on your license if it differs.",
+        "url": [
+          "https://www.cityofmontclair.org/search-site/?term=business+license+application",
+          "https://storage.googleapis.com/proudcity/montclairca/uploads/2021/03/ApplicationforBusinessLice.pdf#page=1"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -31288,7 +31320,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "verificationLevel": "listing"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "montclair.building-permit",
@@ -33302,13 +33336,13 @@
     "items": [
       {
         "id": "san-dimas.business-license",
-        "title": "Obtain a San Dimas business license or tax certificate",
+        "title": "Renew San Dimas’ ordinary business license on its anniversary",
         "category": "license",
         "authority": "City of San Dimas",
-        "description": "San Dimas's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Obtain the city license before operating. For the ordinary license, renewal and payment are due on the license anniversary date unless the code, permit or license specifies a different term.",
         "url": [
-          "https://sandimasca.gov/departments/administrative_services/finance_division/business_license___related_permits.php"
+          "https://sandimasca.gov/departments/administrative_services/finance_division/business_license___related_permits.php",
+          "https://ecode360.com/43683734"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -33318,7 +33352,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "san-dimas.building-permit",
