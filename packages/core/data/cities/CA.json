@@ -10418,9 +10418,11 @@
         "title": "Obtain a Whittier business license or tax certificate",
         "category": "license",
         "authority": "Whittier local licensing authority",
-        "description": "Whittier's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.cityofwhittier.org/government/finance/business-license"],
+        "description": "Keep a current Whittier business license. Many licenses expire one year after application; retail and restaurant licenses expire at the end of January, rentals with one to three units at the end of April, and rentals with four or more units at the end of December. Out-of-city contractors can choose a three-month option. The renewal tax is due 30 days after the applicable expiration; that payment window does not extend the license.",
+        "url": [
+          "https://www.cityofwhittier.org/government/finance/business-license/business-license-faqs",
+          "https://www.cityofwhittier.org/government/finance/business-license"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -10432,7 +10434,10 @@
           "note": "10% one month late, 25% at two months, 50% at three, 75% at four and 100% at five or more months; citations of $100, $200 and $500 may also apply."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "whittier.building-permit",
@@ -12397,9 +12402,11 @@
         "title": "Obtain a Tulare business license or tax certificate",
         "category": "license",
         "authority": "Tulare local licensing authority",
-        "description": "Tulare's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.tulare.ca.gov/government/departments/finance/business-licenses"],
+        "description": "Obtain the city business tax certificate before operating. Unless a special rule applies, ordinary annual license tax is payable in advance on July 1. Semiannual, quarterly and other short-period licenses have separate payment schedules.",
+        "url": [
+          "https://www.tulare.ca.gov/government/departments/finance/business-licenses",
+          "https://codelibrary.amlegal.com/codes/tulare/latest/tulare_ca/0-0-0-2053"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -12410,7 +12417,8 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
       },
       {
         "id": "tulare.building-permit",
@@ -13025,8 +13033,7 @@
         "title": "Check the Madera business license rules",
         "category": "license",
         "authority": "Madera local licensing authority",
-        "description": "Madera's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
+        "description": "Obtain the city business license before selling products or providing services. Licenses renew automatically July 1 and remain valid through June 30. Use the city portal to file annual gross receipts where required and pay by the date on the invoice; July 1 is the renewal date, not a substitute for the invoice deadline.",
         "url": [
           "https://www.madera.gov/business-building-development/business-economic-development/business-licenses/"
         ],
@@ -13042,8 +13049,10 @@
           "note": "10% added for late payment."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "madera.building-permit",
@@ -14755,9 +14764,11 @@
         "title": "Obtain a Montebello business license or tax certificate",
         "category": "license",
         "authority": "Montebello local licensing authority",
-        "description": "Montebello's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.montebelloca.gov/our_community/online_business_services"],
+        "description": "Obtain a city business license before operating in Montebello, including if you come from outside the city. Renew annually on the anniversary of issuance. Businesses located in Montebello must schedule a fire inspection after submitting a new or renewal license application.",
+        "url": [
+          "https://www.montebelloca.gov/our_community/online_business_services",
+          "https://montebello.hdlgov.com/home/index/businesslicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -14768,7 +14779,9 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "montebello.building-permit",
@@ -21436,10 +21449,9 @@
         "title": "Obtain and renew a Fairfax business license",
         "category": "license",
         "authority": "Town of Fairfax, California",
-        "description": "Businesses operating in the Town of Fairfax must complete the town business license application and renew the license annually.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Obtain the town business license. Unless a special rule applies, ordinary annual license tax is payable in advance on January 1 and becomes delinquent February 1. This is the Town of Fairfax schedule, not the unincorporated Marin County schedule.",
         "url": [
+          "https://codelibrary.amlegal.com/codes/fairfax/latest/fairfax_ca/0-0-0-1408",
           "https://storage.googleapis.com/proudcity/fairfaxca/2023/12/2025-Business-License-Application.pdf"
         ],
         "appliesTo": ["all"],
@@ -21451,7 +21463,9 @@
           "basis": "not_stated",
           "note": "The cited town application does not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "fairfax.building-permit",
@@ -23917,11 +23931,11 @@
         "title": "Obtain and renew a Santa Paula business license",
         "category": "license",
         "authority": "City of Santa Paula Finance Department",
-        "description": "Businesses conducting activity in Santa Paula must obtain a city business license and annual business tax before operating; renewals are due in January, and home businesses require a home occupation permit.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=30",
+        "description": "Obtain the city license before operating; home businesses also need a home occupation permit. Ordinary annual license tax is due January 1 under the municipal code. The city accepts annual renewals through January 30 to avoid delinquency; do not treat that cutoff as the statutory tax due date.",
         "url": [
           "https://santapaula.gov/208/Business-License-Forms",
-          "https://www.spcity.org/202/Start-a-Business"
+          "https://codelibrary.amlegal.com/codes/santapaula/latest/santapaula_ca/0-0-0-54890",
+          "https://www.santapaula.gov/202/Start-a-Business"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -23932,7 +23946,9 @@
           "basis": "not_stated",
           "note": "The city states delinquent payment may apply after January 30 but does not state one universal penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "santa-paula.building-permit",
@@ -25418,8 +25434,13 @@
         "title": "Obtain a Adelanto business license or tax certificate",
         "category": "license",
         "authority": "City of Adelanto Business License Division",
-        "description": "Adelanto's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
-        "url": ["https://adelantoca.gov/services/finance/business_license/index.php"],
+        "description": "Obtain a city license before starting. From the second tax year onward, file the renewal and pay within 30 days of the start of your tax year; unpaid tax is delinquent 60 days after it starts. The tax year generally follows the anniversary of first operations in Adelanto, not the license issue date, unless the city approves a different year.",
+        "url": [
+          "https://adelantoca.gov/services/finance/business_license/index.php",
+          "https://codelibrary.amlegal.com/codes/adelanto/latest/adelanto_ca/0-0-0-39186",
+          "https://codelibrary.amlegal.com/codes/adelanto/latest/adelanto_ca/0-0-0-39201",
+          "https://gocodebook.com/library/us/ca/adelanto/title-5-business-licenses-and-regulations/chapter-5.04-business-licenses"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -25428,9 +25449,10 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued"
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "adelanto.building-permit",
@@ -26126,9 +26148,12 @@
         "title": "Check the Bell business license rules",
         "category": "license",
         "authority": "City of Bell",
-        "description": "Bell's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.cityofbell.gov/City-Hall/Finance/Business-Licensing"],
+        "description": "Obtain a business tax certificate for activity in Bell, including if your business is based outside the city. Ordinary annual certificates expire at the end of the calendar year and the tax is due January 1. The code makes that annual tax delinquent 60 days after the due date; other license periods have separate rules.",
+        "url": [
+          "https://www.cityofbell.gov/City-Hall/Finance/Business-Licensing",
+          "https://bell.hdlgov.com/Home/Home/",
+          "https://ecode360.com/44221181"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -26136,9 +26161,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-11",
         "obligationType": "business_license",
-        "verificationLevel": "page_only"
+        "verificationLevel": "page_only",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "bell.building-permit",
@@ -27754,9 +27780,11 @@
         "title": "Obtain a Corcoran business license",
         "category": "license",
         "authority": "City of Corcoran",
-        "description": "Obtain the city license and pay the business license tax under section 3-1-4. The city sets rates by council resolution. A state or federal exception to obtaining the license before operating does not necessarily remove the local tax.",
-        "frequency": "ongoing",
-        "url": ["https://codelibrary.amlegal.com/codes/corcoranca/latest/corcoran_ca/0-0-0-766"],
+        "description": "Obtain the city license and pay the tax. Ordinary annual license tax is payable in advance January 1; taxes for new operations may be prorated quarterly. Nonannual licenses generally have quarterly dates. A state or federal exception to obtaining the license before operating does not necessarily remove the local tax.",
+        "url": [
+          "https://codelibrary.amlegal.com/codes/corcoranca/latest/corcoran_ca/0-0-0-766",
+          "https://codelibrary.amlegal.com/codes/corcoranca/latest/corcoran_ca/0-0-0-807"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -27764,8 +27792,9 @@
         "penalty": {
           "basis": "not_stated"
         },
-        "checkedOn": "2026-12-10",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-11",
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       }
     ],
     "sourceUrl": [
@@ -33099,8 +33128,11 @@
         "title": "Obtain a Red Bluff business license or tax certificate",
         "category": "license",
         "authority": "City of Red Bluff",
-        "description": "Red Bluff's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
-        "url": ["https://www.cityofredbluff.org/business/business_licenses.php"],
+        "description": "Obtain a city business license. Ordinary annual license tax is due January 1 and becomes delinquent April 1. New operations after January 1 may qualify for proration. Other license periods have separate due dates.",
+        "url": [
+          "https://www.cityofredbluff.org/business/business_licenses.php",
+          "https://codelibrary.amlegal.com/codes/redbluff/latest/redbluff_ca/0-0-0-2439"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -33109,7 +33141,7 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-11",
         "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
