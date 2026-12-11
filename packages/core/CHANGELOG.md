@@ -5,6 +5,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Changed
+
+- **license:** MIT again (was CC BY-NC 4.0). Releases already published keep their license.
+
 ## [0.19.2] - 2026-12-11
 
 ### Fixed
