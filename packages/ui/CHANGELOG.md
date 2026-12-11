@@ -4,6 +4,17 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-11
+
+### Breaking changes
+
+- adopt CC BY-NC 4.0 and update ten Louisiana rules
+
+### Fixed
+
+- **data:** correct California initial filings and deadlines
+- **data:** correct California filing and deadline rules
+
 ## [0.9.0] - 2026-10-20
 
 ### Added
