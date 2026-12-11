@@ -8,6 +8,10 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ### Fixed
 
+- **ObligationCard, LocationSummary:** a source listed twice no longer renders twice, which logged React's duplicate-key warning.
+
+### Fixed
+
 - **SidebarLayout:** below the `md` breakpoint the content area no longer collapses to zero height and lets its content run out of it.
 
 ### Changed
