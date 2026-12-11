@@ -61,9 +61,13 @@ function ObligationDetails({
   rows.push([m.ifLate, item.penalty ? describePenalty(item.penalty) : m.notListed]);
   const provenance = item.provenance;
   if (provenance?.sources.length) {
-    const sources =
+    // The same page can be listed twice (React needs unique keys), so keep the first of each address.
+    const listed =
       provenance.sourceDetails ??
       provenance.sources.map((url) => ({ url, kind: "agency_page" as const, archiveUrl: "" }));
+    const sources = listed.filter(
+      (source, index) => listed.findIndex((other) => other.url === source.url) === index,
+    );
     rows.push([
       m.sources,
       <>
