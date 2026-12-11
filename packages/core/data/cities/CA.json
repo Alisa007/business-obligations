@@ -3491,12 +3491,11 @@
     "items": [
       {
         "id": "norwalk-ca.local-licenses",
-        "title": "Review applicable local licenses and permits in Norwalk",
+        "title": "Check Norwalk’s year-end city business license renewal",
         "category": "license",
         "authority": "Norwalk local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://ecode360.com/43486400"],
+        "description": "A city license is not valid after December 31 unless the tax for the next license year is paid as required. Use the city renewal process and check your statement for any filing or payment rules that apply to your business classification.",
+        "url": ["https://ecode360.com/43486400", "https://ecode360.com/43486407"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -3507,7 +3506,10 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "verificationLevel": "link_only"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "norwalk.building-permit",
@@ -11014,12 +11016,15 @@
     "items": [
       {
         "id": "alhambra.local-licenses",
-        "title": "Obtain a Alhambra business license or tax certificate",
+        "title": "Check Alhambra’s business license expiration and renewal payment",
         "category": "license",
         "authority": "Alhambra local licensing authority",
-        "description": "Alhambra's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.alhambraca.gov/171/Business-License"],
+        "description": "The ordinary annual license ends on the last day of the eleventh month after the month of issuance. The renewal tax is due on the first day of the month following expiration; a later penalty threshold is not the due date. Check the certificate for special terms.",
+        "url": [
+          "https://www.alhambraca.gov/171/Business-License",
+          "https://codelibrary.amlegal.com/codes/alhambra/latest/alhambra_ca/0-0-0-121267",
+          "https://codelibrary.amlegal.com/codes/alhambra/latest/alhambra_ca/0-0-0-121260"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -11030,7 +11035,10 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "alhambra.building-permit",
@@ -12043,12 +12051,14 @@
     "items": [
       {
         "id": "bellflower.local-licenses",
-        "title": "Review applicable local licenses and permits in Bellflower",
+        "title": "Renew Bellflower’s ordinary business license on its anniversary",
         "category": "license",
         "authority": "Bellflower local licensing authority",
-        "description": "Bellflower requires businesses to obtain a city business license; fees are calculated by business type, employees, rental units, vehicles, gross receipts, and applicable professional or contractor classifications, with zoning documentation required for the location.",
-        "frequency": "once",
-        "url": ["https://businesslicense.bellflower.ca.gov/Apply/Apply1/BusinessLicense"],
+        "description": "Bellflower requires businesses to obtain a city business license; fees are calculated by business type, employees, rental units, vehicles, gross receipts, and applicable professional or contractor classifications, with zoning documentation required for the location. The standard annual tax is due on the issuance anniversary unless another provision applies. The code treats unpaid tax as delinquent 30 days after that date; the later penalty threshold does not move the due date.",
+        "url": [
+          "https://businesslicense.bellflower.ca.gov/Apply/Apply1/BusinessLicense",
+          "https://ecode360.com/43102794"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -12059,7 +12069,9 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "verificationLevel": "link_only"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "bellflower.building-permit",
@@ -12917,12 +12929,14 @@
     "items": [
       {
         "id": "baldwin-park.local-licenses",
-        "title": "Check the Baldwin Park business license rules",
+        "title": "Renew Baldwin Park’s business tax at the start of the anniversary month",
         "category": "license",
         "authority": "Baldwin Park local licensing authority",
-        "description": "Baldwin Park's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.baldwinpark.com/291/Business-License"],
+        "description": "For a standard annual business license, the tax is due in advance on the first day of the anniversary month of issuance, not the anniversary day itself. Check the license for any exception.",
+        "url": [
+          "https://www.baldwinpark.com/291/Business-License",
+          "https://codelibrary.amlegal.com/codes/baldwinpark/latest/baldwinpark_ca/0-0-0-4919"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -12935,8 +12949,9 @@
           "note": "10% per month when the tax is more than 30 days past due, up to 100% (Sec. 111.13)."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY;BYMONTHDAY=1",
+        "anchor": "license_issued"
       },
       {
         "id": "baldwin-park.building-permit",
@@ -14851,12 +14866,15 @@
     "items": [
       {
         "id": "pico-rivera.local-licenses",
-        "title": "Review applicable local licenses and permits in Pico Rivera",
+        "title": "Renew Pico Rivera’s ordinary business license on its anniversary",
         "category": "license",
         "authority": "Pico Rivera local licensing authority",
-        "description": "Pico Rivera requires a business license whenever revenue is generated or business, trade, or professional activity occurs in the city, including by out-of-city contractors; fees vary by business type and gross receipts, and a Certificate of Occupancy with Planning, Fire, Building, and Health approvals may be required before opening.",
-        "frequency": "once",
-        "url": ["https://www.pico-rivera.org/faqs/"],
+        "description": "Pico Rivera requires a business license whenever revenue is generated or business, trade, or professional activity occurs in the city, including by out-of-city contractors; fees vary by business type and gross receipts, and a Certificate of Occupancy with Planning, Fire, Building, and Health approvals may be required before opening. For a standard annual license, renewal and the fee are due on the license anniversary date. A special license or permit may have a different term.",
+        "url": [
+          "https://www.pico-rivera.org/faqs/",
+          "https://ecode360.com/44041224",
+          "https://picorivera.hdlgov.com/Home/Home/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -14867,7 +14885,9 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "verificationLevel": "link_only"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "pico-rivera.building-permit",
@@ -15363,12 +15383,14 @@
     "items": [
       {
         "id": "monterey-park.local-licenses",
-        "title": "Check the Monterey Park business license rules",
+        "title": "Check Monterey Park’s year-end business license renewal",
         "category": "license",
         "authority": "Monterey Park local licensing authority",
-        "description": "Monterey Park's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.montereypark.ca.gov/1468/Business-License"],
+        "description": "The city’s licensing portal says annual licenses expire at the end of December. Use Renew a Business License rather than Pay an Existing Balance, and check the expiration and instructions on your notice.",
+        "url": [
+          "https://www.montereypark.ca.gov/1468/Business-License",
+          "https://montereypark.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -15379,7 +15401,9 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -16848,12 +16872,14 @@
     "items": [
       {
         "id": "rosemead.local-licenses",
-        "title": "Check the Rosemead business license rules",
+        "title": "Use the right Rosemead business license or registration form",
         "category": "license",
         "authority": "Rosemead local licensing authority",
-        "description": "Rosemead's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://rosemeadca.hosted.civiclive.com/cms/one.aspx?pageId=10874873"],
+        "description": "The city issues both a Business License and a Business Registration. Look up your activity on the city’s classification list before applying: the application and supporting documents differ, with separate routes such as home-business licensing and contractor registration.",
+        "url": [
+          "https://rosemeadca.hosted.civiclive.com/cms/one.aspx?pageId=10874873",
+          "https://rosemeadca.hosted.civiclive.com/government/city_departments/finance/business_license/apply_for_a_business_license_or_business_registry"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -16864,7 +16890,9 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -18851,12 +18879,14 @@
     "items": [
       {
         "id": "la-puente.business-license-review",
-        "title": "Check the La Puente business license rules",
+        "title": "Check La Puente’s quarter-based annual business license term",
         "category": "license",
         "authority": "City of La Puente Business License Division",
-        "description": "La Puente's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://lapuente.org/business-licenses/"],
+        "description": "The ordinary license is annual, but its fee and expiration follow the quarter in which it was issued. Use the date on your certificate rather than assuming all businesses renew at year-end or quarterly.",
+        "url": [
+          "https://lapuente.org/business-licenses/",
+          "https://codelibrary.amlegal.com/codes/lapuente/latest/lapuente_ca/0-0-0-20610"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -18867,7 +18897,9 @@
           "note": "The city's business-resource page does not state one universal late penalty."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -19516,13 +19548,15 @@
     "items": [
       {
         "id": "san-gabriel.business-license",
-        "title": "Obtain and renew a San Gabriel business license",
+        "title": "Renew San Gabriel’s annual business license on January 1",
         "category": "license",
         "authority": "City of San Gabriel Finance Department",
-        "description": "Businesses operating in San Gabriel must obtain and annually renew the city business license tax, regardless of the business's physical address.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.sangabrielcity.com/172/Business-Licenses"],
+        "description": "Businesses operating in San Gabriel must obtain and annually renew the city business license tax, regardless of the business's physical address. Standard annual licenses expire December 31 and renew January 1, rather than on the issue anniversary. Check for a different term on a special or temporary license.",
+        "url": [
+          "https://www.sangabrielcity.com/172/Business-Licenses",
+          "https://www.sangabrielcity.com/m/newsflash/home/detail/1368",
+          "https://codelibrary.amlegal.com/codes/sangabriel/latest/sangabriel_ca/0-0-0-4243"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -19532,7 +19566,9 @@
           "basis": "not_stated",
           "note": "The city page does not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "san-gabriel.building-permit",
@@ -25889,13 +25925,14 @@
     "items": [
       {
         "id": "bell-gardens.business-license",
-        "title": "Obtain a Bell Gardens business license or tax certificate",
+        "title": "Check Bell Gardens’ assigned business license renewal cycle",
         "category": "license",
         "authority": "City of Bell Gardens",
-        "description": "Bell Gardens's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "The ordinary term starts on the application filing date. The city can instead place a business category on a calendar-year or fiscal-year cycle, and some licenses have shorter terms. Confirm your renewal date on the city certificate.",
         "url": [
-          "https://www.bellgardens.org/government/city-departments/community-development/business-licenses"
+          "https://www.bellgardens.org/government/city-departments/community-development/business-licenses",
+          "https://ecode360.com/48050850",
+          "https://ecode360.com/48050866"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -25904,8 +25941,11 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "bell-gardens.building-permit",
