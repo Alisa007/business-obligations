@@ -119,9 +119,12 @@ export function ResultSummary({
       />
       {s.verified < s.total && (
         <Muted>
-          {s.total - s.verified} obligations were compiled from public sources and not individually checked
-          {s.stale > 0 ? `; ${s.stale} are past their review date` : ""}. Each item shows its sources and a
-          link to report errors.
+          {s.total - s.verified === 1
+            ? "1 obligation was"
+            : `${String(s.total - s.verified)} obligations were`}{" "}
+          compiled from public sources and not individually checked
+          {s.stale > 0 ? `; ${String(s.stale)} are past their review date` : ""}. Each item shows its sources
+          and a link to report errors.
         </Muted>
       )}
       {data.federalOnly && (

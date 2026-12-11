@@ -106,8 +106,9 @@ export interface Messages {
     agencies: string;
     agencyRoles: Record<"filing" | "revenue" | "labor", string>;
     sources: string;
-    /** One line for a place with its own items: the first few titles and how many more there are. */
-    localRules: (titles: string, more: number) => string;
+    /** Above the first few of a place's own items. */
+    localRules: string;
+    moreRules: (more: number) => string;
     /** The card above the launch plan. */
     plan: {
       stepsDone: (done: number, total: number) => string;
