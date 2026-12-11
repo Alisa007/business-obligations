@@ -400,7 +400,7 @@ describe("business-obligations-ui in Spanish", () => {
     expect(html).not.toContain("Statutory deadline:");
   });
 
-  it("shows a one-time filing's legal due date even when it falls after the planned date", () => {
+  it("labels a date from projected registration as a planning date", () => {
     const ca = planLaunch(
       { entityType: "llc", state: "CA", city: "Bakersfield", county: "Kern" },
       { startDate: "2026-12-11" },
@@ -413,8 +413,35 @@ describe("business-obligations-ui in Spanish", () => {
         locale="en"
       />,
     );
-    expect(html).toContain("Statutory deadline:");
+    expect(html).not.toContain("Statutory deadline:");
+    expect(html).toContain("Suggested planning date:");
     expect(html).toContain("Mar 18, 2027");
+  });
+
+  it("keeps a confirmed registration date statutory and the unknown LLC fee undated", () => {
+    const ca = planLaunch(
+      {
+        entityType: "llc",
+        state: "CA",
+        city: "Visalia",
+        county: "Tulare",
+        californiaRegistrationDate: "2026-12-18",
+      },
+      { startDate: "2026-12-11" },
+    );
+    const renderStep = (part: string) => {
+      const phase = ca.phases.find((p) => p.steps.some((s) => s.item.id.includes(part)))!;
+      const step = phase.steps.find((s) => s.item.id.includes(part))!;
+      const filtered = { ...ca, steps: [step], phases: [{ ...phase, steps: [step] }] };
+      return render(<LaunchList plan={filtered} locale="en" />);
+    };
+    const actual = renderStep("ca-initial-statement");
+    expect(actual).toContain("Statutory deadline:");
+    expect(actual).toContain("Mar 18, 2027");
+    const fee = renderStep("llc-fee");
+    expect(fee).toContain("Form 3536");
+    expect(fee).not.toContain("Statutory deadline:");
+    expect(fee).not.toContain("Jun 15, 2027");
   });
 
   it("labels each date as a suggested planning date or a statutory deadline, with what triggers the deadline", () => {

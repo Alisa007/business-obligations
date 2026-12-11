@@ -20,7 +20,7 @@ const p = (city: string, county: string): BusinessProfile => ({
   city,
   county,
 });
-const plan = (p: BusinessProfile) => evaluate(p, { asOf: "2026-12-10" }).items;
+const plan = (p: BusinessProfile) => evaluate(p, { asOf: "2026-12-11" }).items;
 
 describe("Additional California city license requirements", () => {
   it.each(fixtures)("uses the verified city license instead of the generic prompt in %s", (city, county) => {
@@ -31,7 +31,9 @@ describe("Additional California city license requirements", () => {
     );
     expect(lic).toHaveLength(1);
     expect(lic[0]?.kind).not.toBe("prompt");
-    expect(lic[0]?.provenance.checkedOn).toBe("2026-12-10");
+    expect(lic[0]?.provenance.checkedOn).toBe(
+      ["Gridley", "Yreka"].includes(city) ? "2026-12-11" : "2026-12-10",
+    );
     expect(items.some((i) => i.ruleId === "local.business-license" && i.jurisdiction === "city")).toBe(false);
     expect(
       plan({ ...p(city, county), inUnincorporatedArea: true }).some(

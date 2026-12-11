@@ -31,7 +31,9 @@ describe("California city licensing audit", () => {
     );
     expect(lic).toHaveLength(1);
     expect(lic[0]?.kind).not.toBe("prompt");
-    const updated = ["Corcoran", "Marysville", "Mount Shasta", "Yountville"].includes(city);
+    const updated = ["Avalon", "Corcoran", "Marysville", "Mount Shasta", "Winters", "Yountville"].includes(
+      city,
+    );
     expect(lic[0]?.provenance.checkedOn).toBe(updated ? "2026-12-11" : "2026-12-10");
     expect(items.some((i) => i.ruleId === "local.business-license" && i.jurisdiction === "city")).toBe(false);
     expect(

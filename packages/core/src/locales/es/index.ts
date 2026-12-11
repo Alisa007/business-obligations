@@ -7,6 +7,20 @@ import caCityLodging62 from "./strings/california-city-hotel-tax-audit-62.json";
 import caLicenseRenewals73 from "./strings/california-license-renewals-audit-73.json";
 import caLicenseRenewals75 from "./strings/california-license-renewals-audit-75.json";
 import caLicenseRenewals76 from "./strings/california-license-renewals-audit-76.json";
+import caLicenseRenewals74 from "./strings/california-license-renewals-audit-74.json";
+import caLicenseRenewals88 from "./strings/california-license-renewals-audit-88.json";
+import caLicenseRenewals89 from "./strings/california-license-renewals-audit-89.json";
+import caLicenseRenewals90 from "./strings/california-license-renewals-audit-90.json";
+import caLicenseRenewals87 from "./strings/california-license-renewals-audit-87.json";
+import caLicenseRenewals86 from "./strings/california-license-renewals-audit-86.json";
+import caLicenseRenewals85 from "./strings/california-license-renewals-audit-85.json";
+import caLicenseRenewals84 from "./strings/california-license-renewals-audit-84.json";
+import caLicenseRenewals83 from "./strings/california-license-renewals-audit-83.json";
+import caLicenseRenewals82 from "./strings/california-license-renewals-audit-82.json";
+import caLicenseRenewals81 from "./strings/california-license-renewals-audit-81.json";
+import caLicenseRenewals80 from "./strings/california-license-renewals-audit-80.json";
+import caLicenseRenewals79 from "./strings/california-license-renewals-audit-79.json";
+import caLicenseRenewals78 from "./strings/california-license-renewals-audit-78.json";
 import caLicenseRenewals77 from "./strings/california-license-renewals-audit-77.json";
 import caLicenseRenewals72 from "./strings/california-license-renewals-audit-72.json";
 import caLicenseRenewals71 from "./strings/california-license-renewals-audit-71.json";
@@ -16,6 +30,21 @@ import caLicenseRenewals68 from "./strings/california-license-renewals-audit-68.
 import caLicenseRenewals67 from "./strings/california-license-renewals-audit-67.json";
 import caLicenseRenewals66 from "./strings/california-license-renewals-audit-66.json";
 import caLicenseRenewals65 from "./strings/california-license-renewals-audit-65.json";
+import caCityLodging99 from "./strings/california-city-hotel-tax-audit-99.json";
+import caCityLodging100 from "./strings/california-city-hotel-tax-audit-100.json";
+import caCityLodging101 from "./strings/california-city-hotel-tax-audit-101.json";
+import caCityLodging102 from "./strings/california-city-hotel-tax-audit-102.json";
+import caCityLodging103 from "./strings/california-city-hotel-tax-audit-103.json";
+import caCityLodging104 from "./strings/california-city-hotel-tax-audit-104.json";
+import caCityLodging105 from "./strings/california-city-hotel-tax-audit-105.json";
+import caCityLodging98 from "./strings/california-city-hotel-tax-audit-98.json";
+import caCityLodging97 from "./strings/california-city-hotel-tax-audit-97.json";
+import caCityLodging96 from "./strings/california-city-hotel-tax-audit-96.json";
+import caCityLodging95 from "./strings/california-city-hotel-tax-audit-95.json";
+import caCityLodging94 from "./strings/california-city-hotel-tax-audit-94.json";
+import caCityLodging93 from "./strings/california-city-hotel-tax-audit-93.json";
+import caCityLodging92 from "./strings/california-city-hotel-tax-audit-92.json";
+import caCityLodging91 from "./strings/california-city-hotel-tax-audit-91.json";
 import caCityLodging64 from "./strings/california-city-hotel-tax-audit-64.json";
 import caCityLodging63 from "./strings/california-city-hotel-tax-audit-63.json";
 import caCityLodging57 from "./strings/california-city-hotel-tax-audit-57.json";
@@ -136,6 +165,21 @@ export const es: Catalog = {
     ...caCityLodging62,
     ...caCityLodging63,
     ...caCityLodging64,
+    ...caCityLodging91,
+    ...caCityLodging92,
+    ...caCityLodging93,
+    ...caCityLodging94,
+    ...caCityLodging95,
+    ...caCityLodging96,
+    ...caCityLodging97,
+    ...caCityLodging98,
+    ...caCityLodging99,
+    ...caCityLodging100,
+    ...caCityLodging101,
+    ...caCityLodging102,
+    ...caCityLodging103,
+    ...caCityLodging104,
+    ...caCityLodging105,
     ...caLicenseRenewals65,
     ...caLicenseRenewals66,
     ...caLicenseRenewals67,
@@ -147,7 +191,21 @@ export const es: Catalog = {
     ...caLicenseRenewals73,
     ...caLicenseRenewals75,
     ...caLicenseRenewals76,
+    ...caLicenseRenewals74,
     ...caLicenseRenewals77,
+    ...caLicenseRenewals78,
+    ...caLicenseRenewals79,
+    ...caLicenseRenewals80,
+    ...caLicenseRenewals81,
+    ...caLicenseRenewals82,
+    ...caLicenseRenewals83,
+    ...caLicenseRenewals84,
+    ...caLicenseRenewals85,
+    ...caLicenseRenewals86,
+    ...caLicenseRenewals87,
+    ...caLicenseRenewals88,
+    ...caLicenseRenewals89,
+    ...caLicenseRenewals90,
     ...caCityLicense36,
     ...caCountyLicense35,
     ...caCityLicense34,

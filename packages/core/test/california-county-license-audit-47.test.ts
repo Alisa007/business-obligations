@@ -20,9 +20,9 @@ const cases = [
   [
     "Ukiah",
     "Mendocino",
-    "Choose the Mendocino County business license intake for your operation",
+    "Obtain and renew a Mendocino County business license",
     "required",
-    "Treasurer-Tax Collector’s separate intake",
+    "Treasurer-Tax Collector’s application",
   ],
   [
     "Roseville",
@@ -34,7 +34,7 @@ const cases = [
   [
     "Fairfield",
     "Solano",
-    "Check Solano County licensing and obtain zoning clearance before applying",
+    "Check whether to obtain and renew a Solano County business license",
     "prompt",
     "before submitting",
   ],
@@ -83,7 +83,11 @@ describe("Additional verified California county business licensing", () => {
     (city, county, title, mode, detail) => {
       const p = profile(city, county, true);
       const license = countyLicense(p);
-      expect(license).toMatchObject({ title, jurisdiction: "county", provenance: { checkedOn: asOf } });
+      expect(license).toMatchObject({
+        title,
+        jurisdiction: "county",
+        provenance: { checkedOn: ["Mendocino", "Solano"].includes(county) ? "2026-12-11" : asOf },
+      });
       expect(license?.description).toContain(detail);
       if (mode === "required") {
         expect(license?.kind).not.toBe("prompt");

@@ -20,14 +20,17 @@ const p = (city: string, county: string, inUnincorporatedArea?: boolean): Busine
   inUnincorporatedArea,
   entityType: "llc",
 });
-const plan = (profile: BusinessProfile) => evaluate(profile, { asOf: "2026-12-10" }).items;
+const plan = (profile: BusinessProfile) => evaluate(profile, { asOf: "2026-12-11" }).items;
 const lic = (profile: BusinessProfile) =>
   plan(profile).find((it) => it.ruleId === "local.seeded-city" && it.obligationType === "business_license");
 
 describe("California city business-license obligations and renewals", () => {
   it.each(cases)("uses a verified local rule for %s", (city, county) => {
     const profile = p(city, county);
-    expect(lic(profile)).toMatchObject({ jurisdiction: "city", provenance: { checkedOn: "2026-12-10" } });
+    expect(lic(profile)).toMatchObject({
+      jurisdiction: "city",
+      provenance: { checkedOn: ["Orland", "Wheatland"].includes(city) ? "2026-12-11" : "2026-12-10" },
+    });
     expect(lic(profile)?.kind).not.toBe("prompt");
     expect(
       plan(profile).some((it) => it.ruleId === "local.business-license" && it.jurisdiction === "city"),

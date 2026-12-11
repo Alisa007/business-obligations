@@ -206,7 +206,39 @@ const INCORPORATED_JEFFERSON = new Set([
   "westwego",
 ]);
 
+// These county programs do not apply inside an incorporated municipality.
+const INCORPORATED_SANTA_BARBARA = new Set([
+  "buellton",
+  "carpinteria",
+  "goleta",
+  "guadalupe",
+  "lompoc",
+  "santa barbara",
+  "santa maria",
+  "solvang",
+]);
+const INCORPORATED_SAN_LUIS_OBISPO = new Set([
+  "arroyo grande",
+  "atascadero",
+  "grover beach",
+  "morro bay",
+  "paso robles",
+  "el paso de robles",
+  "pismo beach",
+  "san luis obispo",
+]);
+
 function countyItemAtPlace(it: LocalItem, p: ResolvedProfile): boolean {
+  if (p.state === "CA" && p.inUnincorporatedArea !== true) {
+    const city = p.city.trim().toLowerCase();
+    if (
+      (it.id === "santa-barbara-ca.county-tot-report" && INCORPORATED_SANTA_BARBARA.has(city)) ||
+      (it.id === "san-luis-obispo-ca.county-business-license" && INCORPORATED_SAN_LUIS_OBISPO.has(city))
+    ) {
+      return false;
+    }
+  }
+
   if (it.id === "duson-acadia-la.hotel-occupancy-report") {
     return p.inUnincorporatedArea !== true && p.city.trim().toLowerCase() === "duson";
   }

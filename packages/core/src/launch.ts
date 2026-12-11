@@ -18,6 +18,8 @@ export interface LaunchStep {
   target?: string;
   /** A legal due date earlier than or equal to the planned completion, when the item has one. */
   legalDeadline?: string;
+  /** Projected filing date calculated from an unconfirmed formation or registration. */
+  estimatedDeadline?: string;
 }
 
 export interface LaunchPhase {
@@ -227,7 +229,7 @@ export function planLaunch(input: BusinessProfile, options: LaunchOptions = {}):
     { ...evalOptions, asOf: formationDate },
   );
   const formed = evaluate(
-    { ...input, isFormed: true, formationDate },
+    { ...input, isFormed: true, formationDate: input.formationDate ?? formationDate },
     { ...evalOptions, asOf: formationDate },
   );
   const seen = new Set(unformed.items.map((i) => i.id));
@@ -279,7 +281,13 @@ export function planLaunch(input: BusinessProfile, options: LaunchOptions = {}):
         start: w.start,
         ...(operate ? (item.nextDue ? { target: item.nextDue } : {}) : { target: w.end }),
       };
-      if (!operate && item.nextDue && item.nextDue <= w.end!) {
+      const projectedCaliforniaRegistration =
+        item.ruleId === "state.ca-initial-statement" &&
+        !input.californiaRegistrationDate &&
+        !input.formationDate;
+      if (projectedCaliforniaRegistration && item.nextDue) {
+        step.estimatedDeadline = item.nextDue;
+      } else if (!operate && item.nextDue && item.nextDue <= w.end!) {
         step.legalDeadline = item.nextDue;
       }
       return step;

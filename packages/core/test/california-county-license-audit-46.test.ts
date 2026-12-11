@@ -13,7 +13,7 @@ const cases = [
   [
     "Placerville",
     "El Dorado",
-    "Obtain the El Dorado County business license",
+    "Obtain and renew the El Dorado County business license",
     "required",
     "account number and PIN",
   ],
@@ -48,7 +48,7 @@ const cases = [
   [
     "Hollister",
     "San Benito",
-    "Obtain the San Benito County business license",
+    "Obtain and renew the San Benito County business license",
     "required",
     "display the license",
   ],
@@ -82,7 +82,7 @@ describe("Verified California county business licensing", () => {
     expect(license(outside)).toMatchObject({
       title,
       jurisdiction: "county",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: ["El Dorado", "San Benito"].includes(county) ? "2026-12-11" : asOf },
     });
     expect(license(outside)?.description).toContain(detail);
     if (mode === "required") {
@@ -91,7 +91,13 @@ describe("Verified California county business licensing", () => {
       expect(license(outside)?.kind).toBe("prompt");
     }
     expect(license({ ...outside, inUnincorporatedArea: false })).toBeUndefined();
-    if (county !== "Alameda") {
+    if (county === "San Benito") {
+      expect(
+        calendar(outside)
+          .filter((e) => e.title === title)
+          .map((e) => e.date),
+      ).toEqual(["2027-06-30"]);
+    } else if (county !== "Alameda") {
       expect(calendar(outside).some((e) => e.title === title)).toBe(false);
     }
   });
@@ -100,7 +106,7 @@ describe("Verified California county business licensing", () => {
     const p = profile("Newark", "Alameda");
     expect(license(p)).toBeUndefined();
     expect(
-      items(p).some((i) => i.jurisdiction === "city" && i.title.includes("Newark business license")),
+      items(p).some((i) => i.jurisdiction === "city" && i.title.includes("Newark business tax certificate")),
     ).toBe(true);
   });
 
