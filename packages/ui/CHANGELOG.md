@@ -4,6 +4,10 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **SidebarLayout:** below the `md` breakpoint the content area no longer collapses to zero height and lets its content run out of it.
+
 ### Changed
 
 - **license:** MIT again (was CC BY-NC 4.0). Releases already published keep their license.

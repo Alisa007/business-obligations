@@ -22,6 +22,7 @@ export const en: Messages = {
   dueOn: (date, relative) => `Statutory deadline: ${date} · ${relative}`,
   by: (date) => `Suggested planning date: ${date}`,
   stepDetails: "Details",
+  dueShort: (date) => `Due ${date}`,
   triggeredBy: (reason, schedule) =>
     `Applies because: ${reason}.${schedule ? ` Schedule: ${schedule}.` : ""}`,
   fee: (amount) => `fee ${amount}`,
@@ -135,7 +136,8 @@ export const en: Messages = {
     agencies: "State agencies",
     agencyRoles: { filing: "Registration and filings", revenue: "Taxes", labor: "Unemployment insurance" },
     sources: "Sources",
-    localRules: (titles, more) => `Local rules: ${titles}${more > 0 ? ` (+${more} more)` : ""}`,
+    localRules: "Local rules",
+    moreRules: (more) => `+${String(more)} more`,
     plan: {
       stepsDone: (done, total) => `${done} of ${total} steps done`,
       opening: (date) => `Opening ${date}`,

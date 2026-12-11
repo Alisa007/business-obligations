@@ -154,7 +154,8 @@ describe("PlanSummary and ObligationsSummary", () => {
     expect(html).toContain("File the annual report");
     expect(html).toContain("2 due in the next 30 days");
     expect(html).toContain("All checked against official pages");
-    expect(html).toContain("Local rules: Renew San Francisco Business Registration Certificate");
+    expect(html).toContain("Local rules");
+    expect(html).toContain("Renew San Francisco Business Registration Certificate");
     expect(html).not.toContain("steps done");
     expect(html).not.toContain("File formation");
   });

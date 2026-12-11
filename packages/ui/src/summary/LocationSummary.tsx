@@ -65,7 +65,8 @@ function LocationSummaryBody({ state, county, city, compact = false, bare = fals
 
   if (compact && bare) {
     // The name and one line of what is local, for a card that has the other figures around it.
-    const titles = local?.items.slice(0, 3).map((item) => item.title) ?? [];
+    const items = local?.items.slice(0, 3) ?? [];
+    const more = (local?.items.length ?? 0) - items.length;
     return (
       <YStack gap="1" width="100%">
         <XStack columnGap="3" alignItems="baseline" flexWrap="wrap">
@@ -79,10 +80,26 @@ function LocationSummaryBody({ state, county, city, compact = false, bare = fals
             </Text>
           ) : null}
         </XStack>
-        {titles.length ? (
-          <Text fontSize="sm">
-            {m.summary.localRules(titles.join("; "), (local?.items.length ?? 0) - titles.length)}
-          </Text>
+        {items.length ? (
+          <YStack gap="1">
+            <Text fontSize="sm" fontWeight="600">
+              {m.summary.localRules}
+            </Text>
+            <ul style={{ margin: 0, paddingLeft: 20 }}>
+              {items.map((item) => (
+                <li key={item.id}>
+                  <Text fontSize="sm">
+                    <ExternalLink url={item.url}>{item.title}</ExternalLink>
+                  </Text>
+                </li>
+              ))}
+            </ul>
+            {more > 0 ? (
+              <Text fontSize="sm" color="placeholder-color">
+                {m.summary.moreRules(more)}
+              </Text>
+            ) : null}
+          </YStack>
         ) : null}
       </YStack>
     );

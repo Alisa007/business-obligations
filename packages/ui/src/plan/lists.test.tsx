@@ -44,6 +44,23 @@ describe("business-obligations-ui", () => {
       </TamaguiProvider>,
     );
 
+  it("shows compact levels in short, keeping every item and linking to the level", () => {
+    const html = render(
+      <ObligationsList
+        items={items}
+        asOf="2026-11-02"
+        filters={filters()}
+        onFilters={() => undefined}
+        compactLevels={["state", "federal"]}
+        levelLinks={{ state: { href: "/manage/illinois", label: "All Illinois requirements" } }}
+      />,
+    );
+    for (const item of items) {
+      expect(html).toContain(item.title.replaceAll("&", "&amp;").replaceAll("'", "&#x27;"));
+    }
+    expect(html).toContain('href="/manage/illinois"');
+  });
+
   it("filters by jurisdiction, search text, and confidence", () => {
     const federal = filterObligations(items, filters({ jurisdiction: "federal" }));
     expect(federal.length).toBeGreaterThan(0);
