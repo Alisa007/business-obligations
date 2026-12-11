@@ -37,6 +37,8 @@ export interface Messages {
   by: (date: string) => string;
   /** What makes a legal deadline apply: the reason it applies and, when the rule has one, its schedule. */
   triggeredBy: (reason: string, schedule?: string) => string;
+  /** Opens a step's less urgent information. */
+  stepDetails: string;
   // Chips
   fee: (amount: string) => string;
   checked: (date?: string) => string;

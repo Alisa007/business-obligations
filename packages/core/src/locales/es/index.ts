@@ -1,3 +1,4 @@
+import entityNames from "./strings/entity-names.json";
 import caCityLodging58 from "./strings/california-city-hotel-tax-audit-58.json";
 import caCityLodging59 from "./strings/california-city-hotel-tax-audit-59.json";
 import caCityLodging60 from "./strings/california-city-hotel-tax-audit-60.json";
@@ -127,6 +128,7 @@ export const es: Catalog = {
     ...caCityLodging55,
     ...caCityLodging56,
     ...caCityLodging57,
+    ...entityNames,
     ...caCityLodging58,
     ...caCityLodging59,
     ...caCityLodging60,

@@ -12,8 +12,8 @@ export const patterns: NonNullable<Catalog["patterns"]> = [
   ["Renew every five years; due {1}", "Renovar cada cinco años; vence: {1}"],
 
   // ── Reasons
-  ["{1:w} entities need an EIN", "Las entidades del tipo {1} necesitan un EIN"],
-  ["Federal tax treatment is {1:w}", "El tratamiento fiscal federal es: {1}"],
+  ["{1!} entities need an EIN", "Las entidades del tipo «{1}» necesitan un EIN"],
+  ["Your business is taxed as {1!}", "Su negocio tributa como {1}"],
   ["{1:p} requires a general state business license", "{1} exige una licencia comercial estatal general"],
   ["Entity is doing business in {1}", "La entidad hace negocios en {1}"],
   ["Business operates in {1}", "El negocio opera en {1}"],
@@ -22,7 +22,7 @@ export const patterns: NonNullable<Catalog["patterns"]> = [
   ["Business is located in {1} County, {2:c}", "El negocio se encuentra en el condado de {1}, {2}"],
   ["Business is located in {1}, {2:c}", "El negocio se encuentra en {1}, {2}"],
   ["{1:w} with its principal place of business in {2:c}", "{1} con su sede principal en {2}"],
-  ["{1:w} formed in {2:c}", "{1} constituida en {2}"],
+  ["{1!} formed in {2:c}", "{1} constituida en {2}"],
   [
     "{1} levies income tax on wages; {2} employees in {3}",
     "{1} grava los salarios con impuesto sobre la renta; {2} empleados en {3}",

@@ -158,7 +158,7 @@ export function Select({
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          style={{ position: "absolute", right: 12, top: "50%", marginTop: -6, pointerEvents: "none" }}
+          style={{ position: "absolute", right: 10, top: "50%", marginTop: -6, pointerEvents: "none" }}
         >
           <path d="M2.5 4.5 6 8l3.5-3.5" />
         </svg>
@@ -178,7 +178,7 @@ export function Select({
           backgroundColor="background"
           aria-invalid={invalid || undefined}
           aria-describedby={describedBy}
-          paddingRight={8}
+          paddingRight={14}
           ref={triggerRef}
         >
           <TamaguiSelect.Value
@@ -240,7 +240,7 @@ export function Select({
           </TamaguiSelect.Viewport>
         </TamaguiSelect.Content>
       </TamaguiSelect>
-      {clearable ? <ClearButton label={clearLabel} right={22} onClear={onClear as () => void} /> : null}
+      {clearable ? <ClearButton label={clearLabel} right={28} onClear={onClear as () => void} /> : null}
     </div>
   );
 }
