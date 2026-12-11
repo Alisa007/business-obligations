@@ -4,6 +4,10 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **license:** MIT again (was CC BY-NC 4.0). Releases already published keep their license.
+
 ## [0.10.0] - 2026-12-11
 
 ### Breaking changes

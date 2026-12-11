@@ -198,5 +198,4 @@ Text from the data stays in English until it goes through `localize` / `localize
 
 ## License
 
-Original package material is available under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
-Earlier versions distributed under MIT retain their original license. Third-party terms remain unchanged.
+[MIT](https://github.com/Alisa007/business-obligations/blob/main/LICENSE). Third-party terms remain unchanged.
