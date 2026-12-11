@@ -22,7 +22,7 @@ const profile = (city: string, county: string): BusinessProfile => ({
   county,
 });
 
-const evaluateAt = (p: BusinessProfile) => evaluate(p, { asOf: "2026-12-10" }).items;
+const evaluateAt = (p: BusinessProfile) => evaluate(p, { asOf: "2026-12-11" }).items;
 const cityLicenses = (p: BusinessProfile) =>
   evaluateAt(p).filter((item) => item.jurisdiction === "city" && item.obligationType === "business_license");
 
@@ -34,7 +34,7 @@ describe("Source-confirmed California municipal license routes", () => {
     expect(licenses).toHaveLength(1);
     expect(licenses[0]).toMatchObject({
       ruleId: "local.seeded-city",
-      provenance: { checkedOn: "2026-12-10" },
+      provenance: { checkedOn: city === "Fowler" ? "2026-12-11" : "2026-12-10" },
     });
     expect(licenses[0]?.kind).not.toBe("prompt");
     expect(cityLicenses({ ...p, inUnincorporatedArea: true })).toHaveLength(0);

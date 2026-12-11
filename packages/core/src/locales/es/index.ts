@@ -4,6 +4,14 @@ import caCityLodging59 from "./strings/california-city-hotel-tax-audit-59.json";
 import caCityLodging60 from "./strings/california-city-hotel-tax-audit-60.json";
 import caCityLodging61 from "./strings/california-city-hotel-tax-audit-61.json";
 import caCityLodging62 from "./strings/california-city-hotel-tax-audit-62.json";
+import caLicenseRenewals73 from "./strings/california-license-renewals-audit-73.json";
+import caLicenseRenewals75 from "./strings/california-license-renewals-audit-75.json";
+import caLicenseRenewals76 from "./strings/california-license-renewals-audit-76.json";
+import caLicenseRenewals77 from "./strings/california-license-renewals-audit-77.json";
+import caLicenseRenewals72 from "./strings/california-license-renewals-audit-72.json";
+import caLicenseRenewals71 from "./strings/california-license-renewals-audit-71.json";
+import caLicenseRenewals70 from "./strings/california-license-renewals-audit-70.json";
+import caLicenseRenewals69 from "./strings/california-license-renewals-audit-69.json";
 import caLicenseRenewals68 from "./strings/california-license-renewals-audit-68.json";
 import caLicenseRenewals67 from "./strings/california-license-renewals-audit-67.json";
 import caLicenseRenewals66 from "./strings/california-license-renewals-audit-66.json";
@@ -81,6 +89,8 @@ import { statePatterns } from "./patterns-state";
 import { stateNames } from "./states";
 import californiaFoodService from "./strings/california-food-service-audit.json";
 import californiaPermitsAndEmployment from "./strings/california-permits-and-employment-audit.json";
+import penaltyNotes from "./strings/penalty-notes.json";
+import costNotes from "./strings/cost-notes.json";
 
 // The engine's DISCLAIMER, spelled out so that this module does not import the engine.
 const ENGLISH_DISCLAIMER =
@@ -130,6 +140,14 @@ export const es: Catalog = {
     ...caLicenseRenewals66,
     ...caLicenseRenewals67,
     ...caLicenseRenewals68,
+    ...caLicenseRenewals69,
+    ...caLicenseRenewals70,
+    ...caLicenseRenewals71,
+    ...caLicenseRenewals72,
+    ...caLicenseRenewals73,
+    ...caLicenseRenewals75,
+    ...caLicenseRenewals76,
+    ...caLicenseRenewals77,
     ...caCityLicense36,
     ...caCountyLicense35,
     ...caCityLicense34,
@@ -172,6 +190,8 @@ export const es: Catalog = {
     ...californiaAudit,
     ...californiaInitialLicensing,
     ...californiaConstructionAudit,
+    ...penaltyNotes,
+    ...costNotes,
   },
   patterns: [
     ...localPatterns,
