@@ -29,7 +29,7 @@ describe("California city business-license obligations and renewals", () => {
     const profile = p(city, county);
     expect(lic(profile)).toMatchObject({
       jurisdiction: "city",
-      provenance: { checkedOn: city === "Orland" ? "2026-12-11" : "2026-12-10" },
+      provenance: { checkedOn: ["Orland", "Wheatland"].includes(city) ? "2026-12-11" : "2026-12-10" },
     });
     expect(lic(profile)?.kind).not.toBe("prompt");
     expect(
