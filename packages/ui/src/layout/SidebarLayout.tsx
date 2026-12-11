@@ -60,7 +60,14 @@ export function SidebarLayout({
           {rail}
         </YStack>
       </YStack>
-      <YStack flex={1} minWidth={0} paddingRight={{ default: 0, md: mirror }}>
+      {/* `flex={1}` has a flex-basis of 0, which in the column layout below md collapses this to a height of 0 and lets the content run out of it. */}
+      <YStack
+        flexGrow={1}
+        flexShrink={1}
+        flexBasis={{ default: "auto", md: 0 }}
+        minWidth={0}
+        paddingRight={{ default: 0, md: mirror }}
+      >
         <YStack
           width="100%"
           maxWidth={contentWidth}
