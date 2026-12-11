@@ -1762,13 +1762,12 @@
         "title": "Renew a Fairfield business license",
         "category": "license",
         "authority": "City of Fairfield Community Development",
-        "description": "Fairfield requires every person, partnership, corporation or other entity doing business within city limits to obtain a business license; licenses expire December 31 and must be renewed in January.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31",
+        "description": "Obtain a Fairfield business license, including for a business on Travis Air Force Base. The license expires December 31; renew by January 31 to avoid penalties. If ownership changes, close the old license and have the new owner file a new application. The city prorates most local applications through year-end, but uses the contract price without proration for businesses based outside Fairfield, such as contractors.",
         "url": [
           "https://www.fairfield.ca.gov/government/city-departments/community-development/building-safety/business-license"
         ],
         "appliesTo": ["all"],
-        "checkedOn": "2026-10-19",
+        "checkedOn": "2026-12-11",
         "feeDetail": {
           "basis": "varies",
           "note": "Fees depend on the business classification and estimated gross receipts under the city's license tax table."
@@ -1777,7 +1776,9 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "verificationLevel": "page_only",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
       },
       {
         "id": "fairfield.certificate-of-occupancy",
@@ -5084,11 +5085,13 @@
         "title": "Renew Salinas business license",
         "category": "license",
         "authority": "City of Salinas Finance Department",
-        "description": "The tax is owed whether or not a notice arrives. Per the city, June renewals are due before the last day of August and December renewals before the last day of February.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Obtain a city business license before operating, even if based outside Salinas. City guidance describes June and December renewal cycles; the licensing application distinguishes gross-receipts-based annual licenses from other categories. Use the expiration and payment date assigned on your certificate or renewal notice, not the anniversary of issuance. Ask Finance to confirm the cutoff if the portal and notice differ.",
         "deadline": "Last day of the second month after expiration",
-        "url": ["https://cityofsalinas.org/Business/Business-Licenses-and-Home-Based-Business-Permits"],
+        "url": [
+          "https://www.salinas.gov/City-Hall/Departments/Finance",
+          "https://www.salinas.gov/Business/Business-Licenses-and-Home-Based-Business-Permits",
+          "https://salinas.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -5098,7 +5101,11 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "salinas.home-occupation-permit",
@@ -7512,11 +7519,10 @@
         "title": "Obtain and renew a Vallejo business license certificate",
         "category": "license",
         "authority": "City of Vallejo Finance Department",
-        "description": "Anyone conducting business in Vallejo must secure a business license certificate before beginning operations; the city provides application and renewal services but the official page reviewed does not state one universal renewal date.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Obtain a city business license certificate before operating. The city exempts qualifying charitable organizations from the license tax, not from licensing: they must renew and affirm charitable status by July 1 each year. For other businesses, use the renewal date assigned to the certificate rather than assuming July 1 applies to every license.",
         "url": [
-          "https://www.vallejo.gov/our_city/departments_divisions/finance_department/business_license_tax_information"
+          "https://www.vallejo.gov/our_city/departments_divisions/finance_department/business_license_tax_information",
+          "https://vallejo.hdlgov.com/Renew/Renew1/BusinessLicense"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -7528,7 +7534,11 @@
           "rate": 40,
           "note": "10% of the tax if unpaid after July 31 and 40% if unpaid through August 31 (per compliance-service listings; confirm with the city)."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "vallejo.building-permit",
@@ -14216,12 +14226,14 @@
     "items": [
       {
         "id": "san-clemente.local-licenses",
-        "title": "Check the San Clemente business license rules",
+        "title": "Obtain and renew a San Clemente business license",
         "category": "license",
         "authority": "San Clemente local licensing authority",
-        "description": "San Clemente's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.sanclemente.gov/241/Permits-Business-License"],
+        "description": "Obtain the applicable city business license. The city’s application portal says ordinary licenses expire one year from the issue date and must be renewed annually. Check whether your activity also needs a separate permit.",
+        "url": [
+          "https://www.sanclemente.gov/241/Permits-Business-License",
+          "https://sanclemente.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -14232,8 +14244,10 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "san-clemente-ca.lodging-tax-guide",
@@ -14280,12 +14294,14 @@
     "items": [
       {
         "id": "santa-cruz.local-licenses",
-        "title": "Check the Santa Cruz business license rules",
+        "title": "Obtain and renew a Santa Cruz business license",
         "category": "license",
         "authority": "Santa Cruz local licensing authority",
-        "description": "Santa Cruz's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.santacruzca.gov/Government/City-Departments/Finance/Business-License-Database"],
+        "description": "Pay the initial annual license fee when business activity starts. The municipal code makes the annual license expire twelve months after issuance, and the renewal fee is due when the prior license expires.",
+        "url": [
+          "https://www.santacruzca.gov/Government/City-Departments/Finance/Business-License-Database",
+          "https://ecode360.com/51474612"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -14296,8 +14312,10 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "santa-cruz.building-permit",
@@ -14903,12 +14921,15 @@
     "items": [
       {
         "id": "san-rafael.local-licenses",
-        "title": "Check the San Rafael business license rules",
+        "title": "Check San Rafael’s renewal or new-application process",
         "category": "license",
         "authority": "San Rafael local licensing authority",
-        "description": "San Rafael's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://sanrafael.gov/business-license-fees/"],
+        "description": "Obtain a city license and, for a San Rafael address, obtain zoning approval before applying. Use the city renewal portal only if you are renewing the existing license: a change of ownership or a move to another address within San Rafael requires a new application. Follow the expiration on your certificate.",
+        "url": [
+          "https://sanrafael.gov/business-license-fees/",
+          "https://elicense.cityofsanrafael.org/Apply/Apply1/BusinessLicense",
+          "https://elicense.cityofsanrafael.org/renew/Renew1/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -14919,8 +14940,10 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "san-rafael.building-permit",
@@ -16378,11 +16401,14 @@
     "items": [
       {
         "id": "novato.local-licenses",
-        "title": "Check the Novato business license rules",
+        "title": "Obtain and renew a Novato business license",
         "category": "license",
         "authority": "Novato local licensing authority",
-        "description": "Novato's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "url": ["https://www.novato.gov/business/business-licenses"],
+        "description": "The city licensing portal says to obtain the initial license within 15 days of starting business in Novato, including activities by outside businesses. Licenses renew at the end of December; the portal specifies January 31 for renewal taxes and fees. Check your notice rather than treating January 31 as the license expiration.",
+        "url": [
+          "https://www.novato.gov/business/business-licenses",
+          "https://novato.hdlgov.com/Home/Home/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -16392,10 +16418,10 @@
           "basis": "not_stated",
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31",
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
       },
       {
         "id": "novato.building-permit",
@@ -16672,12 +16698,11 @@
     "items": [
       {
         "id": "watsonville.local-licenses",
-        "title": "Check the Watsonville business license rules",
+        "title": "Check Watsonville’s license tax year and application route",
         "category": "license",
         "authority": "Watsonville local licensing authority",
-        "description": "Watsonville's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.watsonville.gov/429/Business-License"],
+        "description": "Get a Watsonville business license. For licenses taxed on a fixed annual basis, the city code uses July 1 through June 30 and prorates new businesses by quarter. Follow the assigned term if your classification uses a different basis. The city directs out-of-town businesses to its separate downloadable application.",
+        "url": ["https://www.watsonville.gov/429/Business-License", "https://ecode360.com/51588311"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -16688,8 +16713,10 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "watsonville.building-permit",
@@ -19235,10 +19262,11 @@
         "title": "Obtain and renew a Monterey business license",
         "category": "license",
         "authority": "City of Monterey Revenue Division",
-        "description": "Businesses operating in Monterey must obtain a city business license and renew it annually; renewal notices are sent in June and are due July 15, with the tax based on prior-year gross receipts.",
-        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=15",
+        "description": "Obtain and renew the city license. The municipal code makes the annual tax payable July 1; the city FAQ asks for renewal paperwork by July 15, and the city application identifies August 15 as the last day to pay without a late penalty. The tax is generally based on the prior calendar year’s gross receipts.",
         "url": [
-          "https://files.monterey.gov/Document%20Center/Finance/Business%20Licenses/Business-License-FAQ.pdf"
+          "https://files.monterey.gov/Document%20Center/Finance/Business%20Licenses/Business-License-FAQ.pdf",
+          "https://files.monterey.gov/Document-Center/Departments/Finance/Business-License/Business-License-Application.pdf",
+          "https://gocodebook.com/library/us/ca/monterey/sections/19-17"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -19249,7 +19277,10 @@
           "basis": "not_stated",
           "note": "The city's FAQ does not state one universal late-penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
       },
       {
         "id": "monterey-ca.city-lodging-tax-filing",
@@ -26353,12 +26384,15 @@
     "items": [
       {
         "id": "benicia.business-license",
-        "title": "Obtain a Benicia business license or tax certificate",
+        "title": "Obtain and renew a Benicia business license",
         "category": "license",
         "authority": "City of Benicia",
-        "description": "Benicia's own website has a page for its business license or business tax. Confirm whether your activity needs one, and the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.ci.benicia.ca.us/businesslicenses"],
+        "description": "Obtain a city license before operating, including from home. The city’s current application describes annual expiration on March 31, and the municipal code requires the annual statement for continuing businesses by March 31. A change in tax or fee eligibility does not by itself remove the need to hold a license.",
+        "url": [
+          "https://www.ci.benicia.ca.us/businesslicenses",
+          "https://ecode360.com/49790548",
+          "https://benicia.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -26366,7 +26400,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=31"
       },
       {
         "id": "benicia.building-permit",
