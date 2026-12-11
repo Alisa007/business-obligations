@@ -4,6 +4,8 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-11
+
 ### Fixed
 
 - **SidebarLayout:** below the `md` breakpoint the content area no longer collapses to zero height and lets its content run out of it.
@@ -11,6 +13,18 @@ All notable changes to `business-obligations-ui` are documented here.
 ### Changed
 
 - **license:** MIT again (was CC BY-NC 4.0). Releases already published keep their license.
+
+### Added
+
+- compact view for county, state and federal obligations
+- relicense under MIT
+
+### Fixed
+
+- **data:** label projected California filing dates and correct renewals
+- **ui:** stop SidebarLayout's content collapsing on narrow screens
+- show a place's local rules as a list of links
+- make checklist steps easier to read
 
 ## [0.10.0] - 2026-12-11
 
