@@ -1,3 +1,4 @@
+import { capitalized, ENTITY_NAMES, TAX_TREATMENT_NAMES } from "../entity-names";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
 
 const needsEin = (p: ResolvedProfile) => p.entityType !== "sole_proprietorship" || p.hasEmployees;
@@ -183,7 +184,7 @@ const federalRuleDefinitions: Rule[] = [
       processingTime: "Immediate online; about four business days by fax; about four weeks by mail",
       reason:
         p.entityType !== "sole_proprietorship"
-          ? `${p.entityType} entities need an EIN`
+          ? `${capitalized(ENTITY_NAMES[p.entityType])} entities need an EIN`
           : "Sole proprietors with employees need an EIN",
       url: [
         "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
@@ -207,7 +208,7 @@ const federalRuleDefinitions: Rule[] = [
         formId: form,
         filingMethod: ["online", "mail"],
         deadline,
-        reason: `Federal tax treatment is ${p.taxTreatment}`,
+        reason: `Your business is taxed as ${TAX_TREATMENT_NAMES[p.taxTreatment]}`,
         url: ["https://www.irs.gov/businesses"],
       };
     },
