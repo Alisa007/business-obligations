@@ -8652,10 +8652,10 @@
     "items": [
       {
         "id": "tracy.local-licenses",
-        "title": "Obtain a Tracy business license or tax certificate",
+        "title": "Obtain and renew a Tracy business tax certificate",
         "category": "license",
         "authority": "Tracy local licensing authority",
-        "description": "Tracy's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
+        "description": "Obtain a city business license tax certificate for covered operations. Most Tracy certificates follow the July through June fiscal year and expire June 30; renewal opens in May. Some classifications run quarterly and expire at quarter end instead. Use the period assigned to your certificate.",
         "url": ["https://www.cityoftracy.org/Departments/Finance/Business-License-Tax"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -8666,9 +8666,9 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30",
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing"
       },
       {
         "id": "tracy.building-permit",
@@ -13562,11 +13562,14 @@
     "items": [
       {
         "id": "davis.local-licenses",
-        "title": "Check the Davis business license rules",
+        "title": "Obtain and renew a Davis business license",
         "category": "license",
         "authority": "Davis local licensing authority",
-        "description": "Davis's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "url": ["https://www.cityofdavis.org/city-hall/finance/business-license"],
+        "description": "Obtain the city license for covered activity. Licenses expire December 31; annual renewal is due January 1. The city's form states the payment becomes delinquent at 5 p.m. on January 31. For gross-receipts renewals, use the previous calendar year's receipts; an out-of-city business reports only receipts generated in Davis.",
+        "url": [
+          "https://www.cityofdavis.org/city-hall/finance/business-license",
+          "https://www.cityofdavis.org/home/showpublisheddocument/21331/639123695715630000#page=2"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -13578,10 +13581,9 @@
           "percentPerMonth": 10,
           "note": "10% added February 1 plus another 10% for each subsequent month."
         },
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "davis.building-permit",
@@ -13774,12 +13776,15 @@
     "items": [
       {
         "id": "union-city-ca.local-licenses",
-        "title": "Review applicable local licenses and permits in Union City",
+        "title": "Obtain and renew a Union City business license",
         "category": "license",
         "authority": "Union City local licensing authority",
-        "description": "Union City requires all businesses, trades, professions, and occupations operating or conducting transactions in the city, including home-based and out-of-town businesses, to obtain a business license; city businesses need zoning review, taxes vary by business, and review typically takes about three weeks.",
-        "frequency": "once",
-        "url": ["https://www.unioncityca.gov/206/Business-License"],
+        "description": "Apply for the city license before covered business, including home-based or out-of-town operations. Renewal follows the anniversary of the issued license, not January 1 for every business. Include gross receipts from the prior tax year with the renewal; the city may also require zoning review for an in-city location.",
+        "url": [
+          "https://www.unioncityca.gov/206/Business-License",
+          "https://blweb.unioncity.org/Apply/GettingStarted/BusinessLicense",
+          "https://www.unioncityca.gov/DocumentCenter/View/13232/BLT-Information-Fact-Sheet-March-2025-v2?bidId=#page=2"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -13790,7 +13795,9 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "verificationLevel": "link_only"
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -14157,23 +14164,27 @@
     "items": [
       {
         "id": "woodland.local-licenses",
-        "title": "Review applicable local licenses and permits in Woodland",
+        "title": "Obtain and renew a Woodland business license",
         "category": "license",
         "authority": "Woodland local licensing authority",
-        "description": "Woodland requires businesses operating in the city to obtain and renew a business license through Community Development; the city's application lists $114 for a home-based business, $55 for special events, $191 for out-of-town or temporary businesses, and $500 for commercial businesses.",
-        "frequency": "once",
-        "url": ["https://www.cityofwoodland.gov/DocumentCenter/View/653/Business-License-Application-PDF"],
+        "description": "Apply and renew through Woodland Community Development. Renewal notices are tied to the certificate's issue date; follow the due date on your account. If renewal fees remain unpaid beyond 30 days after that date, the city code adds a penalty equal to the amount due. A lapse of one year can trigger the new-license fee plus unpaid renewal fees.",
+        "url": [
+          "https://www.cityofwoodland.gov/406/Business-License",
+          "https://ecode360.com/43942002",
+          "https://www.cityofwoodland.gov/DocumentCenter/View/426/Fee-Schedule-PDF#page=27"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
           "note": "$114 for a home-based business, $55 for special events, $191 for out-of-town or temporary businesses and $500 for commercial businesses."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "basis": "percent",
+          "rate": 100
         },
         "obligationType": "business_license",
-        "verificationLevel": "link_only"
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -18705,11 +18716,14 @@
     "items": [
       {
         "id": "lathrop.local-licenses",
-        "title": "Check the Lathrop business license rules",
+        "title": "Obtain and renew a Lathrop business license",
         "category": "license",
         "authority": "Lathrop local licensing authority",
-        "description": "Lathrop's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "url": ["https://www.ci.lathrop.ca.us/finance/page/business-license"],
+        "description": "Apply for a city license before covered operations, including a home business. Lathrop licenses expire December 31, but the annual renewal fee is payable by February 15. Use the city’s Lathrop Civic Access Portal for renewal. Do not treat the later payment date as an extension of the license term.",
+        "url": [
+          "https://www.ci.lathrop.ca.us/finance/page/business-license-tax",
+          "https://ecode360.com/44293631"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "flat",
@@ -18717,13 +18731,13 @@
           "note": "First-time fee on new applications."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "basis": "percent",
+          "rate": 100,
+          "percentPerMonth": 10
         },
-        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=15",
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=15"
       },
       {
         "id": "lathrop.building-permit",
@@ -25561,11 +25575,14 @@
     "items": [
       {
         "id": "albany.business-license",
-        "title": "Obtain a Albany business license or tax certificate",
+        "title": "Obtain and renew an Albany business license",
         "category": "license",
         "authority": "City of Albany",
-        "description": "Albany's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
-        "url": ["https://www.albanyca.gov/Departments/Finance/Business-Licenses"],
+        "description": "Use Albany's HdL portal for a city license. Pay an ordinary calendar-year renewal by January 31 even if the bill does not arrive. A temporary or occasional business operating from outside Albany may instead have a license term that starts when it first conducts business in the city; use the term assigned to that license.",
+        "url": [
+          "https://www.albanyca.gov/Departments/Finance/Business-Licenses",
+          "https://ecode360.com/34832679"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -25573,9 +25590,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-11",
         "obligationType": "business_license",
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
+        "frequency": "ongoing"
       },
       {
         "id": "albany.building-permit",
@@ -28825,12 +28842,14 @@
     "items": [
       {
         "id": "escalon.business-license",
-        "title": "Check the Escalon business license rules",
+        "title": "Obtain and renew an Escalon business license",
         "category": "license",
         "authority": "City of Escalon Business License Department",
-        "description": "Escalon's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.escalon.gov/1246/Business-Licenses"],
+        "description": "Obtain a city license before covered business activity. For a standard January through December license, submit the renewal application, the documents requested on the form, and the annual fees by January 1. Nonannual license types follow their own terms.",
+        "url": [
+          "https://ecode360.com/48004448",
+          "https://escalon.hosted.civiclive.com/cms/One.aspx?pageId=12530132&portalId=10745893"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -28839,8 +28858,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "escalon.building-permit",
@@ -32374,11 +32393,14 @@
       },
       {
         "id": "orinda.business-license",
-        "title": "Obtain a Orinda business license or tax certificate",
+        "title": "Obtain and renew an Orinda business registration",
         "category": "license",
         "authority": "City of Orinda",
-        "description": "Orinda's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
-        "url": ["https://www.cityoforinda.gov/399/Business-Registration"],
+        "description": "Register covered businesses with the City of Orinda. The ordinary registration expires December 31 and is renewed by January 1 without waiting for a notice. Use a different period if assigned by the city. The city expressly exempts family child care homes from its business registration requirement.",
+        "url": [
+          "https://cityoforinda.gov/399/Business-Registration",
+          "https://gocodebook.com/library/us/ca/orinda/title-5-business-licenses-and-regulations/chapter-5.03-business-registration"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -32386,9 +32408,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-11",
         "obligationType": "business_license",
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
+        "frequency": "ongoing"
       },
       {
         "id": "orinda.short-term-rental-registration",
@@ -33459,11 +33481,14 @@
     "items": [
       {
         "id": "ripon.business-license",
-        "title": "Obtain a Ripon business license or tax certificate",
+        "title": "Obtain and renew a Ripon business license",
         "category": "license",
         "authority": "City of Ripon Business Licensing Division - Business License",
-        "description": "Ripon's website states that a business license, tax certificate or registration is required to do business there and gives its yearly renewal timing. Confirm the fee and exemptions with the city.",
-        "url": ["https://www.cityofripon.org/371/Apply-for-a-Business-License"],
+        "description": "Obtain the City of Ripon license for covered commerce in the city, even if based elsewhere. A standard license expires December 31, but annual renewal payment is due January 1 and becomes delinquent if not received by January 31. The city processes complete first-time applications received after November 30 for the next year.",
+        "url": [
+          "https://www.cityofripon.org/371/Apply-for-a-Business-License",
+          "https://www.cityofripon.org/m/FAQ"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -33472,8 +33497,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "ripon.building-permit",
@@ -34149,11 +34174,10 @@
     "items": [
       {
         "id": "san-pablo.business-license",
-        "title": "Obtain a San Pablo business license",
+        "title": "Obtain and renew a San Pablo business license",
         "category": "license",
         "authority": "City of San Pablo",
-        "description": "Apply before operating if your business is based in San Pablo or conducts business there, including a home-based or online business. Rental properties have specific licensing rules; check the city guidance for the property before applying.",
-        "frequency": "ongoing",
+        "description": "Apply before operating if based in San Pablo or conducting business there, including from home or online. Refer to the city's separate rules for rental properties. Submit both the completed renewal form and payment by the expiration on your license; not receiving a courtesy notice does not prevent penalties.",
         "url": ["https://www.sanpabloca.gov/907/Business-License"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -34162,8 +34186,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-10",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-11",
+        "obligationType": "business_license",
+        "frequency": "ongoing"
       }
     ],
     "sourceUrl": ["https://www.sanpabloca.gov/907/Business-License", "https://calgold.ca.gov/Home/Index"],
