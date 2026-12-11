@@ -135,7 +135,8 @@ export const es: Messages = {
     agencies: "Agencias estatales",
     agencyRoles: { filing: "Registro y presentaciones", revenue: "Impuestos", labor: "Seguro de desempleo" },
     sources: "Fuentes",
-    localRules: (titles, more) => `Reglas locales: ${titles}${more > 0 ? ` (+${more} más)` : ""}`,
+    localRules: "Reglas locales",
+    moreRules: (more) => `+${String(more)} más`,
     plan: {
       stepsDone: (done, total) => `${done} de ${total} pasos hechos`,
       opening: (date) => `Apertura ${date}`,
