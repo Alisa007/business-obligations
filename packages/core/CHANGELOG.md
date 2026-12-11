@@ -5,6 +5,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-12-11
+
 ### Fixed
 
 - **es:** every fee note and penalty note now has Spanish (946 were shown in English), as do two Georgia titles. Tests now fail when any text except an official agency name is left untranslated.
@@ -13,6 +15,18 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 ### Changed
 
 - **license:** MIT again (was CC BY-NC 4.0). Releases already published keep their license.
+
+### Added
+
+- relicense under MIT
+
+### Fixed
+
+- **data:** label projected California filing dates and correct renewals
+- **i18n:** translate late penalty notes into Spanish
+- make checklist steps easier to read
+- **data:** correct verified California city licensing
+- **es:** translate every fee and penalty note
 
 ## [0.19.2] - 2026-12-11
 

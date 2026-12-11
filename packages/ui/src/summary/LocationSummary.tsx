@@ -54,7 +54,7 @@ function LocationSummaryBody({ state, county, city, compact = false, bare = fals
   const local = city ? findCity(state, city, county) : county ? findCounty(state, county) : undefined;
   const name = city ?? county ?? stateData?.name ?? state;
   const status = local ? (local.status ?? (local.items.length ? "rules" : "unverified")) : undefined;
-  const sources = asList(local?.sourceUrl);
+  const sources = [...new Set(asList(local?.sourceUrl))];
   const agencies = stateData
     ? ([
         ["filing", stateData.filing],
