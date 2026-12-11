@@ -231,8 +231,12 @@ export const stateRules: Rule[] = [
         frequency: "once",
         deadline: "Within 90 days of initial California formation or registration",
         ...(date ? { due: { type: "date", date: addDays(date, 90) } } : {}),
+        cost: { basis: "flat", amount: isLlcSubtype(p) ? 20 : 25, currency: "USD" },
         reason: "A California LLC or stock corporation, or an equivalent entity registering in California",
-        url: [CA_SOS_STATEMENT],
+        url: [
+          `https://www.sos.ca.gov/business-programs/business-entities/forms/${isLlcSubtype(p) ? "limited-liability-companies" : "corporations"}-statement-information`,
+          CA_SOS_STATEMENT,
+        ],
       };
     },
   },
@@ -403,9 +407,9 @@ export const stateRules: Rule[] = [
           authority: CA_FTB,
           description:
             "The tiered fee uses total income from or attributable to California, including applicable cost of goods sold, not total worldwide revenue. It applies at $250,000 or more.",
-          ...(income === undefined
-            ? { ...CONDITIONAL, frequency: "once" as const }
-            : { rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=5", anchor: "fiscal_year_start" as const }),
+          ...(income === undefined ? CONDITIONAL : {}),
+          rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=5",
+          anchor: "fiscal_year_start" as const,
           deadline: "Estimated fee due the 15th day of the 6th month of the tax year",
           cost:
             income === undefined

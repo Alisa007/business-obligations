@@ -111,12 +111,18 @@ describe("California local rules", () => {
       false,
     );
     const fixedSite = inspect({ ...paloAlto, homeBased: false }).items;
-    expect(fixedSite.find((i) => i.title.includes("Business Registry Certificate"))?.description).toContain(
-      "March 31",
+    expect(fixedSite.find((i) => i.title.startsWith("Register for a Palo Alto"))?.deadline).toContain(
+      "30 days",
     );
+    expect(fixedSite.find((i) => i.title.startsWith("Renew the Palo Alto"))).toMatchObject({
+      frequency: "annual",
+      deadline: "March 31",
+      cost: { amount: 54 },
+    });
     const tax = fixedSite.find((i) => i.title.includes("quarterly square-footage business tax"));
     expect(tax?.kind).toBe("prompt");
     expect(tax?.description).toMatch(/10,000 square feet or less.*first day after each quarter ends/);
+    expect(tax?.deadline).toContain("First day of the following quarter");
     expect(tax?.nextDue).toBeUndefined();
     expect(inspect({ city: "East Palo Alto", county: "San Mateo", zip: "94303" }).items).not.toContainEqual(
       tax,
