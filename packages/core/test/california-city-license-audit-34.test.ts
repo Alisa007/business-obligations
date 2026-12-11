@@ -21,7 +21,7 @@ const profile = (city: string, county: string): BusinessProfile => ({
   county,
 });
 const cityLicenses = (p: BusinessProfile) =>
-  evaluate(p, { asOf: "2026-12-10" }).items.filter(
+  evaluate(p, { asOf: "2026-12-11" }).items.filter(
     (item) => item.jurisdiction === "city" && item.obligationType === "business_license",
   );
 
@@ -32,7 +32,7 @@ describe("California city licenses and renewals", () => {
     expect(licenses).toHaveLength(1);
     expect(licenses[0]).toMatchObject({
       ruleId: "local.seeded-city",
-      provenance: { checkedOn: "2026-12-10" },
+      provenance: { checkedOn: city === "Los Altos Hills" ? "2026-12-11" : "2026-12-10" },
     });
     expect(licenses[0]?.kind).not.toBe("prompt");
     expect(cityLicenses({ ...p, inUnincorporatedArea: true })).toHaveLength(0);
