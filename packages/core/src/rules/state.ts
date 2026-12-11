@@ -408,9 +408,9 @@ export const stateRules: Rule[] = [
           authority: CA_FTB,
           description:
             "The tiered fee uses total income from or attributable to California, including applicable cost of goods sold, not total worldwide revenue. It applies at $250,000 or more.",
-          ...(income === undefined ? CONDITIONAL : {}),
-          rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=5",
-          anchor: "fiscal_year_start" as const,
+          ...(income === undefined
+            ? { ...CONDITIONAL, frequency: "ongoing" as const }
+            : { rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=5", anchor: "fiscal_year_start" as const }),
           deadline: "Estimated fee due the 15th day of the 6th month of the tax year",
           cost:
             income === undefined

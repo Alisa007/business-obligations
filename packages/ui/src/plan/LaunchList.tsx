@@ -220,12 +220,14 @@ function LaunchListBody({
                   .map((item) => item.title);
                 // Deadline prose does not make a phase-end planning target a legal date.
                 // A one-time filing's due date is the law's, even when it falls after the planned date.
-                const statutoryDate =
-                  step.legalDeadline ??
-                  (step.item.frequency === "once" ||
-                  (phase.id === "operate" && step.target === step.item.nextDue)
-                    ? step.item.nextDue
-                    : undefined);
+                const statutoryDate = step.estimatedDeadline
+                  ? undefined
+                  : (step.legalDeadline ??
+                    (step.item.frequency === "once" ||
+                    (phase.id === "operate" && step.target === step.item.nextDue)
+                      ? step.item.nextDue
+                      : undefined));
+                const planningDate = step.estimatedDeadline ?? step.target;
                 const provenance = step.item.provenance as ComplianceItem["provenance"] | undefined;
                 const settled = provenance?.confidence === "checked" && !provenance.stale;
                 return (
@@ -243,8 +245,8 @@ function LaunchListBody({
                         <Chip outline tone="bad">
                           {m.dueOn(date(statutoryDate), relativeDays(statutoryDate, plan.startDate))}
                         </Chip>
-                      ) : step.target ? (
-                        <Chip>{m.by(date(step.target))}</Chip>
+                      ) : planningDate ? (
+                        <Chip>{m.by(date(planningDate))}</Chip>
                       ) : null}
                       <Fee item={step.item} />
                       {/* A warning about the data is never tucked away; "checked" is, with the rest. */}
