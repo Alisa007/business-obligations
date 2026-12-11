@@ -746,6 +746,26 @@
           "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "burbank-ca.lodging-tax-guide",
+        "title": "File Burbank’s monthly hotel lodging tax return",
+        "description": "File and remit lodging tax for each month by the last day of the next month. If a hotel closes immediately or otherwise ceases business, the final return and payment are due when operations stop.",
+        "category": "filing",
+        "authority": "City of Burbank",
+        "url": ["https://ecode360.com/50602944"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
       }
     ],
     "checkedOn": "2026-10-13"
@@ -2415,6 +2435,40 @@
         "checkedOn": "2026-12-04",
         "obligationType": "fire_permit",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "glendale-ca.lodging-tax-guide",
+        "title": "File Glendale’s hotel or home-sharing lodging tax by the 25th",
+        "description": "Report the previous month’s rents and remit collected lodging tax by the 25th. The ordinance covers hotels and regulated home-sharing. Use a different due date only if the city grants an extension.",
+        "category": "filing",
+        "authority": "City of Glendale",
+        "url": [
+          "https://www.glendaleca.gov/government/departments/finance/revenue/transient-occupancy-tax",
+          "https://ecode360.com/43341842"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "home-sharing",
+          "home_sharing"
+        ],
+        "naics": ["721110", "721191"],
+        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=25"
       }
     ],
     "sourceUrl": [
@@ -2674,6 +2728,42 @@
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "inglewood-ca.lodging-tax-guide",
+        "title": "Check Inglewood’s separate hotel and short-term rental reporting",
+        "description": "The city’s code generally puts hotel returns on a quarterly cycle unless a shorter period is assigned. Use the city’s monthly short-term rental schedule for permitted hosts and check the listed due and delinquency dates, including the receipt or postmark instructions.",
+        "category": "filing",
+        "authority": "City of Inglewood",
+        "url": [
+          "https://www.cityofinglewood.org/1686/STR-Transient-Occupancy-Tax",
+          "https://ecode360.com/43781473"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "home-sharing",
+          "home_sharing"
+        ],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       }
     ],
@@ -4483,6 +4573,39 @@
         "obligationType": "building_permit",
         "verificationLevel": "page_only",
         "activities": ["construction", "remodeling"]
+      },
+      {
+        "id": "rancho-cucamonga-ca.lodging-tax-guide",
+        "title": "Check Rancho Cucamonga’s assigned lodging tax period",
+        "description": "The current municipal code describes a monthly return due by the end of the following month unless the tax administrator sets a shorter period. The city’s Business Licensing page still describes quarterly reporting. Check your assigned filing period with the city before relying on a quarterly date.",
+        "category": "filing",
+        "authority": "City of Rancho Cucamonga",
+        "url": ["https://ecode360.com/43284052", "https://www.cityofrc.us/businesslicensing"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "home-sharing",
+          "home_sharing"
+        ],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "sourceUrl": ["https://businesslicense.cityofrc.us/Apply/GettingStarted/BusinessLicense"],
@@ -6622,6 +6745,38 @@
           }
         ],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "simi-valley-ca.lodging-tax-guide",
+        "title": "Check Simi Valley’s separate quarterly short-term rental permit report",
+        "description": "Short-term rental permit holders report the previous quarter’s nights rented, nightly rates and lodging tax due by the 15th of the following month, including stays booked through a platform. This permit report is separate from filing and paying lodging tax through the city’s tax portal.",
+        "category": "filing",
+        "authority": "City of Simi Valley",
+        "url": [
+          "https://www.simivalley.org/government/city-council/municipal-code",
+          "https://simivalley.granicus.com/MetaViewer.php?clip_id=2994&meta_id=241420&view_id=5#page=15",
+          "https://simivalley.hdlgov.com/Home/Home/TOT"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "home-sharing",
+          "home_sharing"
+        ],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "sourceUrl": [
@@ -7131,6 +7286,42 @@
         "obligationType": "grading_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "grading"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "torrance-ca.lodging-tax-guide",
+        "title": "Check Torrance’s lodging tax and Airbnb offset",
+        "description": "Torrance requires a quarterly lodging tax return. Short-term rental owners report gross rent from every source, then subtract tax Airbnb already collected and pay any remaining balance. Hotels use the separate quarterly form and follow any shorter period assigned by Finance.",
+        "category": "filing",
+        "authority": "City of Torrance",
+        "url": [
+          "https://www.torranceca.gov/Government/Departments-Offices/Departments-Offices/Finance/Fees-and-Taxes",
+          "https://ecode360.com/51569833"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "home-sharing",
+          "home_sharing"
+        ],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       }
     ],
@@ -14651,6 +14842,28 @@
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "pico-rivera-ca.lodging-tax-guide",
+        "title": "Check Pico Rivera’s hotel lodging tax and closing return",
+        "description": "File and pay by the last day of the month after each calendar quarter unless the city assigns a shorter reporting period. If you close immediately and permanently, do not wait for quarter-end: the final return and payment are due as soon as operations stop.",
+        "category": "filing",
+        "authority": "City of Pico Rivera",
+        "url": ["https://ecode360.com/44040220"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -16106,6 +16319,28 @@
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "huntington-park-ca.lodging-tax-guide",
+        "title": "Check Huntington Park’s last working day for lodging tax",
+        "description": "File the monthly hotel return and remit tax by the last working day of the following month. The return includes rents charged or chargeable, even if not yet received, and rents for exempt occupancies.",
+        "category": "filing",
+        "authority": "City of Huntington Park",
+        "url": ["https://ecode360.com/44528627"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       }
     ],
@@ -18456,6 +18691,31 @@
         "obligationType": "trade_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "culver-city-ca.lodging-tax-guide",
+        "title": "Check Culver City’s hotel lodging tax filing period",
+        "description": "Use the city’s Self-Service site to file and pay. The usual deadline is the last day of the month after each calendar quarter; follow an assigned shorter reporting period if the city sets one.",
+        "category": "filing",
+        "authority": "City of Culver City",
+        "url": [
+          "https://www.culvercity.gov/Services/Business-Resources/Taxes-Fees",
+          "https://codelibrary.amlegal.com/codes/culvercity/latest/culvercity_ca/0-0-0-8168"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       }
     ],
@@ -27961,6 +28221,31 @@
         "obligationType": "encroachment_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "right_of_way_work"],
+        "verificationLevel": "page_only"
+      },
+      {
+        "id": "el-segundo-ca.lodging-tax-guide",
+        "title": "Check El Segundo’s assigned lodging tax cycle before filing",
+        "description": "Use the city’s HdL filing portal. The municipal code sets a quarterly return due by the end of the following month unless a shorter reporting period is assigned. Check the period shown on your account and file and pay immediately when operations cease.",
+        "category": "filing",
+        "authority": "City of El Segundo",
+        "url": [
+          "https://www.elsegundo.gov/government/departments/finance/business-services/transient-occupancy-tax-tot",
+          "https://codelibrary.amlegal.com/codes/elsegundoca/latest/elsegundo_ca/0-0-0-1184"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "lodging_tax",
+        "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
+        "naics": ["721110", "721191"],
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       }
     ],
