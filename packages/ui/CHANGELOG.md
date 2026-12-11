@@ -4,6 +4,12 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-11
+
+### Fixed
+
+- **ui:** list each source once so React keys stay unique
+
 ## [0.11.0] - 2026-12-11
 
 ### Fixed
