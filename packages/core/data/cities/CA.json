@@ -3365,12 +3365,12 @@
         "title": "Renew a Menifee business license",
         "category": "license",
         "authority": "City of Menifee Finance Department",
-        "description": "Menifee requires businesses located in or operating within the city to obtain a business license and provides an annual renewal season. Sun City is an incorporated Menifee neighborhood; confirm the business address is within city limits rather than relying on the postal name.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Menifee requires businesses operating there to obtain a city license. Renew by December 31, not the date when late charges may apply. Sun City is an incorporated Menifee neighborhood; confirm the business address is within city limits rather than relying on the postal name.",
         "url": [
           "https://www.cityofmenifee.us/BusinessLicense",
-          "https://cityofmenifee.us/Archive.aspx?ADID=905#page=45"
+          "https://cityofmenifee.us/Archive.aspx?ADID=905#page=45",
+          "https://www.menifee.ca.gov/123/Business-License-FAQs",
+          "https://codelibrary.amlegal.com/codes/menifee/latest/menifee_ca/0-0-0-26986"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -3381,7 +3381,9 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
       },
       {
         "id": "menifee.building-permit",
@@ -8165,12 +8167,15 @@
     "items": [
       {
         "id": "moreno-valley.business-license",
-        "title": "Obtain and renew the Moreno Valley business license",
+        "title": "Check Moreno Valley’s license term and renewal deadline",
         "category": "license",
         "authority": "City of Moreno Valley Business License Section",
-        "description": "Moreno Valley requires businesses operating in the city to obtain a business license; commercial locations need a certificate of occupancy, home businesses need a home occupation permit, and licenses renew annually by January 31. The listed base license fee is $61 plus applicable processing and gross-receipts tax.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31",
-        "url": ["https://moval.org/cdd/services/svc-biz-license.html"],
+        "description": "Get the business license, plus a certificate of occupancy for commercial premises or a home occupation permit for a home business. The code sets renewal payment by the day after expiration, while the city’s portal lists January 31 as the routine renewal cutoff. New annual licenses issued October 1 or later run through December 31 of the next year. Check the expiration on your certificate. The listed base license fee is $61 plus applicable processing and gross-receipts tax.",
+        "url": [
+          "https://moval.org/cdd/services/svc-biz-license.html",
+          "https://ecode360.com/43224942",
+          "https://morenovalley.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "flat",
@@ -8181,7 +8186,11 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "moreno-valley.building-permit",
@@ -10671,12 +10680,15 @@
     "items": [
       {
         "id": "perris.local-licenses",
-        "title": "Check the Perris business license rules",
+        "title": "Renew the Perris business license before it expires",
         "category": "license",
         "authority": "Perris local licensing authority",
-        "description": "Perris's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.cityofperris.org/business/business-licensing"],
+        "description": "The city issues annual business licenses. Renew before the expiration shown on your license even if the courtesy notice does not arrive. Use the renewal action in the city’s portal, not the option to pay an existing balance.",
+        "url": [
+          "https://www.cityofperris.org/business/business-licensing",
+          "https://www.cityofperris.org/business/business-licensing/-folder-141",
+          "https://perris.hdlgov.com/Home/Home/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -10687,7 +10699,9 @@
           "note": "The city's page says penalties apply but gives no amount: an ordinance adds penalties beginning at 25% for the first month, with later tiers not shown."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -11949,12 +11963,14 @@
     "items": [
       {
         "id": "apple-valley-ca.local-licenses",
-        "title": "Check the Apple Valley business license rules",
+        "title": "Renew Apple Valley’s business license on its anniversary",
         "category": "license",
         "authority": "Apple Valley local licensing authority",
-        "description": "Apple Valley's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://applevalley.org/business/business-license/"],
+        "description": "Obtain the town license before business begins. Renew on the anniversary of its effective date, which the town defines as the date the license was issued, not a townwide year-end date.",
+        "url": [
+          "https://applevalley.org/business/business-license/",
+          "https://applevalley.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -11965,8 +11981,9 @@
           "note": "The city's page says penalties apply but gives no amount: a monthly penalty is assessed on the last day of each month after payment is due."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "apple-valley.encroachment-permit",
@@ -12079,12 +12096,15 @@
     "items": [
       {
         "id": "lake-elsinore.local-licenses",
-        "title": "Check the Lake Elsinore business license rules",
+        "title": "Check Lake Elsinore’s business license renewal and late charges",
         "category": "license",
         "authority": "Lake Elsinore local licensing authority",
-        "description": "Lake Elsinore's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.lake-elsinore.org/388/Business-Licenses"],
+        "description": "Renew using the expiration and payment instructions for your license. The city code’s first late charge applies on the 15th of the month after the due date. Do not use that later penalty date as the renewal deadline.",
+        "url": [
+          "https://www.lake-elsinore.org/388/Business-Licenses",
+          "https://www.lake-elsinore.org/443/Business-License-Renewal",
+          "https://ecode360.com/47823604"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -12095,7 +12115,9 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -12539,12 +12561,14 @@
     "items": [
       {
         "id": "eastvale.local-licenses",
-        "title": "Check the Eastvale business license rules",
+        "title": "Renew Eastvale’s business registration at its month-end expiration",
         "category": "license",
         "authority": "Eastvale local licensing authority",
-        "description": "Eastvale's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.eastvaleca.gov/business/business-registration"],
+        "description": "Obtain the city’s Business Registration for covered operations. The certificate expires at the end of the month one year from issuance. Check the actual certificate date rather than a citywide deadline or the original day of issue.",
+        "url": [
+          "https://www.eastvaleca.gov/business/business-registration",
+          "https://www.eastvaleca.gov/business/business-registration/business-registration-faq-s"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "flat",
@@ -12557,7 +12581,9 @@
           "note": "Late fee after 30 days for a renewal (third-party listing; confirm with the city)."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -15760,12 +15786,14 @@
     "items": [
       {
         "id": "san-jacinto.local-licenses",
-        "title": "Check the San Jacinto business license rules",
+        "title": "Renew San Jacinto’s ordinary annual business license",
         "category": "license",
         "authority": "San Jacinto local licensing authority",
-        "description": "San Jacinto's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.sanjacintoca.gov/city_departments/finance/businesslicense"],
+        "description": "An annual license expires one calendar year after the issuance date. Daily and other special licenses can have different terms; use the date stated on that license instead.",
+        "url": [
+          "https://www.sanjacintoca.gov/city_departments/finance/businesslicense",
+          "https://ecode360.com/47017649"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -15776,8 +15804,9 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY",
+        "anchor": "license_issued"
       },
       {
         "id": "san-jacinto.building-permit",
@@ -26817,12 +26846,15 @@
     "items": [
       {
         "id": "calimesa.business-license",
-        "title": "Obtain a Calimesa business license or tax certificate",
+        "title": "Use Calimesa’s OpenGov renewal process",
         "category": "license",
         "authority": "City of Calimesa",
-        "description": "Calimesa's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.calimesa.gov/168/Business-Licenses"],
+        "description": "Renew the city license at expiration. During the city’s OpenGov transition, the Finance page directs existing holders to begin the application and answer yes to the renewal question, then pay the regular renewal fee once approved.",
+        "url": [
+          "https://www.calimesa.gov/168/Business-Licenses",
+          "https://calimesa.gov/168/Business-Licenses",
+          "https://ecode360.com/50354316"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -26831,7 +26863,10 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "calimesa.building-permit",
@@ -26985,12 +27020,14 @@
     "items": [
       {
         "id": "canyon-lake.business-license",
-        "title": "Obtain a Canyon Lake business license or tax certificate",
+        "title": "Renew Canyon Lake’s business license by December 31",
         "category": "license",
         "authority": "City of Canyon Lake",
-        "description": "Canyon Lake's own website has a page for its business license or business tax. Confirm whether your activity needs one, and the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.canyonlakeca.gov/businesslicense"],
+        "description": "The ordinary annual renewal is due December 31. July 1 of the following year is the cutoff after which a new application and payment are required, not an extension allowing you to operate on an expired license.",
+        "url": [
+          "https://www.canyonlakeca.gov/businesslicense",
+          "https://codelibrary.amlegal.com/codes/canyonlakeca/latest/canyonlake_ca/0-0-0-17231"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -26998,7 +27035,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
       },
       {
         "id": "canyon-lake.building-permit",
@@ -31903,12 +31942,14 @@
     "items": [
       {
         "id": "norco.business-license",
-        "title": "Obtain a Norco business license or tax certificate",
+        "title": "Pay Norco’s regular annual business license tax by July 31",
         "category": "license",
         "authority": "City of Norco Finance Department - Business License",
-        "description": "Norco's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.norco.ca.us/departments/finance/business-license"],
+        "description": "Norco’s ordinary license year runs July 1 through June 30, but the code makes the annual renewal payment due July 31. These are separate dates; file before the payment deadline and verify any special license schedule.",
+        "url": [
+          "https://www.norco.ca.us/departments/finance/business-license",
+          "https://ecode360.com/48446282"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -31917,7 +31958,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=31"
       }
     ],
     "sourceUrl": ["https://calgold.ca.gov/Home/Index"],
