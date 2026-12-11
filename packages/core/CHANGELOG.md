@@ -5,10 +5,17 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.19.2] - 2026-12-11
+
 ### Fixed
 
 - **data:** California: the initial Statement of Information has its fee ($20 for an LLC, $25 for a corporation), and the LLC fee check (Form 3536) repeats every year.
 - **data:** Visalia, Berkeley, Alameda and Palo Alto list the first license application separately from its renewal; Alameda adds zoning clearance, and Palo Alto's quarterly tax states when it is due.
+
+### Fixed
+
+- **data:** correct California initial filings and deadlines
+- **data:** correct verified compliance obligations in batches of ten
 
 ## [0.19.1] - 2026-12-10
 
