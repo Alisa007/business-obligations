@@ -7850,6 +7850,28 @@
     "county": "San Luis Obispo",
     "items": [
       {
+        "id": "san-luis-obispo-ca.county-business-license",
+        "title": "Check and renew a San Luis Obispo County business license",
+        "category": "license",
+        "authority": "San Luis Obispo County Tax Collector",
+        "description": "For covered business activity in unincorporated San Luis Obispo County, check whether you need a county business license. General applicants also need the county’s zoning clearance; nonowners should have the property owner’s written authorization for the proposed use. Renew annually using the county account. Vacation rentals and cannabis have separate licensing processes.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.slocounty.ca.gov/departments/auditor-controller-treasurer-tax-collector-public/tax-collector/services/county-business-licenses"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-11",
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true,
+        "kind": "prompt"
+      },
+      {
         "id": "san-luis-obispo-ca.business-personal-property",
         "title": "Check whether to file the San Luis Obispo County business personal property return",
         "category": "filing",
@@ -8330,6 +8352,41 @@
     "county": "Santa Barbara",
     "items": [
       {
+        "id": "santa-barbara-ca.county-tot-report",
+        "title": "Check and file Santa Barbara County’s lodging tax return",
+        "category": "filing",
+        "authority": "Santa Barbara County Tax Collector",
+        "description": "For covered stays of 30 consecutive days or less in unincorporated Santa Barbara County, collect and remit county lodging tax. The Tax Collector instructs operators to file monthly and postmark the return by the last day of the following month. County Code section 32-15 permits the collector to assign shorter reporting periods than the quarterly default in the code. Verify your assigned schedule with the county; do not use the City of Santa Barbara’s calendar.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.countyofsb.org/tt-transient-occupancy-taxes?contentId=c39bc028-8b54-48c1-b772-e9ab478bf5dd",
+          "https://www.countyofsb.org/tt-chapter-32-taxation-article-ii-transients"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-11",
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "naics": ["721110", "721191"],
+        "activities": [
+          "hotel",
+          "motel",
+          "bed-and-breakfast",
+          "bed_and_breakfast",
+          "lodging",
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "homestay"
+        ]
+      },
+      {
         "id": "santa-barbara-ca.business-personal-property",
         "title": "Check whether to file the Santa Barbara County business personal property return",
         "category": "filing",
@@ -8587,7 +8644,7 @@
       }
     ],
     "checkedOn": "2026-10-16",
-    "note": "Santa Barbara County's unincorporated transient occupancy tax rules were not found (the search returned only the City of Santa Barbara's).",
+    "note": "Use Santa Barbara County’s separate lodging tax instructions for covered unincorporated addresses.",
     "status": "rules"
   },
   {

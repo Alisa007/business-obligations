@@ -4419,11 +4419,12 @@
         "title": "Renew Oxnard business tax certificate",
         "category": "license",
         "authority": "City of Oxnard Billing and Licensing",
-        "description": "The tax is due in advance on the first day of the anniversary month and the certificate expires the last day of the month before it; penalties of 10% or $10 per month (maximum 50%) apply to late payment.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "deadline": "Before the first day of the anniversary month",
-        "url": ["https://oxnard.gov/finance/business-licensing"],
+        "description": "Obtain a city business tax certificate before operating in Oxnard, including for covered work by an out-of-city business. The ordinary annual tax is due on the first day of the account’s anniversary month; the existing certificate expires on the last day of the previous month. File the required sworn statement on renewal. Use the actual account month, not the day the certificate was issued.",
+        "url": [
+          "https://www.oxnard.gov/finance/business-licensing",
+          "https://codelibrary.amlegal.com/codes/oxnard/latest/oxnard_ca/0-0-0-70557",
+          "https://codelibrary.amlegal.com/codes/oxnard/latest/oxnard_ca/0-0-0-70513"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -4436,7 +4437,9 @@
           "min": 10,
           "note": "10% or $10 per month, whichever is greater, up to 50%."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "frequency": "ongoing",
+        "checkedOn": "2026-12-11"
       },
       {
         "id": "oxnard-ca.lodging-tax-guide",
@@ -7218,20 +7221,23 @@
         "title": "Renew Thousand Oaks business tax certificate",
         "category": "license",
         "authority": "City of Thousand Oaks Finance Department",
-        "description": "Certificates expire December 31 and renew from January 1; the city says to renew by the last day of February and treats a certificate as delinquent after March 1.",
-        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1",
-        "url": ["https://toaks.gov/businesslicenses"],
+        "description": "Obtain a city business tax certificate before operating or maintaining a business address in Thousand Oaks. The prior annual certificate expires December 31. The standard annual tax is due January 1 under the municipal code; the city’s March 1 guidance concerns delinquency, not the original tax due date. Other payment periods have separate rules.",
+        "url": [
+          "https://toaks.gov/departments/finance/index.php?section=businesslicenses",
+          "https://codelibrary.amlegal.com/codes/thousandoaks/latest/thousandoaks_ca/0-0-0-1884"
+        ],
         "appliesTo": ["all"],
-        "checkedOn": "2026-10-19",
+        "checkedOn": "2026-12-11",
         "feeDetail": {
           "basis": "varies",
-          "note": "An application form lists $60 or $13 depending on gross receipts and the quarter the business started (undated)."
+          "note": "Categories and proration differ; use the current city schedule and the issued certificate."
         },
         "penalty": {
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       }
     ],
     "sourceUrl": ["https://toaks.gov/businesslicenses"],
@@ -16685,9 +16691,12 @@
         "title": "Obtain a Huntington Park business license or tax certificate",
         "category": "license",
         "authority": "Huntington Park local licensing authority",
-        "description": "Huntington Park's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.hpca.gov/112/Business-License"],
+        "description": "Obtain a business license for covered activity in Huntington Park even if based elsewhere. For a location in the city, get Planning approval. The ordinary term starts on the first day of the issuance month and ends on the last day of the twelfth month. The code requires filing the renewal application within 30 days after expiry; this does not extend the certificate or replace separate tax deadlines.",
+        "url": [
+          "https://www.hpca.gov/112/Business-License",
+          "https://hppolice.org/divisions/support-services/business-license/",
+          "https://ecode360.com/44527318"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -16698,7 +16707,8 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing"
       },
       {
         "id": "huntington-park.building-permit",
@@ -20185,9 +20195,7 @@
         "title": "Obtain and renew an Agoura Hills business license",
         "category": "license",
         "authority": "City of Agoura Hills",
-        "description": "Individuals and businesses performing work within Agoura Hills city limits must obtain the city business license; licenses renew annually and expire one year from issuance.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Obtain a city business license for covered work in Agoura Hills. Renew before the expiration date shown on the certificate, normally one year after issuance. Home businesses must meet city home occupation zoning rules; get written approval from the property owner if operating from a rental unit.",
         "url": [
           "https://bl.cityah.org/Apply/GettingStarted/BusinessLicense",
           "https://cms2.revize.com/revize/agourahillsca/Documents/Government/Departments/Finance/Business%20License/BL_Guide%208.27.25.pdf?t=202509021915100"
@@ -20201,7 +20209,9 @@
           "basis": "not_stated",
           "note": "The cited city sources do not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "frequency": "ongoing",
+        "checkedOn": "2026-12-11"
       }
     ],
     "checkedOn": "2026-10-21"
@@ -20675,20 +20685,25 @@
         "title": "Obtain and renew a Burlingame business license",
         "category": "license",
         "authority": "City of Burlingame",
-        "description": "Any person conducting business within Burlingame city limits must obtain and maintain the city business license tax registration and renew it annually.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://burlingame.org/282/Business-License"],
+        "description": "Obtain a business license for covered activity in Burlingame. The ordinary annual license expires June 30 and the renewal tax is due July 1. Payment not received before August 1 triggers a late penalty under the code. Use the city renewal portal rather than calculating from your original issue date.",
+        "url": [
+          "https://www.burlingame.org/282/Business-License",
+          "https://burlingame.hdlgov.com/Apply/GettingStarted/BusinessLicense",
+          "https://ecode360.com/44508223"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
           "note": "The city lists annual rates from $200 to $750, with special gross-receipts taxes for some businesses."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city page does not state one universal late penalty."
+          "basis": "percent",
+          "rate": 25,
+          "note": "A 25% addition applies if the tax is not received before August 1; the code caps additions at 100%."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
+        "checkedOn": "2026-12-11"
       },
       {
         "id": "burlingame.encroachment-permit",
@@ -26175,12 +26190,11 @@
     "items": [
       {
         "id": "avalon.business-license",
-        "title": "Obtain a Avalon business license",
+        "title": "Obtain and renew an Avalon business license",
         "category": "license",
         "authority": "City of Avalon",
-        "description": "Obtain and keep the city business license or tax certificate in good standing before operating a business covered by Chapter 1. Separate locations may need separate licenses; check the fee and applicable exemptions with the city.",
-        "frequency": "ongoing",
-        "url": ["https://ecode360.com/35896809"],
+        "description": "Obtain a city license or tax certificate before covered operations in Avalon; separate locations may require separate licenses. Standard annual licenses start January 1 and the tax is payable in advance. Some categories have a different period, including the quarterly schedule for businesses below the code’s small-business revenue threshold. A tax exemption does not automatically waive a separately required permit.",
+        "url": ["https://ecode360.com/35896809", "https://ecode360.com/35896883"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -26188,8 +26202,9 @@
         "penalty": {
           "basis": "not_stated"
         },
-        "checkedOn": "2026-12-10",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-11",
+        "obligationType": "business_license",
+        "frequency": "ongoing"
       }
     ],
     "sourceUrl": ["https://ecode360.com/35896809", "https://calgold.ca.gov/Home/Index"],
@@ -29748,9 +29763,11 @@
         "title": "Obtain a Half Moon Bay business license or tax certificate",
         "category": "license",
         "authority": "City of Half Moon Bay Finance - Business License",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Half Moon Bay for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://halfmoonbay.hdlgov.com/Apply/GettingStarted/BusinessLicense"],
+        "description": "Apply for a city business license before operating in Half Moon Bay, including covered work by businesses based elsewhere. Most licenses run October 1 through September 30. The city’s licensing portal says renewal payments become delinquent if not postmarked by October 31. Check the period on your certificate rather than using the delinquency date as its expiration date.",
+        "url": [
+          "https://halfmoonbay.gov/318/Business-Services",
+          "https://halfmoonbay.hdlgov.com/Home/Home/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -29759,7 +29776,8 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "verificationLevel": "listing"
+        "frequency": "ongoing",
+        "checkedOn": "2026-12-11"
       },
       {
         "id": "half-moon-bay.building-permit",
@@ -31540,9 +31558,11 @@
         "title": "Obtain a Mammoth Lakes Business Tax Certificate",
         "category": "license",
         "authority": "Town of Mammoth Lakes",
-        "description": "Obtain a town Business Tax Certificate if operating in Mammoth Lakes, including home-based businesses, self-employed people and independent contractors. Lodging operators should separately review the town's occupancy tax and tourism district requirements.",
-        "frequency": "ongoing",
-        "url": ["https://www.townofmammothlakes.ca.gov/182/Business-Tax-and-Registration"],
+        "description": "Obtain a town Business Tax Certificate if operating in Mammoth Lakes, including home-based businesses and independent contractors. The annual business tax is due January 2; remit by January 31 to avoid late penalties and interest. A courtesy notice does not change those dates. Lodging operators must separately check occupancy tax and tourism district requirements.",
+        "url": [
+          "https://www.townofmammothlakes.ca.gov/182/Business-Tax-and-Registration",
+          "https://ci.mammoth-lakes.ca.us/DocumentCenter/View/5509/Business-Tax-FAQ#page=1"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -31550,8 +31570,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-10",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-11",
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=2"
       }
     ],
     "sourceUrl": [

@@ -35,7 +35,7 @@ describe("Source-confirmed California municipal license routes", () => {
     expect(licenses[0]).toMatchObject({
       ruleId: "local.seeded-city",
       provenance: {
-        checkedOn: ["Fowler", "Live Oak", "Mendota", "San Pablo"].includes(city)
+        checkedOn: ["Fowler", "Live Oak", "Mammoth Lakes", "Mendota", "San Pablo"].includes(city)
           ? "2026-12-11"
           : "2026-12-10",
       },
