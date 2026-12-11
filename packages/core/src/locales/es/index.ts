@@ -60,6 +60,7 @@ import laAudit21 from "./strings/la-audit-21.json";
 import californiaEmployerAudit from "./strings/california-employer-audit.json";
 import californiaWorkplaceAndLocalAudit from "./strings/california-workplace-and-local-audit.json";
 import notes from "./strings/notes.json";
+import penaltyNotes from "./strings/penalty-notes.json";
 import californiaRegionalRetail from "./strings/california-regional-retail-audit.json";
 import places from "./strings/places.json";
 import californiaLodgingEmployment from "./strings/california-lodging-and-employment-audit.json";
@@ -144,6 +145,7 @@ export const es: Catalog = {
     sole_prop: "empresa individual",
     ...californiaWorkplaceAndLocalAudit,
     ...notes,
+    ...penaltyNotes,
     ...californiaRegionalRetail,
     ...deadlines,
     ...californiaPermitAudit,

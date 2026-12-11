@@ -5,6 +5,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Fixed
+
+- **i18n:** Spanish for the state and federal late penalties, and for the Statement of Information and Visalia renewal penalty notes, which showed in English.
+
 ### Changed
 
 - **license:** MIT again (was CC BY-NC 4.0). Releases already published keep their license.
