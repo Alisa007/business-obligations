@@ -21,6 +21,7 @@ export type { PlanSummaryProps } from "./plan/PlanSummary";
 export { ObligationsSummary } from "./plan/ObligationsSummary";
 export type { ObligationsSummaryProps } from "./plan/ObligationsSummary";
 export { ObligationsList } from "./plan/ObligationsList";
+export type { LevelLink } from "./plan/CompactGroup";
 export type { ConditionalItem, ObligationsListProps } from "./plan/ObligationsList";
 export { NO_OBLIGATION_FILTERS, filterObligations } from "./plan/filters";
 export type { ObligationFilters } from "./plan/filters";

@@ -4,6 +4,7 @@ import { WithLocale, useI18n } from "../i18n/context";
 import type { Messages } from "../i18n/messages";
 import { Select } from "../shared/Select";
 import { Chip } from "../shared/primitives";
+import { CompactGroup, type LevelLink } from "./CompactGroup";
 import { ConditionChip } from "./ConditionChip";
 import { ObligationCard } from "./ObligationCard";
 import {
@@ -35,6 +36,13 @@ export interface ObligationsListProps {
    * `ProfileForm` is opened at the input that answers it (see `focusProfileField`).
    */
   onEditField?: (field: string) => void;
+  /**
+   * Levels to show in short, as rows of one box instead of a card each. For a city's page that is usually
+   * `["county", "state", "federal"]`. By default every item has a full card.
+   */
+  compactLevels?: readonly ComplianceItem["jurisdiction"][];
+  /** Under a compact level, a link to the page that has that level in full. */
+  levelLinks?: Partial<Record<ComplianceItem["jurisdiction"], LevelLink>>;
   /** See `LaunchListProps.locale`. */
   locale?: string;
   /** See `LaunchListProps.messages`. */
@@ -56,6 +64,8 @@ function ObligationsListBody({
   filters,
   onFilters,
   onEditField,
+  compactLevels,
+  levelLinks,
 }: ObligationsListProps) {
   const { m, tag } = useI18n();
   const categoryLabel = (category: ComplianceItem["category"]) => m.categories[category] ?? category;
@@ -187,25 +197,40 @@ function ObligationsListBody({
                   </Chip>
                 )}
               </XStack>
-              <YStack gap="3">
-                {group.map((item) => (
-                  <ObligationCard key={item.id} item={item} asOf={asOf} titleOf={(id) => titleById.get(id)} />
-                ))}
-                {maybe.map(({ item, when }) => (
-                  <YStack key={item.id} opacity={0.8}>
+              {compactLevels?.includes(jurisdiction) ? (
+                <CompactGroup
+                  items={group}
+                  maybe={maybe}
+                  asOf={asOf}
+                  link={levelLinks?.[jurisdiction]}
+                  onEditField={onEditField}
+                />
+              ) : (
+                <YStack gap="3">
+                  {group.map((item) => (
                     <ObligationCard
+                      key={item.id}
                       item={item}
                       asOf={asOf}
                       titleOf={(id) => titleById.get(id)}
-                      note={
-                        <XStack gap="1.5" flexWrap="wrap">
-                          <ConditionChip when={when} onEditField={onEditField} />
-                        </XStack>
-                      }
                     />
-                  </YStack>
-                ))}
-              </YStack>
+                  ))}
+                  {maybe.map(({ item, when }) => (
+                    <YStack key={item.id} opacity={0.8}>
+                      <ObligationCard
+                        item={item}
+                        asOf={asOf}
+                        titleOf={(id) => titleById.get(id)}
+                        note={
+                          <XStack gap="1.5" flexWrap="wrap">
+                            <ConditionChip when={when} onEditField={onEditField} />
+                          </XStack>
+                        }
+                      />
+                    </YStack>
+                  ))}
+                </YStack>
+              )}
             </YStack>
           );
         })
