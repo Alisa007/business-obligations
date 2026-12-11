@@ -4997,6 +4997,36 @@
         "naics": ["721110", "721191"],
         "activities": ["hotel", "motel", "bed-and-breakfast", "bed_and_breakfast"],
         "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
+      },
+      {
+        "id": "sacramento-ca.str-occupancy-register",
+        "category": "recordkeeping",
+        "authority": "City of Sacramento Revenue Division",
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "activities": [
+          "short-term-rental",
+          "short_term_rental",
+          "vacation-rental",
+          "vacation_rental",
+          "home-sharing",
+          "home_sharing"
+        ],
+        "title": "Keep Sacramento’s short-term rental occupancy register",
+        "description": "City permit holders record paid rental dates, guest counts and nightly rent, keep a printed register for at least three years and make it available to the city on request. If the rental is not your primary residence, submit an updated register in January, April, July and October using the city’s separate registry form or permit instructions.",
+        "url": [
+          "https://www.cityofsacramento.gov/finance/revenue/short-term-vacation-rentals",
+          "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-14050"
+        ],
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "sourceUrl": ["https://www.cityofsacramento.gov/finance/revenue/business-operations-tax"],
@@ -8364,13 +8394,14 @@
     "items": [
       {
         "id": "west-covina.business-license",
-        "title": "Obtain and renew the West Covina business license",
+        "title": "Check West Covina’s calendar-year business license renewal",
         "category": "license",
         "authority": "City of West Covina Business License Division",
-        "description": "West Covina requires all businesses within city limits to obtain a business license and pay business license tax before commencing operations; the city provides separate application, renewal and fee-schedule processes.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://westcovina.hdlgov.com/Home/Home/"],
+        "description": "Get a city business license and pay the applicable tax before operating. Most licenses run on a calendar year and expire December 31, not on the anniversary of issuance. Use your renewal notice to confirm the date and any exception for your license type.",
+        "url": [
+          "https://westcovina.hdlgov.com/Apply/GettingStarted/BusinessLicense",
+          "https://library.municode.com/ca/west_covina/codes/code_of_ordinances?nodeId=MUCO_CH14LIBURE_ARTIIBULI_DIV1GE"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -8380,7 +8411,11 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "west-covina.building-permit",
@@ -8845,14 +8880,11 @@
     "items": [
       {
         "id": "chino.business-license",
-        "title": "Obtain the Chino business license",
+        "title": "Obtain and renew a Chino business license",
         "category": "license",
         "authority": "City of Chino Business License Division",
-        "description": "Anyone conducting business in Chino, including a business located outside the city but operating within it, must obtain a city business license before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.cityofchino.org/DocumentCenter/View/2709/Business-License-Application-PDF?bidId="
-        ],
+        "description": "Obtain a city license before doing business in Chino, even if you are based elsewhere. The license is valid for one year. Renew by the expiration date on your certificate; the city’s notice is a courtesy sent about 30 days before expiry.",
+        "url": ["https://cityofchino.org/458/Business-License"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -8862,7 +8894,11 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -11455,12 +11491,11 @@
     "items": [
       {
         "id": "chino-hills.local-licenses",
-        "title": "Check the Chino Hills business license rules",
+        "title": "Check Chino Hills’ one-year business license renewal",
         "category": "license",
         "authority": "Chino Hills local licensing authority",
-        "description": "Chino Hills's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.chinohills.org/36/Business-Licenses"],
+        "description": "For businesses requiring a city license, renew before the expiration shown on your one-year certificate. The city normally sends a notice roughly 30 days beforehand, but not receiving it does not remove your duty to renew. An on-time renewal also keeps an existing home occupation permit valid if the business has not moved.",
+        "url": ["https://www.chinohills.org/36/Business-Licenses", "https://www.chinohills.org/m/faq"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "flat",
@@ -11472,7 +11507,9 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -15244,12 +15281,11 @@
     "items": [
       {
         "id": "highland.local-licenses",
-        "title": "Check the Highland business license rules",
+        "title": "Renew Highland’s existing business license on January 1",
         "category": "license",
         "authority": "Highland local licensing authority",
-        "description": "Highland's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.highlandca.gov/185/Business-Licenses"],
+        "description": "Get the city license before opening. For existing businesses, the annual renewal fee is due January 1 under the city’s single renewal schedule. Check the city’s license guidance for first-time and activity-specific fees.",
+        "url": ["https://ecode360.com/48775158", "https://www.highlandca.gov/185/Business-Licenses"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -15260,8 +15296,8 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "highland.building-permit",
@@ -15865,11 +15901,10 @@
     "items": [
       {
         "id": "colton.local-licenses",
-        "title": "Check the Colton business license rules",
+        "title": "Check Colton’s two business license renewal cycles",
         "category": "license",
         "authority": "Colton local licensing authority",
-        "description": "Colton's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
+        "description": "Obtain the city license before operating. Check whether yours expires June 30 or December 31. The city lists September 1 and March 1, respectively, as the penalty-free renewal cutoffs; they do not change the expiration date. Renew even if the courtesy notice does not arrive.",
         "url": ["https://www.coltonca.gov/308/Business-License"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -15882,7 +15917,9 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       }
     ],
@@ -16680,12 +16717,15 @@
     "items": [
       {
         "id": "glendora.local-licenses",
-        "title": "Check the Glendora business license rules",
+        "title": "Check Glendora’s anniversary-month business tax renewal",
         "category": "license",
         "authority": "Glendora local licensing authority",
-        "description": "Glendora's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.cityofglendora.gov/Services/Business-License"],
+        "description": "Obtain the license and pay the tax before starting city operations, including if based outside Glendora. The city’s filing portal directs annual license holders to renew by the end of the anniversary month. The code’s 30-day delinquency rule after expiration is not a new expiration date.",
+        "url": [
+          "https://www.cityofglendora.gov/Services/Business-License",
+          "https://glendora.hdlgov.com/Home/Home/",
+          "https://ecode360.com/43759673"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -16696,7 +16736,9 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -16865,11 +16907,14 @@
     "items": [
       {
         "id": "covina.local-licenses",
-        "title": "Obtain a Covina business license or tax certificate",
+        "title": "Obtain and renew Covina’s annual business license",
         "category": "license",
         "authority": "Covina local licensing authority",
-        "description": "Covina's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "url": ["https://covinaca.gov/city-departments/administrative-services/finance/"],
+        "description": "Obtain the city license before operating. The ordinary annual license expires December 31, and the next year’s tax is payable January 1 unless a separate schedule applies. Use the city’s renewal process; do not treat the expiration date as the statutory payment date.",
+        "url": [
+          "https://ecode360.com/46911196",
+          "https://covinaca.gov/city-departments/administrative-services/finance/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -16879,9 +16924,9 @@
           "basis": "not_stated",
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "covina.building-permit",
@@ -17303,12 +17348,14 @@
     "items": [
       {
         "id": "azusa.local-licenses",
-        "title": "Obtain a Azusa business license or tax certificate",
+        "title": "Obtain and renew an Azusa business license",
         "category": "license",
         "authority": "Azusa local licensing authority",
-        "description": "Azusa's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.azusaca.gov/247/Business-Licensing"],
+        "description": "Get the city license before conducting business in Azusa. The city’s licensing portal says annual licenses expire in their anniversary month. Verify the exact date on the certificate or renewal notice instead of assuming a calendar-year deadline.",
+        "url": [
+          "https://www.azusaca.gov/247/Business-Licensing",
+          "https://blweb.azusaca.gov/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -17319,7 +17366,10 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "azusa.building-permit",
@@ -19110,14 +19160,13 @@
     "items": [
       {
         "id": "duarte.business-license",
-        "title": "Obtain and renew a Duarte business license",
+        "title": "Check Duarte’s month-end business license expiration",
         "category": "license",
         "authority": "City of Duarte Administrative Services",
-        "description": "Every person or company conducting business in Duarte must obtain and annually renew a city business license before operating.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Obtain the license before doing business in Duarte. The city’s portal says an ordinary annual license expires on the last day of the eleventh month after issuance, not on the exact one-year anniversary. Check your certificate for the actual expiration or a special license term.",
         "url": [
-          "https://www.cityofduarte.ca.gov/government/departments/administrative-services/business-license"
+          "https://www.cityofduarte.ca.gov/government/departments/administrative-services/business-license",
+          "https://duarte.hdlgov.com/Apply/GettingStarted/BusinessLicense"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -19128,7 +19177,11 @@
           "basis": "not_stated",
           "note": "The city page does not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "duarte.building-permit",
