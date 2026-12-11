@@ -383,6 +383,23 @@ describe("business-obligations-ui in Spanish", () => {
     expect(html).not.toContain("Statutory deadline:");
   });
 
+  it("shows a one-time filing's legal due date even when it falls after the planned date", () => {
+    const ca = planLaunch(
+      { entityType: "llc", state: "CA", city: "Bakersfield", county: "Kern" },
+      { startDate: "2026-12-11" },
+    );
+    const phase = ca.phases.find((p) => p.id === "register")!;
+    const statement = phase.steps.find((s) => s.item.ruleId === "state.ca-initial-statement")!;
+    const html = render(
+      <LaunchList
+        plan={{ ...ca, steps: [statement], phases: [{ ...phase, steps: [statement] }] }}
+        locale="en"
+      />,
+    );
+    expect(html).toContain("Statutory deadline:");
+    expect(html).toContain("Mar 18, 2027");
+  });
+
   it("labels each date as a suggested planning date or a statutory deadline, with what triggers the deadline", () => {
     const html = render(<LaunchList plan={plan} locale="en" />);
     expect(html).toContain("Suggested planning date:");

@@ -316,9 +316,34 @@
     "counties": ["Alameda"],
     "items": [
       {
+        "id": "berkeley.business-license-application",
+        "title": "Apply for a new Berkeley business license",
+        "category": "license",
+        "authority": "City of Berkeley Finance Department",
+        "description": "Apply when you start a business, take over an existing one or open a new location. Apply and pay in full within 30 days of the business start date.",
+        "frequency": "once",
+        "deadline": "Within 30 days of the business start date",
+        "url": [
+          "https://berkeleyca.gov/doing-business/operating-berkeley/business-tax/new-business-tax-certificates",
+          "https://berkeleyca.gov/sites/default/files/documents/business-license-new-no-calcs.pdf"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "varies",
+          "note": "$25 registration fee and a $4 state fee, plus license tax (a $51 minimum for most businesses)."
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 10,
+          "note": "10% if more than 30 days after the start date and a further 40% after 60 days, plus monthly interest."
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      },
+      {
         "id": "berkeley.business-license-tax",
         "title": "Renew Berkeley business license tax",
-        "category": "license",
+        "category": "filing",
         "authority": "City of Berkeley Finance Department",
         "description": "The annual renewal is due January 1 after the prior license expires December 31. Pay in full before March 1 to avoid penalties and interest.",
         "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
@@ -336,7 +361,7 @@
           "rate": 50,
           "note": "10% after March 1 plus 1% monthly interest, and a further 40% penalty from April 1."
         },
-        "obligationType": "business_license",
+        "obligationType": "other",
         "deadlineNote": "pay before March 1 to avoid penalties and interest",
         "checkedOn": "2026-12-09"
       },
@@ -7508,11 +7533,34 @@
     "counties": ["Tulare"],
     "items": [
       {
-        "id": "visalia.business-tax-certificate",
-        "title": "Renew a Visalia business tax certificate",
+        "id": "visalia.business-tax-application",
+        "title": "Apply for a Visalia business tax certificate",
         "category": "license",
         "authority": "City of Visalia Business Tax Division",
-        "description": "Visalia requires a Business Tax Certificate for businesses operating in the city and requires renewal by January 31 and July 31; delinquent renewals incur the city’s stated penalties and fees.",
+        "description": "Get the certificate before conducting any business, trade or profession within city limits, including work in the city by a business based elsewhere. It is a tax certificate, so get any zoning or other approval you need first.",
+        "frequency": "once",
+        "deadline": "Before doing business in Visalia",
+        "url": [
+          "https://visalia.city/about/licenseover.asp",
+          "https://www.visalia.city/depts/finance/bt/default.asp"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "varies",
+          "note": "Set in the city's Business Tax brochure by business type."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "business_license"
+      },
+      {
+        "id": "visalia.business-tax-certificate",
+        "title": "Renew a Visalia business tax certificate",
+        "category": "filing",
+        "authority": "City of Visalia Business Tax Division",
+        "description": "Renew the certificate by January 31 or July 31, whichever ends your licensing period. Late renewals incur the city’s penalty and interest.",
         "rrule": "FREQ=YEARLY;BYMONTH=1,7;BYMONTHDAY=-1",
         "url": ["https://www.visalia.city/civicax/filebank/blobdload.aspx?BlobID=58108"],
         "appliesTo": ["all"],
@@ -7525,7 +7573,7 @@
           "rate": 25,
           "note": "25% penalty plus 1% interest for each month past the delinquent date on the renewal notice."
         },
-        "obligationType": "business_license"
+        "obligationType": "other"
       },
       {
         "id": "visalia.gross-receipts-declaration",
@@ -11240,12 +11288,33 @@
     "reason": "city-license-unconfirmed",
     "items": [
       {
+        "id": "alameda.zoning-clearance",
+        "title": "Obtain Alameda zoning clearance for your business location",
+        "category": "permit",
+        "authority": "City of Alameda",
+        "description": "Get zoning clearance for a business located in Alameda, including a home-based one. Businesses located outside Alameda do not need it.",
+        "frequency": "once",
+        "url": ["https://www.alamedaca.gov/BUSINESS/Business-Licensing-Permits"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "zoning"
+      },
+      {
         "id": "alameda.local-licenses",
-        "title": "Obtain a Alameda business license or tax certificate",
+        "title": "Obtain a City of Alameda business license",
         "category": "license",
         "authority": "Alameda local licensing authority",
-        "description": "Alameda's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "url": ["https://www.alamedaca.gov/BUSINESS/Business-Licensing-Permits"],
+        "description": "A license is required to conduct business in Alameda. The fee is usually based on gross receipts. A license does not by itself authorize the business: zoning and other rules still apply.",
+        "url": [
+          "https://www.alamedaca.gov/BUSINESS/Business-Licensing-Permits",
+          "https://www.alamedaca.gov/GOVERNMENT/Departments/Finance/Business-License"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -11255,9 +11324,30 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=31",
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "frequency": "once",
+        "deadline": "Before doing business in Alameda"
+      },
+      {
+        "id": "alameda.business-license-renewal",
+        "title": "Renew the City of Alameda business license",
+        "category": "filing",
+        "authority": "City of Alameda Finance Department",
+        "description": "Licenses run from July 1 through June 30 and are renewed every year, with updated information and fees due by July 31.",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=31",
+        "url": ["https://www.alamedaca.gov/GOVERNMENT/Departments/Finance/Business-License"],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "varies",
+          "note": "Usually based on gross receipts; see the city's fee schedule."
+        },
+        "penalty": {
+          "basis": "not_stated",
+          "note": "The city assesses penalties on delinquent accounts but gives no amount."
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "other"
       },
       {
         "id": "alameda.building-permit",
@@ -12688,15 +12778,14 @@
     "items": [
       {
         "id": "palo-alto.local-licenses",
-        "title": "Check whether to obtain a Palo Alto Business Registry Certificate",
+        "title": "Register for a Palo Alto Business Registry Certificate",
         "category": "license",
         "authority": "City of Palo Alto Business Registry",
-        "description": "Most businesses with fixed commercial premises in Palo Alto need an annual Business Registry Certificate. Renewals are due March 31 and the city lists a $54 fee; penalties start May 1. Some businesses, including transitory or virtual businesses, instead file a no-fee annual exemption application. This is separate from the quarterly square-footage tax.",
-        "frequency": "ongoing",
+        "description": "Most businesses with fixed commercial premises in Palo Alto must register within 30 days of starting. Some, including transitory or virtual businesses, instead file a no-fee annual exemption. Confirm the first-year charge with the city. This is separate from the quarterly square-footage tax.",
+        "frequency": "once",
         "url": ["https://www.paloalto.gov/Business/Business-Registry-and-Tax"],
         "appliesTo": ["all"],
-        "checkedOn": "2026-12-09",
-        "verificationLevel": "page_only",
+        "checkedOn": "2026-12-10",
         "obligationType": "business_license",
         "appliesWhen": [
           {
@@ -12710,7 +12799,36 @@
         },
         "penalty": {
           "basis": "unknown"
-        }
+        },
+        "deadline": "Within 30 days of starting business"
+      },
+      {
+        "id": "palo-alto.business-registry-renewal",
+        "title": "Renew the Palo Alto Business Registry Certificate",
+        "category": "filing",
+        "authority": "City of Palo Alto Business Registry",
+        "description": "Renew every year by March 31. The $54 charge includes a $4 state fee; late penalties begin May 1.",
+        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=31",
+        "url": ["https://www.paloalto.gov/Business/Business-Registry-and-Tax"],
+        "appliesTo": ["all"],
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "==",
+            "value": false
+          }
+        ],
+        "feeDetail": {
+          "basis": "flat",
+          "amount": 54
+        },
+        "penalty": {
+          "basis": "flat",
+          "amount": 25,
+          "note": "$25 after April 30 and another $25 after May 30."
+        },
+        "checkedOn": "2026-12-10",
+        "obligationType": "other"
       },
       {
         "id": "palo-alto.building-permit",
@@ -12808,7 +12926,6 @@
         "category": "payment",
         "authority": "City of Palo Alto Business Tax",
         "description": "Measure K is separate from the annual registry. Businesses using 10,000 square feet or less in Palo Alto are exempt; check the city's area rules, other exemptions and credits. If the tax applies, file and pay on the first day after each quarter ends; the tax becomes delinquent 30 days later.",
-        "frequency": "ongoing",
         "url": [
           "https://www.paloalto.gov/Business/Business-Registry-and-Tax/Business-Tax-Ordinance",
           "https://www.paloalto.gov/Business/Business-Registry-and-Tax"
@@ -12821,7 +12938,9 @@
         },
         "penalty": {
           "basis": "unknown"
-        }
+        },
+        "frequency": "ongoing",
+        "deadline": "First day of the following quarter, if the tax applies"
       }
     ],
     "checkedOn": "2026-10-18",

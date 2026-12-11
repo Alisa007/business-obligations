@@ -39,6 +39,7 @@ import deadlines from "./strings/deadlines.json";
 import californiaWageAndLocalAudit from "./strings/california-wage-and-local-audit.json";
 import authority from "./strings/authority.json";
 import californiaAudit from "./strings/california-audit.json";
+import californiaInitialLicensing from "./strings/california-initial-licensing.json";
 import descriptions from "./strings/descriptions.json";
 import californiaRenewalsAndEmployer from "./strings/california-renewals-and-employer-audit.json";
 import industries from "./strings/industries.json";
@@ -155,6 +156,7 @@ export const es: Catalog = {
     ...laAudit21,
     ...laLodgingAudit30,
     ...californiaAudit,
+    ...californiaInitialLicensing,
     ...californiaConstructionAudit,
   },
   patterns: [

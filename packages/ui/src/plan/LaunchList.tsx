@@ -219,9 +219,11 @@ function LaunchListBody({
                   .slice(0, 2)
                   .map((item) => item.title);
                 // Deadline prose does not make a phase-end planning target a legal date.
+                // A one-time filing's due date is the law's, even when it falls after the planned date.
                 const statutoryDate =
                   step.legalDeadline ??
-                  (phase.id === "operate" && step.target === step.item.nextDue
+                  (step.item.frequency === "once" ||
+                  (phase.id === "operate" && step.target === step.item.nextDue)
                     ? step.item.nextDue
                     : undefined);
                 return (
