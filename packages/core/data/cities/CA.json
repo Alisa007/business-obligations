@@ -8256,10 +8256,11 @@
         "title": "Obtain and renew the Pasadena business license tax",
         "category": "license",
         "authority": "City of Pasadena Business Services Section",
-        "description": "Pasadena requires all businesses operating within city limits to pay an annual business license tax; fees are generally based on a flat rate plus employees, and payment is due before operation with annual renewal.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.cityofpasadena.net/finance/licenses/business-licenses/"],
+        "description": "Obtain a business license and pay the fee before operating. The license year and renewal depend on the business classification; use the expiration printed on the permit rather than assuming it is the issue-date anniversary. The tax amount also depends on the classification.",
+        "url": [
+          "https://www.cityofpasadena.net/finance/licenses/business-licenses/",
+          "https://www.cityofpasadena.net/finance/licenses/business-licenses/business-license-renew/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -8269,7 +8270,10 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "pasadena.home-occupation-permit",
@@ -11474,9 +11478,12 @@
         "title": "Obtain a Lakewood business license or tax certificate",
         "category": "license",
         "authority": "Lakewood local licensing authority",
-        "description": "Lakewood's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.lakewoodca.gov/Business/Start-and-Grow-a-Business/Apply-for-a-business-license"],
+        "description": "Obtain a city license before operating. The ordinary certificate expires June 30; annual tax is payable in advance on July 1. Some categories have a shorter period, including a quarterly option for eligible out-of-city contractors.",
+        "url": [
+          "https://www.lakewoodca.gov/Business/Start-and-Grow-a-Business/Apply-for-a-business-license",
+          "https://ecode360.com/45610045",
+          "https://lakewood.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -11487,7 +11494,8 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
       },
       {
         "id": "lakewood.building-permit",
@@ -17851,9 +17859,11 @@
         "title": "Review applicable local licenses and permits in La Mirada",
         "category": "license",
         "authority": "La Mirada local licensing authority",
-        "description": "La Mirada requires every business operating in the city to pay an annual business-license tax; the tax depends on business type and gross receipts, commercial businesses need zoning review, home businesses need a home-occupation permit, applications generally take one to two weeks, and licenses renew annually.",
-        "url": ["https://hdlprime.cityoflamirada.org/PrimeWeb/Apply/GettingStarted/BusinessLicense"],
-        "frequency": "once",
+        "description": "Obtain the city license before business begins. Commercial sites need zoning review and home businesses need a home occupation permit. Unless a special rule applies, the twelve-month license starts on the first day of the calendar quarter of issuance, and renewal payment is due on the anniversary of that term. Check the assigned quarter rather than using the issue day itself.",
+        "url": [
+          "https://www.lamirada.gov/departments/administrative_services/business_license/index.php",
+          "https://codelibrary.amlegal.com/codes/lamirada/latest/lamirada_ca/0-0-0-17808"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -17864,7 +17874,10 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "verificationLevel": "link_only"
+        "verificationLevel": "link_only",
+        "checkedOn": "2026-12-11",
+        "frequency": "ongoing",
+        "kind": "prompt"
       },
       {
         "id": "la-mirada.building-permit",
@@ -27732,9 +27745,11 @@
         "title": "Obtain a Commerce business license or tax certificate",
         "category": "license",
         "authority": "City of Commerce",
-        "description": "Commerce's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.commerceca.gov/228/Business-Licenses"],
+        "description": "Apply for a city license before conducting covered business. The ordinary annual fee is due January 1; a quarterly license lasts three months from issuance. The code also calls for a written response about whether you plan to renew within 15 days of receiving the renewal notice.",
+        "url": [
+          "https://www.commerceca.gov/228/Business-Licenses",
+          "https://gocodebook.com/library/us/ca/commerce/title-5-business-regulations-and-licensing-1/chapter-5.04-business-licenses"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -27742,8 +27757,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-11",
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "commerce.building-permit",
@@ -29586,9 +29602,12 @@
         "title": "Check the Hawaiian Gardens business license rules",
         "category": "license",
         "authority": "City of Hawaiian Gardens Finance - Business License",
-        "description": "Hawaiian Gardens's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.hgcity.org/government/departments/finance/business-license"],
+        "description": "Obtain the city business registration. Ordinary registrations expire December 31 and the renewal and fee are due January 1. Special permits or license classes may use a different schedule.",
+        "url": [
+          "https://www.hgcity.org/government/departments/community-development/planning-division/permits-applications",
+          "https://hawaiiangardens.hdlgov.com/Apply/GettingStarted/BusinessLicense",
+          "https://gocodebook.com/library/us/ca/hawaiian-gardens/title-5-business-taxes-licenses-and-regulations/chapter-5.04-business-licenses-generally"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -29597,8 +29616,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
-        "verificationLevel": "page_only"
+        "checkedOn": "2026-12-11",
+        "verificationLevel": "page_only",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "hawaiian-gardens.building-permit",
@@ -31497,9 +31517,8 @@
         "title": "Obtain a Marysville business license",
         "category": "license",
         "authority": "City of Marysville",
-        "description": "Businesses operating within city limits need a valid license issued each year. Use City Hall or the city's application for the applicable business type, and confirm the renewal date on the issued license.",
-        "frequency": "ongoing",
-        "url": ["https://www.marysville.ca.us/business-license"],
+        "description": "Obtain a city business license. Ordinary annual tax is payable in advance on July 1. For operations expected to last less than two months, the tax is due before business starts and at the beginning of any applicable later period. Some new operations qualify for proration.",
+        "url": ["https://www.marysville.ca.us/business-license", "https://ecode360.com/48172861"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -31507,8 +31526,9 @@
         "penalty": {
           "basis": "not_stated"
         },
-        "checkedOn": "2026-12-10",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-11",
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
       }
     ],
     "sourceUrl": ["https://www.marysville.ca.us/business-license", "https://calgold.ca.gov/Home/Index"],
@@ -31524,9 +31544,11 @@
         "title": "Obtain a Maywood business license or tax certificate",
         "category": "license",
         "authority": "City of Maywood",
-        "description": "Maywood's own website has a page for its business license or business tax. Confirm whether your activity needs one, and the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.cityofmaywood.com/244/Business-Licenses"],
+        "description": "Obtain the city business license before operating. Ordinary annual license tax is due January 1. The city applies different initial payment and proration rules to new businesses starting in later quarters; contact the city for the applicable classification.",
+        "url": [
+          "https://cityofmaywood.com/243/Business-Fee-Schedule",
+          "https://www.cityofmaywood.com/245/Business-License-Renewal"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -31534,7 +31556,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-11",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
       },
       {
         "id": "maywood.building-permit",
@@ -31872,9 +31896,8 @@
         "title": "Obtain a Mount Shasta business license",
         "category": "license",
         "authority": "City of Mount Shasta",
-        "description": "Obtain the applicable city business license before doing business in Mount Shasta. Check Chapter 5.12 for your license classification and ask the city for the current fee, term and any applicable exemption.",
-        "frequency": "ongoing",
-        "url": ["https://ecode360.com/51179487"],
+        "description": "Obtain the applicable city license before doing business. Pay ordinary annual tax before July 1; operations beginning after July 1 may qualify for proration. Semiannual or shorter license classes may have different dates.",
+        "url": ["https://ecode360.com/51179487", "https://ecode360.com/51179520"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -31882,8 +31905,9 @@
         "penalty": {
           "basis": "not_stated"
         },
-        "checkedOn": "2026-12-10",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-11",
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30"
       }
     ],
     "sourceUrl": ["https://ecode360.com/51179487", "https://calgold.ca.gov/Home/Index"],
@@ -32426,12 +32450,11 @@
         "title": "Obtain a Palos Verdes Estates business license",
         "category": "license",
         "authority": "City of Palos Verdes Estates",
-        "description": "Obtain the city license before conducting covered business in Palos Verdes Estates, including work in the city by businesses based elsewhere. Use the city's licensing portal. Do not confuse this license with the separate process for Rolling Hills Estates or another city on the peninsula.",
-        "frequency": "ongoing",
+        "description": "Obtain a city license before covered work, including if based outside Palos Verdes Estates. Ordinary calendar-year licenses expire December 31; pay renewal taxes and fees by January 31. Specified categories can follow a separate schedule.",
         "url": [
           "https://www.pvestates.org/government/finance/business-licensing",
-          "https://www.pvestates.org/home/showpublisheddocument/17720/638693571775900000",
-          "https://palosverdesestates.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+          "https://palosverdesestates.hdlgov.com/Home/Home/BusinessLicense",
+          "https://ecode360.com/49085848"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -32440,8 +32463,9 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-10",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-11",
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
       }
     ],
     "sourceUrl": [
@@ -35932,9 +35956,11 @@
         "title": "Obtain a Yountville business license",
         "category": "license",
         "authority": "Town of Yountville",
-        "description": "Get a town business license if conducting business within Yountville. The town distinguishes the annual license tax from the initial processing fee and state surcharge. Check the current total and any applicable exemption before filing.",
-        "frequency": "ongoing",
-        "url": ["https://www.townofyountville.gov/176/Apply-for-a-business-license"],
+        "description": "Obtain the town business license for covered operations in Yountville. The annual tax is payable in advance on July 1. The town lists the initial application processing fee and state surcharge separately; confirm fees and any applicable exemption before filing.",
+        "url": [
+          "https://www.townofyountville.gov/176/Apply-for-a-business-license",
+          "https://ecode360.com/42565049"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -35942,8 +35968,9 @@
         "penalty": {
           "basis": "not_stated"
         },
-        "checkedOn": "2026-12-10",
-        "obligationType": "business_license"
+        "checkedOn": "2026-12-11",
+        "obligationType": "business_license",
+        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
       }
     ],
     "sourceUrl": [
