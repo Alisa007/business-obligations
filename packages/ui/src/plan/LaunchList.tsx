@@ -6,7 +6,7 @@ import type { Messages } from "../i18n/messages";
 import { CheckBox } from "../shared/CheckBox";
 import { Collapse } from "../shared/Collapse";
 import { Chip, ExternalLink, Stat } from "../shared/primitives";
-import { Confidence, Fee } from "./chips";
+import { Confidence, Fee, FeeNote } from "./chips";
 import { JURISDICTIONS } from "./filters";
 import { ConditionChip } from "./ConditionChip";
 import type { ConditionalItem } from "./ObligationsList";
@@ -226,6 +226,8 @@ function LaunchListBody({
                   (phase.id === "operate" && step.target === step.item.nextDue)
                     ? step.item.nextDue
                     : undefined);
+                const provenance = step.item.provenance as ComplianceItem["provenance"] | undefined;
+                const settled = provenance?.confidence === "checked" && !provenance.stale;
                 return (
                   <YStack key={step.item.id} gap="1">
                     <CheckStep
@@ -245,19 +247,34 @@ function LaunchListBody({
                         <Chip>{m.by(date(step.target))}</Chip>
                       ) : null}
                       <Fee item={step.item} />
-                      <Chip>{m.frequencies[step.item.frequency] ?? step.item.frequency}</Chip>
-                      <Confidence item={step.item} />
+                      {/* A warning about the data is never tucked away; "checked" is, with the rest. */}
+                      {!settled && <Confidence item={step.item} />}
                     </XStack>
-                    {statutoryDate && (
-                      <Text fontSize="sm" color="placeholder-color" paddingLeft="8">
-                        {m.triggeredBy(step.item.reason, step.item.deadline)}
-                      </Text>
-                    )}
-                    {needs.length > 0 && (
-                      <Text fontSize="sm" color="placeholder-color" paddingLeft="8">
-                        {m.after} {needs.join("; ")}
-                      </Text>
-                    )}
+                    <FeeNote item={step.item} indent />
+                    {/* the browser's own disclosure: it works without scripts and its text is in the page */}
+                    <details style={{ paddingLeft: 32 }}>
+                      <summary style={{ cursor: "pointer", width: "fit-content" }}>
+                        <Text fontSize="sm" fontWeight="600">
+                          {m.stepDetails}
+                        </Text>
+                      </summary>
+                      <YStack gap="1" paddingTop="1" alignItems="flex-start">
+                        <XStack flexWrap="wrap" gap="1.5">
+                          <Chip>{m.frequencies[step.item.frequency] ?? step.item.frequency}</Chip>
+                          {settled && <Confidence item={step.item} />}
+                        </XStack>
+                        {statutoryDate && (
+                          <Text fontSize="sm" color="placeholder-color">
+                            {m.triggeredBy(step.item.reason, step.item.deadline)}
+                          </Text>
+                        )}
+                        {needs.length > 0 && (
+                          <Text fontSize="sm" color="placeholder-color">
+                            {m.after} {needs.join("; ")}
+                          </Text>
+                        )}
+                      </YStack>
+                    </details>
                   </YStack>
                 );
               })}
@@ -305,6 +322,7 @@ function LaunchListBody({
                         <Fee item={item} />
                         <Chip>{m.frequencies[item.frequency] ?? item.frequency}</Chip>
                       </XStack>
+                      <FeeNote item={item} />
                     </YStack>
                   ))}
                 </YStack>

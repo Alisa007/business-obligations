@@ -77,7 +77,7 @@ export const rulePatterns: NonNullable<Catalog["patterns"]> = [
     "Register the professional corporation with its licensing board",
     "Registrar la corporación profesional ante su junta de licencias",
   ],
-  ["Entity type {1!} is a professional entity", "El tipo de entidad {1} es una entidad profesional"],
+  ["A {1!} is a professional entity", "El tipo de entidad «{1}» es una entidad profesional"],
 
   // ── Foreign qualification and multistate
   ["Register as a foreign LLC in {1:p}", "Registrarse como LLC foránea en {1}"],
@@ -87,7 +87,7 @@ export const rulePatterns: NonNullable<Catalog["patterns"]> = [
     "Foreign registration in {1:c} requires a local registered agent",
     "El registro foráneo en {1} exige un agente registrado local",
   ],
-  ["Registered as a foreign {1:w} in {2:c}", "Registrada como {1} foránea en {2}"],
+  ["Registered as a foreign {1!} in {2:c}", "Registrada como {1} foránea en {2}"],
   ["{1:w} with employees or property in {2:c}", "{1} con empleados o bienes en {2}"],
   ["Business has employees or property in {1:c}", "El negocio tiene empleados o bienes en {1}"],
   [

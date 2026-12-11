@@ -6,7 +6,7 @@ import type { Messages } from "../i18n/messages";
 import { Collapse } from "../shared/Collapse";
 import { Chip, ExternalLink } from "../shared/primitives";
 import { host } from "../shared/url";
-import { Confidence, Fee } from "./chips";
+import { Confidence, Fee, FeeNote } from "./chips";
 import { isSoon } from "./items";
 
 function ObligationDetails({
@@ -151,6 +151,7 @@ export function ObligationCard({
             <Fee item={item} />
             <Confidence item={item} />
           </XStack>
+          <FeeNote item={item} />
         </YStack>
       }
     >
