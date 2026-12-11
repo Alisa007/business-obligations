@@ -688,13 +688,17 @@
     "items": [
       {
         "id": "burbank.business-license-tax",
-        "title": "Renew a Burbank business license or tax account",
+        "title": "Use Burbank’s new portal for business tax and license renewals",
         "category": "license",
         "authority": "City of Burbank Community Development",
-        "description": "All businesses located in Burbank or conducting business in Burbank must apply for a city business license or tax account; the city provides a business-license renewal process.",
+        "description": "All businesses located in Burbank or conducting business in Burbank must apply for a city business license or tax account; the city provides a business-license renewal process. Starting December 1, 2026, use the city's HdL portal for applications, renewals and payments. Contractors based outside Burbank instead pay the contractor business tax per city construction job when the building permit is issued.",
         "rrule": "FREQ=YEARLY",
         "anchor": "license_issued",
-        "url": ["https://www.burbankca.gov/web/community-development/business-license-tax"],
+        "url": [
+          "https://www.burbankca.gov/web/community-development/business-license-tax",
+          "https://www.burbankca.gov/newsroom/-/newsdetail/20124/new-business-tax-business-license-portal-launches-december-1",
+          "https://www.burbankca.gov/web/community-development/business-tax"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -705,7 +709,8 @@
           "rate": 25,
           "note": "10% (minimum $10) when one month delinquent and 25% (minimum $25) when two months delinquent."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10"
       },
       {
         "id": "burbank.building-permit",
@@ -2396,15 +2401,16 @@
     "items": [
       {
         "id": "glendale-ca.business-registration",
-        "title": "Renew Glendale business registration certificate",
+        "title": "Renew Glendale’s business registration before it expires",
         "category": "license",
         "authority": "City of Glendale Community Development, Neighborhood Services",
-        "description": "The Business Registration Certificate must be renewed annually through the GlendalePermits portal and posted in view; renewal notices are a courtesy, not a deadline.",
+        "description": "The Business Registration Certificate must be renewed annually through the GlendalePermits portal and posted in view; renewal notices are a courtesy, not a deadline. The ordinary registration is valid for one year from issue. The code directs you to submit the renewal and fee within the 30 calendar days before expiration. Follow a different term only if it appears on the certificate.",
         "rrule": "FREQ=YEARLY",
         "anchor": "license_issued",
         "deadline": "Before the certificate expires",
         "url": [
-          "https://www.glendaleca.gov/government/departments/community-development/licenses-permits-and-applications/license-and-permit-applications/business-registration-certificate"
+          "https://www.glendaleca.gov/government/departments/community-development/licenses-permits-and-applications/license-and-permit-applications/business-registration-certificate",
+          "https://ecode360.com/43342639"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -2415,7 +2421,8 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10"
       },
       {
         "id": "glendale.local-fire",
@@ -9402,12 +9409,14 @@
     "items": [
       {
         "id": "carson-ca.local-licenses",
-        "title": "Check the Carson business license rules",
+        "title": "Check Carson’s business license renewal month",
         "category": "license",
         "authority": "Carson local licensing authority",
-        "description": "Carson's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://carsonca.gov/services/finance/revenue_business_license"],
+        "description": "The ordinary annual renewal is due on the first day of the twelfth calendar month after the month your business started in Carson, not the exact anniversary of the first day worked. Check a different schedule if your license category has one.",
+        "url": [
+          "https://carsonca.gov/services/finance/revenue_business_license",
+          "https://ecode360.com/47250081"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -9419,7 +9428,9 @@
           "note": "25% when renewal payment is more than two months late."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -13213,12 +13224,14 @@
     "items": [
       {
         "id": "redondo-beach.local-licenses",
-        "title": "Check the Redondo Beach business license rules",
+        "title": "Check Redondo Beach’s annual business license renewal quarter",
         "category": "license",
         "authority": "Redondo Beach local licensing authority",
-        "description": "Redondo Beach's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.redondo.org/departments/financial_services/business_licenses.php"],
+        "description": "Standard annual business license tax is paid in advance. A license issued or validated in a calendar quarter renews the following year in that same quarter; check the date on your certificate and any special classification.",
+        "url": [
+          "https://www.redondo.org/departments/financial_services/business_licenses.php",
+          "https://ecode360.com/42662467"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -13229,7 +13242,9 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -14946,11 +14961,10 @@
     "items": [
       {
         "id": "gardena.local-licenses",
-        "title": "Obtain a Gardena business license or tax certificate",
+        "title": "Check Gardena’s flat-fee or gross-revenue renewal cutoff",
         "category": "license",
         "authority": "Gardena local licensing authority",
-        "description": "Gardena's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
+        "description": "Gardena uses two different late-fee cutoffs: flat-fee businesses have 30 days after annual expiration, while gross-revenue businesses have through February 28. Check the classification and the renewal date on your notice; these cutoffs describe penalties.",
         "url": ["https://cityofgardena.org/business-license/"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -14962,7 +14976,10 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "gardena.encroachment-permit",
@@ -16438,12 +16455,15 @@
     "items": [
       {
         "id": "paramount.local-licenses",
-        "title": "Review applicable local licenses and permits in Paramount",
+        "title": "Check Paramount’s business license renewal and payment dates",
         "category": "license",
         "authority": "Paramount local licensing authority",
-        "description": "Paramount requires businesses to complete pre-approval zoning verification before applying for a business license; in-city commercial businesses also need Fire Department intended-use review, industrial businesses may need an AQMD form, home businesses need a Home Occupation Permit, and a Conditional Use Permit may apply.",
-        "frequency": "once",
-        "url": ["https://paramount.hdlgov.com/Home/Home"],
+        "description": "Paramount requires businesses to complete pre-approval zoning verification before applying for a business license; in-city commercial businesses also need Fire Department intended-use review, industrial businesses may need an AQMD form, home businesses need a Home Occupation Permit, and a Conditional Use Permit may apply. For subsequent tax years, the code sets the renewal application deadline at 30 days after the first day of your tax year. Special licenses follow their own cycles, and the code separately addresses tax payment and delinquency; confirm the dates for your account.",
+        "url": [
+          "https://paramount.hdlgov.com/Home/Home",
+          "https://ecode360.com/46280975",
+          "https://paramount.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -16454,7 +16474,10 @@
           "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
         },
         "obligationType": "business_license",
-        "verificationLevel": "link_only"
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -18703,12 +18726,10 @@
     "items": [
       {
         "id": "culver-city.business-tax-certificate",
-        "title": "Obtain and renew a Culver City business tax certificate",
+        "title": "Check Culver City’s business tax notice and February delinquency cutoff",
         "category": "license",
         "authority": "City of Culver City Business Support Center",
-        "description": "Businesses and for-profit professions operating in Culver City must obtain a business tax certificate within 30 days of starting business and maintain it through the city's renewal process.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
+        "description": "Businesses and for-profit professions operating in Culver City must obtain a business tax certificate within 30 days of starting business and maintain it through the city's renewal process. The certificate covers January through December. For renewal, business tax is due when you receive the notice mailed in early December and becomes delinquent if unpaid by the last day of February. Do not treat the February cutoff as the original due date.",
         "url": ["https://www.culvercity.gov/Services/Business-Resources/Business-License-Information"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -18719,7 +18740,11 @@
           "basis": "not_stated",
           "note": "The city's business-license page does not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
+        "verificationLevel": "page_only"
       },
       {
         "id": "culver-city.building-permit",
@@ -28304,13 +28329,13 @@
     "items": [
       {
         "id": "el-segundo.business-license",
-        "title": "Check the El Segundo business license rules",
+        "title": "Check El Segundo’s business tax registration date",
         "category": "license",
         "authority": "City of El Segundo",
-        "description": "El Segundo's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
+        "description": "For a previously licensed business with a fixed location in the city, the registration tax is due January 1 and delinquent February 1. New businesses and operators without a fixed city location have first-day-of-activity rules instead. Use the city tax registration portal.",
         "url": [
-          "https://www.elsegundo.gov/government/departments/finance/business-services/business-tax-registration"
+          "https://www.elsegundo.gov/government/departments/finance/business-services/business-tax-registration",
+          "https://codelibrary.amlegal.com/codes/elsegundoca/latest/elsegundo_ca/0-0-0-1477"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -28320,7 +28345,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -29469,12 +29496,14 @@
     "items": [
       {
         "id": "hermosa-beach.business-license",
-        "title": "Check the Hermosa Beach business license rules",
+        "title": "Check Hermosa Beach’s month-end business license expiration",
         "category": "license",
         "authority": "City of Hermosa Beach Community Development Department - Business License",
-        "description": "Hermosa Beach's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "frequency": "once",
-        "url": ["https://www.hermosabeach.gov/doing-business/business-licenses-permits"],
+        "description": "The city portal describes an annual license that expires at the end of the twelfth month following issuance. Use the expiration printed on the license and the city’s renewal route rather than assuming all licenses expire in December.",
+        "url": [
+          "https://www.hermosabeach.gov/doing-business/business-licenses-permits",
+          "https://hermosabeach.hdlgov.com/Apply/GettingStarted/BusinessLicense"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -29483,7 +29512,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
@@ -29838,12 +29869,15 @@
     "items": [
       {
         "id": "irwindale.business-license",
-        "title": "Obtain a Irwindale business license or tax certificate",
+        "title": "Check Irwindale’s occupancy permit before licensing",
         "category": "license",
         "authority": "City of Irwindale",
-        "description": "Irwindale's own website states that businesses operating there need a city business license or business tax certificate. Confirm the fee, renewal date and exemptions with the city.",
-        "frequency": "once",
-        "url": ["https://www.irwindaleca.gov/186/Business-License"],
+        "description": "If the business is based in Irwindale, the city’s application portal directs you to obtain an occupancy permit before the business license. If you only enter Irwindale for work, check the appropriate license path for an out-of-city business instead.",
+        "url": [
+          "https://www.irwindaleca.gov/186/Business-License",
+          "https://www2.irwindaleca.gov/PrimeWeb/Apply/GettingStarted/BusinessLicense",
+          "https://irwindaleca.gov/186/Business-License"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -29852,6 +29886,9 @@
           "basis": "unknown"
         },
         "obligationType": "business_license",
+        "checkedOn": "2026-12-10",
+        "frequency": "ongoing",
+        "kind": "prompt",
         "verificationLevel": "page_only"
       },
       {
