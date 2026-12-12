@@ -2087,6 +2087,38 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "costa-mesa.special-event-permit-filing",
+        "title": "Check Costa Mesa’s special event filing window",
+        "authority": "Costa Mesa Parks and Community Services",
+        "description": "For a covered Costa Mesa special event, such as an outdoor event open to the public with at least 50 people, apply for the city permit. Plan for at least 15 business days before the event and no more than six months ahead; the city recommends filing at least 30 calendar days ahead. The code has limited exemptions and an expedited process for qualifying unforeseen events.",
+        "url": [
+          "https://www.costamesaca.gov/government/departments-and-divisions/parks-and-community-services/events-activities/special-event-information",
+          "https://ecode360.com/42612963"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt",
+        "naics": ["561920", "711310", "711320"],
+        "activities": ["special-event", "event-organizer", "public-event"]
       }
     ],
     "sourceUrl": [
@@ -4866,6 +4898,40 @@
             "op": "!=",
             "value": true
           }
+        ]
+      },
+      {
+        "id": "long-beach.temporary-food-event-health-permits",
+        "title": "Use Long Beach’s temporary food permits for a community event",
+        "authority": "Long Beach Bureau of Environmental Health",
+        "description": "If food is sold or given away to the public at a Long Beach community event, use the city’s health permit process for both the event organizer and each temporary food facility operator. The temporary facility operates at a fixed event location for no more than 25 days in a 90-day period. A city special event approval does not replace the health permits.",
+        "url": ["https://www.longbeach.gov/health/services/directory/food---temporary-facilities/"],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "food_permit",
+        "kind": "prompt",
+        "activities": [
+          "temporary-food-facility",
+          "temporary-food-vendor",
+          "community-event-food",
+          "food-booth",
+          "food-event-organizer"
         ]
       }
     ],
@@ -7916,6 +7982,65 @@
           "event-organizer",
           "public-entertainment"
         ]
+      },
+      {
+        "id": "sacramento.public-space-special-event",
+        "title": "Apply separately for a Sacramento public-space event",
+        "authority": "City of Sacramento Special Event Services",
+        "description": "File a complete Special Event Permit application at least 60 days before the event and no more than one year ahead. This covers organized gatherings of more than 50 on public streets, sidewalks or alleys, and park events with at least 200 attendees, public admission, alcohol or covered amplified sound. A qualifying residents-only block party uses a different application.",
+        "url": ["https://www.cityofsacramento.gov/ypce/permits/special-events"],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt",
+        "naics": ["561920", "711310", "711320"],
+        "activities": ["special-event", "event-organizer", "public-event"]
+      },
+      {
+        "id": "sacramento.event-waste-diversion-report",
+        "title": "Check Sacramento’s event waste plan and diversion report",
+        "authority": "Sacramento Recycling and Solid Waste",
+        "description": "Check the city’s separate waste-management packet for your Sacramento event. An event with 2,000 or more people that charges admission or participation fees must also file the post-event diversion report within 60 days after the event. This reporting window runs after the event, not from the permit application.",
+        "url": [
+          "https://www.cityofsacramento.gov/public-works/recycling-solid-waste/Commercialwasteservices/Specialeventwaste"
+        ],
+        "category": "filing",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt",
+        "activities": ["large-paid-event", "event-waste-diversion"]
       }
     ],
     "sourceUrl": ["https://www.cityofsacramento.gov/finance/revenue/business-operations-tax"],
@@ -12459,6 +12584,35 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "pasadena.city-property-special-event",
+        "title": "Start Pasadena’s public-property special event application early",
+        "authority": "Pasadena Parks, Recreation and Community Services",
+        "description": "For a public event in a Pasadena city park, street or other city facility, start with the city’s Special Events Office. Pasadena lists an application lead time of six to nine months depending on the size and scope. Confirm the window for your specific event instead of relying on a park reservation or a generic permit schedule.",
+        "url": ["https://www.cityofpasadena.net/parks-and-rec/special-events/"],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt",
+        "naics": ["561920", "711310", "711320"],
+        "activities": ["special-event", "event-organizer", "public-event"]
       }
     ],
     "checkedOn": "2026-10-18",

@@ -56,7 +56,9 @@ export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] 
         alamedaFireSeedMatches(it.id, p) &&
         (it.id !== "los-angeles-ca.food-establishment-permit" ||
           (!californiaIndependentFoodOffice(p) && !californiaHomeFood(p))) &&
-        (it.id !== "los-angeles-ca.mobile-food-permit" || !californiaIndependentFoodOffice(p)) &&
+        ((it.id !== "los-angeles-ca.mobile-food-permit" &&
+          it.id !== "los-angeles-ca.community-event-health-permit") ||
+          !californiaIndependentFoodOffice(p)) &&
         (it.id !== "alameda-ca.mobile-food-permit" || normalizeCity(p.city) !== "berkeley")
       );
     })
