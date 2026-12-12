@@ -33,6 +33,8 @@ const filters = (overrides: Partial<ObligationFilters> = {}): ObligationFilters 
 
 const tamaguiConfig = createTamagui(defaultConfig);
 
+const DUE_CHIP = />Due [A-Z][a-z]{2} \d/;
+
 describe("business-obligations-ui", () => {
   const plan = planLaunch(profile, { startDate: "2026-11-02" });
   const items = plan.result.items;
@@ -418,7 +420,7 @@ describe("business-obligations-ui in Spanish", () => {
       />,
     );
     expect(html).not.toContain("Suggested planning date:");
-    expect(html).not.toContain("Statutory deadline:");
+    expect(html).not.toMatch(DUE_CHIP);
   });
 
   it("does not show a date projected from registration as if it were the law's", () => {
@@ -434,7 +436,7 @@ describe("business-obligations-ui in Spanish", () => {
         locale="en"
       />,
     );
-    expect(html).not.toContain("Statutory deadline:");
+    expect(html).not.toMatch(DUE_CHIP);
     expect(html).not.toContain("Suggested planning date:");
   });
 
@@ -456,18 +458,41 @@ describe("business-obligations-ui in Spanish", () => {
       return render(<LaunchList plan={filtered} locale="en" />);
     };
     const actual = renderStep("ca-initial-statement");
-    expect(actual).toContain("Statutory deadline:");
+    expect(actual).toMatch(DUE_CHIP);
     expect(actual).toContain("Mar 18, 2027");
     const fee = renderStep("llc-fee");
     expect(fee).toContain("Form 3536");
-    expect(fee).not.toContain("Statutory deadline:");
+    expect(fee).not.toMatch(DUE_CHIP);
     expect(fee).not.toContain("Jun 15, 2027");
+  });
+
+  it("shows level, fee and due or recurrence as chips on every step card, never an unknown fee as $0", () => {
+    const html = render(<LaunchList plan={plan} locale="en" />);
+    const cards = html.split('id="step-card-').slice(1);
+    expect(cards.length).toBeGreaterThan(0);
+    for (const card of cards) {
+      expect(card).toMatch(/>(Federal|State|County|City)</);
+      expect(card).toMatch(/>(Fee [^<]+|Fee varies|No fee|Fee not confirmed)</);
+      expect(card).toMatch(
+        />(Due [^<]+|One-time|Annual|Ongoing|Every [^<]+|Twice a year|Quarterly|Monthly|Per event)</,
+      );
+    }
+    expect(html).not.toContain("Fee $0");
+    // the due date is said once per card, not again as a line of its own
+    expect(html).not.toContain("Statutory deadline:");
+  });
+
+  it("speaks Spanish in the step chips", () => {
+    const html = render(<LaunchList plan={plan} locale="es" />);
+    expect(html).toMatch(/>(Federal|Estatal|Condado|Ciudad)</);
+    expect(html).toMatch(/>(Tarifa [^<]+|Tarifa variable|Sin tarifa|Tarifa sin confirmar)</);
+    expect(html).toMatch(/>Vence [^<]+</);
   });
 
   it("labels a statutory deadline with what triggers it, and shows no suggested dates", () => {
     const html = render(<LaunchList plan={plan} locale="en" />);
     expect(html).not.toContain("Suggested planning date:");
-    expect(html).toContain("Statutory deadline:");
+    expect(html).toMatch(DUE_CHIP);
     expect(html).toContain("Applies because:");
   });
 });
