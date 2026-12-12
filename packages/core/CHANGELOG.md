@@ -5,6 +5,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-12
+
 ### Changed
 
 - **launch:** registering, licensing and employer setup run side by side after the EIN, so the ready date follows the longest chain instead of adding every phase
@@ -13,6 +15,14 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 ### Removed
 
 - **launch:** the `openingDate` option, `LaunchPlan.openingDate`, `onTrack` and `slackDays`, and the CLI `--opening` flag
+
+### Breaking changes
+
+- launch plan as a dependency tree, obligations by date, no opening date
+
+### Fixed
+
+- **data:** add ten California lodging tax filing guides
 
 ## [0.20.0] - 2026-12-11
 
