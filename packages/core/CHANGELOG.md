@@ -5,6 +5,12 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.21.1] - 2026-12-12
+
+### Fixed
+
+- recurring steps follow the setup steps they belong to
+
 ## [0.21.0] - 2026-12-12
 
 ### Changed
