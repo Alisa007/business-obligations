@@ -5,6 +5,15 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Changed
+
+- **launch:** registering, licensing and employer setup run side by side after the EIN, so the ready date follows the longest chain instead of adding every phase
+- **launch:** a registered-agent duty reads "Get a registered agent" in the plan (`LaunchStep.action`)
+
+### Removed
+
+- **launch:** the `openingDate` option, `LaunchPlan.openingDate`, `onTrack` and `slackDays`, and the CLI `--opening` flag
+
 ## [0.20.0] - 2026-12-11
 
 ### Fixed

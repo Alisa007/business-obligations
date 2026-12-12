@@ -4,6 +4,16 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **ui:** the launch plan is one card per step laid out as a tree of what waits for what; the next step is marked and linked from the progress strip
+- **ui:** obligations are grouped by due date and list only recurring and ongoing duties; "Applies if" shows one chip per condition; fee states read no fee / varies / not confirmed
+- **ui:** steps show how long they take and the days estimated for their phase
+
+### Removed
+
+- **ui:** the confidence and category filters, the target opening date and the start date inputs, and the opening-date summary lines (`onSetOpening`, `LaunchPlan.onTrack`)
+
 ## [0.11.1] - 2026-12-11
 
 ### Fixed
