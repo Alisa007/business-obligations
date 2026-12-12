@@ -6,6 +6,8 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ### Fixed
 
+- **ui:** the formation and ready dates say which date their distance counts from ("in 55 days from Dec 11, 2026"), so a copy read later is not wrong
+- **ui:** "No confirmed fees" reads "No fee amounts confirmed yet" (and in Spanish), so it no longer contradicts a step that lists a fee
 - **ui:** the first layer of the launch tree spaces its steps like the layers below
 - **ui:** steps in a layer follow the plan's phase order, so "Next" is the first step to do, not the one with the nearest deadline
 - **ui:** the conditionally applicable obligations sit behind a closed disclosure, and the date note no longer mentions the launch plan

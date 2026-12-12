@@ -26,6 +26,7 @@ export const en: Messages = {
   goTo: (site) => `Go to ${site}`,
   stepDetails: "Details",
   dueShort: (date) => `Due ${date}`,
+  fromDate: (relative, date) => `${relative} from ${date}`,
   triggeredBy: (reason, schedule) =>
     `Applies because: ${reason}.${schedule ? ` Schedule: ${schedule}.` : ""}`,
   fee: (amount) => `fee ${amount}`,
@@ -34,7 +35,7 @@ export const en: Messages = {
   planMap: "Plan map",
   nextStep: "Next",
   unconfirmedFees: (count) => `${String(count)} more not confirmed`,
-  noConfirmedFees: "No confirmed fees",
+  noConfirmedFees: "No fee amounts confirmed yet",
   whatYouNeed: "What you need",
   doneSteps: (count) => `${String(count)} done`,
   noFee: "no fee",

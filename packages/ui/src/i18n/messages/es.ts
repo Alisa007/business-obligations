@@ -26,6 +26,7 @@ export const es: Messages = {
   goTo: (site) => `Ir a ${site}`,
   stepDetails: "Detalles",
   dueShort: (date) => `Vence ${date}`,
+  fromDate: (relative, date) => `${relative} desde el ${date}`,
   triggeredBy: (reason, schedule) =>
     `Se aplica porque: ${reason}.${schedule ? ` Calendario: ${schedule}.` : ""}`,
   phaseDays: (days) => `${String(days)} ${days === 1 ? "día" : "días"} estimados`,
@@ -33,7 +34,7 @@ export const es: Messages = {
   planMap: "Mapa del plan",
   nextStep: "Siguiente",
   unconfirmedFees: (count) => `${String(count)} más sin confirmar`,
-  noConfirmedFees: "Sin tarifas confirmadas",
+  noConfirmedFees: "Aún sin importes confirmados",
   whatYouNeed: "Lo que necesita",
   doneSteps: (count) => `${String(count)} hechos`,
   noFee: "sin tarifa",
