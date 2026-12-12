@@ -4,6 +4,8 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-12
+
 ### Changed
 
 - **ui:** every step card shows its level, fee and due date (or how often it recurs) as chips, without opening "Details"; the "Statutory deadline" line (message `dueOn`, now removed) became a red "Due ..." chip, used only for statutory dates, and a step with no fee data reads "Fee not confirmed" instead of showing nothing
@@ -16,6 +18,15 @@ All notable changes to `business-obligations-ui` are documented here.
 - **ui:** the first layer of the launch tree spaces its steps like the layers below
 - **ui:** steps in a layer follow the plan's phase order, so "Next" is the first step to do, not the one with the nearest deadline
 - **ui:** the conditionally applicable obligations sit behind a closed disclosure, and the date note no longer mentions the launch plan
+
+### Added
+
+- **ui:** step cards show level, fee and due date as chips
+
+### Fixed
+
+- **ui:** plan dates carry their anchor date; clearer no-fees label
+- **ui:** first-layer spacing, plan order within a layer, conditional group behind a disclosure
 
 ## [0.12.0] - 2026-12-12
 
