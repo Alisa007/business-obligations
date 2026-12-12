@@ -189,6 +189,27 @@ function phaseOf(item: ComplianceItem): LaunchPhaseId {
 }
 
 /**
+ * A step of the operate phase that waits for nothing would be drawn as a first step, and a renewal or a filing due in
+ * two years could lead a new business's list. It follows the setup it belongs to instead: the steps with the same rule
+ * and authority (a renewal follows its registration), else the last earlier phase of its own jurisdiction, so it also
+ * stays below them when one jurisdiction is shown alone.
+ */
+function followSetup(phases: LaunchPhase[]): void {
+  const setup = phases.filter((p) => p.id !== "operate").flatMap((p) => p.steps);
+  for (const step of phases.find((p) => p.id === "operate")?.steps ?? []) {
+    if (step.dependsOn.length) {
+      continue;
+    }
+    const same = setup.filter(
+      (o) => o.item.ruleId === step.item.ruleId && o.item.authority === step.item.authority,
+    );
+    const level = setup.filter((o) => o.item.jurisdiction === step.item.jurisdiction);
+    const last = level.at(-1)?.phase;
+    step.dependsOn = (same.length ? same : level.filter((o) => o.phase === last)).map((o) => o.item.id);
+  }
+}
+
+/**
  * Builds an ordered plan for opening a new business: phases with dependencies, planned dates and the
  * recurring obligations that start once the business operates.
  *
@@ -311,6 +332,7 @@ export function planLaunch(input: BusinessProfile, options: LaunchOptions = {}):
     });
   }
 
+  followSetup(phases);
   const steps = phases.flatMap((p) => p.steps);
   const plan: LaunchPlan = {
     startDate,
