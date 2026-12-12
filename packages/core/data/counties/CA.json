@@ -6733,6 +6733,37 @@
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"],
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "riverside-county.nonconstruction-occupancy-certificate",
+        "title": "Check Riverside County’s occupancy approval even when no construction is planned",
+        "authority": "County of Riverside Building and Safety",
+        "description": "For commercial premises under Riverside County Building and Safety in unincorporated Riverside County, use the county’s nonconstruction occupancy pathway when appropriate. For an already permitted business changing ownership, the county guide calls for a final Building inspection; a new tenant in the same use or a business moving into a new space generally needs Fire and Building inspections. Food preparation or service also calls for Environmental Health approval.",
+        "url": [
+          "https://building.rctlma.org/sites/g/files/aldnop406/files/2025-12/284-104_Non-Construct_CofO_TI_Guidelines_12-2025.pdf",
+          "https://building.rctlma.org/fees"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "certificate_of_occupancy",
+        "kind": "prompt",
+        "requiresUnincorporatedLocation": true
       }
     ],
     "checkedOn": "2026-10-16",

@@ -1347,6 +1347,41 @@
         ],
         "naics": ["721110", "721191"],
         "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
+      },
+      {
+        "id": "chico.downtown-business-improvement-area-application",
+        "title": "Check Chico’s additional downtown business license tax application",
+        "authority": "City of Chico Finance Office",
+        "description": "If your location is within Chico’s designated Downtown Parking and Business Improvement Area, complete the district tax application with the ordinary business license application. The extra license tax applies to businesses in that district; use the city’s district information to confirm your address rather than assuming it applies citywide.",
+        "url": [
+          "https://chicoca.gov/Business-and-Development/Business-Licenses/Business-License-Information/index.html",
+          "https://chico.ca.us/documents/Business/Business-Licenses/Apply-For-or-Renew-a-Business-License/dpbia_application.pdf"
+        ],
+        "category": "payment",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt"
       }
     ],
     "sourceUrl": [
@@ -2451,6 +2486,41 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "elk-grove.commercial-tenant-buildout-permit",
+        "title": "Get Elk Grove’s separate commercial tenant improvement permit",
+        "authority": "City of Elk Grove Building Safety, Inspection and Permits",
+        "description": "Elk Grove’s commercial permit checklist separates a shell building permit from the tenant improvement permit needed before occupancy of a tenant space. Submit a complete tenant improvement package for covered work. Check the city’s expedited review option only if the project meets its eligibility criteria.",
+        "url": [
+          "https://elkgrove.gov/building-permit-forms/commercial-building-permits",
+          "https://elkgrove.gov/commercial-building-permits/tenant-improvement-permits"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt"
       }
     ],
     "sourceUrl": ["https://www.elkgrove.gov/departments-and-divisions/business-license"],
@@ -2872,6 +2942,38 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "fremont.final-inspection-business-tax-registration",
+        "title": "Keep Fremont business tax registration current for final inspection",
+        "authority": "City of Fremont Building and Safety",
+        "description": "Fremont requires a current city business tax registration to schedule a final building inspection. Contractors working in Fremont should check that the business registration is still current before requesting the final inspection, even if their main office is outside Fremont. This is separate from the building permit.",
+        "url": ["https://www.fremont.gov/government/departments/building-safety/building-safety-faqs"],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt"
       }
     ],
     "sourceUrl": [
@@ -4310,6 +4412,41 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "lancaster.commercial-tenant-certificate",
+        "title": "Get Lancaster’s occupancy certificate for a completed tenant improvement",
+        "authority": "City of Lancaster Building and Safety",
+        "description": "Lancaster’s certificate of completion for the shell of a commercial or industrial building does not approve a tenant space. For a permitted tenant improvement, the city issues an individual certificate of occupancy after that work is completed. Submit the required certificate forms at final inspection.",
+        "url": [
+          "https://www.cityoflancasterca.org/home/showpublisheddocument/36816/636523935044230000",
+          "https://www.cityoflancasterca.org/our-city/departments-services/development-services/city-engineering/building-and-safety/inspections"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "certificate_of_occupancy",
+        "kind": "prompt"
       }
     ],
     "sourceUrl": ["https://cityoflancasterca.org/our-city/departments-services/finance/business-licensing"],
@@ -6665,6 +6802,41 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "rancho-cucamonga.commercial-business-license-attachments",
+        "title": "Prepare Rancho Cucamonga’s commercial business license attachments",
+        "authority": "City of Rancho Cucamonga Business License Division",
+        "description": "For a business at a commercial or industrial location in Rancho Cucamonga, submit the Business License Questionnaire with the new license application. The city’s application also calls for a copy of the executed lease for a leased business location. Follow the city’s instructions for any additional Planning review. These documents are not a certificate of occupancy.",
+        "url": [
+          "https://businesslicense.cityofrc.us/Apply/GettingStarted/BusinessLicense",
+          "https://www.cityofrc.us/businesslicensing"
+        ],
+        "category": "license",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt"
       }
     ],
     "sourceUrl": ["https://businesslicense.cityofrc.us/Apply/GettingStarted/BusinessLicense"],
@@ -11551,6 +11723,38 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "modesto.cfd-facilities-tax-before-occupancy",
+        "title": "Check Modesto’s project-specific facilities tax before occupancy",
+        "authority": "City of Modesto Community and Economic Development",
+        "description": "For new construction in Modesto Community Facilities District 1998-2, the city collects the applicable facilities special tax before the final building inspection or the certificate of occupancy, whichever comes first. Check whether the parcel is in that district; do not treat this property-specific tax as a citywide occupancy fee.",
+        "url": ["https://www.modestogov.com/3309/Community-Facilities-Districts-Fees"],
+        "category": "payment",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -13233,6 +13437,38 @@
         ],
         "naics": ["721110", "721191"],
         "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20"
+      },
+      {
+        "id": "redding.commercial-occupancy-closeout",
+        "title": "Complete Redding’s closeout steps before requesting occupancy",
+        "authority": "City of Redding Development Services",
+        "description": "For a Redding commercial project that requires an occupancy certificate, get all final inspections approved, provide the required final documents and pay outstanding fees. Allow for the city to complete project-specific review rather than relying on the faster issuance process it describes for some new single-family buildings.",
+        "url": ["https://files.cityofredding.gov/government/departments/development_services/faqs.php"],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "certificate_of_occupancy",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -15457,6 +15693,41 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "livermore.temporary-commercial-occupancy",
+        "title": "Request Livermore temporary occupancy before the final inspection",
+        "authority": "City of Livermore Building Division",
+        "description": "If you need to occupy a Livermore commercial building before final inspection, request a Temporary Certificate of Occupancy on the city’s separate form. Identify the permit and the outstanding corrections from the inspection report. Final occupancy still requires city acceptance of the corrections. The temporary certificate expires if they are not completed within 30 days of issuance unless the city approves a written extension.",
+        "url": [
+          "https://www.livermoreca.gov/home/showpublisheddocument/13172/638931871962530000",
+          "https://www.livermoreca.gov/departments/community-development/permit-center/applications-and-forms"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -20498,6 +20769,38 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "woodland.commercial-building-occupancy-approval",
+        "title": "Obtain Woodland’s commercial occupancy certificate after final approval",
+        "authority": "City of Woodland Building Division",
+        "description": "For commercial new construction or additions in Woodland, the Building Division issues the occupancy certificate after the final inspection, completion of permitted work and clearance of applicable city department conditions. Do not assume passing a single inspection is sufficient to occupy the project.",
+        "url": ["https://www.cityofwoodland.gov/328/Permits-Plan-Checking"],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "certificate_of_occupancy",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-10-18",
