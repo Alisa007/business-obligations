@@ -262,6 +262,41 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "anaheim.outdoor-assembly-fire-permit",
+        "title": "Check Anaheim’s fire permit for outdoor assembly and seasonal lots",
+        "authority": "City of Anaheim Fire and Rescue",
+        "description": "Anaheim requires a Fire and Rescue operational permit for covered outdoor assembly with planned attendance above 1,000 people, and for a Christmas tree or pumpkin patch lot. Check with the city about any separate event or assembly requirements; attendance at or below 1,000 does not waive other applicable permits.",
+        "url": ["https://codelibrary.amlegal.com/codes/anaheim/latest/anaheim_ca/0-0-0-100258"],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "fire_permit",
+        "kind": "prompt",
+        "naics": ["561920", "711310", "711320"],
+        "activities": [
+          "event-venue",
+          "special-event",
+          "place-of-assembly",
+          "event-organizer",
+          "public-entertainment"
+        ]
       }
     ],
     "sourceUrl": ["https://www.anaheim.net/571/Existing-Business"],
@@ -2555,6 +2590,41 @@
         "kind": "prompt",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling", "tenant-improvement"]
+      },
+      {
+        "id": "elk-grove.temporary-event-use-approval",
+        "title": "Check Elk Grove’s temporary use permit for your event site",
+        "authority": "City of Elk Grove Planning Department",
+        "description": "For an event site in Elk Grove that is not specifically licensed to host events, apply to Planning for a Temporary Use Permit. A park reservation, city permit and any Cosumnes CSD special event approval are distinct. Check the city’s site and event instructions if the event involves road closures, tents or food vendors.",
+        "url": ["https://elkgrove.gov/events/event-permits"],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "zoning",
+        "kind": "prompt",
+        "naics": ["561920", "711310", "711320"],
+        "activities": [
+          "event-venue",
+          "special-event",
+          "place-of-assembly",
+          "event-organizer",
+          "public-entertainment"
+        ]
       }
     ],
     "sourceUrl": ["https://www.elkgrove.gov/departments-and-divisions/business-license"],
@@ -4220,6 +4290,41 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "irvine.special-event-application-lead-time",
+        "title": "Check Irvine’s special event application lead time",
+        "authority": "City of Irvine Community Services",
+        "description": "For a special event affecting multiple Irvine departments, the city lists at least 30 days for a minor event with fewer than 1,500 people and at least six months for a major event with more than 1,500. Ask the city to classify an event with exactly 1,500 people or other unusual circumstances. Separate structure and food approvals may apply.",
+        "url": ["https://www.cityofirvine.gov/facility-reservations/special-event-permit-application"],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt",
+        "naics": ["561920", "711310", "711320"],
+        "activities": [
+          "event-venue",
+          "special-event",
+          "place-of-assembly",
+          "event-organizer",
+          "public-entertainment"
+        ]
       }
     ],
     "sourceUrl": ["https://cityofirvine.org/business-licensing"],
@@ -7776,6 +7881,41 @@
         ],
         "obligationType": "certificate_of_occupancy",
         "kind": "prompt"
+      },
+      {
+        "id": "sacramento.entertainment-permit-type",
+        "title": "Choose Sacramento’s permit for public entertainment",
+        "authority": "City of Sacramento Entertainment Services Division",
+        "description": "Sacramento requires an Entertainment Permit for covered entertainment open to the public on private property, unless an exemption applies. The city offers a two-year General permit for ongoing entertainment, a Temporary permit for a one-time event, and a Limited permit when entertainment is secondary and the venue meets the limits, including occupancy of 299 or less. These are separate from a public-street special event permit.",
+        "url": ["https://www.cityofsacramento.gov/ccs/esd/entertainment"],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt",
+        "naics": ["561920", "711310", "711320"],
+        "activities": [
+          "event-venue",
+          "special-event",
+          "place-of-assembly",
+          "event-organizer",
+          "public-entertainment"
+        ]
       }
     ],
     "sourceUrl": ["https://www.cityofsacramento.gov/finance/revenue/business-operations-tax"],
@@ -8685,6 +8825,44 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "san-francisco.operational-fire-permit-change",
+        "title": "Get a new San Francisco operational fire permit when covered operations change",
+        "authority": "City of San Francisco Fire Department",
+        "description": "For activities that require an operational fire permit in San Francisco, get the permit before starting the regulated activity. The permit cannot be transferred; the Fire Code requires a new permit on a change in occupancy, operation, tenancy or ownership. If nothing has changed, follow the period shown on the existing permit rather than assuming a new application every time.",
+        "url": [
+          "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_fire/0-0-0-47841",
+          "https://sf-fire.org/214-submittal-guidelines-and-requirements-fire-permit-applications"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "fire_permit",
+        "kind": "prompt",
+        "naics": ["561920", "711310", "711320"],
+        "activities": [
+          "event-venue",
+          "special-event",
+          "place-of-assembly",
+          "event-organizer",
+          "public-entertainment"
+        ]
       }
     ],
     "sourceUrl": ["https://sftreasurer.org/business"],
@@ -16411,6 +16589,43 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "newport-beach.special-event-level-three",
+        "title": "Check Newport Beach’s Level 3 special event filing cutoffs",
+        "authority": "City of Newport Beach Recreation and Senior Services",
+        "description": "File a covered Newport Beach Special Event Permit through the CiViC Portal. For a Level 3 event the city recommends applying six to nine months ahead, charges late fees less than 120 calendar days ahead, and denies applications received less than 90 calendar days ahead. Confirm your permit level; other levels use different cutoffs.",
+        "url": [
+          "https://www.newportbeachca.gov/government/departments/recreation-senior-services/special-event-permit-application"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt",
+        "naics": ["561920", "711310", "711320"],
+        "activities": [
+          "event-venue",
+          "special-event",
+          "place-of-assembly",
+          "event-organizer",
+          "public-entertainment"
+        ]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -19306,6 +19521,41 @@
         "kind": "prompt",
         "naics": ["711310", "711320", "722410"],
         "activities": ["place-of-assembly", "assembly-venue", "event-venue"]
+      },
+      {
+        "id": "lodi.commercial-move-in-occupancy-approval",
+        "title": "Get Lodi’s commercial move-in occupancy approval",
+        "authority": "City of Lodi Building Division",
+        "description": "Lodi’s business move-in packet calls for department approvals before occupancy and a tenant improvement permit for a change in use or occupancy. Provide the required floor plan for Building review unless the space has an active or final permit for the tenant requesting utility connection. This is separate from any Fire Operational Permit.",
+        "url": [
+          "https://www.lodi.gov/DocumentCenter/View/9623/Business-Move-In-Packet-PDF#page=9",
+          "https://www.lodi.gov/2469/Department-Updates"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "certificate_of_occupancy",
+        "kind": "prompt"
       }
     ],
     "checkedOn": "2026-10-18",
@@ -28479,6 +28729,41 @@
             "op": "!=",
             "value": true
           }
+        ]
+      },
+      {
+        "id": "culver-city.special-event-fire-review",
+        "title": "Submit Culver City special events for fire review",
+        "authority": "City of Culver City Fire Department",
+        "description": "Submit covered special events and assemblies to Culver City Fire for review before operating. Include the required site and floor plans. Obtain the applicable event permit and meet any pre-opening conditions; an event tent larger than 400 square feet requires a separate fire permit under the local code.",
+        "url": ["https://codelibrary.amlegal.com/codes/culvercity/latest/culvercity_ca/0-0-0-5112"],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "fire_permit",
+        "kind": "prompt",
+        "naics": ["561920", "711310", "711320"],
+        "activities": [
+          "event-venue",
+          "special-event",
+          "place-of-assembly",
+          "event-organizer",
+          "public-entertainment"
         ]
       }
     ],
@@ -39325,6 +39610,44 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "canyon-lake.carnival-fair-fire-permit",
+        "title": "Get Canyon Lake’s fire operational permit for covered events",
+        "authority": "City of Canyon Lake Fire Department",
+        "description": "Canyon Lake requires a detailed event plan and a Fire Code operational permit for a covered carnival, fair or special event. Check the separate city event permit when applicable: its criteria separately include an expected 100 or more participants and spectators. The general event permit does not replace the fire approval.",
+        "url": [
+          "https://codelibrary.amlegal.com/codes/canyonlakeca/latest/canyonlake_ca/0-0-0-31122",
+          "https://codelibrary.amlegal.com/codes/canyonlakeca/latest/canyonlake_ca/0-0-0-25021"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "fire_permit",
+        "kind": "prompt",
+        "naics": ["561920", "711310", "711320"],
+        "activities": [
+          "event-venue",
+          "special-event",
+          "place-of-assembly",
+          "event-organizer",
+          "public-entertainment"
+        ]
       }
     ],
     "sourceUrl": ["https://www.canyonlakeca.gov/businesslicense"],
