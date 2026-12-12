@@ -13,6 +13,7 @@ import {
   ObligationsList,
   type ObligationFilters,
 } from "../index";
+import { stepLayers } from "./StepTree";
 
 const profile: BusinessProfile = {
   entityType: "llc",
@@ -148,6 +149,39 @@ describe("business-obligations-ui", () => {
         </TamaguiProvider>,
       ),
     ).not.toContain("conditionally applicable");
+  });
+
+  it("keeps the conditional group of a date-grouped list behind a closed disclosure, and the note free of the launch plan", () => {
+    const item = items[0];
+    const maybe = { ...item, id: "maybe-3", title: "Only with a payroll" };
+    const html = renderToStaticMarkup(
+      <TamaguiProvider config={tamaguiConfig} defaultTheme="light">
+        <ObligationsList
+          items={items}
+          conditional={[{ item: maybe, when: [{ field: "employeeCount", values: [1, 2] }] }]}
+          asOf="2026-11-02"
+          filters={filters()}
+          onFilters={() => undefined}
+          groupBy="date"
+        />
+      </TamaguiProvider>,
+    );
+    // heading and count stay visible; the cards are in the page, inside a <details> that is not open
+    expect(html).toContain("Conditionally applicable");
+    expect(html).toContain("Show the 1 that may apply");
+    const start = html.indexOf("Show the 1 that may apply");
+    expect(html.lastIndexOf("<details", start)).toBeGreaterThan(-1);
+    expect(html.slice(html.lastIndexOf("<details", start), start)).not.toMatch(/\bopen\b/);
+    expect(html.indexOf("Only with a payroll")).toBeGreaterThan(start);
+    expect(html).not.toContain("launch plan");
+  });
+
+  it("keeps the steps of a layer in the plan's order", () => {
+    // every step that waits for nothing is in the first layer, in plan order, whatever its dates
+    const first = stepLayers(plan.steps)[0] ?? [];
+    expect(first.map((step) => step.item.id)).toEqual(
+      plan.steps.filter((step) => step.dependsOn.length === 0).map((step) => step.item.id),
+    );
   });
 
   it("shows conditionally applicable items in the launch list too, grouped by level, without a checkbox", () => {

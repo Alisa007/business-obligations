@@ -4,6 +4,12 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **ui:** the first layer of the launch tree spaces its steps like the layers below
+- **ui:** steps in a layer follow the plan's phase order, so "Next" is the first step to do, not the one with the nearest deadline
+- **ui:** the conditionally applicable obligations sit behind a closed disclosure, and the date note no longer mentions the launch plan
+
 ## [0.12.0] - 2026-12-12
 
 ### Changed

@@ -2,6 +2,7 @@ import type { ComplianceItem } from "business-obligations";
 import { Button, Input, Text, XStack, YStack } from "tamagui";
 import { WithLocale, useI18n } from "../i18n/context";
 import type { Messages } from "../i18n/messages";
+import { Disclosure } from "../shared/Disclosure";
 import { Chip } from "../shared/primitives";
 import { CompactGroup, type LevelLink } from "./CompactGroup";
 import { ConditionChip } from "./ConditionChip";
@@ -225,28 +226,31 @@ function ObligationsListBody({
                   {shownConditional.length}
                 </Chip>
               </XStack>
-              <Text fontSize="sm" color="placeholder-color" paddingBottom="2">
-                {m.conditionalNote}
-              </Text>
-              <YStack gap="3">
-                {[...shownConditional]
-                  .sort((a, b) => dueOrder(a.item, b.item))
-                  .map(({ item, when }) => (
-                    <YStack key={item.id} opacity={0.8}>
-                      <ObligationCard
-                        item={item}
-                        asOf={asOf}
-                        titleOf={(id) => titleById.get(id)}
-                        showLevel
-                        note={
-                          <XStack gap="1.5" flexWrap="wrap">
-                            <ConditionChip when={when} onEditField={onEditField} />
-                          </XStack>
-                        }
-                      />
-                    </YStack>
-                  ))}
-              </YStack>
+              {/* closed until opened, but in the page: the cards are many and only some will apply */}
+              <Disclosure label={m.showConditional(shownConditional.length)}>
+                <Text fontSize="sm" color="placeholder-color" paddingTop="2" paddingBottom="2">
+                  {m.conditionalNote}
+                </Text>
+                <YStack gap="3">
+                  {[...shownConditional]
+                    .sort((a, b) => dueOrder(a.item, b.item))
+                    .map(({ item, when }) => (
+                      <YStack key={item.id} opacity={0.8}>
+                        <ObligationCard
+                          item={item}
+                          asOf={asOf}
+                          titleOf={(id) => titleById.get(id)}
+                          showLevel
+                          note={
+                            <XStack gap="1.5" flexWrap="wrap">
+                              <ConditionChip when={when} onEditField={onEditField} />
+                            </XStack>
+                          }
+                        />
+                      </YStack>
+                    ))}
+                </YStack>
+              </Disclosure>
             </YStack>
           )}
         </>
