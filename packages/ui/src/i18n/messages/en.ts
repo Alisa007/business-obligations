@@ -56,7 +56,8 @@ export const en: Messages = {
   yes: "yes",
   no: "no",
   dateNote:
-    "Statutory deadlines are set by the agency. The launch plan’s suggested dates are only planning targets.",
+    "Statutory deadlines are set by the agency. Confirm each date with the agency before relying on it.",
+  showConditional: (count) => `Show the ${String(count)} that may apply`,
   conditionalHeading: "Conditionally applicable",
   dateGroups: {
     overdue: "Overdue",

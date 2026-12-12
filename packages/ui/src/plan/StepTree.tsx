@@ -6,7 +6,8 @@ import { useI18n } from "../i18n/context";
 
 /**
  * Groups the steps into layers by what they wait for: a step sits one layer below the deepest step it depends on.
- * Steps that wait for the same things end up in the same layer, in the order the plan gives them.
+ * Steps that wait for the same things end up in the same layer, in the order the plan gives them (phase by phase), so
+ * the first one is the one to do first, not the one with the nearest legal deadline.
  */
 export function stepLayers(steps: LaunchStep[]): LaunchStep[][] {
   const byId = new Map(steps.map((step) => [step.item.id, step]));
@@ -30,11 +31,7 @@ export function stepLayers(steps: LaunchStep[]): LaunchStep[][] {
   for (const step of steps) {
     (layers[depthOf(step)] ??= []).push(step);
   }
-  // Steps that run side by side go longest first, so the one that sets the pace is at the top.
-  const days = (step: LaunchStep) => (step.target ? Date.parse(step.target) - Date.parse(step.start) : 0);
-  return layers
-    .filter((layer) => layer.length > 0)
-    .map((layer) => (layer.length > 1 ? layer.slice().sort((a, b) => days(b) - days(a)) : layer));
+  return layers.filter((layer) => layer.length > 0);
 }
 
 const LINE = "border-color";
@@ -51,9 +48,20 @@ const MAX_DEPTH = 4;
  * A step hanging from the one above: a vertical line runs down from the parent along the left, and an elbow leads off
  * it to this step's card. The line stops at the last step of its layer.
  */
-function Hang({ children, last, root }: { children: ReactNode; last: boolean; root: boolean }) {
+function Hang({
+  children,
+  first,
+  last,
+  root,
+}: {
+  children: ReactNode;
+  first: boolean;
+  last: boolean;
+  root: boolean;
+}) {
   if (root) {
-    return <YStack>{children}</YStack>;
+    // no line in the first layer, but the rows keep the same space between them as in the layers below
+    return <YStack paddingTop={first ? 0 : SPACE}>{children}</YStack>;
   }
   const left = RAIL - INDENT;
   return (
@@ -135,7 +143,12 @@ export function StepTree({
             paddingLeft={Math.min(index, MAX_DEPTH) * INDENT}
           >
             {rows.map((row, position) => (
-              <Hang key={position} root={index === 0} last={position === rows.length - 1}>
+              <Hang
+                key={position}
+                root={index === 0}
+                first={position === 0}
+                last={position === rows.length - 1}
+              >
                 {row}
               </Hang>
             ))}
