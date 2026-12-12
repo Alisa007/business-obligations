@@ -71,6 +71,24 @@ describe("planLaunch", () => {
     expect(sales.dependsOn).toContain(einStep.item.id);
   });
 
+  it("puts every recurring step after setup steps of its own jurisdiction, so none leads a list", () => {
+    const ids = new Set(plan.steps.map((s) => s.item.id));
+    const operate = plan.phases.find((p) => p.id === "operate")!.steps;
+    for (const step of operate) {
+      const setup = plan.steps.filter(
+        (o) => o.phase !== "operate" && o.item.jurisdiction === step.item.jurisdiction,
+      );
+      if (!setup.length) {
+        continue;
+      }
+      expect(step.dependsOn.length).toBeGreaterThan(0);
+      for (const id of step.dependsOn) {
+        expect(ids.has(id)).toBe(true);
+        expect(plan.steps.find((o) => o.item.id === id)!.phase).not.toBe("operate");
+      }
+    }
+  });
+
   it("honours custom allowances", () => {
     const quick = planLaunch(profile, { startDate: "2026-11-02", allowanceDays: { license: 5 } });
     expect(quick.readyDate < plan.readyDate).toBe(true);
