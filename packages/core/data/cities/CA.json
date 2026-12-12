@@ -151,11 +151,11 @@
         "title": "Obtain and renew an Anaheim business tax certificate",
         "category": "license",
         "authority": "City of Anaheim Business License Office",
-        "description": "Every business in the city needs a business license (tax certificate), which is valid for one year; the city mails a renewal notice about 30 days before it expires, but not receiving it does not excuse a late renewal. A minimum $37 processing fee applies to each initial or renewed application. Operating without a license or paying a renewal late costs a penalty of 10% or $10, whichever is greater, for each month delinquent, plus 1.5% per month.",
+        "description": "Apply for a city business license (tax certificate) when required. For operators of rental apartments, the city says it is required at five or more rental units, counting units across Anaheim properties, not just within a single building. Other business activities may separately require a certificate. The certificate is valid for one year; renew before it expires even if no renewal notice arrives. Check the city for the current processing fee and late penalties.",
         "rrule": "FREQ=YEARLY",
         "anchor": "license_issued",
-        "deadline": "Before opening, then renew before the one-year certificate expires",
-        "url": ["https://www.anaheim.net/571/Existing-Business"],
+        "deadline": "If a certificate is required, obtain it before opening and renew before it expires",
+        "url": ["https://www.anaheim.net/571/Existing-Business", "https://www.anaheim.net/m/FAQ"],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -228,6 +228,40 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "anaheim.quality-rental-housing-certification",
+        "title": "Complete Anaheim’s quality rental housing certification when notified",
+        "category": "recordkeeping",
+        "authority": "City of Anaheim Quality Rental Housing Program",
+        "description": "For covered properties with two or more residential rental units, complete the city's Declaration of Compliance and Ownership Information after receiving the Quality Rental Housing packet. The city instructions give 60 days from the date on the letter. This housing compliance program is separate from the rental apartment business-license threshold.",
+        "url": ["https://www.anaheim.net/690/Quality-Rental-Housing-Program"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://www.anaheim.net/571/Existing-Business"],
@@ -3879,6 +3913,42 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "lancaster.residential-rental-housing-license",
+        "title": "Check Lancaster’s rental housing business license and inspection pathway",
+        "category": "license",
+        "authority": "City of Lancaster Finance and Code Enforcement",
+        "description": "For a covered residential rental unit that the owner does not occupy, check the rental housing business license under Lancaster Municipal Code Chapter 5.40, rather than assuming the ordinary city license is the only requirement. Follow the city's separate Preservation Inspection Program for applicable inspections and fees.",
+        "url": [
+          "https://www.cityoflancasterca.org/home/showpublisheddocument/44990/638084404660970000#page=86"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://cityoflancasterca.org/our-city/departments-services/finance/business-licensing"],
@@ -8124,6 +8194,43 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "santa-ana.residential-rent-registry",
+        "title": "Register covered Santa Ana rental units or file the applicable exemption",
+        "category": "registration",
+        "authority": "City of Santa Ana Rent Stabilization Division",
+        "description": "Use the city's Rental Registry to register each covered rental unit. After initial registration, the municipal code requires annual filings, including applicable exemption claims, on or before July 1. Check the current registry for instructions. Registration is separate from the business tax certificate.",
+        "url": [
+          "https://publicdocs.santa-ana.org/WebLink/DocView.aspx?cr=1&dbid=1&id=137974&page=17",
+          "https://slate.tolemi.com/c/santa-ana-ca"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://www.santa-ana.org/business-license-general-info/"],
@@ -39269,6 +39376,40 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "el-cerrito.annual-residential-rent-registry",
+        "title": "Submit El Cerrito’s annual rent report with business license renewal",
+        "category": "filing",
+        "authority": "City of El Cerrito Rent Registry",
+        "description": "Owners of covered residential rentals must report rents and other required unit information in the city's Rent Registry during business license renewal. Follow the applicable reporting window and online instructions; the July 31, 2026 cutoff applied to the 2026 cycle. This filing does not replace rental inspection registration.",
+        "url": ["https://www.el-cerrito.org/rentregistry"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://www.elcerrito.gov/151/Business-Licenses"],
@@ -45303,6 +45444,40 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "pinole.residential-rental-enrollment-and-inspection",
+        "title": "Update Pinole rental enrollment and keep the inspection certificate current",
+        "category": "recordkeeping",
+        "authority": "City of Pinole Residential Health and Safety Rental Inspection Program",
+        "description": "Use the city's rental inspection platform to update enrollment within 30 days of changes such as a new tenant, rent change or vacancy. The city typically inspects once every three years even though program fees are billed annually. Keep the Certificate of Compliance current and meet the December 31 enrollment and payment requirements; check the city's transition instructions for your certificate category.",
+        "url": ["https://www.pinole.gov/inspections/"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://www.pinole.gov/doing-business/business-licenses-permits-inspections/"],
@@ -47196,6 +47371,74 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "san-pablo.residential-rent-registry",
+        "title": "Register covered San Pablo rental units and renew annually",
+        "category": "registration",
+        "authority": "City of San Pablo Rent Registry",
+        "description": "Register a covered residential rental unit within 30 days of renting, leasing, or offering it for occupancy, and renew the registration and pay the fee every year. The city's rental inspection certificate and business license are separate.",
+        "url": ["https://www.sanpabloca.gov/2864/Rent-Registry"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "san-pablo.residential-rental-compliance-certificate",
+        "title": "Check San Pablo’s rental certificate of compliance",
+        "category": "permit",
+        "authority": "City of San Pablo Residential Health and Safety Program",
+        "description": "Non-owner-occupied homes more than three years old generally need a current city Rental Certificate of Compliance. Apply if no rental certificate was previously issued or the existing one has less than 30 days left. Check the city's exceptions for a recent sale and an existing valid resale certificate. Rent registration is separate.",
+        "url": ["https://www.sanpabloca.gov/865/Residential-Health-Safety"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://www.sanpabloca.gov/907/Business-License", "https://calgold.ca.gov/Home/Index"],
