@@ -885,6 +885,42 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "berkeley.residential-rental-business-tax-class",
+        "title": "Use the correct Berkeley rental business tax classification",
+        "category": "payment",
+        "authority": "City of Berkeley Finance Department",
+        "description": "Berkeley has separate gross-receipts business tax classifications for owners of five or more residential rental units and other real-property rentals. Use the city rental worksheet to check the ownership count and allowable exemptions before reporting. Five units changes the rate class; it is not a blanket license exemption for smaller rentals.",
+        "url": [
+          "https://berkeleyca.gov/doing-business/operating-berkeley/business-tax/business-tax-classifications-tax-rates"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": [
@@ -2132,6 +2168,40 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "el-monte.residential-rental-business-license",
+        "title": "Get an El Monte business license for covered residential rentals",
+        "category": "license",
+        "authority": "City of El Monte Business License Office",
+        "description": "El Monte requires a business license for residential rental property owners with one or more units. The city reinstated licensing for owners with four or fewer residential rental units in 2019, so a small portfolio alone is not an exemption. Use the city's business license instructions for the initial application and renewal.",
+        "url": ["https://www.elmonteca.gov/357/Business-License"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://www.elmonteca.gov/DocumentCenter/View/5611"],
@@ -3964,7 +4034,7 @@
         "title": "Renew Long Beach business license",
         "category": "license",
         "authority": "City of Long Beach Financial Management, Business License Division",
-        "description": "Every business operating in Long Beach needs a general business license. No renewal application is needed: the city mails an annual bill and payment by the delinquent date printed on it renews the license.",
+        "description": "Check whether a Long Beach business license is required for your activity; residential rental operators have separate property-specific tax rules. For an existing general license, the city mails an annual bill. Pay by the delinquent date printed on the bill to renew without a separate renewal application.",
         "rrule": "FREQ=YEARLY",
         "anchor": "license_issued",
         "deadline": "Delinquent date printed on the annual bill",
@@ -4093,6 +4163,43 @@
         "url": [
           "https://www.longbeach.gov/globalassets/city-clerk/media-library/documents/public-notices/ordinances/ord-26-0004#page=30",
           "https://www.longbeach.gov/lbcd/enforcement/prhip/"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "long-beach.residential-rental-business-license-tax",
+        "title": "Check Long Beach’s residential rental business license tax unit count",
+        "category": "payment",
+        "authority": "City of Long Beach Business Licensing",
+        "description": "Under the city’s business tax code, the residential rental business tax applies to a rented unit that is one of at least four residential units under one roof or on one parcel, counting owner-occupied units or rooms under the tax rule. Check the current tax schedule and do not reuse the different unit-count rules for the Proactive Rental Housing Inspection Program.",
+        "url": [
+          "https://library.municode.com/ca/long_beach/codes/municipal_code?nodeId=TIT3REFI_CH3.80BULITA_DIVIIIMBULITA_3.80.233TAREREPR",
+          "https://www.longbeach.gov/finance/business-license/Sidewalk-Vending-Regulations-Reference-List/"
         ],
         "appliesTo": ["all"],
         "frequency": "ongoing",
@@ -5201,6 +5308,40 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "oakland.residential-rental-gross-receipts-tax",
+        "title": "Report Oakland residential rent on the business tax renewal",
+        "category": "payment",
+        "authority": "City of Oakland Revenue Management Bureau",
+        "description": "Calculate Oakland business tax for covered landlords using annual gross rental receipts and the applicable rental tax class. The city identifies rent collected through third-party platforms and Section 8 in its landlord tax guidance. Report receipts with the Business Tax Certificate renewal, generally due March 1, and check owner-occupied relief separately from any Rent Adjustment Program fee.",
+        "url": ["https://www.oaklandca.gov/Business/For-Landlords/Business-Taxes-for-Landlords"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://www.oaklandca.gov/services/apply-for-a-business-tax-certificate"],
@@ -5645,6 +5786,43 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "orange-ca.apartment-rental-business-tax-report",
+        "title": "Report gross apartment rental receipts to the City of Orange",
+        "category": "payment",
+        "authority": "City of Orange Business License Division",
+        "description": "The City of Orange requires apartment complex owners to maintain a business license and report gross rental receipts. Use the city's apartment rental application or renewal materials rather than applying a nonresidential rental classification. Check with the city for applicability to your property type and the current rate.",
+        "url": [
+          "https://www.cityoforange.org/our-city/departments/finance/business-license-information/faqs",
+          "https://www.cityoforange.org/home/showpublisheddocument/2036/637708585267100000#page=1"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": [
@@ -6088,6 +6266,40 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "rancho-cucamonga.residential-rental-business-tax-class",
+        "title": "Check Rancho Cucamonga’s rental business tax on contiguous property",
+        "category": "payment",
+        "authority": "City of Rancho Cucamonga Business Licensing",
+        "description": "The municipal business license code places rental operations with four or more units, rooms or spaces on contiguous city property in the rental gross-receipts tax classification. For a covered long-term residential rental, check this classification when filing or renewing the city business license. Do not aggregate unrelated parcels for this particular test.",
+        "url": ["https://ecode360.com/43285209"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://businesslicense.cityofrc.us/Apply/GettingStarted/BusinessLicense"],
@@ -6643,6 +6855,43 @@
         "description": "Within the City of Sacramento, submit a Rental Housing Program Registration Form for each covered rental property even if the city has not contacted you. File the city exemption application if eligible. If approved for self-certification, inspect each unit annually and on a change of tenancy. This is the city program, not the county program.",
         "url": [
           "https://www.cityofsacramento.gov/community-development/code-compliance/rental-info-hub/rental-housing"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "sacramento.residential-rental-business-operations-tax",
+        "title": "Check Sacramento’s residential rental business operations tax",
+        "category": "payment",
+        "authority": "City of Sacramento Revenue Division",
+        "description": "For the City of Sacramento residential rental category, operators with four or more residential rental units pay the annual Business Operations Tax; the code exempts operators with fewer than four units from paying this particular tax. Check the city's instructions and keep this tax separate from the rental inspection registration.",
+        "url": [
+          "https://codelibrary.amlegal.com/codes/sacramentoca/latest/sacramento_ca/0-0-0-4836",
+          "https://www.cityofsacramento.gov/content/dam/portal/finance/Revenue/permits-and-taxes/Residential-Rental-Tax-Insert-Template-DO-NOT-DELETE.pdf#page=1"
         ],
         "appliesTo": ["all"],
         "frequency": "ongoing",
@@ -7824,6 +8073,42 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "san-jose.residential-rental-unit-business-tax",
+        "title": "Use San José’s residential rental unit count for business tax",
+        "category": "payment",
+        "authority": "City of San José Finance Department",
+        "description": "San José generally calculates business tax for residential rentals using the number of rental units rather than the usual employee-based schedule. Check the Finance Department's residential rental rate table and any applicable exceptions in the municipal code. This tax is separate from the Housing Department rent registry and residential occupancy permit.",
+        "url": [
+          "https://www.sanjoseca.gov/your-government/departments-offices/finance/business-tax-registration/business-tax-rates"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": [
@@ -8390,6 +8675,43 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "santa-clara.residential-rental-unit-license-tax",
+        "title": "Check Santa Clara’s rental unit tax and affidavit",
+        "category": "payment",
+        "authority": "City of Santa Clara Finance Department",
+        "description": "The city rental-unit business tax applies when an operator has three or more rental units in the city. For covered rentals, complete the Rental Unit License Application affidavit and check the current per-unit rate and separate mediation surcharge. Do not assume the units must all be at one address.",
+        "url": [
+          "https://www.santaclaraca.gov/our-city/departments-a-f/finance/business-tax-license",
+          "https://ecode360.com/47547017"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": [
@@ -18714,6 +19036,42 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "south-san-francisco.residential-rental-business-license",
+        "title": "Check South San Francisco’s license for rentals longer than 30 days",
+        "category": "license",
+        "authority": "City of South San Francisco Finance Department",
+        "description": "Owners making residential property available for occupancy longer than 30 days must maintain a city business license. The city excludes owner-occupied dwellings where the owner rents one or more rooms to tenants. Do not apply that room-rental exception to a separate rental dwelling without checking with the city.",
+        "url": [
+          "https://www.ssfca.gov/Departments/Economic-and-Community-Development/Divisions/Housing-Division/Resources-for-Homeowners"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-18",
