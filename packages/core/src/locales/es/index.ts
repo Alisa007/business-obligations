@@ -76,6 +76,7 @@ import caRentalHousing145 from "./strings/california-rental-housing-audit-145.js
 import caRentalHousing146 from "./strings/california-rental-housing-audit-146.json";
 import caRentalTax147 from "./strings/california-rental-tax-audit-147.json";
 import caRentalTax148 from "./strings/california-rental-tax-audit-148.json";
+import caRentalTax149 from "./strings/california-rental-tax-audit-149.json";
 import caVending138 from "./strings/california-sidewalk-vending-audit-138.json";
 import caVending137 from "./strings/california-sidewalk-vending-audit-137.json";
 import caVending136 from "./strings/california-sidewalk-vending-audit-136.json";
@@ -266,6 +267,7 @@ export const es: Catalog = {
     ...caRentalHousing146,
     ...caRentalTax147,
     ...caRentalTax148,
+    ...caRentalTax149,
     ...caLicenseRenewals65,
     ...caLicenseRenewals66,
     ...caLicenseRenewals67,

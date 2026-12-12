@@ -4327,10 +4327,11 @@
         "title": "Obtain and renew Los Angeles Business Tax Registration Certificate",
         "category": "license",
         "authority": "Los Angeles Office of Finance",
-        "description": "Register for the Los Angeles business tax and file an annual renewal even if no tax is due. The tax is due January 1; confirm the current penalty-free filing cutoff with the Office of Finance, normally the last day of February. A registered small business may qualify for an exemption if prior-year worldwide gross receipts were $100,000 or less and it files the renewal on time.",
+        "description": "Register for the Los Angeles business tax and file an annual renewal even if no tax is due. The tax is due January 1; confirm the current penalty-free filing cutoff with the Office of Finance, normally the last day of February. A registered small business may qualify for an exemption if prior-year worldwide gross receipts were $100,000 or less and it files the renewal on time. Check the separate residential rental thresholds if you are a landlord.",
         "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
         "deadlineNote": "confirm the current February filing cutoff",
         "url": [
+          "https://finance.lacity.gov/rental-dwelling-faq",
           "https://finance.lacity.gov/register-new-business",
           "https://finance.lacity.gov/business-tax-renewal-instructions",
           "https://finance.lacity.gov/small-business-exemption-faq",
@@ -4602,6 +4603,43 @@
         "authority": "Los Angeles Housing Department",
         "description": "File the city Rent Registry for covered units through the Los Angeles Housing Department. Report rents and tenancy information and complete the applicable annual registration. The city instructs landlords to report rent amounts by the last day of February. Check whether the Rent Stabilization Ordinance or Just Cause Ordinance applies. The Rent Registry form is separate from the housing inspection process.",
         "url": ["https://housing.lacity.gov/rental-property-owners/rent-registry"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "los-angeles.residential-rental-business-tax",
+        "title": "Check Los Angeles’ business tax certificate for residential rentals",
+        "category": "license",
+        "authority": "City of Los Angeles Office of Finance",
+        "description": "If you rent four or more residential units across the City of Los Angeles, get a Business Tax Registration Certificate and report rental income. One certificate can cover multiple city properties; list the properties when applying. Three or fewer city units are not liable under this particular classification. This is separate from the Housing Department’s rent registry and inspections.",
+        "url": [
+          "https://finance.lacity.gov/rental-dwelling-faq",
+          "https://finance.lacity.gov/tax-information-booklet"
+        ],
         "appliesTo": ["all"],
         "frequency": "ongoing",
         "feeDetail": {
@@ -6582,6 +6620,43 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "richmond.residential-rental-business-license",
+        "title": "Maintain a Richmond business license for each rental property",
+        "category": "license",
+        "authority": "City of Richmond Finance Department",
+        "description": "Richmond instructs landlords to keep a current business license for each rental property they operate in the city. Pay the business license tax through the city’s licensing process. The rental housing fee, tenancy registry and property inspection program do not replace the license.",
+        "url": [
+          "https://www.ci.richmond.ca.us/4832/Billing",
+          "https://www.ci.richmond.ca.us/66/Business-Licenses"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://www.ci.richmond.ca.us/66/Business-Licenses"],
@@ -7333,8 +7408,9 @@
         "title": "Check San Diego Rental Unit Business Tax",
         "authority": "City of San Diego Office of the City Treasurer",
         "category": "payment",
-        "description": "Check the separate city tax on residential rental property, including property held out for rent for more than six days in the calendar year. Existing owners generally pay by March 1; new owners generally pay within 30 days after the bill is mailed. Verify your exemptions, property and bill. This is not the short-term rental license or transient occupancy tax.",
+        "description": "Check the separate city tax on residential rental property, including property held out for rent for more than six days in the calendar year. Existing owners generally pay by March 1; new owners generally pay within 30 days after the bill is mailed. A county homeowner exemption does not exempt you if you rent all or part of the home; the city’s separate owner-occupied exemption process requires proof of residency. This is not the short-term rental license or transient occupancy tax.",
         "url": [
+          "https://www.sandiego.gov/treasurer/taxesfees/btax/rtaxexemptions",
           "https://www.sandiego.gov/treasurer/taxesfees/btax/rtaxfaq",
           "https://www.sandiego.gov/treasurer/taxesfees/btax/rtaxinfo"
         ],
@@ -8460,6 +8536,43 @@
         ],
         "naics": ["721110", "721191"],
         "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
+      },
+      {
+        "id": "san-mateo.residential-lessor-business-tax",
+        "title": "Report gross rental receipts for San Mateo’s residential lessor business tax",
+        "category": "payment",
+        "authority": "City of San Mateo Finance Department",
+        "description": "San Mateo requires residential lessors to obtain a business tax certificate. The city bases the tax on prior-year annual gross receipts rather than net rental income. For a lessor not in business for a full year, estimate gross receipts for a 12-month period. Use the current city rates, not the example rates in the older FAQ.",
+        "url": [
+          "https://www.cityofsanmateo.org/304/Business-License",
+          "https://www.cityofsanmateo.org/DocumentCenter/View/88989/Business-Tax-FAQ---Residential-Lessors"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://cityofsanmateo.org/index.aspx?NID=304"],
@@ -9084,6 +9197,40 @@
         "verificationLevel": "page_only",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "santa-rosa.residential-rental-business-tax",
+        "title": "Check Santa Rosa’s business tax threshold for residential rentals",
+        "category": "payment",
+        "authority": "City of Santa Rosa Finance Department",
+        "description": "Santa Rosa’s general business tax treats a person renting more than three dwelling units across the city as a residential rental business. Count rented single-family dwellings and units in multifamily properties, not just units at one address. This threshold does not apply to the city’s separately defined short-term rental business classification.",
+        "url": ["https://ecode360.com/42954709", "https://www.srcity.org/315/Business-Tax"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://www.srcity.org/4327/Where-to-Begin"],
@@ -14799,6 +14946,42 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "livermore.residential-rental-business-license",
+        "title": "Check Livermore’s business license for two or more long-term rentals",
+        "category": "license",
+        "authority": "City of Livermore Finance Division",
+        "description": "For stays longer than 30 consecutive days, Livermore requires a business license when the same owner has two or more residential long-term rentals. The city does not require a permit or business license for one such rental unit. Short-term rentals have separate permits and rules.",
+        "url": [
+          "https://www.livermoreca.gov/departments/administrative-services/finance/residential-rentals"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -15151,6 +15334,43 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "redwood-city.residential-rental-license-tax",
+        "title": "Distinguish Redwood City’s rental licensing and tax thresholds",
+        "category": "payment",
+        "authority": "City of Redwood City Business Licensing",
+        "description": "Redwood City’s business licensing page directs operators of properties with two or more residential units to the residential rental licensing process. Its municipal business license tax defines a residential rental business by a total of more than three dwelling units rented or operated for compensation citywide. A unit occupied by its owner is excluded from the incremental tax calculation. If operating two or three units, confirm the license application separately rather than treating the tax threshold as a blanket exemption.",
+        "url": [
+          "https://www.redwoodcity.org/departments/administrative-services/finance/taxes-assessments/business-licensing",
+          "https://library.municode.com/ca/redwood_city/codes/city_code?nodeId=CH32TA_ARTVBULI"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -26739,7 +26959,7 @@
         "title": "Register covered Beverly Hills rental units and update tenancy changes",
         "category": "registration",
         "authority": "City of Beverly Hills Rent Stabilization Division",
-        "description": "Follow the annual Beverly Hills Rent Stabilization registration notice for each covered unit. If a new tenant signs a lease or rental agreement, update the unit registration within 30 days of signing. Supply the current business tax certificate when the city requests it. The registry and business tax certificate are separate.",
+        "description": "Follow the annual Beverly Hills Rent Stabilization registration notice for each covered unit. Provide the city business tax registration number and upload a copy of the current business tax certificate when registering. If a new tenant signs a lease or rental agreement, update the unit registration within 30 days of signing. The registry is not an application for the business tax certificate.",
         "url": ["https://www.beverlyhills.gov/1505/Rental-Unit-Registration-Appeals"],
         "appliesTo": ["all"],
         "frequency": "ongoing",
@@ -39887,8 +40107,9 @@
         "title": "Obtain a El Cerrito business license or tax certificate",
         "category": "license",
         "authority": "City of El Cerrito",
-        "description": "The ordinary annual business license tax is due July 1. The city listed July 31, 2026 as the renewal payment cutoff for fiscal year 2026–27. Residential rentals have a separate rent registry.",
+        "description": "The ordinary annual business license tax is due July 1. The city listed July 31, 2026 as the renewal payment cutoff for fiscal year 2026–27. Residential rental operators need a business license even for covered single-family homes and accessory dwelling units. For rental property renewal and the separate rent report, follow the city’s online Rent Registry instructions and check any approved exemption.",
         "url": [
+          "https://www.elcerrito.gov/1356/Rent-Registry",
           "https://www.elcerrito.gov/151/Business-Licenses",
           "https://www.elcerrito.gov/902/Business-License-Renewal-FAQ",
           "https://www.elcerrito.gov/rentregistry"
@@ -48060,6 +48281,43 @@
         "authority": "City of San Pablo Residential Health and Safety Program",
         "description": "Non-owner-occupied homes more than three years old generally need a current city Rental Certificate of Compliance. Apply if no rental certificate was previously issued or the existing one has less than 30 days left. Check the city's exceptions for a recent sale and an existing valid resale certificate. Rent registration is separate.",
         "url": ["https://www.sanpabloca.gov/865/Residential-Health-Safety"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "san-pablo.residential-rental-business-license",
+        "title": "Check San Pablo’s business license for apartment properties with four or more units",
+        "category": "license",
+        "authority": "City of San Pablo Business License Division",
+        "description": "San Pablo’s apartment business license provision applies to apartment buildings with four or more units. Its unit fee excludes living quarters used by the owner or manager. Check the separate rent registry and rental certificate process even if the apartment business license threshold does not apply.",
+        "url": [
+          "https://ecode360.com/45734562",
+          "https://www.sanpabloca.gov/DocumentCenter/View/18789/E-News-W17-2026"
+        ],
         "appliesTo": ["all"],
         "frequency": "ongoing",
         "feeDetail": {
