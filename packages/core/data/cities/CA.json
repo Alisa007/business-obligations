@@ -1684,6 +1684,44 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "concord.multifamily-rental-safety-inspection",
+        "title": "Check Concord’s separate multifamily rental safety inspection",
+        "category": "recordkeeping",
+        "authority": "City of Concord Multi-Family Housing Inspection Program",
+        "description": "Concord’s multifamily safety inspection program generally covers rental complexes with four or more units and uses a two-year inspection cycle. Check the city’s requirements for your property, including whether it qualifies for approved self-certification. The annual Rent Registry and the apartment business license tax are separate.",
+        "url": [
+          "https://www.cityofconcord.org/191/Multi-Family-Housing-Inspection",
+          "https://www.cityofconcord.org/DocumentCenter/View/11220/Certified-2023-2031-Housing-Element-Update-Programs-Document-Appendices#page=11",
+          "https://www.cityofconcord.org/DocumentCenter/View/243/Self-Certification-Application-PDF"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-13"
@@ -2971,10 +3009,11 @@
         "title": "Check the Fullerton building permit rules",
         "category": "permit",
         "authority": "City of Fullerton",
-        "description": "Fullerton's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Use Fullerton’s EasyDev Customer Self Service portal for residential and commercial online permit applications. If a project needs plan review, submit plans showing the location and scope of the work. Do not start regulated construction until the permit has actually been issued.",
         "frequency": "per_event",
         "url": [
-          "https://www.cityoffullerton.com/government/departments/community-and-economic-development/building-and-safety"
+          "https://www.cityoffullerton.com/government/departments/community-and-economic-development/building-and-safety",
+          "https://www.cityoffullerton.com/government/departments/community-and-economic-development/building-and-safety/permit-processing-info"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -2983,11 +3022,11 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-12",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "verificationLevel": "requirement"
       },
       {
         "id": "fullerton.encroachment-permit",
@@ -3385,6 +3424,38 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "glendale.commercial-tenant-improvement-permit",
+        "title": "Get Glendale building approval for commercial tenant improvements",
+        "category": "permit",
+        "authority": "City of Glendale Development Services Division",
+        "description": "Use GlendalePermits for covered alterations or repairs to a commercial tenant space. Include the property owner’s information, not just the tenant’s. Check Planning review when the work changes the use, exterior or floor area, and confirm separate mechanical, electrical and plumbing permits for commercial projects. A business registration certificate does not approve a change of use.",
+        "frequency": "per_event",
+        "url": [
+          "https://www.glendaleca.gov/government/departments/community-development/development-services/permit-guidance",
+          "https://www.glendaleca.gov/government/departments/community-development/development-services/frequently-asked-questions"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "building_permit",
+        "naics": ["236", "237", "238"],
+        "activities": ["construction", "remodeling"],
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": [
@@ -3865,9 +3936,13 @@
         "title": "Get a Irvine building permit before construction work",
         "category": "permit",
         "authority": "City of Irvine",
-        "description": "Irvine's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Irvine moved new no-plan-check permit applications to PermitsDIRECT, powered by Symbium. Use the city’s permit page to find the correct intake for your project. The legacy Irvine Permits site remains available for plan-check and permit inquiries and inspection requests, not new no-plan-check applications.",
         "frequency": "per_event",
-        "url": ["https://cityofirvine.gov/node/69236"],
+        "url": [
+          "https://www.cityofirvine.gov/building-permits-and-inspections",
+          "https://permits.cityofirvine.org/irvinepermits/",
+          "https://cityofirvine.gov/node/69236"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -3875,10 +3950,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-12",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
+        "verificationLevel": "requirement",
         "activities": ["construction", "remodeling"]
       },
       {
@@ -5902,9 +5977,13 @@
         "title": "Check the Orange building permit rules",
         "category": "permit",
         "authority": "City of Orange",
-        "description": "Orange's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Submit City of Orange building permit applications through the Civic Portal, including for residential projects. For nonresidential tenant improvements, use the city’s specific tenant improvement plan checklist. City plan-review help is available, but the Building Division accepts permit applications through the portal.",
         "frequency": "per_event",
-        "url": ["https://www.cityoforange.org/business/building-and-safety-services"],
+        "url": [
+          "https://www.cityoforange.org/our-city/departments/community-development/building-and-safety-services",
+          "https://www.cityoforange.org/home/showpublisheddocument/5859/638636427322030000",
+          "https://www.cityoforange.org/business/building-and-safety-services"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -5912,11 +5991,11 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-12",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "verificationLevel": "requirement"
       },
       {
         "id": "orange-ca.city-tot-report",
@@ -8451,9 +8530,13 @@
         "title": "Get a San Mateo building permit before construction work",
         "category": "permit",
         "authority": "City of San Mateo",
-        "description": "San Mateo's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Obtain the City of San Mateo permit for covered work. The city offers express permits without plan check or construction drawings for qualifying work such as a water heater replacement. Express processing does not exempt the work from the permit or inspection requirements, and projects outside the express scope use ordinary review.",
         "frequency": "per_event",
-        "url": ["https://cityofsanmateo.org/479/Building-Permits"],
+        "url": [
+          "https://cityofsanmateo.org/3197/Express-Building-Permits",
+          "https://www.cityofsanmateo.org/479/Building-Permits",
+          "https://cityofsanmateo.org/479/Building-Permits"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -8461,10 +8544,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-12",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
+        "verificationLevel": "requirement",
         "activities": ["construction", "remodeling"]
       },
       {
@@ -8890,9 +8973,11 @@
         "title": "Check the Santa Clara building permit rules",
         "category": "permit",
         "authority": "City of Santa Clara",
-        "description": "Santa Clara's website states that building permits are required for construction work. Confirm which work is exempt and the fee before starting.",
+        "description": "Obtain the necessary approvals and apply for Santa Clara’s building permit through the Permitting Online Portal. For required building inspections, have someone familiar with the project on site for the inspection window with the permit card and city-approved drawings printed in color.",
         "frequency": "per_event",
         "url": [
+          "https://www.santaclaraca.gov/our-city/departments-a-f/community-development/building-division/building-permit-information/building-permit-process",
+          "https://www.santaclaraca.gov/our-city/departments-a-f/community-development/building-division/inspections",
           "https://www.santaclaraca.gov/our-city/departments-a-f/community-development/building-division/building-permit-information"
         ],
         "appliesTo": ["all"],
@@ -8902,10 +8987,11 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-12",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
-        "activities": ["construction", "remodeling"]
+        "activities": ["construction", "remodeling"],
+        "verificationLevel": "requirement"
       },
       {
         "id": "santa-clara.local-fire",
@@ -11377,9 +11463,13 @@
         "title": "Check the Pasadena building permit rules",
         "category": "permit",
         "authority": "City of Pasadena",
-        "description": "Pasadena's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Submit Pasadena’s new construction, tenant improvements, additions, accessory dwelling units, commercial solar, and commercial seismic retrofit permit applications online through Permit Center Online. For a permit type that is not available online, follow the city’s in-person plan submission instructions. A separate process applies to some zoning permits.",
         "frequency": "per_event",
-        "url": ["https://www.cityofpasadena.net/city-services/building-and-safety-codes/"],
+        "url": [
+          "https://www.cityofpasadena.net/planning/permit-center/apply-for-permit/",
+          "https://www.cityofpasadena.net/planning/permit-center/permit-center-online/",
+          "https://www.cityofpasadena.net/city-services/building-and-safety-codes/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -11387,11 +11477,11 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-12",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "verificationLevel": "requirement"
       },
       {
         "id": "pasadena.residential-rental-registry",
@@ -21345,9 +21435,13 @@
         "title": "Get a San Rafael building permit before construction work",
         "category": "permit",
         "authority": "City of San Rafael",
-        "description": "San Rafael's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Use San Rafael’s OpenGov portal for new permit applications and inspection requests, including inspections on permits that originated in eTRAKiT. Applications already submitted in eTRAKiT before the switch continue being processed in that system; do not file a duplicate new application just to request an inspection.",
         "frequency": "per_event",
-        "url": ["https://sanrafael.gov/building-permits/"],
+        "url": [
+          "https://www.cityofsanrafael.org/building-permits",
+          "https://storage.googleapis.com/proudcity/sanrafaelca/2026/02/d5955eab-opengov-frequently-asked-questions-final.pdf",
+          "https://sanrafael.gov/building-permits/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -21355,10 +21449,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-12",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
+        "verificationLevel": "requirement",
         "activities": ["construction", "remodeling"]
       },
       {
@@ -23085,6 +23179,38 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "arcadia.project-building-permit",
+        "title": "Use Arcadia EDGE for covered building permit applications",
+        "category": "permit",
+        "authority": "City of Arcadia Building Services Division",
+        "description": "Apply for an Arcadia building permit for covered construction or remodeling through Arcadia EDGE. For post-entitlement residential development, submit the permit application and supporting documents there. Check the city’s Building Services guidance for plan-check options and request required inspections through its inspection service.",
+        "frequency": "per_event",
+        "url": [
+          "https://www.arcadiaca.gov/government/development_services/building_services/",
+          "https://www.arcadiaca.gov/government/development_services/building_services/assembly_bill_2234.php"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "building_permit",
+        "naics": ["236", "237", "238"],
+        "activities": ["construction", "remodeling"],
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-18",
