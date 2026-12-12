@@ -56,7 +56,8 @@ export const es: Messages = {
   yes: "sí",
   no: "no",
   dateNote:
-    "Las fechas límite legales las fija la agencia. Las fechas sugeridas del plan de lanzamiento son solo objetivos de planificación.",
+    "Las fechas límite legales las fija la agencia. Confirma cada fecha con la agencia antes de confiar en ella.",
+  showConditional: (count) => `Mostrar las ${String(count)} que pueden aplicar`,
   conditionalHeading: "Aplicables según condiciones",
   dateGroups: {
     overdue: "Vencidas",

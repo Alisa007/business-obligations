@@ -68,6 +68,7 @@ export interface Messages {
   no: string;
   /** Heading of the section of items that apply only if something not yet known turns out a certain way. */
   dateNote: string;
+  showConditional: (count: number) => string;
   conditionalHeading: string;
   dateGroups: {
     overdue: string;
