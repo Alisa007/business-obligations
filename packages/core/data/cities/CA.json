@@ -2521,6 +2521,40 @@
         ],
         "obligationType": "other",
         "kind": "prompt"
+      },
+      {
+        "id": "elk-grove.fire-approval-before-commercial-building-permit",
+        "title": "Get the separate fire approval for an Elk Grove commercial building permit",
+        "authority": "City of Elk Grove Building Safety, Inspection and Permits",
+        "description": "Elk Grove calls for a separate Fire Department review and approval letter before issuing a commercial building permit. Submit to the local fire district as directed by the city. Food facilities and buildings served by wells or septic systems also need Sacramento County Environmental Management plan approval under the city’s separate outside-agency instructions.",
+        "url": ["https://elkgrove.gov/building-permit-forms/commercial-building-permits"],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt",
+        "naics": ["236", "237", "238"],
+        "activities": ["construction", "remodeling", "tenant-improvement"]
       }
     ],
     "sourceUrl": ["https://www.elkgrove.gov/departments-and-divisions/business-license"],
@@ -2974,6 +3008,43 @@
         ],
         "obligationType": "other",
         "kind": "prompt"
+      },
+      {
+        "id": "fremont.assembly-fire-operational-permit",
+        "title": "Check Fremont’s annual assembly fire permit for covered venues",
+        "authority": "City of Fremont Fire Prevention Bureau",
+        "description": "Fremont’s fire checklist calls for an annual fire code assembly permit when the approved occupant load exceeds 49 and the assembly requirement applies. Confirm the use classification and occupant load with Fire Prevention. This is an operational permit, not the building occupancy certificate or an inspection for fire system installation.",
+        "url": [
+          "https://www.fremont.gov/home/showpublisheddocument/10462/638309876644230000",
+          "https://www.fremont.gov/government/departments/community-development/planning-building-permit-services/planning-building-permits/permit-types"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "fire_permit",
+        "kind": "prompt",
+        "naics": ["711310", "711320", "722410"],
+        "activities": ["place-of-assembly", "assembly-venue", "event-venue"]
       }
     ],
     "sourceUrl": [
@@ -4447,6 +4518,42 @@
         ],
         "obligationType": "certificate_of_occupancy",
         "kind": "prompt"
+      },
+      {
+        "id": "lancaster.contractor-building-permit-prerequisites",
+        "title": "Verify Lancaster contractor credentials before permit issuance",
+        "authority": "City of Lancaster Building and Safety",
+        "description": "Lancaster requires contractors to have a valid city business license on file before a building permit can be issued. Have a workers’ compensation certificate on file when applicable. These contractor prerequisites are separate from the owner’s later certificate of occupancy and any project inspections.",
+        "url": [
+          "https://www.cityoflancasterca.org/our-city/departments-services/community-development/building-and-safety/permitting-faqs"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt",
+        "naics": ["236", "237", "238"],
+        "activities": ["construction", "remodeling", "tenant-improvement"]
       }
     ],
     "sourceUrl": ["https://cityoflancasterca.org/our-city/departments-services/finance/business-licensing"],
@@ -6837,6 +6944,43 @@
         ],
         "obligationType": "other",
         "kind": "prompt"
+      },
+      {
+        "id": "rancho-cucamonga.tenant-improvement-fire-plan-review",
+        "title": "Include fire plan review in Rancho Cucamonga tenant improvements",
+        "authority": "City of Rancho Cucamonga Building and Safety Services",
+        "description": "For covered Rancho Cucamonga commercial tenant improvements, submit through Building and Safety for building and fire plan review. The city’s tenant improvement checklist asks for occupancy and occupant load plus the sprinkler status with the plans. A business license questionnaire does not replace plan approval.",
+        "url": [
+          "https://www.cityofrc.us/community-development/building-safety",
+          "https://www.cityofrc.us/sites/default/files/2020-10/Tenant%20Improvement%20Submittal%20Requirements.pdf"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt",
+        "naics": ["236", "237", "238"],
+        "activities": ["construction", "remodeling", "tenant-improvement"]
       }
     ],
     "sourceUrl": ["https://businesslicense.cityofrc.us/Apply/GettingStarted/BusinessLicense"],
@@ -11755,6 +11899,40 @@
         ],
         "obligationType": "other",
         "kind": "prompt"
+      },
+      {
+        "id": "modesto.fire-plan-submittal-separate-from-building",
+        "title": "Use Modesto’s separate fire plan submission process",
+        "authority": "City of Modesto Fire Prevention Division",
+        "description": "For an applicable fire plan review in Modesto, send Fire Prevention the fire permit application and use the upload link it provides. Include the related building permit number when applicable. Architectural, civil and tenant improvement plans for the Building Division go through eTRAKiT; filing those plans does not replace Fire Prevention’s separate intake.",
+        "url": ["https://www.modestogov.com/2971/Submitting-Applications-Plans"],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt",
+        "naics": ["236", "237", "238"],
+        "activities": ["construction", "remodeling", "tenant-improvement"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -19091,6 +19269,43 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "lodi.fire-operational-permit-for-assembly",
+        "title": "Use Lodi’s operational fire permit application for covered assembly uses",
+        "authority": "City of Lodi Fire Prevention",
+        "description": "Lodi’s Fire Department lists places of assembly in its operational permit application. Check your venue’s approved use and follow Fire Prevention’s permit instructions. This is separate from approval to install fire protection equipment and from the Building Division’s move-in and occupancy steps.",
+        "url": [
+          "https://www.lodi.gov/303/Fees-Permits",
+          "https://www.lodi.gov/DocumentCenter/View/1829/Fire-Operational-Permit-Application-PDF"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "fire_permit",
+        "kind": "prompt",
+        "naics": ["711310", "711320", "722410"],
+        "activities": ["place-of-assembly", "assembly-venue", "event-venue"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -20801,6 +21016,75 @@
         ],
         "obligationType": "certificate_of_occupancy",
         "kind": "prompt"
+      },
+      {
+        "id": "woodland.new-business-fire-safety-inspection",
+        "title": "Check Woodland’s new business fire safety inspection",
+        "authority": "City of Woodland Fire Department",
+        "description": "When opening a Woodland business, use Fire Prevention’s new-business inspection form. The city offers an initial one-time fire safety inspection at no cost. Ask whether Fire, Building or another agency needs to clear your business license based on your activity or alterations; this inspection is separate from the construction final.",
+        "url": [
+          "https://cityofwoodland.gov/1055/Fire-Permit-Safety-Inspections",
+          "https://www.cityofwoodland.gov/406/Business-License"
+        ],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "fire_permit",
+        "kind": "prompt"
+      },
+      {
+        "id": "woodland.kitchen-hood-suppression-service",
+        "title": "Service covered Woodland kitchen hood suppression every six months",
+        "authority": "City of Woodland Fire Department",
+        "description": "Woodland Fire lists six-month service for commercial kitchen hood fire suppression by a C-16 fire protection contractor. Check the service and inspection record for your system. This is separate from cleaning the hood and exhaust equipment, which follows its own schedule based on cooking operations.",
+        "url": ["https://www.cityofwoodland.gov/1691/Fire-Protection-Systems-Items"],
+        "category": "recordkeeping",
+        "frequency": "ongoing",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "other",
+        "kind": "prompt",
+        "naics": ["722511", "722513", "722514", "722515"],
+        "activities": ["commercial-cooking", "restaurant"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -26165,6 +26449,38 @@
           }
         ],
         "obligationType": "certificate_of_occupancy",
+        "kind": "prompt"
+      },
+      {
+        "id": "brea.fire-protection-review",
+        "title": "Complete Brea’s fire protection review for covered occupancy",
+        "authority": "City of Brea Fire Department",
+        "description": "Brea starts Fire Protection Review when you apply for the Certificate of Occupancy. The city describes one no-cost initial fire inspection and issuance of a Fire Code Permit after a passing inspection. Required annual inspections are separate and may carry a fee. Do not use the occupancy application as proof that the fire inspection has passed.",
+        "url": ["https://cityofbrea.gov/157/Fire-Protection-Review"],
+        "category": "permit",
+        "frequency": "per_event",
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "homeBased",
+            "op": "!=",
+            "value": true
+          },
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "obligationType": "fire_permit",
         "kind": "prompt"
       }
     ],
