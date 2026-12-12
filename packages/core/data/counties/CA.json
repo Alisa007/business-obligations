@@ -126,8 +126,12 @@
         "title": "Obtain the Alameda County business license",
         "category": "license",
         "authority": "Alameda County Treasurer-Tax Collector",
-        "description": "Apply if you are based in or conduct covered business in unincorporated Alameda County, even if your business has a city license. Renew each January 1. County exemptions and application requirements vary; check the Treasurer-Tax Collector’s guidance. If operating only within city limits, use the city’s licensing rules.",
-        "url": ["https://treasurer.acgov.org/business-license-taxes-faqs/"],
+        "description": "Apply if you are based in or conduct covered business in unincorporated Alameda County, even if you hold a city license. If you first start after the beginning of a license year and keep operating after December 31, the county ordinance requires both a first-year statement and any balance after the $20 registration credit, plus a second-year declaration and tax, by March 1. For established accounts the ordinary renewal is January 1; check the date and amount on the county notice.",
+        "url": [
+          "https://treasurer.acgov.org/business-license-taxes-faqs/",
+          "https://library.municode.com/ca/alameda_county/codes/code_of_ordinances?nodeId=TIT3BULIRE_CH3.04BULITA_3.04.080ANLI",
+          "https://treasurer.acgov.org/business-license-tax/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -135,10 +139,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-10",
+        "checkedOn": "2026-12-12",
         "obligationType": "business_license",
         "requiresUnincorporatedLocation": true,
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
+        "frequency": "once"
       },
       {
         "id": "alameda-ca.fire-code-administration",
@@ -3766,6 +3770,31 @@
         "naics": ["722330"],
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "los-angeles-ca.unincorporated-sidewalk-vending-registration",
+        "title": "Register sidewalk vending in unincorporated Los Angeles County",
+        "category": "permit",
+        "authority": "Los Angeles County Department of Economic Opportunity",
+        "description": "If you vend on sidewalks or pedestrian paths in unincorporated Los Angeles County, register with the Department of Economic Opportunity for a Sidewalk Vending Registration Certificate, whether you roam or stay in one location. Qualifying food operations must handle their separate county public health approval. This county certificate does not authorize vending inside an incorporated city, including the City of Los Angeles.",
+        "url": [
+          "https://opportunity.lacounty.gov/how-we-help/sidewalk-vending-program/",
+          "https://publichealth.lacounty.gov/eh/business/compact-mobile-food-operation.htm"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "once",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "business_license",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"],
+        "requiresUnincorporatedLocation": true
       }
     ],
     "checkedOn": "2026-10-16",
@@ -5838,23 +5867,29 @@
         "issuerLevel": "district"
       },
       {
-        "id": "orange-ca.business-license",
-        "title": "Check the business license rules (Orange County)",
+        "id": "orange-ca.unincorporated-business-license",
+        "title": "Check Orange County’s activity-specific licenses",
         "category": "license",
-        "authority": "County of Orange",
-        "description": "The website of Orange County has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the county.",
-        "frequency": "once",
-        "url": ["https://www.ocgov.com/business/permits-licensing/apply-business-license"],
+        "authority": "Orange County Sheriff’s Department",
+        "description": "For a business operating in unincorporated Orange County, use the Sheriff’s licensing instructions and the county’s list of regulated activities to determine whether a county license or permit is required. The county list includes activities such as billiard rooms and massage establishments. For an incorporated address, check the city’s process instead.",
+        "url": [
+          "https://www.ocsheriff.gov/commands-divisions/professional-services-command/professional-standards/business-licensing",
+          "https://library.municode.com/ca/orange_county/codes/code_of_ordinances?nodeId=TIT5BUSPLIRE_DIV1GE_ART2LIPERE_S5-1-29LIPERE",
+          "https://pwds.oc.gov/service-areas/oc-development-services/permitting-services/faqs"
+        ],
         "appliesTo": ["all"],
+        "frequency": "once",
         "feeDetail": {
           "basis": "unknown"
         },
         "penalty": {
-          "basis": "unknown"
+          "basis": "not_stated"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-12",
         "obligationType": "business_license",
-        "verificationLevel": "page_only"
+        "verificationLevel": "page_only",
+        "kind": "prompt",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "orange-ca.home-occupation",
@@ -6558,6 +6593,32 @@
         "naics": ["722330"],
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "riverside-ca.unincorporated-sidewalk-vending-permit",
+        "title": "Obtain a sidewalk vendor permit in unincorporated Riverside County",
+        "category": "permit",
+        "authority": "Riverside County Transportation Department",
+        "description": "Apply to Riverside County Transportation before sidewalk vending in a public right-of-way in unincorporated Riverside County. The county application asks for the county Business (Stormwater) Registration Certificate and, for food sales, the applicable separate Riverside County mobile food approval. Check the applicable city permit requirements instead when the vending location is inside an incorporated city.",
+        "url": [
+          "https://trans.rctlma.org/forms-applications",
+          "https://trans.rctlma.org/sites/g/files/aldnop401/files/users/user71/Sidewalk%20Vending%20Permit%20Application.pdf",
+          "https://ce.rctlma.org/sites/g/files/aldnop396/files/2023-08/Vending-Interagency-Enforcement_English_July%202023.pdf"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "once",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "business_license",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"],
+        "requiresUnincorporatedLocation": true
       }
     ],
     "checkedOn": "2026-10-16",
@@ -6566,6 +6627,95 @@
   {
     "county": "Sacramento",
     "items": [
+      {
+        "id": "sacramento-ca.unincorporated-business-license",
+        "title": "Check Sacramento County’s general business license",
+        "category": "license",
+        "authority": "Sacramento County Department of Finance",
+        "description": "For a business based in unincorporated Sacramento County, including an online business based there, check the county’s exemption list and apply for a General Business License unless exempt. This is not the City of Sacramento Business Operations Tax certificate. Renew before the certificate expires; the county’s general license term is three years from issuance, not one year. Special activities may need a separate license.",
+        "url": [
+          "https://finance.saccounty.gov/us/en/tax/business-licensing.html",
+          "https://finance.saccounty.gov/us/en/tax/business-licensing/faqs.html",
+          "https://ecode360.com/44020581"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "once",
+        "feeDetail": {
+          "basis": "varies"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "business_license",
+        "verificationLevel": "page_only",
+        "kind": "prompt",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "sacramento-ca.tobacco-retailer-license",
+        "title": "Obtain a Sacramento County tobacco retailer license",
+        "category": "license",
+        "authority": "Sacramento County Department of Finance",
+        "description": "For a storefront selling tobacco products or covered paraphernalia in unincorporated Sacramento County, obtain the county tobacco license for each retail location in addition to the state license and any other county license. The license is not transferable, is not available to home businesses, and must be renewed before the one-year term expires.",
+        "url": [
+          "https://finance.saccounty.gov/us/en/tax/business-licensing.html",
+          "https://finance.saccounty.gov/us/en/tax/business-licensing/faqs.html",
+          "https://ecode360.com/44020581"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "once",
+        "feeDetail": {
+          "basis": "varies"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "business_license",
+        "verificationLevel": "page_only",
+        "kind": "prompt",
+        "requiresUnincorporatedLocation": true,
+        "activities": [
+          "tobacco-retail",
+          "vape-retail",
+          "nicotine-e-cigarette-retail",
+          "nicotine-vape-retail"
+        ],
+        "naics": ["459991", "453991"]
+      },
+      {
+        "id": "sacramento-ca.transient-occupancy-tax-registration",
+        "title": "Register for Sacramento County lodging tax before opening",
+        "category": "registration",
+        "authority": "Sacramento County Department of Finance",
+        "description": "Before renting rooms or units to short-term guests in unincorporated Sacramento County, use the county’s lodging tax registration form and verify the applicable business license and short-term rental permit. The registration is separate from the monthly return.",
+        "url": [
+          "https://finance.saccounty.gov/us/en/tax/faqs/tot.html",
+          "https://finance.saccounty.gov/content/dam/finance/docs/tax/forms/tot/tot-registration-form.pdf"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "once",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "lodging_tax",
+        "verificationLevel": "page_only",
+        "kind": "prompt",
+        "requiresUnincorporatedLocation": true,
+        "appliesWhen": [
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["lodging"],
+            "description": "Operates a hotel, motel or short-term rental"
+          }
+        ]
+      },
       {
         "id": "sacramento-ca.business-personal-property",
         "title": "Check whether to file the Sacramento County business personal property return",

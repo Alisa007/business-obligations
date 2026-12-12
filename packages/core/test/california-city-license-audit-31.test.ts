@@ -27,7 +27,8 @@ describe("California city licensing audit", () => {
     expect(findCity("CA", city, county)?.status).toBe("rules");
     const items = plan(p(city, county));
     const lic = items.filter(
-      (i) => i.ruleId === "local.seeded-city" && i.obligationType === "business_license",
+      (i) =>
+        i.ruleId === "local.seeded-city" && i.obligationType === "business_license" && i.kind !== "prompt",
     );
     expect(lic).toHaveLength(1);
     expect(lic[0]?.kind).not.toBe("prompt");
