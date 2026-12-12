@@ -120,14 +120,13 @@ describe("PlanSummary and ObligationsSummary", () => {
   const plan = planLaunch(profile, { startDate: "2026-10-19" });
   const { items } = evaluate(profile);
 
-  it("PlanSummary is about the launch: dates, fees and progress, and hides empty fees", () => {
+  it("PlanSummary is about the launch: dates, fees (always shown) and progress", () => {
     const html = render(<PlanSummary plan={plan} place="San Francisco" costs={{ oneTime: 0, annual: 0 }} />);
     expect(html).toContain("San Francisco");
     expect(html).toContain("File formation");
     expect(html).toContain("Ready to operate");
     expect(html).toContain(`0 of ${plan.steps.length} steps done`);
-    expect(html).toContain("No opening date set");
-    expect(html).not.toContain("Known fees");
+    expect(html).toContain("No confirmed fees");
     expect(html).not.toContain("Next deadline");
     expect(html).not.toContain("Local rules");
     expect(render(<PlanSummary plan={plan} place="SF" costs={{ oneTime: 50, annual: 800 }} />)).toContain(
@@ -192,7 +191,9 @@ describe("conditions that lead to an input", () => {
         />,
       );
     const en = list("en").replace(/<[^>]+>/g, "");
-    expect(en).toContain("Applies if number of employees: more than 0; home-based business: yes");
+    expect(en).toContain("Applies if");
+    expect(en).toContain("number of employees: more than 0");
+    expect(en).toContain("home-based business: yes");
     expect(list("es").replace(/<[^>]+>/g, "")).toContain("Aplica si");
   });
 
@@ -240,7 +241,6 @@ describe("conditions that lead to an input", () => {
       "fullTimeEmployeeCount",
       "annualPayroll",
       "homeBased",
-      "openingDate",
     ]) {
       expect(html).toContain(`data-bo-field="${field}"`);
     }

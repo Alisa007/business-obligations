@@ -26,16 +26,14 @@ const profile: BusinessProfile = {
 
 const filters = (overrides: Partial<ObligationFilters> = {}): ObligationFilters => ({
   jurisdiction: "all",
-  category: "all",
   query: "",
-  trust: "all",
   ...overrides,
 });
 
 const tamaguiConfig = createTamagui(defaultConfig);
 
 describe("business-obligations-ui", () => {
-  const plan = planLaunch(profile, { startDate: "2026-11-02", openingDate: "2027-02-01" });
+  const plan = planLaunch(profile, { startDate: "2026-11-02" });
   const items = plan.result.items;
   const render = (node: ReactElement) =>
     renderToStaticMarkup(
@@ -43,6 +41,23 @@ describe("business-obligations-ui", () => {
         {node}
       </TamaguiProvider>,
     );
+
+  it("groups by date, soonest first, with the level on each card", () => {
+    const html = render(
+      <ObligationsList
+        items={items}
+        asOf="2026-11-02"
+        filters={filters()}
+        onFilters={() => undefined}
+        groupBy="date"
+      />,
+    );
+    expect(html).toMatch(/Next 30 days|Later|Recurring, no fixed date|Overdue/);
+    expect(html).not.toMatch(/>Federal<\/h2>/);
+    for (const item of items) {
+      expect(html).toContain(item.title.replaceAll("&", "&amp;").replaceAll("'", "&#x27;"));
+    }
+  });
 
   it("shows compact levels in short, keeping every item and linking to the level", () => {
     const html = render(
@@ -68,11 +83,6 @@ describe("business-obligations-ui", () => {
 
     const searched = filterObligations(items, filters({ query: "ein" }));
     expect(searched.some((item) => item.title.toLowerCase().includes("ein"))).toBe(true);
-
-    const verified = filterObligations(items, filters({ trust: "verified" }));
-    expect(
-      verified.every((item) => item.provenance?.confidence === "checked" && !item.provenance.stale),
-    ).toBe(true);
   });
 
   it("hides jurisdiction filters with no items", () => {
@@ -171,25 +181,6 @@ describe("business-obligations-ui", () => {
     expect(headings).toEqual([...headings].sort((a, b) => a - b));
   });
 
-  it("filters by category and combines category with search", () => {
-    const item = items[0];
-    if (!item) {
-      throw new Error("expected launch fixture to contain an obligation");
-    }
-
-    const categoryItems = filterObligations(items, filters({ category: item.category }));
-    expect(categoryItems.length).toBeGreaterThan(0);
-    expect(categoryItems.every((candidate) => candidate.category === item.category)).toBe(true);
-
-    const combined = filterObligations(
-      items,
-      filters({ category: item.category, query: item.title.slice(0, 4) }),
-    );
-    expect(combined.length).toBeGreaterThan(0);
-    expect(combined.every((candidate) => candidate.category === item.category)).toBe(true);
-    expect(combined.some((candidate) => candidate.id === item.id)).toBe(true);
-  });
-
   it("renders the launch list with stats and accessible step controls", () => {
     const html = renderToStaticMarkup(
       <TamaguiProvider config={tamaguiConfig} defaultTheme="light">
@@ -243,8 +234,6 @@ describe("business-obligations-ui", () => {
     expect(html).not.toContain("Find an obligation");
     expect(html).not.toContain("Showing 1 of");
     expect(html).toContain("Search obligations");
-    expect(html).toContain("Category");
-    expect(html).toContain("Data confidence");
     expect(html).toContain("All");
     expect(html).toContain("Federal");
     expect(html).toContain("State");
@@ -259,7 +248,7 @@ describe("business-obligations-ui", () => {
 });
 
 describe("business-obligations-ui in Spanish", () => {
-  const plan = planLaunch(profile, { startDate: "2026-11-02", openingDate: "2027-02-01" });
+  const plan = planLaunch(profile, { startDate: "2026-11-02" });
   const spanish = localizePlan(plan, es);
   const render = (node: ReactElement) =>
     renderToStaticMarkup(
@@ -297,7 +286,6 @@ describe("business-obligations-ui in Spanish", () => {
     );
     expect(html).not.toContain("Buscar una obligación");
     expect(html).not.toContain("Mostrando");
-    expect(html).toContain("Categoría");
     expect(html).toContain("Estatal");
     expect(html).toContain("Anual");
     expect(html).not.toContain("Find an obligation");
@@ -354,17 +342,11 @@ describe("business-obligations-ui in Spanish", () => {
         .sort(),
     );
     expect(Object.keys(messages.es.fields).sort()).toEqual(Object.keys(messages.en.fields).sort());
-    for (const [locale, table] of Object.entries(messages)) {
-      expect(table.onTrack(1), locale).toBeTruthy();
-      expect(table.onTrack(5), locale).not.toBe(table.onTrack(1));
-      expect(table.toDo(2), locale).toBeTruthy();
-    }
   });
 
-  it("keeps one heading hierarchy: no h1, h2 for phases and jurisdictions, h3 for obligations", () => {
+  it("keeps one heading hierarchy: no h1, h2 for jurisdictions, h3 for obligations", () => {
     const launch = render(<LaunchList plan={plan} locale="en" />);
     expect(launch).not.toContain("<h1");
-    expect(launch).toContain("<h2");
 
     const list = render(
       <ObligationsList
@@ -396,11 +378,11 @@ describe("business-obligations-ui in Spanish", () => {
         locale="en"
       />,
     );
-    expect(html).toContain("Suggested planning date:");
+    expect(html).not.toContain("Suggested planning date:");
     expect(html).not.toContain("Statutory deadline:");
   });
 
-  it("labels a date from projected registration as a planning date", () => {
+  it("does not show a date projected from registration as if it were the law's", () => {
     const ca = planLaunch(
       { entityType: "llc", state: "CA", city: "Bakersfield", county: "Kern" },
       { startDate: "2026-12-11" },
@@ -414,8 +396,7 @@ describe("business-obligations-ui in Spanish", () => {
       />,
     );
     expect(html).not.toContain("Statutory deadline:");
-    expect(html).toContain("Suggested planning date:");
-    expect(html).toContain("Mar 18, 2027");
+    expect(html).not.toContain("Suggested planning date:");
   });
 
   it("keeps a confirmed registration date statutory and the unknown LLC fee undated", () => {
@@ -444,9 +425,9 @@ describe("business-obligations-ui in Spanish", () => {
     expect(fee).not.toContain("Jun 15, 2027");
   });
 
-  it("labels each date as a suggested planning date or a statutory deadline, with what triggers the deadline", () => {
+  it("labels a statutory deadline with what triggers it, and shows no suggested dates", () => {
     const html = render(<LaunchList plan={plan} locale="en" />);
-    expect(html).toContain("Suggested planning date:");
+    expect(html).not.toContain("Suggested planning date:");
     expect(html).toContain("Statutory deadline:");
     expect(html).toContain("Applies because:");
   });

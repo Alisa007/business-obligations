@@ -1,12 +1,12 @@
 import type { ComplianceItem } from "business-obligations";
-import { Button, Input, Label, Text, XStack, YStack } from "tamagui";
+import { Button, Input, Text, XStack, YStack } from "tamagui";
 import { WithLocale, useI18n } from "../i18n/context";
 import type { Messages } from "../i18n/messages";
-import { Select } from "../shared/Select";
 import { Chip } from "../shared/primitives";
 import { CompactGroup, type LevelLink } from "./CompactGroup";
 import { ConditionChip } from "./ConditionChip";
 import { ObligationCard } from "./ObligationCard";
+import { isSoon } from "./items";
 import {
   JURISDICTIONS,
   NO_OBLIGATION_FILTERS,
@@ -43,6 +43,11 @@ export interface ObligationsListProps {
   compactLevels?: readonly ComplianceItem["jurisdiction"][];
   /** Under a compact level, a link to the page that has that level in full. */
   levelLinks?: Partial<Record<ComplianceItem["jurisdiction"], LevelLink>>;
+  /**
+   * How to group the list: by `"level"` (city, county, state, federal; the default) or by `"date"` (overdue, the next
+   * 30 days, later, and recurring items with no fixed date). Compact levels apply to the level grouping only.
+   */
+  groupBy?: "level" | "date";
   /** See `LaunchListProps.locale`. */
   locale?: string;
   /** See `LaunchListProps.messages`. */
@@ -57,6 +62,32 @@ export function ObligationsList(props: ObligationsListProps) {
   );
 }
 
+type DateGroupKey = keyof Messages["dateGroups"];
+
+const dueOrder = (a: ComplianceItem, b: ComplianceItem) =>
+  (a.nextDue ?? "9999-12-31").localeCompare(b.nextDue ?? "9999-12-31") ||
+  JURISDICTIONS.indexOf(a.jurisdiction) - JURISDICTIONS.indexOf(b.jurisdiction);
+
+/** Splits the items by when they are next due, soonest first; empty groups are left out. */
+function dateGroups(items: ComplianceItem[], asOf: string) {
+  const keyOf = (item: ComplianceItem): DateGroupKey =>
+    !item.nextDue
+      ? // no date: a duty to keep in place, something that happens, or a periodic one with no date yet
+        item.frequency === "ongoing"
+        ? "ongoing"
+        : item.frequency === "per_event"
+          ? "event"
+          : "undated"
+      : item.nextDue < asOf
+        ? "overdue"
+        : isSoon(item.nextDue, asOf)
+          ? "soon"
+          : "later";
+  return (["overdue", "soon", "later", "undated", "event", "ongoing"] as const)
+    .map((key) => ({ key, group: items.filter((item) => keyOf(item) === key).sort(dueOrder) }))
+    .filter(({ group }) => group.length > 0);
+}
+
 function ObligationsListBody({
   items,
   conditional = [],
@@ -66,14 +97,24 @@ function ObligationsListBody({
   onEditField,
   compactLevels,
   levelLinks,
+  groupBy = "level",
 }: ObligationsListProps) {
   const { m, tag } = useI18n();
-  const categoryLabel = (category: ComplianceItem["category"]) => m.categories[category] ?? category;
-  const categories = [...new Set(items.map((item) => item.category))].sort((a, b) =>
-    categoryLabel(a).localeCompare(categoryLabel(b), tag),
-  );
+  const month = (iso: string) =>
+    new Intl.DateTimeFormat(tag, { month: "long", year: "numeric", timeZone: "UTC" }).format(
+      new Date(`${iso}T00:00:00Z`),
+    );
   const filtered = filterObligations(items, filters);
   const shownConditional = conditional.filter(({ item }) => itemMatches(item, filters));
+  // The first obligation shown starts open, so the list opens on an example of what a card holds.
+  const firstId =
+    groupBy === "date"
+      ? dateGroups(filtered, asOf)[0]?.group[0]?.id
+      : JURISDICTIONS.flatMap((level) =>
+          compactLevels?.includes(level)
+            ? []
+            : filtered.filter((item) => item.jurisdiction === level).sort(dueOrder),
+        )[0]?.id;
   const titleById = new Map(items.map((item) => [item.id, item.title]));
   const count = (jurisdiction: string) =>
     items.filter((item) => itemMatches(item, { ...filters, jurisdiction })).length;
@@ -84,13 +125,7 @@ function ObligationsListBody({
       items.some((item) => item.jurisdiction === jurisdiction) ||
       conditional.some(({ item }) => item.jurisdiction === jurisdiction),
   );
-  const categoryCount = (category: string) =>
-    items.filter((item) => itemMatches(item, { ...filters, category })).length;
-  const hasFilters =
-    filters.jurisdiction !== "all" ||
-    filters.category !== "all" ||
-    filters.query !== "" ||
-    filters.trust !== "all";
+  const hasFilters = filters.jurisdiction !== "all" || filters.query !== "";
   const clearFilters = () => {
     onFilters({ ...NO_OBLIGATION_FILTERS });
   };
@@ -107,42 +142,6 @@ function ObligationsListBody({
             onFilters({ ...filters, query });
           }}
         />
-        <YStack flexBasis={220} flexGrow={1} gap="0.5">
-          <Label htmlFor="obligation-category" fontSize="sm" color="placeholder-color">
-            {m.category}
-          </Label>
-          <Select
-            id="obligation-category"
-            value={filters.category}
-            options={[
-              { value: "all", label: m.allCategories },
-              ...categories.map((category) => ({
-                value: category,
-                label: `${categoryLabel(category)} (${categoryCount(category)})`,
-              })),
-            ]}
-            onChange={(category) => {
-              onFilters({ ...filters, category });
-            }}
-          />
-        </YStack>
-        <YStack flexBasis={220} flexGrow={1} gap="0.5">
-          <Label htmlFor="obligation-trust" fontSize="sm" color="placeholder-color">
-            {m.dataConfidence}
-          </Label>
-          <Select
-            id="obligation-trust"
-            value={filters.trust}
-            options={[
-              { value: "all", label: m.allConfidenceLevels },
-              { value: "verified", label: m.checkedAgainstOfficial },
-              { value: "unverified", label: m.needsVerification },
-            ]}
-            onChange={(trust) => {
-              onFilters({ ...filters, trust: trust as ObligationFilters["trust"] });
-            }}
-          />
-        </YStack>
       </XStack>
       <XStack gap="1.5" flexWrap="wrap">
         {(["all", ...availableJurisdictions] as const).map((key) => (
@@ -165,13 +164,92 @@ function ObligationsListBody({
           </Button>
         )}
       </XStack>
-      {shownConditional.length > 0 && (
+      {groupBy === "date" && (
+        <Text fontSize="sm" color="placeholder-color">
+          {m.dateNote}
+        </Text>
+      )}
+      {groupBy === "level" && shownConditional.length > 0 && (
         <Text fontSize="sm" color="placeholder-color">
           {m.conditionalNote}
         </Text>
       )}
       {filtered.length === 0 && shownConditional.length === 0 ? (
         <Text color="placeholder-color">{m.noMatch}</Text>
+      ) : groupBy === "date" ? (
+        <>
+          {dateGroups(filtered, asOf).map(({ key, group }) => (
+            <YStack key={key}>
+              <XStack gap="2" alignItems="center" paddingTop="3" paddingBottom="1" flexWrap="wrap">
+                <Text render="h2" fontSize="lg" fontWeight="600" margin={0}>
+                  {m.dateGroups[key]}
+                </Text>
+                <Chip tone={key === "overdue" ? "bad" : "info"}>{group.length}</Chip>
+              </XStack>
+              <YStack gap="3">
+                {group.map((item, index) => {
+                  // inside "Later", a heading for each month the dates fall in
+                  const heading =
+                    key === "later" &&
+                    item.nextDue &&
+                    item.nextDue.slice(0, 7) !== group[index - 1]?.nextDue?.slice(0, 7)
+                      ? month(item.nextDue)
+                      : undefined;
+                  return (
+                    <YStack key={item.id} gap="2">
+                      {heading && (
+                        <Text fontSize="sm" fontWeight="600" color="placeholder-color" paddingTop="1">
+                          {heading}
+                        </Text>
+                      )}
+                      <ObligationCard
+                        item={item}
+                        asOf={asOf}
+                        titleOf={(id) => titleById.get(id)}
+                        showLevel
+                        defaultOpen={item.id === firstId}
+                      />
+                    </YStack>
+                  );
+                })}
+              </YStack>
+            </YStack>
+          ))}
+          {shownConditional.length > 0 && (
+            <YStack>
+              <XStack gap="2" alignItems="center" paddingTop="3" paddingBottom="1" flexWrap="wrap">
+                <Text render="h2" fontSize="lg" fontWeight="600" margin={0}>
+                  {m.conditionalHeading}
+                </Text>
+                <Chip tone="warn" outline>
+                  {shownConditional.length}
+                </Chip>
+              </XStack>
+              <Text fontSize="sm" color="placeholder-color" paddingBottom="2">
+                {m.conditionalNote}
+              </Text>
+              <YStack gap="3">
+                {[...shownConditional]
+                  .sort((a, b) => dueOrder(a.item, b.item))
+                  .map(({ item, when }) => (
+                    <YStack key={item.id} opacity={0.8}>
+                      <ObligationCard
+                        item={item}
+                        asOf={asOf}
+                        titleOf={(id) => titleById.get(id)}
+                        showLevel
+                        note={
+                          <XStack gap="1.5" flexWrap="wrap">
+                            <ConditionChip when={when} onEditField={onEditField} />
+                          </XStack>
+                        }
+                      />
+                    </YStack>
+                  ))}
+              </YStack>
+            </YStack>
+          )}
+        </>
       ) : (
         JURISDICTIONS.map((jurisdiction) => {
           const byDue = (a: ComplianceItem, b: ComplianceItem) =>
@@ -213,6 +291,7 @@ function ObligationsListBody({
                       item={item}
                       asOf={asOf}
                       titleOf={(id) => titleById.get(id)}
+                      defaultOpen={item.id === firstId}
                     />
                   ))}
                   {maybe.map(({ item, when }) => (

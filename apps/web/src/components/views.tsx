@@ -1,59 +1,11 @@
 "use client";
 
 import { Paragraph, Text, YStack } from "tamagui";
-import {
-  CalendarDownload,
-  CalendarList,
-  Collapse,
-  ExternalLink,
-  ObligationsSummary,
-  PlanSummary,
-  formatDate,
-  formatMoney,
-} from "business-obligations-ui";
+import { Collapse, ExternalLink, ObligationsSummary, PlanSummary, formatDate } from "business-obligations-ui";
 import { summarize, type Analysis } from "../lib/plan";
 import { ListRow, Muted } from "./ui";
 
-// ---- Calendar, fees, what-if ----
-
-export function CalendarView({ data, onDownload }: { data: Analysis; onDownload: (events: number) => void }) {
-  return (
-    <YStack gap="3" alignItems="flex-start">
-      <CalendarDownload events={data.events} onDownload={onDownload} />
-      <CalendarList events={data.events} items={data.result.items} />
-    </YStack>
-  );
-}
-
-export function CostsView({ data }: { data: Analysis }) {
-  const urlOf = new Map(data.result.items.map((i) => [i.id, i.url]));
-  return (
-    <YStack gap="3">
-      {data.costs.lines.length === 0 ? (
-        <Paragraph>No known government fees.</Paragraph>
-      ) : (
-        <Paragraph>
-          Known government fees: <Text fontWeight="700">{formatMoney(data.costs.annual)}</Text> per year,{" "}
-          <Text fontWeight="700">{formatMoney(data.costs.oneTime)}</Text> one-time.
-        </Paragraph>
-      )}
-      <YStack>
-        {data.costs.lines.map((l) => (
-          <ListRow key={l.id} flexWrap="nowrap" justifyContent="space-between">
-            <Text flex={1} minWidth={0}>
-              <ExternalLink url={urlOf.get(l.id)}>{l.title}</ExternalLink>
-              {l.estimate ? " (estimate)" : ""}
-            </Text>
-            <Text fontWeight="600">{formatMoney(l.perYear || l.amount)}</Text>
-          </ListRow>
-        ))}
-      </YStack>
-      {data.costs.unknown.length > 0 && (
-        <Muted>{data.costs.unknown.length} items have fees that cannot be totalled.</Muted>
-      )}
-    </YStack>
-  );
-}
+// ---- What-if ----
 
 export function WhatIfView({ data }: { data: Analysis }) {
   const { sensitivity } = data.analysis;
@@ -96,7 +48,7 @@ export function ResultSummary({
   done?: ReadonlySet<string>;
 }) {
   const { result } = data;
-  const s = summarize(result);
+  const s = summarize(result, data.ongoing);
   const city = result.profile.city;
   const place = data.federalOnly
     ? "Federal requirements"
@@ -108,7 +60,7 @@ export function ResultSummary({
   return (
     <YStack gap="3">
       <ObligationsSummary
-        items={result.items}
+        items={data.ongoing}
         state={data.federalOnly ? undefined : result.profile.state}
         county={result.profile.county}
         city={result.profile.city}
@@ -116,6 +68,7 @@ export function ResultSummary({
         asOf={result.asOf}
         dueSoon={s.dueSoon}
         checked={s.verified}
+        costs={data.ongoingCosts}
       />
       {s.verified < s.total && (
         <Muted>

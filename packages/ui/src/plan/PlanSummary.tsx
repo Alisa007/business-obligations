@@ -1,5 +1,5 @@
 import type { LaunchPlan } from "business-obligations";
-import { Button, Text, XStack, YStack } from "tamagui";
+import { Text, XStack, YStack } from "tamagui";
 import { WithLocale, useI18n } from "../i18n/context";
 import type { Messages } from "../i18n/messages";
 
@@ -8,11 +8,9 @@ export interface PlanSummaryProps {
   /** Name of the place, shown as the title. */
   place: string;
   /** Known government fees; shown only when there is something to show. */
-  costs?: { oneTime: number; annual: number };
+  costs?: { oneTime: number; annual: number; unconfirmed?: number };
   /** Steps done (ids), as in `LaunchList`. */
   done?: ReadonlySet<string>;
-  /** Makes "no opening date set" a button that asks the host to let the visitor set one. */
-  onSetOpening?: () => void;
   /** See `LaunchListProps.locale`. */
   locale?: string;
   /** See `LaunchListProps.messages`. */
@@ -49,11 +47,11 @@ export function PlanSummary(props: PlanSummaryProps) {
   );
 }
 
-function PlanSummaryBody({ plan, place, costs, done = new Set(), onSetOpening }: PlanSummaryProps) {
+function PlanSummaryBody({ plan, place, costs, done = new Set() }: PlanSummaryProps) {
   const { m, money, date, relativeDays } = useI18n();
   const s = m.summary.plan;
   const completed = plan.steps.filter((step) => done.has(step.item.id)).length;
-  const fees = costs && (costs.oneTime > 0 || costs.annual > 0) ? costs : undefined;
+  const fees = costs ?? { oneTime: 0, annual: 0 };
   const muted = { fontSize: "sm", color: "placeholder-color" } as const;
   return (
     <YStack
@@ -70,20 +68,6 @@ function PlanSummaryBody({ plan, place, costs, done = new Set(), onSetOpening }:
         <Text fontSize="lg" fontWeight="700" role="heading" aria-level={2}>
           {place}
         </Text>
-        {plan.onTrack === undefined ? (
-          onSetOpening ? (
-            <Button size="sm" onPress={onSetOpening}>
-              {s.openingNotSet}
-            </Button>
-          ) : (
-            <Text {...muted}>{s.openingNotSet}</Text>
-          )
-        ) : (
-          <Text fontSize="sm" color={plan.onTrack ? "green-600" : "red-600"}>
-            {s.opening(date(plan.openingDate))} ·{" "}
-            {plan.onTrack ? m.onTrack(plan.slackDays ?? 0) : m.tooSoon(-(plan.slackDays ?? 0))}
-          </Text>
-        )}
       </XStack>
       <XStack gap="3" flexWrap="wrap">
         <Milestone
@@ -96,13 +80,18 @@ function PlanSummaryBody({ plan, place, costs, done = new Set(), onSetOpening }:
           value={date(plan.readyDate)}
           note={relativeDays(plan.readyDate, plan.startDate)}
         />
-        {fees ? (
-          <Milestone
-            label={m.knownFees}
-            value={`${money(fees.oneTime)} ${m.oneTime}`}
-            note={m.perYear(money(fees.annual))}
-          />
-        ) : null}
+        <Milestone
+          label={m.knownFees}
+          value={fees.oneTime > 0 ? `${money(fees.oneTime)} ${m.oneTime}` : m.noConfirmedFees}
+          note={
+            [
+              fees.annual > 0 ? m.perYear(money(fees.annual)) : undefined,
+              fees.unconfirmed ? m.unconfirmedFees(fees.unconfirmed) : undefined,
+            ]
+              .filter(Boolean)
+              .join(" · ") || undefined
+          }
+        />
       </XStack>
       <YStack gap="1">
         <XStack justifyContent="space-between" gap="3" flexWrap="wrap">

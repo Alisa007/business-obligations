@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Text, XStack } from "tamagui";
 import { useI18n } from "../i18n/context";
+import { Chip } from "../shared/primitives";
 import { focusProfileField, hasProfileField } from "../profile/focus";
 import { describeWhen } from "./ObligationCard";
 
 /**
- * "Applies if number of employees: more than 0; …": each condition takes the visitor to the input that answers it
+ * "Applies if" and then one chip per condition, e.g. "number of employees: more than 0": each takes the visitor to the input that answers it
  * (`onEditField` replaces that for a host with its own form). A condition no input answers is plain text.
  */
 export function ConditionChip({
@@ -24,41 +25,42 @@ export function ConditionChip({
   useEffect(() => {
     setLinked(new Set(when.map((condition) => condition.field).filter(hasProfileField)));
   }, [when]);
+  // Quiet by design: a short label, then each condition as its own small chip, so a long list wraps by condition
+  // instead of becoming one wide box.
   return (
-    <XStack
-      borderWidth={1}
-      borderColor="amber-600"
-      borderRadius="md"
-      paddingHorizontal="2"
-      paddingVertical="0.5"
-      flexShrink={1}
-      minWidth={0}
-    >
-      <Text fontSize="xs" flexShrink={1} color="amber-600">
-        {before}
-        {when.map((condition, index) => (
-          <span key={condition.field}>
-            {index ? "; " : ""}
-            {onEditField || linked.has(condition.field) ? (
-              <button
-                type="button"
-                onClick={() => go(condition.field)}
-                style={{
-                  all: "unset",
-                  cursor: "pointer",
-                  textDecoration: "underline",
-                  textUnderlineOffset: 2,
-                }}
-              >
-                {describeWhen(m, condition)}
-              </button>
-            ) : (
-              describeWhen(m, condition)
-            )}
-          </span>
-        ))}
-        {after}
-      </Text>
+    <XStack gap="1.5" flexWrap="wrap" alignItems="center">
+      {before.trim() !== "" && (
+        <Text fontSize="xs" color="placeholder-color">
+          {before.trim()}
+        </Text>
+      )}
+      {when.map((condition) => (
+        <Chip key={condition.field}>
+          {onEditField || linked.has(condition.field) ? (
+            <button
+              type="button"
+              onClick={() => {
+                go(condition.field);
+              }}
+              style={{
+                all: "unset",
+                cursor: "pointer",
+                textDecoration: "underline",
+                textUnderlineOffset: 2,
+              }}
+            >
+              {describeWhen(m, condition)}
+            </button>
+          ) : (
+            describeWhen(m, condition)
+          )}
+        </Chip>
+      ))}
+      {after.trim() !== "" && (
+        <Text fontSize="xs" color="placeholder-color">
+          {after.trim()}
+        </Text>
+      )}
     </XStack>
   );
 }

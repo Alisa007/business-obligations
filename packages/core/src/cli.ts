@@ -28,7 +28,7 @@ Commands:
   costs       Estimate annual and one-time government fees
   analyze     Show defaulted inputs and what would change the result
   changes     List dated rule changes (--state XX, --upcoming)
-  launch      Ordered plan for opening a new business (--start, --opening)
+  launch      Ordered plan for opening a new business (--start)
   rules       List rules and the inputs they read
 
 Profile (JSON file, "-" for stdin, or flags):
@@ -163,20 +163,12 @@ function run(argv: string[]): number {
   const profile = resolveLocation(loadProfile(args));
   switch (args.command) {
     case "launch": {
-      const opening = typeof args.flags.opening === "string" ? args.flags.opening : undefined;
       const start = typeof args.flags.start === "string" ? args.flags.start : asOf;
-      const plan = planLaunch(profile, { startDate: start, openingDate: opening });
+      const plan = planLaunch(profile, { startDate: start });
       emit(plan, () => {
         const lines: string[] = [
           `Plan from ${plan.startDate}: formation filing ${plan.formationDate}, ready to operate ${plan.readyDate}`,
         ];
-        if (plan.onTrack !== undefined) {
-          lines.push(
-            plan.onTrack
-              ? `Opening ${plan.openingDate}: on track (${plan.slackDays} days of slack)`
-              : `Opening ${plan.openingDate}: ${-plan.slackDays!} days too late at these allowances`,
-          );
-        }
         for (const ph of plan.phases) {
           lines.push(`\n${ph.title.toUpperCase()}  ${ph.start}${ph.end ? ` -> ${ph.end}` : " onward"}`);
           for (const s of ph.steps) {

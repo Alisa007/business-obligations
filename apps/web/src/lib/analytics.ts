@@ -24,7 +24,6 @@ const ALLOWED: Record<EventName, readonly string[]> = {
     "isNew",
     "formationDate",
     "asOf",
-    "openingDate",
   ],
   tab_viewed: ["tab"],
   ics_downloaded: ["events"],

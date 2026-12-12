@@ -56,7 +56,7 @@ const { items } = evaluate({
 | You want                                    | Use                                                         |
 | ------------------------------------------- | ----------------------------------------------------------- |
 | Everything that applies to a business       | `evaluate(profile)`                                         |
-| An ordered plan to **open** a business      | `planLaunch(profile, { startDate, openingDate })`           |
+| An ordered plan to **open** a business      | `planLaunch(profile, { startDate })`                        |
 | A year of dated deadlines, as an `.ics`     | `buildCalendar(profile, { from, to })` + `toICS(events)`    |
 | What it will cost in government fees        | `estimateCosts(items, { profile })`                         |
 | What changes if you hire, expand or convert | `explainTransition(profile, { type: "hire", count: 3 })`    |
@@ -82,7 +82,7 @@ Every item says **why** it applies (`reason`), **who** to deal with (`authority`
   plan and the ongoing obligations for every state and for hundreds of cities, with the source for each item.
 - **From the terminal:**
   ```sh
-  npx business-obligations launch --zip 60601 --entity llc --employees 3 --start 2026-11-02 --opening 2027-02-01
+  npx business-obligations launch --zip 60601 --entity llc --employees 3
   ```
 - **In code:** `npm install business-obligations`, then see [`examples/`](packages/core/examples).
 
@@ -326,10 +326,9 @@ recurring obligations that start afterwards.
 ```ts
 import { planLaunch } from "business-obligations";
 
-const plan = planLaunch(profile, { startDate: "2026-11-02", openingDate: "2027-02-01" });
+const plan = planLaunch(profile, { startDate: "2026-11-02" });
 plan.phases; // prepare -> form -> identify (EIN) -> register -> license -> employ -> operate
 plan.steps[0]; // { order: 1, phase: "prepare", item, dependsOn: [], start, target, legalDeadline? }
-plan.onTrack; // does the plan finish before the opening date?
 plan.costs; // known government fees: one-time and per year
 ```
 
@@ -340,7 +339,7 @@ plan.costs; // known government fees: one-time and per year
   agencies publish for your case. A step's `legalDeadline` appears only when the rules give a real due date.
 - **After opening:** the `operate` phase lists recurring items in due-date order, with first due dates computed from the
   planned formation date.
-- From the command line: `npx business-obligations launch profile.json --start 2026-11-02 --opening 2027-02-01`.
+- From the command line: `npx business-obligations launch profile.json`.
 
 ## Winding down
 

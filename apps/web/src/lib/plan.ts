@@ -18,7 +18,6 @@ function addYears(iso: string, n: number): string {
 
 interface AnalyzeOptions {
   asOf?: string;
-  openingDate?: string;
   isNew?: boolean;
   /** Only the federal rules, which need no place: for when none is known. */
   federalOnly?: boolean;
@@ -64,6 +63,33 @@ export function conditionalItems(
   return [...found.values()];
 }
 
+/** What it costs to get open: each launch step's fee once, with nothing for the years after. */
+function launchCosts(plan: ReturnType<typeof planLaunch>, profile: ReturnType<typeof evaluate>["profile"]) {
+  const costs = estimateCosts(
+    plan.steps.map((step) => step.item),
+    { profile, ownerCount: profile.ownerCount },
+  );
+  return {
+    ...costs,
+    oneTime: costs.lines.reduce((sum, line) => sum + line.amount, 0),
+    annual: 0,
+    // fees that exist but have no amount yet (not researched, or they depend on something)
+    unconfirmed: costs.unknown.length,
+  };
+}
+
+const isOngoing = (item: { frequency: string }) => item.frequency !== "once";
+
+/** What the business pays each year once it is formed: the recurring fees, without the one-time launch ones. */
+function ongoingCosts(profile: BusinessProfile, asOf: string) {
+  const formed = evaluate({ ...profile, isFormed: true }, { asOf });
+  const costs = estimateCosts(formed.items, {
+    profile: formed.profile,
+    ownerCount: formed.profile.ownerCount,
+  });
+  return { ...costs, oneTime: 0 };
+}
+
 /** Runs every analysis the playground shows. Throws the library's errors for the UI to display. */
 export function analyze(profile: BusinessProfile, options: AnalyzeOptions = {}) {
   const asOf = options.asOf || todayIso();
@@ -72,17 +98,36 @@ export function analyze(profile: BusinessProfile, options: AnalyzeOptions = {}) 
   const current = { ...profile, isFormed: !options.isNew };
   const scope = options.federalOnly ? "federal" : undefined;
   const result = evaluate(current, { asOf, scope });
-  const plan = planLaunch(profile, { startDate: asOf, openingDate: options.openingDate || undefined, scope });
+  const fullPlan = planLaunch(profile, {
+    startDate: asOf,
+    scope,
+  });
+  // The launch plan is what happens before opening; the steps after it are recurring obligations, listed on the
+  // obligations tab instead.
+  const plan = {
+    ...fullPlan,
+    phases: fullPlan.phases.filter((phase) => phase.id !== "operate"),
+    steps: fullPlan.steps.filter((step) => step.phase !== "operate"),
+  };
+  const afterOpening = fullPlan.steps.filter((step) => step.phase === "operate").map((step) => step.item);
+  const ongoing = [
+    ...new Map([...result.items.filter(isOngoing), ...afterOpening].map((i) => [i.id, i])).values(),
+  ];
   const calendar = buildCalendar(current, { from: asOf, to: addYears(asOf, 1), scope });
   const analysis = analyzeInputs(current, { asOf, scope });
+  const conditional = conditionalItems(current, result, analysis, asOf, scope);
   return {
     federalOnly: Boolean(options.federalOnly),
     result,
     plan,
-    conditional: conditionalItems(current, result, analysis, asOf, scope),
+    conditional,
+    // One-time items (formation, first permits) belong to the launch plan; the obligations tab is what recurs.
+    ongoing,
+    ongoingConditional: conditional.filter(({ item }) => isOngoing(item)),
     events: calendar.events,
     ics: toICS(calendar.events, { calendarName: "Compliance deadlines" }),
-    costs: estimateCosts(result.items, { profile: result.profile, ownerCount: result.profile.ownerCount }),
+    costs: launchCosts(plan, result.profile),
+    ongoingCosts: ongoingCosts(current, asOf),
     analysis,
   };
 }
@@ -90,8 +135,7 @@ export function analyze(profile: BusinessProfile, options: AnalyzeOptions = {}) 
 export type Analysis = ReturnType<typeof analyze>;
 
 /** What the result summary shows: size, nearest deadline, how much of the data is verified, and caveats. */
-export function summarize(result: Analysis["result"]) {
-  const items = result.items;
+export function summarize(result: Analysis["result"], items = result.items) {
   const dated = items
     .filter((i): i is typeof i & { nextDue: string } => Boolean(i.nextDue) && i.nextDue! >= result.asOf)
     .sort((a, b) => a.nextDue.localeCompare(b.nextDue));
@@ -104,8 +148,10 @@ export function summarize(result: Analysis["result"]) {
     stale: items.filter((i) => i.provenance?.stale).length,
     next: dated[0],
     dueSoon: dated.filter((i) => i.nextDue <= horizon).length,
-    hasCityData: items.some((i) => i.jurisdiction === "city" && i.ruleId === "local.seeded-city"),
-    hasCountyData: items.some((i) => i.jurisdiction === "county" && i.ruleId === "local.seeded-county"),
+    hasCityData: result.items.some((i) => i.jurisdiction === "city" && i.ruleId === "local.seeded-city"),
+    hasCountyData: result.items.some(
+      (i) => i.jurisdiction === "county" && i.ruleId === "local.seeded-county",
+    ),
     changes: result.upcomingChanges,
   };
 }

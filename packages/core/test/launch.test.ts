@@ -16,12 +16,9 @@ const profile: BusinessProfile = {
 describe("planLaunch", () => {
   it("rejects dates that are not real calendar dates", () => {
     expect(() => planLaunch(profile, { startDate: "2026-02-30" })).toThrow(InvalidProfileError);
-    expect(() => planLaunch(profile, { startDate: "2026-11-02", openingDate: "soon" })).toThrow(
-      InvalidProfileError,
-    );
   });
 
-  const plan = planLaunch(profile, { startDate: "2026-11-02", openingDate: "2027-02-01" });
+  const plan = planLaunch(profile, { startDate: "2026-11-02" });
   const index = (re: RegExp) => plan.steps.findIndex((s) => re.test(s.item.id));
 
   it("orders formation before the EIN before registrations and licenses", () => {
@@ -46,21 +43,16 @@ describe("planLaunch", () => {
     expect(ids).toEqual(canonical.filter((id) => ids.includes(id as never)));
   });
 
-  it("schedules phases back to back from the start date", () => {
+  it("schedules the chain back to back and runs registering, licensing and employing side by side", () => {
     expect(plan.startDate).toBe("2026-11-02");
     expect(plan.formationDate).toBe("2026-11-09"); // after the 7-day prepare allowance
     for (let i = 1; i < plan.phases.length - 1; i++) {
       expect(plan.phases[i]!.start >= plan.phases[i - 1]!.start).toBe(true);
     }
-    expect(plan.readyDate).toBe("2027-01-16"); // 7 + 14 + 3 + 14 + 30 + 7 = 75 days
-  });
-
-  it("reports whether the opening date is reachable", () => {
-    expect(plan.onTrack).toBe(true);
-    expect(plan.slackDays).toBeGreaterThan(0);
-    const late = planLaunch(profile, { startDate: "2026-11-02", openingDate: "2026-11-30" });
-    expect(late.onTrack).toBe(false);
-    expect(late.slackDays).toBeLessThan(0);
+    const start = (id: string) => plan.phases.find((p) => p.id === id)?.start;
+    expect(start("register")).toBe(start("license"));
+    expect(start("license")).toBe(start("employ"));
+    expect(plan.readyDate).toBe("2026-12-26"); // 7 + 14 + 3 + the longest of 14, 30 and 7 = 54 days
   });
 
   it("lists recurring obligations with first due dates and no end", () => {

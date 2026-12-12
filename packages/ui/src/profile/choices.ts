@@ -137,9 +137,7 @@ const SPECS = {
   /** ISO date, or "". Only meaningful for a business that is formed. */
   formationDate: isoDate("formedOn"),
   /** ISO date the plan starts from, or "" for today. */
-  asOf: isoDate("start"),
   /** ISO date the business wants to open, or "". */
-  openingDate: isoDate("opening"),
   employeeCount: capped("employees", MAX_EMPLOYEES),
   fullTimeEmployeeCount: capped("fullTime", MAX_EMPLOYEES),
   ownerCount: number("owners", { whole: true }),

@@ -5,6 +5,7 @@ import { H1, Paragraph, ScrollView, Tabs, Text, XStack, YStack } from "tamagui";
 import { DISCLAIMER } from "business-obligations";
 import {
   Chip,
+  CalendarDownload,
   ExternalLink,
   LaunchList,
   NO_OBLIGATION_FILTERS,
@@ -26,14 +27,12 @@ import { SITE_CONFIG } from "../lib/config";
 import { analyze, type Analysis } from "../lib/plan";
 import { useAnalytics } from "../hooks/useAnalytics";
 import { useDoneSteps } from "../hooks/useDoneSteps";
-import { CalendarView, CostsView, ResultSummary, WhatIfView } from "./views";
+import { ResultSummary, WhatIfView } from "./views";
 import { Muted } from "./ui";
 
 const TABS = [
   ["plan", "Launch plan"],
   ["items", "Obligations"],
-  ["calendar", "Calendar"],
-  ["costs", "Fees"],
   ["whatif", "What if"],
 ] as const;
 type TabId = (typeof TABS)[number][0];
@@ -112,8 +111,6 @@ export function Playground() {
         }
         const result = analyze(profileFromChoices(state, place), {
           federalOnly,
-          asOf: state.asOf || undefined,
-          openingDate: state.openingDate || undefined,
           isNew: !state.isFormed,
         });
         if (!current) {
@@ -133,8 +130,6 @@ export function Playground() {
           tradeName: state.usesTradeName,
           isNew: !state.isFormed,
           formationDate: state.isFormed ? state.formationDate || undefined : undefined,
-          asOf: state.asOf || undefined,
-          openingDate: state.openingDate || undefined,
         });
         analytics.log("plan_generated", {
           entityType: state.entityType,
@@ -185,18 +180,18 @@ export function Playground() {
         );
       case "items":
         return (
-          <ObligationsList
-            items={data.result.items}
-            conditional={data.conditional}
-            asOf={data.result.asOf}
-            filters={filters}
-            onFilters={setFilters}
-          />
+          <YStack gap="3">
+            <CalendarDownload events={data.events} onDownload={onCalendarDownload} />
+            <ObligationsList
+              items={data.ongoing}
+              conditional={data.ongoingConditional}
+              asOf={data.result.asOf}
+              filters={filters}
+              onFilters={setFilters}
+              groupBy="date"
+            />
+          </YStack>
         );
-      case "calendar":
-        return <CalendarView data={data} onDownload={onCalendarDownload} />;
-      case "costs":
-        return <CostsView data={data} />;
       case "whatif":
         return <WhatIfView data={data} />;
     }
@@ -283,9 +278,7 @@ export function Playground() {
                   <Tabs.List borderBottomWidth={1} borderColor="border-color" borderRadius={0} gap="1">
                     {TABS.map(([id, label]) => {
                       const active = id === tab;
-                      const count = { items: data.result.items.length, calendar: data.events.length }[
-                        id as "items" | "calendar"
-                      ];
+                      const count = id === "items" ? data.ongoing.length : undefined;
                       return (
                         <Tabs.Tab
                           key={id}
@@ -332,10 +325,12 @@ export function Playground() {
           <ExternalLink url={`${SITE_CONFIG.repoUrl}/blob/main/packages/core/COVERAGE.md`}>
             coverage report
           </ExternalLink>
-          . <ExternalLink url={SITE_CONFIG.repoUrl}>Source on GitHub</ExternalLink>.
+          <Text>. </Text>
+          <ExternalLink url={SITE_CONFIG.repoUrl}>Source on GitHub</ExternalLink>
+          <Text>.</Text>
         </Muted>
         <Muted>
-          Suggested planning dates are allowances, not agency processing times. Statutory deadlines come from
+          Estimated times are planning allowances, not agency processing times. Statutory deadlines come from
           the rules and are labeled as such.
         </Muted>
         {/* Last, so that it appearing (once analytics is known to be on) moves nothing above it. */}

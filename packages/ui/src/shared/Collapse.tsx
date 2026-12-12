@@ -58,6 +58,8 @@ export interface CollapseProps {
   card?: boolean;
   /** Heading level of the trigger's wrapper, so the page keeps a single h1. */
   level: 2 | 3;
+  /** An id for the whole block, so a link can point to it. */
+  anchorId?: string;
   /** Called with the new state when it is opened or closed. */
   onOpenChange?: (open: boolean) => void;
 }
@@ -73,6 +75,7 @@ export function Collapse({
   card = false,
   toggleLabel,
   level,
+  anchorId,
   onOpenChange,
 }: CollapseProps) {
   const [open, setOpen] = useState(defaultOpen);
@@ -86,6 +89,9 @@ export function Collapse({
   };
   return (
     <YStack
+      id={anchorId}
+      // a link to the block lands with some air above it
+      scrollMarginTop={16}
       {...(card
         ? { borderWidth: 1, borderColor: "border-color", borderRadius: "lg", overflow: "hidden" }
         : { borderTopWidth: 1, borderColor: "border-color" })}

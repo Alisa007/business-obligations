@@ -12,6 +12,11 @@ export interface LaunchStep {
   item: ComplianceItem;
   /** Ids of items that must be done first (the formation filing, the EIN, ...). */
   dependsOn: string[];
+  /**
+   * What to do, when the item's own title names the upkeep and not the first action: "Get a registered agent in
+   * California" for "Maintain a registered agent in California". Absent when the title already reads as the task.
+   */
+  action?: string;
   /** Earliest planned start (YYYY-MM-DD). */
   start: string;
   /** Planned completion date: the end of the phase window. For recurring items, the first legal due date. */
@@ -35,8 +40,6 @@ export interface LaunchPhase {
 export interface LaunchOptions extends EvaluateOptions {
   /** First day of planning (YYYY-MM-DD). Defaults to today (local date). */
   startDate?: string;
-  /** Date you want to open for business. When given, the plan reports whether it fits. */
-  openingDate?: string;
   /**
    * Planning allowance in days per phase. These are scheduling buffers, not agency processing times, which
    * vary by state and season; set them from what the agencies publish for your case.
@@ -48,13 +51,8 @@ export interface LaunchPlan {
   startDate: string;
   /** Planned date of the formation filing (the end of the `prepare` phase). */
   formationDate: string;
-  /** Date the plan reaches the end of the `employ` phase: the earliest planned opening. */
+  /** Date the plan reaches the end of the `employ` phase: the earliest the business can operate. */
   readyDate: string;
-  openingDate?: string;
-  /** With `openingDate`: whether the plan finishes by then. */
-  onTrack?: boolean;
-  /** With `openingDate`: days between the ready date and the opening date (negative when late). */
-  slackDays?: number;
   phases: LaunchPhase[];
   /** All steps in order. */
   steps: LaunchStep[];
@@ -78,28 +76,31 @@ const PHASES: { id: LaunchPhaseId; title: string; description: string }[] = [
     id: "prepare",
     title: "Prepare to file",
     description:
-      "Things the formation documents depend on: a registered agent and any professional approvals.",
+      "Do these first: the formation filing needs a registered agent's address, and some professions need approval before the state accepts it.",
   },
   {
     id: "form",
     title: "Form the entity",
-    description: "File the formation documents with the state.",
+    description:
+      "File the formation documents with the state. Everything after this needs the entity to exist.",
   },
   {
     id: "identify",
-    title: "Get your federal identity",
+    title: "Get your EIN",
     description:
-      "Obtain the EIN (and apply for tax-exempt status, for nonprofits). Most registrations need it.",
+      "Obtain the EIN (and apply for tax-exempt status, for nonprofits). Banks, payroll and most registrations ask for it, so it comes right after formation.",
   },
   {
     id: "register",
-    title: "Register with tax and filing agencies",
-    description: "State tax accounts, trade name, foreign qualification and publication requirements.",
+    title: "Register your name and taxes",
+    description:
+      "State tax accounts, trade name, foreign qualification and publication requirements. They ask for the EIN, so they follow it.",
   },
   {
     id: "license",
     title: "Get licenses and permits",
-    description: "Licenses and permits you need before you operate: state, industry, local and professional.",
+    description:
+      "Licenses and permits you need before you operate: state, industry, local and professional. They need your entity and EIN first.",
   },
   {
     id: "employ",
@@ -187,9 +188,6 @@ function phaseOf(item: ComplianceItem): LaunchPhaseId {
   return "operate";
 }
 
-const daysBetween = (a: string, b: string) =>
-  Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
-
 /**
  * Builds an ordered plan for opening a new business: phases with dependencies, planned dates and the
  * recurring obligations that start once the business operates.
@@ -201,18 +199,24 @@ export function planLaunch(input: BusinessProfile, options: LaunchOptions = {}):
   if (!isIsoDate(startDate)) {
     throw new InvalidProfileError("`startDate` must be YYYY-MM-DD");
   }
-  if (options.openingDate !== undefined && !isIsoDate(options.openingDate)) {
-    throw new InvalidProfileError("`openingDate` must be YYYY-MM-DD");
-  }
   const allowance = { ...DEFAULT_ALLOWANCE, ...options.allowanceDays };
 
-  // Window per phase, scheduled back to back.
+  // Window per phase. Preparing, forming and getting the EIN each wait for the one before; registering, licensing and
+  // employer setup all wait only for the EIN, so they run side by side and the longest of them sets the ready date.
   const windows = new Map<LaunchPhaseId, { start: string; end?: string }>();
   let cursor = startDate;
-  for (const id of ["prepare", "form", "identify", "register", "license", "employ"] as const) {
+  for (const id of ["prepare", "form", "identify"] as const) {
     const end = addDays(cursor, allowance[id]);
     windows.set(id, { start: cursor, end });
     cursor = end;
+  }
+  const afterEin = cursor;
+  for (const id of ["register", "license", "employ"] as const) {
+    const end = addDays(afterEin, allowance[id]);
+    windows.set(id, { start: afterEin, end });
+    if (end > cursor) {
+      cursor = end;
+    }
   }
   const readyDate = cursor;
   windows.set("operate", { start: readyDate });
@@ -281,6 +285,11 @@ export function planLaunch(input: BusinessProfile, options: LaunchOptions = {}):
         start: w.start,
         ...(operate ? (item.nextDue ? { target: item.nextDue } : {}) : { target: w.end }),
       };
+      // An ongoing duty is listed as "maintain" in the obligations; in the plan, the task is to get it in place.
+      const upkeep = /^Maintain a registered agent\b/.test(item.title);
+      if (!operate && item.frequency === "ongoing" && upkeep) {
+        step.action = item.title.replace(/^Maintain /, "Get ");
+      }
       const projectedCaliforniaRegistration =
         item.ruleId === "state.ca-initial-statement" &&
         !input.californiaRegistrationDate &&
@@ -312,10 +321,5 @@ export function planLaunch(input: BusinessProfile, options: LaunchOptions = {}):
     costs: estimateCosts(items, { profile: formed.profile, ownerCount: formed.profile.ownerCount }),
     result: formed,
   };
-  if (options.openingDate) {
-    plan.openingDate = options.openingDate;
-    plan.slackDays = daysBetween(readyDate, options.openingDate);
-    plan.onTrack = plan.slackDays >= 0;
-  }
   return plan;
 }

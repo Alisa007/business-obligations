@@ -47,11 +47,34 @@ export function Fee({ item }: { item: ComplianceItem }) {
   if (!item.cost) {
     return null;
   }
-  const amount =
-    item.cost.amount !== undefined
-      ? money(item.cost.amount)
-      : describeFee(feeNote(item) ? { ...item.cost, note: undefined } : item.cost);
-  return <Chip>{m.fee(amount)}</Chip>;
+  const { cost } = item;
+  // Say what is known: nothing to pay, an amount, an amount that depends on something, or not researched yet.
+  if (cost.amount === 0 || cost.basis === "none") {
+    return <Chip>{m.noFee}</Chip>;
+  }
+  if (cost.basis === "unknown") {
+    return (
+      <Chip outline tone="warn">
+        {m.feeNotConfirmed}
+      </Chip>
+    );
+  }
+  if (
+    cost.amount === undefined &&
+    (cost.basis === "varies" || cost.basis === "tiered" || cost.basis === "percent")
+  ) {
+    const detail = describeFee(feeNote(item) ? { ...cost, note: undefined } : cost);
+    return <Chip>{detail === "Varies" ? m.feeVaries : m.fee(detail)}</Chip>;
+  }
+  return (
+    <Chip>
+      {m.fee(
+        cost.amount !== undefined
+          ? money(cost.amount)
+          : describeFee(feeNote(item) ? { ...cost, note: undefined } : cost),
+      )}
+    </Chip>
+  );
 }
 
 export function FeeNote({ item, indent }: { item: ComplianceItem; indent?: boolean }) {

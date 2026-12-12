@@ -169,7 +169,7 @@ describe("dates in output", () => {
   });
 
   it("uses ISO for plan, calendar and preview dates", () => {
-    const plan = planLaunch(profiles[0]!, { startDate: asOf, openingDate: "2027-03-01" });
+    const plan = planLaunch(profiles[0]!, { startDate: asOf });
     for (const d of [plan.startDate, plan.formationDate, plan.readyDate]) {
       expect(isIsoDate(d)).toBe(true);
     }
