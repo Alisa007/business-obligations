@@ -75,8 +75,12 @@ describe("planLaunch", () => {
     const ids = new Set(plan.steps.map((s) => s.item.id));
     const operate = plan.phases.find((p) => p.id === "operate")!.steps;
     for (const step of operate) {
-      const setup = plan.steps.filter((o) => o.phase !== "operate" && o.item.jurisdiction === step.item.jurisdiction);
-      if (!setup.length) continue;
+      const setup = plan.steps.filter(
+        (o) => o.phase !== "operate" && o.item.jurisdiction === step.item.jurisdiction,
+      );
+      if (!setup.length) {
+        continue;
+      }
       expect(step.dependsOn.length).toBeGreaterThan(0);
       for (const id of step.dependsOn) {
         expect(ids.has(id)).toBe(true);

@@ -200,7 +200,9 @@ function followSetup(phases: LaunchPhase[]): void {
     if (step.dependsOn.length) {
       continue;
     }
-    const same = setup.filter((o) => o.item.ruleId === step.item.ruleId && o.item.authority === step.item.authority);
+    const same = setup.filter(
+      (o) => o.item.ruleId === step.item.ruleId && o.item.authority === step.item.authority,
+    );
     const level = setup.filter((o) => o.item.jurisdiction === step.item.jurisdiction);
     const last = level.at(-1)?.phase;
     step.dependsOn = (same.length ? same : level.filter((o) => o.phase === last)).map((o) => o.item.id);
