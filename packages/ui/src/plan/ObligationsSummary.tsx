@@ -19,6 +19,8 @@ export interface ObligationsSummaryProps {
   dueSoon?: number;
   /** How many of the obligations were checked against official pages. */
   checked?: number;
+  /** Known government fees, shown when there are any. */
+  costs?: { oneTime: number; annual: number };
   /** See `LaunchListProps.locale`. */
   locale?: string;
   /** See `LaunchListProps.messages`. */
@@ -46,8 +48,9 @@ function ObligationsSummaryBody({
   asOf,
   dueSoon = 0,
   checked,
+  costs,
 }: ObligationsSummaryProps) {
-  const { m, date, relativeDays } = useI18n();
+  const { m, date, relativeDays, money } = useI18n();
   const s = m.summary.obligations;
   const muted = { fontSize: "sm", color: "placeholder-color" } as const;
   return (
@@ -86,6 +89,19 @@ function ObligationsSummaryBody({
             <Text {...muted}>{s.noneDated}</Text>
           )}
         </Text>
+        {costs && (costs.oneTime > 0 || costs.annual > 0) ? (
+          <Text>
+            <Text fontWeight="600">{m.recurringFees}: </Text>
+            {[
+              costs.oneTime > 0 ? `${money(costs.oneTime)} ${m.oneTime}` : null,
+              costs.annual > 0 ? m.perYear(money(costs.annual)) : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </Text>
+        ) : (
+          <Text {...muted}>{m.noKnownFees}</Text>
+        )}
         {dueSoon > 0 ? <Text {...muted}>{s.dueSoon(dueSoon)}</Text> : null}
         {checked !== undefined ? <Text {...muted}>{s.checked(checked, items.length)}</Text> : null}
       </YStack>

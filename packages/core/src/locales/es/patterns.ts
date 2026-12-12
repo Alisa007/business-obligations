@@ -237,6 +237,7 @@ export const patterns: NonNullable<Catalog["patterns"]> = [
   ["LLC publication requirement ({1})", "Requisito de publicación para LLC ({1})"],
   ["Provide paid sick leave ({1})", "Otorgar licencia por enfermedad remunerada ({1})"],
   ["Maintain a registered agent in {1}", "Mantener un agente registrado en {1}"],
+  ["Get a registered agent in {1}", "Obtener un agente registrado en {1}"],
   [
     "Register assumed name / DBA with the {1} County — {2!} ({3})",
     "Registrar el nombre comercial (DBA) ante el condado de {1} — {2} ({3})",

@@ -331,7 +331,11 @@ export function localizePlan(plan: LaunchPlan, catalog: Catalog): LocalizedPlan 
   const byId = new Map(result.items.map((i) => [i.id, i]));
   const itemOf = (item: ComplianceItem) =>
     byId.get(item.id) ?? localizeItem(item, plan.result.profile, catalog);
-  const step = (s: LaunchStep): LocalizedStep => ({ ...s, item: itemOf(s.item) });
+  const step = (s: LaunchStep): LocalizedStep => ({
+    ...s,
+    item: itemOf(s.item),
+    ...(s.action ? { action: localizeText(s.action, catalog) } : {}),
+  });
   const title = (id: string, fallback: string) => byId.get(id)?.title ?? localizeText(fallback, catalog);
   const steps = plan.steps.map(step);
   const stepByOrder = new Map(steps.map((s) => [s.order, s]));

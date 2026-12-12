@@ -214,11 +214,13 @@ describe("the steps of a launch plan", () => {
     expect(host.textContent).not.toContain("Saved in this browser");
 
     await press(box);
-    expect(box.getAttribute("aria-checked")).toBe("true");
+    // a step that is done moves into the phase's "done" fold, so it is found again by its id
+    const moved = document.getElementById(box.id)!;
+    expect(moved.getAttribute("aria-checked")).toBe("true");
     expect(host.textContent).toContain(`1 / ${plan.steps.length}`);
 
-    await press(box);
-    expect(box.getAttribute("aria-checked")).toBe("false");
+    await press(moved);
+    expect(document.getElementById(box.id)!.getAttribute("aria-checked")).toBe("false");
   });
 
   it("start from `done` when the host does not keep them", async () => {

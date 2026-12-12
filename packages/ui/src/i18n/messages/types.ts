@@ -4,7 +4,6 @@ import type { FieldError } from "../../profile/validation";
 
 export type Locale = "en" | "es";
 
-type Category = ComplianceItem["category"];
 type Frequency = ComplianceItem["frequency"];
 type Jurisdiction = ComplianceItem["jurisdiction"];
 type FilingMethod = NonNullable<ComplianceItem["filingMethod"]>[number];
@@ -18,31 +17,38 @@ export interface Messages {
   // Launch plan
   fileFormation: string;
   readyToOperate: string;
-  openingDate: string;
-  notSet: string;
-  addOpeningDate: string;
-  opening: string;
-  onTrack: (slackDays: number) => string;
-  tooSoon: (days: number) => string;
   progress: string;
   savedInBrowser: string;
   knownFees: string;
+  recurringFees: string;
+  noKnownFees: string;
   oneTime: string;
   perYear: (amount: string) => string;
   done: string;
-  toDo: (count: number) => string;
-  onward: string;
   after: string;
   dueOn: (date: string, relative: string) => string;
-  by: (date: string) => string;
   /** What makes a legal deadline apply: the reason it applies and, when the rule has one, its schedule. */
   triggeredBy: (reason: string, schedule?: string) => string;
   /** Opens a step's less urgent information. */
+  doneWhenLabel: string;
+  doneWhen: Record<ComplianceItem["category"], string>;
+  goTo: (site: string) => string;
   stepDetails: string;
   /** A due date where there is little room. */
   dueShort: (date: string) => string;
   // Chips
   fee: (amount: string) => string;
+  phaseDays: (days: number) => string;
+  takes: string;
+  planMap: string;
+  nextStep: string;
+  unconfirmedFees: (count: number) => string;
+  noConfirmedFees: string;
+  whatYouNeed: string;
+  doneSteps: (count: number) => string;
+  noFee: string;
+  feeVaries: string;
+  feeNotConfirmed: string;
   checked: (date?: string) => string;
   partlyUnconfirmed: string;
   notIndividuallyChecked: string;
@@ -50,12 +56,6 @@ export interface Messages {
   // Filters and list
   clearFilters: string;
   searchObligations: string;
-  category: string;
-  allCategories: string;
-  dataConfidence: string;
-  allConfidenceLevels: string;
-  checkedAgainstOfficial: string;
-  needsVerification: string;
   all: string;
   noMatch: string;
   // Details
@@ -67,7 +67,16 @@ export interface Messages {
   yes: string;
   no: string;
   /** Heading of the section of items that apply only if something not yet known turns out a certain way. */
+  dateNote: string;
   conditionalHeading: string;
+  dateGroups: {
+    overdue: string;
+    soon: string;
+    later: string;
+    undated: string;
+    event: string;
+    ongoing: string;
+  };
   conditionalNote: string;
   /** The chip on such an item: `condition` is like "number of employees: 1, 2". */
   appliesIf: (condition: string) => string;
@@ -90,7 +99,6 @@ export interface Messages {
   // Words for enum values
   jurisdictions: Record<Jurisdiction, string>;
   frequencies: Record<Frequency, string>;
-  categories: Record<Category, string>;
   filingMethods: Record<FilingMethod, string>;
   operators: Record<Operator, string>;
   /** Names of the profile fields that an "applies when" condition can read; unknown fields are shown as they are. */
@@ -114,8 +122,6 @@ export interface Messages {
     /** The card above the launch plan. */
     plan: {
       stepsDone: (done: number, total: number) => string;
-      opening: (date: string) => string;
-      openingNotSet: string;
     };
     /** The card above the list of obligations. */
     obligations: {
@@ -179,8 +185,6 @@ export interface Messages {
     notFormed: string;
     formationDate: string;
     dates: string;
-    startToday: string;
-    targetOpening: string;
     selectDate: string;
     /** Accessible name of a "?" next to a label: `about(label)` is "More about …". */
     about: (label: string) => string;
@@ -196,9 +200,7 @@ export interface Messages {
       | "priorTax"
       | "fiscalMonth"
       | "llcTax"
-      | "formationDate"
-      | "startToday"
-      | "targetOpening",
+      | "formationDate",
       string
     >;
     clearDate: string;

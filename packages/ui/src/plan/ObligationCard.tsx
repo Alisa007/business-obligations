@@ -118,23 +118,42 @@ export function ObligationCard({
   asOf,
   titleOf,
   note,
+  showLevel = false,
+  defaultOpen = false,
 }: {
   item: ComplianceItem;
   asOf: string;
   titleOf: (id: string) => string | undefined;
   /** Shown above the chips, for what is special about the item in its section. */
   note?: ReactNode;
+  /** Adds the level (city, county, state, federal) as a chip, for lists that are not grouped by level. */
+  showLevel?: boolean;
+  /** Starts with the details open. */
+  defaultOpen?: boolean;
 }) {
   const { m, date, relativeDays } = useI18n();
-  const categoryLabel = (category: ComplianceItem["category"]) => m.categories[category] ?? category;
   return (
     <Collapse
       card
       level={3}
+      defaultOpen={defaultOpen}
       // the title is a link and the note can hold buttons, so only the chevron is the toggle
       toggleLabel={item.title}
       summary={
         <YStack gap="1.5" alignItems="flex-start" width="100%">
+          {item.nextDue ? (
+            <Text
+              fontSize="sm"
+              fontWeight="700"
+              color={item.nextDue < asOf || isSoon(item.nextDue, asOf) ? "red-600" : undefined}
+            >
+              {m.dueShort(date(item.nextDue))} · {relativeDays(item.nextDue, asOf)}
+            </Text>
+          ) : item.deadline ? (
+            <Text fontSize="sm" fontWeight="700">
+              {item.deadline}
+            </Text>
+          ) : null}
           <Text fontWeight="600" textAlign="left" alignSelf="stretch">
             <ExternalLink url={item.url}>{item.title}</ExternalLink>
           </Text>
@@ -143,15 +162,8 @@ export function ObligationCard({
           </Text>
           {note}
           <XStack gap="1.5" flexWrap="wrap">
-            {item.nextDue ? (
-              <Chip tone={isSoon(item.nextDue, asOf) ? "warn" : "info"} outline>
-                {m.dueOn(date(item.nextDue), relativeDays(item.nextDue, asOf))}
-              </Chip>
-            ) : item.deadline ? (
-              <Chip>{item.deadline}</Chip>
-            ) : null}
             <Chip>{m.frequencies[item.frequency] ?? item.frequency}</Chip>
-            <Chip>{categoryLabel(item.category)}</Chip>
+            {showLevel && <Chip tone="info">{m.jurisdictions[item.jurisdiction]}</Chip>}
             <Fee item={item} />
             <Confidence item={item} />
           </XStack>

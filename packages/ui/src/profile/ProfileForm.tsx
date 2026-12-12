@@ -185,7 +185,6 @@ function ProfileFormBody({
   const [choices, set] = useProfileChoices();
   const fixed = useFixedChoices();
   const now = today ?? todayIso();
-  const asOf = choices.asOf || now;
 
   // Tell the host which choice changed (never to what). The first render is not a change.
   const before = useRef<ProfileChoices | undefined>(undefined);
@@ -304,8 +303,8 @@ function ProfileFormBody({
     <>
       <Section
         title={f.dates}
-        show={shows("asOf", "openingDate") || (choices.isFormed && shows("formationDate"))}
-        count={answered(["asOf", "openingDate", "formationDate"])}
+        show={choices.isFormed && shows("formationDate")}
+        count={answered(["formationDate"])}
       >
         <Group min={190}>
           {choices.isFormed && shows("formationDate") && (
@@ -318,35 +317,7 @@ function ProfileFormBody({
                 onChange={(value) => {
                   set({ formationDate: value });
                 }}
-                max={asOf}
-              />
-            </div>
-          )}
-          {shows("asOf") && (
-            <div data-bo-field="asOf">
-              <DateField
-                id={`${prefix}-asOf`}
-                label={f.startToday}
-                hint={f.hints.startToday}
-                value={asOf}
-                onChange={(value) => {
-                  set({ asOf: value === now ? "" : value });
-                }}
-              />
-            </div>
-          )}
-          {shows("openingDate") && (
-            <div data-bo-field="openingDate">
-              <DateField
-                id={`${prefix}-openingDate`}
-                label={f.targetOpening}
-                hint={f.hints.targetOpening}
-                value={choices.openingDate}
-                onChange={(value) => {
-                  set({ openingDate: value });
-                }}
-                min={asOf}
-                clearable
+                max={now}
               />
             </div>
           )}

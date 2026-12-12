@@ -1,19 +1,20 @@
-import type { ComplianceItem, LaunchPlan } from "business-obligations";
+import type { LaunchPlan } from "business-obligations";
 import { useState } from "react";
-import { Label, Paragraph, Text, XStack, YStack } from "tamagui";
+import { Paragraph, Text, XStack, YStack } from "tamagui";
 import { WithLocale, useI18n } from "../i18n/context";
 import type { Messages } from "../i18n/messages";
-import { CheckBox } from "../shared/CheckBox";
 import { Collapse } from "../shared/Collapse";
 import { Chip, ExternalLink, Stat } from "../shared/primitives";
-import { Confidence, Fee, FeeNote } from "./chips";
+import { StepCard, stepCardId } from "./StepCard";
+import { StepTree, stepLayers } from "./StepTree";
+import { Fee, FeeNote } from "./chips";
 import { JURISDICTIONS } from "./filters";
 import { ConditionChip } from "./ConditionChip";
 import type { ConditionalItem } from "./ObligationsList";
 
 export interface LaunchListProps {
   plan: LaunchPlan;
-  costs?: { oneTime: number; annual: number };
+  costs?: { oneTime: number; annual: number; unconfirmed?: number };
   /**
    * Items that apply only under conditions not yet known (see `ObligationsListProps.conditional`). Shown after the
    * phases, grouped by level (city first), each with what would bring it in; they have no checkbox.
@@ -43,40 +44,6 @@ export interface LaunchListProps {
   locale?: string;
   /** Interface text for a language the package does not bundle. */
   messages?: Messages;
-}
-
-function CheckStep({
-  id,
-  item,
-  checked,
-  onChange,
-}: {
-  id: string;
-  item: ComplianceItem;
-  checked: boolean;
-  onChange: (checked: boolean) => void;
-}) {
-  return (
-    <XStack gap="3" alignItems="flex-start" paddingVertical="1" opacity={checked ? 0.6 : 1}>
-      <CheckBox
-        id={id}
-        checked={checked}
-        onChange={() => {
-          onChange(!checked);
-        }}
-      />
-      <Label htmlFor={id} flex={1} minWidth={0} cursor="pointer">
-        <YStack gap="1" flexShrink={1} minWidth={0}>
-          <Text fontWeight="600" textDecorationLine={checked ? "line-through" : "none"}>
-            <ExternalLink url={item.url}>{item.title}</ExternalLink>
-          </Text>
-          <Text fontSize="sm" color="placeholder-color">
-            {item.authority}
-          </Text>
-        </YStack>
-      </Label>
-    </XStack>
-  );
 }
 
 export function LaunchList(props: LaunchListProps) {
@@ -115,6 +82,17 @@ function LaunchListBody({
     });
   const completed = plan.steps.filter((step) => done.has(step.item.id)).length;
   const byId = new Map(plan.steps.map((step) => [step.item.id, step.item]));
+  // in the order the tree shows them, so "next" is the first card on screen that is not done
+  const next = stepLayers(plan.steps)
+    .flat()
+    .find((step) => !done.has(step.item.id));
+  // Each phase is named with the time the plan allows for it, which is what adds up to the ready date.
+  const phaseTitles = new Map(
+    plan.phases.map((phase) => {
+      const days = phase.end ? Math.round((Date.parse(phase.end) - Date.parse(phase.start)) / 86_400_000) : 0;
+      return [phase.id, days > 0 ? `${phase.title} · ${m.phaseDays(days)}` : phase.title];
+    }),
+  );
   return (
     <YStack gap="4">
       {summary && (
@@ -129,35 +107,31 @@ function LaunchListBody({
             value={date(plan.readyDate)}
             note={relativeDays(plan.readyDate, plan.startDate)}
           />
-          {plan.onTrack === undefined ? (
-            <Stat label={m.openingDate} value={m.notSet} note={m.addOpeningDate} />
-          ) : (
-            <Stat
-              label={m.opening}
-              value={date(plan.openingDate)}
-              note={
-                plan.onTrack ? (
-                  <Text color="green-600">{m.onTrack(plan.slackDays ?? 0)}</Text>
-                ) : (
-                  <Text color="red-600">{m.tooSoon(-(plan.slackDays ?? 0))}</Text>
-                )
-              }
-            />
-          )}
           <Stat
             label={m.progress}
-            value={`${completed} / ${plan.steps.length}`}
+            value={`${String(completed)} / ${String(plan.steps.length)}`}
             note={onToggle ? m.savedInBrowser : undefined}
           />
           {costs && (
             <Stat
               label={m.knownFees}
               value={
-                <>
-                  {money(costs.oneTime)} <Text fontSize="sm">{m.oneTime}</Text>
-                </>
+                costs.oneTime > 0 ? (
+                  <>
+                    {money(costs.oneTime)} <Text fontSize="sm">{m.oneTime}</Text>
+                  </>
+                ) : (
+                  m.noConfirmedFees
+                )
               }
-              note={m.perYear(money(costs.annual))}
+              note={
+                [
+                  costs.annual > 0 ? m.perYear(money(costs.annual)) : undefined,
+                  costs.unconfirmed ? m.unconfirmedFees(costs.unconfirmed) : undefined,
+                ]
+                  .filter(Boolean)
+                  .join(" · ") || undefined
+              }
             />
           )}
         </XStack>
@@ -177,113 +151,71 @@ function LaunchListBody({
         >
           <XStack
             height="100%"
-            width={`${(completed / plan.steps.length) * 100}%`}
+            width={`${String((completed / plan.steps.length) * 100)}%`}
             backgroundColor="accent-background"
           />
         </YStack>
       )}
-      {plan.phases.map((phase, index) => {
-        const remaining = phase.steps.filter((step) => !done.has(step.item.id)).length;
-        return (
-          <Collapse
-            key={phase.id}
-            card
-            level={2}
-            defaultOpen={remaining > 0 || phase.id === "operate"}
-            summary={
-              <YStack gap="1">
-                <XStack gap="2" alignItems="center" flexWrap="wrap">
-                  <Chip tone="info" outline>
-                    {index + 1}
-                  </Chip>
-                  <Text fontWeight="600">{phase.title}</Text>
-                  <Chip tone={remaining === 0 ? "good" : "neutral"} outline={remaining === 0}>
-                    {remaining === 0 ? m.done : m.toDo(remaining)}
-                  </Chip>
-                </XStack>
-                <Text fontSize="sm" color="placeholder-color">
-                  {date(phase.start)}
-                  {phase.end ? ` → ${date(phase.end)}` : ` ${m.onward}`}
-                </Text>
-              </YStack>
-            }
+      {!summary && plan.steps.length > 0 && (
+        // stays at the top while the steps scroll, so the progress is always in view
+        <YStack
+          position="sticky"
+          top={0}
+          zIndex={1}
+          gap="1.5"
+          paddingVertical="2"
+          backgroundColor="background"
+        >
+          <XStack justifyContent="space-between" gap="3" flexWrap="wrap">
+            <Text fontSize="sm" fontWeight="600">
+              {m.summary.plan.stepsDone(completed, plan.steps.length)}
+            </Text>
+            {next && (
+              <Text fontSize="sm" color="placeholder-color">
+                {m.nextStep}:{" "}
+                <a href={`#${stepCardId(next.item.id)}`} style={{ color: "inherit" }}>
+                  {next.action ?? next.item.title}
+                </a>
+              </Text>
+            )}
+          </XStack>
+          <YStack
+            role="progressbar"
+            aria-label={m.progress}
+            aria-valuemin={0}
+            aria-valuemax={plan.steps.length}
+            aria-valuenow={completed}
+            height={6}
+            backgroundColor="color-3"
+            borderRadius="full"
+            overflow="hidden"
           >
-            <YStack gap="2">
-              <Paragraph fontSize="sm" color="placeholder-color">
-                {phase.description}
-              </Paragraph>
-              {phase.steps.map((step) => {
-                const needs = step.dependsOn
-                  .map((id) => byId.get(id))
-                  .filter((item): item is ComplianceItem => Boolean(item))
-                  .slice(0, 2)
-                  .map((item) => item.title);
-                // Deadline prose does not make a phase-end planning target a legal date.
-                // A one-time filing's due date is the law's, even when it falls after the planned date.
-                const statutoryDate = step.estimatedDeadline
-                  ? undefined
-                  : (step.legalDeadline ??
-                    (step.item.frequency === "once" ||
-                    (phase.id === "operate" && step.target === step.item.nextDue)
-                      ? step.item.nextDue
-                      : undefined));
-                const planningDate = step.estimatedDeadline ?? step.target;
-                const provenance = step.item.provenance as ComplianceItem["provenance"] | undefined;
-                const settled = provenance?.confidence === "checked" && !provenance.stale;
-                return (
-                  <YStack key={step.item.id} gap="1">
-                    <CheckStep
-                      id={`step-${step.item.id}`}
-                      item={step.item}
-                      checked={done.has(step.item.id)}
-                      onChange={(checked) => {
-                        toggle(step.item.id, checked);
-                      }}
-                    />
-                    <XStack flexWrap="wrap" gap="1.5" paddingLeft="8">
-                      {statutoryDate ? (
-                        <Chip outline tone="bad">
-                          {m.dueOn(date(statutoryDate), relativeDays(statutoryDate, plan.startDate))}
-                        </Chip>
-                      ) : planningDate ? (
-                        <Chip>{m.by(date(planningDate))}</Chip>
-                      ) : null}
-                      <Fee item={step.item} />
-                      {/* A warning about the data is never tucked away; "checked" is, with the rest. */}
-                      {!settled && <Confidence item={step.item} />}
-                    </XStack>
-                    <FeeNote item={step.item} indent />
-                    {/* the browser's own disclosure: it works without scripts and its text is in the page */}
-                    <details style={{ paddingLeft: 32 }}>
-                      <summary style={{ cursor: "pointer", width: "fit-content" }}>
-                        <Text fontSize="sm" fontWeight="600">
-                          {m.stepDetails}
-                        </Text>
-                      </summary>
-                      <YStack gap="1" paddingTop="1" alignItems="flex-start">
-                        <XStack flexWrap="wrap" gap="1.5">
-                          <Chip>{m.frequencies[step.item.frequency] ?? step.item.frequency}</Chip>
-                          {settled && <Confidence item={step.item} />}
-                        </XStack>
-                        {statutoryDate && (
-                          <Text fontSize="sm" color="placeholder-color">
-                            {m.triggeredBy(step.item.reason, step.item.deadline)}
-                          </Text>
-                        )}
-                        {needs.length > 0 && (
-                          <Text fontSize="sm" color="placeholder-color">
-                            {m.after} {needs.join("; ")}
-                          </Text>
-                        )}
-                      </YStack>
-                    </details>
-                  </YStack>
-                );
-              })}
-            </YStack>
-          </Collapse>
-        );
-      })}
+            <XStack
+              height="100%"
+              width={`${String((completed / plan.steps.length) * 100)}%`}
+              backgroundColor="accent-background"
+            />
+          </YStack>
+        </YStack>
+      )}
+      <StepTree
+        steps={plan.steps}
+        done={done}
+        renderStep={(step, showAfter) => (
+          <StepCard
+            step={step}
+            phaseTitle={phaseTitles.get(step.phase) ?? ""}
+            planStart={plan.startDate}
+            titleOf={(id) => byId.get(id)?.title}
+            checked={done.has(step.item.id)}
+            isNext={step.item.id === next?.item.id}
+            showAfter={showAfter}
+            onToggle={(checked) => {
+              toggle(step.item.id, checked);
+            }}
+          />
+        )}
+      />
       {conditional.length > 0 && (
         <Collapse
           card

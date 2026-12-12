@@ -34,8 +34,6 @@ const everything: ProfileChoices = {
   llcTaxClassification: "s_corp",
   isFormed: true,
   formationDate: "2024-03-01",
-  asOf: "2026-10-14",
-  openingDate: "2027-02-01",
   employeeCount: 3,
   fullTimeEmployeeCount: 2,
   ownerCount: 2,
@@ -85,8 +83,6 @@ describe("the whole form in the address", () => {
       llcTax: "s_corp",
       formed: "1",
       formedOn: "2024-03-01",
-      start: "2026-10-14",
-      opening: "2027-02-01",
       home: "0",
       sells: "1",
     });
@@ -206,9 +202,6 @@ describe("ProfileForm", () => {
       "Details",
       "Sells taxable goods",
       "Not formed yet",
-      "Dates",
-      "Start date",
-      "Target opening",
     ]) {
       expect(html, text).toContain(text);
     }
@@ -244,7 +237,7 @@ describe("ProfileForm", () => {
       expect(html, gone).not.toContain(gone);
     }
     // what was not passed is still asked
-    for (const kept of ["Employees", "Owners", "Fiscal year end", "Sells taxable goods", "Dates"]) {
+    for (const kept of ["Employees", "Owners", "Fiscal year end", "Sells taxable goods"]) {
       expect(html, kept).toContain(kept);
     }
   });
@@ -261,8 +254,6 @@ describe("ProfileForm", () => {
           llcTaxClassification: "disregarded",
           isFormed: false,
           formationDate: "",
-          asOf: "2026-10-14",
-          openingDate: "2027-01-01",
           employeeCount: 0,
           fullTimeEmployeeCount: 0,
           ownerCount: 1,
@@ -308,8 +299,8 @@ describe("ProfileForm", () => {
 
   it("lays each group out as equal columns that fill the row, with no gap at any width", () => {
     const html = render(<ProfileForm />);
-    // one fluid group each for the business, the size, the amounts, the tax and the dates
-    expect(html.match(/class="bo-fluid[ "]/g)?.length).toBe(5);
+    // one fluid group each for the business, the size, the amounts and the tax; the dates only once formed
+    expect(html.match(/class="bo-fluid[ "]/g)?.length).toBe(4);
     // the amounts line their inputs up when a label wraps
     expect(html).toContain('class="bo-fluid bo-end"');
     // money fields stay compact without explanatory tooltips
@@ -359,16 +350,14 @@ describe("ProfileForm", () => {
   });
 
   it("ignores a date that does not exist", () => {
-    expect(readProfileQuery("?formedOn=2020-02-30&start=2026-13-01&opening=2027-02-28")).toMatchObject({
+    expect(readProfileQuery("?formedOn=2020-02-30")).toMatchObject({
       formationDate: "",
-      asOf: "",
-      openingDate: "2027-02-28",
     });
   });
 
   it("speaks Spanish", () => {
     const html = render(<ProfileForm locale="es" />);
-    for (const text of ["Código postal", "Tamaño", "Dinero (USD)", "Aún no constituido", "Fechas"]) {
+    for (const text of ["Código postal", "Tamaño", "Dinero (USD)", "Aún no constituido"]) {
       expect(html, text).toContain(text);
     }
   });
