@@ -4,6 +4,11 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **ui:** every step card shows its level, fee and due date (or how often it recurs) as chips, without opening "Details"; the "Statutory deadline" line (message `dueOn`, now removed) became a red "Due ..." chip, used only for statutory dates, and a step with no fee data reads "Fee not confirmed" instead of showing nothing
+- **ui:** fee chips start with a capital ("Fee $20", "No fee", "Fee varies", "Fee not confirmed"; Spanish likewise); the recurrence chip moves out of "Details" except on steps that have a due date
+
 ### Fixed
 
 - **ui:** the formation and ready dates say which date their distance counts from ("in 55 days from Dec 11, 2026"), so a copy read later is not wrong

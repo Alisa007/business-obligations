@@ -42,10 +42,15 @@ const feeNote = (item: ComplianceItem) => {
   return cost && cost.amount === undefined && cost.basis !== "tiered" ? cost.note : undefined;
 };
 
-export function Fee({ item }: { item: ComplianceItem }) {
+export function Fee({ item, showMissing }: { item: ComplianceItem; showMissing?: boolean }) {
   const { m, money } = useI18n();
   if (!item.cost) {
-    return null;
+    // Items from an older engine come without a cost: say so where the fee must always be visible, never "no fee".
+    return showMissing ? (
+      <Chip outline tone="warn">
+        {m.feeNotConfirmed}
+      </Chip>
+    ) : null;
   }
   const { cost } = item;
   // Say what is known: nothing to pay, an amount, an amount that depends on something, or not researched yet.
