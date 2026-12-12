@@ -26,7 +26,6 @@ export interface Messages {
   perYear: (amount: string) => string;
   done: string;
   after: string;
-  dueOn: (date: string, relative: string) => string;
   /** What makes a legal deadline apply: the reason it applies and, when the rule has one, its schedule. */
   triggeredBy: (reason: string, schedule?: string) => string;
   /** Opens a step's less urgent information. */

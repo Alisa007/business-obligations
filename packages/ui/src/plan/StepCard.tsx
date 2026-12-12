@@ -106,14 +106,11 @@ export function StepCard({
       borderRadius="lg"
       backgroundColor="background"
     >
-      <XStack gap="2" alignItems="center" flexWrap="wrap" paddingLeft="8">
-        {isNext && <Chip tone="info">{m.nextStep}</Chip>}
-        {statutoryDate ? (
-          <Text fontSize="sm" fontWeight="700" color="red-600">
-            {m.dueOn(date(statutoryDate), relativeDays(statutoryDate, planStart))}
-          </Text>
-        ) : null}
-      </XStack>
+      {isNext && (
+        <XStack gap="2" alignItems="center" flexWrap="wrap" paddingLeft="8">
+          <Chip tone="info">{m.nextStep}</Chip>
+        </XStack>
+      )}
       <CheckStep
         id={`step-${step.item.id}`}
         item={step.item}
@@ -122,8 +119,17 @@ export function StepCard({
         onChange={onToggle}
       />
       <XStack flexWrap="wrap" gap="1.5" paddingLeft="8">
+        <Chip>{m.jurisdictions[step.item.jurisdiction]}</Chip>
+        <Fee item={step.item} showMissing />
+        {/* Red is for a statutory date only; a planning estimate never gets a due chip. */}
+        {statutoryDate ? (
+          <Chip outline tone="bad">
+            {m.dueShort(`${date(statutoryDate)} · ${relativeDays(statutoryDate, planStart)}`)}
+          </Chip>
+        ) : (
+          <Chip>{m.frequencies[step.item.frequency]}</Chip>
+        )}
         <Chip>{phaseTitle}</Chip>
-        <Fee item={step.item} />
         {/* A warning about the data is never tucked away; "checked" is, with the rest. */}
         {!settled && <Confidence item={step.item} />}
       </XStack>
@@ -177,7 +183,7 @@ export function StepCard({
             </Text>
           )}
           <XStack flexWrap="wrap" gap="1.5">
-            <Chip>{m.frequencies[step.item.frequency]}</Chip>
+            {statutoryDate && <Chip>{m.frequencies[step.item.frequency]}</Chip>}
             {settled && <Confidence item={step.item} />}
           </XStack>
         </YStack>
