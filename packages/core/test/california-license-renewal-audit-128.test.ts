@@ -68,7 +68,6 @@ const corrections = [
     "Obtain a Pinole business license or tax certificate",
     "payable in advance January 1",
   ],
-  ["Clovis", "Fresno", "Renew Clovis business tax certificate", "$5,000 or less"],
   [
     "City Of Industry",
     "Los Angeles",

@@ -1144,24 +1144,49 @@
     "items": [
       {
         "id": "clovis-ca.business-tax-certificate",
-        "title": "Renew Clovis business tax certificate",
+        "title": "Apply for a Clovis business tax certificate",
         "category": "license",
         "authority": "City of Clovis Business License Department",
-        "description": "The business tax certificate expires December 31. For home occupations located in Clovis with reported gross receipts of $5,000 or less, contact the Business License Department before renewing online so it can adjust the account for the discounted rate. For other accounts, use the city’s instructions and current renewal amount.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://businesslicense.cityofclovis.com/Renew/Renew1/BusinessLicense"],
+        "description": "Use the city’s new-application portal and enter the first date you started doing business in Clovis. Wait for approval and the payment instructions before paying. Check location-specific planning requirements and complete the additional home-business form if applicable.",
+        "url": [
+          "https://businesslicense.clovisca.gov/Apply/GettingStarted/BusinessLicense",
+          "https://ecode360.com/49995197"
+        ],
         "appliesTo": ["all"],
+        "frequency": "once",
         "feeDetail": {
-          "basis": "varies",
-          "note": "Confirm the current renewal amount and any applicable discount with the city."
+          "basis": "unknown"
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "basis": "not_stated"
         },
-        "obligationType": "business_license",
         "checkedOn": "2026-12-12",
-        "verificationLevel": "page_only"
+        "obligationType": "business_license",
+        "verificationLevel": "page_only",
+        "kind": "prompt"
+      },
+      {
+        "id": "clovis-ca.business-tax-certificate-renewal",
+        "title": "Renew Clovis business tax certificate",
+        "category": "payment",
+        "authority": "City of Clovis Business License Department",
+        "description": "The certificate expires December 31; that is not a universal payment deadline. Check your current notice: the code’s due-date section lists March 15 for the first installment and July 1 for the balance, but its penalty section still refers to March 1. For home occupations located in Clovis with reported gross receipts of $5,000 or less, ask the Business License Department to adjust the account before renewing online.",
+        "url": [
+          "https://businesslicense.clovisca.gov/Renew/Renew1/BusinessLicense",
+          "https://ecode360.com/49995197"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "varies"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "business_license",
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       },
       {
         "id": "clovis.encroachment-permit",
@@ -4858,18 +4883,14 @@
   },
   {
     "city": "Palmdale",
-    "note": "The renewal date and the current late-renewal penalty were not confirmed from the city's own pages.",
     "counties": ["Los Angeles"],
     "items": [
       {
         "id": "palmdale.business-license",
-        "title": "Obtain and renew a Palmdale business license",
+        "title": "Obtain a Palmdale business license",
         "category": "license",
         "authority": "City of Palmdale Business Licensing Division",
         "description": "Anyone doing business in the city, including businesses located outside it and single-family rentals, needs a city business license. Payment is not due until the application has been reviewed and approved, and the amount due follows by email within three business days. The state's $4 accessibility training fee is added to new licenses and renewals.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "deadline": "Before opening, then renew each year",
         "url": ["https://www.cityofpalmdaleca.gov/156/Business-License"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -4880,7 +4901,31 @@
           "basis": "not_stated",
           "note": "The city's page gives no penalty amount."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "frequency": "once",
+        "checkedOn": "2026-12-12"
+      },
+      {
+        "id": "palmdale.business-license-tax-renewal",
+        "title": "Pay Palmdale’s business license renewal tax",
+        "category": "payment",
+        "authority": "City of Palmdale Business Licensing Division",
+        "description": "Renew based on the quarter in which your business license was issued: the applicable quarter-end is March 31, June 30, September 30 or December 31. This is one annual payment, not four quarterly payments. The code uses a 5 p.m. cutoff with a next-working-day rule when applicable. Do not confuse this payment with renewal of a separate regulated-business permit.",
+        "url": ["https://ecode360.com/46593925", "https://palmdale.hdlgov.com/Renew/Renew1/BusinessLicense"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "varies"
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 25,
+          "note": "25% of the unpaid license tax each month, up to 50% of the original tax due."
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "business_license",
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       },
       {
         "id": "palmdale.building-permit",
@@ -9685,6 +9730,29 @@
           "note": "The city's page gives no penalty amount."
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "merced.business-license-renewal",
+        "title": "Renew a City of Merced business license in Civic Access",
+        "category": "payment",
+        "authority": "City of Merced Finance Department",
+        "description": "Link the existing city license to your Civic Access account, then renew from your dashboard. Follow the term shown on the account. For accounts billed quarterly, payments are due in advance on December 31, March 31, June 30 or September 30 for the next quarter. Do not use Merced County’s separate anniversary schedule for a city license.",
+        "url": [
+          "https://www.cityofmerced.gov/business-and-development/business-licenses/business-license-applications",
+          "https://www.cityofmerced.gov/business-and-development/business-licenses/business-license-applications/business-license-faqs"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "varies"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "business_license",
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       },
       {
         "id": "merced.building-permit",
@@ -16500,6 +16568,31 @@
         "obligationType": "business_license",
         "checkedOn": "2026-12-11",
         "frequency": "ongoing"
+      },
+      {
+        "id": "woodland-ca.sidewalk-vending-permit",
+        "title": "Obtain the Woodland sidewalk vending permit",
+        "category": "permit",
+        "authority": "City of Woodland Community Development",
+        "description": "Before vending food or merchandise on Woodland sidewalks, get the city sidewalk vendor permit and corresponding business license. Their expiration dates coincide. To keep vending, submit the renewal from 90 to 30 days before expiration; do not use the general business-license renewal window for this permit. Food vendors may also need separate county health approval.",
+        "url": [
+          "https://ecode360.com/46261365",
+          "https://ecode360.com/46261471",
+          "https://www.cityofwoodland.gov/406/Business-License"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "once",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "business_license",
+        "verificationLevel": "page_only",
+        "kind": "prompt",
+        "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
       },
       {
         "id": "woodland-ca.city-lodging-tax-filing",
@@ -36124,6 +36217,30 @@
         },
         "checkedOn": "2026-12-10",
         "obligationType": "business_license"
+      },
+      {
+        "id": "fort-jones.business-license-renewal",
+        "title": "Renew a Fort Jones annual business license",
+        "category": "filing",
+        "authority": "Town of Fort Jones",
+        "description": "Use the expiration date on your town license or renewal notice. The town form distinguishes annual licenses from day licenses; do not treat a day license as annual. If you closed and are reopening, check with the Town Clerk about a new license, rather than assuming that a renewal carries over.",
+        "url": [
+          "https://fortjonesca.org/forms-permits/",
+          "https://fortjonesca.org/wp-content/uploads/2022/04/5-Title-Business-Taxes-Licenses-and-Regulations.pdf#page=9",
+          "https://fortjonesca.org/wp-content/uploads/2021/08/Business-License-Application-With-Fee-Scale-2021.pdf"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "varies"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "business_license",
+        "verificationLevel": "page_only",
+        "kind": "prompt"
       }
     ],
     "sourceUrl": [

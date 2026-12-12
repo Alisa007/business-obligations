@@ -28,7 +28,7 @@ const cityLicenses = (p: BusinessProfile) =>
 describe("California city licenses and renewals", () => {
   it.each(places)("uses the verified license route in %s, not a generic prompt", (city, county) => {
     const p = profile(city, county);
-    const licenses = cityLicenses(p);
+    const licenses = cityLicenses(p).filter((item) => item.category === "license");
     expect(licenses).toHaveLength(1);
     expect(licenses[0]).toMatchObject({
       ruleId: "local.seeded-city",
