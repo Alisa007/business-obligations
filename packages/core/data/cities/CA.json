@@ -967,9 +967,12 @@
         "title": "Obtain a Burbank building permit when required",
         "category": "permit",
         "authority": "City of Burbank Building & Safety Division",
-        "description": "Burbank requires building permits for covered commercial, residential and specialty work before construction begins.",
+        "description": "Get a Burbank permit before covered new construction, additions, remodels or alterations. The city offers some simpler single-family permits online, including eligible re-roofing. Projects requiring plan check, such as accessory dwelling units, use the city’s electronic submission process; they do not follow the simple permit path.",
         "frequency": "once",
-        "url": ["https://www.burbankca.gov/web/community-development/building-permit-applications"],
+        "url": [
+          "https://www.burbankca.gov/web/community-development/building-permits",
+          "https://www.burbankca.gov/web/community-development/building-permit-applications"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
@@ -979,7 +982,9 @@
           "basis": "not_stated",
           "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
         },
-        "obligationType": "building_permit"
+        "obligationType": "building_permit",
+        "checkedOn": "2026-12-12",
+        "verificationLevel": "requirement"
       },
       {
         "id": "burbank.certificate-of-occupancy",
@@ -1616,6 +1621,43 @@
         "authority": "City of Concord Housing Division",
         "description": "Use the City of Concord Rent Registry to register covered units annually, update tenancy or rent changes and pay the applicable registration fee. The city’s covered-unit chart distinguishes registration from rent limits and just-cause eviction rules; an exemption from one rule does not always exempt the unit from the others. Check this year’s portal notice for the deadline.",
         "url": ["https://www.cityofconcord.org/938/Residential-Rent-Registry-Program"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "concord.residential-apartment-business-tax",
+        "title": "Use Concord’s apartment classification for the business license tax",
+        "category": "payment",
+        "authority": "City of Concord Finance Department",
+        "description": "Concord’s published 2026 business license tax schedule has a separate apartment classification for four or more units. It uses a four-unit minimum for this class and a per-unit calculation above it, rather than the general retail gross-receipts schedule. Confirm the current schedule for your tax period. The city’s rent registry has separate coverage.",
+        "url": [
+          "https://www.cityofconcord.org/DocumentCenter/View/14492/Business-License-Tax-Fee-Schedule-2026pdf",
+          "https://www.cityofconcord.org/378/Business-Licenses"
+        ],
         "appliesTo": ["all"],
         "frequency": "ongoing",
         "feeDetail": {
@@ -3102,6 +3144,40 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "fullerton.residential-rental-license-tax",
+        "title": "Check Fullerton’s annual license tax for residential rentals",
+        "category": "payment",
+        "authority": "City of Fullerton Finance Department",
+        "description": "Fullerton’s residential rental license tax applies to a person or entity renting four or more residential housing units. Use the city’s residential rental classification, not its general business tax schedule. Check short-term rental rules separately.",
+        "url": ["https://codelibrary.amlegal.com/codes/fullerton/latest/fullerton_ca/0-0-0-3930"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": [
@@ -6657,6 +6733,43 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "richmond.apartment-fire-prevention-inspection",
+        "title": "Check Richmond’s separate apartment fire inspection and fee",
+        "category": "recordkeeping",
+        "authority": "City of Richmond Fire Department",
+        "description": "Richmond lists a Fire Department inspection and annual fire prevention fee for residential apartment buildings with three or more units. Check the invoice and the current Fire Prevention schedule for your building. This is separate from the Housing Department’s three-year rental inspection cycle and the city’s rent registry.",
+        "url": [
+          "https://www.ci.richmond.ca.us/4832/Billing",
+          "https://www.ci.richmond.ca.us/DocumentCenter/View/73645/Richmond-Rent-Program-Guide-V2025-English#page=8"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://www.ci.richmond.ca.us/66/Business-Licenses"],
@@ -10077,9 +10190,12 @@
         "title": "Check the Vacaville building permit rules",
         "category": "permit",
         "authority": "City of Vacaville",
-        "description": "Vacaville's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Apply for covered Vacaville building permits using the city’s eTRAKiT portal and submit the project plans and supporting documents there. Check that the project address is within city limits and use the city review checklist for the type of work. Eligible projects may use Plan Check Express; do not assume every project qualifies.",
         "frequency": "per_event",
-        "url": ["https://www.cityofvacaville.gov/government/community-development/building/building-permits"],
+        "url": [
+          "https://www.cityofvacaville.gov/government/community-development/building/building-permits/plan-check-express",
+          "https://www.cityofvacaville.gov/government/community-development/building/building-permits"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -10087,11 +10203,11 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-12",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "verificationLevel": "requirement"
       },
       {
         "id": "vacaville.local-fire",
@@ -16710,9 +16826,12 @@
         "title": "Check the Napa building permit rules",
         "category": "permit",
         "authority": "City of Napa",
-        "description": "Napa's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Use NapaON for new Napa permit applications, plan submissions and inspection requests. The city uses the portal for building, planning, public works, utilities and fire permits. For permits issued in the old TRAKiT system, follow the city’s separate instructions for locating the record and scheduling inspections.",
         "frequency": "per_event",
-        "url": ["https://www.cityofnapa.org/228/Building-Division"],
+        "url": [
+          "https://www.cityofnapa.org/1433/Permitting-Planning-Encroachments-Online",
+          "https://www.cityofnapa.org/228/Building-Division"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -16720,11 +16839,11 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-12",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "verificationLevel": "requirement"
       },
       {
         "id": "napa.encroachment-permit",
@@ -17274,6 +17393,37 @@
         "kind": "prompt",
         "checkedOn": "2026-12-12",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "pleasanton.project-building-trade-permits",
+        "title": "Use Pleasanton’s building permit category for your project",
+        "category": "permit",
+        "authority": "City of Pleasanton Building and Safety Division",
+        "description": "For covered Pleasanton projects, choose the city’s permit category before work. Water heaters, electrical panel upgrades, HVAC and EV chargers are trade permits. Residential re-roofs and kitchen or bath remodels are alterations; commercial tenant improvements use the commercial alteration category. Contractors should verify that their Pleasanton business license is current.",
+        "frequency": "per_event",
+        "url": [
+          "https://www.cityofpleasantonca.gov/our-government/community-and-economic-development/permits-forms-fees/"
+        ],
+        "appliesTo": ["all"],
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "building_permit",
+        "naics": ["236", "237", "238"],
+        "activities": ["construction", "remodeling"],
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -17318,9 +17468,13 @@
         "title": "Get a Redlands building permit before construction work",
         "category": "permit",
         "authority": "City of Redlands",
-        "description": "Redlands's website has a building permit page. Confirm which work needs a permit and the fee before starting each job.",
+        "description": "Obtain a Redlands building permit before covered construction. The city requires a building permit and final inspection for water heater installations and replacements, including replacement of an existing heater. Use the city’s permit list to select building, electrical, mechanical or other applicable approvals.",
         "frequency": "per_event",
-        "url": ["https://www.redlands.gov/building-safety-division/"],
+        "url": [
+          "https://www.cityofredlands.org/sites/main/files/file-attachments/water_heater_requirements.pdf?1553196471=",
+          "https://gis.cityofredlands.org/permitlist/",
+          "https://www.redlands.gov/building-safety-division/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -17328,10 +17482,10 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-12",
         "naics": ["236", "237", "238"],
         "obligationType": "building_permit",
-        "verificationLevel": "page_only",
+        "verificationLevel": "requirement",
         "activities": ["construction", "remodeling"]
       },
       {
@@ -21466,9 +21620,13 @@
         "title": "Check the Gardena building permit rules",
         "category": "permit",
         "authority": "City of Gardena",
-        "description": "Gardena's website has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Gardena requires a permit for covered construction and alterations, including re-roofs, electrical and plumbing upgrades, and window replacements. Use the city’s application for building, mechanical, electrical or plumbing work as appropriate. Check separate permit requirements for public rights-of-way.",
         "frequency": "per_event",
-        "url": ["https://cityofgardena.org/community-development/"],
+        "url": [
+          "https://cityofgardena.org/community-development-permits-and-fees/",
+          "https://cityofgardena.org/permit-information-2/",
+          "https://cityofgardena.org/community-development/"
+        ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "unknown"
@@ -21476,11 +21634,11 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
+        "checkedOn": "2026-12-12",
         "obligationType": "building_permit",
         "naics": ["236", "237", "238"],
         "activities": ["construction", "remodeling"],
-        "verificationLevel": "page_only"
+        "verificationLevel": "requirement"
       },
       {
         "id": "gardena.sign-permit",
@@ -26961,6 +27119,43 @@
         "authority": "City of Beverly Hills Rent Stabilization Division",
         "description": "Follow the annual Beverly Hills Rent Stabilization registration notice for each covered unit. Provide the city business tax registration number and upload a copy of the current business tax certificate when registering. If a new tenant signs a lease or rental agreement, update the unit registration within 30 days of signing. The registry is not an application for the business tax certificate.",
         "url": ["https://www.beverlyhills.gov/1505/Rental-Unit-Registration-Appeals"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "beverly-hills.residential-rental-business-tax",
+        "title": "Use Beverly Hills’ residential rental business tax classification",
+        "category": "payment",
+        "authority": "City of Beverly Hills Finance Department",
+        "description": "Beverly Hills Finance lists residential property rentals under Class E, based on gross rental receipts. Use the residential classification rather than the separate schedule for commercial rentals. Report the applicable receipts on the business tax filing, not the Rent Stabilization registration.",
+        "url": [
+          "https://www.beverlyhills.org/DocumentCenter/View/18236/FY-2026-2027-Taxes-Fees-and-Charges-PDF#page=71",
+          "https://www.beverlyhills.org/339/Taxes-Fees-Charges"
+        ],
         "appliesTo": ["all"],
         "frequency": "ongoing",
         "feeDetail": {
