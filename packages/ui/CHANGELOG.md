@@ -4,6 +4,8 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-12
+
 ### Changed
 
 - **ui:** the launch plan is one card per step laid out as a tree of what waits for what; the next step is marked and linked from the progress strip
@@ -13,6 +15,10 @@ All notable changes to `business-obligations-ui` are documented here.
 ### Removed
 
 - **ui:** the confidence and category filters, the target opening date and the start date inputs, and the opening-date summary lines (`onSetOpening`, `LaunchPlan.onTrack`)
+
+### Breaking changes
+
+- launch plan as a dependency tree, obligations by date, no opening date
 
 ## [0.11.1] - 2026-12-11
 
