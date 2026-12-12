@@ -1042,6 +1042,43 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "burbank.residential-rental-business-tax",
+        "title": "Use Burbank’s residential rental unit schedule for business tax",
+        "category": "payment",
+        "authority": "City of Burbank Business Tax Office",
+        "description": "Burbank uses the number of residential rental units instead of a general employee schedule. The city’s apartment application describes a category for buildings with three or more individual units or rooms available to rent. Check the current Fee Resolution and the city’s new HdL portal for your classification, application or renewal.",
+        "url": [
+          "https://www.burbankca.gov/web/community-development/business-tax-applications",
+          "https://www.burbankca.gov/documents/173607/1012764/20210312%2BApartment%2BRental%2B%2BApplication.pdf/604ce0e6-5c1f-2262-9ca5-fad5bbe536b4?download=false"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-13"
@@ -2818,6 +2855,42 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "fresno.residential-rental-business-tax",
+        "title": "Check Fresno’s business tax for four or more rented homes",
+        "category": "payment",
+        "authority": "City of Fresno Business Tax Division",
+        "description": "Fresno’s business tax guidance covers a person or entity renting, leasing or subletting four or more separate living units. The city generally requires a separate tax certificate for each property, with an exception for contiguous properties. This is separate from residential rental housing registration and inspection.",
+        "url": [
+          "https://www.fresno.gov/finance/business-license-and-tax-certificate/frequently-asked-questions/"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://www.fresno.gov/finance/business-license/"],
@@ -3140,7 +3213,7 @@
         "title": "Renew Glendale’s business registration before it expires",
         "category": "license",
         "authority": "City of Glendale Community Development, Neighborhood Services",
-        "description": "The Business Registration Certificate must be renewed annually through the GlendalePermits portal and posted in view; renewal notices are a courtesy, not a deadline. The ordinary registration is valid for one year from issue. The code directs you to submit the renewal and fee within the 30 calendar days before expiration. Follow a different term only if it appears on the certificate.",
+        "description": "The Business Registration Certificate must be renewed annually through the GlendalePermits portal and posted in view; renewal notices are a courtesy, not a deadline. The ordinary registration is valid for one year from issue. The code directs you to submit the renewal and fee within the 30 calendar days before expiration. Follow a different term only if it appears on the certificate. Glendale lists multiple residential dwellings among its certificate exemptions. Confirm the exemption for the property rather than treating an exempt building as a business that needs this renewal.",
         "rrule": "FREQ=YEARLY",
         "anchor": "license_issued",
         "deadline": "Before the certificate expires",
@@ -3649,7 +3722,7 @@
         "title": "File Inglewood’s annual residential property registration",
         "category": "registration",
         "authority": "City of Inglewood Housing Protection Department",
-        "description": "Use the Inglewood Residential Registry for properties subject to the program, including parcels with two or more residential units and entity-owned single-family dwellings. File annually even if a covered property is not presently rented. Use the city process to claim any exemption and update reportable changes.",
+        "description": "Use the Inglewood Residential Registry for properties subject to the program, including parcels with two or more residential units and entity-owned single-family dwellings. File annually even if a covered property is not presently rented. Use the city process to claim any exemption and update reportable changes. For rental unit registration, obtain a valid business tax certificate for the landlord and any property manager acting as the landlord’s agent; provide proof as applicable.",
         "url": ["https://www.cityofinglewood.org/1479/Inglewood-Residential-Registry"],
         "appliesTo": ["all"],
         "frequency": "ongoing",
@@ -6594,6 +6667,40 @@
           "vacation_rental"
         ],
         "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=15"
+      },
+      {
+        "id": "riverside.residential-rental-business-tax",
+        "title": "Check Riverside’s business tax certificate and gross rents",
+        "category": "payment",
+        "authority": "City of Riverside Finance Department",
+        "description": "Riverside requires a business tax certificate for residential rental property owners. Owners with more than one residential rental unit pay business tax based on gross rental receipts. This is not an exemption from obtaining the certificate when renting only one unit. Use the city’s schedule for the current tax.",
+        "url": ["https://www.riversideca.gov/finance/licensefaq.asp"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://riversideca.gov/finance/licensefaq.asp"],
@@ -10128,6 +10235,43 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "ventura-ca.residential-rental-license",
+        "title": "Use Ventura’s business tax application for residential rentals",
+        "category": "license",
+        "authority": "City of Ventura Business Tax Office",
+        "description": "Ventura requires a business tax certificate for residential rental property. The city exempts the rental business license application from the normal zoning clearance step; this does not waive other permits or land-use rules. Short-term vacation rentals still have a separate permit program.",
+        "url": [
+          "https://www.cityofventura.ca.gov/1556/Apply-for-a-Business-License",
+          "https://www.cityofventura.ca.gov/m/faq"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://www.cityofventura.ca.gov/1554/Renew-Your-Business-License"],
@@ -11105,6 +11249,40 @@
         "authority": "City of Pasadena Code Compliance",
         "description": "Rental properties containing three or more units are subject to a city inspection every four years. Correct any violations identified by Code Compliance so the city can issue the Certificate of Occupancy. This is a separate program from the rent registry.",
         "url": ["https://www.cityofpasadena.net/planning/code-compliance/quadrennial-inspection-program/"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "pasadena.residential-rental-building-tax",
+        "title": "Check Pasadena’s business tax permit for multifamily rental buildings",
+        "category": "license",
+        "authority": "City of Pasadena Business Services",
+        "description": "Pasadena requires a building business tax permit for residential rental properties with three or more units. This is separate from the rent registry. Check the city’s Quadrennial Inspection Program for the separate inspection and occupancy certificate.",
+        "url": ["https://www.cityofpasadena.net/finance/licenses/business-licenses/"],
         "appliesTo": ["all"],
         "frequency": "ongoing",
         "feeDetail": {
@@ -13176,6 +13354,43 @@
         "url": ["https://www.santamonica.gov/process-explainers/how-to-register-a-new-tenancy"],
         "appliesTo": ["all"],
         "frequency": "per_event",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "santa-monica.residential-lessor-license",
+        "title": "Use Santa Monica’s residential property lessor business license",
+        "category": "license",
+        "authority": "City of Santa Monica Revenue Division",
+        "description": "Use Santa Monica’s residential property lessor business license application if you lease or sublease residential property. A standard license runs through June 30; confirm how the city’s residential leasing rules apply to an existing tenancy. This application is separate from Rent Control tenancy registration and the hosted home-sharing program.",
+        "url": [
+          "https://www.santamonica.gov/topic-explainers/how-to-apply-for-a-business-license",
+          "https://www.santamonica.gov/media/Document%20Library/Business%20License%20Forms/APKT-Lessor%20RES.pdf"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
         "feeDetail": {
           "basis": "unknown"
         },
@@ -21113,6 +21328,44 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "gardena.residential-rental-license",
+        "title": "Use Gardena’s residential rental business license form",
+        "category": "license",
+        "authority": "City of Gardena Business License Division",
+        "description": "Use Gardena’s residential rental business license application, one form per property deed. Have the deed, identification and unit count available. Gardena classifies this activity on its rental-unit flat-rate schedule, not its gross-revenue schedule. An annual license expires December 31; the city’s flat-rate late-fee window is different from the gross-revenue window.",
+        "url": [
+          "https://cityofgardena.org/business-license/",
+          "https://cityofgardena.org/new-business-license-faq/",
+          "https://cityofgardena.org/wp-content/uploads/2026/01/LP-2200-Residential-Rental-Property-App-rev-01-2026.pdf"
+        ],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -26529,7 +26782,7 @@
         "title": "Check Culver City’s business tax notice and February delinquency cutoff",
         "category": "license",
         "authority": "City of Culver City Business Support Center",
-        "description": "Businesses and for-profit professions operating in Culver City must obtain a business tax certificate within 30 days of starting business and maintain it through the city's renewal process. The certificate covers January through December. For renewal, business tax is due when you receive the notice mailed in early December and becomes delinquent if unpaid by the last day of February. Do not treat the February cutoff as the original due date.",
+        "description": "Businesses and for-profit professions operating in Culver City must obtain a business tax certificate within 30 days of starting business and maintain it through the city's renewal process. The certificate covers January through December. For renewal, business tax is due when you receive the notice mailed in early December and becomes delinquent if unpaid by the last day of February. Do not treat the February cutoff as the original due date. If you operate residential rentals, check the separate rental property thresholds for the business tax and fire inspection.",
         "url": ["https://www.culvercity.gov/Services/Business-Resources/Business-License-Information"],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -26669,6 +26922,42 @@
         "authority": "City of Culver City Housing and Human Services",
         "description": "Register covered units in Culver City’s Residential Rental Registration Portal and re-register by July 31 each year. Have the property’s Assessor Identification Number and year built ready. This is separate from other city licenses; review the program’s coverage and exemptions.",
         "url": ["https://www.culvercity.gov/Services/Applications-Forms/Rental-Unit-Registration"],
+        "appliesTo": ["all"],
+        "frequency": "ongoing",
+        "feeDetail": {
+          "basis": "unknown"
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-12",
+        "obligationType": "other",
+        "verificationLevel": "requirement",
+        "kind": "prompt",
+        "naics": ["531110"],
+        "activities": [
+          "residential-rental",
+          "residential-property-leasing",
+          "residential-rental-property",
+          "long-term-residential-rental"
+        ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "culver-city.residential-rental-business-tax",
+        "title": "Check Culver City’s rental business tax and fire inspection thresholds",
+        "category": "license",
+        "authority": "City of Culver City Finance Department",
+        "description": "A residential property with four or more rental units must obtain and maintain a business tax certificate and pay annual business tax, renewal fees and fire inspection fees. A property with exactly three units is exempt from this business tax requirement but still needs an annual fire inspection and must pay the fee. Two or fewer units are exempt under this specific business tax regulation; check the separate rental registry.",
+        "url": [
+          "https://www.culvercity.org/files/assets/public/v/1/documents/finance/tax-certificate-page/bl-tax-regulation-residential-rentals.pdf"
+        ],
         "appliesTo": ["all"],
         "frequency": "ongoing",
         "feeDetail": {
