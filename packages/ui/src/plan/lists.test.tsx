@@ -223,6 +223,8 @@ describe("business-obligations-ui", () => {
     );
     expect(html).toContain("File formation");
     expect(html).toContain("Known fees");
+    expect(html).toContain("from Nov 2, 2026");
+    expect(html).not.toContain("No confirmed fees");
     // a button with the checkbox role, named by its label (`htmlFor`), that is not checked yet
     expect(html).toMatch(/<button[^>]*role="checkbox"[^>]*aria-checked="false"/);
     expect(html).toMatch(/<label[^>]*for="step-/);
@@ -297,6 +299,9 @@ describe("business-obligations-ui in Spanish", () => {
     expect(html).toContain("Listo para operar");
     expect(html).toContain("Tarifas conocidas");
     expect(html).toContain("Guardado en este navegador");
+    // the relative note names the date it counts from, so a copy read later stays correct
+    expect(html).toMatch(/desde el [^<]*2026/);
+    expect(html).not.toContain("Sin tarifas confirmadas");
     expect(html).toContain("Preparar la presentación");
     expect(html).not.toContain("File formation");
     expect(html).not.toContain("Known fees");

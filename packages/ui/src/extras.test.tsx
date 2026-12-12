@@ -126,7 +126,7 @@ describe("PlanSummary and ObligationsSummary", () => {
     expect(html).toContain("File formation");
     expect(html).toContain("Ready to operate");
     expect(html).toContain(`0 of ${plan.steps.length} steps done`);
-    expect(html).toContain("No confirmed fees");
+    expect(html).toContain("No fee amounts confirmed yet");
     expect(html).not.toContain("Next deadline");
     expect(html).not.toContain("Local rules");
     expect(render(<PlanSummary plan={plan} place="SF" costs={{ oneTime: 50, annual: 800 }} />)).toContain(
