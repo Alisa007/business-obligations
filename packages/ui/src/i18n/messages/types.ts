@@ -36,6 +36,8 @@ export interface Messages {
   stepDetails: string;
   /** A due date where there is little room. */
   dueShort: (date: string) => string;
+  /** "in 55 days from Dec 11, 2026": a relative distance together with the date it is counted from. */
+  fromDate: (relative: string, date: string) => string;
   // Chips
   fee: (amount: string) => string;
   phaseDays: (days: number) => string;

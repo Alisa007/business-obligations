@@ -49,6 +49,11 @@ export function PlanSummary(props: PlanSummaryProps) {
 
 function PlanSummaryBody({ plan, place, costs, done = new Set() }: PlanSummaryProps) {
   const { m, money, date, relativeDays } = useI18n();
+  // "in 55 days" alone is wrong for anyone reading a copy later, so the note says which date it counts from.
+  const fromStart = (value: string | undefined) => {
+    const relative = relativeDays(value, plan.startDate);
+    return relative && plan.startDate ? m.fromDate(relative, date(plan.startDate)) : undefined;
+  };
   const s = m.summary.plan;
   const completed = plan.steps.filter((step) => done.has(step.item.id)).length;
   const fees = costs ?? { oneTime: 0, annual: 0 };
@@ -73,13 +78,9 @@ function PlanSummaryBody({ plan, place, costs, done = new Set() }: PlanSummaryPr
         <Milestone
           label={m.fileFormation}
           value={date(plan.formationDate)}
-          note={relativeDays(plan.formationDate, plan.startDate)}
+          note={fromStart(plan.formationDate)}
         />
-        <Milestone
-          label={m.readyToOperate}
-          value={date(plan.readyDate)}
-          note={relativeDays(plan.readyDate, plan.startDate)}
-        />
+        <Milestone label={m.readyToOperate} value={date(plan.readyDate)} note={fromStart(plan.readyDate)} />
         <Milestone
           label={m.knownFees}
           value={fees.oneTime > 0 ? `${money(fees.oneTime)} ${m.oneTime}` : m.noConfirmedFees}

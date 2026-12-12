@@ -64,6 +64,11 @@ function LaunchListBody({
   onEditField,
 }: LaunchListProps) {
   const { m, money, date, relativeDays } = useI18n();
+  // "in 55 days" alone is wrong for anyone reading a copy later, so the note says which date it counts from.
+  const fromStart = (value: string | undefined) => {
+    const relative = relativeDays(value, plan.startDate);
+    return relative && plan.startDate ? m.fromDate(relative, date(plan.startDate)) : undefined;
+  };
   // A box that looks pressable has to change when it is pressed, even if the host keeps nothing.
   const [own, setOwn] = useState<ReadonlySet<string>>(() => doneProp ?? new Set());
   const done = onToggle ? (doneProp ?? own) : own;
@@ -100,13 +105,9 @@ function LaunchListBody({
           <Stat
             label={m.fileFormation}
             value={date(plan.formationDate)}
-            note={relativeDays(plan.formationDate, plan.startDate)}
+            note={fromStart(plan.formationDate)}
           />
-          <Stat
-            label={m.readyToOperate}
-            value={date(plan.readyDate)}
-            note={relativeDays(plan.readyDate, plan.startDate)}
-          />
+          <Stat label={m.readyToOperate} value={date(plan.readyDate)} note={fromStart(plan.readyDate)} />
           <Stat
             label={m.progress}
             value={`${String(completed)} / ${String(plan.steps.length)}`}
