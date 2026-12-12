@@ -63,6 +63,7 @@ import caRenewal128 from "./strings/california-license-renewal-audit-128.json";
 import caRenewal129 from "./strings/california-license-renewal-audit-129.json";
 import caVending130 from "./strings/california-vending-and-tobacco-audit-130.json";
 import caVending131 from "./strings/california-sidewalk-vending-audit-131.json";
+import caVending132 from "./strings/california-sidewalk-vending-audit-132.json";
 import caCityLodging98 from "./strings/california-city-hotel-tax-audit-98.json";
 import caCityLodging97 from "./strings/california-city-hotel-tax-audit-97.json";
 import caCityLodging96 from "./strings/california-city-hotel-tax-audit-96.json";
@@ -232,6 +233,7 @@ export const es: Catalog = {
     ...caRenewal129,
     ...caVending130,
     ...caVending131,
+    ...caVending132,
     ...caLicenseRenewals65,
     ...caLicenseRenewals66,
     ...caLicenseRenewals67,
