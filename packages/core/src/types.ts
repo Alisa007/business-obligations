@@ -353,9 +353,19 @@ export interface BusinessProfile {
 
 export type ItemCategory = (typeof ITEM_CATEGORIES)[number];
 
-import type { ChangeNotice, Due, FeeDetail, StatedPenalty } from "./data/types";
+import type { ChangeNotice, Due, FeeFields, StatedPenalty } from "./data/types";
 import type { ScheduleAnchor } from "./rrule";
-export type { ChangeNotice, Due, FeeDetail, FeeTier, LateFee, Penalty, StatedPenalty } from "./data/types";
+export type {
+  ChangeNotice,
+  Due,
+  FeeAmount,
+  FeeDetail,
+  FeeFields,
+  FeeTier,
+  LateFee,
+  Penalty,
+  StatedPenalty,
+} from "./data/types";
 
 /** What kind of document a source is. Inferred from the URL unless a data file says otherwise. */
 export type SourceKind = "statute" | "ordinance" | "agency_page" | "pdf" | "dataset";
@@ -444,7 +454,7 @@ export interface ComplianceItem {
    */
   recurrence?: string;
   /** Structured fee; `unknown` means the amount still needs research. */
-  cost: FeeDetail & { currency: "USD" };
+  cost: FeeFields & { currency: "USD" };
   /** Late-filing or late-payment penalty, when known. */
   penalty?: StatedPenalty & { currency: "USD" };
   /** Where this item's data comes from and how well it was checked. */
