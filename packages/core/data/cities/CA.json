@@ -6304,6 +6304,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit-path",
+        "title": "Choose the right Menifee home business permit",
+        "category": "permit",
+        "authority": "City of Menifee Planning Division",
+        "description": "Use Menifee’s home occupation application to check which permit applies. An activity entirely inside the dwelling without visits from nonresident employees generally uses the Home Occupation Permit. Work outside or in a partly enclosed structure, or visits by nonresident employees, generally use the Home-Based Business Permit, subject to the city’s exceptions.",
+        "sources": ["menifee-home-occupation-application"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -17971,6 +18002,67 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-zoning-review",
+        "title": "Check Perris’s home occupation rules before using your residence",
+        "category": "permit",
+        "authority": "City of Perris Development Services Department",
+        "description": "Review the city’s Home-Based Businesses guidance when licensing a business operated from a Perris residence. The city limits the business use of the dwelling and restricts on-site sales. Ask Planning about exceptions for the activity rather than assuming a home address is automatically approved.",
+        "sources": ["cityofperris-d12ca"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "nonconstruction-certificate-of-occupancy",
+        "title": "Check Perris’s non-construction occupancy process for commercial premises",
+        "category": "permit",
+        "authority": "City of Perris Building & Safety Division",
+        "description": "Perris requires a city inspection for businesses opening in a new or existing commercial building. Ask Building and Safety whether the non-construction Certificate of Occupancy applies. The city form covers new businesses and changes of business or ownership, and lists floor plans, an accessibility site plan and water-district clearance.",
+        "sources": ["cityofperris-d12ca", "perris-nonconstruction-occupancy-form"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -21180,6 +21272,70 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-registration-review",
+        "title": "Check Eastvale’s home occupation standards for business registration",
+        "category": "permit",
+        "authority": "City of Eastvale Planning Division",
+        "description": "Use the Home Occupation category on Eastvale’s business registration application. Review the city’s residential operating standards and obtain Planning zoning clearance for the Eastvale address. This is a registration and zoning review, not a claim that a separate home occupation permit is required.",
+        "sources": [
+          "eastvale-business-registration-form-home-occupation",
+          "eastvale-registration-zoning-faq"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-certificate-of-occupancy",
+        "title": "Check Eastvale’s certificate of occupancy for a new commercial use",
+        "category": "permit",
+        "authority": "City of Eastvale Building & Safety Division",
+        "description": "The city checklist calls for a Certificate of Occupancy for a new commercial or industrial enterprise or a change of use. Do not assume a change of business alone changes the approved use. Check Building and Safety before opening at the site.",
+        "sources": ["eastvale-opening-occupancy-checklist"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -33194,6 +33350,67 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get Blythe’s home occupancy permit for a residential business",
+        "category": "permit",
+        "authority": "City of Blythe Planning Department",
+        "description": "For a business run from a Blythe residence, apply for the Planning Department’s Home Occupancy Permit and check that the proposed activity is allowed before relying on the business license alone.",
+        "sources": ["cityofblythe-0ba23", "blythe-home-business-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-location-zoning-inspection",
+        "title": "Check Blythe zoning and arrange a new-business inspection",
+        "category": "permit",
+        "authority": "City of Blythe Planning & Building Department",
+        "description": "Check with Planning and Building that the address is zoned for the proposed business before applying for the license. The city requires new businesses located in Blythe to pass a Planning and Building inspection.",
+        "sources": ["cityofblythe-0ba23"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -44981,6 +45198,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-license-application",
+        "title": "Use Indian Wells’ home occupation business license application",
+        "category": "permit",
+        "authority": "City of Indian Wells Business License Division",
+        "description": "For a business operating from a home inside Indian Wells, choose the Home Occupation application in the city Permit Hub. This is the home-based path for the city business license, not a second generic license or the out-of-city vendor form.",
+        "sources": ["indianwellsca-4907a", "indian-wells-license-decision-tree"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -48488,8 +48736,35 @@
         "sources": ["ranchomirageca-bdda3"]
       },
       {
-        "template": "city-ca-home-occupation-permit",
+        "id": "home-occupation-permit",
+        "title": "Check the Rancho Mirage home occupation rules",
+        "category": "permit",
+        "authority": "City of Rancho Mirage Planning Division",
+        "description": "Submit the Home Occupation application for a Rancho Mirage residence and arrange the required on-site Code Compliance inspection, even for computer-only work. Obtain the city’s approval before applying and paying for the business license; wait for both steps before operating.",
         "sources": ["ranchomirageca-5782b"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
         "fee": {
           "basis": "flat",
           "note": "One-time home occupation application fee, in addition to the business license tax.",
@@ -48528,6 +48803,36 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "commercial-use-occupancy",
+        "title": "Start Rancho Mirage’s commercial use and occupancy review before opening",
+        "category": "permit",
+        "authority": "City of Rancho Mirage Planning Division",
+        "description": "For physical commercial premises in Rancho Mirage, begin with the city’s Use and Occupancy application. Complete the applicable inspections and wait for the Certificate of Occupancy and acceptance of the business license payment before opening.",
+        "sources": ["rancho-mirage-commercial-business-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
