@@ -181,4 +181,8 @@ export const ACTIVITIES = [
 export type Activity = (typeof ACTIVITIES)[number];
 
 /** The one spelling of an activity: lower case, with hyphens for underscores and spaces ("food_service" is "food-service"). */
-export const canonicalActivity = (activity: string): string => activity.trim().toLowerCase().replace(/[_\s]+/g, "-");
+export const canonicalActivity = (activity: string): string =>
+  activity
+    .trim()
+    .toLowerCase()
+    .replace(/[_\s]+/g, "-");
