@@ -12,6 +12,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 ### Changed
 
 - **engine:** one shared definition each for "has employees", "has staff in a state", "operates physically in a state" and "sells goods" (`entity.ts`), replacing about 20 copies of the same checks
+- **schema:** `business-profile.schema.json` is now generated from the `BusinessProfile` type (`npm run gen:schema`), so the type is the single source for its properties, descriptions and constraints. Validation behavior is unchanged; only descriptions now follow the type's doc comments
 
 ## [0.21.0] - 2026-12-12
 
