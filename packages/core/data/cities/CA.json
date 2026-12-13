@@ -13908,6 +13908,34 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "stormwater-discharge-license-form",
+        "title": "Submit Modesto’s stormwater form before applying for or renewing a business license",
+        "category": "license",
+        "authority": "City of Modesto Business Licensing",
+        "description": "Complete the city’s Stormwater Discharge Compliance Form before applying for or renewing a Modesto business license. The city requests the form even if your operation is not subject to industrial stormwater permit coverage. Provide state permit or other supporting information only if applicable.",
+        "sources": [
+          "modesto-city-stormwater-discharge-license-form",
+          "modesto-city-stormwater-discharge-license-form-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -44708,6 +44736,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Apply for Escalon’s Home Occupation Permit with the business license application",
+        "category": "permit",
+        "authority": "City of Escalon Planning Department",
+        "description": "Submit the Home Occupation Permit application with your city business license application. Escalon treats city-based businesses without a separate commercial storefront, office or industrial site as home occupations even when the work takes place off site.",
+        "sources": ["escalon-city-home-occupation-permit", "escalon-city-home-occupation-permit-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -46502,6 +46561,40 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-zoning-clearance",
+        "title": "Check Hughson’s zoning approval for a home occupation",
+        "category": "permit",
+        "authority": "City of Hughson Planning Department",
+        "description": "A qualifying low-impact home occupation needs zoning clearance, not an administrative permit. Other eligible home occupations use the administrative permit process; if you rent, obtain the property owner’s signature for that application. Use the applicable city business license process as well.",
+        "sources": [
+          "hughson-city-home-occupation-zoning-clearance",
+          "hughson-city-home-occupation-zoning-clearance-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -49198,6 +49291,37 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get Newman’s Planning approval for a home occupation",
+        "category": "permit",
+        "authority": "City of Newman Planning and Finance Departments",
+        "description": "Obtain a Home Occupation Permit from Planning and the applicable business license from Finance before operating a home-based business in Newman. Finance’s home-license category does not allow customers to visit.",
+        "sources": ["newman-city-home-occupation-permit", "cityofnewman-1662f"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -51166,6 +51290,70 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Submit Ripon’s Home Occupation Permit application",
+        "category": "permit",
+        "authority": "City of Ripon Planning Department",
+        "description": "For a business based at a residence within Ripon, submit the city’s Home Occupation Permit application in addition to the city business license application.",
+        "sources": ["ripon-city-home-occupation-permit", "ripon-city-home-occupation-permit-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-premises-zoning-fire-review",
+        "title": "Check zoning and schedule a fire inspection for a Ripon commercial site",
+        "category": "permit",
+        "authority": "City of Ripon Planning Department and Ripon Consolidated Fire District",
+        "description": "Confirm the proposed use with Ripon Planning before signing a lease. Schedule the site’s Fire Code inspection with the Ripon Consolidated Fire District. An additional fire permit is required only for certain occupancies.",
+        "sources": [
+          "ripon-city-commercial-premises-zoning-fire-review",
+          "ripon-city-commercial-premises-zoning-fire-review-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -51235,6 +51423,67 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Submit Riverbank’s Home Occupation Permit request",
+        "category": "permit",
+        "authority": "City of Riverbank Finance Department",
+        "description": "Complete the home occupation section of the Riverbank business license packet for a business based in a city residence. Confirm the operating conditions with the city when submitting the license packet.",
+        "sources": ["riverbank-city-home-occupation-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-license-premises-review",
+        "title": "Check Riverbank’s commercial site approvals before signing a lease",
+        "category": "permit",
+        "authority": "City of Riverbank Finance Department",
+        "description": "The city routes the business license application to Planning, Building, Fire and other departments. Verify the site requirements before signing a lease or opening. Arrange and pay for a Stanislaus Consolidated Fire inspection only if the city determines one is needed.",
+        "sources": ["riverbank-city-home-occupation-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -54008,6 +54257,86 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "File Waterford’s Home Occupation Permit with the business license application",
+        "category": "permit",
+        "authority": "City of Waterford Planning Department",
+        "description": "Submit the Home Occupation Permit application with your Waterford business license application if your business is based in a city residence. Approval is separate from the business license, and the city lists a $100 annual permit fee. Confirm the renewal timing with the city.",
+        "sources": ["cityofwaterfor-71686", "waterford-city-home-occupation-permit-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "restaurant-fats-oils-grease",
+        "title": "Submit Waterford’s Fats, Oils and Grease application for a restaurant",
+        "category": "permit",
+        "authority": "City of Waterford",
+        "description": "For a restaurant premises in Waterford, submit the city’s Fats, Oils and Grease application along with the business license paperwork. The city lists a $70 annual permit fee. This is separate from county food facility approval.",
+        "sources": ["cityofwaterfor-71686"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            },
+            {
+              "any": [
+                {
+                  "field": "industry",
+                  "op": "==",
+                  "value": "restaurant"
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["722511", "722513", "722514", "722515"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["restaurant"]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "other"
       }
     ]
   },
