@@ -6530,6 +6530,70 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get Murrieta’s home occupation permit before the business license",
+        "category": "permit",
+        "authority": "City of Murrieta Planning Division",
+        "description": "Submit Murrieta’s Home Occupation Permit form for an ordinary home business. If renting, include the property owner’s written consent. Once the home permit takes effect and there is no pending appeal, obtain the city business license before operating.",
+        "sources": [
+          "murrieta-city-home-occupation-application",
+          "murrieta-city-business-license-requirements"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-site-and-occupancy-review",
+        "title": "Verify Murrieta’s commercial zoning and occupancy before licensing the site",
+        "category": "permit",
+        "authority": "City of Murrieta Building & Safety Division",
+        "description": "Check Planning’s zoning for the commercial address before signing a lease or buying a site. Ask Building and Safety whether the operation needs an occupancy certificate or other building permit. Include a signed lease or proof of ownership with the license documents, as applicable.",
+        "sources": ["murrieta-city-business-license-requirements"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -8872,6 +8936,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "commercial-new-tenant-occupancy",
+        "title": "Follow Riverside’s commercial new-tenant occupancy process",
+        "category": "permit",
+        "authority": "City of Riverside Building & Safety Division",
+        "description": "For a commercial tenant taking an existing space as approved and without changes, Riverside’s bulletin calls for a building permit application, the no-construction occupancy form, an as-built floor plan and site inspection. Tenant improvements or a change of use instead require construction plans and full building permit review before occupancy approval.",
+        "sources": ["riverside-city-new-tenant-occupancy-bulletin"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -11991,6 +12085,67 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-form",
+        "title": "Submit Temecula’s Home Occupation Form with the business license application",
+        "category": "permit",
+        "authority": "City of Temecula Planning Division",
+        "description": "If the business operates from your Temecula residence, complete the Home Occupation Form and submit it with your city business license application. Use the home occupation application packet rather than the commercial site or outside contractor packet.",
+        "sources": ["temecula-city-licensing-instructions"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-no-construction-occupancy",
+        "title": "Check Temecula’s Certificate of Occupancy for commercial openings and tenancy changes",
+        "category": "permit",
+        "authority": "City of Temecula Building & Safety Division",
+        "description": "Temecula uses a Certificate of Occupancy application for a new or relocated commercial business or a change of tenancy tied to a change of ownership or business name, when no tenant improvements are proposed. If planning improvements or other construction, check the separate building permit process.",
+        "sources": ["temecula-city-licensing-instructions"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -30256,6 +30411,36 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-zoning-fire-inspection",
+        "title": "Complete Palm Springs zoning review and fire inspection for a commercial license",
+        "category": "permit",
+        "authority": "City of Palm Springs Planning Department",
+        "description": "Submit the business license application for the commercial location so Planning can verify the zoning. The city’s commercial process then calls for paying the fire and safety inspection invoice, scheduling the inspection and completing it before the remaining license taxes are billed.",
+        "sources": ["palm-springs-city-license-location-process"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -34503,8 +34688,38 @@
         "sources": ["cityofdhs-447de"]
       },
       {
-        "template": "city-ca-home-occupation-permit",
-        "sources": ["cityofdhs-9ab08"]
+        "id": "home-occupation-permit",
+        "title": "Check the Desert Hot Springs home occupation rules",
+        "category": "permit",
+        "authority": "City of Desert Hot Springs Planning Division",
+        "description": "Apply for the city’s Home Occupation Permit for a home business at a Desert Hot Springs residence. If renting, get the property owner’s written permission before applying. Obtain the home permit and the city business license before beginning operations.",
+        "sources": [
+          "desert-hot-springs-city-home-occupancy-code",
+          "desert-hot-springs-city-home-permit-application"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-sign-permit",
@@ -41413,6 +41628,67 @@
           "level": "check"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "home-occupation-license-review",
+        "title": "Use Canyon Lake’s home occupation packet for a residential business",
+        "category": "permit",
+        "authority": "City of Canyon Lake Planning Division",
+        "description": "Use Canyon Lake’s home occupation business license packet for a business operated from a residence. Review the limits on the location of the work and storage, and the restriction on employees who do not live there. This is the home occupation review, not the commercial plot plan and occupancy process.",
+        "sources": ["canyon-lake-city-home-license-packet"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-minor-plot-plan-occupancy",
+        "title": "Include Canyon Lake’s commercial plot plan and verify occupancy",
+        "category": "permit",
+        "authority": "City of Canyon Lake Building & Safety Department",
+        "description": "Use the city’s in-town commercial license packet and include its minor plot plan application. Building and Safety reviews the site and tells you whether a Certificate of Occupancy or inspection is needed. Check which sign approvals apply if installing signage.",
+        "sources": ["canyon-lake-city-commercial-license-packet"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -52860,6 +53136,37 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-based-business-permit",
+        "title": "Obtain Wildomar’s home-based business permit and city registration",
+        "category": "permit",
+        "authority": "City of Wildomar Community Development Department",
+        "description": "Apply for the home-based business permit and concurrent business registration before opening from a Wildomar residence. Obtain the property owner’s written permission before submitting the applications if you rent. Review the zoning standards for the proposed work.",
+        "sources": ["wildomar-city-home-based-permit-code"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
