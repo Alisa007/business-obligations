@@ -366,6 +366,7 @@ describe("schedules in data files", () => {
       collect(read(`data/${dir}/${f}`), `${dir}/${f}`);
     }
   }
+  collect(read("data/templates.json"), "templates.json");
 
   it("has recurrence rules", () => {
     expect(nodes.length).toBeGreaterThan(300);
@@ -549,6 +550,7 @@ describe("sources as a list of registry ids", () => {
   it("accepts a non-empty list of source ids", () => {
     const local = newAjv();
     local.addSchema(read("schema/local-item.schema.json") as object);
+    local.addSchema(read("schema/templated-item.schema.json") as object);
     const city = local.compile(read("schema/cities.schema.json"));
     const none = (sources: unknown) => [
       {

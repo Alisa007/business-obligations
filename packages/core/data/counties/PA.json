@@ -52,88 +52,16 @@
     "idPrefix": "allegheny-pa",
     "items": [
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Allegheny County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Allegheny County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Allegheny County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       },
       {
         "id": "local-sales-tax",
@@ -218,37 +146,8 @@
     "idPrefix": "beaver-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Beaver County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Beaver County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; Pennsylvania identifies the applicable local health jurisdiction for licensing.",
-        "sources": ["pa-02351", "beavercountypa-d5a40"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "fees-depend-on-the-applicable-local-health"
-          }
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license",
+        "sources": ["pa-02351", "beavercountypa-d5a40"]
       }
     ]
   },
@@ -337,88 +236,16 @@
         }
       },
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Berks County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Berks County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Berks County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -431,37 +258,8 @@
     "idPrefix": "blair-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Blair County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Blair County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; Pennsylvania identifies the applicable local health jurisdiction for licensing.",
-        "sources": ["pa-62f61", "pa-abae6"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "fees-depend-on-the-applicable-local-health"
-          }
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license",
+        "sources": ["pa-62f61", "pa-abae6"]
       }
     ]
   },
@@ -551,88 +349,16 @@
         }
       },
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Bucks County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Bucks County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Bucks County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -648,39 +374,8 @@
     "idPrefix": "butler-pa",
     "items": [
       {
-        "id": "retail-food-license",
-        "title": "Obtain and renew a Butler County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Butler County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; the licensing contact depends on the applicable health jurisdiction.",
-        "sources": ["pa-02351"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-lists-241-for-a-new-facility"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-retail-food-license",
+        "sources": ["pa-02351"]
       }
     ]
   },
@@ -783,37 +478,8 @@
     "idPrefix": "carbon-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Carbon County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Carbon County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; Pennsylvania identifies the applicable local health jurisdiction for licensing.",
-        "sources": ["pa-62f61", "carboncountypa-07920"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "fees-depend-on-the-applicable-local-health"
-          }
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license",
+        "sources": ["pa-62f61", "carboncountypa-07920"]
       }
     ]
   },
@@ -826,39 +492,8 @@
     "idPrefix": "centre-pa",
     "items": [
       {
-        "id": "retail-food-license",
-        "title": "Obtain and renew a Centre County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Centre County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; the licensing contact depends on the applicable health jurisdiction.",
-        "sources": ["pa-02351"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-lists-241-for-a-new-facility"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-retail-food-license",
+        "sources": ["pa-02351"]
       }
     ]
   },
@@ -900,88 +535,16 @@
         }
       },
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Chester County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Chester County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Chester County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -997,39 +560,8 @@
     "idPrefix": "clarion-pa",
     "items": [
       {
-        "id": "retail-food-license",
-        "title": "Obtain and renew a Clarion County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Clarion County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; the licensing contact depends on the applicable health jurisdiction.",
-        "sources": ["pa-02351"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-lists-241-for-a-new-facility"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-retail-food-license",
+        "sources": ["pa-02351"]
       }
     ]
   },
@@ -1087,39 +619,8 @@
     "idPrefix": "clinton-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Clinton County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Retail food facilities operating in Clinton County must obtain the Pennsylvania retail food facility license before operating and renew it annually.",
-        "sources": ["pa-02351", "pa-62f61"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-fees-are-241-for-a-new"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license-2",
+        "sources": ["pa-02351", "pa-62f61"]
       }
     ]
   },
@@ -1175,37 +676,8 @@
     "idPrefix": "crawford-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Crawford County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Crawford County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; Pennsylvania identifies the applicable local health jurisdiction for licensing.",
-        "sources": ["pa-02351", "crawfordcounty-a637e"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "fees-depend-on-the-applicable-local-health"
-          }
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license",
+        "sources": ["pa-02351", "crawfordcounty-a637e"]
       }
     ]
   },
@@ -1247,88 +719,16 @@
         }
       },
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Cumberland County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Cumberland County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Cumberland County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -1369,88 +769,16 @@
         }
       },
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Dauphin County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Dauphin County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Dauphin County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -1492,88 +820,16 @@
         }
       },
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Delaware County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Delaware County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Delaware County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -1632,88 +888,16 @@
     "idPrefix": "erie-pa",
     "items": [
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Erie County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Erie County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Erie County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -1727,88 +911,16 @@
     "idPrefix": "fayette-pa",
     "items": [
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Fayette County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Fayette County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Fayette County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -1869,39 +981,8 @@
     "idPrefix": "franklin-pa",
     "items": [
       {
-        "id": "retail-food-license",
-        "title": "Obtain and renew a Franklin County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Franklin County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; the licensing contact depends on the applicable health jurisdiction.",
-        "sources": ["pa-02351"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-lists-241-for-a-new-facility"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-retail-food-license",
+        "sources": ["pa-02351"]
       }
     ]
   },
@@ -2002,39 +1083,8 @@
     "idPrefix": "huntingdon-pa",
     "items": [
       {
-        "id": "retail-food-license",
-        "title": "Obtain and renew a Huntingdon County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Huntingdon County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; the licensing contact depends on the applicable health jurisdiction.",
-        "sources": ["pa-02351"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-lists-241-for-a-new-facility"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-retail-food-license",
+        "sources": ["pa-02351"]
       }
     ]
   },
@@ -2183,39 +1233,8 @@
     "idPrefix": "lackawanna-pa",
     "items": [
       {
-        "id": "retail-food-license",
-        "title": "Obtain and renew a Lackawanna County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Lackawanna County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; the licensing contact depends on the applicable health jurisdiction.",
-        "sources": ["pa-02351"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-lists-241-for-a-new-facility"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-retail-food-license",
+        "sources": ["pa-02351"]
       }
     ]
   },
@@ -2229,88 +1248,16 @@
     "idPrefix": "lancaster-pa",
     "items": [
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Lancaster County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Lancaster County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Lancaster County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -2364,37 +1311,8 @@
     "idPrefix": "lebanon-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Lebanon County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Lebanon County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; Pennsylvania identifies the applicable local health jurisdiction for licensing.",
-        "sources": ["pa-02351", "lebanoncountyp-6d5ab"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "fees-depend-on-the-applicable-local-health"
-          }
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license",
+        "sources": ["pa-02351", "lebanoncountyp-6d5ab"]
       }
     ]
   },
@@ -2436,88 +1354,16 @@
         }
       },
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Lehigh County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Lehigh County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Lehigh County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -2531,88 +1377,16 @@
     "idPrefix": "luzerne-pa",
     "items": [
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Luzerne County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Luzerne County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Luzerne County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -2625,37 +1399,8 @@
     "idPrefix": "lycoming-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Lycoming County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Lycoming County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; Pennsylvania identifies the applicable local health jurisdiction for licensing.",
-        "sources": ["pa-02351", "lycomingcounty-c7707"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "fees-depend-on-the-applicable-local-health"
-          }
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license",
+        "sources": ["pa-02351", "lycomingcounty-c7707"]
       }
     ]
   },
@@ -2668,37 +1413,8 @@
     "idPrefix": "mckean-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a McKean County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in McKean County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; Pennsylvania identifies the applicable local health jurisdiction for licensing.",
-        "sources": ["pa-02351", "mckeancountypa-57911"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "fees-depend-on-the-applicable-local-health"
-          }
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license",
+        "sources": ["pa-02351", "mckeancountypa-57911"]
       }
     ]
   },
@@ -2711,37 +1427,8 @@
     "idPrefix": "mercer-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Mercer County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Mercer County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; Pennsylvania identifies the applicable local health jurisdiction for licensing.",
-        "sources": ["pa-02351", "mercercountypa-bb59a"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "fees-depend-on-the-applicable-local-health"
-          }
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license",
+        "sources": ["pa-02351", "mercercountypa-bb59a"]
       }
     ]
   },
@@ -2797,39 +1484,8 @@
     "idPrefix": "monroe-pa",
     "items": [
       {
-        "id": "retail-food-license",
-        "title": "Obtain and renew a Monroe County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Monroe County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; the licensing contact depends on the applicable health jurisdiction.",
-        "sources": ["pa-02351"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-lists-241-for-a-new-facility"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-retail-food-license",
+        "sources": ["pa-02351"]
       }
     ]
   },
@@ -2843,88 +1499,16 @@
     "idPrefix": "montgomery-pa",
     "items": [
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Montgomery County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Montgomery County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Montgomery County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -2983,88 +1567,16 @@
     "idPrefix": "northampton-pa",
     "items": [
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Northampton County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Northampton County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Northampton County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -3125,39 +1637,8 @@
     "idPrefix": "perry-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Perry County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Retail food facilities operating in Perry County must obtain the Pennsylvania retail food facility license before operating and renew it annually.",
-        "sources": ["pa-02351", "pa-62f61"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-fees-are-241-for-a-new"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license-2",
+        "sources": ["pa-02351", "pa-62f61"]
       }
     ]
   },
@@ -3315,39 +1796,8 @@
     "idPrefix": "pike-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Pike County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Retail food facilities operating in Pike County must obtain the Pennsylvania retail food facility license before operating and renew it annually.",
-        "sources": ["pa-02351", "pa-62f61"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-fees-are-241-for-a-new"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license-2",
+        "sources": ["pa-02351", "pa-62f61"]
       }
     ]
   },
@@ -3404,88 +1854,16 @@
     "idPrefix": "schuylkill-pa",
     "items": [
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Schuylkill County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Schuylkill County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Schuylkill County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -3498,39 +1876,8 @@
     "idPrefix": "snyder-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Snyder County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Retail food facilities operating in Snyder County must obtain the Pennsylvania retail food facility license before operating and renew it annually.",
-        "sources": ["pa-02351", "pa-62f61"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-fees-are-241-for-a-new"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license-2",
+        "sources": ["pa-02351", "pa-62f61"]
       }
     ]
   },
@@ -3546,39 +1893,8 @@
     "idPrefix": "somerset-pa",
     "items": [
       {
-        "id": "retail-food-license",
-        "title": "Obtain and renew a Somerset County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Somerset County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; the licensing contact depends on the applicable health jurisdiction.",
-        "sources": ["pa-02351"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-lists-241-for-a-new-facility"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-retail-food-license",
+        "sources": ["pa-02351"]
       }
     ]
   },
@@ -3634,39 +1950,8 @@
     "idPrefix": "susquehanna-pa",
     "items": [
       {
-        "id": "retail-food-license",
-        "title": "Obtain and renew a Susquehanna County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Susquehanna County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; the licensing contact depends on the applicable health jurisdiction.",
-        "sources": ["pa-02351"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-lists-241-for-a-new-facility"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-retail-food-license",
+        "sources": ["pa-02351"]
       }
     ]
   },
@@ -3679,37 +1964,8 @@
     "idPrefix": "tioga-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Tioga County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Tioga County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; Pennsylvania identifies the applicable local health jurisdiction for licensing.",
-        "sources": ["pa-02351", "tiogacountypa-us-food-safety"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "fees-depend-on-the-applicable-local-health"
-          }
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license",
+        "sources": ["pa-02351", "tiogacountypa-us-food-safety"]
       }
     ]
   },
@@ -3722,39 +1978,8 @@
     "idPrefix": "union-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Union County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Retail food facilities operating in Union County must obtain the Pennsylvania retail food facility license before operating and renew it annually.",
-        "sources": ["pa-02351", "pa-62f61"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-fees-are-241-for-a-new"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license-2",
+        "sources": ["pa-02351", "pa-62f61"]
       }
     ]
   },
@@ -3767,39 +1992,8 @@
     "idPrefix": "venango-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Venango County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Retail food facilities operating in Venango County must obtain the Pennsylvania retail food facility license before operating and renew it annually.",
-        "sources": ["pa-02351", "pa-62f61", "venangocountyp-930d5"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "pennsylvania-fees-are-241-for-a-new"
-          },
-          "min": 82,
-          "max": 241
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license-2",
+        "sources": ["pa-02351", "pa-62f61", "venangocountyp-930d5"]
       }
     ]
   },
@@ -3812,37 +2006,8 @@
     "idPrefix": "warren-pa",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew a Warren County retail food facility license",
-        "category": "license",
-        "authority": "Pennsylvania Department of Agriculture",
-        "description": "Restaurants, grocery stores, and other food vendors operating in Warren County must obtain the required Pennsylvania retail food facility license before serving food and renew it annually; Pennsylvania identifies the applicable local health jurisdiction for licensing.",
-        "sources": ["pa-02351", "warrencountypa-b536f"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "fees-depend-on-the-applicable-local-health"
-          }
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-pa-food-license",
+        "sources": ["pa-02351", "warrencountypa-b536f"]
       }
     ]
   },
@@ -3857,88 +2022,16 @@
     "idPrefix": "washington-pa",
     "items": [
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Washington County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Washington County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Washington County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -4026,88 +2119,16 @@
         }
       },
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the Westmoreland County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for Westmoreland County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for Westmoreland County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   },
@@ -4164,88 +2185,16 @@
     "idPrefix": "york-pa",
     "items": [
       {
-        "id": "local-income-tax-registration",
-        "title": "Register with the York County local tax collector for earned income tax and local services tax",
-        "category": "registration",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "employers-register-with-the-collector-shown-on"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-registration",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-remittance",
-        "title": "Remit local earned income tax and local services tax for York County worksites",
-        "category": "payment",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "withhold-the-local-earned-income-tax-and"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-remittance",
+        "sources": ["dced-4c4c3"]
       },
       {
-        "id": "local-income-tax-w2r",
-        "title": "File the W-2R earned income tax reconciliation for York County",
-        "category": "filing",
-        "authority": "Local tax collector for the worksite's tax collection district",
-        "description": {
-          "ref": "file-the-w-2r-annual-reconciliation-of-earned"
-        },
-        "sources": ["dced-4c4c3"],
-        "appliesWhen": {
-          "group": "employees"
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-state-page-this-entry-cites-gives"
-          }
-        }
+        "template": "county-pa-local-income-tax-w2r",
+        "sources": ["dced-4c4c3"]
       }
     ]
   }

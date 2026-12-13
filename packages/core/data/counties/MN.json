@@ -55,29 +55,8 @@
     "idPrefix": "mn-anoka",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Anoka County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Anoka County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -92,29 +71,8 @@
     "idPrefix": "mn-becker",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Becker County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Becker County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -129,29 +87,8 @@
     "idPrefix": "mn-beltrami",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Beltrami County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Beltrami County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -166,29 +103,8 @@
     "idPrefix": "mn-benton",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Benton County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Benton County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -201,41 +117,8 @@
     "idPrefix": "big-stone-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -250,29 +133,8 @@
     "idPrefix": "mn-blue-earth",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Blue Earth County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Blue Earth County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -287,29 +149,8 @@
     "idPrefix": "mn-brown",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Brown County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Brown County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -324,29 +165,8 @@
     "idPrefix": "mn-carlton",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Carlton County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Carlton County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -361,29 +181,8 @@
     "idPrefix": "mn-carver",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Carver County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Carver County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -398,29 +197,8 @@
     "idPrefix": "mn-cass",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Cass County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Cass County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -435,29 +213,8 @@
     "idPrefix": "mn-chippewa",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Chippewa County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Chippewa County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -472,29 +229,8 @@
     "idPrefix": "mn-chisago",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Chisago County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Chisago County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -509,29 +245,8 @@
     "idPrefix": "mn-clay",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Clay County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Clay County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -544,41 +259,8 @@
     "idPrefix": "clearwater-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -593,29 +275,8 @@
     "idPrefix": "mn-cook",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Cook County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Cook County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -628,41 +289,8 @@
     "idPrefix": "cottonwood-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -677,29 +305,8 @@
     "idPrefix": "mn-crow-wing",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Crow Wing County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Crow Wing County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -714,29 +321,8 @@
     "idPrefix": "mn-dakota",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Dakota County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Dakota County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -751,29 +337,8 @@
     "idPrefix": "mn-dodge",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Dodge County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Dodge County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -788,29 +353,8 @@
     "idPrefix": "mn-douglas",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Douglas County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Douglas County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -825,29 +369,8 @@
     "idPrefix": "mn-faribault",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Faribault County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Faribault County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -862,29 +385,8 @@
     "idPrefix": "mn-fillmore",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Fillmore County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Fillmore County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -899,29 +401,8 @@
     "idPrefix": "mn-freeborn",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Freeborn County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Freeborn County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -936,29 +417,8 @@
     "idPrefix": "mn-goodhue",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Goodhue County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Goodhue County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -971,41 +431,8 @@
     "idPrefix": "grant-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -1078,41 +505,8 @@
     "idPrefix": "houston-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -1127,29 +521,8 @@
     "idPrefix": "mn-hubbard",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Hubbard County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Hubbard County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -1164,29 +537,8 @@
     "idPrefix": "mn-isanti",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Isanti County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Isanti County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -1201,29 +553,8 @@
     "idPrefix": "mn-itasca",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Itasca County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Itasca County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -1275,29 +606,8 @@
     "idPrefix": "mn-kanabec",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Kanabec County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Kanabec County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -1312,29 +622,8 @@
     "idPrefix": "mn-kandiyohi",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Kandiyohi County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Kandiyohi County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -1392,29 +681,8 @@
     "idPrefix": "mn-koochiching",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Koochiching County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Koochiching County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -1427,41 +695,8 @@
     "idPrefix": "lac-qui-parle-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -1558,29 +793,8 @@
     "idPrefix": "mn-le-sueur",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Le Sueur County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Le Sueur County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -1593,41 +807,8 @@
     "idPrefix": "lincoln-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -1681,41 +862,8 @@
     "idPrefix": "mahnomen-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -1730,29 +878,8 @@
     "idPrefix": "mn-marshall",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Marshall County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Marshall County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       },
       {
         "id": "lodging-sales-tax",
@@ -1796,29 +923,8 @@
     "idPrefix": "mn-martin",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Martin County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Martin County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -1833,29 +939,8 @@
     "idPrefix": "mn-mcleod",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the McLeod County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a McLeod County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -1870,29 +955,8 @@
     "idPrefix": "mn-meeker",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Meeker County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Meeker County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -1907,29 +971,8 @@
     "idPrefix": "mn-mille-lacs",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Mille Lacs County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Mille Lacs County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -1944,29 +987,8 @@
     "idPrefix": "mn-morrison",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Morrison County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Morrison County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -1981,29 +1003,8 @@
     "idPrefix": "mn-mower",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Mower County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Mower County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2061,29 +1062,8 @@
     "idPrefix": "mn-nicollet",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Nicollet County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Nicollet County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2098,29 +1078,8 @@
     "idPrefix": "mn-nobles",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Nobles County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Nobles County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2135,29 +1094,8 @@
     "idPrefix": "mn-norman",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Norman County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Norman County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2172,29 +1110,8 @@
     "idPrefix": "mn-olmsted",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Olmsted County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Olmsted County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2209,29 +1126,8 @@
     "idPrefix": "mn-otter-tail",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Otter Tail County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Otter Tail County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2244,41 +1140,8 @@
     "idPrefix": "pennington-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -2293,29 +1156,8 @@
     "idPrefix": "mn-pine",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Pine County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Pine County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2328,41 +1170,8 @@
     "idPrefix": "pipestone-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -2377,29 +1186,8 @@
     "idPrefix": "mn-polk",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Polk County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Polk County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2412,41 +1200,8 @@
     "idPrefix": "pope-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -2461,29 +1216,8 @@
     "idPrefix": "mn-ramsey",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Ramsey County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Ramsey County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2496,41 +1230,8 @@
     "idPrefix": "red-lake-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -2545,29 +1246,8 @@
     "idPrefix": "mn-redwood",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Redwood County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Redwood County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2582,29 +1262,8 @@
     "idPrefix": "mn-renville",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Renville County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Renville County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2619,29 +1278,8 @@
     "idPrefix": "mn-rice",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Rice County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Rice County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2699,29 +1337,8 @@
     "idPrefix": "mn-roseau",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Roseau County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Roseau County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2736,29 +1353,8 @@
     "idPrefix": "mn-st-louis",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the St. Louis County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a St. Louis County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2773,29 +1369,8 @@
     "idPrefix": "mn-scott",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Scott County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Scott County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2810,29 +1385,8 @@
     "idPrefix": "mn-sherburne",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Sherburne County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Sherburne County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2847,29 +1401,8 @@
     "idPrefix": "mn-sibley",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Sibley County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Sibley County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2884,29 +1417,8 @@
     "idPrefix": "mn-stearns",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Stearns County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Stearns County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2921,29 +1433,8 @@
     "idPrefix": "mn-steele",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Steele County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Steele County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -2956,41 +1447,8 @@
     "idPrefix": "stevens-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -3003,41 +1461,8 @@
     "idPrefix": "swift-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -3052,29 +1477,8 @@
     "idPrefix": "mn-todd",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Todd County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Todd County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -3087,41 +1491,8 @@
     "idPrefix": "traverse-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -3136,29 +1507,8 @@
     "idPrefix": "mn-wabasha",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Wabasha County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Wabasha County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -3173,29 +1523,8 @@
     "idPrefix": "mn-wadena",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Wadena County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Wadena County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -3210,29 +1539,8 @@
     "idPrefix": "mn-waseca",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Waseca County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Waseca County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -3247,29 +1555,8 @@
     "idPrefix": "mn-washington",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Washington County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Washington County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -3284,29 +1571,8 @@
     "idPrefix": "mn-watonwan",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Watonwan County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Watonwan County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -3319,41 +1585,8 @@
     "idPrefix": "wilkin-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   },
@@ -3368,29 +1601,8 @@
     "idPrefix": "mn-winona",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Winona County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Winona County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -3405,29 +1617,8 @@
     "idPrefix": "mn-wright",
     "items": [
       {
-        "id": "transit-sales-tax",
-        "title": "Report the Wright County transit sales tax",
-        "category": "filing",
-        "authority": "Minnesota Department of Revenue",
-        "description": "Minnesota Revenue lists a Wright County transit sales tax administered by the Department of Revenue. Report and remit the county tax on the Minnesota sales and use tax return at the business's assigned filing frequency; confirm the current rate and effective date in the Department's current local-tax rate guide.",
-        "sources": ["revenue-a2e38"],
-        "schedule": {
-          "frequency": "ongoing",
-          "text": "On the assigned Minnesota sales and use tax filing schedule"
-        },
-        "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": {
-            "ref": "5-of-the-tax-not-paid-by"
-          }
-        }
+        "template": "county-mn-transit-sales-tax",
+        "sources": ["revenue-a2e38"]
       }
     ]
   },
@@ -3440,41 +1631,8 @@
     "idPrefix": "yellow-medicine-mn",
     "items": [
       {
-        "id": "food-license",
-        "title": "Obtain and renew the applicable food establishment license",
-        "category": "license",
-        "authority": "Aitkin County Environmental Services / Minnesota Department of Health",
-        "description": {
-          "ref": "food-establishments-operating-in-this-jurisdicti"
-        },
-        "sources": ["co-a7542", "health-4d706"],
-        "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food_service"]
-        },
-        "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "published-aitkin-fees-include-a-180-base"
-          },
-          "min": 180,
-          "max": 703.5
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
-        },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "template": "county-mn-food-license",
+        "sources": ["co-a7542", "health-4d706"]
       }
     ]
   }

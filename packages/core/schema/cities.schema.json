@@ -111,7 +111,14 @@
       "items": {
         "type": "array",
         "items": {
-          "$ref": "local-item.schema.json"
+          "oneOf": [
+            {
+              "$ref": "local-item.schema.json"
+            },
+            {
+              "$ref": "templated-item.schema.json"
+            }
+          ]
         }
       }
     },
