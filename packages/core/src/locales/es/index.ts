@@ -1,4 +1,8 @@
 import entityNames from "./strings/entity-names.json";
+import caPremises165 from "./strings/california-premises-approval-audit-165.json";
+import caApprovals166 from "./strings/california-city-approval-audit-166.json";
+import caPremises168 from "./strings/california-premises-audit-168.json";
+import caPremises167 from "./strings/california-premises-audit-167.json";
 import caCityLodging58 from "./strings/california-city-hotel-tax-audit-58.json";
 import caCityLodging59 from "./strings/california-city-hotel-tax-audit-59.json";
 import caCityLodging60 from "./strings/california-city-hotel-tax-audit-60.json";
@@ -87,6 +91,7 @@ import caLocalWages160 from "./strings/california-local-wages-audit-160.json";
 import caLocalWages161 from "./strings/california-local-wages-audit-161.json";
 import caHospitalityWorker162 from "./strings/california-hospitality-worker-audit-162.json";
 import caLicenseHotel163 from "./strings/california-license-and-hotel-audit-163.json";
+import caHospitalityWorker164 from "./strings/california-hospitality-worker-audit-164.json";
 import caContractor158 from "./strings/california-contractor-practices-audit-158.json";
 import caContractor157 from "./strings/california-contractor-audit-157.json";
 import caEventFood156 from "./strings/california-event-and-food-audit-156.json";
@@ -296,6 +301,11 @@ export const es: Catalog = {
     ...caLocalWages161,
     ...caHospitalityWorker162,
     ...caLicenseHotel163,
+    ...caHospitalityWorker164,
+    ...caPremises165,
+    ...caApprovals166,
+    ...caPremises167,
+    ...caPremises168,
     ...caLicenseRenewals65,
     ...caLicenseRenewals66,
     ...caLicenseRenewals67,
