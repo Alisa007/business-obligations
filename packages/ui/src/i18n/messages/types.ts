@@ -83,6 +83,7 @@ export interface Messages {
   /** The chip on such an item: `condition` is like "number of employees: 1, 2". */
   appliesIf: (condition: string) => string;
   exceptions: string;
+  unless: string;
   authority: string;
   howToFile: string;
   form: (id: string) => string;

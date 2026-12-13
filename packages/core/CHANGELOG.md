@@ -5,6 +5,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Added
+
+- **core:** `unless`, a condition for when an item does not apply even though `appliesWhen` holds. The engine leaves the item out when the profile satisfies it, and the item carries it so the UI can say "Does not apply when ..." in the user's language instead of free text. It is on `ComplianceItem`, in `schema/local-item.schema.json` and in `schema/compliance-result.schema.json`. The OregonSaves and MarylandSaves registrations use it for employers with a qualified retirement plan; `exemptions` stays for exemptions a profile cannot express
+
 ### Breaking changes
 
 - **data:** the state files (`data/states/*.json`) use the same conventions as the city, county, duty, employer and industry data: pages are ids into a per-state registry (`data/state-sources/<XX>.json`; `url` is `sources`, `links` and `verified.sources` list ids), `verification` is `verified` (`checkedOn` is `on`), `feeDetail` is `fee`, and `rrule`, `anchor`, `opens`, `frequency`, `due`, `deadline` and `deadlineNote` of a report or the business license are one `schedule` object (`deadline` is `text`, `deadlineNote` is `note`). `schema/state.schema.json` and the shared `schedule` definition in `common.schema.json` follow. The loaded `StateInfo` is unchanged

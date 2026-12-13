@@ -396,7 +396,13 @@ export interface LocalItem {
    * An item without one applies to every business at its place.
    */
   appliesWhen?: Condition;
-  /** Situations in which the item does not apply even when it otherwise would. */
+  /**
+   * When the item does not apply even though `appliesWhen` holds: the same kind of condition tree. The engine drops the
+   * item when it is satisfied, and the UI words it as "Does not apply if ...". Use `exemptions` for the exemptions
+   * the profile cannot express.
+   */
+  unless?: Condition;
+  /** Situations in which the item does not apply even when it otherwise would, as text (see `unless` for conditions). */
   exemptions?: string[];
   /**
    * Items this one replaces, by item id (for example `state.annual-report:TX`) or by rule id (every item of that

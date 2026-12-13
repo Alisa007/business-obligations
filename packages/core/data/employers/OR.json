@@ -10,11 +10,6 @@
       "all": [
         {
           "group": "employees"
-        },
-        {
-          "field": "hasQualifiedRetirementPlan",
-          "op": "!=",
-          "value": true
         }
       ]
     },
@@ -35,6 +30,10 @@
     "verified": {
       "on": "2026-10-16"
     },
-    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"]
+    "unless": {
+      "field": "hasQualifiedRetirementPlan",
+      "op": "==",
+      "value": true
+    }
   }
 ]

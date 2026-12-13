@@ -32,6 +32,9 @@ function ObligationDetails({
   if (item.appliesWhen) {
     rows.push([m.appliesWhen, describeCondition(m, item.appliesWhen)]);
   }
+  if (item.unless) {
+    rows.push([m.unless, describeCondition(m, item.unless)]);
+  }
   if (item.exemptions?.length) {
     rows.push([m.exceptions, item.exemptions.join("; ")]);
   }
