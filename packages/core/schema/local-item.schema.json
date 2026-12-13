@@ -123,6 +123,10 @@
       "type": "string",
       "minLength": 3
     },
+    "unless": {
+      "$ref": "condition.schema.json",
+      "description": "When the item does not apply even though appliesWhen holds, for example an employer that sponsors a retirement plan. Use exemptions for what the profile cannot express."
+    },
     "exemptions": {
       "type": "array",
       "minItems": 1,

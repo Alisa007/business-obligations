@@ -20,11 +20,6 @@
           "field": "hasAutomatedPayrollSystem",
           "op": "==",
           "value": true
-        },
-        {
-          "field": "hasQualifiedRetirementPlan",
-          "op": "!=",
-          "value": true
         }
       ]
     },
@@ -33,16 +28,19 @@
     },
     "fee": {
       "basis": "free",
-      "note": "There is no fee to file or register.",
-      "amount": 0
+      "note": "There is no fee to file or register."
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "There is no penalty; participating or certifying waives the $300 annual report fee."
     },
     "verified": {
       "on": "2026-10-16"
     },
-    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"]
+    "unless": {
+      "field": "hasQualifiedRetirementPlan",
+      "op": "==",
+      "value": true
+    }
   }
 ]

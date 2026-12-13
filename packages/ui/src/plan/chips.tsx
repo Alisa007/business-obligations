@@ -6,9 +6,6 @@ import { Chip } from "../shared/primitives";
 export function Confidence({ item }: { item: ComplianceItem }) {
   const { m, date } = useI18n();
   const provenance = item.provenance;
-  if (!provenance) {
-    return null;
-  }
   const label =
     provenance.confidence === "checked"
       ? m.checked(provenance.checkedOn ? date(provenance.checkedOn) : undefined)
@@ -44,6 +41,8 @@ const feeNote = (item: ComplianceItem) => {
 
 export function Fee({ item, showMissing }: { item: ComplianceItem; showMissing?: boolean }) {
   const { m, money } = useI18n();
+  // The type says every item has a cost, but items saved by an older engine do not.
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (!item.cost) {
     // Items from an older engine come without a cost: say so where the fee must always be visible, never "no fee".
     return showMissing ? (

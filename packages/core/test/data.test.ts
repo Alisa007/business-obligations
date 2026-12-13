@@ -138,8 +138,13 @@ describe("state data files", () => {
         : n;
     const pick = (n: SchemaNode, v: unknown): SchemaNode => {
       n = resolve(n);
+      const basis = v && typeof v === "object" ? (v as { basis?: string }).basis : undefined;
       for (const b of n.oneOf ?? n.anyOf ?? []) {
         const r = resolve(b);
+        const named = r.properties?.basis as unknown as { const?: string; enum?: string[] } | undefined;
+        if (basis && named && named.const !== basis && !named.enum?.includes(basis)) {
+          continue;
+        }
         if (
           (r.type === "object" && v && typeof v === "object" && !Array.isArray(v)) ||
           (r.type === "array" && Array.isArray(v))
@@ -626,9 +631,9 @@ describe("local and profession data schemas", () => {
       { ...rules, items: [{ ...item, due: { type: "fixed", month: 13, day: 1 } }] },
       // A fee or penalty is left out until it is researched; `unknown` is no longer written.
       { ...rules, items: [{ ...item, penalty: { basis: "flat" } }] },
-      { ...rules, items: [{ ...item, penalty: { basis: "none", amount: 50 } }] },
+      { ...rules, items: [{ ...item, penalty: { basis: "free", amount: 50 } }] },
       { ...rules, items: [{ ...item, penalty: { amount: 50 } }] },
-      { ...rules, items: [{ ...item, fee: { basis: "none" } }] },
+      { ...rules, items: [{ ...item, fee: { basis: "bogus" } }] },
       // A condition names a real profile field, with an operator and value that fit it.
       { ...rules, items: [{ ...item, appliesWhen: { field: "nope", op: "==", value: true } }] },
       { ...rules, items: [{ ...item, appliesWhen: { field: "employeeCount", op: "in", value: [1] } }] },
@@ -672,11 +677,11 @@ describe("local and profession data schemas", () => {
     expect(feeCost({ feeDetail: { basis: "unknown" } })).toEqual({
       cost: { basis: "unknown", currency: "USD" },
     });
-    expect(feeCost({ feeDetail: { basis: "free", amount: 0 } })).toEqual({
+    expect(feeCost({ feeDetail: { basis: "free" } })).toEqual({
       cost: { basis: "free", amount: 0, currency: "USD" },
     });
     expect(penaltyOf({ penalty: { basis: "unknown" } })).toEqual({});
-    expect(penaltyOf({ penalty: { basis: "none" } })).toEqual({});
+    expect(penaltyOf({ penalty: { basis: "free" } })).toEqual({});
     expect(penaltyOf({ penalty: { basis: "flat", amount: 50, note: "per month late" } })).toEqual({
       penalty: { basis: "flat", amount: 50, note: "per month late", currency: "USD" },
     });
@@ -699,7 +704,9 @@ describe("local and profession data schemas", () => {
     const validate = fresh.compile(read("schema/state.schema.json"));
     expect(validate(withFee({ basis: "flat", amount: 100 }))).toBe(true);
     expect(validate(withFee({ basis: "flat" }))).toBe(false);
-    expect(validate(withFee({ basis: "free" }))).toBe(false);
+    expect(validate(withFee({ basis: "free" }))).toBe(true);
+    expect(validate(withFee({ basis: "free", amount: 0 }))).toBe(false);
+    expect(validate(withFee({ basis: "flat", amount: 100, rate: 5 }))).toBe(false);
     expect(validate(withFee({ basis: "per_partner", amount: 100 }))).toBe(false);
     expect(validate(withFee({ basis: "percent", min: 25 }))).toBe(false);
     expect(validate(withFee({ basis: "varies", note: "by license category" }))).toBe(true);

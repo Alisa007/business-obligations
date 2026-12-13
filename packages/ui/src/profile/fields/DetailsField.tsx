@@ -47,7 +47,7 @@ function AnswerBox({
     <XStack gap="3" alignItems="flex-start" paddingVertical="1" data-bo-field={field}>
       <CheckBox
         id={id}
-        checked={shown === undefined ? "mixed" : shown}
+        checked={shown ?? "mixed"}
         onChange={() => {
           onAnswer(next);
         }}

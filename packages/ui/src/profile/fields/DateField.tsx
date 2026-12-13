@@ -88,7 +88,7 @@ function Calendar({
                 size="sm"
                 paddingHorizontal={0}
                 theme={day === value ? "accent" : undefined}
-                disabled={Boolean((min && day < min) || (max && day > max))}
+                disabled={(!!min && day < min) || (!!max && day > max)}
                 aria-label={date(day)}
                 aria-pressed={day === value}
                 onPress={() => {

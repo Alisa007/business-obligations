@@ -71,6 +71,7 @@ export const en: Messages = {
     "These are not in your list yet. Each applies only if a detail you left blank turns out a certain way.",
   appliesIf: (condition) => `Applies if ${condition}`,
   exceptions: "Exceptions",
+  unless: "Does not apply when",
   authority: "Authority",
   howToFile: "How to file",
   form: (id) => `Form ${id}`,

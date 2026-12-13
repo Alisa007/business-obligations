@@ -93,7 +93,7 @@ function loadProfile(args: Args): BusinessProfile {
   };
   for (const k of Object.keys(profile) as (keyof BusinessProfile)[]) {
     if (profile[k] === undefined) {
-      delete profile[k];
+      Reflect.deleteProperty(profile, k);
     }
   }
   return profile;
@@ -116,7 +116,7 @@ function printItems(items: ComplianceItem[]): string {
     out.push(`\n${j.toUpperCase()} (${group.length})`);
     for (const i of group) {
       const bits = [i.frequency, i.nextDue ? `next due ${i.nextDue}` : i.deadline].filter(Boolean).join(", ");
-      const fee = i.cost?.amount !== undefined ? `, fee ${money(i.cost.amount)}` : "";
+      const fee = i.cost.amount !== undefined ? `, fee ${money(i.cost.amount)}` : "";
       out.push(`  - ${i.title}\n      ${i.authority} [${bits}${fee}]`);
     }
   }

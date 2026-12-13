@@ -16,14 +16,19 @@ import type { ResolvedProfile } from "../types";
 import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
 import { isIncorporatedAlamedaCity, stableWorksiteItemKey } from "./california-worksite";
 
-/** The seed items that apply to this business: those whose `appliesWhen` condition the profile satisfies. */
+/** The seed items that apply to this business: those whose `appliesWhen` the profile satisfies and whose `unless` it does not. */
 export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] {
   return items.filter((it) => {
-    const issue = it.appliesWhen && validateCondition(it.appliesWhen);
-    if (issue) {
-      throw new Error(`Invalid appliesWhen on ${it.id}: ${issue}`);
+    for (const [name, condition] of [
+      ["appliesWhen", it.appliesWhen],
+      ["unless", it.unless],
+    ] as const) {
+      const issue = condition && validateCondition(condition);
+      if (issue) {
+        throw new Error(`Invalid ${name} on ${it.id}: ${issue}`);
+      }
     }
-    return satisfies(it.appliesWhen, p);
+    return satisfies(it.appliesWhen, p) && !(it.unless && satisfies(it.unless, p));
   });
 }
 
@@ -40,6 +45,7 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
     ...(it.classification ? { classification: it.classification } : {}),
     ...(it.issuerLevel ? { issuerLevel: it.issuerLevel } : {}),
     ...(it.appliesWhen ? { appliesWhen: it.appliesWhen } : {}),
+    ...(it.unless ? { unless: it.unless } : {}),
     ...(it.exemptions ? { exemptions: it.exemptions } : {}),
     ...(it.supersedes ? { supersedes: it.supersedes } : {}),
     ...(it.preemptedBy ? { preemptedBy: it.preemptedBy } : {}),
@@ -395,16 +401,12 @@ export const localRules: Rule[] = [
           currency: "USD",
           note: "The fee depends on the type of business and is set by the city or county.",
         },
-        ...(s.local.url
-          ? {
-              url: s.local.url,
-              provenance: {
-                confidence: "checked" as const,
-                checkedOn: "2026-10-19",
-                sources: s.local.url,
-              },
-            }
-          : {}),
+        url: s.local.url,
+        provenance: {
+          confidence: "checked" as const,
+          checkedOn: "2026-10-19",
+          sources: s.local.url,
+        },
         reason: `Business is located in ${p.city}, ${p.state}`,
       };
     },
@@ -470,16 +472,12 @@ export const localRules: Rule[] = [
           "Home-based businesses need a home occupation permit and must comply with zoning limits (signage, customers, employees).",
         frequency: "once",
         cost: { basis: "varies", currency: "USD", note: "The permit fee is set in the city's fee schedule." },
-        ...(url
-          ? {
-              url,
-              provenance: {
-                confidence: "checked" as const,
-                checkedOn: "2026-10-19",
-                sources: url,
-              },
-            }
-          : {}),
+        url,
+        provenance: {
+          confidence: "checked" as const,
+          checkedOn: "2026-10-19",
+          sources: url,
+        },
         reason: "Business is home-based",
       };
     },
@@ -539,16 +537,12 @@ export const localRules: Rule[] = [
           currency: "USD",
           note: "The fee is set in the city's fee schedule and depends on the space and its use.",
         },
-        ...(url
-          ? {
-              url,
-              provenance: {
-                confidence: "checked" as const,
-                checkedOn: "2026-10-19",
-                sources: url,
-              },
-            }
-          : {}),
+        url,
+        provenance: {
+          confidence: "checked" as const,
+          checkedOn: "2026-10-19",
+          sources: url,
+        },
         appliesWhen: { field: "homeBased", op: "==", value: false },
         exemptions: [
           "Home-based businesses, which are usually covered by home-occupation rules instead",
@@ -602,16 +596,12 @@ export const premisesRules: Rule[] = [
         description:
           "Most cities require a permit for permanent exterior signs and regulate size, illumination and placement; landlords and zoning overlays may add rules.",
         frequency: "once",
-        ...(url
-          ? {
-              url,
-              provenance: {
-                confidence: "checked" as const,
-                checkedOn: "2026-10-19",
-                sources: url,
-              },
-            }
-          : {}),
+        url,
+        provenance: {
+          confidence: "checked" as const,
+          checkedOn: "2026-10-19",
+          sources: url,
+        },
         appliesWhen: { field: "hasSignage", op: "==", value: true },
         reason: "Business displays exterior signage",
       };
