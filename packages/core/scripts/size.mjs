@@ -1,14 +1,35 @@
 // Fails when the built bundles exceed their gzip budgets. Run after `npm run build`.
-import { readFileSync } from "node:fs";
+// A budget covers an entry together with every chunk it imports (the build splits shared code into chunks), each
+// file gzipped on its own, which is roughly what a browser downloads.
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { gzipSync } from "node:zlib";
+
+/** Files an entry imports, itself included, following static relative imports and re-exports. */
+function graph(entry) {
+  const seen = new Set();
+  const visit = (file) => {
+    if (seen.has(file)) {
+      return;
+    }
+    seen.add(file);
+    for (const m of readFileSync(file, "utf8").matchAll(/(?:from|import)\s*["'](\.[^"']+)["']/g)) {
+      const target = resolve(dirname(file), m[1]);
+      if (existsSync(target)) {
+        visit(target);
+      }
+    }
+  };
+  visit(resolve(entry));
+  return [...seen];
+}
 
 const budgets = [
   {
     file: "dist/index.js",
-    // Local data grows with every county and city researched, so the budget leaves room for it (it was 120 KB when the
-    // bundle was 115 KB). If the data outgrows this, split it into per-state shards that load on demand, like the ZIP
-    // lookup.
-    maxGzipKb: 700,
+    // Local data grows with every county and city researched, so the budget leaves room for it. If the data outgrows
+    // this, load it per state through `business-obligations/local/*`, like the ZIP lookup.
+    maxGzipKb: 1000,
     note: "core engine with all 51 jurisdictions' data and the seeded cities and counties",
   },
   {
@@ -17,8 +38,8 @@ const budgets = [
     note: "ZIP -> city/county/state lookup (subpath, loaded on demand)",
   },
   {
-    file: "dist/locales/es.cjs",
-    maxGzipKb: 2500,
+    file: "dist/locales/es.js",
+    maxGzipKb: 1000,
     note: "Spanish catalog: labels, rule text and the text of every bundled state, city and county item (subpath, loaded on demand)",
   },
   {
@@ -30,8 +51,9 @@ const budgets = [
 
 let failed = false;
 for (const b of budgets) {
-  const raw = readFileSync(b.file);
-  const gz = gzipSync(raw).length;
+  const files = graph(b.file);
+  const raw = { length: files.reduce((n, f) => n + readFileSync(f).length, 0) };
+  const gz = files.reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0);
   const kb = (n) => (n / 1024).toFixed(1);
   const ok = gz / 1024 <= b.maxGzipKb;
   if (!ok) {

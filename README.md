@@ -113,17 +113,14 @@ them. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the issues labelled
 npm install business-obligations
 ```
 
-ESM and CommonJS are both supported. Node 20+. About 115 KB gzipped, no runtime dependencies.
+ESM only (`import`; CommonJS callers can `require()` it on Node 20.19+ and 22.12+). Node 20+. No runtime dependencies.
 
 ## Using it from plain JavaScript
 
-TypeScript is optional. The package ships compiled JavaScript (ESM and CommonJS) plus type declarations that editors
+TypeScript is optional. The package ships compiled JavaScript (ESM) plus type declarations that editors
 like VS Code use for autocomplete, even in `.js` files.
 
 ```js
-// CommonJS
-const { evaluate, validateProfile } = require("business-obligations");
-// ESM
 import { evaluate, validateProfile } from "business-obligations";
 
 const profile = { entityType: "llc", zip: "78701", city: "Austin", county: "Travis", employeeCount: 2 };
@@ -145,7 +142,7 @@ evaluate({ entityType: "LLC", zip: "78701", city: "Austin", county: "Travis", em
 `validateProfile(profile)` returns the same issues without throwing, which suits form handlers. For other languages,
 [`schema/business-profile.schema.json`](packages/core/schema/business-profile.schema.json) and
 [`schema/compliance-result.schema.json`](packages/core/schema/compliance-result.schema.json) describe the input and output.
-Runnable versions: [`examples/quickstart.cjs`](packages/core/examples/quickstart.cjs) and the `.mjs` examples.
+Runnable versions: the `.mjs` files in [`examples/`](packages/core/examples).
 
 ## Core API
 

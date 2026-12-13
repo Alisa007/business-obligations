@@ -197,7 +197,6 @@ jobs:
           cd "$RUNNER_TEMP/app"
           npm init -y >/dev/null
           npm install --ignore-scripts "$RUNNER_TEMP"/pack/business-obligations-*.tgz
-          node -e 'const m=require("business-obligations"); if(!m.getComplianceItems({entityType:"llc",zip:"94105",city:"San Francisco",county:"San Francisco"}).length) process.exit(1)'
           node --input-type=module -e 'import {getComplianceItems} from "business-obligations"; import {lookupZip} from "business-obligations/zip"; const p=lookupZip("78701"); if(!p||!getComplianceItems({entityType:"llc",zip:"78701",city:p.city,county:p.county}).length) process.exit(1)'
           npx --no-install business-obligations --zip 94105 --entity llc | grep -q FEDERAL
           npx --no-install business-obligations --version | grep -qE "^[0-9]+\.[0-9]+\.[0-9]+"

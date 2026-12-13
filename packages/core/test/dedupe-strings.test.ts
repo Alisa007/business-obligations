@@ -1,0 +1,52 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { hydrate, MARK } from "../src/data/hydrate";
+import { buildTable, encode, MIN_COUNT, MIN_LENGTH } from "../tsup.dedupe";
+
+const root = path.resolve(__dirname, "..");
+const long = (c: string) => c.repeat(MIN_LENGTH + 1);
+
+describe("shared string table for local data", () => {
+  it("keeps only long strings that repeat often enough to pay for a reference", () => {
+    const times = (s: string, n: number) => Array.from({ length: n }, () => s);
+    const docs = [
+      [...times(long("x"), MIN_COUNT), ...times(long("y"), MIN_COUNT - 1), ...times("short", 50)],
+      [long("z")],
+    ];
+    expect(buildTable(docs)).toEqual([long("x")]);
+  });
+
+  it("orders the table by frequency, then alphabetically, so builds are reproducible", () => {
+    const times = (s: string, n: number) => Array.from({ length: n }, () => s);
+    const docs = [
+      [...times(long("b"), MIN_COUNT), ...times(long("a"), MIN_COUNT), ...times(long("c"), MIN_COUNT + 1)],
+    ];
+    expect(buildTable(docs)).toEqual([long("c"), long("a"), long("b")]);
+  });
+
+  it("refuses data that already starts with the marker", () => {
+    expect(() => buildTable([{ a: `${MARK}1` }])).toThrow(/starts with/);
+  });
+
+  it("encodes strings by index and restores them", () => {
+    const doc = { a: [long("x"), "keep"], b: { c: long("x"), n: 3, f: false, z: null } };
+    const table = [long("x")];
+    const encoded = encode(doc, table);
+    expect(encoded).toEqual({ a: [`${MARK}0`, "keep"], b: { c: `${MARK}0`, n: 3, f: false, z: null } });
+    expect(hydrate(structuredClone(encoded), table)).toEqual(doc);
+  });
+
+  it("round-trips every city and county file unchanged", () => {
+    const docs = ["cities", "counties"].flatMap((dir) =>
+      fs
+        .readdirSync(path.join(root, "data", dir))
+        .map((f) => JSON.parse(fs.readFileSync(path.join(root, "data", dir, f), "utf8")) as unknown),
+    );
+    const table = buildTable(docs);
+    expect(table.length).toBeGreaterThan(0);
+    for (const doc of docs) {
+      expect(hydrate(structuredClone(encode(doc, table)), table)).toEqual(doc);
+    }
+  });
+});

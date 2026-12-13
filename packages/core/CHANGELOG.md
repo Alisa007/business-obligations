@@ -7,10 +7,13 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Removed
 
+- **package:** **breaking:** no CommonJS build. The package is ESM only (`dist/*.cjs`, `.d.cts` and the `require` export conditions are gone, and `main` with them). `require("business-obligations")` still works on Node 20.19+ and 22.12+, which load ES modules; older Node needs `import()`
+- **package:** the raw `data/states`, `data/cities` and `data/counties` JSON no longer ships. It was not importable through `exports` and the bundles already contain it. Use the `business-obligations/local/*` subpaths or `schema/*`
 - **engine:** `ResolvedProfile.hasEmployees` is gone; it was always `employeeCount > 0`. Read `employeeCount` instead
 
 ### Changed
 
+- **package:** the long sentences and source links that repeat across the city and county data are stored once in a shared table and restored on load, so the bundles shrink by about 16% before compression (22.4 to 18.8 MB of JavaScript) and the unpacked package from 60.8 MB to about 20 MB together with the two removals above
 - **engine:** one shared definition each for "has employees", "has staff in a state", "operates physically in a state" and "sells goods" (`entity.ts`), replacing about 20 copies of the same checks
 - **schema:** `business-profile.schema.json` is now generated from the `BusinessProfile` type (`npm run gen:schema`), so the type is the single source for its properties, descriptions and constraints. Validation behavior is unchanged; only descriptions now follow the type's doc comments
 

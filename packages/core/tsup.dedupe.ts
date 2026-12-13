@@ -1,0 +1,115 @@
+import { readdirSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import type { Plugin } from "esbuild";
+import { MARK } from "./src/data/hydrate";
+
+/** Strings shorter than this are not worth a table entry. */
+export const MIN_LENGTH = 24;
+/**
+ * Strings that occur fewer times than this stay where they are. gzip already squeezes repeats within one file, so a
+ * table entry only pays off for strings that recur across many places, and a small table keeps the files for a single
+ * state small (each one imports the table).
+ */
+export const MIN_COUNT = 10;
+/** Bytes a reference costs in the bundle (`"\u0000123"` plus the comma). */
+const REFERENCE_COST = 12;
+
+const visit = (node: unknown, onString: (s: string) => void): void => {
+  if (typeof node === "string") {
+    onString(node);
+  } else if (Array.isArray(node)) {
+    for (const n of node) {
+      visit(n, onString);
+    }
+  } else if (node && typeof node === "object") {
+    for (const n of Object.values(node)) {
+      visit(n, onString);
+    }
+  }
+};
+
+/** The long strings that occur at least `MIN_COUNT` times across the documents, most frequent first, when moving them pays off. */
+export function buildTable(docs: unknown[]): string[] {
+  const counts = new Map<string, number>();
+  for (const doc of docs) {
+    visit(doc, (s) => {
+      if (s.length >= MIN_LENGTH) {
+        counts.set(s, (counts.get(s) ?? 0) + 1);
+      }
+      if (s.startsWith(MARK)) {
+        throw new Error(
+          `Data contains a string that starts with ${JSON.stringify(MARK)}: ${JSON.stringify(s)}`,
+        );
+      }
+    });
+  }
+  return [...counts]
+    .filter(([s, n]) => n >= MIN_COUNT && s.length * (n - 1) > REFERENCE_COST * n)
+    .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
+    .map(([s]) => s);
+}
+
+/** A copy of `node` with every string in the table replaced by its marked index. */
+export function encode<T>(node: T, table: readonly string[]): T {
+  const index = new Map(table.map((s, i) => [s, i]));
+  const walk = (n: unknown): unknown => {
+    if (typeof n === "string") {
+      const i = index.get(n);
+      return i === undefined ? n : MARK + String(i);
+    }
+    if (Array.isArray(n)) {
+      return n.map(walk);
+    }
+    if (n && typeof n === "object") {
+      return Object.fromEntries(Object.entries(n).map(([k, v]) => [k, walk(v)]));
+    }
+    return n;
+  };
+  return walk(node) as T;
+}
+
+const TABLE_MODULE = "business-obligations:local-strings";
+
+/**
+ * Bundles each `data/{cities,counties}/XX.json` as `hydrate(JSON.parse("..."), table)`, where the table holds the long
+ * strings that repeat across those files (fee sentences, filing notes, source links). Each string is then stored once
+ * instead of once per place, which shrinks the bundles and the files a consumer downloads.
+ */
+export function compactLocalData(root: string): Plugin {
+  const dirs = ["cities", "counties"].map((d) => path.join(root, "data", d));
+  const files = dirs.flatMap((d) => readdirSync(d).map((f) => path.join(d, f)));
+  let table: Promise<string[]> | undefined;
+  const load = (): Promise<string[]> =>
+    (table ??= Promise.all(files.map(async (f) => JSON.parse(await readFile(f, "utf8")) as unknown)).then(
+      buildTable,
+    ));
+  return {
+    name: "compact-local-data",
+    setup(build) {
+      build.onResolve({ filter: new RegExp(`^${TABLE_MODULE}$`) }, () => ({
+        path: TABLE_MODULE,
+        namespace: "local-strings",
+      }));
+      build.onLoad({ filter: /.*/, namespace: "local-strings" }, async () => ({
+        contents: `export default ${JSON.stringify(await load())};`,
+        loader: "js",
+      }));
+      build.onLoad(
+        { filter: /[\\/]data[\\/](cities|counties)[\\/][A-Z]{2}\.json$/ },
+        async ({ path: file }) => {
+          const data = encode(JSON.parse(await readFile(file, "utf8")) as unknown, await load());
+          const payload = JSON.stringify(JSON.stringify(data));
+          return {
+            contents: [
+              `import { hydrate } from ${JSON.stringify(path.join(root, "src/data/hydrate.ts"))};`,
+              `import table from ${JSON.stringify(TABLE_MODULE)};`,
+              `export default /* @__PURE__ */ hydrate(JSON.parse(${payload}), table);`,
+            ].join("\n"),
+            loader: "js",
+          };
+        },
+      );
+    },
+  };
+}
