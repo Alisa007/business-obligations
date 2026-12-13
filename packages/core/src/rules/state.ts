@@ -14,10 +14,19 @@ import { applicable, extras } from "./local";
 import { countyLabel } from "../jurisdiction";
 import type { BoardRef } from "../data";
 import type { EntityTaxDetail, ReportRule } from "../data/types";
-import { isCorpLike, isLlcLike, isLlcSubtype, isProfessionalEntity, isSeparateEntity } from "../entity";
+import {
+  hasStaff,
+  isCorpLike,
+  isLlcLike,
+  isLlcSubtype,
+  isPhysical,
+  isProfessionalEntity,
+  isSeparateEntity,
+  sellsGoods,
+} from "../entity";
 
 /** Employees or property in the state. */
-const physical = (x: Presence) => x.home || x.employeeCount > 0 || x.hasProperty;
+const physical = isPhysical;
 
 /** States where the entity physically operates, home state first. */
 const operating = (p: ResolvedProfile) => p.presence.filter(physical);
@@ -571,10 +580,10 @@ export const stateRules: Rule[] = [
       "californiaPayrollThresholdDate",
       "californiaPayrollRegistered",
     ],
-    when: (p) => !!p.californiaPayrollRegistered || p.presence.some((x) => x.employeeCount > 0),
+    when: (p) => !!p.californiaPayrollRegistered || p.presence.some((x) => hasStaff(x)),
     items: (p) => {
       const states = p.presence.filter(
-        (x) => x.employeeCount > 0 || (x.state === "CA" && p.californiaPayrollRegistered),
+        (x) => hasStaff(x) || (x.state === "CA" && p.californiaPayrollRegistered),
       );
       if (p.californiaPayrollRegistered && !states.some((x) => x.state === "CA")) {
         states.push({ state: "CA", home: false, hasProperty: false, employeeCount: 0 });
@@ -630,7 +639,7 @@ export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }
       continue;
     }
     if (x.home) {
-      if (p.sellsTaxableGoods || p.industry === "retail" || p.industry === "restaurant") {
+      if (sellsGoods(p)) {
         out.push({ x, reason: "Business sells taxable goods" });
       }
       continue;
@@ -717,7 +726,7 @@ function employerRuleItems(x: Presence, p: ResolvedProfile) {
         : it.id === "ca.job-posting-pay-scale"
           ? total
           : x.employeeCount;
-    return applicable([it], { ...p, state: x.state, employeeCount, hasEmployees: true });
+    return applicable([it], { ...p, state: x.state, employeeCount });
   });
 }
 
@@ -777,7 +786,6 @@ export const extraStateRules: Rule[] = [
             ...p,
             state: x.state,
             employeeCount: x.employeeCount,
-            hasEmployees: x.employeeCount > 0,
           },
         ).map((it) => ({
           key: it.id,
@@ -814,10 +822,10 @@ export const extraStateRules: Rule[] = [
       "hasAutomatedPayrollSystem",
       "hasQualifiedRetirementPlan",
     ],
-    when: (p) => p.presence.some((x) => x.employeeCount > 0 && (EMPLOYER_ITEMS[x.state]?.length ?? 0) > 0),
+    when: (p) => p.presence.some((x) => hasStaff(x) && (EMPLOYER_ITEMS[x.state]?.length ?? 0) > 0),
     items: (p) =>
       p.presence
-        .filter((x) => x.employeeCount > 0)
+        .filter((x) => hasStaff(x))
         .flatMap((x) =>
           employerRuleItems(x, p).map((it) => ({
             key: it.id,
@@ -838,12 +846,12 @@ export const extraStateRules: Rule[] = [
     id: "state.paid-sick-leave",
     description: "Statewide paid sick leave mandates",
     inputs: ["employeeCount", "multistate"],
-    when: (p) => p.presence.some((x) => x.employeeCount > 0 && info(x.state).paidSickLeave !== null),
+    when: (p) => p.presence.some((x) => hasStaff(x) && info(x.state).paidSickLeave !== null),
     items: (p) =>
       p.presence
         .filter(
           (x) =>
-            x.employeeCount > 0 &&
+            hasStaff(x) &&
             info(x.state).paidSickLeave &&
             x.employeeCount >= info(x.state).paidSickLeave!.minEmployees,
         )
@@ -901,10 +909,10 @@ export const extraStateRules: Rule[] = [
     id: "state.labor-posters",
     description: "State workplace notices",
     inputs: ["employeeCount", "multistate"],
-    when: (p) => p.presence.some((x) => x.employeeCount > 0),
+    when: (p) => p.presence.some((x) => hasStaff(x)),
     items: (p) =>
       p.presence
-        .filter((x) => x.employeeCount > 0)
+        .filter((x) => hasStaff(x))
         .map((x) => ({
           title: `Display required ${info(x.state).name} workplace notices`,
           category: "recordkeeping" as const,

@@ -1,7 +1,8 @@
 import { capitalized, ENTITY_NAMES, TAX_TREATMENT_NAMES } from "../entity-names";
+import { hasEmployees } from "../entity";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
 
-const needsEin = (p: ResolvedProfile) => p.entityType !== "sole_proprietorship" || p.hasEmployees;
+const needsEin = (p: ResolvedProfile) => p.entityType !== "sole_proprietorship" || hasEmployees(p);
 
 const free = { basis: "flat" as const, amount: 0, currency: "USD" as const };
 const informationReturnPenalty = {
@@ -245,7 +246,7 @@ const federalRuleDefinitions: Rule[] = [
     id: "fed.payroll-deposits",
     description: "Payroll tax deposits and returns (941, 940, W-2/W-3, I-9)",
     inputs: ["employeeCount", "priorYearPayrollTaxLiability"],
-    when: (p) => p.hasEmployees,
+    when: (p) => hasEmployees(p),
     items: (p) => {
       const lookback = p.priorYearPayrollTaxLiability;
       const semiweekly = lookback !== undefined && lookback > 50_000;
@@ -328,7 +329,7 @@ const federalRuleDefinitions: Rule[] = [
     id: "fed.labor-posters",
     description: "Federal labor law workplace notices",
     inputs: ["employeeCount"],
-    when: (p) => p.hasEmployees,
+    when: (p) => hasEmployees(p),
     items: () => ({
       title: "Display required federal labor law posters",
       category: "recordkeeping",

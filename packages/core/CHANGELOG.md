@@ -5,6 +5,14 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Removed
+
+- **engine:** `ResolvedProfile.hasEmployees` is gone; it was always `employeeCount > 0`. Read `employeeCount` instead
+
+### Changed
+
+- **engine:** one shared definition each for "has employees", "has staff in a state", "operates physically in a state" and "sells goods" (`entity.ts`), replacing about 20 copies of the same checks
+
 ## [0.21.0] - 2026-12-12
 
 ### Changed

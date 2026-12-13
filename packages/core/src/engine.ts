@@ -311,7 +311,6 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
     profession,
     employeeCount,
     fullTimeEmployeeCount: input.fullTimeEmployeeCount ?? employeeCount,
-    hasEmployees: employeeCount > 0,
     ownerCount: input.ownerCount ?? 1,
     annualPayroll: input.annualPayroll ?? 0,
     businessPropertyValueUsd: input.businessPropertyValueUsd ?? 0,

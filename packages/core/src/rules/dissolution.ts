@@ -1,7 +1,7 @@
 import { countyLabel } from "../jurisdiction";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
 import { stateInfo as info } from "../data";
-import { isSeparateEntity, isCorpLike } from "../entity";
+import { hasEmployees, hasStaff, isSeparateEntity, isCorpLike, isPhysical } from "../entity";
 import { salesStates } from "./state";
 
 const MONTHS = [
@@ -47,7 +47,7 @@ const dissolving = (p: ResolvedProfile) => p.dissolutionDate!;
 const foreignStates = (p: ResolvedProfile): string[] => [
   ...new Set(
     p.presence
-      .filter((x) => !x.home && (x.employeeCount > 0 || x.hasProperty))
+      .filter((x) => !x.home && (hasStaff(x) || x.hasProperty))
       .map((x) => x.state)
       .filter((s) => s !== p.formationState),
   ),
@@ -110,14 +110,14 @@ export const dissolutionRules: Rule[] = [
     when: when,
     items: (p) => {
       const salesIn = new Set(salesStates(p).map(({ x }) => x.state));
-      const states = p.presence.filter((x) => x.home || x.employeeCount > 0 || x.hasProperty);
+      const states = p.presence.filter(isPhysical);
       return states.map((x): ItemDraft => {
         const s = info(x.state);
         const parts = ["file the final entity-level tax return"];
         if (salesIn.has(x.state)) {
           parts.push("file a final sales tax return and cancel the sales tax permit");
         }
-        if (x.employeeCount > 0 || (x.home && p.hasEmployees)) {
+        if (hasStaff(x) || (x.home && hasEmployees(p))) {
           parts.push(`file the final unemployment wage report with ${s.labor.name} and close the account`);
           if (s.wageWithholding) {
             parts.push("file the final withholding return and annual reconciliation");
@@ -233,7 +233,7 @@ export const dissolutionRules: Rule[] = [
     id: "dissolution.fed-final-payroll",
     description: "Final payroll returns, W-2s and Form 940/941",
     inputs: ["dissolutionDate", "employeeCount"],
-    when: (p) => when(p) && p.hasEmployees,
+    when: (p) => when(p) && hasEmployees(p),
     items: (p) => {
       const end = dissolving(p);
       const reason = `Business has employees and is being dissolved (${end})`;

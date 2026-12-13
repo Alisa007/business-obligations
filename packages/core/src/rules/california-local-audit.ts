@@ -1,3 +1,4 @@
+import { hasEmployees } from "../entity";
 import { findCity, normalizeCity } from "../data";
 import { placeFacts } from "../jurisdiction";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
@@ -186,7 +187,7 @@ const incorporatedLACities = [
 function possiblyLAUnincorporated(p: ResolvedProfile): boolean {
   if (
     p.state !== "CA" ||
-    !p.hasEmployees ||
+    !hasEmployees(p) ||
     placeFacts({ jurisdiction: "county", state: "CA" }, p)?.fips !== "06037"
   ) {
     return false;

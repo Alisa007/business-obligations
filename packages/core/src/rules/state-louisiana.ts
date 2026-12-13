@@ -1,9 +1,9 @@
 import { evaluationDate } from "../changes";
 import type { stateInfo as info } from "../data";
 import { feeCost, penaltyOf } from "../fee";
+import { isPhysical as physical } from "../entity";
 import type { ItemDraft, Presence, ResolvedProfile } from "../types";
 
-const physical = (x: Presence) => x.home || x.employeeCount > 0 || x.hasProperty;
 const FREE = (note: string) => ({ basis: "none" as const, amount: 0, currency: "USD" as const, note });
 
 export function louisianaIncomeReturns(
