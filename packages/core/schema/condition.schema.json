@@ -26,13 +26,8 @@
             "corporation",
             "unincorporated",
             "trade_name",
-            "alameda_fire_authority",
             "california_fixed_food",
-            "california_independent_food_office",
             "california_home_food",
-            "california_la_city_scope",
-            "california_la_county_scope",
-            "california_alameda_zoning_scope",
             "california_retail_without_naics"
           ]
         }
@@ -148,6 +143,23 @@
               "uniqueItems": true,
               "items": { "type": "string", "pattern": "^\\d{2,6}$" }
             }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": {
+              "enum": [
+                "place.incorporated",
+                "place.ownHealthDepartment",
+                "place.ownFireAuthority",
+                "place.otherFireDistrict"
+              ]
+            },
+            "op": { "enum": ["==", "!="] },
+            "value": { "type": "boolean" }
           }
         },
         {

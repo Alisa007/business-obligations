@@ -78,4 +78,4 @@ const buildingPermit: Rule[] = /* @__PURE__ */ (() =>
     },
   ] satisfies Rule[])();
 
-export const projectRules: Rule[] = /* @__PURE__ */ [...buildingPermit, ...dataRules];
+export const projectRules: Rule[] = /* @__PURE__ */ (() => [...buildingPermit, ...dataRules])();

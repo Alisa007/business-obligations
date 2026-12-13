@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { expandItem } from "./templates.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
@@ -230,7 +231,15 @@ function legacyPlace(code, e, kind) {
     note: e.note === undefined ? undefined : resolveTexts(e.note),
     sourceUrl: urls(e.sources),
     items: (e.items ?? []).map((it) => {
-      const { id, sources, schedule = {}, fee, penalty, verified, ...rest } = resolveTexts(it);
+      const {
+        id,
+        sources,
+        schedule = {},
+        fee,
+        penalty,
+        verified,
+        ...rest
+      } = resolveTexts(expandItem(it, e.name));
       return {
         ...rest,
         id: id.includes(".") ? id : `${e.idPrefix}.${id}`,

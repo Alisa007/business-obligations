@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Alisa007/business-obligations/schema/templated-item.schema.json",
+  "title": "City or county obligation written as a template (stored form)",
+  "description": "An item that repeats across places: the key of its template in data/templates.json, its `sources`, and every field whose value is not the template's (a field set here replaces the template's whole field).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["template"],
+  "properties": {
+    "template": {
+      "$ref": "#/$defs/templateName"
+    },
+    "id": {
+      "$ref": "local-item.schema.json#/properties/id"
+    },
+    "title": {
+      "$ref": "local-item.schema.json#/properties/title"
+    },
+    "category": {
+      "$ref": "local-item.schema.json#/properties/category"
+    },
+    "authority": {
+      "$ref": "local-item.schema.json#/properties/authority"
+    },
+    "description": {
+      "$ref": "local-item.schema.json#/properties/description"
+    },
+    "sources": {
+      "$ref": "local-item.schema.json#/properties/sources"
+    },
+    "appliesWhen": {
+      "$ref": "local-item.schema.json#/properties/appliesWhen"
+    },
+    "schedule": {
+      "$ref": "local-item.schema.json#/properties/schedule"
+    },
+    "fee": {
+      "$ref": "local-item.schema.json#/properties/fee"
+    },
+    "penalty": {
+      "$ref": "local-item.schema.json#/properties/penalty"
+    },
+    "verified": {
+      "$ref": "local-item.schema.json#/properties/verified"
+    },
+    "obligationType": {
+      "$ref": "local-item.schema.json#/properties/obligationType"
+    },
+    "classification": {
+      "$ref": "local-item.schema.json#/properties/classification"
+    },
+    "jurisdiction": {
+      "$ref": "local-item.schema.json#/properties/jurisdiction"
+    },
+    "formId": {
+      "$ref": "local-item.schema.json#/properties/formId"
+    },
+    "filingMethod": {
+      "$ref": "local-item.schema.json#/properties/filingMethod"
+    },
+    "processingTime": {
+      "$ref": "local-item.schema.json#/properties/processingTime"
+    },
+    "renewal": {
+      "$ref": "local-item.schema.json#/properties/renewal"
+    },
+    "exemptions": {
+      "$ref": "local-item.schema.json#/properties/exemptions"
+    },
+    "supersedes": {
+      "$ref": "local-item.schema.json#/properties/supersedes"
+    },
+    "preemptedBy": {
+      "$ref": "local-item.schema.json#/properties/preemptedBy"
+    },
+    "requiresUnincorporatedLocation": {
+      "$ref": "local-item.schema.json#/properties/requiresUnincorporatedLocation"
+    },
+    "issuer": {
+      "$ref": "local-item.schema.json#/properties/issuer"
+    }
+  },
+  "$defs": {
+    "templateName": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "A key of data/templates.json."
+    }
+  }
+}

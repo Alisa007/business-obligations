@@ -8,6 +8,8 @@ import { INDUSTRIES, STATES } from "../src";
 import { COUNTY_JURISDICTIONS, LOCAL_JURISDICTIONS, findCity, findCounty } from "../src/data";
 import { describeFee, describePenalty, feeCost, penaltyOf } from "../src/fee";
 import { describeTrigger } from "../src/trigger";
+import { resolveProfile } from "../src/engine";
+import { californiaIndependentFoodOffice } from "../src/rules/california-permits";
 import type { StoredState } from "../src/data/normalize";
 
 const root = path.resolve(__dirname, "..");
@@ -379,6 +381,19 @@ describe("city data files", () => {
     const names = list.map((c) => c.name);
     expect(new Set(names).size).toBe(names.length);
   });
+  it("facts agree with the code that still reads them", () => {
+    const named = (fact: string) =>
+      LOCAL_JURISDICTIONS.filter((j) => j.facts?.[fact as keyof NonNullable<typeof j.facts>]).map(
+        (j) => j.city,
+      );
+    expect(named("ownHealthDepartment").sort()).toEqual(["Long Beach", "Pasadena", "Vernon"]);
+    expect(named("ownFireAuthority")).toHaveLength(9);
+    expect(named("incorporated")).toHaveLength(102);
+    for (const j of LOCAL_JURISDICTIONS.filter((x) => x.facts?.ownHealthDepartment)) {
+      const p = resolveProfile({ entityType: "llc", state: "CA", city: j.city, county: "Los Angeles" });
+      expect(californiaIndependentFoodOffice(p), j.city).toBeTruthy();
+    }
+  });
   it("entries without items say why", () => {
     for (const j of LOCAL_JURISDICTIONS.filter((x) => x.items.length === 0)) {
       expect(["none", "unverified"], j.city).toContain(j.status);
@@ -512,6 +527,7 @@ describe("profession directory", () => {
 describe("local and profession data schemas", () => {
   const local = newAjv();
   local.addSchema(read("schema/local-item.schema.json") as object);
+  local.addSchema(read("schema/templated-item.schema.json") as object);
   const cityFile = local.compile(read("schema/cities.schema.json"));
   const countyFile = local.compile(read("schema/counties.schema.json"));
   const list = (dir: string) => fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith(".json"));
@@ -561,12 +577,99 @@ describe("local and profession data schemas", () => {
         count(read(`data/${dir}/${f}`));
       }
     }
+    count(read("data/templates.json"));
     for (const [code] of used) {
       expect(texts[code], `unknown text ${code}`).toBeDefined();
     }
     for (const code of Object.keys(texts)) {
       expect(used.get(code) ?? 0, `${code} is used`).toBeGreaterThan(0);
     }
+  });
+
+  describe("item templates", () => {
+    const templates = read("data/templates.json") as Record<string, Record<string, unknown>>;
+    interface Stored {
+      name: string;
+      items?: Record<string, unknown>[];
+    }
+    const eachItem = (visit: (where: string, place: Stored, it: Record<string, unknown>) => void) => {
+      for (const dir of ["cities", "counties"]) {
+        for (const f of list(`data/${dir}`)) {
+          for (const place of read(`data/${dir}/${f}`) as Stored[]) {
+            for (const it of place.items ?? []) {
+              visit(`${dir}/${f} ${place.name}`, place, it);
+            }
+          }
+        }
+      }
+    };
+
+    it("data/templates.json matches the schema", () => {
+      const validate = local.compile(read("schema/templates.schema.json"));
+      validate(templates);
+      expect(validate.errors ?? []).toEqual([]);
+    });
+
+    it("every item names a template that exists, and every template is used at least six times", () => {
+      const uses = new Map<string, number>();
+      eachItem((where, _place, it) => {
+        if (typeof it.template === "string") {
+          expect(templates[it.template], `${where}: unknown template ${it.template}`).toBeDefined();
+          uses.set(it.template, (uses.get(it.template) ?? 0) + 1);
+        }
+      });
+      for (const name of Object.keys(templates)) {
+        expect(uses.get(name) ?? 0, `${name} is used`).toBeGreaterThanOrEqual(6);
+      }
+    });
+
+    it("an item does not write again what its template says", () => {
+      eachItem((where, _place, it) => {
+        if (typeof it.template !== "string") {
+          return;
+        }
+        for (const [k, v] of Object.entries(it)) {
+          if (k !== "template" && k !== "sources") {
+            expect(JSON.stringify(v), `${where}: ${k} is the template's`).not.toBe(
+              JSON.stringify(templates[it.template]![k]),
+            );
+          }
+        }
+      });
+    });
+
+    it("the loader names the place in the template and keeps the item's own sources", () => {
+      const stored = (read("data/counties/TX.json") as Stored[]).find((p) => p.name === "Anderson")!;
+      const raw = stored.items![0]!;
+      expect(raw.template).toBe("county-tx-business-personal-property");
+      const sources = read("data/sources/TX.json") as Record<string, string>;
+      const bpp = findCounty("TX", "Anderson")!.items.find((i) =>
+        i.id.endsWith(".business-personal-property"),
+      )!;
+      expect(bpp.title).toBe("File Anderson County business personal property return");
+      expect(bpp.authority).toBe("Anderson Central Appraisal District");
+      expect(bpp.url).toEqual((raw.sources as string[]).map((id) => sources[id]));
+      expect(JSON.stringify(COUNTY_JURISDICTIONS)).not.toContain("{place}");
+      expect(JSON.stringify(LOCAL_JURISDICTIONS)).not.toContain("{place}");
+    });
+
+    it("the schema takes a template and its overrides, and nothing else", () => {
+      const place = {
+        name: "Austin",
+        counties: ["Travis"],
+        status: "rules",
+        verified: { on: "2026-10-13" },
+        idPrefix: "austin",
+      };
+      const ok = { template: "city-ca-building-permit", sources: ["a-1"] };
+      expect(cityFile([{ ...place, items: [ok] }])).toBe(true);
+      expect(cityFile([{ ...place, items: [{ ...ok, fee: { basis: "free" } }] }])).toBe(true);
+      expect(cityFile([{ ...place, items: [{ ...ok, template: "Not A Name" }] }])).toBe(false);
+      expect(cityFile([{ ...place, items: [{ ...ok, nope: 1 }] }])).toBe(false);
+      expect(
+        cityFile([{ ...place, items: [{ sources: ["a-1"], title: "No template, so not a whole item" }] }]),
+      ).toBe(false);
+    });
   });
 
   it("the loader resolves a shared text into the note", () => {
