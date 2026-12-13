@@ -48,6 +48,23 @@ export const californiaIndustryWageChecks: Rule = {
         ],
       });
     }
+    if (/^(111|112|1151|1152)/.test(p.naics ?? "") || p.activities?.includes("agricultural-employment")) {
+      items.push({
+        ...prompt,
+        key: "agricultural-workers",
+        category: "payment",
+        verificationLevel: "requirement",
+        obligationType: "minimum_wage",
+        title: "Check California's minimum wage for certain agricultural workers",
+        description:
+          "Starting January 1, 2027, California requires $20.40 per hour for approved temporary or seasonal agricultural employees from outside the state and for California residents doing the same or substantially similar work during the same period for the same employer in the same county. The out-of-state hires must be covered by the specific state-approved application or job-order process. This is not a blanket farmworker wage. Make the official supplement available next to the applicable wage order.",
+        cost: { basis: "none", amount: 0, currency: "USD" },
+        url: [
+          "https://www.dir.ca.gov/iwc/MW-2027-Supplement-Certain-Agricultural-Workers.pdf",
+          "https://www.dir.ca.gov/dlse/minimum_wage.htm",
+        ],
+      });
+    }
     return items;
   },
 };

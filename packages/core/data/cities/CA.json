@@ -956,6 +956,37 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "berkeley.minimum-wage",
+        "title": "Pay at least the Berkeley minimum wage",
+        "category": "payment",
+        "authority": "City of Berkeley",
+        "description": "The Berkeley minimum wage for covered work within the city is $19.61 per hour starting July 1, 2026. The city adjusts it on July 1, 2027 using its applicable CPI-W formula; check the new official notice rather than carrying over the prior rate. This is separate from city-contract living wage and Fair Workweek obligations.",
+        "frequency": "ongoing",
+        "url": [
+          "https://berkeleyca.gov/sites/default/files/2026-04/MinimumWagePublicNotice-July2026-English-ADA_0.pdf",
+          "https://berkeleyca.gov/doing-business/operating-berkeley/employer-requirements/workforce-standards-and-enforcement"
+        ],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": [
@@ -5163,10 +5194,11 @@
         "title": "Pay at least the Los Angeles minimum wage",
         "category": "payment",
         "authority": "City of Los Angeles",
-        "description": "Los Angeles has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "Starting July 1, 2026, the general minimum wage for covered work in the City of Los Angeles is $18.42 per hour. This is not the $18.47 minimum for unincorporated Los Angeles County. Post the city notice and check any higher sector-specific wage.",
         "frequency": "ongoing",
         "url": [
-          "https://wagesla.lacity.gov/sites/g/files/wph1941/files/2026-04/2026%20MWR%20Increase%20Memo%2001-30-26%20ADA%20Final.pdf"
+          "https://wagesla.lacity.gov/sites/g/files/wph1941/files/2026-04/2026%20MWR%20Increase%20Memo%2001-30-26%20ADA%20Final.pdf",
+          "https://wagesla.lacity.gov/sites/g/files/wph1941/files/2026-04/MWO-Notice-2026%208x11%20-%20English%20ADA260304.pdf"
         ],
         "appliesTo": ["employees"],
         "feeDetail": {
@@ -5177,8 +5209,16 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "minimum_wage"
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       },
       {
         "id": "los-angeles.paid-sick-leave-check",
@@ -6023,7 +6063,7 @@
         "title": "Pay at least the Oakland minimum wage",
         "category": "payment",
         "authority": "City of Oakland",
-        "description": "Oakland has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "Oakland's general minimum wage for 2026 is $17.34 per hour, effective January 1, 2026. It applies to covered employees working at least two hours per week in the city. Check Oakland's official 2027 notice and any higher state or applicable Oakland hotel-worker rate before running payroll.",
         "frequency": "ongoing",
         "url": [
           "https://www.oaklandca.gov/Government/Departments/Workplace-Employment-Standards/Oakland-Minimum-Wage-Sick-Leave-and-Other-Labor-Laws"
@@ -6037,8 +6077,16 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "minimum_wage"
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       },
       {
         "id": "oakland.business-zoning-clearance",
@@ -8927,9 +8975,12 @@
         "title": "Pay at least the San Francisco minimum wage",
         "category": "payment",
         "authority": "City of San Francisco",
-        "description": "San Francisco has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "For covered work in San Francisco, the city and county minimum wage is $19.61 per hour starting July 1, 2026, including for covered temporary and part-time employees. Post the city's official notice and verify the next July adjustment.",
         "frequency": "ongoing",
-        "url": ["https://www.sf.gov/information--minimum-wage-ordinance"],
+        "url": [
+          "https://media.api.sf.gov/documents/2025_MWO_poster_June2025.pdf",
+          "https://media.api.sf.gov/documents/2026_Historical_San_Francisco_Minimum_Wage_Rates_M9ynRNo.pdf"
+        ],
         "appliesTo": ["employees"],
         "feeDetail": {
           "basis": "none",
@@ -8939,8 +8990,16 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "minimum_wage"
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       },
       {
         "id": "sf.commercial-rents-tax-check",
@@ -10718,9 +10777,12 @@
         "title": "Pay at least the Sunnyvale minimum wage",
         "category": "payment",
         "authority": "City of Sunnyvale",
-        "description": "Sunnyvale has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "Sunnyvale's minimum wage for work covered by the city ordinance was set at $19.50 per hour on January 1, 2026. It generally covers employees working at least two hours per week in Sunnyvale. Check the official city notice for work in 2027 because the city adjusts its rate each January.",
         "frequency": "ongoing",
-        "url": ["https://www.sunnyvale.ca.gov/business-and-development/your-business-center/minimum-wage"],
+        "url": [
+          "https://www.sunnyvale.ca.gov/business-and-development/your-business-center/minimum-wage",
+          "https://www.sunnyvale.ca.gov/Home/Components/News/News/139/111"
+        ],
         "appliesTo": ["employees"],
         "feeDetail": {
           "basis": "none",
@@ -10730,8 +10792,16 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "minimum_wage"
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       },
       {
         "id": "sunnyvale-ca.city-lodging-tax-filing",
@@ -14766,7 +14836,7 @@
         "title": "Pay at least the Santa Monica minimum wage",
         "category": "payment",
         "authority": "City of Santa Monica",
-        "description": "Santa Monica has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "The general Santa Monica minimum wage for covered work is $18.47 per hour from July 1, 2026 through June 30, 2027. Do not use this as the hotel-worker floor when the separate hotel rate applies. Post the current official notice.",
         "frequency": "ongoing",
         "url": ["https://www.santamonica.gov/minimum-wage"],
         "appliesTo": ["employees"],
@@ -14778,8 +14848,16 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "minimum_wage"
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       },
       {
         "id": "santa-monica.paid-sick-leave-check",
@@ -14893,6 +14971,40 @@
             "value": true
           }
         ]
+      },
+      {
+        "id": "santa-monica.hotel-worker-minimum-wage",
+        "title": "Check Santa Monica's separate hotel worker minimum wage",
+        "category": "payment",
+        "authority": "City of Santa Monica",
+        "description": "Santa Monica's hotel-worker wage is $25.00 per hour from July 1, 2026 through June 30, 2027 for covered work. The law can also cover businesses that contract, lease or sublet on hotel property or provide services on hotel property, not only the hotel itself. The city excludes its youth hostels; check eligibility and any approved hardship waiver before applying the rate.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.santamonica.gov/minimum-wage",
+          "https://www.santamonica.gov/media/Minimum_Wage/Notifications/26-27%20Notices/2026-27_Notification_English%202026-06-09.pdf#page=2"
+        ],
+        "appliesTo": ["employees"],
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "kind": "prompt",
+        "naics": ["721110"],
+        "activities": ["covered-hospitality-worksite", "hotel-property-services"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -15936,9 +16048,12 @@
         "title": "Pay at least the Mountain View minimum wage",
         "category": "payment",
         "authority": "City of Mountain View",
-        "description": "Mountain View has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "For covered Mountain View work, the local minimum wage is $19.70 per hour in 2026 and $20.25 per hour starting January 1, 2027. The ordinance applies to employers subject to the city's business license tax or maintaining a city facility, for workers performing at least two hours per week in Mountain View.",
         "frequency": "ongoing",
-        "url": ["https://www.mountainview.gov/Home/Components/News/News/1406/284"],
+        "url": [
+          "https://econdev.mountainview.gov/resources/city-minimum-wage",
+          "https://www.publicnow.com/view/57B6F2F1D4ECAECADDB258BD42C368B674ECFFF0"
+        ],
         "appliesTo": ["employees"],
         "feeDetail": {
           "basis": "none",
@@ -15948,8 +16063,16 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "minimum_wage"
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       },
       {
         "id": "mountain-view-ca.city-lodging-tax-filing",
@@ -52490,9 +52613,12 @@
         "title": "Pay at least the West Hollywood minimum wage",
         "category": "payment",
         "authority": "City of West Hollywood",
-        "description": "West Hollywood has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "West Hollywood's non-hotel minimum wage is $20.25 per hour from January 1 through December 31, 2026; use the city's next notice for work in 2027. The rate for covered hotel employees is $20.87 per hour from July 1, 2026 through June 30, 2027. Check the applicable worker category and post the corresponding notice.",
         "frequency": "ongoing",
-        "url": ["https://www.weho.org/business/operate-your-business/minimum-wage"],
+        "url": [
+          "https://www.weho.org/business/operate-your-business/minimum-wage",
+          "https://www.weho.org/home/showpublisheddocument/65197/639142006776330000"
+        ],
         "appliesTo": ["employees"],
         "feeDetail": {
           "basis": "none",
@@ -52502,8 +52628,16 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "minimum_wage"
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       },
       {
         "id": "west-hollywood-ca.lodging-tax-guide",
