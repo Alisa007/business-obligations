@@ -2773,6 +2773,73 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "zoning-clearance-business-certificate",
+        "title": "Get Downey zoning clearance for the business tax certificate",
+        "category": "permit",
+        "authority": "City of Downey Planning Division",
+        "description": "The Downey Municipal Code calls for zoning clearance during Planning review of a business tax certificate, as well as for a new or changed use. Check that the intended use is allowed at your proposed location before committing to a lease.",
+        "sources": ["ecode360-com-44403440", "downeyca-1a60f"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "home-occupation-registration",
+        "title": "Use Downey's home occupation business registration path",
+        "category": "permit",
+        "authority": "City of Downey Planning and Business Licensing",
+        "description": "For a business based at a residence in Downey, choose Home Occupation in the city business registration application and attach proof of residence. Follow the Planning Division's home-business instructions instead of uploading the commercial zoning review form.",
+        "sources": ["businessregist-b465d", "downeyca-2485c"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -2914,6 +2981,39 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "elmonte.business-occupancy-permit",
+        "title": "Get El Monte's Business Occupancy Permit",
+        "category": "permit",
+        "authority": "City of El Monte Planning Division",
+        "description": "Apply for the city's Business Occupancy Permit alongside the business license for a new local site. Planning checks zoning, and unresolved code issues or a missing building certificate for tenant improvements can hold up this separate permit.",
+        "sources": ["ci-79091", "ci-89123"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -4447,6 +4547,258 @@
           "level": "check"
         },
         "obligationType": "building_permit"
+      },
+      {
+        "id": "hotel-worker-minimum-wage",
+        "title": "Check Glendale's separate hotel worker minimum wage",
+        "category": "payment",
+        "authority": "City of Glendale",
+        "description": "For covered Glendale hotels with at least 60 rooms, the city hotel minimum wage is $25.00 per hour from July 1, 2026, $25.50 from July 1, 2027, and $28.50 from July 1, 2028. These are the city's posted rates under its Los Angeles-linked schedule, not the California statewide minimum. Do not count gratuities, service charge disbursements or bonuses toward this wage.",
+        "sources": ["glendaleca-3d87a", "ecode360-com-43344555"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["721110", "721120"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "covered-hospitality-worksite",
+                    "hotel-property-services",
+                    "hotel-housekeeping-contractor"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-for-this"
+          },
+          "amount": 0
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "check"
+        },
+        "obligationType": "minimum_wage"
+      },
+      {
+        "id": "hotel-personal-security-devices",
+        "title": "Provide personal security devices to Glendale hotel workers",
+        "category": "recordkeeping",
+        "authority": "City of Glendale",
+        "description": "Provide covered Glendale hotel workers a personal security device at no cost when they are assigned to a guest room or restroom where no other worker is assigned. Designate who responds, post the required notices and train staff in device use and response. The hotel wage threshold is not the test for giving workers a device.",
+        "sources": ["ecode360-com-43344558", "glendaleca-3d87a"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["721110", "721120"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "covered-hospitality-worksite",
+                    "hotel-property-services",
+                    "hotel-housekeeping-contractor"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-for-this"
+          },
+          "amount": 0
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "hotel-cleaning-workload",
+        "title": "Track Glendale hotel cleaning workload and premium pay",
+        "category": "payment",
+        "authority": "City of Glendale",
+        "description": "For covered Glendale hotels, the eight-hour room-cleaning limits are 4,000 square feet below 40 guest rooms and 3,500 at 40 rooms or more. Apply the city's required prorating and assignment adjustments. If a room attendant exceeds the applicable limit, pay twice the regular rate for every hour worked during that workday. This workload test is distinct from the 60-room hotel wage threshold.",
+        "sources": ["ecode360-com-43344558", "glendaleca-3d87a"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["721110", "721120"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "covered-hospitality-worksite",
+                    "hotel-property-services",
+                    "hotel-housekeeping-contractor"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-for-this"
+          },
+          "amount": 0
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "hotel-worker-retention",
+        "title": "Check Glendale hotel worker retention when control changes",
+        "category": "recordkeeping",
+        "authority": "City of Glendale",
+        "description": "For a covered Glendale hotel change in control, the outgoing employer supplies the successor a list of eligible workers within 15 days. The successor generally offers eligible workers at least 90 days of employment; make offers in writing and keep them open at least 10 business days. Check eligibility, good-cause and retention rules and preserve the required offer and evaluation records.",
+        "sources": ["ecode360-com-43344933", "ecode360-com-43344986"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hotel-change-of-control", "hotel-ownership-change"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-for-this"
+          },
+          "amount": 0
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "hotel-certified-worker-safety-training",
+        "title": "Arrange certified Glendale hotel worker safety training",
+        "category": "recordkeeping",
+        "authority": "City of Glendale",
+        "description": "Covered Glendale hotel employers must arrange certified safety training at least annually. A hotel worker needs to present a valid safety certificate to work for more than 120 days; the certificate is valid for five years. Keep proof of training and certificates. This is separate from instructions on personal security devices; short-term rental cleaning contractors should also check their distinct duties under Chapter 8.10.",
+        "sources": ["ecode360-com-43344933", "ecode360-com-43345008"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["721110", "721120"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "covered-hospitality-worksite",
+                    "hotel-property-services",
+                    "hotel-housekeeping-contractor"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-for-this"
+          },
+          "amount": 0
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -5943,6 +6295,59 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "hotel-room-cleaning-workload",
+        "title": "Track Long Beach hotel cleaning workload and premium pay",
+        "category": "payment",
+        "authority": "City of Long Beach",
+        "description": "Measure WW sets a 4,000-square-foot baseline per eight-hour day for covered Long Beach hotel room cleaners; the safety chapter generally covers hotels with at least 50 guest rooms or suites and can include contractors. Prorate shorter shifts and apply reductions for qualifying checkout or extra-bed assignments. Pay twice the regular rate for all hours that day if the adjusted limit is exceeded.",
+        "sources": ["longbeach-a6448"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["721110", "721120"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "covered-hospitality-worksite",
+                    "hotel-property-services",
+                    "hotel-housekeeping-contractor"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-for-this"
+          },
+          "amount": 0
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -6641,6 +7046,46 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "lax-airport-contractor-living-wage",
+        "title": "Check the LAX contractor living wage and health benefit supplement",
+        "category": "payment",
+        "authority": "Los Angeles World Airports",
+        "description": "For covered workers of employers servicing LAX under the City of Los Angeles Living Wage Ordinance, the base wage is $25.00 per hour from July 1, 2026, or $32.65 if no qualifying health benefit is provided. From July 1, 2027 the base is $25.50; check the applicable health payment or additional wage under the amended airport rules. Coverage depends on the city contract, lease or license and actual work, not merely an airport address. Do not substitute the hotel schedule.",
+        "sources": ["lawa-88d25", "codelibrary-5aa06", "cityclerk-f8670"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["airport-concessionaire", "lax-service-contract", "airport-service-contractor"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-for-this"
+          },
+          "amount": 0
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "check"
+        },
+        "obligationType": "minimum_wage"
       }
     ]
   },
@@ -7019,6 +7464,39 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "pre-license-site-review",
+        "title": "Complete Norwalk's site reviews before license issuance",
+        "category": "permit",
+        "authority": "City of Norwalk Planning and Business Licensing",
+        "description": "For new local premises, confirm which Planning, Building and other reviews apply to the Norwalk business license. The city cannot issue the license before required permits and departmental approvals are complete; Fire review applies where the proposed business or premises poses a substantial risk, not automatically to every business.",
+        "sources": ["ecode360-com-43486433", "ecode360-com-43502037"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -7746,6 +8224,59 @@
           "on": "2026-12-13"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "hotel-voluntary-overtime-consent",
+        "title": "Document consent before Oakland hotel workdays exceed ten hours",
+        "category": "recordkeeping",
+        "authority": "City of Oakland Department of Workplace and Employment Standards",
+        "description": "Under Oakland Measure Z, a covered hotel worker may work more than ten hours in a workday only with valid written or worker-specific electronic consent, except in a qualifying emergency. Give written notice of the right to decline without retaliation no more than 30 days before consent, using the required languages. This consent rule is separate from premium pay for excess cleaning workload.",
+        "sources": ["oaklandca-de6eb"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["721110", "721120"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "covered-hospitality-worksite",
+                    "hotel-property-services",
+                    "hotel-housekeeping-contractor"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-for-this"
+          },
+          "amount": 0
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -8754,6 +9285,39 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "zoning-clearance-before-business-license",
+        "title": "Get Pomona zoning clearance before the business license",
+        "category": "permit",
+        "authority": "City of Pomona Planning Division",
+        "description": "Pomona Planning must confirm the proposed use is allowed at the address before a city business license is issued. Submit the zoning clearance for the proposed use and location. The city has a separate occupancy application for applicable new commercial premises.",
+        "sources": ["pomonaca-2ef8c", "pomonaca-2ab86"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -14076,27 +14640,39 @@
       },
       {
         "id": "certificate-of-occupancy",
-        "title": "Obtain a Victorville certificate of occupancy when required",
+        "title": "Check Victorville occupancy approval and the shared-space exception",
         "category": "permit",
         "authority": "City of Victorville Building Division",
-        "description": "Victorville requires a certificate of occupancy for businesses operating in commercial or industrial locations, including new businesses and changes to business name, ownership type, use, location, or occupied square footage.",
-        "sources": ["victorvilleca-19ab9"],
+        "description": "Victorville generally requires a certificate for new commercial or industrial businesses and changes to business name, ownership type, use, location, or occupied square footage. Apply for it alongside the business license. If you share space with a business that has both a current license and certificate, ask Building and Safety whether the shared-space exception applies.",
+        "sources": ["victorvilleca-19ab9", "victorvilleca-5e3ec"],
         "schedule": {
           "frequency": "once"
         },
         "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "the-fee-is-set-in-the-city-s"
-          }
+          "basis": "varies"
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "no-penalty-amount-for-occupying-without-a"
-          }
+          "basis": "not_stated"
         },
-        "obligationType": "certificate_of_occupancy"
+        "obligationType": "certificate_of_occupancy",
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        }
       },
       {
         "id": "building-permit",
@@ -14130,24 +14706,37 @@
       },
       {
         "id": "home-occupation-permit",
-        "title": "Check the Victorville home occupation rules",
+        "title": "Submit Victorville's signed residential business acknowledgement",
         "category": "permit",
-        "authority": "City of Victorville",
-        "description": "Victorville's website has a page about home occupation. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "sources": ["victorvilleca-d9efc"],
+        "authority": "City of Victorville Planning Division",
+        "description": "When the business address is a Victorville residence, use the home-based business license application and attach the signed Residential Business Use(s) Acknowledgement. For a contractor working from home, also follow the city’s contractor-specific checklist for the required home occupation paperwork.",
+        "sources": ["victorvilleca-d9efc", "victorvilleca-3cd80"],
         "appliesWhen": {
-          "field": "homeBased",
-          "op": "==",
-          "value": true
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
         },
         "schedule": {
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
+          "on": "2026-12-13",
           "level": "page_only"
         },
-        "obligationType": "home_occupation"
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "penalty": {
+          "basis": "not_stated"
+        }
       },
       {
         "id": "local-fire",
@@ -17469,6 +18058,39 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "commercial-occupancy-before-license",
+        "title": "Check Compton's certificate of occupancy before a new license",
+        "category": "permit",
+        "authority": "City of Compton Planning Department",
+        "description": "For a new business license at a Compton address, obtain the Planning Department's certificate of occupancy for that site. The License Collector can issue a temporary license while the certificate is pending, but that exception is discretionary.",
+        "sources": ["ecode360-com-35620626", "comptoncity-a5f45"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -18103,6 +18725,46 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "hotel-change-control-notice",
+        "title": "Post a Santa Monica hotel change-of-control notice",
+        "category": "recordkeeping",
+        "authority": "City of Santa Monica",
+        "description": "After a covered Santa Monica hotel changes control, the successor must post a conspicuous written notice at the affected hotel within five days of the change. Identify the former and successor employers, their contact information and the effective date. Keep it posted during any closure and for six months after reopening under the successor. This posting is separate from the worker-retention offers.",
+        "sources": ["ecode360-com-42728310"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hotel-change-of-control", "hotel-ownership-change"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-for-this"
+          },
+          "amount": 0
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -18258,6 +18920,39 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "commercial-occupancy-before-opening",
+        "title": "Obtain South Gate occupancy approval before opening",
+        "category": "permit",
+        "authority": "City of South Gate Building and Safety Division",
+        "description": "South Gate requires occupancy approval and a business license before opening a local premises. Apply again when the business changes owners or locations, finishes construction, or changes or adds services. Start with the city's zoning clearance and occupancy application.",
+        "sources": ["cityofsouthgat-6bf1d", "cityofsouthgat-3ebca"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -19221,6 +19916,73 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-planning-approval",
+        "title": "Get Whittier Planning approval for a home business",
+        "category": "permit",
+        "authority": "City of Whittier Planning and Business Licensing",
+        "description": "A business at a Whittier residence needs city Planning approval under the home occupation rules as well as a city business license. Use the city's home-business guidance and check residential zoning limits before beginning operations.",
+        "sources": ["cityofwhittier-01121", "cityofwhittier-43e26"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-site-planning-approval",
+        "title": "Get Whittier Planning approval for a commercial business site",
+        "category": "permit",
+        "authority": "City of Whittier Planning Division",
+        "description": "For a business at a premises in Whittier, obtain city Planning approval so the proposed activity can be checked against the zone. Businesses based outside city limits use the outside-city business-license pathway instead.",
+        "sources": ["cityofwhittier-01121", "cityofwhittier-fc861"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -20801,6 +21563,81 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "commercial-zoning-clearance",
+        "title": "Get Alhambra zoning clearance before licensing the commercial site",
+        "category": "permit",
+        "authority": "City of Alhambra Planning Division",
+        "description": "Use the Planning portal to apply for zoning clearance before the business license. A business opening in shared space still needs its own clearance; changes to name, ownership, use or location also trigger it. The zoning clearance itself does not require an inspection, but other city reviews may.",
+        "sources": ["alhambraca-88937"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 170
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "home-occupation-approval",
+        "title": "Apply for Alhambra's home occupation permit",
+        "category": "permit",
+        "authority": "City of Alhambra Planning Division",
+        "description": "Submit Alhambra's Home Occupation Permit application to Planning for a business at a local residence. If you do not own the property, include the property owner's signed Authorization of Use. The city business license is a separate filing.",
+        "sources": ["alhambraca-88937"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 100
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -20941,6 +21778,73 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "commercial-occupancy-zoning",
+        "title": "Clear Upland commercial zoning and occupancy before the business license",
+        "category": "permit",
+        "authority": "City of Upland Development Services",
+        "description": "At an in-city commercial location, obtain zoning clearance and work with Building and Safety on the applicable occupancy certification before applying for the city license. If tenant improvement permits are needed, certification follows completion and inspection; the city also provides an inspection-only application pathway.",
+        "sources": ["uplandca-a1254", "uplandca-bf1ee"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "home-occupation-zoning-application",
+        "title": "Submit Upland's home occupation application for residential zoning clearance",
+        "category": "permit",
+        "authority": "City of Upland Planning Division",
+        "description": "A business based at a Upland residence uses the Home Occupation Application for the Planning Division's zoning clearance. The city's commercial certificate-of-occupancy step does not apply to home businesses.",
+        "sources": ["uplandca-a1254", "uplandca-bf1ee"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -21607,6 +22511,73 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "commercial-land-use-clearance",
+        "title": "Obtain Chino Hills land use clearance before the commercial license",
+        "category": "permit",
+        "authority": "City of Chino Hills Development Services",
+        "description": "For a retail or commercial site in Chino Hills, obtain the city's Land Use Clearance certificate before applying for a business license. Attach the certificate to the application so the city can process it.",
+        "sources": ["chinohills-57641"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Obtain the Chino Hills home occupation certificate before licensing",
+        "category": "permit",
+        "authority": "City of Chino Hills Development Services",
+        "description": "For business activity at a Chino Hills residence, obtain the city's Home Occupation Permit before applying for the business license. Include the permit certificate with the license application; incomplete submissions are held.",
+        "sources": ["chinohills-57641"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -22595,6 +23566,40 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-approval",
+        "title": "Apply for Bellflower's home occupation permit",
+        "category": "permit",
+        "authority": "City of Bellflower Planning Division",
+        "description": "For a business run from a Bellflower residence, submit the Home Occupation Permit Application to Planning with the business license workflow. Use the home occupation form instead of the ordinary commercial zoning clearance form.",
+        "sources": ["businesslicens-e2f93"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -24254,6 +25259,73 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "commercial-occupancy-clearance",
+        "title": "Start Baldwin Park occupancy and zoning review for a commercial site",
+        "category": "permit",
+        "authority": "City of Baldwin Park Finance and Planning",
+        "description": "For a nonresidential location in Baldwin Park, start with the occupancy application and zoning review. Once the location is approved for the proposed use, complete the city business-license packet and its trash verification form.",
+        "sources": ["baldwinpark-c6467", "baldwinpark-f66ef"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Use the Baldwin Park home occupation permit pathway",
+        "category": "permit",
+        "authority": "City of Baldwin Park Finance",
+        "description": "Submit the applicable home occupation paperwork with the city business-license application. Cottage food and microenterprise home kitchen operations have separate city forms; use the form for your activity.",
+        "sources": ["baldwinpark-c6467"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -25826,6 +26898,39 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "commercial-license-occupancy",
+        "title": "Arrange Lynwood's premises inspection for a new license",
+        "category": "permit",
+        "authority": "City of Lynwood Building and Safety Division",
+        "description": "Lynwood requires the Building Official to approve the premises for the intended occupancy before the city issues a new site-specific business license. A new applicant pays the occupancy inspection fee, not a routine renewal applicant. For relocation, obtain the occupancy certificate for the new location.",
+        "sources": ["ecode360-com-51372772", "lynwoodca-38017"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -26859,6 +27964,40 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get a Beaumont home occupation permit before operating",
+        "category": "permit",
+        "authority": "City of Beaumont Planning Department",
+        "description": "A business at a Beaumont residence needs Planning approval for a home occupation permit as well as a business license. Submit a site plan showing the work and storage areas. The basic rules bar customer traffic and employees who do not live there; check the separate city provisions if you run a cottage food operation.",
+        "sources": ["beaumontca-gov-87-planning", "beaumontca-b5e96"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -27326,6 +28465,39 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "occupancy-approval-for-new-tenant",
+        "title": "Check Montebello occupancy approval for a new commercial tenant",
+        "category": "permit",
+        "authority": "City of Montebello Planning and Business Licensing",
+        "description": "For a new commercial tenant or local business move, check Montebello's occupancy approval for the premises and apply for the appropriate new business license. The occupancy approval checks the premises and is distinct from scheduling the fire inspection listed in the licensing portal.",
+        "sources": ["cityofmontebel-803d1", "montebello-db0c3"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -27870,6 +29042,73 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "occupancy-before-opening",
+        "title": "Check Pico Rivera occupancy approval before opening or changing the business",
+        "category": "permit",
+        "authority": "City of Pico Rivera Planning Division",
+        "description": "A local commercial site needs occupancy approval before it opens, and again for an ownership change, move, construction completion, or change or addition of services. A name-only change can follow the city's certificate revision process instead of full reissuance; use the separate business license process as directed.",
+        "sources": ["picorivera-d9e5e", "picorivera-568da"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get Pico Rivera home occupation approval and the business license",
+        "category": "permit",
+        "authority": "City of Pico Rivera Planning and Business Licensing",
+        "description": "Apply for Pico Rivera's Home Occupation Permit for an eligible activity at your own residence. The permit does not take effect until the city business license is obtained, and it cannot be transferred to another person or property. Separate requirements may apply to food businesses.",
+        "sources": ["ecode360-com-50390244", "ecode360-com-50391883", "picorivera-8db65"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -28913,6 +30152,73 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-approval",
+        "title": "Apply for Monterey Park's home occupation permit",
+        "category": "permit",
+        "authority": "City of Monterey Park Planning Division",
+        "description": "Use Monterey Park's separate home occupation application with Planning before operating from a city residence. The city's general home occupation guidance restricts the home operation to office use; check an activity-specific pathway if you do more there.",
+        "sources": ["montereypark-9188b"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-zoning-clearance",
+        "title": "Submit Monterey Park zoning clearance for your new commercial site",
+        "category": "permit",
+        "authority": "City of Monterey Park Planning and Business Licensing",
+        "description": "For a new commercial premises, submit Monterey Park's Zoning Clearance Application for New Businesses before the separate business license application. Use the city's flowchart for your activity; Fire or Health review may apply. A business based outside the city that only comes in to do work follows the license-only pathway.",
+        "sources": ["montereypark-9188b", "montereypark-74582"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -31587,6 +32893,39 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "zoning-check-before-license",
+        "title": "Verify the Rosemead premises zoning before applying",
+        "category": "permit",
+        "authority": "City of Rosemead Planning Division",
+        "description": "Rosemead's license portal directs businesses with a city location to verify that their proposed activity is allowed at the address with Planning before applying. This site review is separate from choosing a license or registration classification.",
+        "sources": ["primeweb-2452b"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -31716,6 +33055,30 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "business-license-zone-clearance",
+        "title": "File Covina zone clearance before applying for the city license",
+        "category": "permit",
+        "authority": "City of Covina Planning Division",
+        "description": "If the business is located within Covina city limits, complete the Business License Zone Clearance Form before filing the city business-license application. A Covina mailing address alone does not establish city jurisdiction.",
+        "sources": ["covinaca-7cdfd", "covinaca-a005a"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -35350,6 +36713,40 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-business-permit",
+        "title": "Use La Puente's home occupation business permit pathway",
+        "category": "permit",
+        "authority": "City of La Puente Planning and Business Licensing",
+        "description": "For a home occupation at a La Puente residence, obtain the Business Permit required by Municipal Code Chapter 5.08 and use the city home occupancy license application. Include a Statement of Intended Use with the license application.",
+        "sources": ["codelibrary-cf0df", "lapuente-305ad"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -35902,6 +37299,39 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "zoning-clearance-business-license",
+        "title": "Obtain Duarte zoning clearance before a new or modified license",
+        "category": "permit",
+        "authority": "City of Duarte Planning and Business Licensing",
+        "description": "For your Duarte business site, obtain Planning's zoning clearance before the city issues a new or modified business license. The clearance verifies the use at that address; an annual renewal and any construction permits are separate.",
+        "sources": ["library-d5d3d", "cityofduarte-e3159"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -36543,6 +37973,39 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "commercial-occupancy-inspection",
+        "title": "Arrange San Gabriel occupancy clearance and inspection before opening",
+        "category": "permit",
+        "authority": "City of San Gabriel Planning and Business Licensing",
+        "description": "Verify zoning and complete any required tenant-improvement inspections for the San Gabriel site. The city checks occupancy before a temporary business license is issued; the final license follows separately. Do not treat a building permit application as approval to open.",
+        "sources": ["sangabrielcity-7a491", "sangabrielcity-02470"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -37494,6 +38957,40 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Obtain a Barstow home occupation permit for a city residence",
+        "category": "permit",
+        "authority": "City of Barstow Planning Department",
+        "description": "A business operating from a residence within incorporated Barstow needs a home occupation permit as well as its city business license. Use the Planning Department's home occupation form; the city application distinguishes a residence in city limits from an outside address.",
+        "sources": ["barstowca-e4033", "barstowca-3f4e2"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -45037,6 +46534,40 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Obtain a one-time Adelanto home occupation permit",
+        "category": "permit",
+        "authority": "City of Adelanto Planning Division",
+        "description": "Apply to Adelanto Planning for approval before operating a home occupation at a local residence. After the permit is granted, keep the city business license current; the municipal code does not require a separate recurring renewal of the home occupation permit.",
+        "sources": ["codelibrary-00c0b", "codelibrary-3bf18"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -46175,6 +47706,39 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "commercial-license-clearance",
+        "title": "Check Banning's inspection and occupancy path for your premises",
+        "category": "permit",
+        "authority": "City of Banning Building and Safety Division",
+        "description": "For a physical business location, start with Banning's business license clearance. With no tenant improvements or change of use, file the SmartGov occupancy application to create an inspection record, not to obtain a new certificate. A qualifying change of use or tenant improvements may require full certificate issuance. An outside contractor without local premises generally skips this clearance.",
+        "sources": ["banningca-493b0", "banningca-88c13"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -46424,6 +47988,39 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "zoning-compliance-request",
+        "title": "Submit the Bell Gardens business license zoning request",
+        "category": "permit",
+        "authority": "City of Bell Gardens Planning Division",
+        "description": "For a new commercial site in Bell Gardens, use the Business License Zoning Compliance Request. Planning reviews whether the use, parking and signage comply at the address; this review is separate from paying the business license tax.",
+        "sources": ["bellgardens-77cfe", "bellgardens-5f48e"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -48094,6 +49691,40 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Obtain a Claremont home occupation permit before opening",
+        "category": "permit",
+        "authority": "City of Claremont Planning Division",
+        "description": "Obtain a home occupation permit before starting business at a Claremont residence and renew it annually. Submit the permit and the business tax application; use the city's instructions for the permit's actual renewal date.",
+        "sources": ["claremontca-db007", "claremontca-53655"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -59042,6 +60673,40 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "File the San Dimas home occupation permit with the business license",
+        "category": "permit",
+        "authority": "City of San Dimas Planning and Business Licensing",
+        "description": "For residential operations in San Dimas, submit the home occupation permit application with the standard business-license application through the city's licensing processor. A cottage-food business should use the applicable cottage-food permit pathway.",
+        "sources": ["files-d3c72"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -60507,6 +62172,39 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "occupancy-permit",
+        "title": "Obtain South El Monte occupancy approval for a local commercial site",
+        "category": "permit",
+        "authority": "City of South El Monte Planning and Business Licensing",
+        "description": "For premises based in South El Monte, use the city Occupancy Permit process along with the business license. Check the occupancy approval for the actual local site, not for the outside address of a contractor that only works in the city.",
+        "sources": ["southelmonte-b0bf9"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -61018,6 +62716,40 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-business-approval",
+        "title": "Use Temple City's home business license application",
+        "category": "permit",
+        "authority": "City of Temple City Community Development Department",
+        "description": "Use Temple City's home occupation business license packet for a business at a local residence, not the commercial application. Submit the home occupation materials to Planning and schedule the home business inspection listed in the city's application checklist.",
+        "sources": ["templecityca-b2c13", "templecityca-ce145"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -62142,6 +63874,46 @@
         },
         "schedule": {
           "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-for-this"
+          },
+          "amount": 0
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "hotel-worker-retention",
+        "title": "Check West Hollywood hotel worker retention when control changes",
+        "category": "recordkeeping",
+        "authority": "City of West Hollywood",
+        "description": "For a covered West Hollywood hotel change in control, the outgoing employer gives the successor a list of eligible workers within 15 days. Eligible workers generally worked for the incumbent for at least two months. The successor generally offers eligible workers at least 90 days of employment during the retention period; check statutory exceptions and retain required offers and evaluations.",
+        "sources": ["ecode360-com-46119905", "weho-6440e"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hotel-change-of-control", "hotel-ownership-change"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
         },
         "fee": {
           "basis": "free",
