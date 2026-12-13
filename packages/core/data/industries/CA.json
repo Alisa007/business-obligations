@@ -2352,11 +2352,14 @@
     "title": "Check CSLB classification C-49: Tree and Palm Contractor",
     "category": "license",
     "authority": "California Contractors State License Board",
-    "description": "CSLB classification C-49 (Tree and Palm Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
+    "description": "For covered tree and palm contracting, use CSLB’s C-49 classification. New applications use C-49 rather than D-49. Incidental pruning by a gardener and the specified incidental pruning or guying by a nurseryperson have a narrow exception; do not treat every landscaping business as a tree contractor.",
     "naics": ["561730"],
     "appliesTo": ["all"],
-    "url": ["https://www.cslb.ca.gov/about_us/library/licensing_classifications/"],
-    "checkedOn": "2026-12-04",
+    "url": [
+      "https://www.cslb.ca.gov/About_Us/Library/Licensing_Classifications/Licensing_Classifications_Detail.aspx?Class=C-49",
+      "https://www.cslb.ca.gov/about_us/library/licensing_classifications/C-61_Limited_Specialty/Default.aspx"
+    ],
+    "checkedOn": "2026-12-13",
     "frequency": "once",
     "feeDetail": {
       "basis": "unknown"
@@ -2364,7 +2367,9 @@
     "penalty": {
       "basis": "unknown"
     },
-    "classification": "C-49"
+    "classification": "C-49",
+    "verificationLevel": "requirement",
+    "kind": "prompt"
   },
   {
     "id": "ca.cslb-class-c50",
@@ -3928,6 +3933,285 @@
         "field": "activities",
         "op": "in",
         "value": ["home-improvement-service-repair"]
+      }
+    ]
+  },
+  {
+    "id": "ca.das-public-works-contract-award",
+    "naics": ["236", "237", "238"],
+    "appliesTo": ["all"],
+    "title": "Send DAS 140 for a covered California public works award",
+    "description": "On covered public work using an apprenticeable craft, send contract award information within 10 days of signing, and no later than your workers’ first day on the project. An approved trainer sends it to the appropriate approving committee; other contractors send it to all applicable programs for the trade and project area. Check the project-level $30,000 threshold and exemptions; a small subcontract alone does not exempt the contractor.",
+    "category": "filing",
+    "authority": "California Department of Industrial Relations",
+    "url": [
+      "https://www.dir.ca.gov/DAS/More_Information_on_Public_Works_Apprenticeship_Requirements.html",
+      "https://www.dir.ca.gov/das/PublicWorks.html"
+    ],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "per_event",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": [
+          "public-works-apprenticeable-craft",
+          "public-works",
+          "public-works-construction",
+          "public-works-maintenance"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ca.das-public-works-apprentice-dispatch",
+    "naics": ["236", "237", "238"],
+    "appliesTo": ["all"],
+    "title": "Request apprentice dispatch for covered public works",
+    "description": "If your own apprentices do not meet the applicable ratio on a covered public works craft, send DAS 142 to the applicable apprenticeship program at least three business days before you need apprentices. Check the trade and any exemptions; DIR generally describes one apprentice hour per five journeyworker hours, subject to applicable program standards. An award notice on DAS 140 is not a dispatch request.",
+    "category": "filing",
+    "authority": "California Department of Industrial Relations",
+    "url": [
+      "https://www.dir.ca.gov/DAS/More_Information_on_Public_Works_Apprenticeship_Requirements.html",
+      "https://dir.ca.gov/t8/230_1.html"
+    ],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "per_event",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": [
+          "public-works-apprenticeable-craft",
+          "public-works",
+          "public-works-construction",
+          "public-works-maintenance"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ca.das-public-works-training-fund",
+    "naics": ["236", "237", "238"],
+    "appliesTo": ["all"],
+    "title": "Pay applicable public works apprenticeship training contributions",
+    "description": "For covered apprenticeable work, check the training amount in the project’s prevailing wage determination and pay the designated apprenticeship committee or California Apprenticeship Council, as applicable. Contributions to the Council are due on the 15th of the following month for work performed in the prior month. They are separate from apprentice dispatch and payroll reporting.",
+    "category": "payment",
+    "authority": "California Department of Industrial Relations",
+    "url": [
+      "https://www.dir.ca.gov/t8/230_2.html",
+      "https://www.dir.ca.gov/DAS/More_Information_on_Public_Works_Apprenticeship_Requirements.html"
+    ],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "ongoing",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": [
+          "public-works-apprenticeable-craft",
+          "public-works",
+          "public-works-construction",
+          "public-works-maintenance"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ca.dir-public-works-prevailing-wage",
+    "naics": ["236", "237", "238"],
+    "appliesTo": ["all"],
+    "title": "Check California public works prevailing wages separately from registration",
+    "description": "For covered public works over $1,000, pay the applicable prevailing rates for the work classification and locality, including applicable overtime and holidays. The exemption from contractor registration or electronic payroll reporting for certain small projects does not itself remove the prevailing wage or payroll record duties.",
+    "category": "payment",
+    "authority": "California Department of Industrial Relations",
+    "url": [
+      "https://www.dir.ca.gov/dlse/FAQ_PrevailingWage.html",
+      "https://www.dir.ca.gov/public-works/PublicWorksSB854FAQ.html"
+    ],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "ongoing",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["public-works", "public-works-construction", "public-works-maintenance"]
+      }
+    ]
+  },
+  {
+    "id": "ca.cslb-contractor-advertising-number",
+    "naics": ["236", "237", "238", "561730"],
+    "appliesTo": ["all"],
+    "title": "Put the CSLB license number on covered contractor advertising",
+    "description": "For covered contractor advertising, include your CSLB license number on digital listings, ads, proposals and other covered advertising. Use the correct licensed business identity and advertise only work covered by your classifications. Do not treat an unlicensed-ad disclosure as permission to perform work that requires a license.",
+    "category": "recordkeeping",
+    "authority": "California Contractors State License Board",
+    "url": [
+      "https://cslb.ca.gov/About_US/FAQS/Building_Official_Information_Guide.aspx",
+      "https://www.cslb.ca.gov/Resources/GuidesAndPublications/AdvertisingGuidelines.pdf"
+    ],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "ongoing",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["contractor-advertising"]
+      }
+    ]
+  },
+  {
+    "id": "ca.cslb-commercial-vehicle-identification",
+    "naics": ["236", "237", "238"],
+    "appliesTo": ["all"],
+    "title": "Mark covered California contractor vehicles with license information",
+    "description": "A commercially registered vehicle used in a licensed construction business must display the business name and license number conspicuously in at least 72-point type or lettering at least three-quarters of an inch high and wide. C-36, C-45 and C-57 instead use the special rule: name, permanent business address and license number on both sides, characters at least 1½ inches high; check the well-drill rig rule too.",
+    "category": "recordkeeping",
+    "authority": "California Contractors State License Board",
+    "url": ["https://cslb.ca.gov/Resources/GuidesAndPublications/2026/2026_CSLB_Law_Book.pdf#page=256"],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "ongoing",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["contractor-commercial-vehicle"]
+      }
+    ]
+  },
+  {
+    "id": "ca.cslb-home-improvement-cancellation-notice",
+    "naics": ["236", "237", "238"],
+    "appliesTo": ["all"],
+    "title": "Give the correct California home improvement cancellation notice",
+    "description": "For covered California home improvement contracts, give the statutory cancellation notice and use the applicable period. The usual covered notice gives three business days; a buyer age 65 or older generally has five business days. Covered residential repair or restoration following a declared emergency can require a seven-business-day notice. Do not substitute the service-and-repair exception without checking its conditions.",
+    "category": "recordkeeping",
+    "authority": "California Contractors State License Board",
+    "url": [
+      "https://cslb.ca.gov/Resources/GuidesAndPublications/2026/2026_CSLB_Law_Book.pdf#page=406",
+      "https://www.cslb.ca.gov/Consumers/Hire_A_Contractor/Home_Improvement_Contracts/Warnings_And_Exceptions.aspx"
+    ],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "per_event",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["home-improvement-contract", "residential-disaster-restoration"]
+      }
+    ]
+  },
+  {
+    "id": "ca.private-work-preliminary-notice",
+    "naics": ["236", "237", "238", "4233", "444"],
+    "appliesTo": ["all"],
+    "title": "Serve the California preliminary notice for private work when required",
+    "description": "For a private-project subcontractor or supplier who needs to preserve lien rights, serve the preliminary notice within 20 days after first furnishing labor or materials. Serve the owner, direct contractor and construction lender where applicable. Late service generally limits coverage to work or materials furnished within 20 days before service and thereafter. This notice is not a recorded lien.",
+    "category": "filing",
+    "authority": "California Contractors State License Board",
+    "url": [
+      "https://cslb.ca.gov/Resources/GuidesAndPublications/2026/2026_CSLB_Law_Book.pdf#page=75",
+      "https://www.cslb.ca.gov/consumers/legal_issues_for_consumers/mechanics_lien/If_A_Mechanics_Lien_Is_Filed_Against_You.aspx"
+    ],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "per_event",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["private-project-subcontractor", "private-project-material-supplier"]
+      }
+    ]
+  },
+  {
+    "id": "ca.private-work-mechanics-lien-recording",
+    "naics": ["236", "237", "238", "4233", "444"],
+    "appliesTo": ["all"],
+    "title": "Check the California private-work lien recording window",
+    "description": "If pursuing a mechanics lien for unpaid qualifying private work, verify and serve the required documents and record the claim with the county recorder. The outside window is generally 90 days after completion. A qualifying notice of completion or cessation may end it sooner: 60 days after the notice is recorded for a direct contractor, or 30 days after recording for other claimants. Confirm the applicable trigger and any notice exception before acting; a preliminary notice does not record a lien.",
+    "category": "filing",
+    "authority": "California Contractors State License Board",
+    "url": ["https://cslb.ca.gov/Resources/GuidesAndPublications/2026/2026_CSLB_Law_Book.pdf#page=79"],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "per_event",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["unpaid-private-construction-lien"]
       }
     ]
   }
