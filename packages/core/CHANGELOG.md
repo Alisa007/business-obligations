@@ -12,6 +12,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 ### Changed
 
 - **engine:** one shared definition each for "has employees", "has staff in a state", "operates physically in a state" and "sells goods" (`entity.ts`), replacing about 20 copies of the same checks
+- **engine:** the official source URLs the rules cite moved from `src/rules/*.ts` into `data/sources.json`; rules name them by key. Items and their `url` lists are unchanged. A test now fails on any `http(s)` literal in `src/rules`
 
 ## [0.21.0] - 2026-12-12
 
