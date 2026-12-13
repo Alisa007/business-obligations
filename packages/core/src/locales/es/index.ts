@@ -1,3 +1,4 @@
+import previewStartup from "./strings/california-preview-startup.json";
 import entityNames from "./strings/entity-names.json";
 import caPremises165 from "./strings/california-premises-approval-audit-165.json";
 import caApprovals166 from "./strings/california-city-approval-audit-166.json";
@@ -196,6 +197,7 @@ export const es: Catalog = {
   ...labels,
   locale: "es",
   strings: {
+    ...previewStartup,
     [ENGLISH_DISCLAIMER]: labels.disclaimer!,
     ...californiaLocalLicense,
     ...caCityLicense31,

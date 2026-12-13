@@ -34,7 +34,7 @@ describe("California local filing corrections", () => {
     [
       "Los Angeles",
       "Los Angeles",
-      "Obtain and renew Los Angeles Business Tax Registration",
+      "File the Los Angeles annual business tax renewal",
       "2027-01-01",
       "February",
     ],
@@ -49,7 +49,7 @@ describe("California local filing corrections", () => {
   it("keeps the Los Angeles annual filing for small businesses that may qualify for an exemption", () => {
     const la = byTitle(
       profile("Los Angeles", "Los Angeles", { annualRevenue: 100_000 }),
-      "Los Angeles Business Tax",
+      "File the Los Angeles annual business tax renewal",
     );
     expect(la?.description).toContain("worldwide gross receipts were $100,000 or less");
     expect(la?.description).toContain("files the renewal on time");
