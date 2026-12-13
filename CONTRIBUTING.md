@@ -17,15 +17,16 @@ npm run test:update  # accept intentional snapshot changes, then review the diff
 ## Correcting or adding state data
 
 1. Edit `data/states/<XX>.json`. Validate with `npm test` (the schema in `schema/state.schema.json` is enforced).
-2. Use an **official** source (the state agency's own page or statute). Add its URL to `verification.sources`, set
-   `verification.checkedOn` to today's date, and remove the field from `verification.unconfirmed` if you confirmed it.
+2. Use an **official** source (the state agency's own page or statute). Add the page to the state's registry, `data/state-sources/<XX>.json` (an id to a URL; a short page keeps a readable id, a long
+   one gets the host's first word and a hash), and use its id wherever a page is named (`sources`, `links`, `verified.sources`).
+   Set `verified.on` to today's date, and remove the field from `verified.unconfirmed` if you confirmed it.
 3. Every item states its fee and its penalty. Use `{ "basis": "unknown" }` for either one only while it is unresearched; `none` means the government states no fee or penalty. A penalty with an amount is `{ "basis": "flat", "amount": 50 }`.
-   Write the fee once, in `feeDetail`: the numbers (`amount`, `online`/`paper`, `perUnit`, `min`/`max`, `rate`) and, for
+   Write the fee once, in `fee`: the numbers (`amount`, `online`/`paper`, `perUnit`, `min`/`max`, `rate`) and, for
    what numbers cannot say, a short `note` such as `annual tax` or `$0 for nonprofit corporations`. There is no separate fee
    text: it is generated ("$30 online ($45 paper)"), and a test fails if a `note` repeats one of the fee's own numbers.
    `flat` and `none` need an `amount`, `per_partner`/`per_member` a `perUnit`, `percent` a `rate`.
-4. Write the schedule as one iCalendar recurrence rule in `rrule` (see "Schedules" below); do not also write
-   `frequency`, `due` or a `deadline` that merely repeats it.
+4. Write the schedule as one `schedule` object whose `rrule` is an iCalendar recurrence rule (see "Schedules" below); do not also
+   write `frequency` or `text` (the deadline words) when they merely repeat it.
 5. Run `npm run test:update` and check the snapshot diff in `test/__snapshots__` shows only what you intended.
 6. Add a line to the **Unreleased** section of `CHANGELOG.md`.
 
@@ -38,7 +39,7 @@ test checks that.
 
 In a state file the keys follow the order of `schema/state.schema.json` (a test fails otherwise), `workersComp.threshold`
 is written only when it says more than the employee count (it is generated from `trigger` otherwise), and
-`verification.scope` only when it differs from `data/verification.json`. List a field in `verification.unconfirmed`
+`verified.scope` only when it differs from `data/verification.json`. List a field in `verified.unconfirmed`
 by its dotted path; a test checks the path exists, and `dbaFiling` there marks the DBA level as unconfirmed.
 
 ## Local data: places, items, sources and shared text
@@ -113,8 +114,8 @@ When a fee, deadline, threshold or requirement changes (or is announced), add an
 
 - `effective` is the date it takes effect; `status` is `enacted` or `proposed` (proposed changes are never applied).
 - `scope.state` and `scope.rules` (rule-id prefixes such as `state.annual-report`) decide which items get the notice.
-- For an **enacted change in the future**, add `patches` (dotted paths into `data/states/<XX>.json`, e.g.
-  `llcReport.feeDetail.amount`; the fee text follows the number) so the engine applies it automatically from `effective`. Leave the base data at today's value.
+- For an **enacted change in the future**, add `patches` (dotted paths into the loaded state, e.g.
+  `llcReport.feeDetail.amount`, not the stored `fee`; the fee text follows the number) so the engine applies it automatically from `effective`. Leave the base data at today's value.
 - For a change that already took effect, update the base data and record the entry **without** `patches` (history).
 - Include a `source` URL. `npm test` validates the registry against `schema/changes.schema.json`.
 

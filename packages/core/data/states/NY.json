@@ -2,52 +2,58 @@
   "name": "New York",
   "filing": {
     "name": "New York Department of State, Division of Corporations",
-    "url": ["https://dos.ny.gov/division-corporations-state-records-and-uniform-commercial-code"]
+    "sources": ["dos-e436b"]
   },
   "revenue": {
     "name": "New York Department of Taxation and Finance",
-    "url": ["https://www.tax.ny.gov/bus/ct/ctidx.htm"]
+    "sources": ["tax-ny-gov-bus-ct-ctidx-htm"]
   },
   "labor": {
     "name": "New York State Department of Labor",
-    "url": ["https://dol.ny.gov/posting-requirements"]
+    "sources": ["dol-88c2e"]
   },
   "llcReport": {
     "title": "File Biennial Statement",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1",
-    "deadline": "During the anniversary month every 2 years",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 9
     },
     "penalty": {
       "basis": "none"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1",
+      "text": "During the anniversary month every 2 years"
     }
   },
   "corpReport": {
     "title": "File Biennial Statement",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1",
-    "deadline": "During the anniversary month every 2 years",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 9
     },
     "penalty": {
       "basis": "none"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1",
+      "text": "During the anniversary month every 2 years"
     }
   },
   "lpReport": null,
   "llpReport": {
     "title": "File LLP statement",
-    "rrule": "FREQ=YEARLY;INTERVAL=5",
-    "anchor": "formation",
-    "deadline": "Within the 60 days before the fifth anniversary of registration, then every five years",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 20
     },
     "penalty": {
       "basis": "none"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=5",
+      "anchor": "formation",
+      "text": "Within the 60 days before the fifth anniversary of registration, then every five years"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -121,10 +127,10 @@
   },
   "businessLicense": null,
   "local": {
-    "url": ["https://www.ny.gov/services/start-business-new-york-state"],
     "title": "City licenses",
     "authority": "City licensing agency",
-    "description": "New York has no general business license; NYC and other cities license specific industries."
+    "description": "New York has no general business license; NYC and other cities license specific industries.",
+    "sources": ["ny-57ae5"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": false,
@@ -141,20 +147,18 @@
     "regulator": "New York Office of Cannabis Management"
   },
   "links": {
-    "formation": ["https://dos.ny.gov/form-corporation-or-business"],
-    "annualReport": ["https://dos.ny.gov/form-corporation-or-business"],
-    "uiRegistration": ["https://dol.ny.gov/posting-requirements/register-unemployment-insurance-0"],
-    "withholding": ["https://www.tax.ny.gov/bus/doingbus/hire.htm"],
-    "salesTax": ["https://www.tax.ny.gov/bus/st/stidx.htm"],
-    "entityTax": ["https://www.tax.ny.gov/bus/ct/ctidx.htm"],
-    "laborPosters": ["https://dol.ny.gov/posting-requirements"],
-    "dba": ["https://dos.ny.gov/certificate-assumed-name"]
+    "formation": ["dos-f6850"],
+    "annualReport": ["dos-f6850"],
+    "uiRegistration": ["dol-d3c1e"],
+    "withholding": ["tax-945b5"],
+    "salesTax": ["tax-ny-gov-bus-st-stidx-htm"],
+    "entityTax": ["tax-ny-gov-bus-ct-ctidx-htm"],
+    "laborPosters": ["dol-88c2e"],
+    "dba": ["dos-25e2d"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": [
-      "https://dos.ny.gov/biennial-statements-business-corporations-and-limited-liability-companies"
-    ],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["dos-183dc"],
     "unconfirmed": []
   }
 }

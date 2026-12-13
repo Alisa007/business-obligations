@@ -11,11 +11,11 @@ const now = Date.now();
 const rows = readdirSync(dir)
   .filter((f) => f.endsWith(".json"))
   .map((f) => {
-    const v = JSON.parse(readFileSync(dir + f, "utf8")).verification ?? {};
-    const age = v.checkedOn ? Math.floor((now - Date.parse(v.checkedOn)) / 86_400_000) : Infinity;
+    const v = JSON.parse(readFileSync(dir + f, "utf8")).verified ?? {};
+    const age = v.on ? Math.floor((now - Date.parse(v.on)) / 86_400_000) : Infinity;
     return {
       state: f.replace(".json", ""),
-      checkedOn: v.checkedOn ?? "never",
+      checkedOn: v.on ?? "never",
       age,
       unconfirmed: v.unconfirmed?.length ?? 0,
     };

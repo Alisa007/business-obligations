@@ -2,19 +2,18 @@
   "name": "West Virginia",
   "filing": {
     "name": "West Virginia Secretary of State",
-    "url": ["https://sos.wv.gov/business"]
+    "sources": ["sos-wv-gov-business"]
   },
   "revenue": {
     "name": "West Virginia State Tax Department",
-    "url": ["https://tax.wv.gov/Business/CorporateIncomeTax/Pages/CorporateIncomeTaxPriorYears.aspx"]
+    "sources": ["tax-11c9a"]
   },
   "labor": {
     "name": "WorkForce West Virginia",
-    "url": ["https://labor.wv.gov/required-posters"]
+    "sources": ["labor-9a3a0"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 25
     },
@@ -22,11 +21,13 @@
       "basis": "flat",
       "amount": 50,
       "note": "Statutory late fee that the office cannot waive"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 25
     },
@@ -34,16 +35,14 @@
       "basis": "flat",
       "amount": 50,
       "note": "Statutory late fee that the office cannot waive"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30"
     }
   },
   "llpReport": {
     "title": "Pay LLP annual registration fee",
-    "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
-    "opens": {
-      "month": 1,
-      "day": 1
-    },
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 500
     },
@@ -51,6 +50,13 @@
       "basis": "flat",
       "amount": 50,
       "note": "Statutory late fee that the office cannot waive"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
+      "opens": {
+        "month": 1,
+        "day": 1
+      }
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -119,11 +125,8 @@
   "businessLicense": {
     "title": "West Virginia business registration certificate",
     "authority": "West Virginia State Tax Department",
-    "url": [
-      "https://tax.wv.gov/Business/CorporateIncomeTax/Pages/CorporateIncomeTaxPriorYears.aspx/Business/BusinessRegistration/Pages/BusinessRegistrationQuestionsAndAnswers.aspx"
-    ],
-    "frequency": "once",
-    "feeDetail": {
+    "sources": ["tax-b903e"],
+    "fee": {
       "basis": "flat",
       "amount": 30
     },
@@ -131,13 +134,16 @@
       "basis": "flat",
       "amount": 50,
       "note": "$50 per month or fraction of a month for operating after the certificate expires; operating without a certificate may also incur a $100-per-day fine."
+    },
+    "schedule": {
+      "frequency": "once"
     }
   },
   "local": {
-    "url": ["https://business4.wv.gov/Pages/default.aspx"],
     "title": "Municipal business and occupation (B&O) tax",
     "authority": "City",
-    "description": "West Virginia municipalities levy B&O taxes and issue local business licenses."
+    "description": "West Virginia municipalities levy B&O taxes and issue local business licenses.",
+    "sources": ["business4-3dd1c"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -153,24 +159,18 @@
     "regulator": "West Virginia Department of Health, Office of Medical Cannabis"
   },
   "links": {
-    "formation": ["https://sos.wv.gov/register-new-wv-business"],
-    "annualReport": ["https://sos.wv.gov/business/updates-and-changes/annual-reports"],
-    "uiRegistration": [
-      "https://labor.wv.gov/required-posters/businesses/unemployment-tax-information/navigate-the-unemployment-process/"
-    ],
-    "withholding": [
-      "https://tax.wv.gov/Business/CorporateIncomeTax/Pages/CorporateIncomeTaxPriorYears.aspx/Business/BusinessRegistration/Pages/BusinessRegistrationQuestionsAndAnswers.aspx"
-    ],
-    "salesTax": [
-      "https://tax.wv.gov/Business/CorporateIncomeTax/Pages/CorporateIncomeTaxPriorYears.aspx/Business/SalesAndUseTax/Pages/SalesAndUseTax.aspx"
-    ],
-    "entityTax": ["https://tax.wv.gov/Business/CorporateIncomeTax/Pages/CorporateIncomeTaxPriorYears.aspx"],
-    "laborPosters": ["https://labor.wv.gov/required-posters"],
-    "dba": ["https://sos.wv.gov/business/registration-and-waivers/register-trade-name-dba"]
+    "formation": ["sos-4f710"],
+    "annualReport": ["sos-404e0"],
+    "uiRegistration": ["labor-22fcc"],
+    "withholding": ["tax-b903e"],
+    "salesTax": ["tax-538c9"],
+    "entityTax": ["tax-11c9a"],
+    "laborPosters": ["labor-9a3a0"],
+    "dba": ["sos-f1535"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://sos.wv.gov/business/updates-and-changes/annual-reports"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-404e0"],
     "unconfirmed": []
   }
 }

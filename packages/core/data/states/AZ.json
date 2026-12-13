@@ -2,22 +2,19 @@
   "name": "Arizona",
   "filing": {
     "name": "Arizona Corporation Commission",
-    "url": ["https://azcc.gov/corporations"]
+    "sources": ["azcc-gov-corporations"]
   },
   "revenue": {
     "name": "Arizona Department of Revenue",
-    "url": ["https://azdor.gov/transaction-privilege-tax/tpt-license/applying-tpt-license"]
+    "sources": ["azdor-ee57a"]
   },
   "labor": {
     "name": "Arizona Department of Economic Security",
-    "url": ["https://www.azica.gov/posters-employers-must-display"]
+    "sources": ["azica-fca50"]
   },
   "llcReport": null,
   "corpReport": {
-    "rrule": "FREQ=YEARLY",
-    "anchor": "formation",
-    "deadline": "On or before the anniversary of incorporation",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 45
     },
@@ -25,11 +22,15 @@
       "basis": "per_item",
       "note": "$9 per month for a for-profit corporation after the annual report deadline; nonprofits are not assessed this penalty.",
       "perUnit": 9
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "formation",
+      "text": "On or before the anniversary of incorporation"
     }
   },
   "llpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 3,
       "note": "$28 if filed after April 30"
@@ -38,6 +39,9 @@
       "basis": "flat",
       "amount": 25,
       "note": "The late filing total is $28 versus the $3 timely fee."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -55,7 +59,7 @@
     },
     "agency": {
       "name": "Arizona Department of Revenue",
-      "url": ["https://azdor.gov/transaction-privilege-tax/tpt-license/applying-tpt-license"]
+      "sources": ["azdor-ee57a"]
     },
     "alternative": null,
     "penalty": {
@@ -109,10 +113,10 @@
   },
   "businessLicense": null,
   "local": {
-    "url": ["https://azdor.gov/transaction-privilege-tax/tpt-license/applying-tpt-license/business"],
     "title": "City TPT license / business license",
     "authority": "City or county",
-    "description": "Many Arizona cities require their own TPT licence (or program license) and local business licenses; some cities self-administer TPT."
+    "description": "Many Arizona cities require their own TPT licence (or program license) and local business licenses; some cities self-administer TPT.",
+    "sources": ["azdor-d3268"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -128,22 +132,18 @@
     "regulator": "Arizona Department of Health Services"
   },
   "links": {
-    "formation": ["https://azcc.gov/corporations"],
-    "annualReport": [
-      "https://www.azcc.gov/docs/default-source/corps-files/how-to-file-a-corporation-annual-report.pdf"
-    ],
-    "uiRegistration": [
-      "https://www.azica.gov/posters-employers-must-display/content/applying-unemployment-insurance-tax-account-number"
-    ],
-    "withholding": ["https://azdor.gov/business/withholding-tax"],
-    "salesTax": ["https://azdor.gov/transaction-privilege-tax/tpt-license/applying-tpt-license"],
-    "entityTax": ["https://azdor.gov/business/corporate-income-tax"],
-    "laborPosters": ["https://www.azica.gov/posters-employers-must-display"],
-    "dba": ["https://azsos.gov/business/tntm"]
+    "formation": ["azcc-gov-corporations"],
+    "annualReport": ["azcc-58ba1"],
+    "uiRegistration": ["azica-405fb"],
+    "withholding": ["azdor-42fee"],
+    "salesTax": ["azdor-ee57a"],
+    "entityTax": ["azdor-d98d3"],
+    "laborPosters": ["azica-fca50"],
+    "dba": ["azsos-gov-business-tntm"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://azcc.gov/corporations/fee-and-payment-info"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["azcc-ee5f4"],
     "unconfirmed": []
   }
 }

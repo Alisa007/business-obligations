@@ -2,20 +2,18 @@
   "name": "Alaska",
   "filing": {
     "name": "Alaska Division of Corporations, Business and Professional Licensing",
-    "url": ["https://www.commerce.alaska.gov/web/cbpl/corporations"]
+    "sources": ["commerce-db91f"]
   },
   "revenue": {
     "name": "Alaska Department of Revenue",
-    "url": ["https://www.tax.alaska.gov/programs/programs/other/corporate/MEF.aspx"]
+    "sources": ["tax-73f35"]
   },
   "labor": {
     "name": "Alaska Department of Labor and Workforce Development",
-    "url": ["https://labor.alaska.gov/lss/posters.htm"]
+    "sources": ["labor-3d70d"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=1;BYMONTHDAY=2",
-    "anchor": "year_after_formation",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 100
     },
@@ -23,12 +21,14 @@
       "basis": "flat",
       "amount": 25,
       "note": "$25 for each year or part of a year delinquent; Alaska statutes also authorize an additional charge of 10% of the filing fee."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=1;BYMONTHDAY=2",
+      "anchor": "year_after_formation"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=1;BYMONTHDAY=2",
-    "anchor": "year_after_formation",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 100
     },
@@ -36,6 +36,10 @@
       "basis": "flat",
       "amount": 5,
       "note": "Penalty for failure to file a required biennial report."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=1;BYMONTHDAY=2",
+      "anchor": "year_after_formation"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -101,9 +105,8 @@
   "businessLicense": {
     "title": "Alaska state business license",
     "authority": "Alaska Division of Corporations, Business and Professional Licensing",
-    "url": ["https://www.commerce.alaska.gov/web/cbpl/BusinessLicensing"],
-    "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-    "feeDetail": {
+    "sources": ["commerce-e9394"],
+    "fee": {
       "basis": "flat",
       "amount": 50,
       "note": "per year; $100 for the 2-year license"
@@ -111,13 +114,16 @@
     "penalty": {
       "basis": "none",
       "note": "No separate state business-license late penalty is listed; a lapsed license may be renewed during the two-year lapse window, and after two years a new license is required."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
     }
   },
   "local": {
-    "url": ["https://www.commerce.alaska.gov/web/cbpl/BusinessLicensing.aspx"],
     "title": "Borough/city business license",
     "authority": "City or borough clerk",
-    "description": "Local licenses and sales tax registration where the municipality has them."
+    "description": "Local licenses and sales tax registration where the municipality has them.",
+    "sources": ["commerce-a2087"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -133,21 +139,18 @@
     "regulator": "Alaska Alcohol and Marijuana Control Office (Marijuana Control Board)"
   },
   "links": {
-    "formation": ["https://www.commerce.alaska.gov/web/cbpl/Corporations/CreateFileNewEntity"],
-    "annualReport": ["https://www.commerce.alaska.gov/web/cbpl/Corporations/BiennialReportsFAQs"],
-    "uiRegistration": ["https://labor.alaska.gov/estax/"],
-    "withholding": ["https://www.tax.alaska.gov/programs/programs/other/corporate/MEF.aspx"],
-    "salesTax": ["https://arsstc.org/business-sellers/"],
-    "entityTax": ["https://www.tax.alaska.gov/programs/programs/other/corporate/MEF.aspx"],
-    "laborPosters": ["https://labor.alaska.gov/lss/posters.htm"],
-    "dba": ["https://www.commerce.alaska.gov/web/cbpl/Corporations/ReservingRegisteringBusinessName.aspx"]
+    "formation": ["commerce-aa9a4"],
+    "annualReport": ["commerce-89a53"],
+    "uiRegistration": ["labor-alaska-gov-estax"],
+    "withholding": ["tax-73f35"],
+    "salesTax": ["arsstc-org-business-sellers"],
+    "entityTax": ["tax-73f35"],
+    "laborPosters": ["labor-3d70d"],
+    "dba": ["commerce-9f860"]
   },
-  "verification": {
-    "checkedOn": "2026-10-19",
-    "sources": [
-      "https://www.commerce.alaska.gov/web/cbpl/Corporations/BiennialReports",
-      "https://www.commerce.alaska.gov/web/Portals/5/pub/bus4617.pdf"
-    ],
+  "verified": {
+    "on": "2026-10-19",
+    "sources": ["commerce-b557b", "commerce-b5a11"],
     "unconfirmed": []
   }
 }

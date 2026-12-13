@@ -2,22 +2,20 @@
   "name": "Missouri",
   "filing": {
     "name": "Missouri Secretary of State",
-    "url": ["https://www.sos.mo.gov/business"]
+    "sources": ["sos-mo-gov-business"]
   },
   "revenue": {
     "name": "Missouri Department of Revenue",
-    "url": ["https://dor.mo.gov/taxation/business/tax-types/corporation-income/"]
+    "sources": ["dor-9f7e9"]
   },
   "labor": {
     "name": "Missouri Division of Employment Security",
-    "url": ["https://labor.mo.gov/DES"]
+    "sources": ["labor-mo-gov-des"]
   },
   "llcReport": null,
   "corpReport": {
     "title": "File Annual Registration Report",
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "deadline": "End of the month of incorporation or qualification",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 20,
       "online": 20,
@@ -27,15 +25,16 @@
       "basis": "per_item",
       "note": "$15 for each 30-day period late.",
       "perUnit": 15
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
+      "text": "End of the month of incorporation or qualification"
     }
   },
   "lpReport": null,
   "llpReport": {
     "title": "Renew LLP registration",
-    "rrule": "FREQ=YEARLY",
-    "anchor": "formation",
-    "deadline": "Anniversary of registration",
-    "feeDetail": {
+    "fee": {
       "basis": "per_partner",
       "amount": 105,
       "perUnit": 50,
@@ -44,6 +43,11 @@
     "penalty": {
       "basis": "none",
       "note": "Missouri publishes annual-report penalties for corporations; no separate LLP late penalty is listed."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "formation",
+      "text": "Anniversary of registration"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -110,10 +114,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://dor.mo.gov/taxation/business/"],
     "title": "City business license",
     "authority": "City collector / county",
-    "description": "Kansas City, St. Louis and many cities require business licenses and occupational taxes."
+    "description": "Kansas City, St. Louis and many cities require business licenses and occupational taxes.",
+    "sources": ["dor-mo-gov-taxation-business"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -129,18 +133,18 @@
     "regulator": "Missouri Department of Health and Senior Services, Division of Cannabis Regulation"
   },
   "links": {
-    "formation": ["https://www.sos.mo.gov/business/start"],
-    "annualReport": ["https://www.sos.mo.gov/business/corporations/annualreports"],
-    "uiRegistration": ["https://labor.mo.gov/employers"],
-    "withholding": ["https://dor.mo.gov/taxation/business/tax-types/withholding/"],
-    "salesTax": ["https://dor.mo.gov/taxation/business/tax-types/sales-use/"],
-    "entityTax": ["https://dor.mo.gov/taxation/business/tax-types/corporation-income/"],
-    "laborPosters": ["https://labor.mo.gov/posters"],
-    "dba": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"]
+    "formation": ["sos-mo-gov-business-start"],
+    "annualReport": ["sos-c40e4"],
+    "uiRegistration": ["labor-mo-gov-employers"],
+    "withholding": ["dor-d39da"],
+    "salesTax": ["dor-46ac8"],
+    "entityTax": ["dor-9f7e9"],
+    "laborPosters": ["labor-mo-gov-posters"],
+    "dba": ["sos-52b7c"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://www.sos.mo.gov/business/faqs"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-mo-gov-business-faqs"],
     "unconfirmed": []
   }
 }

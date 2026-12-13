@@ -2,20 +2,19 @@
   "name": "Maryland",
   "filing": {
     "name": "Maryland Department of Assessments and Taxation",
-    "url": ["https://dat.maryland.gov/businesses"]
+    "sources": ["dat-maryland-gov-businesses"]
   },
   "revenue": {
     "name": "Comptroller of Maryland",
-    "url": ["https://www.marylandcomptroller.gov/businesses/tax-services.html"]
+    "sources": ["marylandcomptr-3fc7a"]
   },
   "labor": {
     "name": "Maryland Department of Labor, Division of Unemployment Insurance",
-    "url": ["https://labor.maryland.gov/employment"]
+    "sources": ["labor-8cb33"]
   },
   "llcReport": {
     "title": "File Annual Report and Personal Property Return",
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 300
     },
@@ -24,12 +23,14 @@
       "note": "Initial penalty is 0.1% of county assessment or the statutory base amount, whichever is greater; 2% of the initial penalty accrues per 30 days late.",
       "min": 30,
       "max": 500
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15"
     }
   },
   "corpReport": {
     "title": "File Annual Report and Personal Property Return",
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 300,
       "note": "$0 for non-stock corporations"
@@ -39,6 +40,9 @@
       "note": "Initial penalty is 0.1% of county assessment or the statutory base amount, whichever is greater; 2% of the initial penalty accrues per 30 days late.",
       "min": 30,
       "max": 500
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -106,10 +110,10 @@
   },
   "businessLicense": null,
   "local": {
-    "url": ["https://businessexpress.maryland.gov/start/licenses-and-permits"],
     "title": "County trader's license",
     "authority": "Clerk of the Circuit Court",
-    "description": "Retailers and others selling goods need a trader's license from the county circuit court clerk; Baltimore and counties also require occupancy permits."
+    "description": "Retailers and others selling goods need a trader's license from the county circuit court clerk; Baltimore and counties also require occupancy permits.",
+    "sources": ["businessexpres-e4469"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -125,22 +129,18 @@
     "regulator": "Maryland Cannabis Administration"
   },
   "links": {
-    "formation": ["https://dat.maryland.gov/businesses/Pages/default.aspx"],
-    "annualReport": ["https://dat.maryland.gov/Pages/sdatforms.aspx"],
-    "uiRegistration": ["https://labor.maryland.gov/unemployment-insurance/employer-agent/tax-rate.shtml"],
-    "withholding": [
-      "https://services.marylandcomptroller.gov/taxes?id=kb_article_view&sysparm_article=KB0010017"
-    ],
-    "salesTax": [
-      "https://services.marylandcomptroller.gov/taxes/en/sales-and-use-tax?id=kb_article_view&sysparm_article=KB0010107"
-    ],
-    "entityTax": ["https://www.marylandcomptroller.gov/businesses/tax-services.html"],
-    "laborPosters": ["https://labor.maryland.gov/oeope/posters.shtml"],
-    "dba": ["https://dat.maryland.gov/sdat%20forms/nameappl.pdf"]
+    "formation": ["dat-768e3"],
+    "annualReport": ["dat-3b77e"],
+    "uiRegistration": ["labor-a0297"],
+    "withholding": ["services-d8df1"],
+    "salesTax": ["services-1b4a5"],
+    "entityTax": ["marylandcomptr-3fc7a"],
+    "laborPosters": ["labor-b3637"],
+    "dba": ["dat-77ebc"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://dat.maryland.gov/SDAT%20Forms/PPR_Forms/2026_Form3.pdf"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["dat-3544f"],
     "unconfirmed": []
   }
 }

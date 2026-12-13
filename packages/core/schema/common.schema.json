@@ -756,6 +756,97 @@
       "items": {
         "$ref": "#/$defs/sourceId"
       }
+    },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "When it is due. Either an iCalendar `rrule` (the source of truth for frequency and due date) or a `frequency` for what does not recur on a schedule (`periodic`: a report with no regular date, which then needs `text`).",
+      "properties": {
+        "rrule": {
+          "$ref": "common.schema.json#/$defs/rrule",
+          "description": "iCalendar (RFC 5545) recurrence rule. The source of truth for frequency and due date; see src/rrule.ts for the supported subset."
+        },
+        "anchor": {
+          "$ref": "common.schema.json#/$defs/scheduleAnchor"
+        },
+        "opens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["month", "day"],
+          "properties": {
+            "month": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "day": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 31
+            }
+          },
+          "description": "The day a filing window opens; the rule's date is the day it closes. Gives text such as \"January 1 – May 1\"."
+        },
+        "frequency": {
+          "enum": ["once", "per_event", "ongoing", "periodic"],
+          "description": "Only for what does not recur on a schedule; anything that recurs is written as an rrule."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 3,
+          "pattern": "^\\S(.*[^\\s.])?$",
+          "description": "Full deadline text, only for what the rule cannot say. Generated from the rrule when omitted."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Qualifier shown in parentheses after the generated deadline (\"calendar-year filers\"). Must not repeat the rule's own date."
+        }
+      },
+      "oneOf": [
+        {
+          "required": ["rrule"]
+        },
+        {
+          "required": ["frequency"]
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": ["rrule"]
+          },
+          "then": {},
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": ["anchor"]
+                },
+                {
+                  "required": ["opens"]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["frequency"],
+            "properties": {
+              "frequency": {
+                "const": "periodic"
+              }
+            }
+          },
+          "then": {
+            "required": ["text"]
+          }
+        },
+        {
+          "$ref": "common.schema.json#/$defs/exactSchedule"
+        }
+      ]
     }
   }
 }

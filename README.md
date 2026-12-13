@@ -257,7 +257,7 @@ For California activity-specific checks, use `homeBased: true` with `activities:
 Intentionally not modelled: FinCEN beneficial ownership reporting (domestic companies are exempt under FinCEN's final
 rule effective August 14, 2026; only foreign entities registered in a US state report), local
 sales-tax _rates_, professions beyond the five bundled directories (use `profession: "other"`), and non-US countries.
-Each state file records what was checked and what was not in its `verification` block.
+Each state file records what was checked and what was not in its `verified` block.
 
 ## Rule versions and upcoming changes
 

@@ -2,20 +2,19 @@
   "name": "Pennsylvania",
   "filing": {
     "name": "Pennsylvania Department of State, Bureau of Corporations",
-    "url": ["https://www.dos.pa.gov/BusinessCharities"]
+    "sources": ["dos-pa-gov-businesscharities"]
   },
   "revenue": {
     "name": "Pennsylvania Department of Revenue",
-    "url": ["https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/corporation-taxes"]
+    "sources": ["pa-dd68f"]
   },
   "labor": {
     "name": "Pennsylvania Department of Labor & Industry (UC)",
-    "url": ["https://www.pa.gov/agencies/dli/resources/for-employers-and-educators/mandatory-postings"]
+    "sources": ["pa-42376"]
   },
   "llcReport": {
     "title": "File Annual Report",
-    "rrule": "FREQ=YEARLY;BYMONTH=9;BYMONTHDAY=30",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 7,
       "note": "$0 for not-for-profit LLCs"
@@ -23,12 +22,14 @@
     "penalty": {
       "basis": "none",
       "note": "Pennsylvania states there is no late fee for annual reports; failure to file can cause administrative dissolution or cancellation."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=9;BYMONTHDAY=30"
     }
   },
   "corpReport": {
     "title": "File Annual Report",
-    "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 7,
       "note": "$0 for nonprofit corporations"
@@ -36,11 +37,13 @@
     "penalty": {
       "basis": "none",
       "note": "Pennsylvania states there is no late fee for annual reports; failure to file can cause administrative dissolution or cancellation."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30"
     }
   },
   "lpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 7,
       "note": "$0 for not-for-profit LPs"
@@ -48,13 +51,14 @@
     "penalty": {
       "basis": "none",
       "note": "Pennsylvania states there is no late fee for annual reports; failure to file can cause administrative dissolution or cancellation."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
     }
   },
   "llpReport": {
     "title": "File Certificate of Annual Registration and annual report",
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-    "deadline": "April 15 (certificate of annual registration); December 31 (annual report)",
-    "feeDetail": {
+    "fee": {
       "basis": "per_partner",
       "perUnit": 470,
       "note": "general partners only (2026); plus $7 annual report"
@@ -63,6 +67,10 @@
       "basis": "flat",
       "amount": 500,
       "note": "$500 penalty for failing to file the Certificate of Annual Registration by May 15; annual-report late fees themselves are not charged."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+      "text": "April 15 (certificate of annual registration); December 31 (annual report)"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -127,10 +135,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://www.pa.gov/agencies/dos/programs/business"],
     "title": "Local earned income tax and business privilege registration",
     "authority": "Municipality / tax collector (Philadelphia: Commercial Activity License)",
-    "description": "Employers withhold local Earned Income Tax and Local Services Tax; Philadelphia requires a Commercial Activity License."
+    "description": "Employers withhold local Earned Income Tax and Local Services Tax; Philadelphia requires a Commercial Activity License.",
+    "sources": ["pa-7ceff"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -146,32 +154,18 @@
     "regulator": "Pennsylvania Department of Health, Bureau of Medical Marijuana"
   },
   "links": {
-    "formation": ["https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations"],
-    "annualReport": [
-      "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports"
-    ],
-    "uiRegistration": ["https://www.pa.gov/agencies/dli"],
-    "withholding": [
-      "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/employer-withholding"
-    ],
-    "salesTax": [
-      "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax"
-    ],
-    "entityTax": [
-      "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/corporation-taxes"
-    ],
-    "laborPosters": [
-      "https://www.pa.gov/agencies/dli/resources/for-employers-and-educators/mandatory-postings"
-    ],
-    "dba": [
-      "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-    ]
+    "formation": ["pa-43dfb"],
+    "annualReport": ["pa-0eb3c"],
+    "uiRegistration": ["pa-gov-agencies-dli"],
+    "withholding": ["pa-8251b"],
+    "salesTax": ["pa-8cded"],
+    "entityTax": ["pa-dd68f"],
+    "laborPosters": ["pa-42376"],
+    "dba": ["pa-75d35"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": [
-      "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/annual-reports"
-    ],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["pa-0eb3c"],
     "unconfirmed": []
   }
 }

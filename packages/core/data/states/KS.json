@@ -2,20 +2,18 @@
   "name": "Kansas",
   "filing": {
     "name": "Kansas Secretary of State",
-    "url": ["https://sos.ks.gov/business/business.html"]
+    "sources": ["sos-8688b"]
   },
   "revenue": {
     "name": "Kansas Department of Revenue",
-    "url": ["https://www.ksrevenue.gov/bustaxtypescorp.html"]
+    "sources": ["ksrevenue-8ba5f"]
   },
   "labor": {
     "name": "Kansas Department of Labor",
-    "url": ["https://www.dol.ks.gov/employers/workplace-laws/posters-in-the-workplace"]
+    "sources": ["dol-d4323"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=15",
-    "anchor": "formation_year",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 90,
       "online": 90,
@@ -25,12 +23,14 @@
       "basis": "flat",
       "amount": 10,
       "note": "Biennial report penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=15",
+      "anchor": "formation_year"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=15",
-    "anchor": "formation_year",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 90,
       "online": 90,
@@ -40,12 +40,14 @@
       "basis": "flat",
       "amount": 10,
       "note": "Biennial report penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=15",
+      "anchor": "formation_year"
     }
   },
   "lpReport": {
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=15",
-    "anchor": "year_after_formation",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 90,
       "online": 90,
@@ -55,12 +57,14 @@
       "basis": "flat",
       "amount": 10,
       "note": "Biennial report penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=15",
+      "anchor": "year_after_formation"
     }
   },
   "llpReport": {
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=15",
-    "anchor": "year_after_formation",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 90,
       "online": 90,
@@ -70,6 +74,10 @@
       "basis": "flat",
       "amount": 10,
       "note": "Biennial report penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=15",
+      "anchor": "year_after_formation"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -134,10 +142,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://ksbiz.kansas.gov/register-your-business/"],
     "title": "City occupation/business license",
     "authority": "City clerk",
-    "description": "Many Kansas cities require a local occupation or business license."
+    "description": "Many Kansas cities require a local occupation or business license.",
+    "sources": ["ksbiz-87005"]
   },
   "dbaFiling": "none",
   "dbaEntitiesFileLocally": false,
@@ -153,20 +161,18 @@
     "regulator": null
   },
   "links": {
-    "formation": ["https://sos.ks.gov/business/business.html"],
-    "annualReport": ["https://sos.ks.gov/businesses/information-reports.html"],
-    "uiRegistration": [
-      "https://www.dol.ks.gov/employers/workplace-laws/posters-in-the-workplace/employers/employer-services/unemployment-tax"
-    ],
-    "withholding": ["https://www.ksrevenue.gov/bustaxtypescorp.html/bustaxtypeswh.html"],
-    "salesTax": ["https://www.ksrevenue.gov/bustaxtypescorp.html/bustaxtypessales.html"],
-    "entityTax": ["https://www.ksrevenue.gov/bustaxtypescorp.html"],
-    "laborPosters": ["https://www.dol.ks.gov/employers/workplace-laws/posters-in-the-workplace"],
-    "dba": ["https://www.sos.ks.gov/businesses/register-a-business.html"]
+    "formation": ["sos-8688b"],
+    "annualReport": ["sos-8fb60"],
+    "uiRegistration": ["dol-0d580"],
+    "withholding": ["ksrevenue-0678b"],
+    "salesTax": ["ksrevenue-56f36"],
+    "entityTax": ["ksrevenue-8ba5f"],
+    "laborPosters": ["dol-d4323"],
+    "dba": ["sos-c8e4b"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://www.sos.ks.gov/Pubs/Businesses/Biennial-Filing.pdf"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-2385b"],
     "unconfirmed": []
   }
 }

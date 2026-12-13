@@ -2,21 +2,19 @@
   "name": "California",
   "filing": {
     "name": "California Secretary of State",
-    "url": ["https://www.sos.ca.gov/business-programs/business-entities/forms"]
+    "sources": ["sos-4bae5"]
   },
   "revenue": {
     "name": "California Franchise Tax Board",
-    "url": ["https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html"]
+    "sources": ["ftb-bbbbe"]
   },
   "labor": {
     "name": "California Employment Development Department",
-    "url": ["https://www.dir.ca.gov/dlse/RequiredPosters.html"]
+    "sources": ["dir-2d352"]
   },
   "llcReport": {
     "title": "File Statement of Information",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1",
-    "deadline": "Within the anniversary month and the 5 months before it, every 2 years",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 20
     },
@@ -24,14 +22,15 @@
       "basis": "flat",
       "amount": 250,
       "note": "The Franchise Tax Board assesses this penalty when the Statement of Information is not filed with the Secretary of State."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1",
+      "text": "Within the anniversary month and the 5 months before it, every 2 years"
     }
   },
   "corpReport": {
     "title": "File Statement of Information",
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "anchor": "formation",
-    "deadline": "Within the anniversary month and the 5 months before it",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 25
     },
@@ -39,6 +38,11 @@
       "basis": "flat",
       "amount": 250,
       "note": "The Franchise Tax Board assesses this penalty when the Statement of Information is not filed with the Secretary of State."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
+      "anchor": "formation",
+      "text": "Within the anniversary month and the 5 months before it"
     }
   },
   "lpReport": null,
@@ -58,7 +62,7 @@
     },
     "agency": {
       "name": "California Department of Tax and Fee Administration",
-      "url": ["https://cdtfa.ca.gov/formspubs/pub107/applying-for-a-sellers-permit.htm"]
+      "sources": ["cdtfa-9af49"]
     },
     "alternative": null,
     "penalty": {
@@ -113,10 +117,10 @@
   },
   "businessLicense": null,
   "local": {
-    "url": ["https://cdn.business.ca.gov/resources/permit-and-regulatory-assistance/"],
     "title": "Local business license or tax",
     "authority": "City finance/business tax office",
-    "description": "Local business license and tax rules vary. Inside city limits, check with the city. Outside city limits, check whether the county requires a general license or only activity-specific permits."
+    "description": "Local business license and tax rules vary. Inside city limits, check with the city. Outside city limits, check whether the county requires a general license or only activity-specific permits.",
+    "sources": ["cdn-7ed56"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": true,
@@ -133,22 +137,18 @@
     "regulator": "California Department of Cannabis Control"
   },
   "links": {
-    "formation": ["https://www.sos.ca.gov/business-programs/business-entities/forms"],
-    "annualReport": ["https://www.sos.ca.gov/business-programs/business-entities/statements"],
-    "uiRegistration": ["https://edd.ca.gov/en/payroll_taxes/"],
-    "withholding": ["https://edd.ca.gov/en/payroll_taxes/"],
-    "salesTax": ["https://cdtfa.ca.gov/formspubs/pub107/applying-for-a-sellers-permit.htm"],
-    "entityTax": ["https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html"],
-    "laborPosters": ["https://www.dir.ca.gov/dlse/RequiredPosters.html"],
-    "dba": ["https://calosba.ca.gov/for-small-businesses-and-non-profits/set-up-your-business-in-california/"]
+    "formation": ["sos-4bae5"],
+    "annualReport": ["sos-e57a7"],
+    "uiRegistration": ["edd-ca-gov-en-payroll-taxes"],
+    "withholding": ["edd-ca-gov-en-payroll-taxes"],
+    "salesTax": ["cdtfa-9af49"],
+    "entityTax": ["ftb-bbbbe"],
+    "laborPosters": ["dir-2d352"],
+    "dba": ["calosba-1666f"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": [
-      "https://www.sos.ca.gov/business-programs/business-entities/faqs",
-      "https://bpd.cdn.sos.ca.gov/llc/forms/llc-12.pdf",
-      "https://calosba.ca.gov/for-small-businesses-and-non-profits/set-up-your-business-in-california/"
-    ],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-5a926", "bpd-8550a", "calosba-1666f"],
     "unconfirmed": []
   }
 }

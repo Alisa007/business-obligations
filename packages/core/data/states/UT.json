@@ -2,20 +2,19 @@
   "name": "Utah",
   "filing": {
     "name": "Utah Division of Corporations and Commercial Code",
-    "url": ["https://commerce.utah.gov/corporations/business-entities/"]
+    "sources": ["commerce-0bcde"]
   },
   "revenue": {
     "name": "Utah State Tax Commission",
-    "url": ["https://tax.utah.gov/business/corporate-income-tax/c-corp-tax/"]
+    "sources": ["tax-4a195"]
   },
   "labor": {
     "name": "Utah Department of Workforce Services",
-    "url": ["https://jobs.utah.gov/employer/business/empposter.pdf"]
+    "sources": ["jobs-69280"]
   },
   "llcReport": {
     "title": "File Annual Renewal",
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 18
     },
@@ -23,12 +22,14 @@
       "basis": "flat",
       "amount": 10,
       "note": "Late annual report/renewal fee."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1"
     }
   },
   "corpReport": {
     "title": "File Annual Renewal",
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 18
     },
@@ -36,6 +37,9 @@
       "basis": "flat",
       "amount": 10,
       "note": "Late annual report/renewal fee."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -98,10 +102,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://www.utah.gov/business/"],
     "title": "City or county business license",
     "authority": "City or county business licensing office",
-    "description": "Utah cities and counties require business licenses."
+    "description": "Utah cities and counties require business licenses.",
+    "sources": ["utah-gov-business"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -117,20 +121,18 @@
     "regulator": "Utah Department of Agriculture and Food, Center for Medical Cannabis"
   },
   "links": {
-    "formation": ["https://commerce.utah.gov/corporations/business-entities/"],
-    "annualReport": ["https://commerce.utah.gov/corporations/renewal-process/"],
-    "uiRegistration": ["https://jobs.utah.gov/employer/business/empposter.pdf/ui/employer.html"],
-    "withholding": [
-      "https://tax.utah.gov/business/corporate-income-tax/c-corp-tax//business/withholding-overview/withholding/"
-    ],
-    "salesTax": ["https://tax.utah.gov/business/corporate-income-tax/c-corp-tax//business/sales-tax/sales/"],
-    "entityTax": ["https://tax.utah.gov/business/corporate-income-tax/c-corp-tax/"],
-    "laborPosters": ["https://jobs.utah.gov/employer/business/empposter.pdf"],
-    "dba": ["https://commerce.utah.gov/corporations/business-entities/dba/"]
+    "formation": ["commerce-0bcde"],
+    "annualReport": ["commerce-21e5e"],
+    "uiRegistration": ["jobs-185d7"],
+    "withholding": ["tax-6d130"],
+    "salesTax": ["tax-c3771"],
+    "entityTax": ["tax-4a195"],
+    "laborPosters": ["jobs-69280"],
+    "dba": ["commerce-84c5a"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://commerce.utah.gov/wp-content/uploads/2023/04/currentfees.pdf"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["commerce-e3753"],
     "unconfirmed": []
   }
 }

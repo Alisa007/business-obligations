@@ -2,20 +2,18 @@
   "name": "Wisconsin",
   "filing": {
     "name": "Wisconsin Department of Financial Institutions",
-    "url": ["https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/FileOnline.aspx"]
+    "sources": ["dfi-255e0"]
   },
   "revenue": {
     "name": "Wisconsin Department of Revenue",
-    "url": ["https://www.revenue.wi.gov/Pages/FAQS/ise-crpginfo.aspx"]
+    "sources": ["revenue-4a6db"]
   },
   "labor": {
     "name": "Wisconsin Department of Workforce Development (UI)",
-    "url": ["https://dwd.wisconsin.gov/uitax"]
+    "sources": ["dwd-wisconsin-gov-uitax"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=-1",
-    "anchor": "formation_quarter",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 40,
       "online": 25
@@ -23,12 +21,14 @@
     "penalty": {
       "basis": "none",
       "note": "Wisconsin DFI states there are no late fees or penalties; failure to file can lead to administrative dissolution."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=-1",
+      "anchor": "formation_quarter"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=-1",
-    "anchor": "formation_quarter",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 40,
       "online": 25
@@ -36,6 +36,10 @@
     "penalty": {
       "basis": "none",
       "note": "Wisconsin DFI states there are no late fees or penalties; failure to file can lead to administrative dissolution."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=-1",
+      "anchor": "formation_quarter"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -101,10 +105,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://www.revenue.wi.gov/Pages/FAQS/ise-crpginfo.aspx/Pages/Businesses/home.aspx"],
     "title": "Local permits",
     "authority": "City, village or county",
-    "description": "Wisconsin has no general business license; local permits and zoning approvals apply."
+    "description": "Wisconsin has no general business license; local permits and zoning approvals apply.",
+    "sources": ["revenue-5b5d1"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": false,
@@ -121,24 +125,18 @@
     "regulator": null
   },
   "links": {
-    "formation": ["https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/FileOnline.aspx"],
-    "annualReport": [
-      "https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/FileOnline.aspx/Documents/BusinessServices/BusinessEntities/Forms/CORP5i.pdf"
-    ],
-    "uiRegistration": ["https://dwd.wisconsin.gov/uitax/"],
-    "withholding": ["https://www.revenue.wi.gov/Pages/FAQS/ise-crpginfo.aspx/Pages/Withholding/home.aspx"],
-    "salesTax": ["https://www.revenue.wi.gov/Pages/FAQS/ise-crpginfo.aspx/Pages/FAQS/pcs-seller.aspx"],
-    "entityTax": ["https://www.revenue.wi.gov/Pages/FAQS/ise-crpginfo.aspx"],
-    "laborPosters": ["https://dwd.wisconsin.gov/dwd/workplace-posters/"],
-    "dba": [
-      "https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/FileOnline.aspx/Pages/BusinessServices/Trademarks/GeneralInformation.aspx"
-    ]
+    "formation": ["dfi-255e0"],
+    "annualReport": ["dfi-0c5de"],
+    "uiRegistration": ["dwd-0cb05"],
+    "withholding": ["revenue-8e270"],
+    "salesTax": ["revenue-ed02d"],
+    "entityTax": ["revenue-4a6db"],
+    "laborPosters": ["dwd-68594"],
+    "dba": ["dfi-46002"]
   },
-  "verification": {
-    "checkedOn": "2026-10-19",
-    "sources": [
-      "https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/FileOnline.aspx/Pages/BusinessServices/BusinessEntities/Fees.aspx"
-    ],
+  "verified": {
+    "on": "2026-10-19",
+    "sources": ["dfi-ed174"],
     "unconfirmed": []
   }
 }
