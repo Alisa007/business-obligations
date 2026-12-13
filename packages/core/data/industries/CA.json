@@ -4,23 +4,32 @@
     "title": "Obtain a California CSLB contractor license",
     "category": "license",
     "authority": "California Contractors State License Board",
-    "description": "A contractor must hold a current CSLB license before bidding when the project requires a building permit, uses employee labor, or has combined labor and materials of $1,000 or more. A single-classification original application is $450 plus an initial license fee of $200 for a sole owner or $350 for a non-sole owner; active renewal is $450 for an individual owner or $700 for a business entity.",
+    "description": "A CSLB license is generally required if the project requires a building permit, uses employee labor, or totals at least $1,000. Check before bidding or working. The one-class application fee is $450; initial issuance and renewal fees are separate. The initial active license expires two years from the last day of its issue month; active renewal is every two years. A renewed inactive license lasts four years and does not authorize bidding or contracting. Verify the exact expiration on your license.",
     "naics": ["236", "237", "238"],
     "appliesTo": ["all"],
     "url": [
-      "https://www.cslb.ca.gov/Contractors/Applicants/Contractors_License/Exam_Application/Before_Applying_For_License.aspx"
+      "https://www.cslb.ca.gov/Contractors/Applicants/Contractors_License/Exam_Application/Before_Applying_For_License.aspx",
+      "https://www.cslb.ca.gov/Contractors/Applicants/Contractors_License/Exam_Application/Issuing_My_License.aspx",
+      "https://www.cslb.ca.gov/contractors/maintain_license/renew_license/general_renewal_information.aspx"
     ],
-    "checkedOn": "2026-10-18",
-    "rrule": "FREQ=YEARLY;INTERVAL=2",
+    "checkedOn": "2026-12-13",
+    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1",
     "anchor": "license_issued",
-    "renewal": "Renew before the license expiration date; delinquent renewal fees apply after expiration.",
+    "renewal": "Use the active license expiration shown by CSLB. Inactive licenses have a separate four-year renewal cycle.",
     "feeDetail": {
       "basis": "flat",
       "amount": 450
     },
     "penalty": {
       "basis": "unknown"
-    }
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "!=",
+        "value": "cslb-inactive-license"
+      }
+    ]
   },
   {
     "id": "ca.sellers-permit",
@@ -2529,14 +2538,18 @@
   },
   {
     "id": "ca.home-improvement-salesperson",
-    "title": "Register home improvement salespersons with CSLB",
+    "title": "Register as a California home improvement salesperson",
     "category": "registration",
     "authority": "California Contractors State License Board",
-    "description": "Anyone selling home improvement contracts as a salesperson must have a CSLB HIS registration before starting. Registrations expire two years after the month of issue.",
+    "description": "A person who solicits, sells, negotiates or executes home improvement contracts for a licensed contractor generally needs their own CSLB registration, subject to statutory exceptions. Initial registration expires two years after the last day of its issue month. Use the registration’s own expiration, not the employing contractor’s license date.",
     "naics": ["236118", "238"],
     "appliesTo": ["all"],
-    "url": ["https://www.cslb.ca.gov/contractors/applicants/Home_Improvement_Registration/"],
-    "checkedOn": "2026-12-04",
+    "url": [
+      "https://cslb.ca.gov/contractors/applicants/home_improvement_registration/before_applying_for_his.aspx",
+      "https://cslb.ca.gov/Contractors/Applicants/Home_Improvement_Registration/HIS_Expiration_And_Renewal.aspx",
+      "https://www.cslb.ca.gov/About_Us/Library/Fees.aspx"
+    ],
+    "checkedOn": "2026-12-13",
     "feeDetail": {
       "basis": "flat",
       "amount": 200
@@ -2544,27 +2557,43 @@
     "penalty": {
       "basis": "unknown"
     },
-    "rrule": "FREQ=YEARLY;INTERVAL=2",
-    "anchor": "license_issued"
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "ongoing",
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["home-improvement-salesperson"]
+      }
+    ]
   },
   {
     "id": "ca.dir-public-works-registration",
-    "title": "Register with DIR before doing public works",
+    "title": "Check California DIR public works contractor registration",
     "category": "registration",
     "authority": "California Department of Industrial Relations",
-    "description": "Contractors and subcontractors on public works projects register with DIR for the fiscal year (July 1 to June 30), for one, two or three years. The listed fee is for one year.",
+    "description": "Before bidding or working on covered public works, register with DIR. DIR identifies construction projects over $25,000 and maintenance projects over $15,000 for the registration rule. Registration can cover one, two or three years; check the June 30 expiration for the term you actually purchased. The small-project exemption does not by itself waive prevailing wage or payroll recordkeeping.",
     "naics": ["236", "237", "238"],
     "appliesTo": ["all"],
-    "url": ["https://www.dir.ca.gov/Public-Works/Contractor-Registration.html"],
-    "checkedOn": "2026-12-04",
+    "url": ["https://www.dir.ca.gov/pw/", "https://www.dir.ca.gov/public-works/PublicWorksSB854FAQ.html"],
+    "checkedOn": "2026-12-13",
     "feeDetail": {
-      "basis": "flat",
-      "amount": 400
+      "basis": "unknown"
     },
     "penalty": {
       "basis": "unknown"
     },
-    "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30"
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "per_event",
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["public-works", "public-works-construction", "public-works-maintenance"]
+      }
+    ]
   },
   {
     "id": "ca.dosh-excavation-permit",
@@ -3668,5 +3697,238 @@
       "basis": "unknown"
     },
     "naics": ["236", "237", "238"]
+  },
+  {
+    "id": "ca.cslb-inactive-license-renewal",
+    "naics": ["236", "237", "238"],
+    "appliesTo": ["all"],
+    "title": "Check the four-year CSLB inactive license renewal",
+    "description": "A renewed inactive contractor license has a four-year term. Use the expiration shown on the license record and file the proper renewal. An inactive license is not authority to bid or contract; apply to reactivate before returning to covered work.",
+    "category": "license",
+    "authority": "California Contractors State License Board",
+    "url": [
+      "https://www.cslb.ca.gov/contractors/maintain_license/renew_license/general_renewal_information.aspx",
+      "https://www.cslb.ca.gov/Contractors/Applicants/Contractors_License/Exam_Application/Issuing_My_License.aspx"
+    ],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "per_event",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["cslb-inactive-license"]
+      }
+    ]
+  },
+  {
+    "id": "ca.cslb-qualifying-individual-bond",
+    "naics": ["236", "237", "238"],
+    "appliesTo": ["all"],
+    "title": "Check the separate CSLB qualifying individual bond",
+    "description": "A responsible managing employee who qualifies an active contractor license needs a separate $25,000 qualifying individual bond. Other qualifying officers or LLC qualifiers can have this requirement too; check the applicable 10% ownership exception and file the required certification rather than assuming it applies. This is separate from the business’s contractor bond and any LLC worker bond.",
+    "category": "insurance",
+    "authority": "California Contractors State License Board",
+    "url": [
+      "https://www.cslb.ca.gov/contractors/maintain_license/bond_information/Bond_Requirements.aspx",
+      "https://cslb.ca.gov/OnlineServices/WebApplication/InteractivePDFs/ApplicationForOriginalContractorsLicenseWaiver.aspx"
+    ],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "ongoing",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["cslb-qualifying-individual", "cslb-responsible-managing-employee"]
+      }
+    ]
+  },
+  {
+    "id": "ca.cslb-qualifier-disassociation",
+    "naics": ["236", "237", "238"],
+    "appliesTo": ["all"],
+    "title": "Notify CSLB and replace a departing qualifier",
+    "description": "When a qualifying individual leaves, notify CSLB in writing and arrange replacement within 90 days of the actual disassociation date. Without replacement, the license can be suspended or the affected classification removed. An extension is not automatic; consult the Board’s extension process if needed.",
+    "category": "filing",
+    "authority": "California Contractors State License Board",
+    "url": [
+      "https://www.cslb.ca.gov/OnlineServices/WebApplication/InteractivePDFs/ApplicationForReplacingTheQualifyingIndividual.aspx"
+    ],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "per_event",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["cslb-qualifier-disassociation"]
+      }
+    ]
+  },
+  {
+    "id": "ca.cslb-name-address-change",
+    "naics": ["236", "237", "238"],
+    "appliesTo": ["all"],
+    "title": "Report a contractor business name or address change to CSLB",
+    "description": "Report a change to the licensed business name or address to CSLB within 90 days of the change. Use the applicable name-change form or address-change procedure; changing the legal entity itself can require a different license action.",
+    "category": "filing",
+    "authority": "California Contractors State License Board",
+    "url": ["https://www2.cslb.ca.gov/Contractors/Maintain_License/Change_Name_Or_Address.aspx"],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "per_event",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["cslb-business-name-change", "cslb-business-address-change"]
+      }
+    ]
+  },
+  {
+    "id": "ca.cslb-home-improvement-salesperson-employment",
+    "naics": ["236", "237", "238"],
+    "appliesTo": ["all"],
+    "title": "Notify CSLB when employing a registered home improvement salesperson",
+    "description": "As the licensed contractor, notify CSLB before a registered home improvement salesperson begins working for you. If the salesperson leaves, file written notice within 90 days of the end of employment. This notice does not replace the salesperson’s individual registration.",
+    "category": "filing",
+    "authority": "California Contractors State License Board",
+    "url": [
+      "https://www2.cslb.ca.gov/OnlineServices/WebApplication/InteractivePDFs/HIS_Application.aspx",
+      "https://cslb.ca.gov/Resources/FormsAndApplications/HomeImprovementSalespersonRegistrationDisassociationForm.pdf"
+    ],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "per_event",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["employs-home-improvement-salesperson"]
+      }
+    ]
+  },
+  {
+    "id": "ca.dir-public-works-certified-payroll",
+    "naics": ["236", "237", "238"],
+    "appliesTo": ["all"],
+    "title": "Submit certified payroll for covered California public works",
+    "description": "Contractors and subcontractors on covered public works submit their own certified payroll through the DIR portal at least monthly, within one month after the payroll period ends, or earlier if the awarding contract requires it. Check project exemptions from electronic filing separately; on covered work, continue keeping the required payroll records even if electronic filing is exempt.",
+    "category": "filing",
+    "authority": "California Department of Industrial Relations",
+    "url": ["https://www.dir.ca.gov/public-works/PublicWorksSB854FAQ.html"],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "ongoing",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["public-works", "public-works-construction", "public-works-maintenance"]
+      }
+    ]
+  },
+  {
+    "id": "ca.cslb-workers-compensation-classification",
+    "naics": ["236", "237", "238"],
+    "appliesTo": ["all"],
+    "title": "Check the CSLB workers’ compensation filing for your license",
+    "description": "For an active CSLB license, employers and qualifying licenses with a responsible managing employee need proof of workers’ compensation insurance or self-insurance. C-8, C-20, C-22, C-39 and C-61/D-49 also need proof even without employees under current CSLB rules. Other eligible no-employee licensees file the exemption certification rather than leaving coverage status blank. Neither filing applies while the license is officially inactive; check the rule at renewal.",
+    "category": "insurance",
+    "authority": "California Contractors State License Board",
+    "url": [
+      "https://www.cslb.ca.gov/Contractors/Maintain_License/Workers_Compensation.aspx",
+      "https://www.cslb.ca.gov/Contractors/Applicants/Contractors_License/Exam_Application/Issuing_My_License.aspx"
+    ],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "ongoing",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "!=",
+        "value": "cslb-inactive-license"
+      }
+    ]
+  },
+  {
+    "id": "ca.home-improvement-service-repair-agreement",
+    "naics": ["236", "237", "238"],
+    "appliesTo": ["all"],
+    "title": "Check the special California service-and-repair agreement",
+    "description": "A residential service-and-repair agreement under Business and Professions Code section 7159.10 must be for $750 or less, initiated by the buyer, and limited to reasonably necessary repairs. Do not require or take payment before completion. If the conditions are not met, use the applicable regular home improvement contract rules rather than relying on the special agreement.",
+    "category": "recordkeeping",
+    "authority": "California Contractors State License Board",
+    "url": [
+      "https://cslb.ca.gov/Resources/GuidesAndPublications/2026/2026_CSLB_Law_Book.pdf#page=414",
+      "https://www.cslb.ca.gov/Resources/GuidesAndPublications/ContractingForSuccess.pdf#page=22"
+    ],
+    "checkedOn": "2026-12-13",
+    "verificationLevel": "requirement",
+    "kind": "prompt",
+    "frequency": "per_event",
+    "feeDetail": {
+      "basis": "unknown"
+    },
+    "penalty": {
+      "basis": "unknown"
+    },
+    "appliesWhen": [
+      {
+        "field": "activities",
+        "op": "in",
+        "value": ["home-improvement-service-repair"]
+      }
+    ]
   }
 ]
