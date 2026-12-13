@@ -7,6 +7,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Breaking changes
 
+- **package:** the minimum Node is now 22.12 (was 20), which also lets CommonJS callers `require()` the ESM build without a flag
 - **data:** the stored city, county, duty, employer and industry JSON has a new shape (`schema/local-item.schema.json`, `cities.schema.json`, `counties.schema.json`). The data is not a public import, but anyone who copied or validated against it must update:
   - one `appliesWhen` condition tree (`all` / `any` / `not` / `{ "group": ... }` / `{ field, op, value }`) replaces `appliesTo`, `naics`, `activities`, `appliesWhenAny` and the id-keyed checks in code; NAICS scope is the new `startsWith` operator; condition `description` text is gone (the UI words conditions itself)
   - `schema/condition.schema.json` (generated from `src/condition-meta.ts`) rejects an unknown field, an operator or value that does not fit the field, and an `activities` value outside `ACTIVITIES`
@@ -25,6 +26,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 - **data:** one-time requirements no longer sit under "Recurring, no date set": plan reviews, takeover and new-facility food permits (about 45 California county and city items, e.g. Berkeley, San Diego), Berkeley's short-term rental certification, Oakland's short-stay zoning check, Brawley's hotel zoning check and the Long Beach and San Pablo rental registrations are now `once` or `per_event`
 - **data:** Pasadena's two overlapping hotel lodging tax items are one (`pasadena-ca.lodging-tax-guide`, due the 20th, with the tax and district rates); `pasadena.hotel-tot-tbid` is removed
+- **data:** San Francisco's Rent Board housing inventory (March 1) and San Mateo's short-term rental registration renewal (July 1) carry their annual date as a recurrence rule instead of showing as "Recurring, no date set"
 - **engine:** `foodService` on the resolved profile is now true for every sign of serving food: set by the caller, `industry: "restaurant"`, a NAICS 722 code, or the `food_service` activity. Rules read that one field instead of each repeating the four checks, so a business that lists the `food_service` activity now also gets the food-service health permit and the California fast-food wage prompt that a restaurant already did
 - **engine:** the entity checks that rules repeated (taxed as a corporation, C corporation, nonprofit, sole proprietorship, unincorporated, professional entity) are named helpers in `entity.ts`, and the groups a seed item can name in `appliesWhen` are defined once, in `groups.ts`
 

@@ -8,7 +8,7 @@
   <a href="https://github.com/Alisa007/business-obligations/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Alisa007/business-obligations/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="https://www.npmjs.com/package/business-obligations"><img alt="npm version" src="https://img.shields.io/npm/v/business-obligations.svg" /></a>
   <a href="https://www.npmjs.com/package/business-obligations"><img alt="npm downloads" src="https://img.shields.io/npm/dm/business-obligations.svg" /></a>
-  <img alt="Node 20+" src="https://img.shields.io/node/v/business-obligations.svg" />
+  <img alt="Node 22+" src="https://img.shields.io/node/v/business-obligations.svg" />
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg" /></a>
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6.svg" />
   <img alt="Zero dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen.svg" />
@@ -113,7 +113,7 @@ them. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the issues labelled
 npm install business-obligations
 ```
 
-ESM only (`import`; CommonJS callers can `require()` it on Node 20.19+ and 22.12+). Node 20+. No runtime dependencies.
+ESM only (`import`; CommonJS callers can `require()` it, which Node 22.12+ allows). Node 22.12+. No runtime dependencies.
 
 ## Using it from plain JavaScript
 
