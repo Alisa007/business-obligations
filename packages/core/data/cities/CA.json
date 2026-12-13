@@ -8488,24 +8488,34 @@
       },
       {
         "id": "home-occupation-permit",
-        "title": "Obtain an Ontario home-occupation permit when applicable",
+        "title": "Submit Ontario's home occupation permit with the business license application",
         "category": "permit",
         "authority": "City of Ontario Business License Division",
-        "description": "Ontario requires a home-occupation permit and a new business license when a home-based business relocates within the city.",
-        "sources": ["content-6b099"],
+        "description": "Complete the Home Occupation Permit application for a business at an Ontario residence, including when first opening. Attach it when applying for the business license online, or bring it if applying in person. If you move your home-based business, check the city's instructions for the new address.",
+        "sources": ["ontario-home-occupation-permit-source-1", "content-6b099"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
         "schedule": {
           "frequency": "once"
         },
-        "fee": {
-          "basis": "varies",
-          "note": "The permit fee is set by the Planning Department and was not published on the pages found."
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
         },
-        "penalty": {
-          "basis": "percent",
-          "rate": 80,
-          "note": "For business license renewals, 20% from 31 days after expiration, rising to 40% at 61 days, 60% at 91 days and 80% at 121 days."
-        },
-        "obligationType": "home_occupation"
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "id": "certificate-of-occupancy",
@@ -9546,6 +9556,40 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "residential-home-occupation-attachment",
+        "title": "Attach Rancho Cucamonga's home occupation permit application",
+        "category": "permit",
+        "authority": "City of Rancho Cucamonga Business License Division",
+        "description": "For a business at a Rancho Cucamonga residence, complete the Home Occupation Permit application. Attach it to the city business license application online or bring the completed form when applying in person. The commercial questionnaire is for commercial or industrial locations.",
+        "sources": [
+          "businesslicens-c0d79",
+          "rancho-cucamonga-residential-home-occupation-attachment-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -15210,6 +15254,74 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "residential-home-occupation-permit",
+        "title": "Use Fontana's home occupation permit checklist",
+        "category": "permit",
+        "authority": "City of Fontana Planning Department",
+        "description": "For a business at a Fontana residence, use Planning's Home Occupation Permit checklist alongside the business license process. The permit submittal calls for a detailed description of the business and a floor plan. Fontana does not accept a business license application tied to a home address through its online license portal.",
+        "sources": [
+          "fontana-residential-home-occupation-permit-source-1",
+          "fontana-residential-home-occupation-permit-source-2",
+          "fontana-residential-home-occupation-permit-source-3"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-occupancy-application",
+        "title": "Check Fontana's certificate of occupancy before opening a commercial site",
+        "category": "permit",
+        "authority": "City of Fontana Building and Safety Division",
+        "description": "Use Fontana's Certificate of Occupancy application for the applicable commercial building or tenant change. The form covers new businesses, changes of occupant or use, and existing buildings; some cases require the prior certificate and site and floor plans. Complete the city's required inspections before occupancy.",
+        "sources": [
+          "fontana-commercial-occupancy-application-source-1",
+          "fontana-commercial-occupancy-application-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -16024,6 +16136,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "residential-home-occupation-approvals",
+        "title": "Obtain Rialto's separate home occupation permit and license",
+        "category": "permit",
+        "authority": "City of Rialto Planning and Business Licensing Divisions",
+        "description": "For a business at a Rialto residence, apply for the Home Occupation Permit through Planning and the Home Occupation License through Business Licensing. These are separate approvals; the Planning application does not itself issue the license.",
+        "sources": ["rialtoca-cf6d9", "rialto-residential-home-occupation-approvals-source-2"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -23880,6 +24023,40 @@
           "level": "check"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "residential-home-occupation-permit",
+        "title": "Check Redlands' home occupation permit and child care exemption",
+        "category": "permit",
+        "authority": "City of Redlands Planning Division",
+        "description": "For a typical Redlands home business, submit both the Home Occupation Permit and the city business license application. A renter normally needs notarized owner permission. California-licensed Family Child Care Homes are exempt from the local zoning permit and business license for that operation.",
+        "sources": [
+          "redlands-residential-home-occupation-permit-source-1",
+          "redlands-residential-home-occupation-permit-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -29985,6 +30162,67 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "residential-home-occupation-license",
+        "title": "Use Highland's Home Occupation license application",
+        "category": "license",
+        "authority": "City of Highland Business License Division",
+        "description": "Select the Home Occupation license application for a business at a Highland residence. Use the city's checklist for this license category rather than the General Commercial application.",
+        "sources": ["highlandca-49721"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-license-occupancy-inspections",
+        "title": "Check Highland's occupancy and fire inspections for commercial licensing",
+        "category": "permit",
+        "authority": "City of Highland Community Development Department",
+        "description": "For a new Highland site using the General Commercial license, use the city's commercial application checklist. That application lists building occupancy and fire inspection charges; check the applicable license category and inspection requirements before opening.",
+        "sources": ["highlandca-49721", "highland-commercial-license-occupancy-inspections-source-2"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -31279,6 +31517,67 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "commercial-business-occupancy-permit",
+        "title": "Obtain Colton's Business Occupancy Permit before commercial licensing",
+        "category": "permit",
+        "authority": "City of Colton Planning Division",
+        "description": "For operations on a commercial or industrial property in Colton, obtain the Business Occupancy Permit from Planning before the city issues the business license. Use the city form for the property rather than the home occupation application.",
+        "sources": ["coltonca-9e64b", "colton-commercial-business-occupancy-permit-source-2"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "residential-home-occupation-permit",
+        "title": "Get Colton's Home Occupation Permit as well as the business license",
+        "category": "permit",
+        "authority": "City of Colton Planning Division",
+        "description": "For a business at a Colton residence, submit the Home Occupation Permit and city business license applications together. Planning must approve the home permit before the city can issue the license; use the residential form rather than the commercial Business Occupancy Permit.",
+        "sources": ["coltonca-9e64b", "colton-commercial-business-occupancy-permit-source-2"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
