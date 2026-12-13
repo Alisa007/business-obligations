@@ -762,7 +762,7 @@ export const extraStateRules: Rule[] = [
               it.id === "mt.unclaimed-property-life-insurance"
             ) {
               const lifeInsurer =
-                p.naics?.startsWith("524113") === true || p.activities?.includes("life_insurance") === true;
+                p.naics?.startsWith("524113") === true || p.activities?.includes("life-insurance") === true;
               return (it.id === "mt.unclaimed-property-life-insurance") === lifeInsurer;
             }
             if (it.id === "mt.contractor-wc-check") {

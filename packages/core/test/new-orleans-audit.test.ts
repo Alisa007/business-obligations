@@ -40,9 +40,9 @@ describe("New Orleans local approvals and tax returns", () => {
     const p = { ...orleans, sellsTaxableGoods: true };
     expect(byForm(p, "8071")?.authority).toBe("City of New Orleans Bureau of Revenue");
     expect(byForm(p, "8071")?.nextDue).toBeUndefined();
-    expect(byForm({ ...orleans, activities: ["taxable_services"] }, "8071")).toBeDefined();
+    expect(byForm({ ...orleans, activities: ["taxable-services"] }, "8071")).toBeDefined();
     expect(byForm(p, "8071")?.deadline).toContain("Assigned period");
-    expect(byForm({ ...p, activities: ["marketplace_only"] }, "8071")).toBeUndefined();
+    expect(byForm({ ...p, activities: ["marketplace-only"] }, "8071")).toBeUndefined();
     expect(byForm(orleans, "8071")).toBeUndefined();
   });
 
@@ -63,7 +63,7 @@ describe("New Orleans local approvals and tax returns", () => {
   });
 
   it("does not put the traditional hotel return on a host's short-term rental plan", () => {
-    const p = { ...orleans, activities: ["short_term_rental"] };
+    const p = { ...orleans, activities: ["short-term-rental"] };
     expect(byForm(p, "8010")).toBeUndefined();
     expect(byForm(p, "R-1029DSO")).toBeUndefined();
     const str = byForm(p, "8010 STR-R/C");
@@ -74,7 +74,7 @@ describe("New Orleans local approvals and tax returns", () => {
   });
 
   it("requires both short-term rental permits without inventing a renewal date", () => {
-    const p = { ...orleans, activities: ["short_term_rental"] };
+    const p = { ...orleans, activities: ["short-term-rental"] };
     const result = find(p, "Secure New Orleans short-term rental owner and operator permits");
     expect(result?.description).toContain("linked to a permitted operator");
     expect(result?.description).toContain("no longer accepts new commercial");
@@ -89,7 +89,7 @@ describe("New Orleans local approvals and tax returns", () => {
 
   it("explains both parts of the pop-up permit without applying them to every restaurant", () => {
     const title = "Check New Orleans food pop-up host and vendor permits";
-    const result = find({ ...orleans, activities: ["food_pop_up_vendor"] }, title);
+    const result = find({ ...orleans, activities: ["food-pop-up-vendor"] }, title);
     expect(result?.url).toContain("https://nola.gov/pop-up-host/");
     expect(result?.url).toContain("https://nola.gov/pop-up-vendor/");
     expect(find({ ...orleans, industry: "restaurant" }, title)).toBeUndefined();
@@ -113,7 +113,7 @@ describe("New Orleans local approvals and tax returns", () => {
       county: "Jefferson",
       zip: "70062",
       sellsTaxableGoods: true,
-      activities: ["short_term_rental", "food_truck"],
+      activities: ["short-term-rental", "food-truck"],
     };
     expect(byForm(p, "8071")).toBeUndefined();
     expect(byForm(p, "8010 STR-R/C")).toBeUndefined();

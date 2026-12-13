@@ -10,7 +10,7 @@ const base: BusinessProfile = {
 const date = "2026-12-09";
 const items = (profile: Partial<BusinessProfile> = {}, asOf = date) =>
   evaluate({ ...base, ...profile }, { asOf }).items;
-const lodging = { activities: ["short_term_rental"] };
+const lodging = { activities: ["short-term-rental"] };
 const dueFor = (title: string, profile: Partial<BusinessProfile>) =>
   items(profile).find((item) => item.title === title);
 

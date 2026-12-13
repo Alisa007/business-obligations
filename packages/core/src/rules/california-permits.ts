@@ -25,10 +25,10 @@ export function californiaHomeFood(p: ResolvedProfile) {
   if (p.state !== "CA" || !p.homeBased) {
     return undefined;
   }
-  if (p.activities?.some((a) => a === "cottage_food" || a === "cottage-food")) {
+  if (p.activities?.some((a) => a === "cottage-food" || a === "cottage-food")) {
     return "cottage";
   }
-  if (p.activities?.some((a) => a === "mehko" || a === "home_kitchen") || p.foodService) {
+  if (p.activities?.some((a) => a === "mehko" || a === "home-kitchen") || p.foodService) {
     return "meals";
   }
   return undefined;

@@ -260,7 +260,7 @@ describe("New York county items follow their conditions", () => {
     expect(has(nassau, /home improvement/i)).toBe(false);
     expect(has(nassau, /occupancy tax/i)).toBe(false);
     expect(
-      has({ ...nassau, activities: ["home_improvement"] }, /Nassau County home improvement license/),
+      has({ ...nassau, activities: ["home-improvement"] }, /Nassau County home improvement license/),
     ).toBe(true);
     const westchester = { ...nassau, county: "Westchester", zip: "10601", city: "White Plains" };
     expect(has(westchester, /Westchester County occupancy tax/)).toBe(false);

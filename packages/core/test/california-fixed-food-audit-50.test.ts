@@ -90,8 +90,8 @@ describe("Verified California fixed food facility routes", () => {
     expect(countyItem({ ...p, naics: undefined, foodService: true }, title)).toBeDefined();
     expect(countyItem({ ...p, naics: "541511" }, title)).toBeUndefined();
     expect(countyItem({ ...p, naics: "722330" }, title)).toBeUndefined();
-    expect(countyItem({ ...p, activities: ["food_truck"], foodService: true }, title)).toBeUndefined();
-    expect(countyItem({ ...p, activities: ["cottage_food"], homeBased: true }, title)).toBeUndefined();
+    expect(countyItem({ ...p, activities: ["food-truck"], foodService: true }, title)).toBeUndefined();
+    expect(countyItem({ ...p, activities: ["cottage-food"], homeBased: true }, title)).toBeUndefined();
     expect(countyItem({ ...p, homeBased: true, foodService: true }, title)).toBeUndefined();
     expect(
       buildCalendar(p, { from: "2027-01-01", to: "2027-12-31" }).events.some((e) => e.title === title),

@@ -20,7 +20,7 @@ describe("activity triggers", () => {
     const types = (extra: object) => chico(extra).map((i) => i.obligationType);
     expect(types({ naics: "722511" })).not.toContain("building_permit");
     expect(types({ naics: "722511", activities: ["remodeling"] })).toContain("building_permit");
-    expect(types({ activities: ["right_of_way_work"] })).toContain("encroachment_permit");
+    expect(types({ activities: ["right-of-way-work"] })).toContain("encroachment_permit");
   });
 });
 

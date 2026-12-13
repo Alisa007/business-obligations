@@ -10,6 +10,7 @@ import type {
 import { stateFromZip } from "./zip";
 import { findCity } from "./data";
 import { isState } from "./states";
+import { canonicalActivity } from "./activities";
 import { federalRules } from "./rules/federal";
 import { extraStateRules, stateRules } from "./rules/state";
 import { dissolutionRules } from "./rules/dissolution";
@@ -139,6 +140,7 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
   // An explicit `industry` wins; otherwise the NAICS code decides, and may also say the activity or profession.
   const fromNaics = input.industry ? undefined : industryFromNaics(input.naics);
   const industry = input.industry ?? fromNaics?.industry ?? "general";
+  const activities = input.activities?.map(canonicalActivity);
   const alcoholActivity = input.alcoholActivity ?? fromNaics?.alcoholActivity;
   const profession = input.profession ?? fromNaics?.profession;
   if (industry === "alcohol" && !alcoholActivity) {
@@ -313,6 +315,7 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
     formationState,
     isFormed: input.isFormed ?? true,
     industry,
+    activities,
     alcoholActivity,
     profession,
     employeeCount,
@@ -333,7 +336,7 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
       input.foodService === true ||
       industry === "restaurant" ||
       !!input.naics?.startsWith("722") ||
-      !!input.activities?.includes("food_service"),
+      !!activities?.includes("food-service"),
     homeBased: input.homeBased ?? false,
     usesTradeName: input.usesTradeName ?? false,
     hasTaxExemptStatus: input.hasTaxExemptStatus ?? false,

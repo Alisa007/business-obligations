@@ -142,6 +142,6 @@ describe("Verified California county business licensing", () => {
     const p = { ...profile("Salinas", "Monterey", true), naics: "445110", activities: ["retail"] };
     expect(license(p)).toBeUndefined();
     expect(license({ ...p, naics: "721110" })).toBeDefined();
-    expect(license({ ...p, activities: ["commercial_cannabis"] })).toBeDefined();
+    expect(license({ ...p, activities: ["commercial-cannabis"] })).toBeDefined();
   });
 });

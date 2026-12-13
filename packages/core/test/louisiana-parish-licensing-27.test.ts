@@ -12,7 +12,7 @@ const p = (city: string, county: string, overrides: Partial<BusinessProfile> = {
 const items = (profile: BusinessProfile) => evaluate(profile, { asOf }).items;
 const find = (profile: BusinessProfile, text: string) =>
   items(profile).find((item) => item.title.includes(text));
-const alcohol = { activities: ["alcohol_sales"] } as const;
+const alcohol = { activities: ["alcohol-sales"] } as const;
 const alcoholProfile = { activities: [...alcohol.activities] };
 
 describe("Louisiana parish and city source routing", () => {
@@ -77,7 +77,7 @@ describe("Louisiana parish and city source routing", () => {
     });
     expect(
       find(
-        p("Houma", "Terrebonne", { sellsTaxableGoods: true, activities: ["marketplace_only"] }),
+        p("Houma", "Terrebonne", { sellsTaxableGoods: true, activities: ["marketplace-only"] }),
         "Terrebonne Parish sales and use tax return",
       ),
     ).toBeUndefined();
