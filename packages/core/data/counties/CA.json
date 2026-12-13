@@ -256,6 +256,97 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Alameda County",
+        "category": "permit",
+        "authority": "Bay Area AQMD",
+        "description": "CARB identifies Bay Area AQMD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
+      },
+      {
+        "id": "local-cupa-reporting",
+        "title": "Identify the CUPA and hazardous materials reporting duties in Alameda County",
+        "category": "filing",
+        "authority": "Certified Unified Program Agency serving the facility",
+        "description": "If your facility handles reportable hazardous materials, establish a Hazardous Materials Business Plan and file it electronically through CERS. Use CalEPA’s Unified Program regulator directory to identify the agency serving the actual facility address; some cities have independent agencies. Confirm reporting thresholds, exemptions, local fees and the annual reporting date with that agency.",
+        "sources": ["calepa-hmbp-faq-269", "calepa-cupa-directory-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hazardous-materials", "hazardous-waste", "hazardous-material-storage"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "hazardous_materials"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Alameda County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -353,6 +444,72 @@
       {
         "template": "county-ca-local-hazmat-2",
         "sources": ["alpinecountyca-86dc5"]
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Alpine County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Alpine County",
+        "category": "permit",
+        "authority": "Great Basin Unified APCD",
+        "description": "CARB identifies Great Basin Unified APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
       }
     ]
   },
@@ -629,6 +786,36 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-cupa-reporting",
+        "title": "Identify the CUPA and hazardous materials reporting duties in Butte County",
+        "category": "filing",
+        "authority": "Certified Unified Program Agency serving the facility",
+        "description": "If your facility handles reportable hazardous materials, establish a Hazardous Materials Business Plan and file it electronically through CERS. Use CalEPA’s Unified Program regulator directory to identify the agency serving the actual facility address; some cities have independent agencies. Confirm reporting thresholds, exemptions, local fees and the annual reporting date with that agency.",
+        "sources": ["calepa-hmbp-faq-269", "calepa-cupa-directory-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hazardous-materials", "hazardous-waste", "hazardous-material-storage"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "hazardous_materials"
       }
     ]
   },
@@ -697,6 +884,36 @@
       {
         "template": "county-ca-local-weights",
         "sources": ["calaverascount-36bdc"]
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Calaveras County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -799,6 +1016,36 @@
       {
         "template": "county-ca-local-weights",
         "sources": ["countyofcolusa-717fd"]
+      },
+      {
+        "id": "local-cupa-reporting",
+        "title": "Identify the CUPA and hazardous materials reporting duties in Colusa County",
+        "category": "filing",
+        "authority": "Certified Unified Program Agency serving the facility",
+        "description": "If your facility handles reportable hazardous materials, establish a Hazardous Materials Business Plan and file it electronically through CERS. Use CalEPA’s Unified Program regulator directory to identify the agency serving the actual facility address; some cities have independent agencies. Confirm reporting thresholds, exemptions, local fees and the annual reporting date with that agency.",
+        "sources": ["calepa-hmbp-faq-269", "calepa-cupa-directory-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hazardous-materials", "hazardous-waste", "hazardous-material-storage"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "hazardous_materials"
       }
     ]
   },
@@ -1018,6 +1265,102 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Contra Costa County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Contra Costa County",
+        "category": "permit",
+        "authority": "Bay Area AQMD",
+        "description": "CARB identifies Bay Area AQMD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
+      },
+      {
+        "id": "local-cupa-reporting",
+        "title": "Identify the CUPA and hazardous materials reporting duties in Contra Costa County",
+        "category": "filing",
+        "authority": "Certified Unified Program Agency serving the facility",
+        "description": "If your facility handles reportable hazardous materials, establish a Hazardous Materials Business Plan and file it electronically through CERS. Use CalEPA’s Unified Program regulator directory to identify the agency serving the actual facility address; some cities have independent agencies. Confirm reporting thresholds, exemptions, local fees and the annual reporting date with that agency.",
+        "sources": ["calepa-hmbp-faq-269", "calepa-cupa-directory-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hazardous-materials", "hazardous-waste", "hazardous-material-storage"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "hazardous_materials"
       }
     ]
   },
@@ -1085,6 +1428,36 @@
         },
         "verified": {
           "on": "2026-12-10",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Del Norte County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
           "level": "page_only"
         },
         "obligationType": "food_permit"
@@ -1373,6 +1746,37 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Fresno County",
+        "category": "permit",
+        "authority": "San Joaquin Valley APCD",
+        "description": "CARB identifies San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
       }
     ]
   },
@@ -1421,6 +1825,71 @@
       {
         "template": "county-ca-local-air",
         "sources": ["countyofglenn-ca07b"]
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Glenn County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-cupa-reporting",
+        "title": "Identify the CUPA and hazardous materials reporting duties in Glenn County",
+        "category": "filing",
+        "authority": "Certified Unified Program Agency serving the facility",
+        "description": "If your facility handles reportable hazardous materials, establish a Hazardous Materials Business Plan and file it electronically through CERS. Use CalEPA’s Unified Program regulator directory to identify the agency serving the actual facility address; some cities have independent agencies. Confirm reporting thresholds, exemptions, local fees and the annual reporting date with that agency.",
+        "sources": ["calepa-hmbp-faq-269", "calepa-cupa-directory-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hazardous-materials", "hazardous-waste", "hazardous-material-storage"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "hazardous_materials"
       }
     ]
   },
@@ -1675,6 +2144,102 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Imperial County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Imperial County",
+        "category": "permit",
+        "authority": "Imperial County APCD",
+        "description": "CARB identifies Imperial County APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
+      },
+      {
+        "id": "local-cupa-reporting",
+        "title": "Identify the CUPA and hazardous materials reporting duties in Imperial County",
+        "category": "filing",
+        "authority": "Certified Unified Program Agency serving the facility",
+        "description": "If your facility handles reportable hazardous materials, establish a Hazardous Materials Business Plan and file it electronically through CERS. Use CalEPA’s Unified Program regulator directory to identify the agency serving the actual facility address; some cities have independent agencies. Confirm reporting thresholds, exemptions, local fees and the annual reporting date with that agency.",
+        "sources": ["calepa-hmbp-faq-269", "calepa-cupa-directory-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hazardous-materials", "hazardous-waste", "hazardous-material-storage"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "hazardous_materials"
       }
     ]
   },
@@ -1750,6 +2315,36 @@
         },
         "verified": {
           "on": "2026-12-10",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Inyo County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
           "level": "page_only"
         },
         "obligationType": "food_permit"
@@ -1908,6 +2503,102 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Kern County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Kern County",
+        "category": "permit",
+        "authority": "Eastern Kern APCD or San Joaquin Valley APCD",
+        "description": "CARB identifies Eastern Kern APCD or San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
+      },
+      {
+        "id": "local-cupa-reporting",
+        "title": "Identify the CUPA and hazardous materials reporting duties in Kern County",
+        "category": "filing",
+        "authority": "Certified Unified Program Agency serving the facility",
+        "description": "If your facility handles reportable hazardous materials, establish a Hazardous Materials Business Plan and file it electronically through CERS. Use CalEPA’s Unified Program regulator directory to identify the agency serving the actual facility address; some cities have independent agencies. Confirm reporting thresholds, exemptions, local fees and the annual reporting date with that agency.",
+        "sources": ["calepa-hmbp-faq-269", "calepa-cupa-directory-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hazardous-materials", "hazardous-waste", "hazardous-material-storage"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "hazardous_materials"
       }
     ]
   },
@@ -1994,6 +2685,36 @@
         },
         "verified": {
           "on": "2026-12-10",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Kings County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
           "level": "page_only"
         },
         "obligationType": "food_permit"
@@ -2182,6 +2903,37 @@
       {
         "template": "county-ca-local-weights",
         "sources": ["lassencounty-14ced"]
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Lassen County",
+        "category": "permit",
+        "authority": "Lassen County APCD",
+        "description": "CARB identifies Lassen County APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
       }
     ]
   },
@@ -2584,6 +3336,71 @@
           "level": "check"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Los Angeles County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Los Angeles County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -2637,6 +3454,102 @@
         },
         "verified": {
           "on": "2026-12-10",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Madera County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Madera County",
+        "category": "permit",
+        "authority": "San Joaquin Valley APCD",
+        "description": "CARB identifies San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Madera County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
           "level": "page_only"
         },
         "obligationType": "food_permit"
@@ -2841,6 +3754,72 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Marin County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Marin County",
+        "category": "permit",
+        "authority": "Bay Area AQMD",
+        "description": "CARB identifies Bay Area AQMD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
       }
     ]
   },
@@ -2895,6 +3874,36 @@
       {
         "template": "county-ca-local-weights",
         "sources": ["mariposacounty-a150a"]
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Mariposa County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -3010,6 +4019,37 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Mendocino County",
+        "category": "permit",
+        "authority": "Mendocino County AQMD",
+        "description": "CARB identifies Mendocino County AQMD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
       }
     ]
   },
@@ -3133,6 +4173,102 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Merced County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Merced County",
+        "category": "permit",
+        "authority": "San Joaquin Valley APCD",
+        "description": "CARB identifies San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Merced County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -3185,6 +4321,67 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Modoc County",
+        "category": "permit",
+        "authority": "Modoc County APCD",
+        "description": "CARB identifies Modoc County APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Modoc County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -3232,6 +4429,102 @@
         },
         "schedule": {
           "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Mono County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Mono County",
+        "category": "permit",
+        "authority": "Great Basin Unified APCD",
+        "description": "CARB identifies Great Basin Unified APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Mono County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
         },
         "verified": {
           "on": "2026-12-13",
@@ -3681,6 +4974,37 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Napa County",
+        "category": "permit",
+        "authority": "Bay Area AQMD",
+        "description": "CARB identifies Bay Area AQMD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
       }
     ]
   },
@@ -4084,6 +5408,71 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Orange County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Orange County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -4254,6 +5643,41 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Placer County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
       }
     ]
   },
@@ -4608,6 +6032,71 @@
           "level": "check"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Riverside County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-cupa-reporting",
+        "title": "Identify the CUPA and hazardous materials reporting duties in Riverside County",
+        "category": "filing",
+        "authority": "Certified Unified Program Agency serving the facility",
+        "description": "If your facility handles reportable hazardous materials, establish a Hazardous Materials Business Plan and file it electronically through CERS. Use CalEPA’s Unified Program regulator directory to identify the agency serving the actual facility address; some cities have independent agencies. Confirm reporting thresholds, exemptions, local fees and the annual reporting date with that agency.",
+        "sources": ["calepa-hmbp-faq-269", "calepa-cupa-directory-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hazardous-materials", "hazardous-waste", "hazardous-material-storage"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "hazardous_materials"
       }
     ]
   },
@@ -5016,12 +6505,7 @@
         "category": "license",
         "authority": "San Benito County Treasurer-Tax Collector",
         "description": "Apply under Measure H for covered operations in unincorporated San Benito County and display the license at the principal business location. Ordinary annual licenses expire June 30. Renew using the county’s licensing portal and check the due amount for your tax classification. Activities conducted only inside an incorporated city follow that city’s rules.",
-        "sources": [
-          "sanbenitocount-9d379",
-          "sanbenitocount-f04c7",
-          "sanbenitocount-ead9d",
-          "codelibrary-a1c98"
-        ],
+        "sources": ["sanbenitocount-9d379", "sanbenitocount-f04c7", "sanbenitocount-ead9d", "codelibrary-a1c98"],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30"
         },
@@ -5083,6 +6567,102 @@
         },
         "verified": {
           "on": "2026-12-10",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in San Benito County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in San Benito County",
+        "category": "permit",
+        "authority": "Monterey Bay Air Resources District",
+        "description": "CARB identifies Monterey Bay Air Resources District as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in San Benito County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
           "level": "page_only"
         },
         "obligationType": "food_permit"
@@ -5381,10 +6961,7 @@
         "category": "license",
         "authority": "San Bernardino County Code Enforcement",
         "description": "For a covered single-family or multifamily dwelling in unincorporated San Bernardino County, use the Rental Dwelling Unit License process. The county describes stays of 30 consecutive days or more within a consecutive 12-month period. Check each unit and use the separate short-term program for an eligible vacation rental.",
-        "sources": [
-          "san-bernardino-county-rental-dwelling-license",
-          "san-bernardino-county-rental-dwelling-code"
-        ],
+        "sources": ["san-bernardino-county-rental-dwelling-license", "san-bernardino-county-rental-dwelling-code"],
         "appliesWhen": {
           "all": [
             {
@@ -5402,11 +6979,7 @@
                 {
                   "field": "activities",
                   "op": "in",
-                  "value": [
-                    "residential-rental",
-                    "residential-rental-property",
-                    "long-term-residential-rental"
-                  ]
+                  "value": ["residential-rental", "residential-rental-property", "long-term-residential-rental"]
                 }
               ]
             }
@@ -5458,6 +7031,36 @@
         },
         "obligationType": "zoning",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "local-cupa-reporting",
+        "title": "Identify the CUPA and hazardous materials reporting duties in San Bernardino County",
+        "category": "filing",
+        "authority": "Certified Unified Program Agency serving the facility",
+        "description": "If your facility handles reportable hazardous materials, establish a Hazardous Materials Business Plan and file it electronically through CERS. Use CalEPA’s Unified Program regulator directory to identify the agency serving the actual facility address; some cities have independent agencies. Confirm reporting thresholds, exemptions, local fees and the annual reporting date with that agency.",
+        "sources": ["calepa-hmbp-faq-269", "calepa-cupa-directory-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hazardous-materials", "hazardous-waste", "hazardous-material-storage"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "hazardous_materials"
       }
     ]
   },
@@ -5698,6 +7301,37 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in San Diego County",
+        "category": "permit",
+        "authority": "San Diego County APCD",
+        "description": "CARB identifies San Diego County APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
       }
     ]
   },
@@ -5836,6 +7470,66 @@
           "level": "listing"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "local-cupa-reporting",
+        "title": "Identify the CUPA and hazardous materials reporting duties in San Francisco County",
+        "category": "filing",
+        "authority": "Certified Unified Program Agency serving the facility",
+        "description": "If your facility handles reportable hazardous materials, establish a Hazardous Materials Business Plan and file it electronically through CERS. Use CalEPA’s Unified Program regulator directory to identify the agency serving the actual facility address; some cities have independent agencies. Confirm reporting thresholds, exemptions, local fees and the annual reporting date with that agency.",
+        "sources": ["calepa-hmbp-faq-269", "calepa-cupa-directory-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hazardous-materials", "hazardous-waste", "hazardous-material-storage"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "hazardous_materials"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in San Francisco County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -5959,6 +7653,102 @@
         },
         "verified": {
           "on": "2026-12-10",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in San Joaquin County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in San Joaquin County",
+        "category": "permit",
+        "authority": "San Joaquin Valley APCD",
+        "description": "CARB identifies San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in San Joaquin County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
           "level": "page_only"
         },
         "obligationType": "food_permit"
@@ -6100,6 +7890,41 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in San Luis Obispo County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
       }
     ]
   },
@@ -6483,6 +8308,67 @@
         },
         "obligationType": "minimum_wage",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in San Mateo County",
+        "category": "permit",
+        "authority": "Bay Area AQMD",
+        "description": "CARB identifies Bay Area AQMD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
+      },
+      {
+        "id": "local-cupa-reporting",
+        "title": "Identify the CUPA and hazardous materials reporting duties in San Mateo County",
+        "category": "filing",
+        "authority": "Certified Unified Program Agency serving the facility",
+        "description": "If your facility handles reportable hazardous materials, establish a Hazardous Materials Business Plan and file it electronically through CERS. Use CalEPA’s Unified Program regulator directory to identify the agency serving the actual facility address; some cities have independent agencies. Confirm reporting thresholds, exemptions, local fees and the annual reporting date with that agency.",
+        "sources": ["calepa-hmbp-faq-269", "calepa-cupa-directory-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hazardous-materials", "hazardous-waste", "hazardous-material-storage"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "hazardous_materials"
       }
     ]
   },
@@ -6794,6 +8680,72 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Santa Clara County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Santa Clara County",
+        "category": "permit",
+        "authority": "Bay Area AQMD",
+        "description": "CARB identifies Bay Area AQMD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
       }
     ]
   },
@@ -6973,6 +8925,37 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Santa Cruz County",
+        "category": "permit",
+        "authority": "Monterey Bay Air Resources District",
+        "description": "CARB identifies Monterey Bay Air Resources District as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
       }
     ]
   },
@@ -7077,6 +9060,41 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Shasta County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
       }
     ]
   },
@@ -7140,6 +9158,71 @@
         "fee": {
           "basis": "varies"
         }
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Sierra County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Sierra County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -7245,6 +9328,36 @@
         },
         "verified": {
           "on": "2026-12-10",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Siskiyou County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
           "level": "page_only"
         },
         "obligationType": "food_permit"
@@ -7454,6 +9567,71 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Solano County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-cupa-reporting",
+        "title": "Identify the CUPA and hazardous materials reporting duties in Solano County",
+        "category": "filing",
+        "authority": "Certified Unified Program Agency serving the facility",
+        "description": "If your facility handles reportable hazardous materials, establish a Hazardous Materials Business Plan and file it electronically through CERS. Use CalEPA’s Unified Program regulator directory to identify the agency serving the actual facility address; some cities have independent agencies. Confirm reporting thresholds, exemptions, local fees and the annual reporting date with that agency.",
+        "sources": ["calepa-hmbp-faq-269", "calepa-cupa-directory-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hazardous-materials", "hazardous-waste", "hazardous-material-storage"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "hazardous_materials"
       }
     ]
   },
@@ -7731,6 +9909,102 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Stanislaus County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Stanislaus County",
+        "category": "permit",
+        "authority": "San Joaquin Valley APCD",
+        "description": "CARB identifies San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Stanislaus County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -7801,6 +10075,36 @@
       {
         "template": "county-ca-local-zoning",
         "sources": ["sutter-3cec1"]
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Sutter County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -7857,6 +10161,36 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-cupa-reporting",
+        "title": "Identify the CUPA and hazardous materials reporting duties in Tehama County",
+        "category": "filing",
+        "authority": "Certified Unified Program Agency serving the facility",
+        "description": "If your facility handles reportable hazardous materials, establish a Hazardous Materials Business Plan and file it electronically through CERS. Use CalEPA’s Unified Program regulator directory to identify the agency serving the actual facility address; some cities have independent agencies. Confirm reporting thresholds, exemptions, local fees and the annual reporting date with that agency.",
+        "sources": ["calepa-hmbp-faq-269", "calepa-cupa-directory-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hazardous-materials", "hazardous-waste", "hazardous-material-storage"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "hazardous_materials"
       }
     ]
   },
@@ -7936,6 +10270,71 @@
           "level": "page_only"
         },
         "obligationType": "grading_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Trinity County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Trinity County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -8079,6 +10478,72 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Tulare County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Tulare County",
+        "category": "permit",
+        "authority": "San Joaquin Valley APCD",
+        "description": "CARB identifies San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
       }
     ]
   },
@@ -8140,6 +10605,71 @@
         },
         "verified": {
           "on": "2026-12-10",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Tuolumne County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Tuolumne County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
           "level": "page_only"
         },
         "obligationType": "food_permit"
@@ -8368,6 +10898,37 @@
           "level": "check"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "local-air-district-permit",
+        "title": "Check air permits for a stationary source in Ventura County",
+        "category": "permit",
+        "authority": "Ventura County APCD",
+        "description": "CARB identifies Ventura County APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "sources": ["carb-air-district-directory-269", "carb-local-air-rules-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["stationary-source", "air-emissions", "industrial-manufacturing", "commercial-generator"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
       }
     ]
   },
@@ -8666,6 +11227,101 @@
         },
         "verified": {
           "on": "2026-12-10",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
+        "id": "local-weights-device-registration",
+        "title": "Register covered commercial weighing or measuring devices in Yuba County",
+        "category": "registration",
+        "authority": "County weights and measures office",
+        "description": "California’s Division of Measurement Standards directs businesses to the county weights-and-measures office for registration, inspection and testing of commercial devices. This applies to trade-use scales, meters or other covered devices, not every retail business. Use the CDFA county office link to confirm the device-specific fee and renewal cycle.",
+        "sources": ["cdfa-device-registration-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["44", "45"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "commercial-measuring-device",
+                "fuel-dispenser"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "weights_measures"
+      },
+      {
+        "id": "local-cupa-reporting",
+        "title": "Identify the CUPA and hazardous materials reporting duties in Yuba County",
+        "category": "filing",
+        "authority": "Certified Unified Program Agency serving the facility",
+        "description": "If your facility handles reportable hazardous materials, establish a Hazardous Materials Business Plan and file it electronically through CERS. Use CalEPA’s Unified Program regulator directory to identify the agency serving the actual facility address; some cities have independent agencies. Confirm reporting thresholds, exemptions, local fees and the annual reporting date with that agency.",
+        "sources": ["calepa-hmbp-faq-269", "calepa-cupa-directory-269"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "8111", "8123"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["hazardous-materials", "hazardous-waste", "hazardous-material-storage"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "hazardous_materials"
+      },
+      {
+        "id": "local-cottage-food-registration",
+        "title": "Check local cottage food registration or permit in Yuba County",
+        "category": "permit",
+        "authority": "Local environmental health agency",
+        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "sources": ["cdph-666a9", "cdph-cottage-program-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
           "level": "page_only"
         },
         "obligationType": "food_permit"
