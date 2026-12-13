@@ -84,7 +84,9 @@ export function validateCondition(c: Condition): string | undefined {
 
 /** True when a profile field satisfies one leaf condition. A list-valued field (such as `activities`) matches when any entry does. */
 export function holds(c: Applicability, p: ResolvedProfile): boolean {
-  const actual = (p as unknown as Record<string, unknown>)[c.field];
+  const actual = c.field.startsWith("place.")
+    ? (p.place as Record<string, unknown>)[c.field.slice("place.".length)]
+    : (p as unknown as Record<string, unknown>)[c.field];
   if (actual === undefined || actual === null) {
     return c.op === "!=";
   }

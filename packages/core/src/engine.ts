@@ -8,6 +8,7 @@ import type {
   Country,
 } from "./types";
 import { stateFromZip } from "./zip";
+import { findCity } from "./data";
 import { isState } from "./states";
 import { federalRules } from "./rules/federal";
 import { extraStateRules, stateRules } from "./rules/state";
@@ -81,6 +82,13 @@ const FEDERAL_PREFIX = "fed.";
 /** `rules`, or only the federal ones for the `"federal"` scope. */
 export function scopedRules<R extends Pick<Rule, "id">>(rules: R[], scope?: Scope): R[] {
   return scope === "federal" ? rules.filter((rule) => rule.id.startsWith(FEDERAL_PREFIX)) : rules;
+}
+
+/** The facts of a city's entry, found with or without accents ("La Cañada Flintridge"). */
+function placeOf(state: string, city: string, county: string | undefined) {
+  return (
+    findCity(state, city, county) ?? findCity(state, city.normalize("NFD").replace(/\p{M}/gu, ""), county)
+  )?.facts;
 }
 
 export function resolveProfile(input: BusinessProfile, options: { scope?: Scope } = {}): ResolvedProfile {
@@ -296,6 +304,7 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
 
   return {
     ...input,
+    place: (state && input.city?.trim() ? placeOf(state, input.city, input.county) : undefined) ?? {},
     country,
     fiscalYearEndMonth: fye,
     city: input.city?.trim() ? input.city : "",

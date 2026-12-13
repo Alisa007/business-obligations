@@ -97,7 +97,18 @@
         "description": "Alameda County Planning administers zoning for unincorporated addresses. Confirm the parcel and required approvals before committing to a site or changing its use. Inside an incorporated city, check city zoning instead.",
         "sources": ["permit-96b69", "acgov-a2d58"],
         "appliesWhen": {
-          "group": "california_alameda_zoning_scope"
+          "any": [
+            {
+              "field": "activities",
+              "op": "==",
+              "value": "unincorporated-alameda-site"
+            },
+            {
+              "field": "place.incorporated",
+              "op": "!=",
+              "value": true
+            }
+          ]
         },
         "schedule": {
           "frequency": "once"
@@ -153,7 +164,27 @@
         "description": "The county fire department handles fire code permitting and inspections in unincorporated Alameda County except Fairview, and in Dublin, Emeryville, Newark, San Leandro and Union City under contract. Check the actual address and activity. Oakland and the City of Alameda have separate city fire departments.",
         "sources": ["fire-1710b", "oaklandca-05f43"],
         "appliesWhen": {
-          "group": "alameda_fire_authority"
+          "all": [
+            {
+              "field": "place.otherFireDistrict",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "==",
+                  "value": "unincorporated-alameda-site"
+                },
+                {
+                  "field": "place.ownFireAuthority",
+                  "op": "!=",
+                  "value": true
+                }
+              ]
+            }
+          ]
         },
         "schedule": {
           "frequency": "per_event"
@@ -3713,7 +3744,9 @@
             },
             {
               "not": {
-                "group": "california_independent_food_office"
+                "field": "place.ownHealthDepartment",
+                "op": "==",
+                "value": true
               }
             },
             {
@@ -3816,7 +3849,18 @@
               "group": "employees"
             },
             {
-              "group": "california_la_county_scope"
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "==",
+                  "value": "unincorporated-la-county-worksite"
+                },
+                {
+                  "field": "place.incorporated",
+                  "op": "!=",
+                  "value": true
+                }
+              ]
             }
           ]
         },
@@ -3862,7 +3906,18 @@
               ]
             },
             {
-              "group": "california_la_county_scope"
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "==",
+                  "value": "unincorporated-la-county-worksite"
+                },
+                {
+                  "field": "place.incorporated",
+                  "op": "!=",
+                  "value": true
+                }
+              ]
             }
           ]
         },
@@ -3911,7 +3966,9 @@
             },
             {
               "not": {
-                "group": "california_independent_food_office"
+                "field": "place.ownHealthDepartment",
+                "op": "==",
+                "value": true
               }
             }
           ]
@@ -4047,7 +4104,9 @@
             },
             {
               "not": {
-                "group": "california_independent_food_office"
+                "field": "place.ownHealthDepartment",
+                "op": "==",
+                "value": true
               }
             }
           ]

@@ -1,5 +1,5 @@
 import { ACTIVITIES } from "./activities";
-import { CONDITION_GROUPS } from "./enums";
+import { CONDITION_GROUPS, PLACE_FACTS } from "./enums";
 import { PROFILE_ENUMS, PROFILE_FIELD_KINDS } from "./validate";
 
 /**
@@ -29,6 +29,7 @@ export function leafRules(): LeafRule[] {
     { fields: fieldsOf("integer"), ops: [...COMPARISONS], value: "integer" },
     { fields: fieldsOf("boolean"), ops: ["==", "!="], value: "boolean" },
     { fields: ["naics"], ops: ["startsWith"], value: "prefixes" },
+    { fields: PLACE_FACTS.map((f) => `place.${f}`), ops: ["==", "!="], value: "boolean" },
   ];
   const free = fieldsOf("string", "stringArray").filter((f) => f !== "activities");
   rules.push(

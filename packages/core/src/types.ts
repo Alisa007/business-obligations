@@ -1,4 +1,10 @@
-import type { OBLIGATION_TYPES, VERIFICATION_LEVELS, PROJECT_TYPES, BUILDING_USES } from "./enums";
+import type {
+  OBLIGATION_TYPES,
+  PLACE_FACTS,
+  VERIFICATION_LEVELS,
+  PROJECT_TYPES,
+  BUILDING_USES,
+} from "./enums";
 import type {
   ALCOHOL_ACTIVITIES,
   CANNABIS_ACTIVITIES,
@@ -505,6 +511,8 @@ export interface Presence {
 }
 
 export interface ResolvedProfile extends BusinessProfile {
+  /** The facts the data holds about the city (`facts` of its entry); empty for a city with no entry. */
+  place: Readonly<Partial<Record<(typeof PLACE_FACTS)[number], boolean>>>;
   country: Country;
   fiscalYearEndMonth: number;
   /** "" only for the federal scope when no place was given. */
