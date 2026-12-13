@@ -7,6 +7,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Changed
 
+- **data:** one-time requirements no longer sit under "Recurring, no date set": plan reviews, takeover and new-facility food permits (about 45 California county and city items, e.g. Berkeley, San Diego), Berkeley's short-term rental certification, Oakland's short-stay zoning check, Brawley's hotel zoning check and the Long Beach and San Pablo rental registrations are now `once` or `per_event`
+- **data:** Pasadena's two overlapping hotel lodging tax items are one (`pasadena-ca.lodging-tax-guide`, due the 20th, with the tax and district rates); `pasadena.hotel-tot-tbid` is removed
 - **engine:** `foodService` on the resolved profile is now true for every sign of serving food: set by the caller, `industry: "restaurant"`, a NAICS 722 code, or the `food_service` activity. Rules read that one field instead of each repeating the four checks, so a business that lists the `food_service` activity now also gets the food-service health permit and the California fast-food wage prompt that a restaurant already did
 - **engine:** the entity checks that rules repeated (taxed as a corporation, C corporation, nonprofit, sole proprietorship, unincorporated, professional entity) are named helpers in `entity.ts`, and the meaning of each `appliesTo` tag on a seed item is one table in `rules/local.ts`
 

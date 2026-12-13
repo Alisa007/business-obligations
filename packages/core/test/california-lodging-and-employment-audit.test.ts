@@ -55,12 +55,12 @@ describe("California city lodging audit", () => {
 
   it("separates Pasadena hotel's monthly return from the residential host's quarterly report", () => {
     const h = items(city("Pasadena", "Los Angeles", { naics: "721110" }));
-    expect(h.find((i) => i.title.includes("Pasadena hotel and motel"))?.description).toContain(
+    expect(h.find((i) => i.title.includes("Pasadena’s hotel lodging tax"))?.description).toContain(
       "20th of the following month",
     );
     expect(h.some((i) => i.title.includes("Pasadena quarterly"))).toBe(false);
     const r = items(city("Pasadena", "Los Angeles", host));
-    expect(r.some((i) => i.title.includes("Pasadena hotel and motel"))).toBe(false);
+    expect(r.some((i) => i.title.includes("Pasadena’s hotel lodging tax"))).toBe(false);
     const report = r.find((i) => i.title.includes("Pasadena quarterly"));
     expect(report?.description).toContain("even with no bookings");
     expect(report?.description).toContain("Airbnb and Vrbo");
