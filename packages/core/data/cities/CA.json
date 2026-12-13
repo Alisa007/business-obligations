@@ -1214,9 +1214,30 @@
     "idPrefix": "carlsbad-ca",
     "items": [
       {
+        "id": "initial-business-license",
+        "title": "Apply for a Carlsbad business license",
+        "category": "license",
+        "authority": "City of Carlsbad Finance Department, Business License Office",
+        "description": "Get a city business license for covered activity in Carlsbad. This includes a business based in the city and outside businesses that conduct covered work in the city. Use the new license application; the anniversary-month schedule is for renewals.",
+        "sources": ["carlsbadca-5e365", "carlsbad-licensing-code"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once",
+          "text": "Before starting covered business activity"
+        },
+        "verified": {
+          "on": "2026-12-13"
+        },
+        "obligationType": "business_license"
+      },
+      {
         "id": "business-license",
         "title": "Renew Carlsbad business license",
-        "category": "license",
+        "category": "filing",
         "authority": "City of Carlsbad Finance Department, Business License Office",
         "description": "Under the municipal code the license tax is due annually in advance on the first day of the month the business was established; a 25% penalty applies 60 days after the due date and 50% after 90 days.",
         "sources": ["gocodebook-40064"],
@@ -3197,9 +3218,30 @@
     "idPrefix": "fresno",
     "items": [
       {
+        "id": "initial-business-tax-certificate",
+        "title": "Get zoning clearance and apply for a Fresno business tax certificate",
+        "category": "license",
+        "authority": "City of Fresno Finance Department, Business Tax Division",
+        "description": "For a new Fresno business location, first obtain the Planning and Development Department zone clearance. Then apply to the Business Tax Division for a new business tax certificate. Use the separate renewal process only after the certificate is issued.",
+        "sources": ["fresno-e9cb1", "fresno-planning-zone-clearance", "fresno-f5cc6"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once",
+          "text": "Before opening a covered business location"
+        },
+        "verified": {
+          "on": "2026-12-13"
+        },
+        "obligationType": "business_license"
+      },
+      {
         "id": "business-tax-certificate",
         "title": "Renew Fresno business tax certificate",
-        "category": "license",
+        "category": "filing",
         "authority": "City of Fresno Finance Department, Business Tax Division",
         "description": "The city assigns the renewal period. Most certificates renew every six months; some renew annually. Use the expiration shown on your certificate or the city-assigned schedule. The general payment rule is within 30 days after the renewal period ends, with some exceptions.",
         "sources": ["fresno-f5cc6"],
@@ -5479,11 +5521,32 @@
     "idPrefix": "los-angeles",
     "items": [
       {
-        "id": "la.business-tax-registration",
-        "title": "Obtain and renew Los Angeles Business Tax Registration Certificate",
+        "id": "initial-business-tax-registration",
+        "title": "Register for a Los Angeles Business Tax Registration Certificate",
         "category": "license",
         "authority": "Los Angeles Office of Finance",
-        "description": "Register for the Los Angeles business tax and file an annual renewal even if no tax is due. The tax is due January 1; confirm the current penalty-free filing cutoff with the Office of Finance, normally the last day of February. A registered small business may qualify for an exemption if prior-year worldwide gross receipts were $100,000 or less and it files the renewal on time. Check the separate residential rental thresholds if you are a landlord.",
+        "description": "Register with the Office of Finance for a Business Tax Registration Certificate when starting covered business activity in the City of Los Angeles. Check the city registration rules if your business is based elsewhere. The January 1 annual tax due date applies to renewals, not to initial registration.",
+        "sources": ["finance-fbe6f", "finance-cdeaf"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once",
+          "text": "When starting covered business activity in the city"
+        },
+        "verified": {
+          "on": "2026-12-13"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "la.business-tax-registration",
+        "title": "File the Los Angeles annual business tax renewal",
+        "category": "filing",
+        "authority": "Los Angeles Office of Finance",
+        "description": "File an annual Los Angeles business tax renewal even if no tax is due. The tax is due January 1; confirm the penalty-free filing cutoff with the Office of Finance, normally the last day of February. A registered small business may qualify for an exemption if prior-year worldwide gross receipts were $100,000 or less and it files the renewal on time. Check the separate residential rental thresholds if you are a landlord.",
         "sources": ["finance-cdeaf", "finance-fbe6f", "finance-8d198", "finance-d84ed", "finance-08765"],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
@@ -5500,7 +5563,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-09"
+          "on": "2026-12-13"
         },
         "obligationType": "business_license",
         "supersedes": ["local.business-license"]
@@ -9621,9 +9684,30 @@
     "idPrefix": "sf",
     "items": [
       {
+        "id": "initial-business-registration",
+        "title": "Register a new business in San Francisco",
+        "category": "license",
+        "authority": "San Francisco Office of the Treasurer & Tax Collector",
+        "description": "Most businesses that start operating in San Francisco must register with the Treasurer and Tax Collector within 30 days of starting. File a new registration, not an annual renewal. Check the city exceptions if your only activity is a specifically exempt activity, such as qualifying taxi or rideshare driving.",
+        "sources": ["san-francisco-register-a-business"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once",
+          "text": "Within 30 days of commencing business"
+        },
+        "verified": {
+          "on": "2026-12-13"
+        },
+        "obligationType": "business_license"
+      },
+      {
         "id": "business-registration",
         "title": "Renew San Francisco Business Registration Certificate",
-        "category": "license",
+        "category": "filing",
         "authority": "San Francisco Office of the Treasurer & Tax Collector",
         "description": "Most businesses operating in San Francisco must register and renew annually. Starting in 2026, renewal is due on the last day of February through the unified Annual Business Registration and Tax Form.",
         "sources": ["sftreasurer-079c2"],
@@ -12693,10 +12777,11 @@
         "title": "Renew a Visalia business tax certificate",
         "category": "filing",
         "authority": "City of Visalia Business Tax Division",
-        "description": "Renew the certificate by January 31 or July 31, whichever ends your licensing period. Late renewals incur the city’s penalty and interest.",
-        "sources": ["visalia-69c49"],
+        "description": "Renew twice a year. Payment is due January 1 for the January–June period and July 1 for July–December. The city treats payment as delinquent if it has not been received by January 31 or July 31, respectively. Check your renewal notice for the applicable penalty and interest.",
+        "sources": ["visalia-2026-business-tax-brochure"],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,7;BYMONTHDAY=-1"
+          "rrule": "FREQ=YEARLY;BYMONTH=1,7;BYMONTHDAY=1",
+          "note": "January 31 and July 31 are delinquency cutoffs, not the due dates"
         },
         "fee": {
           "basis": "varies",
@@ -12707,7 +12792,10 @@
           "rate": 25,
           "note": "25% penalty plus 1% interest for each month past the delinquent date on the renewal notice."
         },
-        "obligationType": "other"
+        "obligationType": "other",
+        "verified": {
+          "on": "2026-12-13"
+        }
       },
       {
         "id": "gross-receipts-declaration",
