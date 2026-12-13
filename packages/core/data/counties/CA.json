@@ -4942,6 +4942,36 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "truck-vending-special-business-license",
+        "title": "Get Sacramento County’s special business license for a mobile food truck",
+        "category": "license",
+        "authority": "Sacramento County Business Licensing",
+        "description": "Apply through Sacramento County Business Licensing if you will operate a covered mobile food vehicle in unincorporated Sacramento County. The special license may apply even if the business is based inside a city or outside the county. It is separate from health approval, the general business license, and the sidewalk vendor license for nonmotorized vending.",
+        "sources": ["sacramento-county-business-license-applicability", "finance-5ff3e"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },

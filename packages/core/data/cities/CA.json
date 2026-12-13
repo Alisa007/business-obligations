@@ -1693,6 +1693,27 @@
     "idPrefix": "concord",
     "items": [
       {
+        "id": "initial-local-business-registration",
+        "title": "Apply for a new Concord business license",
+        "category": "license",
+        "authority": "City of Concord Business License Division",
+        "description": "Use the City of Concord's new-license application to begin covered business activity in the city, including when you operate from an office outside Concord but conduct business inside it. If the business is based at a Concord home, submit the separate Home Based Business Application as well.",
+        "sources": ["cityofconcord-b87cf"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
         "id": "business-license",
         "title": "Renew a Concord business license",
         "category": "license",
@@ -1907,6 +1928,37 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-application",
+        "title": "Submit Concord’s separate Home Based Business Application",
+        "category": "permit",
+        "authority": "City of Concord Business License Division",
+        "description": "If your business is based at a home in Concord, complete the Home Based Business Application linked by the city in addition to the general business license application. An office outside Concord does not make this a Concord home business.",
+        "sources": ["cityofconcord-b87cf", "concord-city-home-based-business-form"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -2058,6 +2110,27 @@
     "sources": ["costamesaca-02608"],
     "idPrefix": "costa-mesa",
     "items": [
+      {
+        "id": "initial-local-business-registration",
+        "title": "Apply for a new Costa Mesa business license",
+        "category": "license",
+        "authority": "City of Costa Mesa Business Licensing",
+        "description": "Use the city’s new business license application in its TESSA portal. Do not use the renewal action for a first-time license. The application asks where the business will operate and the date business starts in Costa Mesa.",
+        "sources": ["costa-mesa-city-new-license-tessa", "costa-mesa-city-business-license-application"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
       {
         "id": "costamesa.business-license",
         "title": "Renew Costa Mesa business license",
@@ -3608,6 +3681,27 @@
     "sources": ["cityoffullerto-7f129"],
     "idPrefix": "fullerton",
     "items": [
+      {
+        "id": "initial-local-business-registration",
+        "title": "Obtain Fullerton’s Business Registration Certificate before operating",
+        "category": "license",
+        "authority": "City of Fullerton Business Registration Division",
+        "description": "For a new business, submit the city's Business Registration Application and obtain the registration certificate before starting covered business activity in Fullerton. This is the first registration, not a renewal or a state entity filing.",
+        "sources": ["cityoffullerto-7f129"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
       {
         "id": "business-registration",
         "title": "Renew Fullerton business registration certificate",
@@ -7899,6 +7993,27 @@
     "idPrefix": "orange-ca",
     "items": [
       {
+        "id": "initial-local-business-registration",
+        "title": "Apply for a new City of Orange business license",
+        "category": "license",
+        "authority": "City of Orange Business License Division",
+        "description": "Before starting covered work in Orange, submit the new business license application. Choose the city’s inside application for a business based in Orange or its outside application for work in Orange from a business based elsewhere.",
+        "sources": ["orange-city-new-license-application"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
         "id": "business-license",
         "title": "Renew Orange business license",
         "category": "license",
@@ -9038,6 +9153,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "commercial-new-license-zoning-compliance",
+        "title": "Get Richmond zoning compliance for a new commercial business license",
+        "category": "permit",
+        "authority": "City of Richmond Planning Division",
+        "description": "For a new license application involving a commercial location in Richmond, obtain zoning compliance from the city's Planning Division. This is a prerequisite for the commercial business license application even when no construction is proposed; it is not a building permit.",
+        "sources": ["ci-498ed"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -12433,6 +12578,27 @@
     "idPrefix": "temecula",
     "items": [
       {
+        "id": "initial-local-business-registration",
+        "title": "Apply for a new Temecula business license",
+        "category": "license",
+        "authority": "City of Temecula Business License Division",
+        "description": "Use the city's new business license application or the appropriate paper packet for your business location. City-based commercial operators, home businesses and outside contractors have different instructions; a home occupation form or commercial occupancy review may also apply.",
+        "sources": ["temecula-city-licensing-instructions"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
         "id": "business-license",
         "title": "Renew Temecula business license",
         "category": "license",
@@ -13048,6 +13214,27 @@
     "sources": ["cityofventura-ef628"],
     "idPrefix": "ventura-ca",
     "items": [
+      {
+        "id": "initial-local-business-registration",
+        "title": "Apply for a new City of Ventura business license",
+        "category": "license",
+        "authority": "City of Ventura Business Tax Office",
+        "description": "Use the city's application for a business based inside or outside Ventura, as applicable. For a business based at a Ventura address, obtain Planning zoning clearance before filing the license application. The city’s property-rental exception allows owners applying only to rent out their property to skip that clearance step.",
+        "sources": ["ventura-city-initial-license-application"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
       {
         "id": "business-license",
         "title": "Renew Ventura business license",
@@ -16424,16 +16611,43 @@
       "on": "2026-10-18"
     },
     "sources": ["folsom-41a13"],
-    "note": "Folsom requires businesses operating in the city to maintain a business license certificate; annual renewal notices are sent in early June and renewal payment is due June 30 through the city’s administrator portal.",
+    "note": "Folsom certificates expire June 30. The city’s payment instructions and the general annual due date in the municipal code are not the certificate expiration date.",
     "idPrefix": "folsom",
     "items": [
+      {
+        "id": "initial-local-business-registration",
+        "title": "Obtain a Folsom business license certificate before operating",
+        "category": "license",
+        "authority": "City of Folsom Business License Certificate Program",
+        "description": "Submit a new application through the city's business license certificate program and obtain the certificate before commencing covered activity in Folsom. The certificate is not transferable; close the old certificate and submit a new application after a change of ownership.",
+        "sources": [
+          "folsom-city-business-license-certificate-current",
+          "folsom-municipal-business-license-tax"
+        ],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
       {
         "id": "business-license",
         "title": "Renew the Folsom business license certificate",
         "category": "license",
         "authority": "City of Folsom Business License Certificate Program",
-        "description": "Folsom requires businesses operating in the city to maintain a business license certificate; annual renewal notices are sent in early June and renewal payment is due June 30 through the city’s administrator portal.",
-        "sources": ["folsom-41a13"],
+        "description": "The certificate expires June 30. Renew by expiration to keep it current. For the usual annual tax, the municipal code sets July 1 as the due date; the city's renewal instructions list July 31 for payment. Use your renewal notice for the applicable payment instructions and do not treat the later payment date as an extension of the existing certificate.",
+        "sources": [
+          "folsom-city-business-license-certificate-current",
+          "folsom-municipal-business-license-tax"
+        ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30"
         },
@@ -16449,7 +16663,11 @@
             "ref": "the-city-s-page-gives-no-penalty-amount"
           }
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        }
       },
       {
         "template": "city-ca-building-permit",
