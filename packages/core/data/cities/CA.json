@@ -2184,9 +2184,12 @@
         "title": "Pay at least the Daly City minimum wage",
         "category": "payment",
         "authority": "City of Daly City",
-        "description": "Daly City has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "For covered work within Daly City city limits, the general local minimum wage is $17.50 per hour in 2026 and $18.10 per hour starting January 1, 2027. The city threshold is at least two hours of work per week in the city. Post the applicable official wage notice.",
         "frequency": "ongoing",
-        "url": ["https://www.dalycity.org/388/Minimum-Wage"],
+        "url": [
+          "https://www.dalycity.org/388/Minimum-Wage",
+          "https://www.dalycity.org/DocumentCenter/View/13889/2027-Minimum-Wage-Poster_English"
+        ],
         "appliesTo": ["employees"],
         "feeDetail": {
           "basis": "none",
@@ -2196,8 +2199,16 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "minimum_wage"
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       },
       {
         "id": "daly-city-ca.city-lodging-tax-filing",
@@ -7247,9 +7258,9 @@
         "title": "Pay at least the Richmond minimum wage",
         "category": "payment",
         "authority": "City of Richmond",
-        "description": "Richmond has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "For covered work within Richmond city limits, the general local minimum wage is $19.18 per hour in 2026 and $19.61 per hour starting January 1, 2027. Use the current Richmond notice at the workplace or job site. The city rate is for covered work within the city, not throughout Contra Costa County.",
         "frequency": "ongoing",
-        "url": ["https://www.ci.richmond.ca.us/2615/Minimum-Wage-Ordinance"],
+        "url": ["https://www.richmondca.gov/2615/Minimum-Wage-Ordinance"],
         "appliesTo": ["employees"],
         "feeDetail": {
           "basis": "none",
@@ -7259,8 +7270,16 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "minimum_wage"
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       },
       {
         "id": "richmond-ca.city-lodging-tax-filing",
@@ -8401,9 +8420,12 @@
         "title": "Pay at least the San Diego minimum wage",
         "category": "payment",
         "authority": "City of San Diego",
-        "description": "San Diego has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "For covered work within San Diego city limits, the general local minimum wage is $17.75 per hour in 2026 and $18.35 per hour starting January 1, 2027. The general ordinance applies at two or more work hours in the city in a workweek. Post the applicable notice and check separately for higher sector rates, including the covered hospitality ordinance.",
         "frequency": "ongoing",
-        "url": ["https://www.sandiego.gov/olse/minimum-wage/earned-sick-leave"],
+        "url": [
+          "https://www.sandiego.gov/olse/minimum-wage/earned-sick-leave",
+          "https://www.sandiego.gov/sites/default/files/2026-09/2027-minimum-wage-notice-5-languages-sept-2026.pdf"
+        ],
         "appliesTo": ["employees"],
         "feeDetail": {
           "basis": "none",
@@ -8413,8 +8435,16 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "minimum_wage"
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       },
       {
         "id": "san-diego.paid-sick-leave-check",
@@ -8458,6 +8488,40 @@
         "verificationLevel": "requirement",
         "kind": "prompt",
         "activities": ["sidewalk-vending", "sidewalk-vendor", "sidewalk_vending", "sidewalk_vendor"]
+      },
+      {
+        "id": "san-diego.hospitality-minimum-wage",
+        "title": "Check San Diego’s separate hospitality minimum wage",
+        "category": "payment",
+        "authority": "San Diego Office of Labor Standards and Enforcement",
+        "description": "Check the separate hospitality ordinance for hotels with at least 150 guest rooms, the four named event centers, qualifying amusement parks, and qualifying contractors or tenants operating on-site for at least 30 days in a calendar year. For covered workers, rates starting July 1, 2026 are $19.00 per hour at hotels and amusement parks and $21.06 at event centers. The respective rates rise to $20.50 and $22.00 starting July 1, 2027. Check the worksite, hours and venue eligibility, post the official notice and provide the required written notice to employees.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.sandiego.gov/olse/minimum-wage/hospitality",
+          "https://www.sandiego.gov/sites/default/files/2026-08/hmwo-fact-sheet-employer.pdf"
+        ],
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-13",
+        "verificationLevel": "requirement",
+        "obligationType": "minimum_wage",
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "kind": "prompt",
+        "naics": ["721110", "713110"],
+        "activities": ["covered-hospitality-worksite", "hospitality-event-center", "event-venue"]
       }
     ],
     "sourceUrl": ["https://www.sandiego.gov/treasurer/taxesfees/btax"],
@@ -9590,6 +9654,34 @@
         ],
         "obligationType": "certificate_of_occupancy",
         "kind": "prompt"
+      },
+      {
+        "id": "san-mateo.minimum-wage",
+        "title": "Pay at least the San Mateo minimum wage",
+        "category": "payment",
+        "authority": "City of San Mateo",
+        "description": "For covered work within San Mateo city limits, the general local minimum wage is $18.60 per hour in 2026 and $19.25 per hour starting January 1, 2027. The city threshold is at least two hours of work per week in the city. Post the applicable official wage notice.",
+        "frequency": "ongoing",
+        "url": ["https://www.cityofsanmateo.org/3278/Minimum-Wage"],
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-13",
+        "verificationLevel": "requirement",
+        "obligationType": "minimum_wage",
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "sourceUrl": ["https://cityofsanmateo.org/index.aspx?NID=304"],
@@ -10244,6 +10336,34 @@
           "residential-rental-property",
           "long-term-residential-rental"
         ],
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "santa-rosa.minimum-wage",
+        "title": "Pay at least the Santa Rosa minimum wage",
+        "category": "payment",
+        "authority": "City of Santa Rosa",
+        "description": "For covered work within Santa Rosa city limits, the general local minimum wage is $18.21 per hour in 2026 and $18.83 per hour starting January 1, 2027. The ordinance generally covers employees who work at least two hours a week in Santa Rosa, regardless of where the employer is based. The 2027 rate does not vary by business size. Post the applicable official notice.",
+        "frequency": "ongoing",
+        "url": ["https://www.srcity.org/3164/Minimum-Wage"],
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-13",
+        "verificationLevel": "requirement",
+        "obligationType": "minimum_wage",
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
         "appliesWhen": [
           {
             "field": "inUnincorporatedArea",
@@ -20091,7 +20211,7 @@
         "title": "Pay at least the Palo Alto minimum wage",
         "category": "payment",
         "authority": "City of Palo Alto",
-        "description": "Palo Alto has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "For covered work within Palo Alto city limits, the general local minimum wage is $18.70 per hour in 2026 and $19.25 per hour starting January 1, 2027. The city threshold is at least two hours of work per week in the city. Post the applicable official wage notice.",
         "frequency": "ongoing",
         "url": ["https://www.paloalto.gov/Business/Minimum-Wage"],
         "appliesTo": ["employees"],
@@ -20103,8 +20223,16 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "minimum_wage"
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       },
       {
         "id": "palo-alto.home-business-registry-exemption",
@@ -23256,6 +23384,34 @@
         "frequency": "ongoing",
         "kind": "prompt",
         "verificationLevel": "page_only"
+      },
+      {
+        "id": "cupertino.minimum-wage",
+        "title": "Pay at least the Cupertino minimum wage",
+        "category": "payment",
+        "authority": "City of Cupertino",
+        "description": "For covered work within Cupertino city limits, the general local minimum wage is $18.70 per hour in 2026 and $19.25 per hour starting January 1, 2027. The city threshold is at least two hours of work per week in the city. Post the applicable official wage notice.",
+        "frequency": "ongoing",
+        "url": ["https://www.cupertino.gov/wagewatch"],
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-13",
+        "verificationLevel": "requirement",
+        "obligationType": "minimum_wage",
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -33765,10 +33921,11 @@
         "title": "Pay at least the Menlo Park minimum wage",
         "category": "payment",
         "authority": "City of Menlo Park",
-        "description": "Menlo Park has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "For covered work within Menlo Park city limits, the general local minimum wage is $17.55 per hour in 2026 and $18.05 per hour starting January 1, 2027. The city threshold is at least two hours of work per week in the city. Post the applicable official wage notice.",
         "frequency": "ongoing",
         "url": [
-          "https://www.menlopark.gov/Government/Departments/City-Managers-Office/Economic-development/Local-minimum-wage-ordinance"
+          "https://www.menlopark.gov/Government/Departments/City-Managers-Office/Economic-development/Local-minimum-wage-ordinance",
+          "https://www.smcgov.org/ceo/2026-minimum-wage-reference-chart"
         ],
         "appliesTo": ["employees"],
         "feeDetail": {
@@ -33779,8 +33936,16 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "minimum_wage"
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       },
       {
         "id": "menlo-park-ca.city-lodging-tax-filing",

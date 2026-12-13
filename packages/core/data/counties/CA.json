@@ -8813,6 +8813,38 @@
           "food-booth",
           "food-event-organizer"
         ]
+      },
+      {
+        "id": "san-mateo-ca.unincorporated-minimum-wage",
+        "title": "Pay the minimum wage for unincorporated San Mateo County work",
+        "category": "payment",
+        "authority": "San Mateo County Office of Labor Standards and Enforcement",
+        "description": "For covered employees working at least two hours per week in unincorporated San Mateo County, the general local minimum wage is $17.95 per hour in 2026 and $18.58 per hour starting January 1, 2027. Post the applicable county notice. Incorporated cities, including the City of San Mateo, have separate coverage and rates.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.smcgov.org/ceo/unincorporated-minimum-wage",
+          "https://www.smcgov.org/sites/default/files/2026-10/2027%20County%20Minimum%20Wage%20Notice_All%20Languages.pdf"
+        ],
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-13",
+        "verificationLevel": "requirement",
+        "obligationType": "minimum_wage",
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee; this is a wage requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "==",
+            "value": true
+          }
+        ],
+        "requiresUnincorporatedLocation": true
       }
     ],
     "checkedOn": "2026-10-16",
