@@ -21,10 +21,12 @@
   ],
   "scripts": {
     "build": "npm run check:json-keys && tsup",
+    "gen:schema": "node scripts/gen-schema.mjs",
+    "check:schema": "node scripts/gen-schema.mjs --check",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:update": "vitest run -u",
-    "check": "npm run check:json-keys && npm run typecheck && npm test",
+    "check": "npm run check:json-keys && npm run check:schema && npm run typecheck && npm test",
     "prepack": "node scripts/prepack.mjs",
     "prepublishOnly": "npm run check && npm run build && npm run size",
     "coverage": "node scripts/coverage.mjs",
@@ -37,6 +39,7 @@
     "@types/node": "^26.6.11",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
+    "ts-json-schema-generator": "^2.10.0",
     "tsup": "^9.0.0",
     "typescript": "^6.0.3",
     "vitest": "^5.0.5"

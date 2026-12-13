@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Alisa007/business-obligations/schema/business-profile.schema.json",
+  "title": "BusinessProfile",
+  "description": "Input to getComplianceItems(). `state` is derived from `zip` when omitted; `zip` may be omitted when `state` is given.",
+  "type": "object",
+  "required": ["entityType", "city", "county"],
+  "anyOf": [
+    {
+      "required": ["zip"]
+    },
+    {
+      "required": ["state"]
+    }
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "industry": {
+            "const": "alcohol"
+          }
+        },
+        "required": ["industry"]
+      },
+      "then": {
+        "required": ["alcoholActivity"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "industry": {
+            "const": "transportation"
+          }
+        },
+        "required": ["industry"]
+      },
+      "then": {
+        "required": ["commercialVehicles"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "entityType": {
+            "enum": ["pllc", "pc", "llp"]
+          }
+        },
+        "required": ["entityType"]
+      },
+      "then": {
+        "required": ["profession"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "industry": {
+            "const": "professional_services"
+          }
+        },
+        "required": ["industry"]
+      },
+      "then": {
+        "required": ["profession"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "industry": {
+            "const": "cannabis"
+          }
+        },
+        "required": ["industry"]
+      },
+      "then": {
+        "required": ["cannabisActivity"]
+      }
+    }
+  ]
+}
