@@ -1,14 +1,14 @@
 import { countyLabel } from "../jurisdiction";
 import { hasEmployees } from "../entity";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
-import { source } from "./sources";
+import { checked, source } from "./sources";
 
 type Work = NonNullable<ResolvedProfile["projectTypes"]>[number];
 
 const has = (p: ResolvedProfile, ...work: Work[]) => !!p.projectTypes?.some((t) => work.includes(t));
 
 const draft = (
-  item: Pick<ItemDraft, "title" | "category" | "authority" | "description" | "reason"> & {
+  item: Pick<ItemDraft, "title" | "category" | "authority" | "description" | "reason" | "provenance"> & {
     url: string;
     jurisdiction: ItemDraft["jurisdiction"];
     state?: string;
@@ -68,6 +68,7 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
         draft({
           title: "Check lead-safe firm and renovator certification for this work",
           category: "license",
+          provenance: checked("2026-12-10"),
           jurisdiction: "federal",
           authority: "U.S. Environmental Protection Agency",
           description:
@@ -86,6 +87,7 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
         draft({
           title: "Check the asbestos notice required before demolition or renovation",
           category: "filing",
+          provenance: checked("2026-12-10"),
           jurisdiction: "federal",
           authority: "U.S. Environmental Protection Agency or its delegated agency",
           description:
@@ -106,6 +108,7 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
         draft({
           title: "Train employees on construction site hazards",
           category: "recordkeeping",
+          provenance: checked("2026-12-04"),
           jurisdiction: "federal",
           authority: "Occupational Safety and Health Administration",
           description:

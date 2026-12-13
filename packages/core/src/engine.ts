@@ -474,7 +474,7 @@ export function evaluate(input: BusinessProfile, options: EvaluateOptions = {}):
             item.recurrence = recurrence;
           }
         }
-        item.provenance = describeProvenance(d.provenance ?? provenanceFor(item), asOf, DATA_VERSION);
+        item.provenance = describeProvenance(provenanceFor(item, d.provenance), asOf, DATA_VERSION);
         if (!item.url.length && item.provenance.sources.length) {
           item.url = item.provenance.sources;
         }

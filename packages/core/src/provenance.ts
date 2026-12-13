@@ -1,4 +1,4 @@
-import provenance from "../data/provenance.json";
+import { stateInfo } from "./data";
 import { addDays } from "./iso";
 import type { ComplianceItem, Provenance, SourceKind, SourceRef } from "./types";
 
@@ -37,24 +37,15 @@ export function describeProvenance(p: Provenance, asOf: string, compiledOn: stri
   return out;
 }
 
-/** One entry of `data/provenance.json`: how an item was checked, keyed by its stable id. */
-interface ProvenanceRecord {
-  confidence: Provenance["confidence"];
-  checkedOn?: string;
-  /** Sources the check read, in addition to the item's own `url` list. */
-  sources?: string[];
-}
-
-const registry = provenance as Record<string, ProvenanceRecord>;
-
 /**
- * Where an item's data comes from: its record in `data/provenance.json`, keyed by the item's id, which does not
- * depend on the profile. An item with no record was never individually checked, so it is `compiled` and cites only
- * its own `url` list.
+ * Where an item's data comes from. A rule that checked its item against official pages says so on the draft
+ * (`provenance`); items built from a state's data are recorded in that state's `provenance` map. An item with
+ * neither was never individually checked, so it is `compiled`. The item's own `url` list is always cited.
  */
-export function provenanceFor(item: ComplianceItem): Provenance {
-  const url = item.url ?? [];
-  const record = registry[item.id];
+export function provenanceFor(item: ComplianceItem, declared?: Provenance): Provenance {
+  const url = item.url;
+  const record: { confidence: Provenance["confidence"]; checkedOn?: string; sources?: string[] } | undefined =
+    declared ?? (item.state ? stateRecord({ ...item, state: item.state }) : undefined);
   if (!record) {
     return { confidence: "compiled", sources: url };
   }
@@ -63,4 +54,10 @@ export function provenanceFor(item: ComplianceItem): Provenance {
     ...(record.checkedOn ? { checkedOn: record.checkedOn } : {}),
     sources: [...new Set([...(record.sources ?? []), ...url])],
   };
+}
+
+function stateRecord(item: ComplianceItem & { state: string }) {
+  const prefix = `${item.ruleId}:${item.state}`;
+  const key = item.id.startsWith(prefix) ? `${item.ruleId}${item.id.slice(prefix.length)}` : item.ruleId;
+  return stateInfo(item.state).provenance[key];
 }

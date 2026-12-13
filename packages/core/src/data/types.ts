@@ -345,6 +345,15 @@ export interface StateInfo {
   /** State agency taking trade names when it is not the entity filing agency. */
   dbaAuthority?: Required<Agency>;
   industry: IndustryAuthorities;
+  /**
+   * How each item the rules build for this state was checked, keyed by the item's id without the state code
+   * (`state.sales-tax`, or `state.sales-tax:<key>` when a rule returns several items). An item with no entry
+   * was never individually checked.
+   */
+  provenance: Record<
+    string,
+    { confidence: "checked" | "unconfirmed"; checkedOn: string; sources?: string[] }
+  >;
   verification: {
     checkedOn: string;
     scope: string;

@@ -1,7 +1,7 @@
 import { capitalized, ENTITY_NAMES, TAX_TREATMENT_NAMES } from "../entity-names";
 import { hasEmployees } from "../entity";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
-import { source } from "./sources";
+import { checked, source } from "./sources";
 
 const needsEin = (p: ResolvedProfile) => p.entityType !== "sole_proprietorship" || hasEmployees(p);
 
@@ -177,6 +177,7 @@ const federalRuleDefinitions: Rule[] = [
     items: (p) => ({
       title: "Obtain an Employer Identification Number (EIN)",
       category: "registration",
+      provenance: checked("2026-10-18", "irs-instructions-iss4"),
       jurisdiction: "federal",
       authority: "IRS",
       description: "Free, one-time federal tax ID needed for tax filings, payroll and bank accounts.",
@@ -201,6 +202,11 @@ const federalRuleDefinitions: Rule[] = [
       return {
         title: `File federal income tax return: ${form}`,
         category: "filing",
+        provenance: checked(
+          "2026-10-18",
+          "irs-small-businesses-self-employed-first-quarter-tax-calendar",
+          "irs-small-businesses-self-employed-second-quarter-tax-calendar",
+        ),
         jurisdiction: "federal",
         authority: "IRS",
         description: "Annual federal income tax return (extensions available via Form 7004 / 4868).",
@@ -230,6 +236,7 @@ const federalRuleDefinitions: Rule[] = [
           ? "Pay federal estimated corporate income tax"
           : "Pay federal estimated income tax (owners)",
       category: "payment",
+      provenance: checked("2026-10-18", "irs-small-businesses-self-employed-second-quarter-tax-calendar"),
       jurisdiction: "federal",
       authority: "IRS",
       description:
@@ -254,6 +261,11 @@ const federalRuleDefinitions: Rule[] = [
         {
           title: "Deposit federal payroll taxes",
           category: "payment",
+          provenance: checked(
+            "2026-10-18",
+            "irs-small-businesses-self-employed-employment-tax-due-dates",
+            "irs-publications-p15",
+          ),
           jurisdiction: "federal",
           authority: "IRS",
           description: "Withheld income tax, Social Security and Medicare, plus employer share, via EFTPS.",
@@ -275,6 +287,7 @@ const federalRuleDefinitions: Rule[] = [
         {
           title: "File Form 941 (Employer's Quarterly Federal Tax Return)",
           category: "filing",
+          provenance: checked("2026-10-18", "irs-publications-p15"),
           jurisdiction: "federal",
           authority: "IRS",
           description: "Quarterly reconciliation of wages and payroll taxes.",
@@ -288,6 +301,7 @@ const federalRuleDefinitions: Rule[] = [
         {
           title: "File Form 940 (Federal Unemployment Tax)",
           category: "filing",
+          provenance: checked("2026-10-18"),
           jurisdiction: "federal",
           authority: "IRS",
           description: "Annual FUTA return and payment.",
@@ -301,6 +315,7 @@ const federalRuleDefinitions: Rule[] = [
         {
           title: "Issue Forms W-2 and file W-3",
           category: "filing",
+          provenance: checked("2026-10-18"),
           jurisdiction: "federal",
           authority: "IRS / SSA",
           description: "Wage statements to employees and transmittal to the SSA.",
@@ -312,6 +327,7 @@ const federalRuleDefinitions: Rule[] = [
         {
           title: "Complete Form I-9 for each new hire",
           category: "recordkeeping",
+          provenance: checked("2026-10-18"),
           jurisdiction: "federal",
           authority: "USCIS",
           description:
@@ -331,6 +347,7 @@ const federalRuleDefinitions: Rule[] = [
     items: () => ({
       title: "Display required federal labor law posters",
       category: "recordkeeping",
+      provenance: checked("2026-10-19"),
       jurisdiction: "federal",
       authority: "U.S. Department of Labor",
       description:
@@ -348,6 +365,11 @@ const federalRuleDefinitions: Rule[] = [
     items: (p) => ({
       title: "File Form 1099-NEC for independent contractors",
       category: "filing",
+      provenance: checked(
+        "2026-10-18",
+        "irs-small-businesses-self-employed-am-i-required-to-file-a-form-1099-or-other-information-return",
+        "irs-small-businesses-self-employed-first-quarter-tax-calendar",
+      ),
       jurisdiction: "federal",
       authority: "IRS",
       description:
@@ -368,6 +390,7 @@ const federalRuleDefinitions: Rule[] = [
     items: () => ({
       title: "Apply for federal tax-exempt status (Form 1023 or 1023-EZ)",
       category: "registration",
+      provenance: checked("2026-10-19"),
       jurisdiction: "federal",
       authority: "IRS",
       description:
@@ -392,6 +415,7 @@ const federalRuleDefinitions: Rule[] = [
       {
         title: "Furnish Form 1095-C to full-time employees",
         category: "filing",
+        provenance: checked("2026-10-19", "irs-employers-employer-shared-responsibility-provisions"),
         jurisdiction: "federal",
         authority: "IRS",
         description:
@@ -405,6 +429,7 @@ const federalRuleDefinitions: Rule[] = [
       {
         title: "File Forms 1094-C and 1095-C with the IRS",
         category: "filing",
+        provenance: checked("2026-10-19", "irs-forms-pubs-about-form-1094-c"),
         jurisdiction: "federal",
         authority: "IRS",
         description:
@@ -426,6 +451,7 @@ const federalRuleDefinitions: Rule[] = [
     items: (p) => ({
       title: "File the EEO-1 Component 1 workforce report",
       category: "filing",
+      provenance: checked("2026-10-18", "eeoc-data-eeo-data-collections"),
       jurisdiction: "federal",
       authority: "U.S. Equal Employment Opportunity Commission",
       description:
@@ -447,6 +473,7 @@ const federalRuleDefinitions: Rule[] = [
       {
         title: "Keep OSHA injury and illness records and post the annual summary (Form 300A)",
         category: "recordkeeping",
+        provenance: checked("2026-10-19", "osha-recordkeeping"),
         jurisdiction: "federal",
         authority: "OSHA",
         description:
@@ -466,6 +493,7 @@ const federalRuleDefinitions: Rule[] = [
             {
               title: "Submit OSHA injury and illness data electronically",
               category: "filing" as const,
+              provenance: checked("2026-10-19", "osha-injuryreporting"),
               jurisdiction: "federal" as const,
               authority: "OSHA",
               description:
@@ -490,6 +518,7 @@ const federalRuleDefinitions: Rule[] = [
           ? "Obtain TTB permit/registration to produce alcohol (brewer's notice, winery or distilled spirits plant)"
           : `Obtain TTB basic permit to ${p.alcoholActivity === "import" ? "import" : "wholesale"} alcohol`,
       category: "permit",
+      provenance: checked("2026-10-19", "ttb-regulated-commodities-beverage-alcohol"),
       jurisdiction: "federal",
       authority: "Alcohol and Tobacco Tax and Trade Bureau (TTB)",
       description:

@@ -16,7 +16,7 @@ import {
   californiaStormwaterLicenseRule,
 } from "./california-permits";
 import { californiaChildCareChecklist, isCaliforniaFamilyChildCareHome } from "./california-local-audit";
-import { source } from "./sources";
+import { checked, source } from "./sources";
 
 const auth = industryAuthorities;
 
@@ -333,6 +333,7 @@ export const industryRules: Rule[] = [
       {
         title: "Obtain organizational NPI and comply with HIPAA",
         category: "registration",
+        provenance: checked("2026-10-19"),
         jurisdiction: "federal",
         authority: "CMS / HHS",
         description:
@@ -403,6 +404,7 @@ export const industryRules: Rule[] = [
         {
           title: "Confirm federal controlled-substance status and tax treatment (IRC §280E)",
           category: "recordkeeping" as const,
+          provenance: checked("2026-10-19"),
           jurisdiction: "federal" as const,
           authority: "DEA / IRS",
           description:
@@ -454,6 +456,7 @@ export const industryRules: Rule[] = [
     items: () => ({
       title: "Register with FMCSA for a USDOT number",
       category: "registration",
+      provenance: checked("2026-10-19"),
       jurisdiction: "federal",
       authority: "FMCSA",
       description:

@@ -1,4 +1,3 @@
-import provenanceRegistry from "../data/provenance.json";
 import { describe, expect, it } from "vitest";
 import {
   STATES,
@@ -64,7 +63,7 @@ describe("structured fees", () => {
   it("attaches cost and penalty to annual report items", () => {
     const r = evaluate({ ...llc, zip: "10001", city: "New York", county: "New York" }, { asOf });
     const item = r.items.find((i) => i.id.startsWith("state.annual-report"));
-    expect(item?.cost?.currency).toBe("USD");
+    expect(item?.cost.currency).toBe("USD");
   });
 
   it("scales per-member fees with ownerCount and clamps to the maximum", () => {
@@ -133,24 +132,24 @@ describe("provenance", () => {
   it("marks verified annual reports as checked with sources", () => {
     const r = evaluate(llc, { asOf });
     const report = r.items.find((i) => i.id.startsWith("state.annual-report"));
-    expect(report?.provenance?.confidence).toBeDefined();
-    if (report?.provenance?.confidence === "checked") {
+    expect(report?.provenance.confidence).toBeDefined();
+    if (report?.provenance.confidence === "checked") {
       expect(report.provenance.sources.length).toBeGreaterThan(0);
       expect(report.provenance.checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });
 
-  it("marks federal items as checked only when data/provenance.json lists them", () => {
+  it("marks a federal item as checked only when its draft declares a check date", () => {
     const r = evaluate(llc, { asOf });
     for (const fed of r.items.filter((i) => i.jurisdiction === "federal")) {
-      expect(fed.provenance?.confidence, fed.id).toBe(fed.id in provenanceRegistry ? "checked" : "compiled");
+      expect(fed.provenance.confidence, fed.id).toBe(fed.provenance.checkedOn ? "checked" : "compiled");
     }
   });
 
   it("uses the checked Tennessee LP fee", () => {
     const r = evaluate({ entityType: "lp", zip: "37201", city: "Nashville", county: "Davidson" }, { asOf });
     const report = r.items.find((i) => i.id.startsWith("state.annual-report"));
-    expect(report?.provenance?.confidence).toBe("checked");
+    expect(report?.provenance.confidence).toBe("checked");
   });
 });
 
@@ -207,7 +206,7 @@ describe("gross-receipts and margin taxes", () => {
 
   it("marks structured entity tax data as checked", () => {
     const item = evaluate(ohio, { asOf }).items.find((i) => i.id.startsWith("state.entity-tax"));
-    expect(item?.provenance?.confidence).toBe("checked");
+    expect(item?.provenance.confidence).toBe("checked");
   });
 });
 

@@ -31,6 +31,7 @@
     "industry",
     "cannabis",
     "links",
+    "provenance",
     "verification"
   ],
   "allOf": [
@@ -552,6 +553,24 @@
         },
         "dba": {
           "$ref": "common.schema.json#/$defs/httpsUrlList"
+        }
+      }
+    },
+    "provenance": {
+      "description": "How each item the rules build for this state was checked, keyed by the item id without the state code.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["confidence", "checkedOn"],
+        "properties": {
+          "confidence": { "enum": ["checked", "unconfirmed"] },
+          "checkedOn": { "$ref": "common.schema.json#/$defs/isoDate" },
+          "sources": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "common.schema.json#/$defs/httpsUrl" }
+          }
         }
       }
     },
