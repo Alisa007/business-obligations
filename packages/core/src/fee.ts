@@ -1,9 +1,15 @@
-import { statedPenalty, type FeeDetail, type Penalty, type StatedPenalty } from "./data/types";
+import {
+  statedPenalty,
+  type FeeDetail,
+  type FeeFields,
+  type Penalty,
+  type StatedPenalty,
+} from "./data/types";
 
 const money = (n: number) => `$${Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2)}`;
 
 /** The headline of a fee, from its numbers alone. */
-function headline(fd: FeeDetail, limits: string[]): string {
+function headline(fd: FeeFields, limits: string[]): string {
   const { amount, online, paper, perUnit, freeUnits, min, max, rate } = fd;
   const unit = fd.basis === "per_member" ? "member" : "partner";
   switch (fd.basis) {
@@ -74,7 +80,7 @@ function headline(fd: FeeDetail, limits: string[]): string {
  * paper)", "$100 per partner (minimum $200, maximum $5,000)") and `note` adds the qualifier that numbers cannot carry
  * ("annual tax", "$0 for nonprofit corporations"). The fee is written once, in the data's `feeDetail`.
  */
-export function describeFee(fd: FeeDetail): string {
+export function describeFee(fd: FeeFields): string {
   if (fd.basis === "tiered") {
     return fd.tiers?.length
       ? fd.tiers.map((tier) => `${tier.label}: ${describeFee(tier)}`).join("; ")
@@ -95,7 +101,14 @@ export function describeFee(fd: FeeDetail): string {
 
 /** The `cost` of an item; unknown keeps the missing-research state visible to consumers. */
 export function feeCost(it: { feeDetail: FeeDetail }) {
-  return { cost: { ...it.feeDetail, currency: "USD" as const } };
+  // `free` is written without an amount; the result keeps saying 0.
+  return {
+    cost: {
+      ...it.feeDetail,
+      ...(it.feeDetail.basis === "free" ? { amount: 0 } : {}),
+      currency: "USD" as const,
+    },
+  };
 }
 
 /** The display text of a stated penalty, including percentages, per-item charges and ranges. */
