@@ -97,7 +97,7 @@ describe("California hotel and concessionaire workers (batch 162)", () => {
       kind: "prompt",
       jurisdiction: "city",
       provenance: { checkedOn: date },
-      cost: { basis: "none", amount: 0 },
+      cost: { basis: "free", amount: 0 },
     });
     expect(i?.description).toContain(detail);
     const d = i?.description ?? "";

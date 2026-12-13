@@ -50,60 +50,111 @@ import WA from "../../data/counties/WA.json";
 import WI from "../../data/counties/WI.json";
 import WV from "../../data/counties/WV.json";
 import WY from "../../data/counties/WY.json";
-import { places } from "./normalize";
+import AK_SOURCES from "../../data/sources/AK.json";
+import AL_SOURCES from "../../data/sources/AL.json";
+import AR_SOURCES from "../../data/sources/AR.json";
+import AZ_SOURCES from "../../data/sources/AZ.json";
+import CA_SOURCES from "../../data/sources/CA.json";
+import CO_SOURCES from "../../data/sources/CO.json";
+import CT_SOURCES from "../../data/sources/CT.json";
+import DC_SOURCES from "../../data/sources/DC.json";
+import DE_SOURCES from "../../data/sources/DE.json";
+import FL_SOURCES from "../../data/sources/FL.json";
+import GA_SOURCES from "../../data/sources/GA.json";
+import HI_SOURCES from "../../data/sources/HI.json";
+import IA_SOURCES from "../../data/sources/IA.json";
+import ID_SOURCES from "../../data/sources/ID.json";
+import IL_SOURCES from "../../data/sources/IL.json";
+import IN_SOURCES from "../../data/sources/IN.json";
+import KS_SOURCES from "../../data/sources/KS.json";
+import KY_SOURCES from "../../data/sources/KY.json";
+import LA_SOURCES from "../../data/sources/LA.json";
+import MA_SOURCES from "../../data/sources/MA.json";
+import MD_SOURCES from "../../data/sources/MD.json";
+import ME_SOURCES from "../../data/sources/ME.json";
+import MI_SOURCES from "../../data/sources/MI.json";
+import MN_SOURCES from "../../data/sources/MN.json";
+import MO_SOURCES from "../../data/sources/MO.json";
+import MS_SOURCES from "../../data/sources/MS.json";
+import MT_SOURCES from "../../data/sources/MT.json";
+import NC_SOURCES from "../../data/sources/NC.json";
+import ND_SOURCES from "../../data/sources/ND.json";
+import NE_SOURCES from "../../data/sources/NE.json";
+import NH_SOURCES from "../../data/sources/NH.json";
+import NJ_SOURCES from "../../data/sources/NJ.json";
+import NM_SOURCES from "../../data/sources/NM.json";
+import NV_SOURCES from "../../data/sources/NV.json";
+import NY_SOURCES from "../../data/sources/NY.json";
+import OH_SOURCES from "../../data/sources/OH.json";
+import OK_SOURCES from "../../data/sources/OK.json";
+import OR_SOURCES from "../../data/sources/OR.json";
+import PA_SOURCES from "../../data/sources/PA.json";
+import RI_SOURCES from "../../data/sources/RI.json";
+import SC_SOURCES from "../../data/sources/SC.json";
+import SD_SOURCES from "../../data/sources/SD.json";
+import TN_SOURCES from "../../data/sources/TN.json";
+import TX_SOURCES from "../../data/sources/TX.json";
+import UT_SOURCES from "../../data/sources/UT.json";
+import VA_SOURCES from "../../data/sources/VA.json";
+import VT_SOURCES from "../../data/sources/VT.json";
+import WA_SOURCES from "../../data/sources/WA.json";
+import WI_SOURCES from "../../data/sources/WI.json";
+import WV_SOURCES from "../../data/sources/WV.json";
+import WY_SOURCES from "../../data/sources/WY.json";
+import { places } from "./stored";
 import type { CountyJurisdiction } from "./types";
 
 /** County rule seeds by state code. A state with no seeded counties has an empty list. */
 export const COUNTIES: Record<string, CountyJurisdiction[]> = {
-  AK: /* @__PURE__ */ places<CountyJurisdiction>("AK", AK),
-  AL: /* @__PURE__ */ places<CountyJurisdiction>("AL", AL),
-  AR: /* @__PURE__ */ places<CountyJurisdiction>("AR", AR),
-  AZ: /* @__PURE__ */ places<CountyJurisdiction>("AZ", AZ),
-  CA: /* @__PURE__ */ places<CountyJurisdiction>("CA", CA),
-  CO: /* @__PURE__ */ places<CountyJurisdiction>("CO", CO),
-  CT: /* @__PURE__ */ places<CountyJurisdiction>("CT", CT),
-  DC: /* @__PURE__ */ places<CountyJurisdiction>("DC", DC),
-  DE: /* @__PURE__ */ places<CountyJurisdiction>("DE", DE),
-  FL: /* @__PURE__ */ places<CountyJurisdiction>("FL", FL),
-  GA: /* @__PURE__ */ places<CountyJurisdiction>("GA", GA),
-  HI: /* @__PURE__ */ places<CountyJurisdiction>("HI", HI),
-  IA: /* @__PURE__ */ places<CountyJurisdiction>("IA", IA),
-  ID: /* @__PURE__ */ places<CountyJurisdiction>("ID", ID),
-  IL: /* @__PURE__ */ places<CountyJurisdiction>("IL", IL),
-  IN: /* @__PURE__ */ places<CountyJurisdiction>("IN", IN),
-  KS: /* @__PURE__ */ places<CountyJurisdiction>("KS", KS),
-  KY: /* @__PURE__ */ places<CountyJurisdiction>("KY", KY),
-  LA: /* @__PURE__ */ places<CountyJurisdiction>("LA", LA),
-  MA: /* @__PURE__ */ places<CountyJurisdiction>("MA", MA),
-  MD: /* @__PURE__ */ places<CountyJurisdiction>("MD", MD),
-  ME: /* @__PURE__ */ places<CountyJurisdiction>("ME", ME),
-  MI: /* @__PURE__ */ places<CountyJurisdiction>("MI", MI),
-  MN: /* @__PURE__ */ places<CountyJurisdiction>("MN", MN),
-  MO: /* @__PURE__ */ places<CountyJurisdiction>("MO", MO),
-  MS: /* @__PURE__ */ places<CountyJurisdiction>("MS", MS),
-  MT: /* @__PURE__ */ places<CountyJurisdiction>("MT", MT),
-  NC: /* @__PURE__ */ places<CountyJurisdiction>("NC", NC),
-  ND: /* @__PURE__ */ places<CountyJurisdiction>("ND", ND),
-  NE: /* @__PURE__ */ places<CountyJurisdiction>("NE", NE),
-  NH: /* @__PURE__ */ places<CountyJurisdiction>("NH", NH),
-  NJ: /* @__PURE__ */ places<CountyJurisdiction>("NJ", NJ),
-  NM: /* @__PURE__ */ places<CountyJurisdiction>("NM", NM),
-  NV: /* @__PURE__ */ places<CountyJurisdiction>("NV", NV),
-  NY: /* @__PURE__ */ places<CountyJurisdiction>("NY", NY),
-  OH: /* @__PURE__ */ places<CountyJurisdiction>("OH", OH),
-  OK: /* @__PURE__ */ places<CountyJurisdiction>("OK", OK),
-  OR: /* @__PURE__ */ places<CountyJurisdiction>("OR", OR),
-  PA: /* @__PURE__ */ places<CountyJurisdiction>("PA", PA),
-  RI: /* @__PURE__ */ places<CountyJurisdiction>("RI", RI),
-  SC: /* @__PURE__ */ places<CountyJurisdiction>("SC", SC),
-  SD: /* @__PURE__ */ places<CountyJurisdiction>("SD", SD),
-  TN: /* @__PURE__ */ places<CountyJurisdiction>("TN", TN),
-  TX: /* @__PURE__ */ places<CountyJurisdiction>("TX", TX),
-  UT: /* @__PURE__ */ places<CountyJurisdiction>("UT", UT),
-  VA: /* @__PURE__ */ places<CountyJurisdiction>("VA", VA),
-  VT: /* @__PURE__ */ places<CountyJurisdiction>("VT", VT),
-  WA: /* @__PURE__ */ places<CountyJurisdiction>("WA", WA),
-  WI: /* @__PURE__ */ places<CountyJurisdiction>("WI", WI),
-  WV: /* @__PURE__ */ places<CountyJurisdiction>("WV", WV),
-  WY: /* @__PURE__ */ places<CountyJurisdiction>("WY", WY),
+  AK: /* @__PURE__ */ places<CountyJurisdiction>("AK", AK, AK_SOURCES),
+  AL: /* @__PURE__ */ places<CountyJurisdiction>("AL", AL, AL_SOURCES),
+  AR: /* @__PURE__ */ places<CountyJurisdiction>("AR", AR, AR_SOURCES),
+  AZ: /* @__PURE__ */ places<CountyJurisdiction>("AZ", AZ, AZ_SOURCES),
+  CA: /* @__PURE__ */ places<CountyJurisdiction>("CA", CA, CA_SOURCES),
+  CO: /* @__PURE__ */ places<CountyJurisdiction>("CO", CO, CO_SOURCES),
+  CT: /* @__PURE__ */ places<CountyJurisdiction>("CT", CT, CT_SOURCES),
+  DC: /* @__PURE__ */ places<CountyJurisdiction>("DC", DC, DC_SOURCES),
+  DE: /* @__PURE__ */ places<CountyJurisdiction>("DE", DE, DE_SOURCES),
+  FL: /* @__PURE__ */ places<CountyJurisdiction>("FL", FL, FL_SOURCES),
+  GA: /* @__PURE__ */ places<CountyJurisdiction>("GA", GA, GA_SOURCES),
+  HI: /* @__PURE__ */ places<CountyJurisdiction>("HI", HI, HI_SOURCES),
+  IA: /* @__PURE__ */ places<CountyJurisdiction>("IA", IA, IA_SOURCES),
+  ID: /* @__PURE__ */ places<CountyJurisdiction>("ID", ID, ID_SOURCES),
+  IL: /* @__PURE__ */ places<CountyJurisdiction>("IL", IL, IL_SOURCES),
+  IN: /* @__PURE__ */ places<CountyJurisdiction>("IN", IN, IN_SOURCES),
+  KS: /* @__PURE__ */ places<CountyJurisdiction>("KS", KS, KS_SOURCES),
+  KY: /* @__PURE__ */ places<CountyJurisdiction>("KY", KY, KY_SOURCES),
+  LA: /* @__PURE__ */ places<CountyJurisdiction>("LA", LA, LA_SOURCES),
+  MA: /* @__PURE__ */ places<CountyJurisdiction>("MA", MA, MA_SOURCES),
+  MD: /* @__PURE__ */ places<CountyJurisdiction>("MD", MD, MD_SOURCES),
+  ME: /* @__PURE__ */ places<CountyJurisdiction>("ME", ME, ME_SOURCES),
+  MI: /* @__PURE__ */ places<CountyJurisdiction>("MI", MI, MI_SOURCES),
+  MN: /* @__PURE__ */ places<CountyJurisdiction>("MN", MN, MN_SOURCES),
+  MO: /* @__PURE__ */ places<CountyJurisdiction>("MO", MO, MO_SOURCES),
+  MS: /* @__PURE__ */ places<CountyJurisdiction>("MS", MS, MS_SOURCES),
+  MT: /* @__PURE__ */ places<CountyJurisdiction>("MT", MT, MT_SOURCES),
+  NC: /* @__PURE__ */ places<CountyJurisdiction>("NC", NC, NC_SOURCES),
+  ND: /* @__PURE__ */ places<CountyJurisdiction>("ND", ND, ND_SOURCES),
+  NE: /* @__PURE__ */ places<CountyJurisdiction>("NE", NE, NE_SOURCES),
+  NH: /* @__PURE__ */ places<CountyJurisdiction>("NH", NH, NH_SOURCES),
+  NJ: /* @__PURE__ */ places<CountyJurisdiction>("NJ", NJ, NJ_SOURCES),
+  NM: /* @__PURE__ */ places<CountyJurisdiction>("NM", NM, NM_SOURCES),
+  NV: /* @__PURE__ */ places<CountyJurisdiction>("NV", NV, NV_SOURCES),
+  NY: /* @__PURE__ */ places<CountyJurisdiction>("NY", NY, NY_SOURCES),
+  OH: /* @__PURE__ */ places<CountyJurisdiction>("OH", OH, OH_SOURCES),
+  OK: /* @__PURE__ */ places<CountyJurisdiction>("OK", OK, OK_SOURCES),
+  OR: /* @__PURE__ */ places<CountyJurisdiction>("OR", OR, OR_SOURCES),
+  PA: /* @__PURE__ */ places<CountyJurisdiction>("PA", PA, PA_SOURCES),
+  RI: /* @__PURE__ */ places<CountyJurisdiction>("RI", RI, RI_SOURCES),
+  SC: /* @__PURE__ */ places<CountyJurisdiction>("SC", SC, SC_SOURCES),
+  SD: /* @__PURE__ */ places<CountyJurisdiction>("SD", SD, SD_SOURCES),
+  TN: /* @__PURE__ */ places<CountyJurisdiction>("TN", TN, TN_SOURCES),
+  TX: /* @__PURE__ */ places<CountyJurisdiction>("TX", TX, TX_SOURCES),
+  UT: /* @__PURE__ */ places<CountyJurisdiction>("UT", UT, UT_SOURCES),
+  VA: /* @__PURE__ */ places<CountyJurisdiction>("VA", VA, VA_SOURCES),
+  VT: /* @__PURE__ */ places<CountyJurisdiction>("VT", VT, VT_SOURCES),
+  WA: /* @__PURE__ */ places<CountyJurisdiction>("WA", WA, WA_SOURCES),
+  WI: /* @__PURE__ */ places<CountyJurisdiction>("WI", WI, WI_SOURCES),
+  WV: /* @__PURE__ */ places<CountyJurisdiction>("WV", WV, WV_SOURCES),
+  WY: /* @__PURE__ */ places<CountyJurisdiction>("WY", WY, WY_SOURCES),
 };

@@ -1,33 +1,40 @@
 [
   {
-    "id": "co.colorado-secure-savings-registration",
+    "id": "colorado-secure-savings-registration",
     "title": "Register with Colorado SecureSavings or certify a retirement plan exemption",
     "category": "registration",
     "authority": "Colorado SecureSavings Program (Colorado State Treasurer)",
     "description": "Employers in business at least two years with five or more employees and no qualified plan must register or certify an exemption. Penalty: $100 per eligible employee a year, up to $5,000, enforced one year after an employer's due date; pre-enforcement letters began August 15, 2025.",
-    "frequency": "ongoing",
-    "url": ["https://treasury.colorado.gov/colorado-secure-savings-program"],
-    "appliesTo": ["employees"],
-    "checkedOn": "2026-10-16",
-    "appliesWhen": [
-      {
-        "field": "employeeCount",
-        "op": ">=",
-        "value": 5,
-        "description": "5 or more employees in the state"
-      }
-    ],
-    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"],
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["treasury-99cb1"],
+    "appliesWhen": {
+      "all": [
+        {
+          "group": "employees"
+        },
+        {
+          "field": "employeeCount",
+          "op": ">=",
+          "value": 5
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "per_item",
       "note": "$100 per eligible employee a year, enforced one year after the employer's due date.",
       "perUnit": 100,
       "max": 5000
-    }
+    },
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"]
   }
 ]

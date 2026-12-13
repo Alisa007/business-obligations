@@ -1,77 +1,97 @@
 [
   {
-    "county": "Adams",
+    "name": "Adams",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "adams-in",
     "items": [
       {
-        "id": "adams-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Adams County business personal property return",
         "category": "filing",
         "authority": "Adams County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Allen",
+    "name": "Allen",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "idPrefix": "allen-in",
     "items": [
       {
-        "id": "allen-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Allen County business personal property return",
         "category": "filing",
         "authority": "Allen County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       },
       {
-        "id": "allen-in.county-innkeepers-tax-return",
+        "id": "county-innkeepers-tax-return",
         "title": "File the Allen County innkeeper's tax return",
         "category": "filing",
         "authority": "Allen County Treasurer",
         "description": "The Indiana County Innkeepers Tax Return is filed with the County Treasurer and due on or before the 20th of the month after the tax was collected; a registered business must still file a $0 return. Late returns bear a penalty (the form says the greater of $5 or 10%, the Department of Revenue page says up to 20%) plus interest. Confirm with the county auditor that the county's innkeeper's tax applies to the business, and check the county's current rate: 2026 legislation (HEA 1210) changed the rules for some counties. The county's own page was not individually confirmed; this is the state form's rule.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
-        "url": [
-          "https://in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/county-innkeepers-tax"
-        ],
-        "appliesTo": ["all"],
-        "appliesWhen": [
-          {
-            "field": "activities",
-            "op": "in",
-            "value": ["lodging"],
-            "description": "Operates a hotel, motel or short-term rental"
-          }
-        ],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["in-01e8f"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["lodging"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -80,758 +100,1026 @@
           "note": "Greater of $5 or 10% of the tax per the state form (the Department of Revenue page says up to 20%), plus interest."
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Bartholomew",
+    "name": "Bartholomew",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "bartholomew",
     "items": [
       {
-        "id": "bartholomew.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Bartholomew County business personal property return",
         "category": "filing",
         "authority": "Bartholomew County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Benton",
+    "name": "Benton",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "benton-in",
     "items": [
       {
-        "id": "benton-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Benton County business personal property return",
         "category": "filing",
         "authority": "Benton County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Blackford",
+    "name": "Blackford",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "blackford",
     "items": [
       {
-        "id": "blackford.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Blackford County business personal property return",
         "category": "filing",
         "authority": "Blackford County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Boone",
+    "name": "Boone",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "boone-in",
     "items": [
       {
-        "id": "boone-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Boone County business personal property return",
         "category": "filing",
         "authority": "Boone County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Brown",
+    "name": "Brown",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "brown-in",
     "items": [
       {
-        "id": "brown-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Brown County business personal property return",
         "category": "filing",
         "authority": "Brown County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Carroll",
+    "name": "Carroll",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "carroll-in",
     "items": [
       {
-        "id": "carroll-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Carroll County business personal property return",
         "category": "filing",
         "authority": "Carroll County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Cass",
+    "name": "Cass",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "cass-in",
     "items": [
       {
-        "id": "cass-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Cass County business personal property return",
         "category": "filing",
         "authority": "Cass County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Clark",
+    "name": "Clark",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "clark-in",
     "items": [
       {
-        "id": "clark-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Clark County business personal property return",
         "category": "filing",
         "authority": "Clark County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Clay",
+    "name": "Clay",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "clay-in",
     "items": [
       {
-        "id": "clay-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Clay County business personal property return",
         "category": "filing",
         "authority": "Clay County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Clinton",
+    "name": "Clinton",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "clinton-in",
     "items": [
       {
-        "id": "clinton-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Clinton County business personal property return",
         "category": "filing",
         "authority": "Clinton County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Crawford",
+    "name": "Crawford",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "crawford-in",
     "items": [
       {
-        "id": "crawford-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Crawford County business personal property return",
         "category": "filing",
         "authority": "Crawford County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Daviess",
+    "name": "Daviess",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "daviess-in",
     "items": [
       {
-        "id": "daviess-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Daviess County business personal property return",
         "category": "filing",
         "authority": "Daviess County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Dearborn",
+    "name": "Dearborn",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "dearborn",
     "items": [
       {
-        "id": "dearborn.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Dearborn County business personal property return",
         "category": "filing",
         "authority": "Dearborn County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Decatur",
+    "name": "Decatur",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "decatur-in",
     "items": [
       {
-        "id": "decatur-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Decatur County business personal property return",
         "category": "filing",
         "authority": "Decatur County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "DeKalb",
+    "name": "DeKalb",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "dekalb-in",
     "items": [
       {
-        "id": "dekalb-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File DeKalb County business personal property return",
         "category": "filing",
         "authority": "DeKalb County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Delaware",
+    "name": "Delaware",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "delaware-in",
     "items": [
       {
-        "id": "delaware-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Delaware County business personal property return",
         "category": "filing",
         "authority": "Delaware County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Dubois",
+    "name": "Dubois",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "dubois",
     "items": [
       {
-        "id": "dubois.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Dubois County business personal property return",
         "category": "filing",
         "authority": "Dubois County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Elkhart",
+    "name": "Elkhart",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "elkhart",
     "items": [
       {
-        "id": "elkhart.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Elkhart County business personal property return",
         "category": "filing",
         "authority": "Elkhart County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Fayette",
+    "name": "Fayette",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "fayette-in",
     "items": [
       {
-        "id": "fayette-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Fayette County business personal property return",
         "category": "filing",
         "authority": "Fayette County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Floyd",
+    "name": "Floyd",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "floyd-in",
     "items": [
       {
-        "id": "floyd-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Floyd County business personal property return",
         "category": "filing",
         "authority": "Floyd County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Fountain",
+    "name": "Fountain",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "fountain",
     "items": [
       {
-        "id": "fountain.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Fountain County business personal property return",
         "category": "filing",
         "authority": "Fountain County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Franklin",
+    "name": "Franklin",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "franklin-in",
     "items": [
       {
-        "id": "franklin-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Franklin County business personal property return",
         "category": "filing",
         "authority": "Franklin County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Fulton",
+    "name": "Fulton",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "fulton-in",
     "items": [
       {
-        "id": "fulton-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Fulton County business personal property return",
         "category": "filing",
         "authority": "Fulton County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Gibson",
+    "name": "Gibson",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "gibson-in",
     "items": [
       {
-        "id": "gibson-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Gibson County business personal property return",
         "category": "filing",
         "authority": "Gibson County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Grant",
+    "name": "Grant",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "grant-in",
     "items": [
       {
-        "id": "grant-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Grant County business personal property return",
         "category": "filing",
         "authority": "Grant County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Greene",
+    "name": "Greene",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "greene-in",
     "items": [
       {
-        "id": "greene-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Greene County business personal property return",
         "category": "filing",
         "authority": "Greene County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Hamilton",
+    "name": "Hamilton",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "idPrefix": "hamilton-in",
     "items": [
       {
-        "id": "hamilton-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Hamilton County business personal property return",
         "category": "filing",
         "authority": "Hamilton County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       },
       {
-        "id": "hamilton-in.county-innkeepers-tax-return",
+        "id": "county-innkeepers-tax-return",
         "title": "File the Hamilton County innkeeper's tax return",
         "category": "filing",
         "authority": "Hamilton County Treasurer",
         "description": "The Indiana County Innkeepers Tax Return is filed with the County Treasurer and due on or before the 20th of the month after the tax was collected; a registered business must still file a $0 return. Late returns bear a penalty (the form says the greater of $5 or 10%, the Department of Revenue page says up to 20%) plus interest. Confirm with the county auditor that the county's innkeeper's tax applies to the business, and check the county's current rate: 2026 legislation (HEA 1210) changed the rules for some counties. The county's own page was not individually confirmed; this is the state form's rule.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
-        "url": [
-          "https://in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/county-innkeepers-tax"
-        ],
-        "appliesTo": ["all"],
-        "appliesWhen": [
-          {
-            "field": "activities",
-            "op": "in",
-            "value": ["lodging"],
-            "description": "Operates a hotel, motel or short-term rental"
-          }
-        ],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["in-01e8f"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["lodging"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -840,461 +1128,619 @@
           "note": "Greater of $5 or 10% of the tax per the state form (the Department of Revenue page says up to 20%), plus interest."
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Hancock",
+    "name": "Hancock",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "hancock-in",
     "items": [
       {
-        "id": "hancock-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Hancock County business personal property return",
         "category": "filing",
         "authority": "Hancock County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Harrison",
+    "name": "Harrison",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "harrison-in",
     "items": [
       {
-        "id": "harrison-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Harrison County business personal property return",
         "category": "filing",
         "authority": "Harrison County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Hendricks",
+    "name": "Hendricks",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "hendricks",
     "items": [
       {
-        "id": "hendricks.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Hendricks County business personal property return",
         "category": "filing",
         "authority": "Hendricks County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Henry",
+    "name": "Henry",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "henry-in",
     "items": [
       {
-        "id": "henry-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Henry County business personal property return",
         "category": "filing",
         "authority": "Henry County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Howard",
+    "name": "Howard",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "howard-in",
     "items": [
       {
-        "id": "howard-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Howard County business personal property return",
         "category": "filing",
         "authority": "Howard County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Huntington",
+    "name": "Huntington",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "huntington",
     "items": [
       {
-        "id": "huntington.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Huntington County business personal property return",
         "category": "filing",
         "authority": "Huntington County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Jackson",
+    "name": "Jackson",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "jackson-in",
     "items": [
       {
-        "id": "jackson-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Jackson County business personal property return",
         "category": "filing",
         "authority": "Jackson County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Jasper",
+    "name": "Jasper",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "jasper-in",
     "items": [
       {
-        "id": "jasper-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Jasper County business personal property return",
         "category": "filing",
         "authority": "Jasper County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Jay",
+    "name": "Jay",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "jay",
     "items": [
       {
-        "id": "jay.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Jay County business personal property return",
         "category": "filing",
         "authority": "Jay County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Jefferson",
+    "name": "Jefferson",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "jefferson-in",
     "items": [
       {
-        "id": "jefferson-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Jefferson County business personal property return",
         "category": "filing",
         "authority": "Jefferson County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Jennings",
+    "name": "Jennings",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "jennings",
     "items": [
       {
-        "id": "jennings.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Jennings County business personal property return",
         "category": "filing",
         "authority": "Jennings County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Johnson",
+    "name": "Johnson",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "johnson-in",
     "items": [
       {
-        "id": "johnson-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Johnson County business personal property return",
         "category": "filing",
         "authority": "Johnson County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Knox",
+    "name": "Knox",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "knox-in",
     "items": [
       {
-        "id": "knox-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Knox County business personal property return",
         "category": "filing",
         "authority": "Knox County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Kosciusko",
+    "name": "Kosciusko",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "kosciusko",
     "items": [
       {
-        "id": "kosciusko.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Kosciusko County business personal property return",
         "category": "filing",
         "authority": "Kosciusko County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "LaGrange",
+    "name": "LaGrange",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "lagrange",
     "items": [
       {
-        "id": "lagrange.business-personal-property",
+        "id": "business-personal-property",
         "title": "File LaGrange County business personal property return",
         "category": "filing",
         "authority": "LaGrange County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Lake",
+    "name": "Lake",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "idPrefix": "lake-in",
     "items": [
       {
-        "id": "lake-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Lake County business personal property return",
         "category": "filing",
         "authority": "Lake County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       },
       {
-        "id": "lake-in.county-innkeepers-tax-return",
+        "id": "county-innkeepers-tax-return",
         "title": "File the Lake County innkeeper's tax return",
         "category": "filing",
         "authority": "Lake County Treasurer",
         "description": "The Indiana County Innkeepers Tax Return is filed with the County Treasurer and due on or before the 20th of the month after the tax was collected; a registered business must still file a $0 return. Late returns bear a penalty (the form says the greater of $5 or 10%, the Department of Revenue page says up to 20%) plus interest. Confirm with the county auditor that the county's innkeeper's tax applies to the business, and check the county's current rate: 2026 legislation (HEA 1210) changed the rules for some counties. The county's own page was not individually confirmed; this is the state form's rule.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
-        "url": [
-          "https://in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/county-innkeepers-tax"
-        ],
-        "appliesTo": ["all"],
-        "appliesWhen": [
-          {
-            "field": "activities",
-            "op": "in",
-            "value": ["lodging"],
-            "description": "Operates a hotel, motel or short-term rental"
-          }
-        ],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["in-01e8f"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["lodging"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -1303,137 +1749,175 @@
           "note": "Greater of $5 or 10% of the tax per the state form (the Department of Revenue page says up to 20%), plus interest."
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "status": "rules"
+    ]
   },
   {
-    "county": "LaPorte",
+    "name": "LaPorte",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "laporte",
     "items": [
       {
-        "id": "laporte.business-personal-property",
+        "id": "business-personal-property",
         "title": "File LaPorte County business personal property return",
         "category": "filing",
         "authority": "LaPorte County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Lawrence",
+    "name": "Lawrence",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "lawrence-in",
     "items": [
       {
-        "id": "lawrence-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Lawrence County business personal property return",
         "category": "filing",
         "authority": "Lawrence County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Madison",
+    "name": "Madison",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "madison-in",
     "items": [
       {
-        "id": "madison-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Madison County business personal property return",
         "category": "filing",
         "authority": "Madison County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Marion",
+    "name": "Marion",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "idPrefix": "marion-in",
     "items": [
       {
-        "id": "marion-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Marion County business personal property return",
         "category": "filing",
         "authority": "Marion County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       },
       {
-        "id": "marion-in.county-innkeepers-tax-return",
+        "id": "county-innkeepers-tax-return",
         "title": "File the Marion County innkeeper's tax return",
         "category": "filing",
         "authority": "Marion County Treasurer",
         "description": "The Indiana County Innkeepers Tax Return is filed with the County Treasurer and due on or before the 20th of the month after the tax was collected; a registered business must still file a $0 return. Late returns bear a penalty (the form says the greater of $5 or 10%, the Department of Revenue page says up to 20%) plus interest. Confirm with the county auditor that the county's innkeeper's tax applies to the business, and check the county's current rate: 2026 legislation (HEA 1210) changed the rules for some counties. The county's own page was not individually confirmed; this is the state form's rule.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
-        "url": [
-          "https://in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/county-innkeepers-tax"
-        ],
-        "appliesTo": ["all"],
-        "appliesWhen": [
-          {
-            "field": "activities",
-            "op": "in",
-            "value": ["lodging"],
-            "description": "Operates a hotel, motel or short-term rental"
-          }
-        ],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["in-01e8f"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["lodging"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -1442,1170 +1926,1598 @@
           "note": "Greater of $5 or 10% of the tax per the state form (the Department of Revenue page says up to 20%), plus interest."
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Marshall",
+    "name": "Marshall",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "marshall-in",
     "items": [
       {
-        "id": "marshall-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Marshall County business personal property return",
         "category": "filing",
         "authority": "Marshall County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Martin",
+    "name": "Martin",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "martin-in",
     "items": [
       {
-        "id": "martin-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Martin County business personal property return",
         "category": "filing",
         "authority": "Martin County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Miami",
+    "name": "Miami",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "miami-in",
     "items": [
       {
-        "id": "miami-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Miami County business personal property return",
         "category": "filing",
         "authority": "Miami County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Monroe",
+    "name": "Monroe",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "monroe-in",
     "items": [
       {
-        "id": "monroe-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Monroe County business personal property return",
         "category": "filing",
         "authority": "Monroe County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Montgomery",
+    "name": "Montgomery",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "montgomery-in",
     "items": [
       {
-        "id": "montgomery-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Montgomery County business personal property return",
         "category": "filing",
         "authority": "Montgomery County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Morgan",
+    "name": "Morgan",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "morgan-in",
     "items": [
       {
-        "id": "morgan-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Morgan County business personal property return",
         "category": "filing",
         "authority": "Morgan County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Newton",
+    "name": "Newton",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "newton-in",
     "items": [
       {
-        "id": "newton-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Newton County business personal property return",
         "category": "filing",
         "authority": "Newton County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Noble",
+    "name": "Noble",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "noble-in",
     "items": [
       {
-        "id": "noble-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Noble County business personal property return",
         "category": "filing",
         "authority": "Noble County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Ohio",
+    "name": "Ohio",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "ohio-in",
     "items": [
       {
-        "id": "ohio-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Ohio County business personal property return",
         "category": "filing",
         "authority": "Ohio County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Orange",
+    "name": "Orange",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "orange-in",
     "items": [
       {
-        "id": "orange-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Orange County business personal property return",
         "category": "filing",
         "authority": "Orange County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Owen",
+    "name": "Owen",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "owen-in",
     "items": [
       {
-        "id": "owen-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Owen County business personal property return",
         "category": "filing",
         "authority": "Owen County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Parke",
+    "name": "Parke",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "parke",
     "items": [
       {
-        "id": "parke.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Parke County business personal property return",
         "category": "filing",
         "authority": "Parke County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Perry",
+    "name": "Perry",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "perry-in",
     "items": [
       {
-        "id": "perry-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Perry County business personal property return",
         "category": "filing",
         "authority": "Perry County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Pike",
+    "name": "Pike",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "pike-in",
     "items": [
       {
-        "id": "pike-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Pike County business personal property return",
         "category": "filing",
         "authority": "Pike County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Porter",
+    "name": "Porter",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "porter",
     "items": [
       {
-        "id": "porter.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Porter County business personal property return",
         "category": "filing",
         "authority": "Porter County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Posey",
+    "name": "Posey",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "posey",
     "items": [
       {
-        "id": "posey.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Posey County business personal property return",
         "category": "filing",
         "authority": "Posey County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Pulaski",
+    "name": "Pulaski",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "pulaski-in",
     "items": [
       {
-        "id": "pulaski-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Pulaski County business personal property return",
         "category": "filing",
         "authority": "Pulaski County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Putnam",
+    "name": "Putnam",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "putnam-in",
     "items": [
       {
-        "id": "putnam-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Putnam County business personal property return",
         "category": "filing",
         "authority": "Putnam County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Randolph",
+    "name": "Randolph",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "randolph-in",
     "items": [
       {
-        "id": "randolph-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Randolph County business personal property return",
         "category": "filing",
         "authority": "Randolph County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Ripley",
+    "name": "Ripley",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "ripley-in",
     "items": [
       {
-        "id": "ripley-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Ripley County business personal property return",
         "category": "filing",
         "authority": "Ripley County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Rush",
+    "name": "Rush",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "rush-in",
     "items": [
       {
-        "id": "rush-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Rush County business personal property return",
         "category": "filing",
         "authority": "Rush County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Scott",
+    "name": "Scott",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "scott-in",
     "items": [
       {
-        "id": "scott-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Scott County business personal property return",
         "category": "filing",
         "authority": "Scott County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Shelby",
+    "name": "Shelby",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "shelby-in",
     "items": [
       {
-        "id": "shelby-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Shelby County business personal property return",
         "category": "filing",
         "authority": "Shelby County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Spencer",
+    "name": "Spencer",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "spencer-in",
     "items": [
       {
-        "id": "spencer-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Spencer County business personal property return",
         "category": "filing",
         "authority": "Spencer County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "St. Joseph",
+    "name": "St. Joseph",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "note": "A 2019 Department of Revenue notice lists St. Joseph County's innkeeper's tax as administered with the sales tax (filed with the state, not the county treasurer); confirm whether that still applies.",
+    "idPrefix": "st-joseph-in",
     "items": [
       {
-        "id": "st-joseph-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File St. Joseph County business personal property return",
         "category": "filing",
         "authority": "St. Joseph County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "note": "A 2019 Department of Revenue notice lists St. Joseph County's innkeeper's tax as administered with the sales tax (filed with the state, not the county treasurer); confirm whether that still applies.",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Starke",
+    "name": "Starke",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "starke",
     "items": [
       {
-        "id": "starke.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Starke County business personal property return",
         "category": "filing",
         "authority": "Starke County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Steuben",
+    "name": "Steuben",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "steuben",
     "items": [
       {
-        "id": "steuben.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Steuben County business personal property return",
         "category": "filing",
         "authority": "Steuben County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Sullivan",
+    "name": "Sullivan",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "sullivan-in",
     "items": [
       {
-        "id": "sullivan-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Sullivan County business personal property return",
         "category": "filing",
         "authority": "Sullivan County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Switzerland",
+    "name": "Switzerland",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "switzerland",
     "items": [
       {
-        "id": "switzerland.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Switzerland County business personal property return",
         "category": "filing",
         "authority": "Switzerland County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Tippecanoe",
+    "name": "Tippecanoe",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "tippecanoe",
     "items": [
       {
-        "id": "tippecanoe.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Tippecanoe County business personal property return",
         "category": "filing",
         "authority": "Tippecanoe County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Tipton",
+    "name": "Tipton",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "tipton-in",
     "items": [
       {
-        "id": "tipton-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Tipton County business personal property return",
         "category": "filing",
         "authority": "Tipton County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Union",
+    "name": "Union",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "union-in",
     "items": [
       {
-        "id": "union-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Union County business personal property return",
         "category": "filing",
         "authority": "Union County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Vanderburgh",
+    "name": "Vanderburgh",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "vanderburgh",
     "items": [
       {
-        "id": "vanderburgh.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Vanderburgh County business personal property return",
         "category": "filing",
         "authority": "Vanderburgh County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Vermillion",
+    "name": "Vermillion",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "vermillion",
     "items": [
       {
-        "id": "vermillion.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Vermillion County business personal property return",
         "category": "filing",
         "authority": "Vermillion County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Vigo",
+    "name": "Vigo",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "vigo",
     "items": [
       {
-        "id": "vigo.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Vigo County business personal property return",
         "category": "filing",
         "authority": "Vigo County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Wabash",
+    "name": "Wabash",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "wabash",
     "items": [
       {
-        "id": "wabash.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Wabash County business personal property return",
         "category": "filing",
         "authority": "Wabash County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Warren",
+    "name": "Warren",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "warren-in",
     "items": [
       {
-        "id": "warren-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Warren County business personal property return",
         "category": "filing",
         "authority": "Warren County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Warrick",
+    "name": "Warrick",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "warrick",
     "items": [
       {
-        "id": "warrick.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Warrick County business personal property return",
         "category": "filing",
         "authority": "Warrick County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Washington",
+    "name": "Washington",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "washington-in",
     "items": [
       {
-        "id": "washington-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Washington County business personal property return",
         "category": "filing",
         "authority": "Washington County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Wayne",
+    "name": "Wayne",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "wayne-in",
     "items": [
       {
-        "id": "wayne-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Wayne County business personal property return",
         "category": "filing",
         "authority": "Wayne County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Wells",
+    "name": "Wells",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "wells",
     "items": [
       {
-        "id": "wells.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Wells County business personal property return",
         "category": "filing",
         "authority": "Wells County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "White",
+    "name": "White",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "white-in",
     "items": [
       {
-        "id": "white-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File White County business personal property return",
         "category": "filing",
         "authority": "White County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Whitley",
+    "name": "Whitley",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "whitley-in",
     "items": [
       {
-        "id": "whitley-in.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Whitley County business personal property return",
         "category": "filing",
         "authority": "Whitley County County Assessor",
-        "description": "Indiana business personal property returns (Form 103) are due May 15 to the township or county assessor. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-        "url": ["https://forms.in.gov/Download.aspx?id=15747"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "indiana-business-personal-property-returns-are-d"
+        },
+        "sources": ["forms-8f232"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 20,
-          "note": "$25 added to the next installment when the return is late, plus 20% of the tax finally due if it is still not filed 30 days after the due date (IC 6-1.1-37-7)."
+          "note": {
+            "ref": "25-added-to-the-next-installment-when"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   }
 ]

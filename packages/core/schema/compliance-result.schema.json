@@ -77,7 +77,7 @@
       "additionalProperties": false,
       "properties": {
         "basis": {
-          "enum": ["flat", "per_partner", "per_member", "percent", "varies", "none", "unknown"]
+          "enum": ["flat", "per_partner", "per_member", "percent", "varies", "free", "unknown"]
         },
         "amount": {
           "type": "number",
@@ -136,11 +136,23 @@
           "additionalProperties": false,
           "required": ["basis", "amount", "currency"],
           "properties": {
-            "basis": { "const": "flat" },
-            "amount": { "type": "number", "minimum": 0 },
-            "percentPerMonth": { "type": "number", "minimum": 0 },
-            "note": { "type": "string" },
-            "currency": { "const": "USD" }
+            "basis": {
+              "const": "flat"
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "percentPerMonth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "note": {
+              "type": "string"
+            },
+            "currency": {
+              "const": "USD"
+            }
           }
         },
         {
@@ -148,14 +160,35 @@
           "additionalProperties": false,
           "required": ["basis", "rate", "currency"],
           "properties": {
-            "basis": { "const": "percent" },
-            "rate": { "type": "number", "minimum": 0 },
-            "base": { "type": "number", "minimum": 0 },
-            "min": { "type": "number", "minimum": 0 },
-            "max": { "type": "number", "minimum": 0 },
-            "percentPerMonth": { "type": "number", "minimum": 0 },
-            "note": { "type": "string" },
-            "currency": { "const": "USD" }
+            "basis": {
+              "const": "percent"
+            },
+            "rate": {
+              "type": "number",
+              "minimum": 0
+            },
+            "base": {
+              "type": "number",
+              "minimum": 0
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "percentPerMonth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "note": {
+              "type": "string"
+            },
+            "currency": {
+              "const": "USD"
+            }
           }
         },
         {
@@ -163,13 +196,31 @@
           "additionalProperties": false,
           "required": ["basis", "perUnit", "currency"],
           "properties": {
-            "basis": { "const": "per_item" },
-            "perUnit": { "type": "number", "minimum": 0 },
-            "min": { "type": "number", "minimum": 0 },
-            "max": { "type": "number", "minimum": 0 },
-            "percentPerMonth": { "type": "number", "minimum": 0 },
-            "note": { "type": "string" },
-            "currency": { "const": "USD" }
+            "basis": {
+              "const": "per_item"
+            },
+            "perUnit": {
+              "type": "number",
+              "minimum": 0
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "percentPerMonth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "note": {
+              "type": "string"
+            },
+            "currency": {
+              "const": "USD"
+            }
           }
         },
         {
@@ -177,12 +228,27 @@
           "additionalProperties": false,
           "required": ["basis", "min", "currency"],
           "properties": {
-            "basis": { "const": "range" },
-            "min": { "type": "number", "minimum": 0 },
-            "max": { "type": "number", "minimum": 0 },
-            "percentPerMonth": { "type": "number", "minimum": 0 },
-            "note": { "type": "string" },
-            "currency": { "const": "USD" }
+            "basis": {
+              "const": "range"
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "percentPerMonth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "note": {
+              "type": "string"
+            },
+            "currency": {
+              "const": "USD"
+            }
           }
         }
       ]
@@ -355,6 +421,9 @@
           "$ref": "common.schema.json#/$defs/httpsUrlOrList"
         },
         "appliesWhen": {
+          "$ref": "condition.schema.json"
+        },
+        "appliesWhenAny": {
           "type": "array",
           "items": {
             "type": "object",
@@ -392,27 +461,6 @@
             }
           }
         },
-        "appliesWhenAny": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["field", "op", "value"],
-            "properties": {
-              "field": { "type": "string" },
-              "op": { "enum": [">=", ">", "<=", "<", "==", "!=", "in"] },
-              "value": {
-                "anyOf": [
-                  { "type": "string" },
-                  { "type": "number" },
-                  { "type": "boolean" },
-                  { "type": "array", "items": { "type": "string" } }
-                ]
-              },
-              "description": { "type": "string" }
-            }
-          }
-        },
         "exemptions": {
           "type": "array",
           "items": {
@@ -443,7 +491,9 @@
         "renewal": {
           "type": "string"
         },
-        "kind": { "enum": ["obligation", "prompt"] },
+        "kind": {
+          "enum": ["obligation", "prompt"]
+        },
         "verificationLevel": {
           "enum": ["requirement", "page_only", "listing", "link_only", "search_excerpt"]
         },
@@ -470,8 +520,12 @@
             "other"
           ]
         },
-        "classification": { "type": "string" },
-        "issuerLevel": { "enum": ["district"] },
+        "classification": {
+          "type": "string"
+        },
+        "issuerLevel": {
+          "enum": ["district"]
+        },
         "feedbackUrl": {
           "type": "string"
         },

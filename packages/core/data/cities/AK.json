@@ -1,30 +1,38 @@
 [
   {
-    "city": "Anchorage",
-    "status": "rules",
-    "note": "Whether the Municipality requires a general business license was not confirmed; the state business license applies.",
+    "name": "Anchorage",
     "counties": ["Anchorage"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["muni-org-cityviewportal"],
+    "note": "Whether the Municipality requires a general business license was not confirmed; the state business license applies.",
+    "idPrefix": "anchorage",
     "items": [
       {
-        "id": "anchorage.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Anchorage",
         "category": "license",
         "authority": "Anchorage local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://www.muni.org/cityviewportal/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["muni-org-cityviewportal"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
           "note": "No penalty amount for a late Anchorage business license was found; the Municipal Clerk's licensing page lists a $100 late renewal fee only for adult-oriented establishments."
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.muni.org/cityviewportal/"]
+    ]
   }
 ]

@@ -1,57 +1,74 @@
 [
   {
-    "county": "Allegany",
+    "name": "Allegany",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "allegany",
     "items": [
       {
-        "id": "allegany.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Allegany County trader's license from the Allegany County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Allegany County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Anne Arundel",
-    "sourceUrl": ["https://dat.maryland.gov/SDAT%20Forms/PPR_Forms/2024_Form_1_Manual.pdf"],
+    "name": "Anne Arundel",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "sources": ["dat-32917"],
+    "note": "Only the lodging tax was checked for Anne Arundel; its personal property return is filed with the State Department of Assessments and Taxation (Form 1, due April 15) and trader's licenses come from the circuit court clerk.",
+    "idPrefix": "anne-arundel-md",
     "items": [
       {
-        "id": "anne-arundel-md.hotel-tax-return",
+        "id": "hotel-tax-return",
         "title": "File the Anne Arundel County hotel/room rental tax return",
         "category": "filing",
         "authority": "Anne Arundel County Office of Finance",
         "description": "Operators remit the tax by the 25th of each month, with a return even if no tax was collected (per the county code archive; confirm on the county's current page). Late returns carry a 10% penalty plus 0.5% interest for each month or part of a month. Short-term rentals inside Annapolis follow the city's own tax.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=25",
-        "url": [
-          "https://www.aacounty.org/sites/default/files/2023-03/user-occupancy-tax-return-short-term-rental.pdf"
-        ],
-        "appliesTo": ["all"],
-        "appliesWhen": [
-          {
-            "field": "activities",
-            "op": "in",
-            "value": ["lodging"],
-            "description": "Operates a hotel, motel or short-term rental"
-          }
-        ],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["aacounty-f6386"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["lodging"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=25"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -59,254 +76,348 @@
           "note": "10% penalty plus 0.5% interest for each month or part of a month."
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "note": "Only the lodging tax was checked for Anne Arundel; its personal property return is filed with the State Department of Assessments and Taxation (Form 1, due April 15) and trader's licenses come from the circuit court clerk.",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Baltimore",
-    "sourceUrl": ["https://dat.maryland.gov/SDAT%20Forms/PPR_Forms/2024_Form_1_Manual.pdf"],
+    "name": "Baltimore",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "sources": ["dat-32917"],
+    "idPrefix": "baltimore-county-md",
     "items": [
       {
-        "id": "baltimore-county-md.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Baltimore County trader's license from the Baltimore County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Baltimore County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Baltimore (city)",
-    "sourceUrl": ["https://dat.maryland.gov/SDAT%20Forms/PPR_Forms/2024_Form_1_Manual.pdf"],
+    "name": "Baltimore (city)",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "sources": ["dat-32917"],
+    "note": "Only the lodging tax was checked for Baltimore (city); its personal property return is filed with the State Department of Assessments and Taxation (Form 1, due April 15) and trader's licenses come from the circuit court clerk.",
+    "idPrefix": "baltimore-city-md",
     "items": [
       {
-        "id": "baltimore-city-md.hotel-tax-return",
+        "id": "hotel-tax-return",
         "title": "File the Baltimore City hotel/room rental tax return",
         "category": "filing",
         "authority": "Baltimore City Bureau of Revenue Collections",
         "description": "Hotel tax is filed monthly through the city's MUNIS self-service portal after registering for an account; a 2021 city notice put the August filing due September 25, so the 25th is used. Confirm with the Bureau (410-396-3000).",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=25",
-        "url": ["https://finance.baltimorecity.gov/bureaus/collections"],
-        "appliesTo": ["all"],
-        "appliesWhen": [
-          {
-            "field": "activities",
-            "op": "in",
-            "value": ["lodging"],
-            "description": "Operates a hotel, motel or short-term rental"
-          }
-        ],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["finance-4f152"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["lodging"]
         },
-        "penalty": {
-          "basis": "unknown"
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=25"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "note": "Only the lodging tax was checked for Baltimore (city); its personal property return is filed with the State Department of Assessments and Taxation (Form 1, due April 15) and trader's licenses come from the circuit court clerk.",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Calvert",
+    "name": "Calvert",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "calvert",
     "items": [
       {
-        "id": "calvert.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Calvert County trader's license from the Calvert County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Calvert County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Caroline",
+    "name": "Caroline",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "caroline",
     "items": [
       {
-        "id": "caroline.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Caroline County trader's license from the Caroline County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Caroline County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Carroll",
+    "name": "Carroll",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "carroll",
     "items": [
       {
-        "id": "carroll.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Carroll County trader's license from the Carroll County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Carroll County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Cecil",
+    "name": "Cecil",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "cecil",
     "items": [
       {
-        "id": "cecil.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Cecil County trader's license from the Cecil County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Cecil County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Charles",
+    "name": "Charles",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "charles",
     "items": [
       {
-        "id": "charles.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Charles County trader's license from the Charles County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Charles County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Dorchester",
+    "name": "Dorchester",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "dorchester",
     "items": [
       {
-        "id": "dorchester.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Dorchester County trader's license from the Dorchester County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Dorchester County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Frederick",
-    "sourceUrl": ["https://dat.maryland.gov/SDAT%20Forms/PPR_Forms/2024_Form_1_Manual.pdf"],
+    "name": "Frederick",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "sources": ["dat-32917"],
+    "note": "Only the lodging tax was checked for Frederick; its personal property return is filed with the State Department of Assessments and Taxation (Form 1, due April 15) and trader's licenses come from the circuit court clerk.",
+    "idPrefix": "frederick-md",
     "items": [
       {
-        "id": "frederick-md.hotel-tax-return",
+        "id": "hotel-tax-return",
         "title": "File the Frederick County hotel/room rental tax return",
         "category": "filing",
         "authority": "Frederick County Treasurer",
         "description": "Hotels file the room rental tax return with the Treasurer on or before the 21st of each month for the prior month, even when no tax is due. A 1.5% discount applies if filed and paid on time; late payment adds 0.5% interest a month and a 10% penalty after a month.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=21",
-        "url": ["https://www.frederickcountymd.gov/1369/Hotel-Room-Rental-Tax"],
-        "appliesTo": ["all"],
-        "appliesWhen": [
-          {
-            "field": "activities",
-            "op": "in",
-            "value": ["lodging"],
-            "description": "Operates a hotel, motel or short-term rental"
-          }
-        ],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["frederickcount-2ba69"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["lodging"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=21"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -314,62 +425,78 @@
           "note": "10% penalty after a month plus 0.5% monthly interest."
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "note": "Only the lodging tax was checked for Frederick; its personal property return is filed with the State Department of Assessments and Taxation (Form 1, due April 15) and trader's licenses come from the circuit court clerk.",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Garrett",
+    "name": "Garrett",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "garrett",
     "items": [
       {
-        "id": "garrett.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Garrett County trader's license from the Garrett County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Garrett County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Harford",
-    "sourceUrl": ["https://dat.maryland.gov/SDAT%20Forms/PPR_Forms/2024_Form_1_Manual.pdf"],
+    "name": "Harford",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "sources": ["dat-32917"],
+    "note": "Only the lodging tax was checked for Harford; its personal property return is filed with the State Department of Assessments and Taxation (Form 1, due April 15) and trader's licenses come from the circuit court clerk.",
+    "idPrefix": "harford-md",
     "items": [
       {
-        "id": "harford-md.hotel-tax-return",
+        "id": "hotel-tax-return",
         "title": "File the Harford County hotel/room rental tax return",
         "category": "filing",
         "authority": "Harford County Treasurer, Revenue Collections",
         "description": "The hotel occupancy tax report and payment are due on the 25th of each month for the prior month, even when no tax is owed. Late filers owe 0.5% interest a month plus a 10% penalty (County Code 123-67C).",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=25",
-        "url": ["https://www.harfordcountymd.gov/DocumentCenter/View/23158/Hotel-Occupancy-Tax-Report-PDF"],
-        "appliesTo": ["all"],
-        "appliesWhen": [
-          {
-            "field": "activities",
-            "op": "in",
-            "value": ["lodging"],
-            "description": "Operates a hotel, motel or short-term rental"
-          }
-        ],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["harfordcountym-538f1"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["lodging"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=25"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -377,91 +504,118 @@
           "note": "10% penalty plus 0.5% monthly interest (County Code 123-67C)."
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "note": "Only the lodging tax was checked for Harford; its personal property return is filed with the State Department of Assessments and Taxation (Form 1, due April 15) and trader's licenses come from the circuit court clerk.",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Howard",
-    "sourceUrl": ["https://dat.maryland.gov/SDAT%20Forms/PPR_Forms/2024_Form_1_Manual.pdf"],
+    "name": "Howard",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "sources": ["dat-32917"],
+    "idPrefix": "howard",
     "items": [
       {
-        "id": "howard.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Howard County trader's license from the Howard County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Howard County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Kent",
+    "name": "Kent",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "kent",
     "items": [
       {
-        "id": "kent.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Kent County trader's license from the Kent County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Kent County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Montgomery",
-    "sourceUrl": ["https://dat.maryland.gov/SDAT%20Forms/PPR_Forms/2024_Form_1_Manual.pdf"],
+    "name": "Montgomery",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "sources": ["dat-32917"],
+    "note": "Only the lodging tax was checked for Montgomery; its personal property return is filed with the State Department of Assessments and Taxation (Form 1, due April 15) and trader's licenses come from the circuit court clerk.",
+    "idPrefix": "montgomery-md",
     "items": [
       {
-        "id": "montgomery-md.hotel-tax-return",
+        "id": "hotel-tax-return",
         "title": "File the Montgomery County hotel/room rental tax return",
         "category": "filing",
         "authority": "Montgomery County Division of Treasury, Excise Tax Unit",
         "description": "Monthly returns are filed and paid online by the last day of the month for the prior month (approved quarterly filers file April 30, July 31, October 31 and January 31). Late filing carries a 5% monthly penalty up to 25% plus 1% monthly interest. The guide read is the FY24 version.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1",
-        "url": [
-          "https://www.montgomerycountymd.gov/Finance/Resources/Files/FY24RoomRental-TransientTax%20Information.pdf"
-        ],
-        "appliesTo": ["all"],
-        "appliesWhen": [
-          {
-            "field": "activities",
-            "op": "in",
-            "value": ["lodging"],
-            "description": "Operates a hotel, motel or short-term rental"
-          }
-        ],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["montgomerycoun-a0c5a"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["lodging"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -470,218 +624,319 @@
           "note": "5% a month up to 25%, plus 1% monthly interest."
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "note": "Only the lodging tax was checked for Montgomery; its personal property return is filed with the State Department of Assessments and Taxation (Form 1, due April 15) and trader's licenses come from the circuit court clerk.",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Prince George's",
-    "sourceUrl": ["https://dat.maryland.gov/SDAT%20Forms/PPR_Forms/2024_Form_1_Manual.pdf"],
+    "name": "Prince George's",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "sources": ["dat-32917"],
+    "idPrefix": "prince-george-s",
     "items": [
       {
-        "id": "prince-george-s.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Prince George's County trader's license from the Prince George's County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Prince George's County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Queen Anne's",
+    "name": "Queen Anne's",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "queen-anne-s",
     "items": [
       {
-        "id": "queen-anne-s.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Queen Anne's County trader's license from the Queen Anne's County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Queen Anne's County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Somerset",
+    "name": "Somerset",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "somerset",
     "items": [
       {
-        "id": "somerset.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Somerset County trader's license from the Somerset County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Somerset County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "St. Mary's",
+    "name": "St. Mary's",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "st-mary-s",
     "items": [
       {
-        "id": "st-mary-s.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew St. Mary's County trader's license from the St. Mary's County Clerk of the Circuit Court",
         "category": "license",
         "authority": "St. Mary's County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Talbot",
+    "name": "Talbot",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "talbot",
     "items": [
       {
-        "id": "talbot.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Talbot County trader's license from the Talbot County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Talbot County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Washington",
+    "name": "Washington",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "washington",
     "items": [
       {
-        "id": "washington.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Washington County trader's license from the Washington County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Washington County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Wicomico",
+    "name": "Wicomico",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "wicomico",
     "items": [
       {
-        "id": "wicomico.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Wicomico County trader's license from the Wicomico County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Wicomico County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Worcester",
+    "name": "Worcester",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "idPrefix": "worcester",
     "items": [
       {
-        "id": "worcester.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Worcester County trader's license from the Worcester County Clerk of the Circuit Court",
         "category": "license",
         "authority": "Worcester County Clerk of the Circuit Court",
-        "description": "A business that buys merchandise from other businesses and sells it to customers generally needs a Maryland trader's license for each store or fixed place of business; apply through the county Clerk of the Circuit Court. License term and fees depend on the local jurisdiction and inventory value.",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/business-licenses.html"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "description": {
+          "ref": "a-business-that-buys-merchandise-from-other"
         },
-        "appliesTo": ["sells_goods"],
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+        "sources": ["marylandcomptr-c101d"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   }
 ]

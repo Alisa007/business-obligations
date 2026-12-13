@@ -1,70 +1,87 @@
 [
   {
-    "city": "Aurora",
+    "name": "Aurora",
     "counties": ["Kane", "DuPage", "Kendall", "Will"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://yourvoice.aurora.il.us/aurora-business-registration"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["yourvoice-a64de"],
+    "idPrefix": "aurora-il",
     "items": [
       {
-        "id": "aurora-il.business-registration",
+        "id": "business-registration",
         "title": "Register your business with the City of Aurora",
         "category": "registration",
         "authority": "City of Aurora",
         "description": "Aurora runs a free business registration so the city can reach businesses in emergencies, and requires a business license for most businesses, renewed every two years.",
-        "frequency": "once",
-        "url": ["https://yourvoice.aurora.il.us/aurora-business-registration"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "The city's page says there is no cost to register a business."
+        "sources": ["yourvoice-a64de"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
+          "basis": "free",
+          "note": "The city's page says there is no cost to register a business.",
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Chicago",
+    "name": "Chicago",
     "counties": ["Cook"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://webapps1.chicago.gov/AccountServices/login.jsp?siteID=2"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["webapps1-f8b4b"],
+    "idPrefix": "chicago",
     "items": [
       {
-        "id": "chicago.business-license",
+        "id": "business-license",
         "title": "Obtain Chicago business license",
         "category": "license",
         "authority": "Chicago Department of Business Affairs and Consumer Protection (BACP)",
         "description": "Most Chicago businesses need a license for their activity and location, with zoning and inspection sign-off where applicable.",
-        "rrule": "FREQ=YEARLY;INTERVAL=2",
-        "anchor": "license_issued",
-        "url": ["https://webapps1.chicago.gov/AccountServices/login.jsp?siteID=2"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["webapps1-f8b4b"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;INTERVAL=2",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The fee depends on the license type; the city sets it in its fee schedule."
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       },
       {
-        "id": "chicago.paid-leave",
+        "id": "paid-leave",
         "title": "Provide Chicago Paid Leave and Paid Sick and Safe Leave",
         "category": "recordkeeping",
         "authority": "Chicago Department of Business Affairs and Consumer Protection (BACP)",
         "description": "Employers covered by the Chicago Paid Leave and Paid Sick and Safe Leave Ordinance must provide leave, post notice and keep records.",
-        "frequency": "ongoing",
-        "url": ["https://www.chicago.gov/city/en/depts/bacp.html"],
-        "appliesTo": ["employees"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "This is a compliance duty with no filing fee."
+        "sources": ["chicago-57f79"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": "This is a compliance duty with no filing fee.",
+          "amount": 0
         },
         "penalty": {
           "basis": "range",
@@ -73,1073 +90,1341 @@
           "note": "Law-firm summaries of the 2023 ordinance: fines of $1,000 to $3,000 per offense for most violations and $500 to $1,000 for notice violations, with each day counted separately."
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Joliet",
+    "name": "Joliet",
     "counties": ["Will", "Kendall"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["joliet-aa41c"],
+    "note": "The city says non-home-based businesses register within 30 days of starting and some businesses need a license (calendar year); its pages could not be retrieved to confirm.",
+    "idPrefix": "joliet",
     "items": [
       {
-        "id": "joliet.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Joliet",
         "category": "license",
         "authority": "Joliet local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://www.joliet.gov/Government/Departments/City-Clerks-Office/Business-Services"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["joliet-aa41c"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.joliet.gov/Government/Departments/City-Clerks-Office/Business-Services"],
-    "status": "rules",
-    "note": "The city says non-home-based businesses register within 30 days of starting and some businesses need a license (calendar year); its pages could not be retrieved to confirm."
+    ]
   },
   {
-    "city": "Naperville",
-    "status": "rules",
-    "note": "No general business license was found on the city's official pages; specific activities (tobacco, massage, hardship sales) are licensed.",
+    "name": "Naperville",
     "counties": ["DuPage", "Will"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["naperville-ff892"],
+    "note": "No general business license was found on the city's official pages; specific activities (tobacco, massage, hardship sales) are licensed.",
+    "idPrefix": "naperville",
     "items": [
       {
-        "id": "naperville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Naperville",
         "category": "license",
         "authority": "Naperville local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://www.naperville.il.us/businesses/development-resources/business-guide/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["naperville-ff892"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.naperville.il.us/businesses/development-resources/business-guide/"]
+    ]
   },
   {
-    "city": "Peoria",
-    "status": "rules",
-    "note": "The city's pages list sector-specific licenses (contractors, tobacco, tires, cannabis); a general license was not confirmed.",
+    "name": "Peoria",
     "counties": ["Peoria"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["peoriagov-53547"],
+    "note": "The city's pages list sector-specific licenses (contractors, tobacco, tires, cannabis); a general license was not confirmed.",
+    "idPrefix": "peoria",
     "items": [
       {
-        "id": "peoria.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Peoria",
         "category": "license",
         "authority": "Peoria local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://peoriagov.org/269/Permit-License-Event"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["peoriagov-53547"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://peoriagov.org/269/Permit-License-Event"]
+    ]
   },
   {
-    "city": "Rockford",
-    "status": "none",
-    "sourceUrl": ["https://cdn.rockfordil.gov/305/Business-Licenses"],
-    "note": "The city does not require a general business license for every business; specific business types are licensed, and licenses expire January 31 unless stated otherwise.",
+    "name": "Rockford",
     "counties": ["Winnebago"],
-    "items": [],
-    "checkedOn": "2026-10-13"
+    "status": "none",
+    "verified": {
+      "on": "2026-10-13"
+    },
+    "sources": ["cdn-83c3f"],
+    "note": "The city does not require a general business license for every business; specific business types are licensed, and licenses expire January 31 unless stated otherwise."
   },
   {
-    "city": "Springfield",
-    "status": "rules",
-    "note": "City Clerk licensing involves residency and background checks for some licenses; a general business license was not confirmed.",
+    "name": "Springfield",
     "counties": ["Sangamon"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityclerk-c97de"],
+    "note": "City Clerk licensing involves residency and background checks for some licenses; a general business license was not confirmed.",
+    "idPrefix": "springfield-il",
     "items": [
       {
-        "id": "springfield-il.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Springfield",
         "category": "license",
         "authority": "Springfield local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://www.cityclerk.springfield.il.us/Forms/2025/Chapter110SecondhandDealers.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["cityclerk-c97de"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.cityclerk.springfield.il.us/Forms/2025/Chapter110SecondhandDealers.pdf"]
+    ]
   },
   {
-    "city": "Elgin",
+    "name": "Elgin",
+    "counties": ["Kane"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "elgin",
     "items": [
       {
-        "id": "elgin.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Elgin",
         "category": "license",
         "authority": "Elgin local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "frequency": "once",
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Kane"]
+    ]
   },
   {
-    "city": "Champaign",
+    "name": "Champaign",
+    "counties": ["Champaign"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "champaign",
     "items": [
       {
-        "id": "champaign.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Champaign",
         "category": "license",
         "authority": "Champaign local licensing authority",
         "description": "Champaign does not require a general business license for most business types, but specific activities require city approvals or licenses, including liquor, carnival, charitable-solicitation, commercial-hauler, commercial-solicitor, and going-out-of-business activities; home-based businesses must also follow the city’s home-occupation rules.",
-        "frequency": "once",
-        "url": ["https://champaignil.gov/planning/business-services/starting-your-business/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["champaignil-c95cb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Champaign"]
+    ]
   },
   {
-    "city": "Waukegan",
+    "name": "Waukegan",
+    "counties": ["Lake"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "waukegan",
     "items": [
       {
-        "id": "waukegan.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Waukegan",
         "category": "license",
         "authority": "Waukegan local licensing authority",
         "description": "Waukegan requires businesses to obtain a business license and occupancy permit before opening; the License Department handles general, rental, day-care, outdoor-dining, mobile-vendor, special-event, parade, gaming, and liquor licenses, and annual renewals are due by December 31.",
-        "url": ["https://www.waukeganil.gov/1160/Business-License"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["waukeganil-ec8eb"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
-        },
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
+        }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Lake"]
+    ]
   },
   {
-    "city": "Cicero",
+    "name": "Cicero",
+    "counties": ["Cook"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "cicero",
     "items": [
       {
-        "id": "cicero.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Cicero",
         "category": "license",
         "authority": "Cicero local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "frequency": "once",
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook"]
+    ]
   },
   {
-    "city": "Bloomington",
+    "name": "Bloomington",
+    "counties": ["McLean"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "bloomington-il",
     "items": [
       {
-        "id": "bloomington-il.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Bloomington",
         "category": "license",
         "authority": "Bloomington local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "frequency": "once",
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["McLean"]
+    ]
   },
   {
-    "city": "Schaumburg",
+    "name": "Schaumburg",
+    "counties": ["Cook"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "schaumburg",
     "items": [
       {
-        "id": "schaumburg.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Schaumburg",
         "category": "license",
         "authority": "Schaumburg local licensing authority",
         "description": "Schaumburg requires persons and entities conducting business or an occupation in the village to obtain and display a valid business license; licenses are issued on a calendar-year basis and expire December 31, renewals are annual, and commercial businesses may need a Certificate of Occupancy before licensing.",
-        "url": ["https://www.villageofschaumburg.com/i-want-to/pay/business-license"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["villageofschau-90f52"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
-        },
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
+        }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook"]
+    ]
   },
   {
-    "city": "Evanston",
+    "name": "Evanston",
+    "counties": ["Cook"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "evanston",
     "items": [
       {
-        "id": "evanston.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Evanston",
         "category": "license",
         "authority": "Evanston local licensing authority",
         "description": "Evanston requires all for-profit businesses, nonprofits, and home-based occupations operating within city limits to complete annual business registration; brick-and-mortar registration is $75, home-based and nonprofit registration is free, registration is due by April 1, and food businesses use a Food Establishment License instead.",
-        "url": ["https://www.cityofevanston.org/business/business_registration.php"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityofevanston-b5a3b"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 75,
-          "note": "Brick-and-mortar registration; home-based and nonprofit registration is free."
+          "note": "Brick-and-mortar registration; home-based and nonprofit registration is free.",
+          "amount": 75
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
-        },
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1"
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
+        }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook"]
+    ]
   },
   {
-    "city": "Arlington Heights",
+    "name": "Arlington Heights",
+    "counties": ["Cook"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "arlington-heights",
     "items": [
       {
-        "id": "arlington-heights.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Arlington Heights",
         "category": "license",
         "authority": "Arlington Heights local licensing authority",
         "description": "Arlington Heights regulates village business licenses under Municipal Code Chapter 14; businesses should confirm the applicable license together with building, fire, zoning, subdivision, and sign requirements before operating or changing a commercial location.",
-        "frequency": "once",
-        "url": ["https://vah.com/Business/Business%20Resource%20Guide.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["vah-1d411"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook"]
+    ]
   },
   {
-    "city": "Bolingbrook",
+    "name": "Bolingbrook",
+    "counties": ["Will"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "bolingbrook",
     "items": [
       {
-        "id": "bolingbrook.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Bolingbrook",
         "category": "license",
         "authority": "Bolingbrook local licensing authority",
         "description": "Bolingbrook requires a business license application for businesses operating in the village; the license is not transferable and the village must be notified of ownership changes or closure, while the application requires business, ownership, property, and safety information for review.",
-        "frequency": "once",
-        "url": [
-          "https://www.bolingbrook.com/vertical/sites/%7B55EB27CA-CA9F-40A5-A0EF-1E4EEF52F39E%7D/uploads/Business_License_Application_2.19.25.pdf"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["bolingbrook-6807f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Will"]
+    ]
   },
   {
-    "city": "Decatur",
+    "name": "Decatur",
+    "counties": ["Macon"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "decatur-il",
     "items": [
       {
-        "id": "decatur-il.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Decatur",
         "category": "license",
         "authority": "Decatur local licensing authority",
         "description": "Decatur does not require every business to hold a general business license, but City Code requires licenses for specific activities, including amusement devices, hotels and motels, massage establishments, mobile food units, refuse removal, secondhand businesses, short-term rentals, vehicle-for-hire services, video gaming, and other listed activities; applications and fees are handled through the city Licensing Department.",
-        "frequency": "once",
-        "url": ["https://www.decaturil.gov/204/License-Application-Forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["decaturil-b810c"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Macon"]
+    ]
   },
   {
-    "city": "Skokie",
+    "name": "Skokie",
+    "counties": ["Cook"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "skokie",
     "items": [
       {
-        "id": "skokie.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Skokie",
         "category": "license",
         "authority": "Skokie local licensing authority",
         "description": "Skokie businesses must obtain a Business Permit and renew it annually; a Certificate of Occupancy is required after construction or renovation, applications are reviewed for zoning and parking, inspections may be required, and most home-based businesses are exempt from a village license except childcare operations.",
-        "frequency": "once",
-        "url": ["https://www.skokie.org/213/Certificates-of-Occupancy-and-Business-L"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["skokie-c1316"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook"]
+    ]
   },
   {
-    "city": "Palatine",
+    "name": "Palatine",
+    "counties": ["Cook"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "palatine",
     "items": [
       {
-        "id": "palatine.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Palatine",
         "category": "license",
         "authority": "Palatine local licensing authority",
         "description": "Palatine requires every business in the village, unless exempt by state law, to obtain a business license; zoning confirmation precedes application, fees vary by license type and size, required inspections must pass before issuance, and 2026 renewals were due January 31 with a 50% penalty after February 1.",
-        "url": ["https://palatine.il.us/582/Business-Licenses"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["palatine-93e1c"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "percent",
           "rate": 50,
           "note": "50% after February 1."
-        },
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
+        }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook"]
+    ]
   },
   {
-    "city": "Des Plaines",
+    "name": "Des Plaines",
+    "counties": ["Cook"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "des-plaines",
     "items": [
       {
-        "id": "des-plaines.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Des Plaines",
         "category": "license",
         "authority": "Des Plaines local licensing authority",
         "description": "Des Plaines issues annual business licenses beginning January 1 and expiring December 31; applications and renewals are due by December 15, fees are paid when filed, a 25% late penalty applies after 30 days, and zoning, building, fire, and health compliance may be required.",
-        "url": ["https://codelibrary.amlegal.com/codes/desplainesil/latest/desplaines_il/0-0-0-1821"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["codelibrary-2856d"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=15"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "percent",
           "rate": 25,
           "note": "25% late penalty after 30 days."
-        },
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=15"
+        }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook"]
+    ]
   },
   {
-    "city": "Orland Park",
+    "name": "Orland Park",
+    "counties": ["Cook"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "orland-park",
     "items": [
       {
-        "id": "orland-park.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Orland Park",
         "category": "license",
         "authority": "Orland Park local licensing authority",
         "description": "Orland Park processes business, contractor, rental, massage, pet-shop, tobacco, vending, liquor, raffle, and video-gaming licenses through the village; fees and approvals vary by license type, and commercial businesses generally need occupancy, zoning, and inspection approvals before opening.",
-        "frequency": "once",
-        "url": [
-          "https://www.orlandpark.org/departments/development-services/permits-licenses-inspections/licenses"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["orlandpark-7ce33"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook"]
+    ]
   },
   {
-    "city": "Oak Lawn",
+    "name": "Oak Lawn",
+    "counties": ["Cook"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "oak-lawn",
     "items": [
       {
-        "id": "oak-lawn.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Oak Lawn",
         "category": "license",
         "authority": "Oak Lawn local licensing authority",
         "description": "Oak Lawn requires a business license or registration for businesses operating in the village; the licensing year generally runs October 1 through September 30, fees vary by business type and size, and zoning, building, fire, health, and inspection review must be completed before operation.",
-        "frequency": "once",
-        "url": [
-          "https://cms2.revize.com/revize/villageofoaklawn/Document%20Center/Business/Business%20Licensing/Business%20License/Business%20License%20Application%20%28full%20packet%29%202024.pdf"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cms2-108f5"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook"]
+    ]
   },
   {
-    "city": "Mount Prospect",
+    "name": "Mount Prospect",
+    "counties": ["Cook"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "mount-prospect",
     "items": [
       {
-        "id": "mount-prospect.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Mount Prospect",
         "category": "license",
         "authority": "Mount Prospect local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook"]
+    ]
   },
   {
-    "city": "Tinley Park",
+    "name": "Tinley Park",
+    "counties": ["Cook", "Will"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "tinley-park",
     "items": [
       {
-        "id": "tinley-park.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Tinley Park",
         "category": "license",
         "authority": "Tinley Park local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook", "Will"]
+    ]
   },
   {
-    "city": "Berwyn",
+    "name": "Berwyn",
+    "counties": ["Cook"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "berwyn",
     "items": [
       {
-        "id": "berwyn.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Berwyn",
         "category": "license",
         "authority": "Berwyn local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook"]
+    ]
   },
   {
-    "city": "Wheaton",
+    "name": "Wheaton",
+    "counties": ["DuPage"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "wheaton",
     "items": [
       {
-        "id": "wheaton.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Wheaton",
         "category": "license",
         "authority": "Wheaton local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["DuPage"]
+    ]
   },
   {
-    "city": "Normal",
+    "name": "Normal",
+    "counties": ["McLean"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "normal",
     "items": [
       {
-        "id": "normal.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Normal",
         "category": "license",
         "authority": "Normal local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["McLean"]
+    ]
   },
   {
-    "city": "Oak Park",
+    "name": "Oak Park",
+    "counties": ["Cook"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "oak-park",
     "items": [
       {
-        "id": "oak-park.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Oak Park",
         "category": "license",
         "authority": "Oak Park local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook"]
+    ]
   },
   {
-    "city": "Hoffman Estates",
+    "name": "Hoffman Estates",
+    "counties": ["Cook"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "hoffman-estates",
     "items": [
       {
-        "id": "hoffman-estates.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Hoffman Estates",
         "category": "license",
         "authority": "Hoffman Estates local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook"]
+    ]
   },
   {
-    "city": "Downers Grove",
+    "name": "Downers Grove",
+    "counties": ["DuPage"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "downers-grove",
     "items": [
       {
-        "id": "downers-grove.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Downers Grove",
         "category": "license",
         "authority": "Downers Grove local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["DuPage"]
+    ]
   },
   {
-    "city": "Plainfield",
+    "name": "Plainfield",
+    "counties": ["Will"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "plainfield-il",
     "items": [
       {
-        "id": "plainfield-il.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Plainfield",
         "category": "license",
         "authority": "Plainfield local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Will"]
+    ]
   },
   {
-    "city": "Glenview",
+    "name": "Glenview",
+    "counties": ["Cook"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "glenview",
     "items": [
       {
-        "id": "glenview.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Glenview",
         "category": "license",
         "authority": "Glenview local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Cook"]
+    ]
   },
   {
-    "city": "Elmhurst",
+    "name": "Elmhurst",
+    "counties": ["DuPage"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "elmhurst",
     "items": [
       {
-        "id": "elmhurst.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Elmhurst",
         "category": "license",
         "authority": "Elmhurst local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["DuPage"]
+    ]
   },
   {
-    "city": "Lombard",
+    "name": "Lombard",
+    "counties": ["DuPage"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lombard",
     "items": [
       {
-        "id": "lombard.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lombard",
         "category": "license",
         "authority": "Lombard local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["DuPage"]
+    ]
   },
   {
-    "city": "Buffalo Grove",
+    "name": "Buffalo Grove",
+    "counties": ["Lake"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "buffalo-grove",
     "items": [
       {
-        "id": "buffalo-grove.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Buffalo Grove",
         "category": "license",
         "authority": "Buffalo Grove local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Lake"]
+    ]
   },
   {
-    "city": "Moline",
+    "name": "Moline",
+    "counties": ["Rock Island"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "moline",
     "items": [
       {
-        "id": "moline.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Moline",
         "category": "license",
         "authority": "Moline local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["Rock Island"]
+    ]
   },
   {
-    "city": "Crystal Lake",
+    "name": "Crystal Lake",
+    "counties": ["McHenry"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ilsos-ee08a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "crystal-lake",
     "items": [
       {
-        "id": "crystal-lake.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Crystal Lake",
         "category": "license",
         "authority": "Crystal Lake local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ilsos-ee08a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ],
-    "counties": ["McHenry"]
+    ]
   }
 ]

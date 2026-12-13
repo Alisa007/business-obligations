@@ -41,9 +41,36 @@ is written only when it says more than the employee count (it is generated from 
 `verification.scope` only when it differs from `data/verification.json`. List a field in `verification.unconfirmed`
 by its dotted path; a test checks the path exists, and `dbaFiling` there marks the DBA level as unconfirmed.
 
-A `note` that several cities or counties share word for word is stored once in `data/local-notes.json` and referenced
-with `"reason": "<code>"` instead (use one or the other). Reuse a code when your entry says exactly the same; a test fails
-if a code is used by fewer than two entries or a note repeats a shared text.
+## Local data: places, items, sources and shared text
+
+City, county, duty, employer and industry files share one stored format (`schema/local-item.schema.json`):
+
+- **Sources are ids.** Each state has a registry, `data/sources/<XX>.json`, from an id to an official page. An item lists
+  `"sources": ["abc-ca-gov-licensing-license-fees"]`; add the page to the registry first. A short page keeps its readable id
+  (host and path); a long address or one with a query gets the host's first word and a hash (`accela-1f3a9`).
+- **Text is written once.** A description, fee note or place note that several entries share word for word lives in
+  `data/texts.json` and is referenced as `{ "ref": "<code>" }`. A test fails if a text is unused or a shared text is
+  written out in full somewhere.
+- **A place has a name, a status and an id prefix.** `name` is the city (or the county as the ZIP data spells it),
+  `verified.on` the date it was checked, `idPrefix` what its item ids start with, and `items` its items; `idPrefix` is added
+  to an item's `id` on load (`"id": "business-tax"` under `"idPrefix": "xyz"` is `xyz.business-tax`). A place with
+  `"status": "none"` or `"unverified"` has no `items`, and `none` needs `sources` and `verified`.
+- **The fee and the penalty are left out until researched.** There is no `unknown` to write; a fee that is really nothing is
+  `{ "basis": "free", "amount": 0 }`.
+- **One `schedule` object.** `{ "rrule": "FREQ=YEARLY;BYMONTH=9;BYMONTHDAY=30" }`, or `{ "frequency": "once" }` for what
+  does not recur, with `text` (the deadline words, only when the rule cannot say it), `note`, `anchor` and `opens` beside it.
+- **One `verified` block.** `{ "on": "2026-10-19", "level": "check" }`: the date, and how far it was confirmed (leave `level`
+  out for a confirmed requirement; `check` is confirmed but still something to look at; `page_only`, `listing`,
+  `link_only`, `search_excerpt` are less than confirmed).
+
+## Conditions
+
+`appliesWhen` is one tree. A comparison is `{ "field": "annualRevenue", "op": ">=", "value": 50000 }`; `all`, `any` and `not`
+combine conditions (`{ "all": [...] }`, `{ "any": [...] }`, `{ "not": {...} }`); `{ "group": "employees" }` names a group of
+businesses defined in code. NAICS scope is `{ "field": "naics", "op": "startsWith", "value": ["8111"] }`. `schema/condition.schema.json`
+is generated from `src/condition-meta.ts` (run `npm run gen:schema`), so the schema rejects the same conditions the engine
+does: an unknown field, an operator the field cannot take, a wrong value type or an `activities` value outside the list in
+`src/activities.ts`. Groups are listed in `CONDITION_GROUPS` (`src/enums.ts`) and defined in `src/groups.ts`.
 
 ## Schedules
 
@@ -107,9 +134,9 @@ data test requires all 51 jurisdictions for every profession.
 
 ## Adding a county
 
-Counties live in `data/counties/<STATE>.json`, one file per state and DC. An entry has `county` (the name as
-the ZIP data spells it, without "County"), optional `aliases`, and `items` in the same shape as city items. Use
-`"status": "none"` (with `sourceUrl`) or `"unverified"` (with `note`) and `"checkedOn"` when the county has no
+Counties live in `data/counties/<STATE>.json`, one file per state and DC. An entry has `name` (the name as
+the ZIP data spells it, without "County"), optional `aliases`, `idPrefix`, and `items` in the same shape as city items. Use
+`"status": "none"` (with `sources`) or `"unverified"` (with `note`) and `"verified": { "on": ... }` when the county has no
 obligation of its own or you could not confirm one. Cite the county's own page for each obligation, not a bare domain.
 
 A county entry covers **every county-level business obligation**, not only property tax. Check each of these before
@@ -130,43 +157,42 @@ mentions only personal property.
 
 ## Adding a city
 
-Cities live in `data/cities/<STATE>.json` (one file per state and DC). Each entry has `city`, optional `counties` and `aliases` (neighbourhood or borough names that resolve to the city), and `items`:
+Cities live in `data/cities/<STATE>.json` (one file per state and DC). Each entry has `name`, `counties`, optional `aliases`, an `idPrefix` (neighbourhood or borough names that resolve to the city), and `items`:
 
 ```json
 {
-  "id": "xyz.business-tax",
+  "id": "business-tax",
   "title": "Pay the XYZ business tax",
   "category": "payment",
   "authority": "City of XYZ Finance Department",
   "description": "One or two sentences, in your own words.",
-  "rrule": "FREQ=YEARLY;BYMONTH=9;BYMONTHDAY=30",
-  "url": "https://www.xyz.gov/business-tax",
-  "appliesTo": ["all"]
+  "sources": ["xyzgov-business-tax"],
+  "schedule": { "rrule": "FREQ=YEARLY;BYMONTH=9;BYMONTHDAY=30" }
 }
 ```
 
 A city that has no general business license or tax of its own is still worth recording, so nobody has to check
-again: set `"status": "none"`, `"items": []`, `"checkedOn"` (YYYY-MM-DD), `"sourceUrl"` (the official page, or a list of pages) and a
-short `"note"` on what the city requires instead.
+again: set `"status": "none"`, `"verified": { "on": "YYYY-MM-DD" }`, `"sources"` (the official pages) and a
+short `"note"`, with no `items`, on what the city requires instead.
 
 When the city's rule conflicts with or replaces a state default, record it on the item: `supersedes` lists the ids
 (`state.annual-report:TX`) or rule ids (`state.trade-name`) it replaces, and the replaced items come back with
-`preemptedBy` set. `appliesWhen` (`{ "field": "annualRevenue", "op": ">=", "value": 50000 }`) is checked against the
-business profile: the item is returned only when every condition holds, and a profile that leaves the field out does
-not match (except for `!=`). A list field such as `activities` matches when any entry does, so an obligation that only
+`preemptedBy` set. `appliesWhen` (see "Conditions") is checked against the
+business profile: the item is returned only when the condition holds, and a profile that leaves a field out does
+not match it (except for `!=`). A list field such as `activities` matches when any entry does, so an obligation that only
 lodging operators have is `{ "field": "activities", "op": "in", "value": ["lodging"] }`. `exemptions` lists who is
 excluded, in plain text. Activity tags in use: `lodging` (hotels, motels and short-term rentals) and `home_improvement` (residential repair and remodelling work, which several counties license). Cite the ordinance or
-page in `url`.
+page in `sources`.
 
-`appliesTo` takes `all`, `employees`, `sells_goods`, `corporation`, `unincorporated` or `trade_name`. Use the city's own
-page for `url`, run `npm run check`, and add a line to the Unreleased section of `CHANGELOG.md`.
+An item that only some businesses have names the group in `appliesWhen`: `{ "group": "employees" }`, `sells_goods`,
+`corporation`, `unincorporated` or `trade_name`. Use the city's own page as the source, run `npm run check`, and add a line to the Unreleased section of `CHANGELOG.md`.
 
 ## Adding industry rules
 
 What a state requires of particular industries (a barbershop license, a pesticide business registration) lives in
-`data/industries/<STATE>.json`: a list of the same items as a city file, each with `naics` (code prefixes, 2 to 6
-digits, such as `["8111"]` for all automotive repair), `checkedOn` and the official page in `url`. An item appears only
-for a business whose NAICS code starts with one of the prefixes, so it needs the code to be given. Every prefix must
+`data/industries/<STATE>.json`: a list of the same items as a city file, each with an `appliesWhen` that
+names NAICS code prefixes (2 to 6 digits, such as `["8111"]` for all automotive repair), `verified` and the official page
+in `sources`. An item appears only for a business whose NAICS code starts with one of the prefixes, so it needs the code to be given. Every prefix must
 belong to a real 2022 NAICS code (the tests check it), and `npm run check` validates the file against
 `schema/industry-items.schema.json`. A new state's file also needs a line in `src/data/industries.ts`.
 
@@ -176,9 +202,9 @@ An item issued by a city or county rather than the state (New York City's DCWP, 
 ## Adding employer mandates
 
 What a state requires of employers by headcount (state retirement plan registration, E-Verify, harassment training) lives
-in `data/employers/<STATE>.json`: the same items as a city file, with `appliesTo: ["employees"]`, `checkedOn` and the
-official page in `url`. The headcount goes in `appliesWhen` on `employeeCount` (`{ "field": "employeeCount", "op": ">=",
-"value": 5 }`), and it is counted in that state, so a multi-state business gets a state's items only when it has enough
+in `data/employers/<STATE>.json`: the same items as a city file, with `appliesWhen` naming the `employees` group, `verified` and the
+official page in `sources`. The headcount goes in the same `appliesWhen` on `employeeCount` (`{ "all": [{ "group":
+"employees" }, { "field": "employeeCount", "op": ">=", "value": 5 }] }`), and it is counted in that state, so a multi-state business gets a state's items only when it has enough
 employees there. Ids start with the state code (`ca.calsavers-registration`). Phase-in dates that have passed belong in
 the description, because the obligation continues for new employers. `npm run check` validates the file against
 `schema/employer-items.schema.json`; a new state's file also needs a line in `src/data/employers.ts`.
@@ -186,8 +212,8 @@ the description, because the obligation continues for new employers. `npm run ch
 ## Adding state duties
 
 What a state requires of any business that operates there, whatever its size or industry (unclaimed property reporting), lives
-in `data/duties/<STATE>.json`: the same items as a city file, `appliesTo: ["all"]`, `checkedOn` and the official page in
-`url`. Items appear for the home state and for every state where the business has employees or property. Ids start with
+in `data/duties/<STATE>.json`: the same items as a city file, with `verified` and the official page in
+`sources`; no `appliesWhen`. Items appear for the home state and for every state where the business has employees or property. Ids start with
 the state code (`de.unclaimed-property-report`). `npm run check` validates the file against
 `schema/duties-items.schema.json`; a new state's file also needs a line in `src/data/duties.ts`.
 

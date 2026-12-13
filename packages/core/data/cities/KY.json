@@ -1,26 +1,33 @@
 [
   {
-    "city": "Lexington",
-    "note": "The due dates of the net profits return and of the employer returns were not stated on the city's pages; they are in its yearly due-dates notice.",
+    "name": "Lexington",
     "counties": ["Fayette"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["lexingtonky-9c6a8"],
+    "note": "The due dates of the net profits return and of the employer returns were not stated on the city's pages; they are in its yearly due-dates notice.",
+    "idPrefix": "lexington",
     "items": [
       {
-        "id": "lexington.net-profits-license-fee-return",
+        "id": "net-profits-license-fee-return",
         "title": "File the Lexington net profits license fee return",
         "category": "filing",
         "authority": "Lexington-Fayette Urban County Government Division of Revenue",
         "description": "Every business entity, including sole proprietors unless the IRS has issued a tax-exempt determination letter, files a net profits license fee return (Form 228) each year and pays the occupational license fee of 2.25% of net profits. The $100 annual minimum is paid with the return, except that individuals and sole proprietors with gross receipts of $4,400 or less owe no minimum for that year and the next but must still file.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "deadline": "On the due date the city publishes each year for Form 228",
-        "url": [
-          "https://www.lexingtonky.gov/working/business-licensing-taxes/occupational-license-fee-minimum-license-filing-requirements"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["lexingtonky-21600"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued",
+          "text": "On the due date the city publishes each year for Form 228"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -30,22 +37,26 @@
         }
       },
       {
-        "id": "lexington.employer-license-fee-withholding",
+        "id": "employer-license-fee-withholding",
         "title": "Withhold and remit the Lexington occupational license fee on wages",
         "category": "payment",
         "authority": "Lexington-Fayette Urban County Government Division of Revenue",
         "description": "Employers withhold the 2.25% occupational license fee from employees' compensation and file the Employer's Return of License Fee Withheld each quarter, or each month once the fee withheld in any quarter exceeds $300. An annual reconciliation of the fee withheld is also filed.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10",
-        "anchor": "assigned",
-        "deadline": "Quarterly (monthly above $300 withheld in a quarter), plus an annual reconciliation",
-        "url": [
-          "https://www.lexingtonky.gov/working/business-licensing-taxes/occupational-license-fee-minimum-license-filing-requirements"
-        ],
-        "appliesTo": ["employees"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["lexingtonky-21600"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10",
+          "anchor": "assigned",
+          "text": "Quarterly (monthly above $300 withheld in a quarter), plus an annual reconciliation"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -54,57 +65,64 @@
           "note": "A Lexington-Fayette license notice (2015) states 5% per month or part of a month, plus 1% monthly interest; confirm against the current code."
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.lexingtonky.gov/working/business-licensing-taxes/how-start-business-lexington"
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Louisville",
+    "name": "Louisville",
     "counties": ["Jefferson"],
-    "checkedOn": "2026-10-19",
-    "sourceUrl": ["https://louisvilleky.gov/government/landing-page/get-license"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "sources": ["louisvilleky-ea7cd"],
+    "idPrefix": "louisville",
     "items": [
       {
-        "id": "louisville.occupational-license-net-profits",
+        "id": "occupational-license-net-profits",
         "title": "File Louisville Metro occupational license tax net profits return (OL-3)",
         "category": "filing",
         "authority": "Louisville Metro Revenue Commission",
         "description": "Businesses engaged in business in Louisville Metro (all of Jefferson County) pay the occupational license tax of 2.2% on net profits and file Form OL-3. The return is due the 15th day of the fourth month after the fiscal year ends (April 15 for calendar-year filers), with an automatic six-month extension on Form OL-3EXT filed by the original due date; tax due is still payable by then. A business whose tax exceeds $5,000 pays quarterly estimates, except sole proprietors and a business in its first year.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-        "deadlineNote": "calendar-year filers",
-        "url": ["https://louisvilleky.gov/sites/default/files/2024-12/ol-3d_instructions_2025.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "percent",
-          "rate": 2.2,
-          "note": "of net profits"
+        "sources": ["louisvilleky-7da87"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+          "note": "calendar-year filers"
         },
-        "checkedOn": "2026-10-18",
+        "fee": {
+          "basis": "percent",
+          "note": "of net profits",
+          "rate": 2.2
+        },
         "penalty": {
           "basis": "percent",
           "rate": 5,
           "percentPerMonth": 5,
           "max": 25,
           "note": "The Louisville Revenue Commission's instructions: 5% per month or fraction, up to 25% of the unpaid license tax, plus 12% annual interest."
+        },
+        "verified": {
+          "on": "2026-10-18"
         }
       },
       {
-        "id": "louisville.occupational-license-withholding",
+        "id": "occupational-license-withholding",
         "title": "Register for and withhold Louisville occupational license tax (W-1)",
         "category": "registration",
         "authority": "Louisville Metro Revenue Commission",
         "description": "An employer withholds the occupational license tax (2.2% for Louisville residents, 1.45% for non-resident individuals) from wages earned in Louisville Metro and files Form W-1 by the last day of the month after each calendar quarter. An employer that withheld more than $3,000 in any of the four preceding quarters also deposits monthly, by the 15th of the following month, on Form W-1D.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-        "url": ["https://louisvilleky.gov/sites/default/files/2022-12/W-1_instructions_20221201.pdf"],
-        "appliesTo": ["employees"],
-        "checkedOn": "2026-10-19",
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["louisvilleky-59c6f"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -112,121 +130,171 @@
           "percentPerMonth": 5,
           "max": 25,
           "note": "The Louisville Revenue Commission's instructions: 5% per month or fraction, up to 25% of the unpaid license tax, plus 12% annual interest."
+        },
+        "verified": {
+          "on": "2026-10-19"
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Lexington-Fayette",
+    "name": "Lexington-Fayette",
+    "counties": ["Fayette"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["web-eb30a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lexington-fayette",
     "items": [
       {
-        "id": "lexington-fayette.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lexington-Fayette",
         "category": "license",
         "authority": "Lexington-Fayette local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://web.sos.ky.gov/forms/corp/ASN-Certificate%20of%20Assumed%20Name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["web-eb30a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://web.sos.ky.gov/forms/corp/ASN-Certificate%20of%20Assumed%20Name.pdf"],
-    "counties": ["Fayette"]
+    ]
   },
   {
-    "city": "Bowling Green",
+    "name": "Bowling Green",
+    "counties": ["Warren"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["web-eb30a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "bowling-green",
     "items": [
       {
-        "id": "bowling-green.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Bowling Green",
         "category": "license",
         "authority": "Bowling Green local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://web.sos.ky.gov/forms/corp/ASN-Certificate%20of%20Assumed%20Name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["web-eb30a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://web.sos.ky.gov/forms/corp/ASN-Certificate%20of%20Assumed%20Name.pdf"],
-    "counties": ["Warren"]
+    ]
   },
   {
-    "city": "Owensboro",
+    "name": "Owensboro",
+    "counties": ["Daviess"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["web-eb30a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "owensboro",
     "items": [
       {
-        "id": "owensboro.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Owensboro",
         "category": "license",
         "authority": "Owensboro local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://web.sos.ky.gov/forms/corp/ASN-Certificate%20of%20Assumed%20Name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["web-eb30a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://web.sos.ky.gov/forms/corp/ASN-Certificate%20of%20Assumed%20Name.pdf"],
-    "counties": ["Daviess"]
+    ]
   },
   {
-    "city": "Covington",
+    "name": "Covington",
+    "counties": ["Kenton"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["web-eb30a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "covington",
     "items": [
       {
-        "id": "covington.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Covington",
         "category": "license",
         "authority": "Covington local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://web.sos.ky.gov/forms/corp/ASN-Certificate%20of%20Assumed%20Name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["web-eb30a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://web.sos.ky.gov/forms/corp/ASN-Certificate%20of%20Assumed%20Name.pdf"],
-    "counties": ["Kenton"]
+    ]
   }
 ]

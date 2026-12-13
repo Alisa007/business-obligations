@@ -1,24 +1,27 @@
 [
   {
-    "id": "vt.unclaimed-property-report",
+    "id": "unclaimed-property-report",
     "title": "File the annual unclaimed property holder report (Vermont)",
     "category": "filing",
     "authority": "Vermont unclaimed property program",
     "description": "Businesses holding property that has gone unclaimed — uncashed payroll or vendor checks, customer credits and refunds, unused gift cards, deposits — must report and turn it over to the state each year, after sending the owner a due diligence notice before the deadline. The annual report and payment are due May 1 for general property. Which state's law applies depends on the owner's last known address, or the business's state of incorporation when there is none, so a business can owe reports to several states.",
-    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
-    "url": ["https://www.vermonttreasurer.gov/content/unclaimed-property/holder-info"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["vermonttreasur-8948b"],
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "per_item",
       "note": "Civil penalty of $200 a day up to $5,000, plus interest; willful failures carry $1,000 a day up to $25,000 plus 25% of the amount not reported (27 V.S.A. sections 1594 and 1595).",
       "perUnit": 200,
       "max": 5000
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   }
 ]

@@ -4,7 +4,7 @@ import { feeCost, penaltyOf } from "../fee";
 import { isNonprofit, isPhysical as physical } from "../entity";
 import type { ItemDraft, Presence, ResolvedProfile } from "../types";
 
-const FREE = (note: string) => ({ basis: "none" as const, amount: 0, currency: "USD" as const, note });
+const FREE = (note: string) => ({ basis: "free" as const, amount: 0, currency: "USD" as const, note });
 
 export function louisianaIncomeReturns(
   x: Presence,

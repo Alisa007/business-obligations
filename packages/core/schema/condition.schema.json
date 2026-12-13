@@ -1,0 +1,885 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Alisa007/business-obligations/schema/condition.schema.json",
+  "title": "Condition",
+  "description": "When an item applies, as a tree: a comparison of one profile field, a named group, or all / any / not over other conditions. Generated from src/condition-meta.ts by scripts/gen-schema.mjs.",
+  "$ref": "#/$defs/condition",
+  "$defs": {
+    "condition": {
+      "anyOf": [
+        { "$ref": "#/$defs/comparison" },
+        { "$ref": "#/$defs/group" },
+        { "$ref": "#/$defs/all" },
+        { "$ref": "#/$defs/any" },
+        { "$ref": "#/$defs/not" }
+      ]
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["group"],
+      "properties": {
+        "group": {
+          "enum": [
+            "employees",
+            "sells_goods",
+            "corporation",
+            "unincorporated",
+            "trade_name",
+            "alameda_fire_authority",
+            "california_fixed_food",
+            "california_independent_food_office",
+            "california_home_food",
+            "california_la_city_scope",
+            "california_la_county_scope",
+            "california_alameda_zoning_scope",
+            "california_retail_without_naics"
+          ]
+        }
+      }
+    },
+    "all": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["all"],
+      "properties": { "all": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/condition" } } }
+    },
+    "any": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["any"],
+      "properties": { "any": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/condition" } } }
+    },
+    "not": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["not"],
+      "properties": { "not": { "$ref": "#/$defs/condition" } }
+    },
+    "comparison": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": {
+              "enum": [
+                "placerTotCollectedPriorFiscalYearUsd",
+                "californiaLlcTotalIncomeUsd",
+                "californiaQuarterlyWagesUsd",
+                "annualPayroll",
+                "businessPropertyValueUsd",
+                "quarterlyPayrollUsd",
+                "businessAgeYears",
+                "priorYearPayrollTaxLiability",
+                "largestContractorPaymentUsd",
+                "californiaFreelanceContractTotalUsd",
+                "annualRevenue",
+                "annualNetIncome",
+                "projectValueUsd",
+                "disturbedAcres",
+                "floorAreaSqFt"
+              ]
+            },
+            "op": { "enum": [">=", ">", "<=", "<", "==", "!="] },
+            "value": { "type": "number" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": {
+              "enum": [
+                "fiscalYearEndMonth",
+                "ownerCount",
+                "employeeCount",
+                "fullTimeEmployeeCount",
+                "californiaHarassmentCoveredWorkerCount",
+                "buildingYearBuilt"
+              ]
+            },
+            "op": { "enum": [">=", ">", "<=", "<", "==", "!="] },
+            "value": { "type": "integer" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": {
+              "enum": [
+                "inUnincorporatedArea",
+                "sCorpElection",
+                "californiaDoingBusiness",
+                "californiaMarketplaceOnly",
+                "californiaPayrollRegistered",
+                "isFormed",
+                "hasAutomatedPayrollSystem",
+                "hasQualifiedRetirementPlan",
+                "californiaIndependentContractorReportRequired",
+                "hasCaliforniaNotifiableDataBreach",
+                "sellsTaxableGoods",
+                "homeBased",
+                "usesTradeName",
+                "hasTaxExemptStatus",
+                "hasSignage",
+                "disturbsPaint",
+                "foodService"
+              ]
+            },
+            "op": { "enum": ["==", "!="] },
+            "value": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "naics" },
+            "op": { "const": "startsWith" },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^\\d{2,6}$" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": {
+              "enum": ["country", "zip", "city", "county", "state", "formationState", "naics", "licenseClass"]
+            },
+            "op": { "enum": ["==", "!="] },
+            "value": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": {
+              "enum": ["country", "zip", "city", "county", "state", "formationState", "naics", "licenseClass"]
+            },
+            "op": { "const": "in" },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "entityType" },
+            "op": { "enum": ["==", "!="] },
+            "value": {
+              "enum": [
+                "sole_proprietorship",
+                "partnership",
+                "llc",
+                "pllc",
+                "lp",
+                "llp",
+                "c_corp",
+                "s_corp",
+                "pc",
+                "benefit_corp",
+                "nonprofit"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "entityType" },
+            "op": { "const": "in" },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "sole_proprietorship",
+                  "partnership",
+                  "llc",
+                  "pllc",
+                  "lp",
+                  "llp",
+                  "c_corp",
+                  "s_corp",
+                  "pc",
+                  "benefit_corp",
+                  "nonprofit"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "llcTaxClassification" },
+            "op": { "enum": ["==", "!="] },
+            "value": { "enum": ["disregarded", "partnership", "s_corp", "c_corp"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "llcTaxClassification" },
+            "op": { "const": "in" },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "enum": ["disregarded", "partnership", "s_corp", "c_corp"] }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "industry" },
+            "op": { "enum": ["==", "!="] },
+            "value": {
+              "enum": [
+                "general",
+                "retail",
+                "restaurant",
+                "construction",
+                "healthcare",
+                "real_estate",
+                "professional_services",
+                "transportation",
+                "alcohol",
+                "childcare",
+                "cannabis"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "industry" },
+            "op": { "const": "in" },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "general",
+                  "retail",
+                  "restaurant",
+                  "construction",
+                  "healthcare",
+                  "real_estate",
+                  "professional_services",
+                  "transportation",
+                  "alcohol",
+                  "childcare",
+                  "cannabis"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "alcoholActivity" },
+            "op": { "enum": ["==", "!="] },
+            "value": { "enum": ["manufacture", "import", "wholesale", "retail"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "alcoholActivity" },
+            "op": { "const": "in" },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "enum": ["manufacture", "import", "wholesale", "retail"] }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "cannabisActivity" },
+            "op": { "enum": ["==", "!="] },
+            "value": { "enum": ["cultivation", "manufacturing", "retail", "distribution", "testing"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "cannabisActivity" },
+            "op": { "const": "in" },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "enum": ["cultivation", "manufacturing", "retail", "distribution", "testing"] }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "profession" },
+            "op": { "enum": ["==", "!="] },
+            "value": { "enum": ["attorney", "cpa", "physician", "architect", "engineer", "other"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "profession" },
+            "op": { "const": "in" },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "enum": ["attorney", "cpa", "physician", "architect", "engineer", "other"] }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "californiaUnclaimedPropertySchedule" },
+            "op": { "enum": ["==", "!="] },
+            "value": { "enum": ["none", "general", "life_insurance"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "californiaUnclaimedPropertySchedule" },
+            "op": { "const": "in" },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "enum": ["none", "general", "life_insurance"] }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "buildingUse" },
+            "op": { "enum": ["==", "!="] },
+            "value": { "enum": ["residential", "child_care", "commercial", "industrial", "other"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "buildingUse" },
+            "op": { "const": "in" },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "enum": ["residential", "child_care", "commercial", "industrial", "other"] }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "projectTypes" },
+            "op": { "enum": ["==", "!="] },
+            "value": {
+              "enum": [
+                "new_construction",
+                "addition",
+                "alteration",
+                "demolition",
+                "roofing",
+                "electrical",
+                "plumbing",
+                "mechanical",
+                "excavation"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "projectTypes" },
+            "op": { "const": "in" },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "new_construction",
+                  "addition",
+                  "alteration",
+                  "demolition",
+                  "roofing",
+                  "electrical",
+                  "plumbing",
+                  "mechanical",
+                  "excavation"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "activities" },
+            "op": { "enum": ["==", "!="] },
+            "value": {
+              "enum": [
+                "adult_entertainment",
+                "agricultural-employment",
+                "airbnb",
+                "airport-concessionaire",
+                "alcohol",
+                "alcohol_sales",
+                "all",
+                "assembly-venue",
+                "bakery",
+                "bed-and-breakfast",
+                "bed_and_breakfast",
+                "business-relocation",
+                "cafe",
+                "cal-warn",
+                "campground",
+                "cannabis",
+                "catering",
+                "city-venue-concessionaire",
+                "cmfo",
+                "commercial-cooking",
+                "commercial-landlord",
+                "commercial-lodging",
+                "commercial-property-leasing",
+                "commercial-subleasing",
+                "commercial_cannabis",
+                "commission-pay",
+                "commissioned-sales",
+                "community-event-food",
+                "compact-mobile-food",
+                "compact_mobile_food",
+                "construction",
+                "contractor-advertising",
+                "contractor-commercial-vehicle",
+                "convenience-store",
+                "convention-center-concessionaire",
+                "cookware-manufacturer",
+                "cottage-food",
+                "cottage_food",
+                "covered-hospitality-worksite",
+                "cslb-business-address-change",
+                "cslb-business-name-change",
+                "cslb-inactive-license",
+                "cslb-qualifier-disassociation",
+                "cslb-qualifying-individual",
+                "cslb-responsible-managing-employee",
+                "demolition",
+                "employs-home-improvement-salesperson",
+                "eps-foodware-producer",
+                "event-organizer",
+                "event-venue",
+                "event-waste-diversion",
+                "expanded-polystyrene-foodware",
+                "family-child-care-home",
+                "foam-foodware",
+                "food-booth",
+                "food-cart",
+                "food-delivery",
+                "food-distributor",
+                "food-event-organizer",
+                "food-packaging-distributor",
+                "food-service",
+                "food-service-provider",
+                "food-truck",
+                "food-wholesaler",
+                "food_cart",
+                "food_pop_up",
+                "food_pop_up_host",
+                "food_pop_up_vendor",
+                "food_service",
+                "food_truck",
+                "foodware-producer",
+                "grading",
+                "grocery-store",
+                "healthcare-facility-services",
+                "home-improvement-contract",
+                "home-improvement-salesperson",
+                "home-improvement-service-repair",
+                "home-sharing",
+                "home_improvement",
+                "home_kitchen",
+                "home_sharing",
+                "homeshare",
+                "homestay",
+                "hospitality-event-center",
+                "hotel",
+                "hotel-change-of-control",
+                "hotel-food-facility",
+                "hotel-housekeeping-contractor",
+                "hotel-operations",
+                "hotel-ownership-change",
+                "hotel-property-services",
+                "imports-packaged-goods",
+                "industrial-manufacturing",
+                "industrial-stormwater",
+                "large-paid-event",
+                "large-venue",
+                "liquor-store",
+                "lodging",
+                "long-term-residential-rental",
+                "marketplace_only",
+                "mass-layoff",
+                "mehko",
+                "mobile-food",
+                "mobile-food-facility",
+                "mobile_food",
+                "mobile_food_facility",
+                "mobile_food_vending",
+                "motel",
+                "motel-operations",
+                "nicotine-e-cigarette-retail",
+                "nicotine-vape-retail",
+                "office-leasing",
+                "out-of-state-equipment-purchases",
+                "overnight_camping",
+                "packaged-goods-brand-owner",
+                "packaging-producer",
+                "place-of-assembly",
+                "plant-closure",
+                "plant-fiber-food-packaging",
+                "prepared-food",
+                "private-label-brand",
+                "private-project-material-supplier",
+                "private-project-subcontractor",
+                "processed-food-manufacturing",
+                "processed-food-warehousing",
+                "public-entertainment",
+                "public-event",
+                "public-works",
+                "public-works-apprenticeable-craft",
+                "public-works-construction",
+                "public-works-maintenance",
+                "qualified-electric-power-equipment",
+                "qualified-manufacturing-equipment",
+                "qualified-purchaser-use-tax",
+                "qualified-r-and-d-equipment",
+                "remodeling",
+                "repackaged-food",
+                "residential-disaster-restoration",
+                "residential-property-leasing",
+                "residential-rental",
+                "residential-rental-property",
+                "restaurant",
+                "retail",
+                "retail-food",
+                "retail-operations",
+                "retail-pharmacy",
+                "right_of_way_work",
+                "rv-park",
+                "rv_park",
+                "sales-commissions",
+                "sell_alcohol",
+                "serve_alcohol",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "short_term_rental",
+                "sidewalk-vending",
+                "sidewalk-vendor",
+                "sidewalk_vending",
+                "sidewalk_vendor",
+                "special-event",
+                "state-agency-food-service-contract",
+                "state-facility-food-service",
+                "state-property-food-concession",
+                "supermarket",
+                "taxable_rentals",
+                "taxable_services",
+                "taxable_use_purchases",
+                "temporary-food-facility",
+                "temporary-food-vendor",
+                "tenant-improvement",
+                "tobacco-retail",
+                "unincorporated-alameda-site",
+                "unincorporated-la-county-worksite",
+                "unpaid-private-construction-lien",
+                "untaxed-business-purchases",
+                "vacation-rental",
+                "vacation_rental",
+                "vape-retail",
+                "vrbo",
+                "warehouse-distribution",
+                "wholesale-food-processing"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "op", "value"],
+          "properties": {
+            "field": { "const": "activities" },
+            "op": { "const": "in" },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "adult_entertainment",
+                  "agricultural-employment",
+                  "airbnb",
+                  "airport-concessionaire",
+                  "alcohol",
+                  "alcohol_sales",
+                  "all",
+                  "assembly-venue",
+                  "bakery",
+                  "bed-and-breakfast",
+                  "bed_and_breakfast",
+                  "business-relocation",
+                  "cafe",
+                  "cal-warn",
+                  "campground",
+                  "cannabis",
+                  "catering",
+                  "city-venue-concessionaire",
+                  "cmfo",
+                  "commercial-cooking",
+                  "commercial-landlord",
+                  "commercial-lodging",
+                  "commercial-property-leasing",
+                  "commercial-subleasing",
+                  "commercial_cannabis",
+                  "commission-pay",
+                  "commissioned-sales",
+                  "community-event-food",
+                  "compact-mobile-food",
+                  "compact_mobile_food",
+                  "construction",
+                  "contractor-advertising",
+                  "contractor-commercial-vehicle",
+                  "convenience-store",
+                  "convention-center-concessionaire",
+                  "cookware-manufacturer",
+                  "cottage-food",
+                  "cottage_food",
+                  "covered-hospitality-worksite",
+                  "cslb-business-address-change",
+                  "cslb-business-name-change",
+                  "cslb-inactive-license",
+                  "cslb-qualifier-disassociation",
+                  "cslb-qualifying-individual",
+                  "cslb-responsible-managing-employee",
+                  "demolition",
+                  "employs-home-improvement-salesperson",
+                  "eps-foodware-producer",
+                  "event-organizer",
+                  "event-venue",
+                  "event-waste-diversion",
+                  "expanded-polystyrene-foodware",
+                  "family-child-care-home",
+                  "foam-foodware",
+                  "food-booth",
+                  "food-cart",
+                  "food-delivery",
+                  "food-distributor",
+                  "food-event-organizer",
+                  "food-packaging-distributor",
+                  "food-service",
+                  "food-service-provider",
+                  "food-truck",
+                  "food-wholesaler",
+                  "food_cart",
+                  "food_pop_up",
+                  "food_pop_up_host",
+                  "food_pop_up_vendor",
+                  "food_service",
+                  "food_truck",
+                  "foodware-producer",
+                  "grading",
+                  "grocery-store",
+                  "healthcare-facility-services",
+                  "home-improvement-contract",
+                  "home-improvement-salesperson",
+                  "home-improvement-service-repair",
+                  "home-sharing",
+                  "home_improvement",
+                  "home_kitchen",
+                  "home_sharing",
+                  "homeshare",
+                  "homestay",
+                  "hospitality-event-center",
+                  "hotel",
+                  "hotel-change-of-control",
+                  "hotel-food-facility",
+                  "hotel-housekeeping-contractor",
+                  "hotel-operations",
+                  "hotel-ownership-change",
+                  "hotel-property-services",
+                  "imports-packaged-goods",
+                  "industrial-manufacturing",
+                  "industrial-stormwater",
+                  "large-paid-event",
+                  "large-venue",
+                  "liquor-store",
+                  "lodging",
+                  "long-term-residential-rental",
+                  "marketplace_only",
+                  "mass-layoff",
+                  "mehko",
+                  "mobile-food",
+                  "mobile-food-facility",
+                  "mobile_food",
+                  "mobile_food_facility",
+                  "mobile_food_vending",
+                  "motel",
+                  "motel-operations",
+                  "nicotine-e-cigarette-retail",
+                  "nicotine-vape-retail",
+                  "office-leasing",
+                  "out-of-state-equipment-purchases",
+                  "overnight_camping",
+                  "packaged-goods-brand-owner",
+                  "packaging-producer",
+                  "place-of-assembly",
+                  "plant-closure",
+                  "plant-fiber-food-packaging",
+                  "prepared-food",
+                  "private-label-brand",
+                  "private-project-material-supplier",
+                  "private-project-subcontractor",
+                  "processed-food-manufacturing",
+                  "processed-food-warehousing",
+                  "public-entertainment",
+                  "public-event",
+                  "public-works",
+                  "public-works-apprenticeable-craft",
+                  "public-works-construction",
+                  "public-works-maintenance",
+                  "qualified-electric-power-equipment",
+                  "qualified-manufacturing-equipment",
+                  "qualified-purchaser-use-tax",
+                  "qualified-r-and-d-equipment",
+                  "remodeling",
+                  "repackaged-food",
+                  "residential-disaster-restoration",
+                  "residential-property-leasing",
+                  "residential-rental",
+                  "residential-rental-property",
+                  "restaurant",
+                  "retail",
+                  "retail-food",
+                  "retail-operations",
+                  "retail-pharmacy",
+                  "right_of_way_work",
+                  "rv-park",
+                  "rv_park",
+                  "sales-commissions",
+                  "sell_alcohol",
+                  "serve_alcohol",
+                  "short-term-rental",
+                  "short-term-residential-rental",
+                  "short-term-vacation-rental",
+                  "short_term_rental",
+                  "sidewalk-vending",
+                  "sidewalk-vendor",
+                  "sidewalk_vending",
+                  "sidewalk_vendor",
+                  "special-event",
+                  "state-agency-food-service-contract",
+                  "state-facility-food-service",
+                  "state-property-food-concession",
+                  "supermarket",
+                  "taxable_rentals",
+                  "taxable_services",
+                  "taxable_use_purchases",
+                  "temporary-food-facility",
+                  "temporary-food-vendor",
+                  "tenant-improvement",
+                  "tobacco-retail",
+                  "unincorporated-alameda-site",
+                  "unincorporated-la-county-worksite",
+                  "unpaid-private-construction-lien",
+                  "untaxed-business-purchases",
+                  "vacation-rental",
+                  "vacation_rental",
+                  "vape-retail",
+                  "vrbo",
+                  "warehouse-distribution",
+                  "wholesale-food-processing"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

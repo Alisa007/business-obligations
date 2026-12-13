@@ -1,114 +1,138 @@
 [
   {
-    "city": "Charleston",
+    "name": "Charleston",
     "counties": ["Kanawha"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["charlestonwv-gov-node-143"],
+    "idPrefix": "charleston-wv",
     "items": [
       {
-        "id": "charleston-wv.business-registration",
+        "id": "business-registration",
         "title": "Complete the City of Charleston business registration application",
         "category": "registration",
         "authority": "City of Charleston Office of the City Collector",
         "description": "Every business or individual doing business in Charleston must complete the Business Registration Application, whether or not it has a permanent location in the city. Inspection approval from the Planning/Zoning, Building and Fire departments comes first.",
-        "frequency": "once",
-        "url": ["https://charlestonwv.gov/node/143"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
-        },
-        "penalty": {
-          "basis": "unknown"
+        "sources": ["charlestonwv-44d78"],
+        "schedule": {
+          "frequency": "once"
         }
       },
       {
-        "id": "charleston-wv.b-and-o-tax",
+        "id": "b-and-o-tax",
         "title": "File and pay the City of Charleston Business and Occupation tax",
         "category": "payment",
         "authority": "City of Charleston Office of the City Collector",
         "description": "The city levies a Business and Occupation privilege tax on business activity within city limits. Returns and rates are set out in the city's B&O Tax Overview.",
-        "frequency": "ongoing",
-        "url": ["https://charlestonwv.gov/node/143"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file; the tax is the amount the return reports."
+        "sources": ["charlestonwv-44d78"],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       },
       {
-        "id": "charleston-wv.city-service-fee",
+        "id": "city-service-fee",
         "title": "Remit the Charleston City Service Fee withheld from employees",
         "category": "payment",
         "authority": "City of Charleston Office of the City Collector",
         "description": "Employers withhold a $3.00 per week City Service Fee from covered employees and remit it quarterly. Self-employed individuals pay it themselves.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-        "deadline": "Within one month after each calendar quarter ends",
-        "url": ["https://charlestonwv.gov/node/143"],
-        "appliesTo": ["employees", "unincorporated"],
-        "feeDetail": {
-          "basis": "flat",
-          "amount": 3,
-          "note": "Per employee per week, withheld from covered employees and remitted quarterly."
+        "sources": ["charlestonwv-44d78"],
+        "appliesWhen": {
+          "any": [
+            {
+              "group": "employees"
+            },
+            {
+              "group": "unincorporated"
+            }
+          ]
         },
-        "penalty": {
-          "basis": "unknown"
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+          "text": "Within one month after each calendar quarter ends"
+        },
+        "fee": {
+          "basis": "flat",
+          "note": "Per employee per week, withheld from covered employees and remitted quarterly.",
+          "amount": 3
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.charlestonwv.gov/node/143"],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Huntington",
+    "name": "Huntington",
     "counties": ["Cabell", "Wayne"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityofhuntingt-85692"],
+    "idPrefix": "huntington-wv",
     "items": [
       {
-        "id": "huntington-wv.business-license",
+        "id": "business-license",
         "title": "Obtain and renew the Huntington business license",
         "category": "license",
         "authority": "City of Huntington Finance Division",
         "description": "Anyone conducting business in the City of Huntington must obtain a Huntington Business License. The page gives a $20 fee, notes that fees vary by license type and are not prorated, and says the license term runs July 1 to June 30 with a renewal notice sent around the first of June.",
-        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
-        "deadline": "License term July 1 to June 30",
-        "url": ["https://www.cityofhuntington.com/business/new-business/license/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityofhuntingt-85692"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
+          "text": "License term July 1 to June 30"
+        },
+        "fee": {
           "basis": "varies",
           "min": 20
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       },
       {
-        "id": "huntington-wv.b-and-o-tax",
+        "id": "b-and-o-tax",
         "title": "File the City of Huntington Business & Occupation tax return",
         "category": "filing",
         "authority": "City of Huntington Finance Division",
         "description": "Any business engaged in activity with the object of gaining economic benefit files a quarterly B&O return listing gross income for the period, including a return showing no activity when there was none. The page does not state a rate and notes that the Retail, Restaurant & Others classification was waived on September 13, 2021.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30",
-        "url": ["https://www.cityofhuntington.com/business/taxes-and-fees/b-o-tax/"],
-        "appliesTo": ["all"],
-        "deadlineNote": "30 days after each calendar quarter ends",
-        "checkedOn": "2026-10-18",
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file; the tax is the amount the return reports."
+        "sources": ["cityofhuntingt-ec5ab"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=30",
+          "note": "30 days after each calendar quarter ends"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
+        },
+        "verified": {
+          "on": "2026-10-18"
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.cityofhuntington.com/business/new-business/license/"],
-    "status": "rules"
+    ]
   }
 ]

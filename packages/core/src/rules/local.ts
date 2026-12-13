@@ -1,6 +1,5 @@
 import { countyLabel, placeFacts } from "../jurisdiction";
-import { allHold, anyHold, validateApplicability } from "../applicability";
-import { alamedaFireSeedMatches } from "./alameda-fire";
+import { satisfies, validateCondition } from "../applicability";
 import { feeCost, penaltyOf } from "../fee";
 import { draftSchedule } from "../rrule";
 import type { ItemDraft, Rule } from "../types";
@@ -8,84 +7,24 @@ import {
   findCity,
   findCounty,
   normalizeCounty,
-  normalizeCity,
   stateInfo,
   type CityLookup,
   type CountyLookup,
 } from "../data";
 import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
-import { hasEmployees, isCorpLike, isUnincorporated, sellsGoods, taxedAsCorporation } from "../entity";
-import { californiaIndependentFoodOffice, californiaHomeFood } from "./california-permits";
-import { isCaliforniaFixedFoodSeed, matchesCaliforniaFixedFoodSeed } from "./california-fixed-food";
 import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
-import {
-  californiaRetailWithoutNaics,
-  isIncorporatedAlamedaCity,
-  worksiteScopeMatches,
-  stableWorksiteItemKey,
-} from "./california-worksite";
+import { isIncorporatedAlamedaCity, stableWorksiteItemKey } from "./california-worksite";
 
-type AppliesTo = LocalItem["appliesTo"][number];
-
-/** What each `appliesTo` tag on a seed item means for a business, in one place. */
-const APPLIES_TO_TESTS: Record<AppliesTo, (p: ResolvedProfile) => boolean> = {
-  all: () => true,
-  employees: hasEmployees,
-  sells_goods: sellsGoods,
-  corporation: (p) => isCorpLike(p) || taxedAsCorporation(p),
-  unincorporated: isUnincorporated,
-  trade_name: (p) => p.usesTradeName,
-};
-
-/**
- * The seed items that apply to this business: one of the item's `appliesTo` tags matches the profile, and every
- * `appliesWhen` condition holds (for example `activities in ["lodging"]` keeps a lodging tax from showing for a shop).
- */
+/** The seed items that apply to this business: those whose `appliesWhen` condition the profile satisfies. */
 export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] {
-  return items
-    .filter((it) => {
-      if (it.appliesWhen?.length === 0) {
-        throw new Error(`Invalid appliesWhen on ${it.id}: must not be empty`);
-      }
-      if (it.appliesWhenAny?.length === 0) {
-        throw new Error(`Invalid appliesWhenAny on ${it.id}: must not be empty`);
-      }
-      for (const condition of it.appliesWhen ?? []) {
-        const issue = validateApplicability(condition);
-        if (issue) {
-          throw new Error(`Invalid appliesWhen on ${it.id}: ${issue}`);
-        }
-      }
-      for (const condition of it.appliesWhenAny ?? []) {
-        const issue = validateApplicability(condition);
-        if (issue) {
-          throw new Error(`Invalid appliesWhenAny on ${it.id}: ${issue}`);
-        }
-      }
-      // The county seed doesn't govern the three independent city health jurisdictions or home-food programs.
-      return (
-        alamedaFireSeedMatches(it.id, p) &&
-        (it.id !== "los-angeles-ca.food-establishment-permit" ||
-          (!californiaIndependentFoodOffice(p) && !californiaHomeFood(p))) &&
-        ((it.id !== "los-angeles-ca.mobile-food-permit" &&
-          it.id !== "los-angeles-ca.community-event-health-permit") ||
-          !californiaIndependentFoodOffice(p)) &&
-        (it.id !== "alameda-ca.mobile-food-permit" || normalizeCity(p.city) !== "berkeley")
-      );
-    })
-    .filter((it) =>
-      isCaliforniaFixedFoodSeed(it.id)
-        ? matchesCaliforniaFixedFoodSeed(it.id, p)
-        : (!it.naics && !it.activities) ||
-          it.naics?.some((prefix) => p.naics?.startsWith(prefix)) ||
-          californiaRetailWithoutNaics(it.id, p) ||
-          it.activities?.some((activity) => p.activities?.includes(activity)),
-    )
-    .filter(
-      (it) => allHold(it.appliesWhen, p) && anyHold(it.appliesWhenAny, p) && worksiteScopeMatches(it.id, p),
-    )
-    .filter((it) => it.appliesTo.some((tag) => APPLIES_TO_TESTS[tag](p)));
+  return items.filter((it) => {
+    const issue = it.appliesWhen && validateCondition(it.appliesWhen);
+    if (issue) {
+      throw new Error(`Invalid appliesWhen on ${it.id}: ${issue}`);
+    }
+    return satisfies(it.appliesWhen, p);
+  });
 }
 
 /** Optional fields a seed item may carry beyond the common ones, copied onto the emitted item when present. */
@@ -101,7 +40,6 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
     ...(it.classification ? { classification: it.classification } : {}),
     ...(it.issuerLevel ? { issuerLevel: it.issuerLevel } : {}),
     ...(it.appliesWhen ? { appliesWhen: it.appliesWhen } : {}),
-    ...(it.appliesWhenAny ? { appliesWhenAny: it.appliesWhenAny } : {}),
     ...(it.exemptions ? { exemptions: it.exemptions } : {}),
     ...(it.supersedes ? { supersedes: it.supersedes } : {}),
     ...(it.preemptedBy ? { preemptedBy: it.preemptedBy } : {}),
@@ -611,9 +549,7 @@ export const localRules: Rule[] = [
               },
             }
           : {}),
-        appliesWhen: [
-          { field: "homeBased", op: "==", value: false, description: "Operates from commercial premises" },
-        ],
+        appliesWhen: { field: "homeBased", op: "==", value: false },
         exemptions: [
           "Home-based businesses, which are usually covered by home-occupation rules instead",
           "Transportation businesses without a fixed premises",
@@ -676,9 +612,7 @@ export const premisesRules: Rule[] = [
               },
             }
           : {}),
-        appliesWhen: [
-          { field: "hasSignage", op: "==", value: true, description: "Displays exterior signage" },
-        ],
+        appliesWhen: { field: "hasSignage", op: "==", value: true },
         reason: "Business displays exterior signage",
       };
     },

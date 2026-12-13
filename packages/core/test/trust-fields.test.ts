@@ -71,9 +71,7 @@ describe("construction stormwater permit", () => {
     const item = evaluate({ ...base, disturbedAcres: 5 }).items.find(
       (i) => i.ruleId === "industry.construction-stormwater",
     )!;
-    expect(item.appliesWhen).toEqual([
-      expect.objectContaining({ field: "disturbedAcres", op: ">=", value: 1 }),
-    ]);
+    expect(item.appliesWhen).toEqual({ field: "disturbedAcres", op: ">=", value: 1 });
     expect(item.exemptions?.length).toBeGreaterThan(0);
   });
 });

@@ -12,11 +12,11 @@ for (const [kind, types] of Object.entries(KINDS)) {
     const unconfirmed = [];
     const missing = [];
     for (const e of entries) {
-      const levels = e.items.filter((i) => i.obligationType === type).map((i) => i.verificationLevel);
-      if (levels.includes(undefined) || levels.includes("requirement") || e.notRequired?.includes(type)) {
+      const levels = (e.items ?? []).filter((i) => i.obligationType === type).map((i) => i.verified?.level);
+      if (levels.includes(undefined) || e.notRequired?.includes(type)) {
         continue;
       }
-      (levels.length ? unconfirmed : missing).push(e.city ?? e.county);
+      (levels.length ? unconfirmed : missing).push(e.name);
     }
     console.log(`\n${kind} ${type}: ${unconfirmed.length} unconfirmed, ${missing.length} not researched`);
     if (process.argv.includes("--names")) {

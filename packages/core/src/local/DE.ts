@@ -1,12 +1,13 @@
 // City and county seeds for DE; edit data/{cities,counties}/DE.json, not this file.
 import cities from "../../data/cities/DE.json";
 import counties from "../../data/counties/DE.json";
-import { places } from "../data/normalize";
+import sources from "../../data/sources/DE.json";
+import { places } from "../data/stored";
 import type { CountyJurisdiction, LocalData, LocalJurisdiction } from "../data/types";
 
 const data: LocalData = {
-  cities: /* @__PURE__ */ places<LocalJurisdiction>("DE", cities),
-  counties: /* @__PURE__ */ places<CountyJurisdiction>("DE", counties),
+  cities: /* @__PURE__ */ places<LocalJurisdiction>("DE", cities, sources),
+  counties: /* @__PURE__ */ places<CountyJurisdiction>("DE", counties, sources),
 };
 
 export default data;

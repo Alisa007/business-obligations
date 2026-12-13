@@ -31,7 +31,7 @@ const ENUMS: Record<string, readonly string[]> = {
   projectTypes: PROJECT_TYPES,
 };
 
-type Kind =
+export type Kind =
   "string" | "stringArray" | "boolean" | "number" | "integer" | "date" | "enum" | "multistate" | "vehicles";
 
 const FIELDS: Record<string, Kind> = {
@@ -101,6 +101,8 @@ const FIELDS: Record<string, Kind> = {
   foodService: "boolean",
 };
 
+/** How each profile field is typed, for tooling and for the conditions that read it. */
+export const PROFILE_FIELD_KINDS: Readonly<Record<string, Kind>> = FIELDS;
 /** Profile field names, for tooling and tests. */
 export const PROFILE_FIELDS: readonly string[] = /* @__PURE__ */ Object.keys(FIELDS);
 /** Allowed values of the enumerated fields. */

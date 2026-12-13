@@ -36,7 +36,8 @@ describe("change registry", () => {
     const read = (p: string) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
     const ajv = new Ajv2020({ allErrors: true, strict: false });
     addFormats(ajv);
-    ajv.addSchema(read("schema/common.schema.json"));
+    ajv.addSchema(read("schema/common.schema.json") as object);
+    ajv.addSchema(read("schema/condition.schema.json") as object);
     const validate = ajv.compile(read("schema/changes.schema.json"));
     const data = read("data/changes.json");
     expect(validate.errors ?? []).toEqual([]);

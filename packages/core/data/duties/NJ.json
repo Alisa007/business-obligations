@@ -1,51 +1,53 @@
 [
   {
-    "id": "nj.unclaimed-property-report",
+    "id": "unclaimed-property-report",
     "title": "File the annual unclaimed property holder report (New Jersey)",
     "category": "filing",
     "authority": "New Jersey unclaimed property program",
     "description": "Businesses holding property that has gone unclaimed — uncashed payroll or vendor checks, customer credits and refunds, unused gift cards, deposits — must report and turn it over to the state each year, after sending the owner a due diligence notice before the deadline. The annual report and payment are due November 1 for general property. A negative report is recommended. Which state's law applies depends on the owner's last known address, or the business's state of incorporation when there is none, so a business can owe reports to several states.",
-    "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=1",
-    "url": ["https://www.unclaimedproperty.nj.gov/reportinginfounclaim.shtml"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["unclaimedprope-80cfc"],
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=1"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "per_item",
       "note": "Civil penalty of $200 for each day the report is withheld, up to $100,000, plus interest set at 10 points above the 52-week Treasury bill rate (state holder guidelines).",
       "perUnit": 200,
       "max": 100000
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   },
   {
-    "id": "nj.contractor-classification-abc-test",
+    "id": "contractor-classification-abc-test",
     "title": "Classify contractors with the ABC test before treating workers as independent (New Jersey)",
     "category": "recordkeeping",
     "authority": "New Jersey Department of Labor and Workforce Development",
     "description": "New Jersey applies the ABC test to wage, hour and unemployment law. Failing any prong makes the worker an employee, with back contributions and per-worker penalties. One source says new misclassification regulations take effect October 1, 2026; check the Department of Labor.",
-    "frequency": "ongoing",
-    "url": ["https://www.nj.gov/labor/"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "appliesWhen": [
-      {
-        "field": "largestContractorPaymentUsd",
-        "op": ">=",
-        "value": 1,
-        "description": "Pays independent contractors"
-      }
-    ],
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee; this is a contracting requirement."
+    "sources": ["nj-gov-labor"],
+    "appliesWhen": {
+      "field": "largestContractorPaymentUsd",
+      "op": ">=",
+      "value": 1
     },
-    "penalty": {
-      "basis": "unknown"
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "fee": {
+      "basis": "free",
+      "note": {
+        "ref": "there-is-no-fee-this-is-a"
+      },
+      "amount": 0
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   }
 ]

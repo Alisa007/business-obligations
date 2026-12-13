@@ -1,126 +1,185 @@
 [
   {
-    "city": "Ann Arbor",
-    "status": "rules",
-    "note": "The official city license list shows activity-specific licenses and permits; no blanket general business license is listed.",
+    "name": "Ann Arbor",
     "counties": ["Washtenaw"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["a2gov-d31fb"],
+    "note": "The official city license list shows activity-specific licenses and permits; no blanket general business license is listed.",
+    "idPrefix": "ann-arbor",
     "items": [
       {
-        "id": "ann-arbor.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Ann Arbor",
         "category": "license",
         "authority": "Ann Arbor local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://www.a2gov.org/city-clerk/licenses-and-permits/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["a2gov-d31fb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.a2gov.org/city-clerk/licenses-and-permits/"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Detroit",
+    "name": "Detroit",
     "counties": ["Wayne"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["detroitmi-gov-incometax"],
+    "idPrefix": "detroit",
     "items": [
       {
-        "id": "detroit.income-tax-withholding",
+        "id": "income-tax-withholding",
         "title": "Register for and withhold Detroit city income tax",
         "category": "registration",
         "authority": "City of Detroit Income Tax Division / Michigan Department of Treasury",
         "description": "Employers with a location in Detroit or doing business there register with the city, withhold city income tax monthly or quarterly, and file the annual reconciliation.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10",
-        "anchor": "assigned",
-        "url": ["https://detroitmi.gov/incometax"],
-        "appliesTo": ["employees"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["detroitmi-gov-incometax"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10",
+          "anchor": "assigned"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       },
       {
-        "id": "detroit.corporate-income-tax",
+        "id": "corporate-income-tax",
         "title": "File Detroit corporate or partnership income tax return",
         "category": "filing",
         "authority": "Michigan Department of Treasury (for the City of Detroit)",
         "description": "Corporations and partnerships doing business in Detroit file the city return, which the Michigan Department of Treasury has processed since 2017.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.michigan.gov/taxes/citytax/detroit"],
-        "appliesTo": ["corporation"],
-        "feeDetail": {
+        "sources": ["michigan-54a7a"],
+        "appliesWhen": {
+          "group": "corporation"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The state page this entry cites does not publish a fee for this local requirement; the local government sets it."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-does"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://detroitmi.gov/incometax"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Flint",
+    "name": "Flint",
     "counties": ["Genesee"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-bedf6"],
+    "idPrefix": "flint",
     "items": [
       {
-        "id": "flint.withholding-reconciliation",
+        "id": "withholding-reconciliation",
         "title": "File Flint city income tax withholding reconciliation",
         "category": "filing",
         "authority": "City of Flint Income Tax Division",
         "description": "Employers withhold city income tax, file quarterly returns and reconcile annually on Form FW-3 by February 28. From January 1, 2027, business returns move to the Michigan Department of Treasury and withholding becomes monthly.",
-        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=28",
-        "url": ["https://www.michigan.gov/taxes/citytax/flint/business"],
-        "appliesTo": ["employees"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["michigan-bedf6"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=28"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.michigan.gov/taxes/citytax/flint/business"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Grand Rapids",
+    "name": "Grand Rapids",
     "counties": ["Kent"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["grandrapidsmi-81699"],
+    "idPrefix": "grandrapids",
     "items": [
       {
-        "id": "grandrapids.income-tax-return",
+        "id": "income-tax-return",
         "title": "File Grand Rapids city income tax business return",
         "category": "filing",
         "authority": "City of Grand Rapids Income Tax Department",
         "description": "Corporations (GR-1120) and partnerships (GR-1065) file the city income tax return; calendar-year filers are due April 30 and fiscal-year filers four months after year end.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
-        "deadlineNote": "calendar-year filers",
-        "url": ["https://www.grandrapidsmi.gov/media/ptdntgg5/2025-1120-website.pdf"],
-        "appliesTo": ["corporation", "unincorporated"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["grandrapidsmi-81699"],
+        "appliesWhen": {
+          "any": [
+            {
+              "group": "corporation"
+            },
+            {
+              "group": "unincorporated"
+            }
+          ]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+          "note": "calendar-year filers"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -130,753 +189,1000 @@
           "note": "The city's instructions for individuals: 1% per month on unpaid tax, up to 25% of the tax, with a $2 minimum charge; its corporate form gives no percentage."
         }
       }
-    ],
-    "sourceUrl": ["https://www.grandrapidsmi.gov/media/ptdntgg5/2025-1120-website.pdf"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Lansing",
-    "status": "rules",
-    "note": "The city's individual income tax return is due April 30; business-specific forms and dates were not confirmed.",
+    "name": "Lansing",
     "counties": ["Ingham", "Eaton", "Clinton"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["lansingmi-d9084"],
+    "note": "The city's individual income tax return is due April 30; business-specific forms and dates were not confirmed.",
+    "idPrefix": "lansing",
     "items": [
       {
-        "id": "lansing.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lansing",
         "category": "license",
         "authority": "Lansing local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://www.lansingmi.gov/income-tax-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["lansingmi-d9084"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.lansingmi.gov/income-tax-forms"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Sterling Heights",
-    "status": "rules",
-    "note": "Sterling Heights requires every business operating in the city to obtain an annual general business license and renew it annually.",
+    "name": "Sterling Heights",
     "counties": ["Macomb"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sterlingheight-ce67b"],
+    "note": "Sterling Heights requires every business operating in the city to obtain an annual general business license and renew it annually.",
+    "idPrefix": "sterling-heights",
     "items": [
       {
-        "id": "sterling-heights.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Sterling Heights",
         "category": "license",
         "authority": "Sterling Heights local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://www.sterlingheights.gov/1293/Business-Licensing"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["sterlingheight-ce67b"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.sterlingheights.gov/1293/Business-Licensing"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Warren",
-    "status": "rules",
-    "note": "Warren publishes a city business-license program with general and activity-specific license categories.",
+    "name": "Warren",
     "counties": ["Macomb"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityofwarren-a7bcf"],
+    "note": "Warren publishes a city business-license program with general and activity-specific license categories.",
+    "idPrefix": "warren",
     "items": [
       {
-        "id": "warren.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Warren",
         "category": "license",
         "authority": "Warren local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://www.cityofwarren.org/business-licenses"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["cityofwarren-a7bcf"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.cityofwarren.org/business-licenses"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Dearborn",
+    "name": "Dearborn",
+    "counties": ["Wayne"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "dearborn",
     "items": [
       {
-        "id": "dearborn.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Dearborn",
         "category": "license",
         "authority": "Dearborn local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Wayne"]
+    ]
   },
   {
-    "city": "Livonia",
+    "name": "Livonia",
+    "counties": ["Wayne"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "livonia",
     "items": [
       {
-        "id": "livonia.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Livonia",
         "category": "license",
         "authority": "Livonia local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Wayne"]
+    ]
   },
   {
-    "city": "Troy",
+    "name": "Troy",
+    "counties": ["Oakland"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "troy",
     "items": [
       {
-        "id": "troy.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Troy",
         "category": "license",
         "authority": "Troy local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Oakland"]
+    ]
   },
   {
-    "city": "Farmington Hills",
+    "name": "Farmington Hills",
+    "counties": ["Oakland"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "farmington-hills",
     "items": [
       {
-        "id": "farmington-hills.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Farmington Hills",
         "category": "license",
         "authority": "Farmington Hills local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Oakland"]
+    ]
   },
   {
-    "city": "Westland",
+    "name": "Westland",
+    "counties": ["Wayne"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "westland",
     "items": [
       {
-        "id": "westland.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Westland",
         "category": "license",
         "authority": "Westland local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Wayne"]
+    ]
   },
   {
-    "city": "Wyoming",
+    "name": "Wyoming",
+    "counties": ["Kent"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "wyoming",
     "items": [
       {
-        "id": "wyoming.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Wyoming",
         "category": "license",
         "authority": "Wyoming local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Kent"]
+    ]
   },
   {
-    "city": "Rochester Hills",
+    "name": "Rochester Hills",
+    "counties": ["Oakland"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "rochester-hills",
     "items": [
       {
-        "id": "rochester-hills.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Rochester Hills",
         "category": "license",
         "authority": "Rochester Hills local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Oakland"]
+    ]
   },
   {
-    "city": "Southfield",
+    "name": "Southfield",
+    "counties": ["Oakland"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "southfield",
     "items": [
       {
-        "id": "southfield.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Southfield",
         "category": "license",
         "authority": "Southfield local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Oakland"]
+    ]
   },
   {
-    "city": "Kalamazoo",
+    "name": "Kalamazoo",
+    "counties": ["Kalamazoo"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "kalamazoo",
     "items": [
       {
-        "id": "kalamazoo.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Kalamazoo",
         "category": "license",
         "authority": "Kalamazoo local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Kalamazoo"]
+    ]
   },
   {
-    "city": "Novi",
+    "name": "Novi",
+    "counties": ["Oakland"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "novi",
     "items": [
       {
-        "id": "novi.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Novi",
         "category": "license",
         "authority": "Novi local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Oakland"]
+    ]
   },
   {
-    "city": "Pontiac",
+    "name": "Pontiac",
+    "counties": ["Oakland"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "pontiac",
     "items": [
       {
-        "id": "pontiac.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Pontiac",
         "category": "license",
         "authority": "Pontiac local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Oakland"]
+    ]
   },
   {
-    "city": "Taylor",
+    "name": "Taylor",
+    "counties": ["Wayne"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "taylor",
     "items": [
       {
-        "id": "taylor.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Taylor",
         "category": "license",
         "authority": "Taylor local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Wayne"]
+    ]
   },
   {
-    "city": "Dearborn Heights",
+    "name": "Dearborn Heights",
+    "counties": ["Wayne"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "dearborn-heights",
     "items": [
       {
-        "id": "dearborn-heights.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Dearborn Heights",
         "category": "license",
         "authority": "Dearborn Heights local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Wayne"]
+    ]
   },
   {
-    "city": "St. Clair Shores",
+    "name": "St. Clair Shores",
+    "counties": ["Macomb"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "st-clair-shores",
     "items": [
       {
-        "id": "st-clair-shores.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in St. Clair Shores",
         "category": "license",
         "authority": "St. Clair Shores local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Macomb"]
+    ]
   },
   {
-    "city": "Royal Oak",
+    "name": "Royal Oak",
+    "counties": ["Oakland"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "royal-oak",
     "items": [
       {
-        "id": "royal-oak.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Royal Oak",
         "category": "license",
         "authority": "Royal Oak local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Oakland"]
+    ]
   },
   {
-    "city": "Kentwood",
+    "name": "Kentwood",
+    "counties": ["Kent"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "kentwood",
     "items": [
       {
-        "id": "kentwood.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Kentwood",
         "category": "license",
         "authority": "Kentwood local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Kent"]
+    ]
   },
   {
-    "city": "Battle Creek",
+    "name": "Battle Creek",
+    "counties": ["Calhoun"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "battle-creek",
     "items": [
       {
-        "id": "battle-creek.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Battle Creek",
         "category": "license",
         "authority": "Battle Creek local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Calhoun"]
+    ]
   },
   {
-    "city": "Portage",
+    "name": "Portage",
+    "counties": ["Kalamazoo"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "portage",
     "items": [
       {
-        "id": "portage.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Portage",
         "category": "license",
         "authority": "Portage local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Kalamazoo"]
+    ]
   },
   {
-    "city": "East Lansing",
+    "name": "East Lansing",
+    "counties": ["Ingham"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "east-lansing",
     "items": [
       {
-        "id": "east-lansing.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in East Lansing",
         "category": "license",
         "authority": "East Lansing local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Ingham"]
+    ]
   },
   {
-    "city": "Roseville",
+    "name": "Roseville",
+    "counties": ["Macomb"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "roseville",
     "items": [
       {
-        "id": "roseville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Roseville",
         "category": "license",
         "authority": "Roseville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Macomb"]
+    ]
   },
   {
-    "city": "Saginaw",
+    "name": "Saginaw",
+    "counties": ["Saginaw", "Gladwin"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "saginaw",
     "items": [
       {
-        "id": "saginaw.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Saginaw",
         "category": "license",
         "authority": "Saginaw local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Saginaw", "Gladwin"]
+    ]
   },
   {
-    "city": "Midland",
+    "name": "Midland",
+    "counties": ["Midland"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["michigan-2413d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "midland",
     "items": [
       {
-        "id": "midland.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Midland",
         "category": "license",
         "authority": "Midland local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["michigan-2413d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"
-    ],
-    "counties": ["Midland"]
+    ]
   }
 ]

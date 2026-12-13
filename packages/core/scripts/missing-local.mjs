@@ -14,10 +14,18 @@ const states = new Set(
     .filter((f) => f.endsWith(".json"))
     .map((f) => f.slice(0, 2)),
 );
+/** A place as the scripts see it: the file name is the state, the name goes under `city` or `county`. */
+const view = (dir, state, e) => ({
+  state,
+  ...e,
+  [dir.endsWith("cities") ? "city" : "county"]: e.name,
+  checkedOn: e.verified?.on,
+  items: e.items ?? [],
+});
 const jsonIn = (dir) =>
   readdirSync(join(root, dir))
     .filter((f) => f.endsWith(".json"))
-    .flatMap((f) => read(`${dir}/${f}`).map((e) => ({ state: f.slice(0, 2), ...e }))); // the file name is the state
+    .flatMap((f) => read(`${dir}/${f}`).map((e) => view(dir, f.slice(0, 2), e)));
 
 /** Case, punctuation and "St."/"Saint" differences should not make a seeded place look missing. */
 export const norm = (s) =>
@@ -107,7 +115,7 @@ export function findUnverified({ count = 0, state } = {}) {
       state: e.state,
       name,
       checkedOn: e.checkedOn ?? "",
-      note: e.note ?? e.reason ?? "",
+      note: typeof e.note === "string" ? e.note : (e.note?.ref ?? ""),
       zips: size.get(`${idx}:${e.state}:${norm(name)}`) ?? 0,
     }));
   rows.sort(

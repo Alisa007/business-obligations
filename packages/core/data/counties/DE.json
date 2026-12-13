@@ -1,108 +1,151 @@
 [
   {
-    "county": "Kent",
+    "name": "Kent",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "kent-de",
     "items": [
       {
-        "id": "kent-de.building-permit",
+        "id": "building-permit",
         "title": "Obtain a Kent County building permit",
         "category": "permit",
         "authority": "Kent County Levy Court Department of Planning Services",
         "description": "Construction projects in Kent County that fall under the county's adopted building codes need the applicable building, residential or related permit before work begins; confirm the project-specific requirements with the county.",
-        "frequency": "per_event",
-        "deadline": "Before beginning regulated construction work",
-        "url": [
-          "https://www.kentcountyde.gov/Residents/Permits/Building-Permits/Permitting-Requirements-Adopted-Codes"
-        ],
-        "naics": ["236", "237", "238"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "sources": ["kentcountyde-26d47"],
+        "appliesWhen": {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["236", "237", "238"]
         },
-        "appliesTo": ["all"],
+        "schedule": {
+          "frequency": "per_event",
+          "text": "Before beginning regulated construction work"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "New Castle",
+    "name": "New Castle",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "new-castle-county-de",
     "items": [
       {
-        "id": "new-castle-county-de.contractor-license",
+        "id": "contractor-license",
         "title": "Get a New Castle County contractor license",
         "category": "license",
         "authority": "New Castle County Land Use, Permit Section",
         "description": "A contractor doing construction work in New Castle County that needs a building, mechanical or plumbing permit must hold a county contractor license. The county requires a State of Delaware business license first and identifies the business by its federal EIN, and the Permit Section can be reached at 302-395-5420. The county's online lookup shows the license fee for payment, and its page does not state the amount or renewal date.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://secure.nccde.org/ContractorLicensePayment/Lookup/"],
-        "naics": ["236", "237", "238"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "sources": ["secure-9078d"],
+        "appliesWhen": {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["236", "237", "238"]
         },
-        "appliesTo": ["all"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Sussex",
+    "name": "Sussex",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "sussex-de",
     "items": [
       {
-        "id": "sussex-de.septage-hauler-license",
+        "id": "septage-hauler-license",
         "title": "Get a Sussex County septage waste hauler license",
         "category": "license",
         "authority": "Sussex County Engineering Department",
         "description": "A hauler that brings septage to Sussex County's treatment plants needs a county license, which costs $250.00, plus $0.080 per gallon discharged. The hauler must hold a DNREC permit or letter, a copy of the State of Delaware business license, and certificates of insurance for $500,000 commercial general liability, $1,000,000 business auto liability and Delaware workers' compensation. The county accepts waste only from properties in Sussex County, and each discharge needs a holding tank or hook-up permit number or the owner's name and address.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://sussexcountyde.gov/sussex-county-septage-program-waste-hauler-requirements"],
-        "naics": ["562991", "562998", "484230"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "sources": ["sussexcountyde-3ee4b"],
+        "appliesWhen": {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["562991", "562998", "484230"]
         },
-        "appliesTo": ["all"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       },
       {
-        "id": "sussex-de.master-plumber-requirement",
+        "id": "master-plumber-requirement",
         "title": "Hold a state Master Plumber license for Sussex County sewer and water work",
         "category": "license",
         "authority": "Sussex County Engineering Department",
         "description": "Under section 110-61 of the Sussex County Code, anyone who installs, alters or maintains plumbing tied to sewer and water connections in the county's sewer and water districts must first hold a Master Plumber license from the State of Delaware. The county's page lists no fee.",
-        "frequency": "ongoing",
-        "url": ["https://sussexcountyde.gov/plumber-licensing-requirements"],
-        "naics": ["238220"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The applicable authority sets fees by license or permit type; confirm the current schedule before filing."
+        "sources": ["sussexcountyde-297b9"],
+        "appliesWhen": {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["238220"]
         },
-        "appliesTo": ["all"],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-applicable-authority-sets-fees-by-license"
+          }
+        },
         "penalty": {
           "basis": "flat",
           "amount": 0,
-          "note": "Late penalties and enforcement fines vary by jurisdiction; confirm the current schedule before filing."
+          "note": {
+            "ref": "late-penalties-and-enforcement-fines-vary-by"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   }
 ]

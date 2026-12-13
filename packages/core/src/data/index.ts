@@ -11,18 +11,8 @@ export const STATE_CODES = /* @__PURE__ */ Object.keys(STATES);
 export const LOCAL_JURISDICTIONS: LocalJurisdiction[] = /* @__PURE__ */ Object.values(CITIES).flat();
 export const COUNTY_JURISDICTIONS: CountyJurisdiction[] = /* @__PURE__ */ Object.values(COUNTIES).flat();
 
-/** Lowercased, punctuation-free city name used for lookups ("St. Louis" and "Saint Louis" match). */
-export const normalizeCity = (s: string) =>
-  s
-    .trim()
-    .toLowerCase()
-    .replace(/\./g, "")
-    .replace(/\bcity of\b/, "")
-    .replace(/\bsaint\b/, "st")
-    .replace(/\bfort\b/, "ft")
-    .replace(/\bmount\b/, "mt")
-    .replace(/\s+/g, " ")
-    .trim();
+export { normalizeCity, normalizeCounty } from "../names";
+import { normalizeCity, normalizeCounty } from "../names";
 
 /** A lookup over city seeds: constant-time however many cities are seeded. */
 export type CityLookup = (state: string, city: string, county?: string) => LocalJurisdiction | undefined;
@@ -49,10 +39,6 @@ export function indexCities(list: LocalJurisdiction[]): CityLookup {
     return entries.find((j) => j.counties?.some((x) => normalizeCity(x) === c)) ?? entries[0];
   };
 }
-
-/** Lowercased county name without "County", "Parish" or "Borough" ("St. Louis" and "Saint Louis" match). */
-export const normalizeCounty = (s: string) =>
-  normalizeCity(s.replace(/\b(county|parish|borough|city and borough of|municipality|census area)\b/gi, ""));
 
 /** A lookup over county seeds. */
 export type CountyLookup = (state: string, county: string) => CountyJurisdiction | undefined;

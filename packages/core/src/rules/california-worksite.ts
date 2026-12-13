@@ -145,24 +145,22 @@ const isLACountyLabor = (id: string): boolean =>
 export const stableWorksiteItemKey = (id: string): string | undefined =>
   isLACityLabor(id) || isLACountyLabor(id) || id === "sf.public-health-emergency-leave" ? id : undefined;
 
-export const californiaRetailWithoutNaics = (id: string, p: ResolvedProfile): boolean =>
-  p.state === "CA" && id === "los-angeles.city-fair-work-week" && !p.naics && p.industry === "retail";
+/** A retailer in California that gave no NAICS code. */
+export const californiaRetailWithoutNaics = (p: ResolvedProfile): boolean =>
+  p.state === "CA" && !p.naics && p.industry === "retail";
 
-export function worksiteScopeMatches(id: string, p: ResolvedProfile): boolean {
-  if (p.state !== "CA") {
-    return true;
-  }
-  if (isLACityLabor(id)) {
-    return !hasUnincorporatedLAWorksite(p);
-  }
-  const alamedaZoning = id === "alameda.local-zoning";
-  const laUnincorporatedEmployer = isLACountyLabor(id);
-  if (!alamedaZoning && !laUnincorporatedEmployer) {
-    return true;
-  }
-  const county = alamedaZoning ? "Alameda" : "Los Angeles";
-  if (normalizeCounty(p.county) !== normalizeCounty(county)) {
-    return false;
-  }
-  return possiblyUnincorporated(p, findCity(p.state, p.city, county)?.city ?? p.city, county);
-}
+/** The Los Angeles city labor rules do not apply to a worksite in unincorporated Los Angeles County. */
+export const laCityScope = (p: ResolvedProfile): boolean =>
+  p.state !== "CA" || !hasUnincorporatedLAWorksite(p);
+
+const inCountyAndPossiblyUnincorporated = (p: ResolvedProfile, county: string): boolean =>
+  normalizeCounty(p.county) === normalizeCounty(county) &&
+  possiblyUnincorporated(p, findCity(p.state, p.city, county)?.city ?? p.city, county);
+
+/** The unincorporated Los Angeles County labor rules apply to a business there that may be outside every city. */
+export const laCountyScope = (p: ResolvedProfile): boolean =>
+  p.state !== "CA" || inCountyAndPossiblyUnincorporated(p, "Los Angeles");
+
+/** Alameda County zoning applies to a business there that may be outside every city. */
+export const alamedaZoningScope = (p: ResolvedProfile): boolean =>
+  p.state !== "CA" || inCountyAndPossiblyUnincorporated(p, "Alameda");

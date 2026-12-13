@@ -9,7 +9,9 @@ import {
   indexCities,
   indexCounties,
   holds,
-  anyHold,
+  leaves,
+  satisfies,
+  validateCondition,
   resolveProfile,
   seededCityRule,
   seededCountyRule,
@@ -30,7 +32,8 @@ const read = (p: string) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8
 const newAjv = () => {
   const a = new Ajv2020({ allErrors: true, strict: false });
   addFormats(a);
-  a.addSchema(read("schema/common.schema.json"));
+  a.addSchema(read("schema/common.schema.json") as object);
+  a.addSchema(read("schema/condition.schema.json") as object);
   return a;
 };
 
@@ -57,9 +60,9 @@ describe("data conditions", () => {
 
   it("rejects conditions that cannot be evaluated deterministically", () => {
     expect(validateApplicability({ field: "annualPayroll", op: "in", value: ["large"] })).toMatch(
-      /numeric comparison/,
+      /does not support/,
     );
-    expect(validateApplicability({ field: "foodService", op: ">", value: true })).toMatch(/==\/!=/);
+    expect(validateApplicability({ field: "foodService", op: ">", value: true })).toMatch(/does not support/);
     expect(validateApplicability({ field: "activities", op: "==", value: 1 })).toMatch(/string/);
     expect(validateApplicability({ field: "commercialVehicles", op: "==", value: "interstate" })).toMatch(
       /cannot be used/,
@@ -74,49 +77,23 @@ describe("data conditions", () => {
       category: "filing",
       authority: "Test",
       description: "Test",
-      appliesTo: ["all"],
-      appliesWhen: [{ field: "annualPayroll", op: "in", value: ["large"] }],
+      appliesWhen: { field: "annualPayroll", op: "in", value: ["large"] },
     } as never as LocalItem;
     expect(() => applicable([item], profile)).toThrow(/Invalid appliesWhen/);
-  });
-
-  it("validates conditions even when a NAICS scope would not match", () => {
-    const profile = resolveProfile({ entityType: "llc", zip: "78701", city: "Austin", county: "Travis" });
-    const item = {
-      id: "scoped.invalid.condition",
-      title: "Scoped invalid condition",
-      category: "filing",
-      authority: "Test",
-      description: "Test",
-      appliesTo: ["all"],
-      naics: ["999999"],
-      appliesWhen: [{ field: "annualPayroll", op: "in", value: ["large"] }],
-    } as never as LocalItem;
-    expect(() => applicable([item], profile)).toThrow(/Invalid appliesWhen/);
-  });
-
-  it("rejects empty alternative conditions during evaluation", () => {
-    const profile = resolveProfile({ entityType: "llc", zip: "78701", city: "Austin", county: "Travis" });
-    const item = {
-      id: "empty.condition",
-      title: "Empty condition",
-      category: "filing",
-      authority: "Test",
-      description: "Test",
-      appliesTo: ["all"],
-      appliesWhenAny: [],
-    } as never as LocalItem;
-    expect(() => applicable([item], profile)).toThrow(/Invalid appliesWhenAny/);
+    const empty = { ...item, appliesWhen: { any: [] } } as never as LocalItem;
+    expect(() => applicable([empty], profile)).toThrow(/Invalid appliesWhen/);
   });
 
   it("evaluates alternative conditions as an OR", () => {
-    const conditions = [
-      { field: "homeBased", op: "==" as const, value: true },
-      { field: "annualRevenue", op: ">=" as const, value: 2000 },
-    ];
-    expect(anyHold(conditions, { homeBased: false, annualRevenue: 0 } as never)).toBe(false);
-    expect(anyHold(conditions, { homeBased: true, annualRevenue: 0 } as never)).toBe(true);
-    expect(anyHold(conditions, { homeBased: false, annualRevenue: 2000 } as never)).toBe(true);
+    const either = {
+      any: [
+        { field: "homeBased", op: "==" as const, value: true },
+        { field: "annualRevenue", op: ">=" as const, value: 2000 },
+      ],
+    };
+    expect(satisfies(either, { homeBased: false, annualRevenue: 0 } as never)).toBe(false);
+    expect(satisfies(either, { homeBased: true, annualRevenue: 0 } as never)).toBe(true);
+    expect(satisfies(either, { homeBased: false, annualRevenue: 2000 } as never)).toBe(true);
   });
 
   it("keeps rule input declarations valid and unambiguous", () => {
@@ -136,9 +113,7 @@ describe("data conditions", () => {
       ...Object.values(EMPLOYER_ITEMS).flat(),
     ];
     for (const item of sources) {
-      for (const condition of [...(item.appliesWhen ?? []), ...(item.appliesWhenAny ?? [])]) {
-        expect(validateApplicability(condition), `${item.id} appliesWhen`).toBeUndefined();
-      }
+      expect(item.appliesWhen && validateCondition(item.appliesWhen), `${item.id} appliesWhen`).toBeFalsy();
     }
   });
 
@@ -150,7 +125,7 @@ describe("data conditions", () => {
       ...Object.values(EMPLOYER_ITEMS).flat(),
     ];
     for (const item of sources) {
-      for (const condition of [...(item.appliesWhen ?? []), ...(item.appliesWhenAny ?? [])]) {
+      for (const condition of leaves(item.appliesWhen)) {
         const value = Array.isArray(condition.value) ? condition.value[0] : condition.value;
         const baseValue =
           condition.op === ">=" || condition.op === ">"
@@ -189,11 +164,7 @@ describe("data conditions", () => {
 
   it("declares every data condition as a rule input", () => {
     const required = (items: LocalItem[]) =>
-      new Set(
-        items.flatMap((item) =>
-          [...(item.appliesWhen ?? []), ...(item.appliesWhenAny ?? [])].map((condition) => condition.field),
-        ),
-      );
+      new Set(items.flatMap((item) => leaves(item.appliesWhen).map((condition) => condition.field)));
     const city = defaultRules.find((rule) => rule.id === "local.seeded-city")!;
     const county = defaultRules.find((rule) => rule.id === "local.seeded-county")!;
     const industry = defaultRules.find((rule) => rule.id === "industry.naics-licences")!;
@@ -227,10 +198,9 @@ describe("seed items with appliesWhen", () => {
           authority: "Testland Finance",
           description: "Lodging operators remit the county occupancy tax.",
           rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-          appliesTo: ["all" as const],
           feeDetail: { basis: "unknown" as const },
           penalty: { basis: "unknown" as const },
-          appliesWhen: [{ field: "activities", op: "in" as const, value: ["lodging"] }],
+          appliesWhen: { field: "activities", op: "in" as const, value: ["lodging"] },
         },
       ],
     },
@@ -336,7 +306,6 @@ describe("bring-your-own city data", () => {
             authority: "City of Smallville",
             description: "Test.",
             frequency: "once" as const,
-            appliesTo: ["all" as const],
             feeDetail: { basis: "unknown" as const },
             penalty: { basis: "unknown" as const },
           },
@@ -568,26 +537,26 @@ describe("schema reuse", () => {
   });
 });
 
-describe("sourceUrl as a list", () => {
-  it("accepts a non-empty list of https URLs", () => {
+describe("sources as a list of registry ids", () => {
+  it("accepts a non-empty list of source ids", () => {
     const local = newAjv();
-    local.addSchema(read("schema/local-item.schema.json"));
+    local.addSchema(read("schema/local-item.schema.json") as object);
     const city = local.compile(read("schema/cities.schema.json"));
-    const none = (sourceUrl: unknown) => [
+    const none = (sources: unknown) => [
       {
-        city: "Olathe",
+        name: "Olathe",
         status: "none",
-        sourceUrl,
+        sources,
         note: "The city does not require a general business license.",
         counties: ["Johnson"],
-        items: [],
-        checkedOn: "2026-01-01",
+        verified: { on: "2026-01-01" },
       },
     ];
-    expect(city(none("https://a.example/page"))).toBe(false);
-    expect(city(none(["https://a.example/page", "https://b.example/page"]))).toBe(true);
-    expect(city(none("https://a.example"))).toBe(false);
+    expect(city(none(["olatheks-gov-licenses"]))).toBe(true);
+    expect(city(none(["olatheks-gov-licenses", "olatheks-gov-taxes"]))).toBe(true);
+    expect(city(none("olatheks-gov-licenses"))).toBe(false);
     expect(city(none([]))).toBe(false);
-    expect(city(none(["http://a.example"]))).toBe(false);
+    expect(city(none(["https://olatheks.gov/licenses"]))).toBe(false);
+    expect(city(none(["Not An Id"]))).toBe(false);
   });
 });

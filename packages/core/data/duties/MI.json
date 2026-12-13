@@ -1,24 +1,27 @@
 [
   {
-    "id": "mi.unclaimed-property-report",
+    "id": "unclaimed-property-report",
     "title": "File the annual unclaimed property holder report (Michigan)",
     "category": "filing",
     "authority": "Michigan unclaimed property program",
     "description": "Businesses holding property that has gone unclaimed — uncashed payroll or vendor checks, customer credits and refunds, unused gift cards, deposits — must report and turn it over to the state each year, after sending the owner a due diligence notice before the deadline. The annual report and payment are due July 1 for general property. Which state's law applies depends on the owner's last known address, or the business's state of incorporation when there is none, so a business can owe reports to several states.",
-    "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
-    "url": ["https://unclaimedproperty.michigan.gov/app/submit-a-report"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["unclaimedprope-c52dd"],
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "per_item",
       "note": "Willful failure to report: $100 a day up to $5,000; willful failure to deliver adds 25% of the property's value, plus interest at one point above the adjusted prime rate a month (MCL 567.255).",
       "perUnit": 100,
       "max": 5000
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   }
 ]

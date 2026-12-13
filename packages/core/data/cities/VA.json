@@ -1,21 +1,29 @@
 [
   {
-    "city": "Alexandria",
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://alexandriava.gov/taxes/business-license-tax"],
+    "name": "Alexandria",
+    "counties": ["City of Alexandria", "Fairfax"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["alexandriava-cb56e"],
+    "idPrefix": "alexandria",
     "items": [
       {
-        "id": "alexandria.business-license",
+        "id": "business-license",
         "title": "Renew Alexandria business license (BPOL)",
         "category": "license",
         "authority": "City of Alexandria Finance Department",
         "description": "Business licenses must be renewed annually by March 1 of each license year; existing businesses file the renewal and pay the tax by that date.",
-        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1",
-        "url": ["https://alexandriava.gov/taxes/business-license-tax"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["alexandriava-cb56e"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The license tax is based on the business's gross receipts and classification, so no single amount applies."
+          "note": {
+            "ref": "the-license-tax-is-based-on-the"
+          }
         },
         "penalty": {
           "basis": "percent",
@@ -24,55 +32,71 @@
           "note": "The city's Business Tax page: the greater of $10 or 10% of the tax for late payment, plus interest."
         }
       }
-    ],
-    "status": "rules",
-    "counties": ["City of Alexandria", "Fairfax"]
+    ]
   },
   {
-    "city": "Chesapeake",
-    "status": "rules",
-    "note": "A March 1 BPOL renewal is described by third-party sources only; the city's own page was not confirmed.",
+    "name": "Chesapeake",
     "counties": ["Chesapeake (city)"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityofchesapea-67eb9"],
+    "note": "A March 1 BPOL renewal is described by third-party sources only; the city's own page was not confirmed.",
+    "idPrefix": "chesapeake",
     "items": [
       {
-        "id": "chesapeake.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Chesapeake",
         "category": "license",
         "authority": "Chesapeake local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://www.cityofchesapeake.net/211/Opening-Operating-a-Business---Tax-Licen"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["cityofchesapea-67eb9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.cityofchesapeake.net/211/Opening-Operating-a-Business---Tax-Licen"]
+    ]
   },
   {
-    "city": "Hampton",
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.hampton.gov/563/Business-Licenses"],
+    "name": "Hampton",
+    "counties": ["Hampton (city)"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["hampton-b05f3"],
+    "idPrefix": "hampton-va",
     "items": [
       {
-        "id": "hampton-va.business-license",
+        "id": "business-license",
         "title": "Renew Hampton business license (BPOL)",
         "category": "license",
         "authority": "City of Hampton Commissioner of the Revenue",
         "description": "Licenses expire December 31 each year and must be renewed by March 1 of the following year.",
-        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1",
-        "url": ["https://www.hampton.gov/563/Business-Licenses"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["hampton-b05f3"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The license tax is based on the business's gross receipts and classification, so no single amount applies."
+          "note": {
+            "ref": "the-license-tax-is-based-on-the"
+          }
         },
         "penalty": {
           "basis": "percent",
@@ -80,27 +104,33 @@
           "note": "Virginia rules let a locality impose a 10% penalty for late filing or payment of the license tax; the city's own pages were not read for a different rate."
         }
       }
-    ],
-    "status": "rules",
-    "counties": ["Hampton (city)"]
+    ]
   },
   {
-    "city": "Newport News",
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nnva.gov/579/Business-License-Tax"],
+    "name": "Newport News",
+    "counties": ["Newport News (city)"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nnva-90ade"],
+    "idPrefix": "newportnews",
     "items": [
       {
-        "id": "newportnews.business-license",
+        "id": "business-license",
         "title": "Renew Newport News business license (BPOL)",
         "category": "license",
         "authority": "City of Newport News Commissioner of the Revenue",
         "description": "Licenses expire at the end of each calendar year and must be renewed by March 1; auto dealers pay quarterly.",
-        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1",
-        "url": ["https://www.nnva.gov/579/Business-License-Tax"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["nnva-90ade"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The license tax is based on the business's gross receipts and classification, so no single amount applies."
+          "note": {
+            "ref": "the-license-tax-is-based-on-the"
+          }
         },
         "penalty": {
           "basis": "percent",
@@ -108,27 +138,33 @@
           "note": "Virginia rules let a locality impose a 10% penalty for late filing or payment of the license tax; the city's own pages were not read for a different rate."
         }
       }
-    ],
-    "status": "rules",
-    "counties": ["Newport News (city)"]
+    ]
   },
   {
-    "city": "Norfolk",
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.norfolk.gov/4169/Business-License-Renewals"],
+    "name": "Norfolk",
+    "counties": ["Norfolk (city)"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["norfolk-ea17f"],
+    "idPrefix": "norfolk",
     "items": [
       {
-        "id": "norfolk.business-license",
+        "id": "business-license",
         "title": "Renew Norfolk business license (BPOL)",
         "category": "license",
         "authority": "City of Norfolk Commissioner of the Revenue",
         "description": "Business licenses run January 1 to December 31 and are based on the prior year's gross receipts. Renewal is due March 1; late payment carries a penalty and interest.",
-        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1",
-        "url": ["https://norfolk.gov/4169/Business-License-Renewals"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["norfolk-85a41"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The license tax is based on the business's gross receipts and classification, so no single amount applies."
+          "note": {
+            "ref": "the-license-tax-is-based-on-the"
+          }
         },
         "penalty": {
           "basis": "percent",
@@ -137,26 +173,29 @@
           "note": "The city's renewal page: the greater of $10 or 10% of the tax if not renewed by the March 1 due date, plus interest."
         }
       }
-    ],
-    "status": "rules",
-    "counties": ["Norfolk (city)"]
+    ]
   },
   {
-    "city": "Richmond",
+    "name": "Richmond",
     "counties": ["City of Richmond"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://rva.gov/finance/bpol-tax"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["rva-gov-finance-bpol-tax"],
+    "idPrefix": "richmond-va",
     "items": [
       {
-        "id": "richmond-va.business-license",
+        "id": "business-license",
         "title": "Renew Richmond business license (BPOL)",
         "category": "license",
         "authority": "City of Richmond Department of Finance",
         "description": "Business licenses expire December 31. Renewal application and payment are due March 1 (the next workday if it falls on a weekend); the late penalty is 10% or $10, whichever is greater, plus interest.",
-        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1",
-        "url": ["https://rva.gov/finance/bpol-tax"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["rva-gov-finance-bpol-tax"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
+        },
+        "fee": {
           "basis": "varies",
           "note": "Based on the business's gross receipts."
         },
@@ -167,26 +206,33 @@
           "note": "10% or $10, whichever is greater, plus interest."
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Roanoke",
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.roanokeva.gov/3170/Business-License-Information"],
+    "name": "Roanoke",
+    "counties": ["Roanoke (city)", "Roanoke", "Botetourt", "Montgomery"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["roanokeva-7a07a"],
+    "idPrefix": "roanoke-va",
     "items": [
       {
-        "id": "roanoke-va.business-license",
+        "id": "business-license",
         "title": "Renew Roanoke business license (BPOL)",
         "category": "license",
         "authority": "City of Roanoke Commissioner of the Revenue and Treasurer",
         "description": "Renewal applications and payment are due March 1 (the next business day if it falls on a weekend), online at the city's tax portal, by mail or in person.",
-        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1",
-        "url": ["https://www.roanokeva.gov/3170/Business-License-Information"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["roanokeva-7a07a"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The license tax is based on the business's gross receipts and classification, so no single amount applies."
+          "note": {
+            "ref": "the-license-tax-is-based-on-the"
+          }
         },
         "penalty": {
           "basis": "percent",
@@ -194,27 +240,33 @@
           "note": "Virginia rules let a locality impose a 10% penalty for late filing or payment of the license tax; the city's own pages were not read for a different rate."
         }
       }
-    ],
-    "status": "rules",
-    "counties": ["Roanoke (city)", "Roanoke", "Botetourt", "Montgomery"]
+    ]
   },
   {
-    "city": "Virginia Beach",
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://cor.virginiabeach.gov/businesses"],
+    "name": "Virginia Beach",
+    "counties": ["Virginia Beach (city)", "City of Suffolk"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cor-d03c9"],
+    "idPrefix": "virginiabeach",
     "items": [
       {
-        "id": "virginiabeach.business-license",
+        "id": "business-license",
         "title": "Renew Virginia Beach business license (BPOL)",
         "category": "license",
         "authority": "City of Virginia Beach Commissioner of the Revenue",
         "description": "Business licenses are based on the prior calendar year's gross receipts; renewal payment is due on or before March 1, after which penalty and interest may apply.",
-        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1",
-        "url": ["https://cor.virginiabeach.gov/businesses"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cor-d03c9"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The license tax is based on the business's gross receipts and classification, so no single amount applies."
+          "note": {
+            "ref": "the-license-tax-is-based-on-the"
+          }
         },
         "penalty": {
           "basis": "percent",
@@ -222,260 +274,366 @@
           "note": "The Commissioner of the Revenue says penalty and interest may be applied after the March 1 due date without stating a rate; Virginia rules allow a 10% penalty."
         }
       }
-    ],
-    "status": "rules",
-    "counties": ["Virginia Beach (city)", "City of Suffolk"]
+    ]
   },
   {
-    "city": "Suffolk",
+    "name": "Suffolk",
+    "counties": ["City of Suffolk"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["scc-7498d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "suffolk",
     "items": [
       {
-        "id": "suffolk.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Suffolk",
         "category": "license",
         "authority": "Suffolk local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["scc-7498d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-    "counties": ["City of Suffolk"]
+    ]
   },
   {
-    "city": "Portsmouth",
+    "name": "Portsmouth",
+    "counties": ["Portsmouth (city)"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["scc-7498d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "portsmouth",
     "items": [
       {
-        "id": "portsmouth.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Portsmouth",
         "category": "license",
         "authority": "Portsmouth local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["scc-7498d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-    "counties": ["Portsmouth (city)"]
+    ]
   },
   {
-    "city": "Lynchburg",
+    "name": "Lynchburg",
+    "counties": ["Lynchburg (city)", "Campbell"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["scc-7498d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lynchburg",
     "items": [
       {
-        "id": "lynchburg.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lynchburg",
         "category": "license",
         "authority": "Lynchburg local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["scc-7498d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-    "counties": ["Lynchburg (city)", "Campbell"]
+    ]
   },
   {
-    "city": "Harrisonburg",
+    "name": "Harrisonburg",
+    "counties": ["City of Harrisonburg", "Rockingham"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["scc-7498d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "harrisonburg",
     "items": [
       {
-        "id": "harrisonburg.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Harrisonburg",
         "category": "license",
         "authority": "Harrisonburg local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["scc-7498d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-    "counties": ["City of Harrisonburg", "Rockingham"]
+    ]
   },
   {
-    "city": "Leesburg",
+    "name": "Leesburg",
+    "counties": ["Loudoun"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["scc-7498d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "leesburg",
     "items": [
       {
-        "id": "leesburg.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Leesburg",
         "category": "license",
         "authority": "Leesburg local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["scc-7498d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-    "counties": ["Loudoun"]
+    ]
   },
   {
-    "city": "Blacksburg",
+    "name": "Blacksburg",
+    "counties": ["Montgomery"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["scc-7498d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "blacksburg",
     "items": [
       {
-        "id": "blacksburg.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Blacksburg",
         "category": "license",
         "authority": "Blacksburg local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["scc-7498d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-    "counties": ["Montgomery"]
+    ]
   },
   {
-    "city": "Charlottesville",
+    "name": "Charlottesville",
+    "counties": ["Albemarle", "Charlottesville (city)"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["scc-7498d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "charlottesville",
     "items": [
       {
-        "id": "charlottesville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Charlottesville",
         "category": "license",
         "authority": "Charlottesville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["scc-7498d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-    "counties": ["Albemarle", "Charlottesville (city)"]
+    ]
   },
   {
-    "city": "Manassas",
+    "name": "Manassas",
+    "counties": ["Manassas (city)", "Manassas Park (city)"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["scc-7498d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "manassas",
     "items": [
       {
-        "id": "manassas.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Manassas",
         "category": "license",
         "authority": "Manassas local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["scc-7498d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-    "counties": ["Manassas (city)", "Manassas Park (city)"]
+    ]
   },
   {
-    "city": "Danville",
+    "name": "Danville",
+    "counties": ["Danville (city)"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["scc-7498d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "danville-va",
     "items": [
       {
-        "id": "danville-va.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Danville",
         "category": "license",
         "authority": "Danville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "url": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["scc-7498d"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
-        },
-        "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
+        }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.scc.virginia.gov/businesses/business-faqs/fictitious-names/"],
-    "counties": ["Danville (city)"]
+    ]
   }
 ]

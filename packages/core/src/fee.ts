@@ -7,7 +7,7 @@ function headline(fd: FeeDetail, limits: string[]): string {
   const { amount, online, paper, perUnit, freeUnits, min, max, rate } = fd;
   const unit = fd.basis === "per_member" ? "member" : "partner";
   switch (fd.basis) {
-    case "none":
+    case "free":
       return "Free";
     case "varies":
       return min !== undefined ? `From ${money(min)}` : "Varies";

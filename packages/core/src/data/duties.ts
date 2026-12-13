@@ -50,59 +50,111 @@ import WA from "../../data/duties/WA.json";
 import WI from "../../data/duties/WI.json";
 import WV from "../../data/duties/WV.json";
 import WY from "../../data/duties/WY.json";
+import AK_SOURCES from "../../data/sources/AK.json";
+import AL_SOURCES from "../../data/sources/AL.json";
+import AR_SOURCES from "../../data/sources/AR.json";
+import AZ_SOURCES from "../../data/sources/AZ.json";
+import CA_SOURCES from "../../data/sources/CA.json";
+import CO_SOURCES from "../../data/sources/CO.json";
+import CT_SOURCES from "../../data/sources/CT.json";
+import DC_SOURCES from "../../data/sources/DC.json";
+import DE_SOURCES from "../../data/sources/DE.json";
+import FL_SOURCES from "../../data/sources/FL.json";
+import GA_SOURCES from "../../data/sources/GA.json";
+import HI_SOURCES from "../../data/sources/HI.json";
+import IA_SOURCES from "../../data/sources/IA.json";
+import ID_SOURCES from "../../data/sources/ID.json";
+import IL_SOURCES from "../../data/sources/IL.json";
+import IN_SOURCES from "../../data/sources/IN.json";
+import KS_SOURCES from "../../data/sources/KS.json";
+import KY_SOURCES from "../../data/sources/KY.json";
+import LA_SOURCES from "../../data/sources/LA.json";
+import MA_SOURCES from "../../data/sources/MA.json";
+import MD_SOURCES from "../../data/sources/MD.json";
+import ME_SOURCES from "../../data/sources/ME.json";
+import MI_SOURCES from "../../data/sources/MI.json";
+import MN_SOURCES from "../../data/sources/MN.json";
+import MO_SOURCES from "../../data/sources/MO.json";
+import MS_SOURCES from "../../data/sources/MS.json";
+import MT_SOURCES from "../../data/sources/MT.json";
+import NC_SOURCES from "../../data/sources/NC.json";
+import ND_SOURCES from "../../data/sources/ND.json";
+import NE_SOURCES from "../../data/sources/NE.json";
+import NH_SOURCES from "../../data/sources/NH.json";
+import NJ_SOURCES from "../../data/sources/NJ.json";
+import NM_SOURCES from "../../data/sources/NM.json";
+import NV_SOURCES from "../../data/sources/NV.json";
+import NY_SOURCES from "../../data/sources/NY.json";
+import OH_SOURCES from "../../data/sources/OH.json";
+import OK_SOURCES from "../../data/sources/OK.json";
+import OR_SOURCES from "../../data/sources/OR.json";
+import PA_SOURCES from "../../data/sources/PA.json";
+import RI_SOURCES from "../../data/sources/RI.json";
+import SC_SOURCES from "../../data/sources/SC.json";
+import SD_SOURCES from "../../data/sources/SD.json";
+import TN_SOURCES from "../../data/sources/TN.json";
+import TX_SOURCES from "../../data/sources/TX.json";
+import UT_SOURCES from "../../data/sources/UT.json";
+import VA_SOURCES from "../../data/sources/VA.json";
+import VT_SOURCES from "../../data/sources/VT.json";
+import WA_SOURCES from "../../data/sources/WA.json";
+import WI_SOURCES from "../../data/sources/WI.json";
+import WV_SOURCES from "../../data/sources/WV.json";
+import WY_SOURCES from "../../data/sources/WY.json";
+import { items } from "./stored";
 import type { LocalItem } from "./types";
 
 /** Obligations a state places on any business operating there (unclaimed property reporting, ...), by state code. */
 export const DUTY_ITEMS: Record<string, LocalItem[]> = {
-  AK: AK as LocalItem[],
-  AL: AL as LocalItem[],
-  AR: AR as LocalItem[],
-  AZ: AZ as LocalItem[],
-  CA: CA as LocalItem[],
-  CO: CO as LocalItem[],
-  CT: CT as LocalItem[],
-  DC: DC as LocalItem[],
-  DE: DE as LocalItem[],
-  FL: FL as LocalItem[],
-  GA: GA as LocalItem[],
-  HI: HI as LocalItem[],
-  IA: IA as LocalItem[],
-  ID: ID as LocalItem[],
-  IL: IL as LocalItem[],
-  IN: IN as LocalItem[],
-  KS: KS as LocalItem[],
-  KY: KY as LocalItem[],
-  LA: LA as LocalItem[],
-  MA: MA as LocalItem[],
-  MD: MD as LocalItem[],
-  ME: ME as LocalItem[],
-  MI: MI as LocalItem[],
-  MN: MN as LocalItem[],
-  MO: MO as LocalItem[],
-  MS: MS as LocalItem[],
-  MT: MT as LocalItem[],
-  NC: NC as LocalItem[],
-  ND: ND as LocalItem[],
-  NE: NE as LocalItem[],
-  NH: NH as LocalItem[],
-  NJ: NJ as LocalItem[],
-  NM: NM as LocalItem[],
-  NV: NV as LocalItem[],
-  NY: NY as LocalItem[],
-  OH: OH as LocalItem[],
-  OK: OK as LocalItem[],
-  OR: OR as LocalItem[],
-  PA: PA as LocalItem[],
-  RI: RI as LocalItem[],
-  SC: SC as LocalItem[],
-  SD: SD as LocalItem[],
-  TN: TN as LocalItem[],
-  TX: TX as LocalItem[],
-  UT: UT as LocalItem[],
-  VA: VA as LocalItem[],
-  VT: VT as LocalItem[],
-  WA: WA as LocalItem[],
-  WI: WI as LocalItem[],
-  WV: WV as LocalItem[],
-  WY: WY as LocalItem[],
+  AK: /* @__PURE__ */ items("AK", AK, AK_SOURCES),
+  AL: /* @__PURE__ */ items("AL", AL, AL_SOURCES),
+  AR: /* @__PURE__ */ items("AR", AR, AR_SOURCES),
+  AZ: /* @__PURE__ */ items("AZ", AZ, AZ_SOURCES),
+  CA: /* @__PURE__ */ items("CA", CA, CA_SOURCES),
+  CO: /* @__PURE__ */ items("CO", CO, CO_SOURCES),
+  CT: /* @__PURE__ */ items("CT", CT, CT_SOURCES),
+  DC: /* @__PURE__ */ items("DC", DC, DC_SOURCES),
+  DE: /* @__PURE__ */ items("DE", DE, DE_SOURCES),
+  FL: /* @__PURE__ */ items("FL", FL, FL_SOURCES),
+  GA: /* @__PURE__ */ items("GA", GA, GA_SOURCES),
+  HI: /* @__PURE__ */ items("HI", HI, HI_SOURCES),
+  IA: /* @__PURE__ */ items("IA", IA, IA_SOURCES),
+  ID: /* @__PURE__ */ items("ID", ID, ID_SOURCES),
+  IL: /* @__PURE__ */ items("IL", IL, IL_SOURCES),
+  IN: /* @__PURE__ */ items("IN", IN, IN_SOURCES),
+  KS: /* @__PURE__ */ items("KS", KS, KS_SOURCES),
+  KY: /* @__PURE__ */ items("KY", KY, KY_SOURCES),
+  LA: /* @__PURE__ */ items("LA", LA, LA_SOURCES),
+  MA: /* @__PURE__ */ items("MA", MA, MA_SOURCES),
+  MD: /* @__PURE__ */ items("MD", MD, MD_SOURCES),
+  ME: /* @__PURE__ */ items("ME", ME, ME_SOURCES),
+  MI: /* @__PURE__ */ items("MI", MI, MI_SOURCES),
+  MN: /* @__PURE__ */ items("MN", MN, MN_SOURCES),
+  MO: /* @__PURE__ */ items("MO", MO, MO_SOURCES),
+  MS: /* @__PURE__ */ items("MS", MS, MS_SOURCES),
+  MT: /* @__PURE__ */ items("MT", MT, MT_SOURCES),
+  NC: /* @__PURE__ */ items("NC", NC, NC_SOURCES),
+  ND: /* @__PURE__ */ items("ND", ND, ND_SOURCES),
+  NE: /* @__PURE__ */ items("NE", NE, NE_SOURCES),
+  NH: /* @__PURE__ */ items("NH", NH, NH_SOURCES),
+  NJ: /* @__PURE__ */ items("NJ", NJ, NJ_SOURCES),
+  NM: /* @__PURE__ */ items("NM", NM, NM_SOURCES),
+  NV: /* @__PURE__ */ items("NV", NV, NV_SOURCES),
+  NY: /* @__PURE__ */ items("NY", NY, NY_SOURCES),
+  OH: /* @__PURE__ */ items("OH", OH, OH_SOURCES),
+  OK: /* @__PURE__ */ items("OK", OK, OK_SOURCES),
+  OR: /* @__PURE__ */ items("OR", OR, OR_SOURCES),
+  PA: /* @__PURE__ */ items("PA", PA, PA_SOURCES),
+  RI: /* @__PURE__ */ items("RI", RI, RI_SOURCES),
+  SC: /* @__PURE__ */ items("SC", SC, SC_SOURCES),
+  SD: /* @__PURE__ */ items("SD", SD, SD_SOURCES),
+  TN: /* @__PURE__ */ items("TN", TN, TN_SOURCES),
+  TX: /* @__PURE__ */ items("TX", TX, TX_SOURCES),
+  UT: /* @__PURE__ */ items("UT", UT, UT_SOURCES),
+  VA: /* @__PURE__ */ items("VA", VA, VA_SOURCES),
+  VT: /* @__PURE__ */ items("VT", VT, VT_SOURCES),
+  WA: /* @__PURE__ */ items("WA", WA, WA_SOURCES),
+  WI: /* @__PURE__ */ items("WI", WI, WI_SOURCES),
+  WV: /* @__PURE__ */ items("WV", WV, WV_SOURCES),
+  WY: /* @__PURE__ */ items("WY", WY, WY_SOURCES),
 };

@@ -1,20 +1,25 @@
 [
   {
-    "city": "Chattanooga",
+    "name": "Chattanooga",
     "counties": ["Hamilton"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://register.chattanooga.gov/business/license"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["register-bf047"],
+    "idPrefix": "chattanooga",
     "items": [
       {
-        "id": "chattanooga.business-license",
+        "id": "business-license",
         "title": "Obtain Chattanooga and Hamilton County business licenses",
         "category": "license",
         "authority": "City of Chattanooga Treasury Division",
         "description": "Businesses need a city license and a Hamilton County license; business tax returns are filed with the Tennessee Department of Revenue, and renewals may not be mailed as a notice.",
-        "frequency": "once",
-        "url": ["https://register.chattanooga.gov/business/license"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["register-bf047"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The tax depends on the business classification and gross receipts; the minimum for classifications 1 through 4 is $22 per license."
         },
@@ -27,597 +32,818 @@
           "note": "A city renewal notice describes the state rule: 5% per month or part of a month, up to 25% of the tax, with a $15 minimum, plus interest."
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Clarksville",
-    "status": "rules",
-    "note": "Licensing runs mainly through the Montgomery County Clerk; no official city page confirmed a separate city license.",
+    "name": "Clarksville",
     "counties": ["Montgomery"],
-    "sourceUrl": ["https://montgomerytn.gov/clerk/business-licensetaxes"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-13"
+    },
+    "sources": ["montgomerytn-e3095"],
+    "note": "Licensing runs mainly through the Montgomery County Clerk; no official city page confirmed a separate city license.",
+    "idPrefix": "clarksville",
     "items": [
       {
-        "id": "clarksville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Clarksville",
         "category": "license",
         "authority": "Clarksville local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://montgomerytn.gov/clerk/business-licensetaxes"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["montgomerytn-e3095"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-13"
+    ]
   },
   {
-    "city": "Knoxville",
+    "name": "Knoxville",
     "counties": ["Knox"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.knoxvilletn.gov/470/Business-License-Tax-Office"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["knoxvilletn-870f4"],
+    "idPrefix": "knoxville",
     "items": [
       {
-        "id": "knoxville.business-license",
+        "id": "business-license",
         "title": "Obtain Knoxville and Knox County business licenses",
         "category": "license",
         "authority": "City of Knoxville Business License/Tax Office",
         "description": "A business in Knoxville needs a city license and a county license from the Knox County Clerk, and pays annual business tax to the Tennessee Department of Revenue.",
-        "frequency": "once",
-        "url": ["https://www.knoxvilletn.gov/470/Business-License-Tax-Office"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["knoxvilletn-870f4"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The business tax depends on the classification and gross receipts, so no single amount applies."
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Memphis",
+    "name": "Memphis",
     "counties": ["Shelby"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://memphistn.gov/licenses-and-permits/"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["memphistn-ac67e"],
+    "idPrefix": "memphis",
     "items": [
       {
-        "id": "memphis.business-license",
+        "id": "business-license",
         "title": "Obtain Memphis / Shelby County business license",
         "category": "license",
         "authority": "Shelby County Clerk, Business Tax Division",
         "description": "Register with the County Clerk within 20 days after the business starts to receive a business license, and report gross receipts annually to the Tennessee Department of Revenue. A final return is due within 15 days of closing.",
-        "frequency": "once",
-        "deadline": "Within 20 days after commencing business",
-        "url": ["https://memphistn.gov/licenses-and-permits/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["memphistn-ac67e"],
+        "schedule": {
+          "frequency": "once",
+          "text": "Within 20 days after commencing business"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The business tax depends on the classification and gross receipts, so no single amount applies."
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Murfreesboro",
+    "name": "Murfreesboro",
     "counties": ["Rutherford"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.murfreesborotn.gov/1330/Business-Licenses"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["murfreesborotn-ff436"],
+    "idPrefix": "murfreesboro",
     "items": [
       {
-        "id": "murfreesboro.business-license",
+        "id": "business-license",
         "title": "Obtain Murfreesboro and Rutherford County business licenses",
         "category": "license",
         "authority": "City of Murfreesboro Finance Department",
         "description": "Businesses in Murfreesboro need both a city license and a Rutherford County license, with an initial fee for each; businesses at $100,000 or more in gross receipts file with the Tennessee Department of Revenue.",
-        "frequency": "once",
-        "url": ["https://www.murfreesborotn.gov/1330/Business-Licenses"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["murfreesborotn-ff436"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
           "note": "An initial fee applies for each of the city and county licenses; the amounts depend on the business."
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Nashville",
+    "name": "Nashville",
     "counties": ["Davidson"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.nashville.gov/departments/county-clerk/business-services/apply-business-license"
-    ],
+    "aliases": ["Nashville-Davidson", "Metro Nashville"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nashville-0b438"],
+    "idPrefix": "nashville",
     "items": [
       {
-        "id": "nashville.business-license",
+        "id": "business-license",
         "title": "Obtain Nashville / Davidson County business license",
         "category": "license",
         "authority": "Davidson County Clerk, Business Tax Division",
         "description": "Businesses in Nashville-Davidson County obtain a business tax license or a minimal activity license from the County Clerk. The license fee is $30 for a business inside Nashville city limits (Urban Service District) and $15 outside city limits but within Davidson County. Report gross receipts to the Tennessee Department of Revenue with the annual business tax return.",
-        "frequency": "once",
-        "url": [
-          "https://www.nashville.gov/departments/county-clerk/business-services/apply-business-license"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["nashville-0b438"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
           "min": 15
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "aliases": ["Nashville-Davidson", "Metro Nashville"],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Franklin",
+    "name": "Franklin",
+    "counties": ["Williamson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "franklin",
     "items": [
       {
-        "id": "franklin.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Franklin",
         "category": "license",
         "authority": "Franklin local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Williamson"]
+    ]
   },
   {
-    "city": "Johnson City",
+    "name": "Johnson City",
+    "counties": ["Washington"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "johnson-city",
     "items": [
       {
-        "id": "johnson-city.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Johnson City",
         "category": "license",
         "authority": "Johnson City local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Washington"]
+    ]
   },
   {
-    "city": "Jackson",
+    "name": "Jackson",
+    "counties": ["Madison"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "jackson-tn",
     "items": [
       {
-        "id": "jackson-tn.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Jackson",
         "category": "license",
         "authority": "Jackson local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Madison"]
+    ]
   },
   {
-    "city": "Hendersonville",
+    "name": "Hendersonville",
+    "counties": ["Sumner"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "hendersonville",
     "items": [
       {
-        "id": "hendersonville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Hendersonville",
         "category": "license",
         "authority": "Hendersonville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Sumner"]
+    ]
   },
   {
-    "city": "Smyrna",
+    "name": "Smyrna",
+    "counties": ["Rutherford"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "smyrna-tn",
     "items": [
       {
-        "id": "smyrna-tn.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Smyrna",
         "category": "license",
         "authority": "Smyrna local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Rutherford"]
+    ]
   },
   {
-    "city": "Spring Hill",
+    "name": "Spring Hill",
+    "counties": ["Maury"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "spring-hill",
     "items": [
       {
-        "id": "spring-hill.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Spring Hill",
         "category": "license",
         "authority": "Spring Hill local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Maury"]
+    ]
   },
   {
-    "city": "Kingsport",
+    "name": "Kingsport",
+    "counties": ["Sullivan"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "kingsport",
     "items": [
       {
-        "id": "kingsport.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Kingsport",
         "category": "license",
         "authority": "Kingsport local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Sullivan"]
+    ]
   },
   {
-    "city": "Bartlett",
+    "name": "Bartlett",
+    "counties": ["Shelby"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "bartlett",
     "items": [
       {
-        "id": "bartlett.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Bartlett",
         "category": "license",
         "authority": "Bartlett local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Shelby"]
+    ]
   },
   {
-    "city": "Gallatin",
+    "name": "Gallatin",
+    "counties": ["Sumner"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "gallatin",
     "items": [
       {
-        "id": "gallatin.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Gallatin",
         "category": "license",
         "authority": "Gallatin local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Sumner"]
+    ]
   },
   {
-    "city": "Lebanon",
+    "name": "Lebanon",
+    "counties": ["Wilson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lebanon",
     "items": [
       {
-        "id": "lebanon.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lebanon",
         "category": "license",
         "authority": "Lebanon local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Wilson"]
+    ]
   },
   {
-    "city": "Collierville",
+    "name": "Collierville",
+    "counties": ["Shelby"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "collierville",
     "items": [
       {
-        "id": "collierville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Collierville",
         "category": "license",
         "authority": "Collierville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Shelby"]
+    ]
   },
   {
-    "city": "Cleveland",
+    "name": "Cleveland",
+    "counties": ["Bradley"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "cleveland",
     "items": [
       {
-        "id": "cleveland.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Cleveland",
         "category": "license",
         "authority": "Cleveland local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Bradley"]
+    ]
   },
   {
-    "city": "Columbia",
+    "name": "Columbia",
+    "counties": ["Maury"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "columbia",
     "items": [
       {
-        "id": "columbia.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Columbia",
         "category": "license",
         "authority": "Columbia local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Maury"]
+    ]
   },
   {
-    "city": "Brentwood",
+    "name": "Brentwood",
+    "counties": ["Williamson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "brentwood-tn",
     "items": [
       {
-        "id": "brentwood-tn.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Brentwood",
         "category": "license",
         "authority": "Brentwood local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Williamson"]
+    ]
   },
   {
-    "city": "Mount Juliet",
+    "name": "Mount Juliet",
+    "counties": ["Wilson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "mount-juliet",
     "items": [
       {
-        "id": "mount-juliet.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Mount Juliet",
         "category": "license",
         "authority": "Mount Juliet local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Wilson"]
+    ]
   },
   {
-    "city": "La Vergne",
+    "name": "La Vergne",
+    "counties": ["Rutherford"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-bbf5d"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "la-vergne",
     "items": [
       {
-        "id": "la-vergne.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in La Vergne",
         "category": "license",
         "authority": "La Vergne local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-bbf5d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.tn.gov/businesses/services/business-forms-fees"],
-    "counties": ["Rutherford"]
+    ]
   }
 ]

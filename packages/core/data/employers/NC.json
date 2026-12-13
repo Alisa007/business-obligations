@@ -1,31 +1,38 @@
 [
   {
-    "id": "nc.e-verify",
+    "id": "e-verify",
     "title": "Enroll in E-Verify and verify new hires (North Carolina)",
     "category": "registration",
     "authority": "North Carolina employment eligibility law / U.S. Citizenship and Immigration Services",
     "description": "North Carolina requires employers with 25 or more employees (not counting employees whose employment is under nine months a year) to use E-Verify for new hires.",
-    "frequency": "ongoing",
-    "url": ["https://www.e-verify.gov/about-e-verify/e-verify-mandates"],
-    "appliesTo": ["employees"],
-    "checkedOn": "2026-10-16",
-    "appliesWhen": [
-      {
-        "field": "employeeCount",
-        "op": ">=",
-        "value": 25,
-        "description": "25 or more employees in the state"
-      }
-    ],
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["everify-7e548"],
+    "appliesWhen": {
+      "all": [
+        {
+          "group": "employees"
+        },
+        {
+          "field": "employeeCount",
+          "op": ">=",
+          "value": 25
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "per_item",
       "note": "Original law: a $10,000 penalty for not filing the required affidavit, $1,000 for a second violation and $2,000 per missed verification for a third; a 2025 bill would change this.",
       "perUnit": 2000
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   }
 ]

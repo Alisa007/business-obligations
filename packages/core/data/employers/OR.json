@@ -1,33 +1,40 @@
 [
   {
-    "id": "or.oregonsaves-registration",
+    "id": "oregonsaves-registration",
     "title": "Register with OregonSaves or certify a retirement plan exemption",
     "category": "registration",
     "authority": "OregonSaves (Oregon State Treasury)",
     "description": "Oregon employers without a qualified plan must register and facilitate payroll deductions, or certify an exemption (renewed every three years). Registration phases by size have ended. The commissioner can fine up to $100 per eligible employee, capped at $5,000 a year; employees cannot complain until two years after the employer's deadline.",
-    "frequency": "ongoing",
-    "url": ["https://www.oregonsaves.com/employers"],
-    "appliesTo": ["employees"],
-    "appliesWhen": [
-      {
-        "field": "hasQualifiedRetirementPlan",
-        "op": "!=",
-        "value": true,
-        "description": "Does not sponsor a qualified retirement plan"
-      }
-    ],
-    "checkedOn": "2026-10-16",
-    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"],
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["oregonsaves-com-employers"],
+    "appliesWhen": {
+      "all": [
+        {
+          "group": "employees"
+        },
+        {
+          "field": "hasQualifiedRetirementPlan",
+          "op": "!=",
+          "value": true
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "per_item",
       "note": "Up to $100 per eligible employee, capped at $5,000 a year.",
       "perUnit": 100,
       "max": 5000
-    }
+    },
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"]
   }
 ]

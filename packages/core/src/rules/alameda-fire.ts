@@ -15,10 +15,8 @@ const separateCityAuthorities = [
   "pleasanton",
 ];
 
-export function alamedaFireSeedMatches(id: string, p: ResolvedProfile): boolean {
-  if (id !== "alameda-ca.fire-code-administration") {
-    return true;
-  }
+/** The Alameda County fire code administration seed applies where the county, not a city or district, administers it. */
+export function alamedaFireAuthority(p: ResolvedProfile): boolean {
   if (p.state !== "CA" || normalizeCounty(p.county) !== "alameda") {
     return false;
   }

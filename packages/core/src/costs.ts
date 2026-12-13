@@ -1,4 +1,4 @@
-import { allHold, anyHold, validateApplicability } from "./applicability";
+import { satisfies, validateCondition } from "./applicability";
 import type { ComplianceItem, ResolvedProfile } from "./types";
 
 export interface CostOptions {
@@ -49,20 +49,18 @@ export function itemAmount(
     const tier =
       options.profile &&
       cost.tiers?.find((t) => {
-        for (const condition of [...(t.when ?? []), ...(t.whenAny ?? [])]) {
-          const issue = validateApplicability(condition);
-          if (issue) {
-            throw new Error(`Invalid fee tier condition: ${issue}`);
-          }
+        const issue = t.when && validateCondition(t.when);
+        if (issue) {
+          throw new Error(`Invalid fee tier condition: ${issue}`);
         }
-        return allHold(t.when, options.profile!) && anyHold(t.whenAny, options.profile!);
+        return satisfies(t.when, options.profile!);
       });
     return tier
       ? itemAmount(tier as unknown as NonNullable<ComplianceItem["cost"]>, options, state)
       : undefined;
   }
   const units = options.ownerCount ?? 1;
-  if (cost.waived || cost.basis === "none") {
+  if (cost.waived || cost.basis === "free") {
     return 0;
   }
   switch (cost.basis) {

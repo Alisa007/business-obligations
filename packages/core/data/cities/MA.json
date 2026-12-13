@@ -1,23 +1,31 @@
 [
   {
-    "city": "Boston",
+    "name": "Boston",
     "counties": ["Suffolk"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://search.boston.gov/permitting/permits/business-certificate"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["search-3a046"],
+    "idPrefix": "boston",
     "items": [
       {
-        "id": "boston.business-certificate",
+        "id": "business-certificate",
         "title": "File Boston business certificate (DBA) with the City Clerk",
         "category": "registration",
         "authority": "City of Boston City Clerk",
         "description": "Businesses operating under a trade name file a business certificate with the City Clerk and renew it every four years; corporations and LLCs must first be registered with the Secretary of the Commonwealth.",
-        "frequency": "once",
-        "url": ["https://search.boston.gov/permitting/permits/business-certificate"],
-        "appliesTo": ["trade_name"],
-        "feeDetail": {
+        "sources": ["search-3a046"],
+        "appliesWhen": {
+          "group": "trade_name"
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 65,
-          "note": "The City Clerk charges $65, plus $35 for non-residents; the certificate is renewed every four years."
+          "note": "The City Clerk charges $65, plus $35 for non-residents; the certificate is renewed every four years.",
+          "amount": 65
         },
         "penalty": {
           "basis": "flat",
@@ -25,936 +33,1301 @@
           "note": "The City Clerk's late renewal penalty is up to $100 per month, up to $300 in total."
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Cambridge",
+    "name": "Cambridge",
     "counties": ["Middlesex"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.cambridgema.gov/iwantto/applyforabusinesscertificate"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cambridgema-78010"],
+    "idPrefix": "cambridge",
     "items": [
       {
-        "id": "cambridge.business-certificate",
+        "id": "business-certificate",
         "title": "File a Cambridge business certificate (DBA)",
         "category": "registration",
         "authority": "City of Cambridge City Clerk",
         "description": "Anyone conducting business in Cambridge under a name other than their own files a notarized business certificate; it runs four years and is renewed through the clerk.",
-        "frequency": "once",
-        "deadline": "Valid four years from filing",
-        "url": ["https://www.cambridgema.gov/iwantto/applyforabusinesscertificate"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cambridgema-78010"],
+        "schedule": {
+          "frequency": "once",
+          "text": "Valid four years from filing"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 50,
-          "note": "The City Clerk's filing fee; the certificate is valid for four years."
+          "note": "The City Clerk's filing fee; the certificate is valid for four years.",
+          "amount": 50
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The City Clerk's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-clerk-s-published-pages-for-this"
+          }
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Lowell",
+    "name": "Lowell",
     "counties": ["Middlesex"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://lowellma.gov/461/File-a-Business-Certificate"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["lowellma-c6847"],
+    "idPrefix": "lowell",
     "items": [
       {
-        "id": "lowell.business-certificate",
+        "id": "business-certificate",
         "title": "File a Lowell business certificate (DBA)",
         "category": "registration",
         "authority": "City of Lowell City Clerk",
         "description": "A business certificate is filed in person with the City Clerk, with a workers' compensation affidavit; it is valid four years and is not a business license.",
-        "frequency": "once",
-        "deadline": "Valid four years from filing",
-        "url": ["https://lowellma.gov/461/File-a-Business-Certificate"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["lowellma-c6847"],
+        "schedule": {
+          "frequency": "once",
+          "text": "Valid four years from filing"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 50,
-          "note": "The City Clerk's filing fee; the certificate is valid for four years."
+          "note": "The City Clerk's filing fee; the certificate is valid for four years.",
+          "amount": 50
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The City Clerk's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-clerk-s-published-pages-for-this"
+          }
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Quincy",
+    "name": "Quincy",
     "counties": ["Norfolk"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://ecode360.com/37658757"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ecode360-com-37658757"],
+    "idPrefix": "quincy",
     "items": [
       {
-        "id": "quincy.business-certificate",
+        "id": "business-certificate",
         "title": "File a Quincy business certificate (DBA)",
         "category": "registration",
         "authority": "City of Quincy City Clerk",
         "description": "Under the city code, anyone doing business in Quincy under a name other than their real name files a certificate with the City Clerk, valid four years.",
-        "frequency": "once",
-        "deadline": "Valid four years from filing",
-        "url": ["https://ecode360.com/37658757"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["ecode360-com-37658757"],
+        "schedule": {
+          "frequency": "once",
+          "text": "Valid four years from filing"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 40,
-          "note": "The city code sets $40 including each renewal; the certificate is valid for four years."
+          "note": "The city code sets $40 including each renewal; the certificate is valid for four years.",
+          "amount": 40
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The City Clerk's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-clerk-s-published-pages-for-this"
+          }
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Springfield",
+    "name": "Springfield",
     "counties": ["Hampden"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.springfield-ma.gov/cos/clerk"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["springfield-ma-gov-cos-clerk"],
+    "idPrefix": "springfield-ma",
     "items": [
       {
-        "id": "springfield-ma.business-certificate",
+        "id": "business-certificate",
         "title": "File a Springfield business certificate (DBA)",
         "category": "registration",
         "authority": "City of Springfield City Clerk",
         "description": "Persons or corporations conducting business in Springfield under a company name file a business certificate with the City Clerk; it is valid four years and renewable.",
-        "frequency": "once",
-        "deadline": "Valid four years from filing",
-        "url": ["https://www.springfield-ma.gov/cos/bus-certs"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["springfieldma-3fdf4"],
+        "schedule": {
+          "frequency": "once",
+          "text": "Valid four years from filing"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 50,
-          "note": "The City Clerk's filing fee; the certificate is valid for four years."
+          "note": "The City Clerk's filing fee; the certificate is valid for four years.",
+          "amount": 50
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The City Clerk's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-clerk-s-published-pages-for-this"
+          }
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Worcester",
+    "name": "Worcester",
     "counties": ["Worcester"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.worcesterma.gov/city-clerk/certificates-licenses/business-certificates"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["worcesterma-1ed5e"],
+    "idPrefix": "worcester",
     "items": [
       {
-        "id": "worcester.business-certificate",
+        "id": "business-certificate",
         "title": "File a Worcester business certificate (DBA)",
         "category": "registration",
         "authority": "City of Worcester City Clerk",
         "description": "Anyone doing business in Worcester under a name other than their own files a business certificate with the City Clerk (M.G.L. c. 110); it is valid four years and renewable, and is not a business license.",
-        "frequency": "once",
-        "deadline": "Valid four years from filing",
-        "url": ["https://www.worcesterma.gov/city-clerk/certificates-licenses/business-certificates"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["worcesterma-1ed5e"],
+        "schedule": {
+          "frequency": "once",
+          "text": "Valid four years from filing"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 50,
-          "note": "The City Clerk's filing fee; the certificate is valid for four years."
+          "note": "The City Clerk's filing fee; the certificate is valid for four years.",
+          "amount": 50
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The City Clerk's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-clerk-s-published-pages-for-this"
+          }
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Brockton",
+    "name": "Brockton",
+    "counties": ["Plymouth"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "brockton",
     "items": [
       {
-        "id": "brockton.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Brockton",
         "category": "license",
         "authority": "Brockton local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Plymouth"]
+    ]
   },
   {
-    "city": "Lynn",
+    "name": "Lynn",
+    "counties": ["Essex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lynn",
     "items": [
       {
-        "id": "lynn.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lynn",
         "category": "license",
         "authority": "Lynn local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Essex"]
+    ]
   },
   {
-    "city": "New Bedford",
+    "name": "New Bedford",
+    "counties": ["Bristol"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "new-bedford",
     "items": [
       {
-        "id": "new-bedford.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in New Bedford",
         "category": "license",
         "authority": "New Bedford local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Bristol"]
+    ]
   },
   {
-    "city": "Fall River",
+    "name": "Fall River",
+    "counties": ["Bristol"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "fall-river",
     "items": [
       {
-        "id": "fall-river.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Fall River",
         "category": "license",
         "authority": "Fall River local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Bristol"]
+    ]
   },
   {
-    "city": "Newton",
+    "name": "Newton",
+    "counties": ["Middlesex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "newton",
     "items": [
       {
-        "id": "newton.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Newton",
         "category": "license",
         "authority": "Newton local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Middlesex"]
+    ]
   },
   {
-    "city": "Lawrence",
+    "name": "Lawrence",
+    "counties": ["Essex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lawrence-ma",
     "items": [
       {
-        "id": "lawrence-ma.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lawrence",
         "category": "license",
         "authority": "Lawrence local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Essex"]
+    ]
   },
   {
-    "city": "Somerville",
+    "name": "Somerville",
+    "counties": ["Middlesex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "somerville",
     "items": [
       {
-        "id": "somerville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Somerville",
         "category": "license",
         "authority": "Somerville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Middlesex"]
+    ]
   },
   {
-    "city": "Framingham",
+    "name": "Framingham",
+    "counties": ["Middlesex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "framingham",
     "items": [
       {
-        "id": "framingham.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Framingham",
         "category": "license",
         "authority": "Framingham local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Middlesex"]
+    ]
   },
   {
-    "city": "Haverhill",
+    "name": "Haverhill",
+    "counties": ["Essex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "haverhill",
     "items": [
       {
-        "id": "haverhill.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Haverhill",
         "category": "license",
         "authority": "Haverhill local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Essex"]
+    ]
   },
   {
-    "city": "Malden",
+    "name": "Malden",
+    "counties": ["Middlesex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "malden",
     "items": [
       {
-        "id": "malden.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Malden",
         "category": "license",
         "authority": "Malden local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Middlesex"]
+    ]
   },
   {
-    "city": "Waltham",
+    "name": "Waltham",
+    "counties": ["Middlesex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "waltham",
     "items": [
       {
-        "id": "waltham.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Waltham",
         "category": "license",
         "authority": "Waltham local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Middlesex"]
+    ]
   },
   {
-    "city": "Taunton",
+    "name": "Taunton",
+    "counties": ["Bristol"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "taunton",
     "items": [
       {
-        "id": "taunton.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Taunton",
         "category": "license",
         "authority": "Taunton local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Bristol"]
+    ]
   },
   {
-    "city": "Revere",
+    "name": "Revere",
+    "counties": ["Suffolk"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "revere",
     "items": [
       {
-        "id": "revere.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Revere",
         "category": "license",
         "authority": "Revere local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Suffolk"]
+    ]
   },
   {
-    "city": "Medford",
+    "name": "Medford",
+    "counties": ["Middlesex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "medford-ma",
     "items": [
       {
-        "id": "medford-ma.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Medford",
         "category": "license",
         "authority": "Medford local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Middlesex"]
+    ]
   },
   {
-    "city": "Weymouth Town",
+    "name": "Weymouth Town",
+    "counties": ["Norfolk"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "weymouth-town",
     "items": [
       {
-        "id": "weymouth-town.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Weymouth Town",
         "category": "license",
         "authority": "Weymouth Town local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Norfolk"]
+    ]
   },
   {
-    "city": "Peabody",
+    "name": "Peabody",
+    "counties": ["Essex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "peabody",
     "items": [
       {
-        "id": "peabody.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Peabody",
         "category": "license",
         "authority": "Peabody local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Essex"]
+    ]
   },
   {
-    "city": "Chicopee",
+    "name": "Chicopee",
+    "counties": ["Hampden"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "chicopee",
     "items": [
       {
-        "id": "chicopee.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Chicopee",
         "category": "license",
         "authority": "Chicopee local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Hampden"]
+    ]
   },
   {
-    "city": "Methuen",
+    "name": "Methuen",
+    "counties": ["Essex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "methuen",
     "items": [
       {
-        "id": "methuen.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Methuen",
         "category": "license",
         "authority": "Methuen local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Essex"]
+    ]
   },
   {
-    "city": "Everett",
+    "name": "Everett",
+    "counties": ["Middlesex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "everett",
     "items": [
       {
-        "id": "everett.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Everett",
         "category": "license",
         "authority": "Everett local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Middlesex"]
+    ]
   },
   {
-    "city": "Barnstable Town",
+    "name": "Barnstable Town",
+    "counties": ["Barnstable"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "barnstable-town",
     "items": [
       {
-        "id": "barnstable-town.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Barnstable Town",
         "category": "license",
         "authority": "Barnstable Town local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Barnstable"]
+    ]
   },
   {
-    "city": "Attleboro",
+    "name": "Attleboro",
+    "counties": ["Bristol"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "attleboro",
     "items": [
       {
-        "id": "attleboro.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Attleboro",
         "category": "license",
         "authority": "Attleboro local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Bristol"]
+    ]
   },
   {
-    "city": "Salem",
+    "name": "Salem",
+    "counties": ["Essex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "salem",
     "items": [
       {
-        "id": "salem.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Salem",
         "category": "license",
         "authority": "Salem local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Essex"]
+    ]
   },
   {
-    "city": "Leominster",
+    "name": "Leominster",
+    "counties": ["Worcester"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "leominster",
     "items": [
       {
-        "id": "leominster.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Leominster",
         "category": "license",
         "authority": "Leominster local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Worcester"]
+    ]
   },
   {
-    "city": "Woburn",
+    "name": "Woburn",
+    "counties": ["Middlesex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "woburn",
     "items": [
       {
-        "id": "woburn.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Woburn",
         "category": "license",
         "authority": "Woburn local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Middlesex"]
+    ]
   },
   {
-    "city": "Beverly",
+    "name": "Beverly",
+    "counties": ["Essex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "beverly",
     "items": [
       {
-        "id": "beverly.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Beverly",
         "category": "license",
         "authority": "Beverly local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Essex"]
+    ]
   },
   {
-    "city": "Pittsfield",
+    "name": "Pittsfield",
+    "counties": ["Berkshire"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "pittsfield",
     "items": [
       {
-        "id": "pittsfield.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Pittsfield",
         "category": "license",
         "authority": "Pittsfield local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Berkshire"]
+    ]
   },
   {
-    "city": "Marlborough",
+    "name": "Marlborough",
+    "counties": ["Middlesex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "marlborough",
     "items": [
       {
-        "id": "marlborough.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Marlborough",
         "category": "license",
         "authority": "Marlborough local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Middlesex"]
+    ]
   },
   {
-    "city": "Fitchburg",
+    "name": "Fitchburg",
+    "counties": ["Worcester"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mass-481dc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "fitchburg",
     "items": [
       {
-        "id": "fitchburg.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Fitchburg",
         "category": "license",
         "authority": "Fitchburg local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["mass-481dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"],
-    "counties": ["Worcester"]
+    ]
   }
 ]

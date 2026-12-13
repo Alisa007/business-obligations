@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { describeFee, describePenalty, type ComplianceItem } from "business-obligations";
+import { describeFee, describePenalty, type ComplianceItem, type Condition } from "business-obligations";
 import { Paragraph, Text, XStack, YStack } from "tamagui";
 import { useI18n } from "../i18n/context";
 import type { Messages } from "../i18n/messages";
@@ -29,17 +29,8 @@ function ObligationDetails({
   if (item.preemptedBy) {
     rows.push([m.replacedBy, titleOf(item.preemptedBy) ?? item.preemptedBy]);
   }
-  if (item.appliesWhen?.length) {
-    rows.push([
-      m.appliesWhen,
-      item.appliesWhen
-        .map(
-          (when) =>
-            when.description ??
-            `${m.fields[when.field] ?? when.field} ${m.operators[when.op] ?? when.op} ${Array.isArray(when.value) ? when.value.join(", ") : String(when.value)}`,
-        )
-        .join("; "),
-    ]);
+  if (item.appliesWhen) {
+    rows.push([m.appliesWhen, describeCondition(m, item.appliesWhen)]);
   }
   if (item.exemptions?.length) {
     rows.push([m.exceptions, item.exemptions.join("; ")]);
@@ -217,4 +208,23 @@ export function describeWhen(m: Messages, { field, values }: { field: string; va
     .slice(0, 3)
     .map((value) => (typeof value === "boolean" ? (value ? m.yes : m.no) : String(value)));
   return `${m.fields[field] ?? field}: ${shown.join(", ")}${values.length > 3 ? " …" : ""}`;
+}
+
+/** Describes a whole condition tree in words: comparisons as "field is value", groups by name, "or" and "not" spelled out. */
+export function describeCondition(m: Messages, c: Condition, nested = false): string {
+  if ("group" in c) {
+    return m.groups[c.group] ?? c.group;
+  }
+  if ("all" in c) {
+    return c.all.map((part) => describeCondition(m, part, true)).join("; ");
+  }
+  if ("any" in c) {
+    const text = c.any.map((part) => describeCondition(m, part, true)).join(` ${m.conditionWords.or} `);
+    return nested ? `(${text})` : text;
+  }
+  if ("not" in c) {
+    return `${m.conditionWords.not} ${describeCondition(m, c.not, true)}`;
+  }
+  const value = Array.isArray(c.value) ? c.value.join(", ") : String(c.value);
+  return `${m.fields[c.field] ?? c.field} ${m.operators[c.op]} ${value}`;
 }

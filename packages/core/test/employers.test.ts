@@ -4,6 +4,7 @@ import Ajv2020 from "ajv/dist/2020";
 import addFormats from "ajv-formats";
 import { describe, expect, it } from "vitest";
 import { evaluate, type BusinessProfile } from "../src";
+import { usesGroup } from "../src/applicability";
 import { EMPLOYER_ITEMS } from "../src/data/employers";
 
 const root = path.resolve(__dirname, "..");
@@ -12,8 +13,9 @@ const read = (p: string) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8
 describe("employer mandates by state", () => {
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   addFormats(ajv);
-  ajv.addSchema(read("schema/common.schema.json"));
-  ajv.addSchema(read("schema/local-item.schema.json"));
+  ajv.addSchema(read("schema/common.schema.json") as object);
+  ajv.addSchema(read("schema/condition.schema.json") as object);
+  ajv.addSchema(read("schema/local-item.schema.json") as object);
   const validate = ajv.compile(read("schema/employer-items.schema.json"));
 
   it("lists every file in data/employers", () => {
@@ -24,7 +26,7 @@ describe("employer mandates by state", () => {
   for (const [state, items] of Object.entries(EMPLOYER_ITEMS)) {
     describe(state, () => {
       it("matches the schema", () => {
-        expect(validate(items)).toBe(true);
+        expect(validate(read(`data/employers/${state}.json`))).toBe(true);
         expect(validate.errors ?? []).toEqual([]);
       });
 
@@ -33,7 +35,7 @@ describe("employer mandates by state", () => {
         expect(new Set(ids).size).toBe(ids.length);
         for (const it of items) {
           expect(it.id).toMatch(new RegExp(`^${state.toLowerCase()}\\.`));
-          expect(it.appliesTo).toEqual(["employees"]);
+          expect(usesGroup(it.appliesWhen, "employees"), it.id).toBe(true);
         }
       });
     });

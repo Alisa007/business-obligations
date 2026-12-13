@@ -1,22 +1,29 @@
 [
   {
-    "city": "Bellevue",
+    "name": "Bellevue",
     "counties": ["King"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["bellevuewa-c2c92"],
+    "idPrefix": "bellevue-wa",
     "items": [
       {
-        "id": "bellevue-wa.bo-tax-return",
+        "id": "bo-tax-return",
         "title": "File Bellevue business and occupation tax returns",
         "category": "filing",
         "authority": "City of Bellevue Tax Division",
         "description": "The city business license does not expire, but active licenses file B&O returns on the frequency in the welcome letter: quarterly (due April 30, July 31, October 31 and January 31) or annually (April 30).",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-        "url": ["https://bellevuewa.gov/city-government/departments/finance/business-taxes"],
-        "appliesTo": ["all"],
-        "deadlineNote": "annual filers file once a year, in April",
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the tax is the amount it reports."
+        "sources": ["bellevuewa-c2c92"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+          "note": "annual filers file once a year, in April"
+        },
+        "fee": {
+          "basis": "free",
+          "note": "There is no fee to file the return; the tax is the amount it reports.",
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -27,57 +34,67 @@
           "note": "The city code applies the state schedule (the RCW chapter on tax administration): 9% of the tax owed in the first month late, 19% in the second and 29% after that, with a $5 minimum, plus interest."
         }
       }
-    ],
-    "sourceUrl": ["https://bellevuewa.gov/city-government/departments/finance/business-taxes"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Bellingham",
+    "name": "Bellingham",
     "counties": ["Whatcom"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cob-a0d97"],
+    "idPrefix": "bellingham",
     "items": [
       {
-        "id": "bellingham.business-registration",
+        "id": "business-registration",
         "title": "Register your business with the City of Bellingham",
         "category": "registration",
         "authority": "City of Bellingham Finance Department",
         "description": "Businesses located or working in Bellingham register through the state's Business Licensing Service with a city fee; the registration happens once and is valid for the life of the business, with a threshold exemption for small outside businesses.",
-        "frequency": "once",
-        "url": ["https://cob.org/services/business/business-registration"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cob-a0d97"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 40,
-          "note": "The city charges a one-time $40 registration fee plus a variable state handling fee."
+          "note": "The city charges a one-time $40 registration fee plus a variable state handling fee.",
+          "amount": 40
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://cob.org/services/business/business-registration"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Everett",
+    "name": "Everett",
     "counties": ["Snohomish"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["everettwa-gov-166"],
+    "idPrefix": "everett",
     "items": [
       {
-        "id": "everett.bo-tax-return",
+        "id": "bo-tax-return",
         "title": "File Everett business and occupation tax returns",
         "category": "filing",
         "authority": "City of Everett Business Tax Division",
         "description": "The city business license assigns a B&O tax number; annual filers are due April 30 and quarterly filers the last day of the month after each quarter.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-        "deadline": "April 30 for annual filers; quarterly after each quarter",
-        "url": ["https://www.everettwa.gov/166"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the tax is the amount it reports."
+        "sources": ["everettwa-gov-166"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+          "text": "April 30 for annual filers; quarterly after each quarter"
+        },
+        "fee": {
+          "basis": "free",
+          "note": "There is no fee to file the return; the tax is the amount it reports.",
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -88,25 +105,29 @@
           "note": "The city's tax page: 9% of the tax owed in the first month late, 19% in the second and 29% after that, with a $5 minimum, plus interest."
         }
       }
-    ],
-    "sourceUrl": ["https://www.everettwa.gov/166"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Pasco",
+    "name": "Pasco",
     "counties": ["Franklin"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["pascowa-02eac"],
+    "idPrefix": "pasco",
     "items": [
       {
-        "id": "pasco.business-license",
+        "id": "business-license",
         "title": "Hold a Pasco business license",
         "category": "license",
         "authority": "City of Pasco Business Licensing",
         "description": "Businesses in Pasco, or doing business there, need a city business license endorsement obtained through the state's Business Licensing Service; some businesses may be exempt.",
-        "frequency": "ongoing",
-        "url": ["https://www.pasco-wa.gov/97/Business-Licenses"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["pascowa-02eac"],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The state Business Licensing Service lists $80 plus $20 per full-time equivalent employee; versions of the page differ, so confirm with the city."
         },
@@ -117,28 +138,28 @@
           "note": "The city code adds a delinquency fee of 50% of the renewal base, up to $150, to a license not renewed by its expiration date."
         }
       }
-    ],
-    "sourceUrl": ["https://www.pasco-wa.gov/97/Business-Licenses"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Renton",
+    "name": "Renton",
     "counties": ["King"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "sources": ["rentonwa-45b53"],
+    "idPrefix": "renton",
     "items": [
       {
-        "id": "renton.business-license-bo-tax",
+        "id": "business-license-bo-tax",
         "title": "Renew Renton business license and file B&O tax",
         "category": "license",
         "authority": "City of Renton Tax and License Division",
         "description": "Businesses in Renton hold a city license and file a B&O tax return through FileLocal; annual filers' due date aligns with the license expiration date.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
-        "url": ["https://www.rentonwa.gov/City-Services/Business-Resources/Business-and-Occupation-Tax"],
-        "appliesTo": ["all"],
-        "deadlineNote": "annual filers",
-        "checkedOn": "2026-10-19",
-        "feeDetail": {
-          "basis": "unknown"
+        "sources": ["rentonwa-46a49"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+          "note": "annual filers"
         },
         "penalty": {
           "basis": "percent",
@@ -147,33 +168,39 @@
           "min": 5,
           "max": 29,
           "note": "The city's flyer applies the state schedule: 9% of the tax owed in the first month late, 19% in the second and 29% after that, with a $5 minimum, plus interest."
+        },
+        "verified": {
+          "on": "2026-10-19"
         }
       }
-    ],
-    "sourceUrl": ["https://www.rentonwa.gov/City-Services/Tax-and-Licensing"],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Seattle",
+    "name": "Seattle",
     "counties": ["King"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "sources": ["seattle-de574"],
+    "idPrefix": "seattle",
     "items": [
       {
-        "id": "seattle.business-license-tax",
+        "id": "business-license-tax",
         "title": "Obtain Seattle business license tax certificate and file B&O tax",
         "category": "license",
         "authority": "Seattle Department of Finance and Administrative Services",
         "description": "Seattle requires a business license tax certificate (via the state Business Licensing Service) and a Seattle B&O tax return when taxable revenue exceeds the threshold.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.seattle.gov/city-finance/business-taxes-and-licenses/business-licenses"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "varies",
-          "min": 73,
-          "max": 3210,
-          "note": "2026 annual license fee by prior-year taxable revenue; $10 per additional branch"
+        "sources": ["seattle-0df7a"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
         },
-        "checkedOn": "2026-10-19",
+        "fee": {
+          "basis": "varies",
+          "note": "2026 annual license fee by prior-year taxable revenue; $10 per additional branch",
+          "min": 73,
+          "max": 3210
+        },
         "penalty": {
           "basis": "percent",
           "rate": 9,
@@ -181,57 +208,70 @@
           "min": 5,
           "max": 29,
           "note": "The city's annual tax form: 9% of the tax owed in the first month late, 19% in the second and 29% from the third month, with a $5 minimum, plus interest."
+        },
+        "verified": {
+          "on": "2026-10-19"
         }
       }
-    ],
-    "sourceUrl": ["https://www.seattle.gov/business-regulations"],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Spokane",
+    "name": "Spokane",
     "counties": ["Spokane"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-a4a1f"],
+    "idPrefix": "spokane",
     "items": [
       {
-        "id": "spokane.city-endorsement",
+        "id": "city-endorsement",
         "title": "Hold a Spokane city endorsement on your state business license",
         "category": "license",
         "authority": "Washington Department of Revenue, Business Licensing Service",
         "description": "Doing business in Spokane requires a Washington business license with a Spokane endorsement (under the city code); certain limited activities can request an exemption.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://dor.wa.gov/manage-business/city-endorsements/spokane"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["dor-a4a1f"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The state page this entry cites does not publish a fee for this local requirement; the local government sets it."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-does"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://dor.wa.gov/manage-business/city-endorsements/spokane"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Tacoma",
+    "name": "Tacoma",
     "counties": ["Pierce"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityoftacoma-04a91"],
+    "idPrefix": "tacoma",
     "items": [
       {
-        "id": "tacoma.business-license",
+        "id": "business-license",
         "title": "Renew Tacoma general business license",
         "category": "license",
         "authority": "City of Tacoma Tax and License Division",
         "description": "Renewal notices are mailed in December; payment must be paid or postmarked by January 31 to avoid a late penalty. A state business license does not replace the city license.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31",
-        "url": [
-          "https://cityoftacoma.org/government/city_departments/finance/tax_and_license/business_license/existing_businesses"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityoftacoma-04a91"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The annual fee is tiered by gross receipts, from $37 under $12,000 up to $2,000 over $5,000,000."
         },
@@ -242,31 +282,31 @@
           "note": "The city's site: a 20% penalty on the license fee from the day after the due date, with a $25 minimum; licenses with only an administrative fee are exempt."
         }
       }
-    ],
-    "sourceUrl": [
-      "https://cityoftacoma.org/government/city_departments/finance/tax_and_license/business_license/existing_businesses"
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Vancouver",
+    "name": "Vancouver",
     "counties": ["Clark"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityofvancouve-110c7"],
+    "idPrefix": "vancouver-wa",
     "items": [
       {
-        "id": "vancouver-wa.business-endorsement",
+        "id": "business-endorsement",
         "title": "Hold a Vancouver city business license endorsement",
         "category": "license",
         "authority": "City of Vancouver Business Licensing",
         "description": "A city endorsement is required for businesses physically in Vancouver or working there, one per location. Renewals go through the state's Business Licensing Service and a My DOR account.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "deadline": "Month before the license expires",
-        "url": [
-          "https://www.cityofvancouver.us/wp-content/uploads/2024/04/Overview-Quick-Guide-City-Business-License-Info.pdf"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityofvancouve-110c7"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued",
+          "text": "Month before the license expires"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The city fee is based on income and the number of employees; sources give different amounts."
         },
@@ -277,627 +317,886 @@
           "note": "The state Business Licensing Service charges half the endorsement fee, up to $150, on renewals received after the expiration date."
         }
       }
-    ],
-    "sourceUrl": [
-      "https://www.cityofvancouver.us/wp-content/uploads/2024/04/Overview-Quick-Guide-City-Business-License-Info.pdf"
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Kent",
+    "name": "Kent",
+    "counties": ["King"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "kent",
     "items": [
       {
-        "id": "kent.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Kent",
         "category": "license",
         "authority": "Kent local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["King"]
+    ]
   },
   {
-    "city": "Spokane Valley",
+    "name": "Spokane Valley",
+    "counties": ["Spokane"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "spokane-valley",
     "items": [
       {
-        "id": "spokane-valley.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Spokane Valley",
         "category": "license",
         "authority": "Spokane Valley local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["Spokane"]
+    ]
   },
   {
-    "city": "Federal Way",
+    "name": "Federal Way",
+    "counties": ["King"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "federal-way",
     "items": [
       {
-        "id": "federal-way.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Federal Way",
         "category": "license",
         "authority": "Federal Way local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["King"]
+    ]
   },
   {
-    "city": "Yakima",
+    "name": "Yakima",
+    "counties": ["Yakima"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "yakima",
     "items": [
       {
-        "id": "yakima.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Yakima",
         "category": "license",
         "authority": "Yakima local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["Yakima"]
+    ]
   },
   {
-    "city": "Kirkland",
+    "name": "Kirkland",
+    "counties": ["King"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "kirkland",
     "items": [
       {
-        "id": "kirkland.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Kirkland",
         "category": "license",
         "authority": "Kirkland local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["King"]
+    ]
   },
   {
-    "city": "Kennewick",
+    "name": "Kennewick",
+    "counties": ["Benton"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "kennewick",
     "items": [
       {
-        "id": "kennewick.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Kennewick",
         "category": "license",
         "authority": "Kennewick local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["Benton"]
+    ]
   },
   {
-    "city": "Auburn",
+    "name": "Auburn",
+    "counties": ["King"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "auburn-wa",
     "items": [
       {
-        "id": "auburn-wa.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Auburn",
         "category": "license",
         "authority": "Auburn local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["King"]
+    ]
   },
   {
-    "city": "Redmond",
+    "name": "Redmond",
+    "counties": ["King"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "redmond",
     "items": [
       {
-        "id": "redmond.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Redmond",
         "category": "license",
         "authority": "Redmond local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["King"]
+    ]
   },
   {
-    "city": "Marysville",
+    "name": "Marysville",
+    "counties": ["Snohomish"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "marysville",
     "items": [
       {
-        "id": "marysville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Marysville",
         "category": "license",
         "authority": "Marysville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["Snohomish"]
+    ]
   },
   {
-    "city": "Shoreline",
+    "name": "Shoreline",
+    "counties": ["King"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "shoreline",
     "items": [
       {
-        "id": "shoreline.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Shoreline",
         "category": "license",
         "authority": "Shoreline local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["King"]
+    ]
   },
   {
-    "city": "Sammamish",
+    "name": "Sammamish",
+    "counties": ["King"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "sammamish",
     "items": [
       {
-        "id": "sammamish.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Sammamish",
         "category": "license",
         "authority": "Sammamish local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["King"]
+    ]
   },
   {
-    "city": "Richland",
+    "name": "Richland",
+    "counties": ["Benton"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "richland",
     "items": [
       {
-        "id": "richland.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Richland",
         "category": "license",
         "authority": "Richland local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["Benton"]
+    ]
   },
   {
-    "city": "Lakewood",
+    "name": "Lakewood",
+    "counties": ["Pierce"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lakewood-wa",
     "items": [
       {
-        "id": "lakewood-wa.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lakewood",
         "category": "license",
         "authority": "Lakewood local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["Pierce"]
+    ]
   },
   {
-    "city": "Lacey",
+    "name": "Lacey",
+    "counties": ["Thurston"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lacey",
     "items": [
       {
-        "id": "lacey.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lacey",
         "category": "license",
         "authority": "Lacey local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["Thurston"]
+    ]
   },
   {
-    "city": "Olympia",
+    "name": "Olympia",
+    "counties": ["Thurston"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "olympia",
     "items": [
       {
-        "id": "olympia.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Olympia",
         "category": "license",
         "authority": "Olympia local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["Thurston"]
+    ]
   },
   {
-    "city": "Bothell",
+    "name": "Bothell",
+    "counties": ["King", "Snohomish"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "bothell",
     "items": [
       {
-        "id": "bothell.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Bothell",
         "category": "license",
         "authority": "Bothell local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["King", "Snohomish"]
+    ]
   },
   {
-    "city": "Burien",
+    "name": "Burien",
+    "counties": ["King"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "burien",
     "items": [
       {
-        "id": "burien.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Burien",
         "category": "license",
         "authority": "Burien local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["King"]
+    ]
   },
   {
-    "city": "Bremerton",
+    "name": "Bremerton",
+    "counties": ["Kitsap"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "bremerton",
     "items": [
       {
-        "id": "bremerton.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Bremerton",
         "category": "license",
         "authority": "Bremerton local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["Kitsap"]
+    ]
   },
   {
-    "city": "Edmonds",
+    "name": "Edmonds",
+    "counties": ["Snohomish"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "edmonds",
     "items": [
       {
-        "id": "edmonds.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Edmonds",
         "category": "license",
         "authority": "Edmonds local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["Snohomish"]
+    ]
   },
   {
-    "city": "Puyallup",
+    "name": "Puyallup",
+    "counties": ["Pierce"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "puyallup",
     "items": [
       {
-        "id": "puyallup.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Puyallup",
         "category": "license",
         "authority": "Puyallup local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["Pierce"]
+    ]
   },
   {
-    "city": "Lynnwood",
+    "name": "Lynnwood",
+    "counties": ["Snohomish"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lynnwood",
     "items": [
       {
-        "id": "lynnwood.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lynnwood",
         "category": "license",
         "authority": "Lynnwood local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["Snohomish"]
+    ]
   },
   {
-    "city": "Lake Stevens",
+    "name": "Lake Stevens",
+    "counties": ["Snohomish"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dor-d0ec9"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lake-stevens",
     "items": [
       {
-        "id": "lake-stevens.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lake Stevens",
         "category": "license",
         "authority": "Lake Stevens local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dor-d0ec9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dor.wa.gov/manage-business/grow-business/register-trade-names"],
-    "counties": ["Snohomish"]
+    ]
   }
 ]

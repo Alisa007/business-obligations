@@ -7,7 +7,7 @@ export type Locale = "en" | "es";
 type Frequency = ComplianceItem["frequency"];
 type Jurisdiction = ComplianceItem["jurisdiction"];
 type FilingMethod = NonNullable<ComplianceItem["filingMethod"]>[number];
-type Operator = ">=" | ">" | "<=" | "<" | "==" | "!=" | "in";
+type Operator = ">=" | ">" | "<=" | "<" | "==" | "!=" | "in" | "startsWith";
 
 /**
  * Every piece of interface text the components show. Text that comes from the data (titles, descriptions, reasons,
@@ -105,6 +105,10 @@ export interface Messages {
   operators: Record<Operator, string>;
   /** Names of the profile fields that an "applies when" condition can read; unknown fields are shown as they are. */
   fields: Record<string, string>;
+  /** What each named group of businesses in an "applies when" condition says, by group name. */
+  groups: Record<string, string>;
+  /** The words that join the parts of a condition: "or" between alternatives, "not" in front of an exclusion. */
+  conditionWords: { or: string; not: string };
   /** What a condition that is only "more than 0" says instead of the number, for fields where that is a plain fact. */
   hasAny: Record<string, string>;
   /** What a yes/no condition says as a plain statement, by field, instead of "field: yes"; other fields keep "field: yes". */

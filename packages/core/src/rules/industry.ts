@@ -5,6 +5,7 @@ import { stateName } from "../states";
 import { industryAuthorities, stateInfo } from "../data";
 import { INDUSTRY_ITEMS } from "../data/industries";
 import { draftSchedule } from "../rrule";
+import { matchedNaicsPrefix } from "../applicability";
 import { applicable, extras } from "./local";
 import {
   californiaFoodInputs,
@@ -47,7 +48,7 @@ const naicsLicences: Rule = {
       ...draftSchedule(it),
       url: it.url ? [...it.url] : undefined,
       ...extras(it, undefined),
-      reason: `The business's NAICS code ${p.naics} falls under ${it.naics!.find((x) => p.naics!.startsWith(x))}`,
+      reason: `The business's NAICS code ${p.naics} falls under ${matchedNaicsPrefix(it.appliesWhen, p.naics!) ?? p.naics!}`,
     })),
 };
 
@@ -229,14 +230,7 @@ export const industryRules: Rule[] = [
       description:
         "Construction that disturbs one acre or more, or is part of a larger common plan of development, needs coverage under the Construction General Permit (file a Notice of Intent) and a stormwater pollution prevention plan. Cities and counties may add their own grading or erosion-control permits.",
       frequency: "per_event",
-      appliesWhen: [
-        {
-          field: "disturbedAcres",
-          op: ">=",
-          value: 1,
-          description: "One or more acres of land disturbed",
-        },
-      ],
+      appliesWhen: { field: "disturbedAcres", op: ">=", value: 1 },
       exemptions: [
         "Sites that disturb under one acre and are not part of a larger common plan of development",
       ],
@@ -261,14 +255,7 @@ export const industryRules: Rule[] = [
         "Most jurisdictions require a building permit, plan review and inspections before work starts; fees are usually based on project valuation, and separate trade permits (electrical, plumbing, mechanical) are common.",
       frequency: "per_event",
       url: statePermitLinks(p.state),
-      appliesWhen: [
-        {
-          field: "projectValueUsd",
-          op: ">",
-          value: 0,
-          description: "A construction project with a stated value",
-        },
-      ],
+      appliesWhen: { field: "projectValueUsd", op: ">", value: 0 },
       reason: `Construction project valued at ${p.projectValueUsd} USD`,
     }),
   },
@@ -292,7 +279,7 @@ export const industryRules: Rule[] = [
       rrule: "FREQ=YEARLY",
       anchor: "license_issued",
       url: statePermitLinks(p.state),
-      appliesWhen: [{ field: "foodService", op: "==", value: true, description: "Prepares or serves food" }],
+      appliesWhen: { field: "foodService", op: "==", value: true },
       reason: "Business prepares or serves food",
     }),
   },

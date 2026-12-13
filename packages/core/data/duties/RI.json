@@ -1,43 +1,48 @@
 [
   {
-    "id": "ri.unclaimed-property-report",
+    "id": "unclaimed-property-report",
     "title": "File the annual unclaimed property holder report (Rhode Island)",
     "category": "filing",
     "authority": "Rhode Island unclaimed property program",
-    "description": "Businesses holding property that has gone unclaimed — uncashed payroll or vendor checks, customer credits and refunds, unused gift cards, deposits — must report and turn it over to the state each year, after sending the owner a due diligence notice before the deadline. The annual report and payment are due November 1 for general property. A negative report is required even when the business holds nothing. Which state's law applies depends on the owner's last known address, or the business's state of incorporation when there is none, so a business can owe reports to several states.",
-    "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=1",
-    "url": ["https://www.findrimoney.gov/app/submit-a-report"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "description": {
+      "ref": "businesses-holding-property-that-has-gone-unclai-2"
     },
-    "penalty": {
-      "basis": "unknown"
+    "sources": ["findrimoney-dc794"],
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=1"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   },
   {
-    "id": "ri.data-breach-notification",
+    "id": "data-breach-notification",
     "title": "Notify residents and regulators of a data breach within 45 days (Rhode Island)",
     "category": "filing",
     "authority": "Rhode Island Attorney General",
     "description": "If personal information of residents of the state is acquired without authorization, notify affected residents within 45 days of discovering the breach and the Attorney General if 500 or more residents are affected (R.I. Gen. Laws 11-49.3). This is an event-driven duty, so it has no calendar date. Sources in the PR describe the state's rule in different words; check the statute for the exact trigger and content of the notice.",
-    "frequency": "per_event",
-    "url": ["https://webserver.rilegislature.gov/Statutes/TITLE11/11-49.3/INDEX.HTM"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["webserver-b69df"],
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "per_item",
       "note": "A civil violation with a penalty of up to $100 per occurrence, capped at $25,000 against a defendant (R.I. Gen. Laws 11-49.2-6).",
       "perUnit": 100,
       "max": 25000
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   }
 ]

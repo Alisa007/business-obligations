@@ -1,24 +1,30 @@
 [
   {
-    "id": "sc.e-verify",
+    "id": "e-verify",
     "title": "Enroll in E-Verify and verify new hires (South Carolina)",
     "category": "registration",
     "authority": "South Carolina employment eligibility law / U.S. Citizenship and Immigration Services",
     "description": "South Carolina requires all private employers to use E-Verify for new hires.",
-    "frequency": "ongoing",
-    "url": ["https://www.e-verify.gov/about-e-verify/e-verify-mandates"],
-    "appliesTo": ["employees"],
-    "checkedOn": "2026-10-16",
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["everify-7e548"],
+    "appliesWhen": {
+      "group": "employees"
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "range",
       "note": "Older sources list a civil penalty of $100 to $1,000 per employee not verified, plus license suspension for knowing violations.",
       "min": 100,
       "max": 1000
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   }
 ]

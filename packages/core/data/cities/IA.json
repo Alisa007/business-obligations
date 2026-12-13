@@ -1,33 +1,37 @@
 [
   {
-    "city": "Cedar Rapids",
-    "status": "none",
-    "sourceUrl": [
-      "https://cedar-rapids.org/business/licenses_permits_and_taxes/business_licenses_and_permits/"
-    ],
-    "note": "The City Clerk states the city does not issue general business licenses; specific activities (alcohol, tobacco, vendors, taxis, pawnbrokers and others) are licensed.",
+    "name": "Cedar Rapids",
     "counties": ["Linn"],
-    "items": [],
-    "checkedOn": "2026-10-13"
+    "status": "none",
+    "verified": {
+      "on": "2026-10-13"
+    },
+    "sources": ["cedarrapids-21987"],
+    "note": "The City Clerk states the city does not issue general business licenses; specific activities (alcohol, tobacco, vendors, taxis, pawnbrokers and others) are licensed."
   },
   {
-    "city": "Davenport",
-    "status": "rules",
-    "note": "The city's licenses cover specific activities (alcohol, tobacco, vehicles, signs, vendors); a general license was not confirmed.",
+    "name": "Davenport",
     "counties": ["Scott"],
-    "sourceUrl": ["https://davenportiowa.com/services/licenses/business_licenses"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-13"
+    },
+    "sources": ["davenportiowa-167c2"],
+    "note": "The city's licenses cover specific activities (alcohol, tobacco, vehicles, signs, vendors); a general license was not confirmed.",
+    "idPrefix": "davenport",
     "items": [
       {
-        "id": "davenport.business-rental-license",
+        "id": "business-rental-license",
         "title": "Obtain a Davenport business or rental license when applicable",
         "category": "license",
         "authority": "City of Davenport License Division",
         "description": "Davenport provides city business and rental license applications for regulated activities and rental properties; the applicable license depends on the business or property type in Scott County.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.davenportiowa.com/services/licenses/business_licenses/license_generation"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["davenportiowa-1c2ee"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The city's rental license page lists an annual fee of $30 to $60 depending on the property's inspection cycle."
         },
@@ -38,352 +42,485 @@
         }
       },
       {
-        "id": "davenport.building-permit",
+        "id": "building-permit",
         "title": "Obtain a Davenport building permit when required",
         "category": "permit",
         "authority": "City of Davenport Building Division",
         "description": "Davenport requires permits for covered building improvements, mechanical, plumbing, electrical, exterior and right-of-way work, including construction, remodeling, roofing, signs and utilities.",
-        "frequency": "once",
-        "url": ["https://www.cityofdavenportiowa.com/cms/One.aspx?pageId=8772379&portalId=6481456"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityofdavenpor-adc69"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-13"
+    ]
   },
   {
-    "city": "Des Moines",
-    "status": "rules",
-    "note": "The City Clerk's business licence page lists only activity-specific licences and permits (alcohol, transient merchant, mobile food vendor, peddler and others); it does not say whether a general business licence or tax applies.",
+    "name": "Des Moines",
     "counties": ["Polk", "Warren"],
-    "sourceUrl": ["https://www.dsm.city/departments/city_clerk/business_licenses_permits.php"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-15"
+    },
+    "sources": ["dsm-0db42"],
+    "note": "The City Clerk's business licence page lists only activity-specific licences and permits (alcohol, transient merchant, mobile food vendor, peddler and others); it does not say whether a general business licence or tax applies.",
+    "idPrefix": "des-moines",
     "items": [
       {
-        "id": "des-moines.business-license-permit",
+        "id": "business-license-permit",
         "title": "Obtain the applicable Des Moines business license or permit",
         "category": "license",
         "authority": "City of Des Moines City Clerk",
         "description": "Des Moines lists activity-specific business licenses and permits, including alcohol, transient merchant, mobile food vendor and peddler permits; the applicable requirement depends on the business activity in Polk or Warren County.",
-        "frequency": "once",
-        "url": ["https://www.dsm.city/departments/city_clerk/business_licenses_permits.php"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["dsm-0db42"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The city's published pages do not give the fee amount; it is set in the city's Schedule of Fees."
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       },
       {
-        "id": "des-moines.building-permit",
+        "id": "building-permit",
         "title": "Obtain a Des Moines building permit when required",
         "category": "permit",
         "authority": "City of Des Moines Permit and Development Center",
         "description": "Des Moines requires the applicable building-plan submittal and permit review for covered commercial, industrial, institutional, multifamily and other construction work in the city.",
-        "frequency": "once",
-        "url": [
-          "https://cms2.revize.com/revize/desmoines/document_center/Development%20Services/Permit%20Development%20Center/Building%20Plan%20Submittal%20Checklist.pdf"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cms2-bfa6f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-15"
+    ]
   },
   {
-    "city": "Sioux City",
+    "name": "Sioux City",
+    "counties": ["Woodbury"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["help-344c1"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "sioux-city",
     "items": [
       {
-        "id": "sioux-city.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Sioux City",
         "category": "license",
         "authority": "Sioux City local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["help-344c1"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-    "counties": ["Woodbury"]
+    ]
   },
   {
-    "city": "Ankeny",
+    "name": "Ankeny",
+    "counties": ["Polk"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["help-344c1"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "ankeny",
     "items": [
       {
-        "id": "ankeny.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Ankeny",
         "category": "license",
         "authority": "Ankeny local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["help-344c1"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-    "counties": ["Polk"]
+    ]
   },
   {
-    "city": "Iowa City",
+    "name": "Iowa City",
+    "counties": ["Johnson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["help-344c1"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "iowa-city",
     "items": [
       {
-        "id": "iowa-city.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Iowa City",
         "category": "license",
         "authority": "Iowa City local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["help-344c1"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-    "counties": ["Johnson"]
+    ]
   },
   {
-    "city": "West Des Moines",
+    "name": "West Des Moines",
+    "counties": ["Polk"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["help-344c1"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "west-des-moines",
     "items": [
       {
-        "id": "west-des-moines.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in West Des Moines",
         "category": "license",
         "authority": "West Des Moines local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["help-344c1"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-    "counties": ["Polk"]
+    ]
   },
   {
-    "city": "Ames",
+    "name": "Ames",
+    "counties": ["Story"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["help-344c1"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "ames",
     "items": [
       {
-        "id": "ames.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Ames",
         "category": "license",
         "authority": "Ames local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["help-344c1"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-    "counties": ["Story"]
+    ]
   },
   {
-    "city": "Waterloo",
+    "name": "Waterloo",
+    "counties": ["Black Hawk"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["help-344c1"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "waterloo",
     "items": [
       {
-        "id": "waterloo.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Waterloo",
         "category": "license",
         "authority": "Waterloo local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["help-344c1"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-    "counties": ["Black Hawk"]
+    ]
   },
   {
-    "city": "Council Bluffs",
+    "name": "Council Bluffs",
+    "counties": ["Pottawattamie"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["help-344c1"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "council-bluffs",
     "items": [
       {
-        "id": "council-bluffs.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Council Bluffs",
         "category": "license",
         "authority": "Council Bluffs local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["help-344c1"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-    "counties": ["Pottawattamie"]
+    ]
   },
   {
-    "city": "Dubuque",
+    "name": "Dubuque",
+    "counties": ["Dubuque"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["help-344c1"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "dubuque",
     "items": [
       {
-        "id": "dubuque.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Dubuque",
         "category": "license",
         "authority": "Dubuque local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["help-344c1"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-    "counties": ["Dubuque"]
+    ]
   },
   {
-    "city": "Urbandale",
+    "name": "Urbandale",
+    "counties": ["Polk"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["help-344c1"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "urbandale",
     "items": [
       {
-        "id": "urbandale.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Urbandale",
         "category": "license",
         "authority": "Urbandale local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["help-344c1"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-    "counties": ["Polk"]
+    ]
   },
   {
-    "city": "Marion",
+    "name": "Marion",
+    "counties": ["Linn"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["help-344c1"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "marion",
     "items": [
       {
-        "id": "marion.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Marion",
         "category": "license",
         "authority": "Marion local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["help-344c1"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"],
-    "counties": ["Linn"]
+    ]
   }
 ]

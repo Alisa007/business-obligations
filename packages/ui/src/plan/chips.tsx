@@ -54,7 +54,7 @@ export function Fee({ item, showMissing }: { item: ComplianceItem; showMissing?:
   }
   const { cost } = item;
   // Say what is known: nothing to pay, an amount, an amount that depends on something, or not researched yet.
-  if (cost.amount === 0 || cost.basis === "none") {
+  if (cost.amount === 0 || cost.basis === "free") {
     return <Chip>{m.noFee}</Chip>;
   }
   if (cost.basis === "unknown") {

@@ -6,12 +6,13 @@
   "items": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["county", "status", "checkedOn", "items"],
+    "required": ["name", "status", "verified"],
     "properties": {
-      "county": {
+      "name": {
         "type": "string",
         "minLength": 2,
-        "pattern": "^\\S(.*\\S)?$"
+        "pattern": "^\\S(.*\\S)?$",
+        "description": "City name, or the county name as the ZIP data spells it, without \"County\"."
       },
       "aliases": {
         "type": "array",
@@ -25,28 +26,20 @@
       "status": {
         "enum": ["rules", "none", "unverified"]
       },
-      "checkedOn": {
-        "$ref": "common.schema.json#/$defs/isoDate",
-        "description": "Date (YYYY-MM-DD) the entry was checked against official pages. Absent = never individually checked."
-      },
-      "sourceUrl": {
-        "$ref": "common.schema.json#/$defs/httpsUrlList"
-      },
-      "reason": {
-        "type": "string",
-        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
-        "description": "Code of a shared explanation in data/local-notes.json, for notes that several entries have in common."
-      },
-      "note": {
-        "type": "string",
-        "minLength": 10,
-        "pattern": "^\\S(.*[.)])$"
-      },
-      "items": {
-        "type": "array",
-        "items": {
-          "$ref": "local-item.schema.json"
+      "verified": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["on"],
+        "properties": {
+          "on": {
+            "$ref": "common.schema.json#/$defs/isoDate",
+            "description": "Date the entry was checked against official pages. Absent = never individually checked."
+          }
         }
+      },
+      "sources": {
+        "$ref": "common.schema.json#/$defs/sourceIds",
+        "description": "Ids of the official pages that back a `none` status, in the state's data/sources/XX.json."
       },
       "notRequired": {
         "type": "array",
@@ -76,42 +69,49 @@
           ]
         },
         "description": "Obligation types an official source says the place does not require."
+      },
+      "note": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 10,
+            "pattern": "^\\S(.*[.)])$"
+          },
+          {
+            "$ref": "common.schema.json#/$defs/textRef"
+          }
+        ],
+        "description": "Short explanation for maintainers (what the place does require instead), written here or shared in data/texts.json."
+      },
+      "idPrefix": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+        "description": "The id prefix of the items that do not carry a full id: item `x` here is the item `<idPrefix>.x`."
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "local-item.schema.json"
+        }
       }
     },
     "allOf": [
       {
-        "not": {
-          "required": ["note", "reason"]
-        }
-      },
-      {
         "if": {
+          "required": ["items"]
+        },
+        "then": {
+          "required": ["idPrefix"],
           "properties": {
             "items": {
               "minItems": 1
+            },
+            "status": {
+              "const": "rules"
             }
           }
         },
-        "then": {
-          "not": {
-            "required": ["status"],
-            "properties": {
-              "status": {
-                "enum": ["none", "unverified"]
-              }
-            }
-          }
-        }
-      },
-      {
-        "if": {
-          "properties": {
-            "items": {
-              "maxItems": 0
-            }
-          }
-        },
-        "then": {
+        "else": {
           "required": ["status"]
         }
       },
@@ -125,7 +125,20 @@
           }
         },
         "then": {
-          "required": ["sourceUrl", "checkedOn"]
+          "required": ["sources", "verified"]
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "rules"
+            }
+          },
+          "required": ["status"]
+        },
+        "then": {
+          "required": ["items"]
         }
       }
     ]
