@@ -84,7 +84,7 @@ export function ProfileQueryProvider({
   const parent = useContext(Context);
   const merged = useMemo(() => ({ ...parent.defaults, ...defaults }), [parent.defaults, defaults]);
   const given = useMemo(
-    () => Object.entries(values ?? {}).filter(([, value]) => value !== undefined),
+    () => Object.entries(values ?? {}).filter(([, value]) => (value as unknown) !== undefined),
     [values],
   );
   const fixed = useMemo(

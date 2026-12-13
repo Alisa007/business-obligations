@@ -1,5 +1,6 @@
 import { industryFromNaics, type BusinessProfile } from "business-obligations";
 import { DETAIL_FIELDS, NUMBER_FIELDS, type ProfileChoices } from "./choices";
+import type * as ZipModule from "business-obligations/zip";
 
 /** Where a ZIP code is, as the engine wants it. */
 export interface Place {
@@ -8,7 +9,7 @@ export interface Place {
   state: string;
 }
 
-let zipModule: Promise<typeof import("business-obligations/zip")> | undefined;
+let zipModule: Promise<typeof ZipModule> | undefined;
 /** Looks a ZIP code up. The table of ZIP codes is a separate bundle, loaded on first use. */
 export async function lookupPlace(zip: string): Promise<Place | undefined> {
   zipModule ??= import("business-obligations/zip");
@@ -58,7 +59,7 @@ export function profileFromChoices(choices: ProfileChoices, place?: Place): Busi
   }
   for (const [key, value] of Object.entries(profile)) {
     if (value === undefined || value === "") {
-      delete profile[key];
+      Reflect.deleteProperty(profile, key);
     }
   }
   return profile as unknown as BusinessProfile;

@@ -99,7 +99,11 @@ export function NumberControl({
             }
             set({ [field]: typed === "" ? undefined : Number(typed) });
           }}
-          onBlur={() => error || setDraft(shown)}
+          onBlur={() => {
+            if (!error) {
+              setDraft(shown);
+            }
+          }}
         />
         {prefix ? (
           <XStack

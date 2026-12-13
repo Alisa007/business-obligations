@@ -145,8 +145,8 @@ export function summarize(result: Analysis["result"], items = result.items) {
   return {
     total: items.length,
     verified: items.filter(isVerified).length,
-    stale: items.filter((i) => i.provenance?.stale).length,
-    next: dated[0],
+    stale: items.filter((i) => i.provenance.stale).length,
+    next: dated.at(0),
     dueSoon: dated.filter((i) => i.nextDue <= horizon).length,
     hasCityData: result.items.some((i) => i.jurisdiction === "city" && i.ruleId === "local.seeded-city"),
     hasCountyData: result.items.some(
