@@ -192,9 +192,10 @@ describe("conditions that lead to an input", () => {
       );
     const en = list("en").replace(/<[^>]+>/g, "");
     expect(en).toContain("Applies if");
-    expect(en).toContain("number of employees: more than 0");
+    expect(en).toContain("has employees");
     expect(en).toContain("home-based business: yes");
     expect(list("es").replace(/<[^>]+>/g, "")).toContain("Aplica si");
+    expect(list("es").replace(/<[^>]+>/g, "")).toContain("tiene empleados");
   });
 
   it("turns a condition into a button for the host to handle", () => {
@@ -209,7 +210,7 @@ describe("conditions that lead to an input", () => {
       />,
     );
     expect(html).toContain("<button");
-    expect(html).toContain("number of employees: more than 0");
+    expect(html).toContain("has employees");
   });
 
   it("never puts a button inside a button (the card header holds links and condition buttons)", () => {

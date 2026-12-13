@@ -110,6 +110,10 @@ export const es: Messages = {
     "!=": "no es",
     in: "es uno de",
   },
+  hasAny: {
+    employeeCount: "tiene empleados",
+    fullTimeEmployeeCount: "tiene empleados a tiempo completo",
+  },
   fields: {
     employeeCount: "número de empleados",
     fullTimeEmployeeCount: "número de empleados a tiempo completo",

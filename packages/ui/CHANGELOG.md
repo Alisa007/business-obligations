@@ -4,6 +4,10 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **ui:** a condition that is only "more than 0" employees reads "has employees" or "has full-time employees" (Spanish: "tiene empleados", "tiene empleados a tiempo completo") instead of "number of employees: more than 0"; larger thresholds keep the number. New message `hasAny` names the fields that get this wording
+
 ## [0.13.0] - 2026-12-12
 
 ### Changed
