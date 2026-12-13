@@ -61,7 +61,6 @@ export function adjustCaliforniaChildCareLocalItem(
     verificationLevel: "page_only",
     frequency: "ongoing",
     url: sources,
-    provenance: { confidence: "checked", checkedOn: "2026-12-09", sources },
   };
 }
 
@@ -88,7 +87,6 @@ export function californiaChildCareChecklist(p: ResolvedProfile): ItemDraft {
     kind: "prompt",
     verificationLevel: "page_only",
     url: sources,
-    provenance: { confidence: "checked", checkedOn: "2026-12-09", sources },
   };
 }
 
@@ -218,7 +216,6 @@ function countyEmployerStep(title: string, description: string, sources: string[
     kind: "prompt",
     verificationLevel: "page_only",
     url: sources,
-    provenance: { confidence: "checked", checkedOn: "2026-12-09", sources },
   };
 }
 

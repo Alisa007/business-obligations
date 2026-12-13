@@ -416,6 +416,12 @@ export interface Rule {
   description: string;
   /** Profile fields the rule reads. */
   inputs: (keyof BusinessProfile | "state")[];
+  /**
+   * The rule returns several items for one state, so each draft's `key` defaults to a slug of its title. Ids then
+   * stay the same whichever of the items a profile gets; without it the engine numbers repeated ids (`#1`, `#2`)
+   * in evaluation order, which changes with the profile.
+   */
+  keyed?: boolean;
   when: (p: ResolvedProfile) => boolean;
   items: (p: ResolvedProfile) => ItemDraft | ItemDraft[];
 }

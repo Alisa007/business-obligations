@@ -243,6 +243,7 @@ const federalRuleDefinitions: Rule[] = [
   },
   {
     id: "fed.payroll-deposits",
+    keyed: true,
     description: "Payroll tax deposits and returns (941, 940, W-2/W-3, I-9)",
     inputs: ["employeeCount", "priorYearPayrollTaxLiability"],
     when: (p) => hasEmployees(p),
@@ -382,6 +383,7 @@ const federalRuleDefinitions: Rule[] = [
   },
   {
     id: "fed.aca-reporting",
+    keyed: true,
     description:
       "Affordable Care Act employer reporting for applicable large employers (Forms 1094-C and 1095-C)",
     inputs: ["fullTimeEmployeeCount"],
@@ -437,6 +439,7 @@ const federalRuleDefinitions: Rule[] = [
   },
   {
     id: "fed.osha-recordkeeping",
+    keyed: true,
     description: "OSHA injury and illness records, annual summary posting and electronic submission",
     inputs: ["employeeCount"],
     when: (p) => p.employeeCount > 10,

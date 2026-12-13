@@ -60,6 +60,7 @@ export const industryRules: Rule[] = [
   californiaStormwaterLicenseRule,
   {
     id: "industry.food-service",
+    keyed: true,
     description: "Food service permits",
     inputs: californiaFoodInputs,
     when: (p) => p.industry === "restaurant" && !californiaHomeFood(p),
@@ -339,11 +340,6 @@ export const industryRules: Rule[] = [
         frequency: "once",
         reason: "Industry is healthcare",
         url: [source("cms-administrative-simplification-nationalprovidentstand")],
-        provenance: {
-          confidence: "checked",
-          checkedOn: "2026-10-19",
-          sources: [source("cms-administrative-simplification-nationalprovidentstand")],
-        },
       },
     ],
   },
@@ -414,11 +410,6 @@ export const industryRules: Rule[] = [
           frequency: "ongoing" as const,
           reason: "Industry is cannabis",
           url: [source("irs-newsroom-news-releases-for-june-2024")],
-          provenance: {
-            confidence: "checked",
-            checkedOn: "2026-10-19",
-            sources: [source("irs-newsroom-news-releases-for-june-2024")],
-          },
         },
       ];
     },
@@ -471,11 +462,6 @@ export const industryRules: Rule[] = [
       anchor: "assigned",
       reason: "Interstate commercial vehicle operations meet the USDOT registration thresholds",
       url: [source("dot-registration")],
-      provenance: {
-        confidence: "checked",
-        checkedOn: "2026-10-19",
-        sources: [source("dot-registration")],
-      },
     }),
   },
 ];

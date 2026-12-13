@@ -1,9 +1,6 @@
-import uiSource from "../data/ui-source.json";
-import verifiedItems from "../data/verified-items.json";
-import { stateInfo } from "./data";
+import provenance from "../data/provenance.json";
 import { addDays } from "./iso";
-import { reportKey } from "./rules/state";
-import type { ComplianceItem, Provenance, ResolvedProfile, SourceKind, SourceRef } from "./types";
+import type { ComplianceItem, Provenance, SourceKind, SourceRef } from "./types";
 
 /** Data checked against official pages should be re-verified after this many days. */
 const REVIEW_INTERVAL_DAYS = 365;
@@ -40,61 +37,30 @@ export function describeProvenance(p: Provenance, asOf: string, compiledOn: stri
   return out;
 }
 
-/**
- * Derives where an item's data comes from. State verification covers the state rule families as a
- * whole; its unconfirmed paths downgrade only the affected families. Everything else is `compiled`.
- * An item listed in `data/verified-items.json` (by its id) was read against its official pages, and is `checked`.
- */
-export function provenanceFor(item: ComplianceItem, p: ResolvedProfile): Provenance {
-  const url = item.url ?? [];
-  const verified = (verifiedItems as Record<string, { checkedOn: string; sources: string[] }>)[item.id];
-  if (verified) {
-    return {
-      confidence: "checked",
-      checkedOn: verified.checkedOn,
-      sources: [...new Set([...verified.sources, ...url])],
-    };
-  }
-  if (item.id.startsWith("state.employer") && item.title.includes("unemployment insurance contributions")) {
-    // Wage base and rates come from the U.S. DOL's table of state UI laws (see data/ui-source.json).
-    return { confidence: "checked", checkedOn: uiSource.checkedOn, sources: [uiSource.source, ...url] };
-  }
-  if (item.id.startsWith("state.entity-tax") && item.state) {
-    const detail = stateInfo(item.state).entityTaxDetail;
-    if (detail) {
-      return { confidence: "checked", checkedOn: detail.checkedOn, sources: [detail.source, ...url] };
-    }
-  }
-  if (!item.state || !(item.id.startsWith("state.") || item.id.startsWith("industry."))) {
-    return { confidence: "compiled", sources: url };
-  }
-  const s = stateInfo(item.state);
-  const v = s.verification;
-  const unconfirmed = new Set(v.unconfirmed);
-  const has = (...keys: string[]) => keys.some((k) => unconfirmed.has(k));
-  let field: "checked" | "unconfirmed" | "compiled" = "compiled";
+/** One entry of `data/provenance.json`: how an item was checked, keyed by its stable id. */
+interface ProvenanceRecord {
+  confidence: Provenance["confidence"];
+  checkedOn?: string;
+  /** Sources the check read, in addition to the item's own `url` list. */
+  sources?: string[];
+}
 
-  if (item.id.startsWith("state.annual-report")) {
-    const k = reportKey(p, item.state);
-    field = has(k, `${k}.feeDetail`, `${k}.deadline`) ? "unconfirmed" : "checked";
-  } else if (item.id.startsWith("state.employer") && item.title.includes("workers' compensation")) {
-    field = has("workersComp.trigger", "workersComp.threshold") ? "unconfirmed" : "checked";
-  } else if (item.id.startsWith("state.trade-name")) {
-    field = v.dba === "checked" ? "checked" : "unconfirmed";
-  } else if (item.id.startsWith("industry.cannabis")) {
-    field = has("cannabis.regulator", "cannabis.status") ? "unconfirmed" : "checked";
-  } else if (item.id.startsWith("industry.") && url.length > 0) {
-    // Industry rules link to the state's verified permit/licensing guidance (or an agency source).
-    field = "checked";
-  } else if (item.id.startsWith("state.")) {
-    field = "checked";
-  }
-  if (field === "compiled") {
+const registry = provenance as Record<string, ProvenanceRecord>;
+
+/**
+ * Where an item's data comes from: its record in `data/provenance.json`, keyed by the item's id, which does not
+ * depend on the profile. An item with no record was never individually checked, so it is `compiled` and cites only
+ * its own `url` list.
+ */
+export function provenanceFor(item: ComplianceItem): Provenance {
+  const url = item.url ?? [];
+  const record = registry[item.id];
+  if (!record) {
     return { confidence: "compiled", sources: url };
   }
   return {
-    confidence: field,
-    checkedOn: v.checkedOn,
-    sources: [...new Set([...v.sources, ...url])],
+    confidence: record.confidence,
+    ...(record.checkedOn ? { checkedOn: record.checkedOn } : {}),
+    sources: [...new Set([...(record.sources ?? []), ...url])],
   };
 }

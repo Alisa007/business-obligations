@@ -13,6 +13,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 - **engine:** one shared definition each for "has employees", "has staff in a state", "operates physically in a state" and "sells goods" (`entity.ts`), replacing about 20 copies of the same checks
 - **engine:** the official source URLs the rules cite moved from `src/rules/*.ts` into `data/sources.json`; rules name them by key. Items and their `url` lists are unchanged. A test now fails on any `http(s)` literal in `src/rules`
+- **engine:** provenance is one record per item in `data/provenance.json` (replacing `verified-items.json` and the id-pattern branches in `provenanceFor`); an item with no record is `compiled`. Checked dates and sources no longer sit in rule code
+- **ids:** items from rules that return several items for a state (`fed.payroll-deposits`, `fed.aca-reporting`, `fed.osha-recordkeeping`, `state.employer`, `state.sales-tax`, `industry.food-service`) are keyed by a slug of their title, and seeded city and county items by their data id, instead of `#1`, `#2` in evaluation order. **Breaking:** those ids changed, e.g. `fed.payroll-deposits#1` is now `fed.payroll-deposits:file-form-941-employer-s-quarterly-federal-tax-return`
 
 ## [0.21.0] - 2026-12-12
 

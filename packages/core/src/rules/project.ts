@@ -7,22 +7,17 @@ type Work = NonNullable<ResolvedProfile["projectTypes"]>[number];
 
 const has = (p: ResolvedProfile, ...work: Work[]) => !!p.projectTypes?.some((t) => work.includes(t));
 
-const CHECKED = "2026-12-04";
-
-const draft = ({
-  checkedOn = CHECKED,
-  ...item
-}: Pick<ItemDraft, "title" | "category" | "authority" | "description" | "reason"> & {
-  url: string;
-  jurisdiction: ItemDraft["jurisdiction"];
-  state?: string;
-  kind?: ItemDraft["kind"];
-  checkedOn?: string;
-}): ItemDraft => ({
+const draft = (
+  item: Pick<ItemDraft, "title" | "category" | "authority" | "description" | "reason"> & {
+    url: string;
+    jurisdiction: ItemDraft["jurisdiction"];
+    state?: string;
+    kind?: ItemDraft["kind"];
+  },
+): ItemDraft => ({
   ...item,
   frequency: "per_event",
   url: [item.url],
-  provenance: { confidence: "checked", checkedOn, sources: [item.url] },
 });
 
 type Field = NonNullable<Rule["inputs"]>[number];
@@ -78,7 +73,6 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
           description:
             "Covered paid renovation in pre-1978 housing or child-occupied facilities requires a certified firm and a certified renovator. Minor repair can be exempt when paint disturbance does not exceed 6 square feet per interior room or 20 square feet outdoors. Window replacement, demolition of painted surfaces and prohibited work practices do not qualify for that exemption. Check EPA or the authorized state or tribal program.",
           kind: "prompt",
-          checkedOn: "2026-12-10",
           url: source("epa-lead-renovation-repair-and-painting-program-contractors"),
           reason: "The work disturbs paint in a pre-1978 home or child care building",
         }),
@@ -97,7 +91,6 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
           description:
             "Confirm whether the site is a covered facility and arrange a thorough asbestos inspection. Covered demolitions require notice even when regulated asbestos is absent; notice for renovation depends on the amount of regulated asbestos disturbed. Residential buildings with four or fewer units are generally excluded, but grouped demolition can be covered. Contact the delegated air agency about notice timing and any stricter local requirements.",
           kind: "prompt",
-          checkedOn: "2026-12-10",
           url: source(
             "epa-asbestos-overview-asbestos-national-emission-standards-hazardous-air-pollutants-neshap",
           ),
@@ -154,7 +147,6 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
           description:
             "Check title 8, section 341 before digging an entered trench at least 5 feet deep, demolishing a structure over 36 feet high, or doing listed structural work on a structure intended to exceed 36 feet when complete. Verify the project administrator's project permit and any annual permit for employers performing covered work. Exceptions apply.",
           kind: "prompt",
-          checkedOn: "2026-12-10",
           url: source("ca-title8-341"),
           reason: "The project includes excavation, demolition, new construction or an addition",
         }),

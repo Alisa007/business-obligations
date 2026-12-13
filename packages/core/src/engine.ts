@@ -409,6 +409,14 @@ function settle(draft: DraftBody): SettledDraft {
   return { ...rest, frequency, ...(due ? { due } : {}) };
 }
 
+/** Lower-case, hyphen-separated form of a title, used as the default `key` of a keyed rule's items. */
+function slugOf(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 /** Evaluates a profile and returns items together with the resolved profile and disclaimer. */
 export function evaluate(input: BusinessProfile, options: EvaluateOptions = {}): ComplianceResult {
   const profile = resolveProfile(input, { scope: options.scope });
@@ -433,7 +441,9 @@ export function evaluate(input: BusinessProfile, options: EvaluateOptions = {}):
           continue;
         }
         const d = settle(applicableDraft);
-        let id = [rule.id, d.state, key].filter(Boolean).join(":");
+        let id = [rule.id, d.state, key ?? (rule.keyed ? slugOf(d.title) : undefined)]
+          .filter(Boolean)
+          .join(":");
         const n = seen.get(id) ?? 0;
         seen.set(id, n + 1);
         if (n > 0) {
@@ -464,11 +474,7 @@ export function evaluate(input: BusinessProfile, options: EvaluateOptions = {}):
             item.recurrence = recurrence;
           }
         }
-        item.provenance = describeProvenance(
-          d.provenance ?? provenanceFor(item, profile),
-          asOf,
-          DATA_VERSION,
-        );
+        item.provenance = describeProvenance(d.provenance ?? provenanceFor(item), asOf, DATA_VERSION);
         if (!item.url.length && item.provenance.sources.length) {
           item.url = item.provenance.sources;
         }

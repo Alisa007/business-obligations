@@ -1,4 +1,4 @@
-import verifiedItems from "../data/verified-items.json";
+import provenanceRegistry from "../data/provenance.json";
 import { describe, expect, it } from "vitest";
 import {
   STATES,
@@ -140,10 +140,10 @@ describe("provenance", () => {
     }
   });
 
-  it("marks federal items as checked only when data/verified-items.json lists them", () => {
+  it("marks federal items as checked only when data/provenance.json lists them", () => {
     const r = evaluate(llc, { asOf });
     for (const fed of r.items.filter((i) => i.jurisdiction === "federal")) {
-      expect(fed.provenance?.confidence, fed.id).toBe(fed.id in verifiedItems ? "checked" : "compiled");
+      expect(fed.provenance?.confidence, fed.id).toBe(fed.id in provenanceRegistry ? "checked" : "compiled");
     }
   });
 

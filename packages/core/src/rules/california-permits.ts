@@ -112,7 +112,6 @@ export const californiaLocalFoodRule: Rule = {
       description: details.description,
       authority: office.authority,
       url: details.url,
-      provenance: { confidence: "checked", checkedOn: "2026-12-10", sources: details.url },
       obligationType: "food_permit",
       category: "permit",
       jurisdiction: "city",

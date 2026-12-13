@@ -267,7 +267,7 @@ describe("state", () => {
 
   it("states without sales tax return the alternative regime", () => {
     const items = getComplianceItems(profile({ entityType: "llc", zip: "97201", sellsTaxableGoods: true }));
-    const item = items.find((i) => i.id === "state.sales-tax:OR");
+    const item = items.find((i) => i.ruleId === "state.sales-tax" && i.state === "OR");
     expect(item?.title).toMatch(/Oregon/);
     expect(item?.description).toMatch(/no sales tax/);
   });
@@ -301,7 +301,7 @@ describe("state", () => {
     expect(
       items.find((i) => i.title === "Renew San Francisco Business Registration Certificate")?.authority,
     ).toMatch(/San Francisco/);
-    expect(items.find((i) => i.id === "industry.food-service:CA")?.authority).toMatch(
+    expect(items.find((i) => i.ruleId === "industry.food-service" && i.state === "CA")?.authority).toMatch(
       /San Francisco County health department/,
     );
   });

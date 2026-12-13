@@ -183,6 +183,7 @@ export function seededCityRule(lookup: CityLookup, id = "local.seeded-city"): Ru
               ),
           )
           .map((it) => ({
+            key: it.id,
             title: it.title,
             category: it.category,
             jurisdiction: "city" as const,
@@ -333,6 +334,7 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
           const detail = extras(it, j.checkedOn);
           return [
             {
+              key: it.id,
               title:
                 unincorporated === undefined && it.obligationType === "lodging_tax"
                   ? "Check whether county lodging tax applies to your address"
@@ -460,11 +462,6 @@ export const localRules: Rule[] = [
         ...(s.local.url
           ? {
               url: s.local.url,
-              provenance: {
-                confidence: "checked" as const,
-                checkedOn: "2026-10-19",
-                sources: s.local.url,
-              },
             }
           : {}),
         reason: `Business is located in ${p.city}, ${p.state}`,
@@ -533,11 +530,6 @@ export const localRules: Rule[] = [
         ...(url
           ? {
               url,
-              provenance: {
-                confidence: "checked" as const,
-                checkedOn: "2026-10-19",
-                sources: url,
-              },
             }
           : {}),
         reason: "Business is home-based",
@@ -600,11 +592,6 @@ export const localRules: Rule[] = [
         ...(url
           ? {
               url,
-              provenance: {
-                confidence: "checked" as const,
-                checkedOn: "2026-10-19",
-                sources: url,
-              },
             }
           : {}),
         appliesWhen: [
@@ -665,11 +652,6 @@ export const premisesRules: Rule[] = [
         ...(url
           ? {
               url,
-              provenance: {
-                confidence: "checked" as const,
-                checkedOn: "2026-10-19",
-                sources: url,
-              },
             }
           : {}),
         appliesWhen: [

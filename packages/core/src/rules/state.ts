@@ -462,6 +462,7 @@ export const stateRules: Rule[] = [
   },
   {
     id: "state.sales-tax",
+    keyed: true,
     description: "Sales tax registration and returns, including economic nexus",
     inputs: ["sellsTaxableGoods", "industry", "multistate", "californiaMarketplaceOnly"],
     when: (p) => salesStates(p).length > 0,
@@ -573,6 +574,7 @@ export const stateRules: Rule[] = [
   },
   {
     id: "state.employer",
+    keyed: true,
     description: "Unemployment insurance, withholding, new hires, workers' comp and paid leave",
     inputs: [
       "employeeCount",
