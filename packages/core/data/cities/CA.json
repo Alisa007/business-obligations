@@ -15361,6 +15361,67 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "city-office-certificate-of-occupancy",
+        "title": "Check Hemet’s certificate of occupancy for commercial premises",
+        "category": "permit",
+        "authority": "City of Hemet Building and Safety",
+        "description": "For a commercial location inside Hemet, use the City’s business-license checklist to verify the Certificate of Occupancy with Building and Safety before submitting the license application. Ask whether the existing approval covers your use or the site needs a new certificate or other clearance.",
+        "sources": ["hemet-license-premises-checklist", "hemet-business-license-faq"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "city-home-occupation-permit",
+        "title": "Get Hemet’s home occupation approval for a city residence",
+        "category": "permit",
+        "authority": "City of Hemet Planning Division",
+        "description": "For a home business at a Hemet residence, the City’s business-license checklist directs you to obtain a Home Occupation Permit and Planning approval before submitting the business license. Check the current form for any exceptions or additional approvals for your activity.",
+        "sources": ["hemet-license-premises-checklist"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -23750,6 +23811,36 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-zoning-verification",
+        "title": "Start Beaumont commercial licensing with zoning verification",
+        "category": "permit",
+        "authority": "City of Beaumont Planning Department",
+        "description": "For a commercial business license, the City directs applicants to start with the Zoning Verification Form. It asks about the proposed location, business use, ownership or relocation and planned tenant improvements. Check additional Building approval if the use or space will change.",
+        "sources": ["beaumont-current-business-license", "beaumont-zoning-verification-form"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -25738,6 +25829,67 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "city-home-occupation-license-review",
+        "title": "Check San Jacinto’s Planning review for a home business license",
+        "category": "permit",
+        "authority": "City of San Jacinto Planning Division",
+        "description": "City code Chapter 17.615 governs Planning review of a business license application for a home occupation. Describe the home use in your application and check the City’s operating standards and any conditions issued with approval. Do not assume an ordinary business license by itself covers a new home use.",
+        "sources": ["san-jacinto-home-occupation-code"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "city-commercial-occupancy-check",
+        "title": "Check San Jacinto’s occupancy approval before moving into a business space",
+        "category": "permit",
+        "authority": "City of San Jacinto Planning Division",
+        "description": "For a proposed business space in San Jacinto, confirm with Planning that a Certificate of Occupancy or temporary approval covers the intended use before occupying it. The City’s application explains that an ordinary business license is not permission to occupy a building and an existing certificate covers only its approved uses.",
+        "sources": ["san-jacinto-occupancy-application"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -38118,6 +38270,36 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-zoning-clearance",
+        "title": "Check Adelanto Planning’s commercial-site zoning clearance",
+        "category": "permit",
+        "authority": "City of Adelanto Planning Department",
+        "description": "For a proposed business site in Adelanto, use Planning’s zoning clearance review to confirm whether the proposed use is allowed. This is not the business license. Follow any additional permits or inspections required by Engineering or Building and Safety before occupancy or licensing.",
+        "sources": ["adelanto-official-zoning-form"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -39022,6 +39204,37 @@
           "level": "page_only"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "home-occupation-smartgov",
+        "title": "Get the Banning home occupation permit through SmartGov",
+        "category": "permit",
+        "authority": "City of Banning Planning Division",
+        "description": "For a covered home-based business in Banning, apply for the Home Occupation Permit in SmartGov. After it is approved, submit for the separate Business License Tax Certificate. The home occupation is subject to the City’s rules on its residential use, traffic, deliveries and nuisances.",
+        "sources": ["banning-business-start-checklist"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -40086,9 +40299,30 @@
     "idPrefix": "calimesa",
     "items": [
       {
+        "id": "initial-business-license",
+        "title": "Apply for a Calimesa business license before opening",
+        "category": "license",
+        "authority": "City of Calimesa",
+        "description": "Use the City’s current business license application for a new business in Calimesa. Check the approval for your type of premises separately: the City lists a home occupation packet for residences and an occupancy packet for commercial premises. Existing license renewals follow a separate path.",
+        "sources": ["calimesa-current-business-licenses"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
         "id": "business-license",
         "title": "Use Calimesa’s OpenGov renewal process",
-        "category": "license",
+        "category": "filing",
         "authority": "City of Calimesa",
         "description": "Renew the city license at expiration. During the city’s OpenGov transition, the Finance page directs existing holders to begin the application and answer yes to the renewal question, then pay the regular renewal fee once approved.",
         "sources": ["calimesa-740b2", "calimesa-1fae6", "ecode360-com-50354316"],
@@ -40099,7 +40333,12 @@
           "on": "2026-12-10",
           "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        }
       },
       {
         "template": "city-ca-building-permit-2",
@@ -40141,6 +40380,67 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Obtain Calimesa home occupation approval before the business license",
+        "category": "permit",
+        "authority": "City of Calimesa Planning Department",
+        "description": "Apply to Planning for a home occupation permit for a covered business at a Calimesa residence. The zoning code directs the applicant to obtain the City business license immediately after the approved home permit takes effect. They are distinct approvals.",
+        "sources": ["calimesa-zoning-home-permit", "calimesa-current-business-licenses"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-occupancy-application",
+        "title": "Check Calimesa’s commercial certificate of occupancy packet",
+        "category": "permit",
+        "authority": "City of Calimesa",
+        "description": "For a business at commercially zoned premises, use the City’s Certificate of Occupancy business-license packet to verify which occupancy approval applies before opening. It is distinct from the home-occupation packet. Check the current submission instructions before relying on an older form.",
+        "sources": ["calimesa-occupancy-business-license-packet", "calimesa-current-business-licenses"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
