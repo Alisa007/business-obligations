@@ -57,7 +57,7 @@ describe("Shreveport and Caddo Parish", () => {
     expect(tax?.nextDue).toBeUndefined();
     expect(cal(p).some((e) => e.title === tax?.title)).toBe(false);
     expect(
-      form({ ...p, activities: ["marketplace_only"] }, "Caddo Parish Sales and Use Tax Return"),
+      form({ ...p, activities: ["marketplace-only"] }, "Caddo Parish Sales and Use Tax Return"),
     ).toBeUndefined();
   });
 });
@@ -93,7 +93,7 @@ describe("Bossier City and Monroe", () => {
 
 describe("Lafayette", () => {
   it("directs local sales tax to the school system and the current form, not an assumed monthly schedule", () => {
-    const p = { ...la, activities: ["taxable_services"] };
+    const p = { ...la, activities: ["taxable-services"] };
     const i = form(p, "Lafayette Parish Sales and Use Tax Return");
     expect(i?.authority).toBe("Lafayette Parish School System Sales Tax Division");
     expect(i?.description).toContain("May 2026");
@@ -114,7 +114,7 @@ describe("Lafayette", () => {
 
   it("uses the Lafayette local alcohol filing for the covered jurisdiction", () => {
     const title = "Obtain the Lafayette local alcoholic beverage permit";
-    const profile = { ...la, activities: ["alcohol_sales"] };
+    const profile = { ...la, activities: ["alcohol-sales"] };
     expect(find(profile, title)?.description).toMatch(/unincorporated Lafayette Parish.*\$250/);
     expect(find(profile, title)?.description).toContain("local bar cards");
     expect(find({ ...profile, city: "Carencro", zip: "70520" }, title)).toBeUndefined();

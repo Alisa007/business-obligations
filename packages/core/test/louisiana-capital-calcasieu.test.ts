@@ -56,7 +56,7 @@ describe("East Baton Rouge", () => {
     expect(sales?.nextDue).toBeUndefined();
     expect(cal(p).some((e) => e.title === sales?.title)).toBe(false);
     expect(
-      form({ ...p, activities: ["marketplace_only"] }, "East Baton Rouge Sales and Use Tax Report"),
+      form({ ...p, activities: ["marketplace-only"] }, "East Baton Rouge Sales and Use Tax Report"),
     ).toBeUndefined();
   });
 
@@ -109,7 +109,7 @@ describe("Lake Charles and Calcasieu", () => {
   });
 
   it("adds the verified school board sales and use tax return without assuming a filing frequency", () => {
-    const p = { ...lake, activities: ["taxable_use_purchases"] };
+    const p = { ...lake, activities: ["taxable-use-purchases"] };
     const sales = form(p, "Calcasieu Parish Sales and Use Tax Return");
     expect(sales?.authority).toBe("Calcasieu Parish School Board Sales and Use Tax Department");
     expect(sales?.description).toContain("assigned filing period");

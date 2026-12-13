@@ -78,7 +78,7 @@ describe("California permit and license auditing", () => {
 
   it("requires positive home-cottage facts rather than a storefront bakery NAICS code", () => {
     expect(run({ naics: "311811" }).items.some((i) => /cottage food/i.test(i.title))).toBe(false);
-    const home = run({ homeBased: true, foodService: true, activities: ["cottage_food"] });
+    const home = run({ homeBased: true, foodService: true, activities: ["cottage-food"] });
     const check = home.items.find((i) => i.ruleId === "industry.california-home-food");
     expect(check?.description).toMatch(/Class A.*direct sales.*Class B.*indirect sales/);
     expect(home.items.some((i) => i.title === "Complete the cottage food operator training")).toBe(true);

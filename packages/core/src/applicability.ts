@@ -1,3 +1,4 @@
+import { canonicalActivity } from "./activities";
 import { CONDITION_GROUPS } from "./enums";
 import { CONDITION_NODES, leafRules } from "./condition-meta";
 import { GROUPS, type ConditionGroup } from "./groups";
@@ -8,6 +9,7 @@ import type { Applicability, Condition, ResolvedProfile } from "./types";
 const NORMALIZED: Partial<Record<string, (s: string) => string>> = {
   city: normalizeCity,
   county: normalizeCounty,
+  activities: canonicalActivity,
 };
 
 const same = (field: string, a: unknown, b: unknown) => {

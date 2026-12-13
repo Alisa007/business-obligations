@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 ### Changed
 
 - **data:** the five construction-project obligations that do not depend on the address (lead-safe renovation, asbestos notice, safety training, California dig notice and Cal/OSHA permit) are now data (`data/projects.json`, `schema/projects.schema.json`) with their conditions written as conditions; the rule ids (`project.<id>`) and the results are unchanged. The building permit prompt stays in code because its text names the city or county.
+- **core:** activities have one spelling, with hyphens. `food_service`, `short_term_rental` and the other underscored values are now `food-service`, `short-term-rental` and so on, in `ACTIVITIES`, the data and the schema. A profile may still pass the underscored spelling: `canonicalActivity` converts it when the profile is resolved and when a condition is compared
 
 ## [0.22.0] - 2026-12-13
 

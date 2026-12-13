@@ -90,8 +90,8 @@ describe("Verified California fixed food facility routes", () => {
     expect(countyItem({ ...p, naics: undefined, foodService: true }, title)).toBeDefined();
     expect(countyItem({ ...p, naics: "541511" }, title)).toBeUndefined();
     expect(countyItem({ ...p, naics: "722330" }, title)).toBeUndefined();
-    expect(countyItem({ ...p, activities: ["food_truck"], foodService: true }, title)).toBeUndefined();
-    expect(countyItem({ ...p, activities: ["cottage_food"], homeBased: true }, title)).toBeUndefined();
+    expect(countyItem({ ...p, activities: ["food-truck"], foodService: true }, title)).toBeUndefined();
+    expect(countyItem({ ...p, activities: ["cottage-food"], homeBased: true }, title)).toBeUndefined();
     expect(countyItem({ ...p, homeBased: true, foodService: true }, title)).toBeUndefined();
     expect(
       buildCalendar(p, { from: "2027-01-01", to: "2027-12-31" }).events.some((e) => e.title === title),
@@ -111,7 +111,7 @@ describe("Verified California fixed food facility routes", () => {
   });
 
   it("retains independent fixed and mobile processes when both operations are explicit", () => {
-    const p = { ...profile("San Diego", "San Diego"), activities: ["food_truck", "fixed_food_facility"] };
+    const p = { ...profile("San Diego", "San Diego"), activities: ["food-truck", "fixed_food_facility"] };
     expect(countyItem(p, cases[2][2])).toBeDefined();
     expect(
       plan(p).some(

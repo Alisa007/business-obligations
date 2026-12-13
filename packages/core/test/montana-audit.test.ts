@@ -87,7 +87,7 @@ describe("Montana local licenses", () => {
 });
 
 describe("Montana retail food licenses", () => {
-  const food = { activities: ["food_service"] };
+  const food = { activities: ["food-service"] };
   it("does not send Blaine or other non-Beaverhead counties to a Beaverhead authority or form", () => {
     for (const c of COUNTY_JURISDICTIONS.filter((x) => x.state === "MT" && x.county !== "Beaverhead")) {
       for (const item of c.items.filter((x) => x.id.endsWith(".food-license"))) {
@@ -141,7 +141,7 @@ describe("Montana state returns", () => {
   });
 
   it("adds Montana lodging registration and four quarter-ends only for in-state lodging operators", () => {
-    const host = { activities: ["short_term_rental"] };
+    const host = { activities: ["short-term-rental"] };
     const needle = "File and pay Montana lodging sales and use taxes";
     expect(
       found(host).find((i) => i.title === "Register for a Montana lodging seller permit")?.frequency,

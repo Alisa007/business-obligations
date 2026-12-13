@@ -139,7 +139,7 @@ export function collectCorpus(root = path.join(import.meta.dirname, "..", ".."),
     annualRevenue: 5_000_000,
     hasSignage: true,
     floorAreaSqFt: 3000,
-    activities: ["lodging", "home_improvement"],
+    activities: ["lodging", "home-improvement"],
   };
   const scenarios: Record<string, unknown>[] = [
     { ...rich },
