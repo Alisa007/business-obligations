@@ -16177,6 +16177,36 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "commercial-location-zoning-check",
+        "title": "Verify West Covina zoning for your proposed business address",
+        "category": "permit",
+        "authority": "City of West Covina Planning Division",
+        "description": "Check the proposed commercial address with West Covina Planning to confirm that the activity is allowed there. Some uses need additional Planning approval; the city business license is a separate step.",
+        "sources": ["west-covina-commercial-location-zoning-check-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -17004,6 +17034,40 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-planning-permit",
+        "title": "Get Chino Planning's home occupation permit before license issuance",
+        "category": "permit",
+        "authority": "City of Chino Planning Division",
+        "description": "For business activity at a Chino residence, obtain a Home Occupation Permit from Planning before the city issues the business license. Use the city's Planning forms for the permit, not just the business license application.",
+        "sources": [
+          "chino-home-occupation-planning-permit-source-1",
+          "chino-home-occupation-planning-permit-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -31126,6 +31190,70 @@
           "level": "check"
         },
         "obligationType": "building_permit"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Obtain the Arcadia home occupation permit and business license",
+        "category": "permit",
+        "authority": "City of Arcadia Development Services Department",
+        "description": "Obtain both a Home Occupation Permit and an Arcadia business license to operate from a city residence. Use the city's home permit application; the ordinary business license does not replace that permit.",
+        "sources": ["arcadia-home-occupation-permit-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-zoning-clearance",
+        "title": "Check Arcadia zoning clearance before a new or modified commercial license",
+        "category": "permit",
+        "authority": "City of Arcadia Planning Services",
+        "description": "Confirm the proposed use with Planning before signing a lease for an Arcadia commercial location. The zoning code requires a zoning clearance before the city issues a new or modified business license.",
+        "sources": [
+          "arcadia-commercial-zoning-clearance-source-1",
+          "arcadia-commercial-zoning-clearance-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -31822,6 +31950,27 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "new-or-moved-business-zoning-clearance",
+        "title": "File Diamond Bar zoning clearance for a new or relocated business",
+        "category": "permit",
+        "authority": "City of Diamond Bar Community Development Department",
+        "description": "Complete the zoning clearance application for a new Diamond Bar business, including a home-based business, or when moving to a new location in the city. The business license is not land-use approval.",
+        "sources": ["diamond-bar-new-or-moved-business-zoning-clearance-source-1", "diamondbarca-70a70"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -33908,6 +34057,70 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-planning-approval",
+        "title": "Get Azusa Planning approval for a home occupation",
+        "category": "permit",
+        "authority": "City of Azusa Planning Division",
+        "description": "Use Azusa's home occupation business-license pathway for a business at a city residence. Planning approval is required before the city issues the certificate; use the Planning Division's home occupation guidance.",
+        "sources": [
+          "azusa-home-occupation-planning-approval-source-1",
+          "azusa-home-occupation-planning-approval-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-location-planning-review",
+        "title": "Check Azusa Planning approval before your commercial business license is issued",
+        "category": "permit",
+        "authority": "City of Azusa Planning Division",
+        "description": "For a commercial site in Azusa, the Planning Division reviews the business license application to confirm that the location is properly zoned for the activity. Verify the proposed use with Planning before committing to the space.",
+        "sources": ["azusaca-a6b91", "azusa-commercial-location-planning-review-source-2"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -34366,6 +34579,67 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "commercial-zoning-review-form",
+        "title": "Submit La Mirada's Commercial Zoning Review Form",
+        "category": "permit",
+        "authority": "City of La Mirada Planning Division",
+        "description": "For a commercial business address in La Mirada, complete the city's Commercial Zoning Review Form as part of the new business license process. Confirm that the proposed activity is allowed at that site before opening.",
+        "sources": ["la-mirada-commercial-zoning-review-form-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "residential-home-occupation-permit",
+        "title": "Use La Mirada's home occupation permit and zoning application",
+        "category": "permit",
+        "authority": "City of La Mirada Planning Division",
+        "description": "A La Mirada home business needs a home occupation permit in addition to a business license. Use the residential permit and zoning clearance forms; the commercial zoning review form is not the home business pathway.",
+        "sources": ["la-mirada-residential-home-occupation-permit-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -49725,6 +49999,36 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-business-permit",
+        "title": "Get the Claremont Business Permit for a commercial location",
+        "category": "permit",
+        "authority": "City of Claremont Planning Division",
+        "description": "At a commercial location in Claremont, submit the separate Business Permit and Business Tax Application. Check the proposed use with Planning; an operator with no Claremont office uses the business tax application instead.",
+        "sources": ["claremontca-db007", "claremont-commercial-business-permit-source-2"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
