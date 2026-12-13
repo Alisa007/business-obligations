@@ -36,7 +36,7 @@ const fixed = [
   [
     "Dublin",
     "Alameda",
-    "Obtain a Dublin business license or tax certificate",
+    "Apply for an initial City of Dublin business license",
     "Renew a Dublin business registration by its expiration",
     "payment",
   ],

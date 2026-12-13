@@ -10115,6 +10115,27 @@
     "idPrefix": "salinas",
     "items": [
       {
+        "id": "initial-local-business-registration",
+        "category": "license",
+        "obligationType": "business_license",
+        "title": "Obtain the initial Salinas business license before operating",
+        "description": "Use the city’s new application and obtain the license before conducting covered business in Salinas, even if your business is licensed elsewhere. The city uses the HdL service for new applications. Licenses are not transferable to a new owner; the new owner files separately.",
+        "authority": "City of Salinas Finance Department",
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "sources": ["salinas-38246"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        }
+      },
+      {
         "id": "business-license",
         "title": "Renew Salinas business license",
         "category": "license",
@@ -18931,10 +18952,10 @@
     "items": [
       {
         "id": "local-licenses",
-        "title": "Check the Mountain View business license rules",
+        "title": "Apply for a new Mountain View business license",
         "category": "license",
-        "authority": "Mountain View local licensing authority",
-        "description": "Mountain View's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "authority": "City of Mountain View Finance and Administrative Services",
+        "description": "Complete the city’s new business license application before starting covered business activity or providing services in Mountain View. Select the instructions that match your location and activity; a home-based or regulated business may need supplemental forms.",
         "sources": ["mountainview-1e193"],
         "schedule": {
           "frequency": "once"
@@ -18952,18 +18973,50 @@
           }
         },
         "verified": {
-          "on": "2026-12-04",
+          "on": "2026-12-13",
           "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        }
       },
       {
         "template": "city-ca-building-permit",
         "sources": ["developmentper-3f2a8"]
       },
       {
-        "template": "city-ca-home-occupation-permit",
-        "sources": ["developmentper-1c9fe"]
+        "id": "home-occupation-permit",
+        "category": "permit",
+        "obligationType": "home_occupation",
+        "title": "Submit any required Mountain View home-business supplement",
+        "description": "Submit the city’s Business License Application for a business operated from your Mountain View home, with any supplemental form that applies to the activity. Check the city’s home occupation standards and any separate county health permit for a food business. Do not assume the same supplemental form applies to every home business.",
+        "authority": "City of Mountain View Development Permit Center",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "sources": ["developmentper-1c9fe"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-local-fire",
@@ -19297,10 +19350,10 @@
     "items": [
       {
         "id": "local-licenses",
-        "title": "Check the Livermore business license rules",
+        "title": "Apply for an initial Livermore business license",
         "category": "license",
-        "authority": "Livermore local licensing authority",
-        "description": "Livermore's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "authority": "City of Livermore Finance Division",
+        "description": "Use the city’s new business license application for covered operations in Livermore, including internet businesses with an office in the city. If you are based in Livermore, check the proposed location’s zoning and any sign approval with Planning. Use renewal only for an existing license.",
         "sources": ["livermoreca-a1852"],
         "schedule": {
           "frequency": "once"
@@ -19318,10 +19371,15 @@
           }
         },
         "verified": {
-          "on": "2026-12-04",
+          "on": "2026-12-13",
           "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        }
       },
       {
         "template": "city-ca-encroachment-permit-3",
@@ -20596,17 +20654,16 @@
     "items": [
       {
         "id": "local-licenses",
-        "title": "Check the Milpitas business license rules",
+        "title": "Start a Milpitas business license application",
         "category": "license",
-        "authority": "Milpitas local licensing authority",
-        "description": "Milpitas's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "sources": ["milpitas-0dd39"],
+        "authority": "City of Milpitas Business License Center",
+        "description": "Use the city’s first-time application for your business type through the HdL portal or the appropriate paper application. For a new business based in Milpitas, the city routes the application for planning and, where applicable, building review; follow the instructions for your application type before paying.",
+        "sources": ["milpitas-gov-243-apply"],
         "schedule": {
           "frequency": "once"
         },
         "fee": {
-          "basis": "varies",
-          "note": "State-licensed contractors pay $89 for six months or $104 for one year; other fees depend on business type."
+          "basis": "varies"
         },
         "penalty": {
           "basis": "not_stated",
@@ -20615,10 +20672,15 @@
           }
         },
         "verified": {
-          "on": "2026-12-04",
+          "on": "2026-12-13",
           "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        }
       },
       {
         "template": "city-ca-building-permit-2",
@@ -22257,29 +22319,24 @@
     "items": [
       {
         "id": "local-licenses",
-        "title": "Check the Pleasanton business license rules",
+        "title": "Apply for a new Pleasanton business license before opening",
         "category": "license",
-        "authority": "Pleasanton local licensing authority",
-        "description": "Pleasanton's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "authority": "City of Pleasanton Business License Division",
+        "description": "Submit the initial business license application before covered operations in Pleasanton. For an address inside the city, use the appropriate zoning compliance application before issuance. Businesses based outside Pleasanton but working inside it use the business license application without the city-site zoning form. Check any applicable exemption.",
         "sources": ["cityofpleasant-2cb60"],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": "Tax based on gross receipts with a $25 minimum, plus a $4 state fee."
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 50,
-          "percentPerMonth": 5,
-          "note": "A 5% cumulative penalty for each month unpaid after a 30-day grace period, up to 50% (a 2013 staff report; the city has proposed 25% then 50%)."
+          "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
+          "on": "2026-12-13",
           "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        }
       },
       {
         "id": "pleasanton-ca.city-lodging-tax-filing",
@@ -22320,7 +22377,11 @@
         "category": "filing",
         "authority": "Pleasanton local licensing authority",
         "description": "Pleasanton’s business licenses follow the calendar year and expire December 31. Review the city’s latest January renewal instructions and report gross receipts or operating expenses as applicable. For a newly opened business, check whether annualized figures are required. An address change generally needs additional paperwork rather than standard online renewal.",
-        "sources": ["cityofpleasant-2cb60", "cityofpleasant-67014"],
+        "sources": [
+          "cityofpleasant-2cb60",
+          "cityofpleasant-67014",
+          "pleasanton-municipal-code-license-taxes-192"
+        ],
         "schedule": {
           "frequency": "ongoing"
         },
@@ -22328,7 +22389,12 @@
           "on": "2026-12-12",
           "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "percent",
+          "rate": 50,
+          "note": "The municipal code sets a 25% penalty on February 1 and a noncumulative 50% penalty on March 1 for late annual tax. Check the current renewal instructions."
+        }
       },
       {
         "id": "project-building-trade-permits",
@@ -22368,6 +22434,37 @@
           "level": "check"
         },
         "obligationType": "building_permit"
+      },
+      {
+        "id": "home-occupation-application",
+        "category": "permit",
+        "obligationType": "home_occupation",
+        "title": "File Pleasanton’s zoning application for a business in your home",
+        "description": "Use Pleasanton’s home-business zoning form even when the activity meets the city’s exempt home occupation standards. If the proposed activity does not meet those standards, check with Planning for the appropriate separate approval. The business license is a separate filing where required.",
+        "authority": "City of Pleasanton Planning Division",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "sources": ["pleasanton-city-home-occupation-192"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -22837,11 +22934,11 @@
     "items": [
       {
         "id": "dublin-ca.local-licenses",
-        "title": "Obtain a Dublin business license or tax certificate",
+        "title": "Apply for an initial City of Dublin business license",
         "category": "license",
-        "authority": "Dublin local licensing authority",
-        "description": "Dublin's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "sources": ["dublin-49924"],
+        "authority": "City of Dublin Business Licensing",
+        "description": "Submit the city’s new application for a business based in Dublin or a business based elsewhere that conducts covered activity within Dublin. If your business is based at a Dublin residence, attach the Home Occupation Supplemental Questionnaire. Use the separate renewal process for an existing registration.",
+        "sources": ["dublin-city-license-application-192"],
         "schedule": {
           "frequency": "once"
         },
@@ -22850,24 +22947,51 @@
           "note": "New license; renewals are $29, plus the $4 CASp fee.",
           "amount": 108
         },
-        "penalty": {
-          "basis": "percent",
-          "rate": 100,
-          "percentPerMonth": 25,
-          "note": "25% of the unpaid registration fee for each month or part of a month starting 30 days after expiration, up to 100%, plus 1.5% monthly interest and a $17 processing fee."
-        },
         "verified": {
-          "on": "2026-12-04"
+          "on": "2026-12-13",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        }
       },
       {
         "template": "city-ca-building-permit",
         "sources": ["dublin-356a6"]
       },
       {
-        "template": "city-ca-home-occupation-permit",
-        "sources": ["dublin-277dc"]
+        "id": "home-occupation-permit",
+        "category": "permit",
+        "obligationType": "home_occupation",
+        "title": "Submit Dublin’s Home Occupation Supplemental Questionnaire",
+        "description": "For a Dublin home business, complete the city’s Home Occupation Supplemental Questionnaire with the business license application. Dublin Planning uses the questionnaire to check compliance with its home occupation rules before the business begins operations.",
+        "authority": "City of Dublin Planning Division",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "sources": ["dublin-277dc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "supersedes": ["local.home-occupation"]
       },
       {
         "id": "dublin-ca.city-lodging-tax-filing",
@@ -22913,7 +23037,10 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 100,
+          "percentPerMonth": 25,
+          "note": "The code adds 25% for each month or partial month beginning 30 days after expiration, up to 100%, plus separate 1.5% monthly interest on the overdue fee."
         },
         "verified": {
           "on": "2026-12-12",
@@ -45542,6 +45669,27 @@
     "sources": ["elcerrito-6fa35"],
     "idPrefix": "el-cerrito",
     "items": [
+      {
+        "id": "initial-local-business-registration",
+        "category": "license",
+        "obligationType": "business_license",
+        "title": "Submit a new El Cerrito Business License Tax Certificate application",
+        "description": "Use the city’s new Business License Tax application, not the renewal form. The tax certificate does not by itself authorize the site or activity; confirm separately which city approvals apply. Use the current form for the applicable fiscal year and any contractor term that applies to your work.",
+        "authority": "City of El Cerrito Community Development Department",
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "sources": ["el-cerrito-city-license-application-192"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        }
+      },
       {
         "id": "business-license",
         "title": "Obtain a El Cerrito business license or tax certificate",
