@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, planLaunch } from "../src";
+import { buildCalendar, evaluate, planLaunch } from "../src";
+import { stateInfo } from "../src/data";
 
 const plan = (city: string, county: string) =>
   planLaunch({ state: "CA", city, county, entityType: "llc" }, { startDate: "2026-12-11" });
@@ -78,5 +79,31 @@ describe("California initial filings and licenses", () => {
     expect(
       step("Alameda", "Alameda", "Obtain Alameda zoning clearance for your business location"),
     ).toBeDefined();
+  });
+});
+
+describe("California formation fees and agency sources", () => {
+  it("includes the domestic LLC filing fee in the launch checklist and one-time cost lines", () => {
+    const profile = { state: "CA", county: "Sacramento", city: "Sacramento", entityType: "llc" } as const;
+    const launch = planLaunch(profile, { startDate: "2026-12-13" });
+    const filing = launch.steps.find((s) => s.item.ruleId === "state.formation");
+    expect(filing).toMatchObject({
+      phase: "form",
+      item: { cost: { basis: "flat", amount: 70, currency: "USD" } },
+    });
+    expect(launch.costs.lines.find((line) => line.id === filing?.item.id)).toMatchObject({
+      amount: 70,
+      frequency: "once",
+      perYear: 0,
+    });
+    expect(
+      evaluate({ ...profile, isFormed: true }).items.some((item) => item.ruleId === "state.formation"),
+    ).toBe(false);
+  });
+
+  it("links EDD payroll guidance separately from DIR workplace notices", () => {
+    const state = stateInfo("CA");
+    expect(state.labor.url).toEqual(["https://edd.ca.gov/en/payroll_taxes/"]);
+    expect(state.links.laborPosters).toContain("https://www.dir.ca.gov/dlse/RequiredPosters.html");
   });
 });
