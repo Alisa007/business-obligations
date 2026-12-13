@@ -1086,8 +1086,8 @@
         "title": "Register a new Burbank business tax account",
         "category": "license",
         "authority": "City of Burbank Community Development Department",
-        "description": "Use the city’s HdL portal for the first business tax application. Some activities also require a separate regulatory business license. An outside contractor performing a construction project in Burbank pays the separate contractor business tax per job when the building permit is issued.",
-        "sources": ["burbankca-7b076"],
+        "description": "Use the city’s HdL portal for the first business tax application. Some activities also require a separate regulatory business license. An outside contractor performing a construction project in Burbank pays the separate contractor business tax per job when the building permit is issued. For an office-type business at a Burbank residence, the Home Occupation Permit is the home-business tax account pathway.",
+        "sources": ["burbankca-7b076", "burbankca-1f9fa"],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
           "op": "!=",
@@ -1277,6 +1277,37 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Use Burbank’s Home Occupation Permit and Business Tax Account",
+        "category": "permit",
+        "description": "For a covered office-type business based at a Burbank residence, apply for the Home Occupation Permit before opening. The city treats it as a permit and a Business Tax Account for the home business. For the ordinary office-type pathway, employees may work elsewhere but not at the residence.",
+        "authority": "City of Burbank Community Development Department",
+        "sources": ["burbankca-1f9fa"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -1630,6 +1661,40 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Submit Chula Vista’s Home Occupation Permit with the new license application",
+        "category": "permit",
+        "description": "For a covered business operating from a Chula Vista residence, include the Home Occupation Permit application with the city business license application. The home business must be secondary to the residential use. A mobile business without commercial premises may use a local home address under the home occupation rules.",
+        "authority": "City of Chula Vista Finance Department",
+        "sources": [
+          "chula-vista-ca-initial-local-business-registration",
+          "chula-vista-home-occupation-194-guide"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -2339,6 +2404,37 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Complete Costa Mesa’s Home Occupation Permit application",
+        "category": "permit",
+        "description": "For a covered business based at a Costa Mesa residence, complete the city’s Home Occupation Permit application as well as its business license application. Use the residential permit form rather than assuming the new business license alone clears the home location.",
+        "authority": "City of Costa Mesa Business Licensing",
+        "sources": ["costa-mesa-home-occupation-194", "costa-mesa-home-occupation-194-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -2396,8 +2492,35 @@
         "obligationType": "business_license"
       },
       {
-        "template": "city-ca-home-occupation-permit-2",
-        "sources": ["dalycity-62b3f"]
+        "id": "home-occupation-permit",
+        "title": "Submit the Daly City home permit and business license together",
+        "category": "permit",
+        "description": "Review Daly City’s home occupation standards and send the signed Home Occupation Permit and business license applications together to Finance. The city routes them for concurrent review; wait for both approvals before operating.",
+        "authority": "Daly City Finance Department",
+        "sources": ["dalycity-62b3f"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "id": "minimum-wage",
@@ -3209,6 +3332,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Check Escondido’s minor or major home occupation classification",
+        "category": "permit",
+        "description": "Get the city business license before operating a covered business from an Escondido dwelling. Article 44 applies different zoning standards to minor and major home occupations; ask the city which category and supplemental paperwork apply. Check the separate standards in Article 44 if operating a cottage food business or microenterprise home kitchen.",
+        "authority": "City of Escondido Business License Division",
+        "sources": ["escondido-home-occupation-194"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -3280,25 +3434,34 @@
       },
       {
         "id": "home-occupation-permit",
-        "title": "Obtain a Fairfield home-occupation permit when applicable",
+        "title": "File Fairfield’s Home Occupation Permit as a Fairfield resident business",
         "category": "permit",
+        "description": "For a covered business based in a Fairfield residence, submit the Home Occupation Permit application and its fee with the city business license application. Fairfield distinguishes home businesses based outside city limits from those in the city and says the home occupation fee does not apply to the former.",
         "authority": "City of Fairfield Community Development",
-        "description": "Fairfield requires home-based businesses to complete a Home Occupation Permit application along with the business-license application.",
         "sources": ["fairfield-b4353"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
         "schedule": {
           "frequency": "once"
         },
-        "fee": {
-          "basis": "varies",
-          "note": "Fees depend on the business classification and estimated gross receipts under the city's license tax table."
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
         },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
-        },
-        "obligationType": "home_occupation"
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-building-permit",
@@ -3414,13 +3577,35 @@
         "sources": ["fremont-8caee"]
       },
       {
-        "template": "city-ca-home-occupation-permit",
-        "sources": ["fremont-3bc10"],
-        "fee": {
-          "basis": "flat",
-          "note": "$30 business tax registration plus $42 five-year home occupation permit.",
-          "amount": 72
-        }
+        "id": "home-occupation-permit",
+        "title": "Apply in Fremont’s planning portal for a Home Occupation Permit",
+        "category": "permit",
+        "description": "For a covered business at a Fremont residence, apply in Citizen Access for the planning Home Occupation Permit and complete the separate city Business Tax application. The home permit and annual tax registration run on different cycles; check the current planning fee instead of treating both charges as a single permit fee.",
+        "authority": "City of Fremont Planning Division",
+        "sources": ["fremont-3bc10", "fremont-home-occupation-194-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-local-fire",
@@ -3854,8 +4039,35 @@
         "sources": ["cityoffullerto-3865b"]
       },
       {
-        "template": "city-ca-home-occupation-permit",
-        "sources": ["cityoffullerto-650f7"]
+        "id": "home-occupation-permit",
+        "title": "Acknowledge Fullerton’s home occupation rules on the registration application",
+        "category": "permit",
+        "description": "Review Fullerton’s Home Occupation Agreement before registering a covered home business. Acknowledge the rules in the city Business Registration application. The city’s online instructions say to select business activity code 49 for a qualifying business based at a Fullerton residence.",
+        "authority": "City of Fullerton Business Registration Division",
+        "sources": ["cityoffullerto-650f7", "fullerton-home-occupation-194-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-local-fire",
@@ -5250,6 +5462,37 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Complete Irvine’s residential Home Occupation Permit section",
+        "category": "permit",
+        "description": "For a covered business based at an Irvine residence, use the residential Home Occupation Permit section of the city’s business license application rather than its commercial zoning checklist. Review and affirm the residential standards, including the limits on on-site customer activity and on employees physically working there.",
+        "authority": "City of Irvine Business Licensing",
+        "sources": ["irvine-home-occupation-194"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -15522,6 +15765,37 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Complete West Covina’s Home Occupation Form for a residential business",
+        "category": "permit",
+        "description": "For a covered business operating from a West Covina dwelling, use the Home Occupation Form in the city license portal and check the residential standards in section 26-120. For ordinary home occupations, the code limits the business area to the smaller of one room or 200 square feet. Check the separate requirements for activities not covered by the ordinary home occupation rules.",
+        "authority": "City of West Covina Business Licensing",
+        "sources": ["westcovina-bdcac", "west-covina-home-occupation-194-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
