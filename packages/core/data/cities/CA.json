@@ -11980,6 +11980,39 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "sidewalk-vending-city-process",
+        "title": "Use Stockton’s sidewalk vendor business license process",
+        "category": "permit",
+        "authority": "City of Stockton Finance Department",
+        "description": "Obtain the city business license under the street and sidewalk vendor procedure. Check the requirements for your setup and product, including applicable county health approval for food. Park vending can also require a public property use fee; do not assume the same fee applies to ordinary sidewalk vending.",
+        "sources": [
+          "stockton-sidewalk-vending-city-process",
+          "stockton-sidewalk-vending-city-process-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -14937,6 +14970,36 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "truck-vending-city-process",
+        "title": "Get Tracy’s Mobile Food Vendor License",
+        "category": "permit",
+        "authority": "City of Tracy Planning Division",
+        "description": "Submit the Mobile Food Vendor License application to Planning before operating a covered food truck in Tracy. Include the San Joaquin County mobile food facility health permit and use the city’s site requirements to check the proposed location. Ask Planning which process applies at an authorized temporary event.",
+        "sources": ["tracy-truck-vending-city-process", "tracy-truck-vending-city-process-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -22596,6 +22659,66 @@
           "level": "check"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "sidewalk-vending-city-process",
+        "title": "Apply through Lodi’s sidewalk vending process",
+        "category": "permit",
+        "authority": "City of Lodi Community Improvement",
+        "description": "Use the sidewalk vendor application for a nonmotorized cart or stand. Lodi lists a peddler’s license, city business license and city-approved encroachment permit. For food sales, confirm county health requirements and obtain Fire Marshal sign-off when vending hot food.",
+        "sources": ["lodi-sidewalk-vending-city-process", "lodi-sidewalk-vending-city-process-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "truck-vending-city-process",
+        "title": "Apply for Lodi’s food truck permit",
+        "category": "permit",
+        "authority": "City of Lodi Community Improvement",
+        "description": "Use the city food vendor application for the approved private location or the public right-of-way route. Lodi lists a peddler’s license, business license, county health permit and Fire Marshal sign-off for hot food. Check separately whether an authorized special event changes the usual permitting process.",
+        "sources": ["lodi-sidewalk-vending-city-process"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -31676,6 +31799,36 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "truck-vending-city-process",
+        "title": "File Lathrop’s Motorized Food Wagon application",
+        "category": "permit",
+        "authority": "City of Lathrop Finance Department",
+        "description": "Submit the city Motorized Food Wagon application and complete the city Police Department Live Scan background check for the applicable motorized food vending business. Obtain the city business license and the applicable San Joaquin County health approval separately.",
+        "sources": ["ci-00b5d", "escalon-city-food-truck-permit-to-operate-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -44833,6 +44986,36 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "sidewalk-vending-city-process",
+        "title": "Check Escalon’s sidewalk vending location rules",
+        "category": "permit",
+        "authority": "City of Escalon Police Department",
+        "description": "Use Escalon’s sidewalk vendor rules rather than the motorized food vendor permit route. A stationary sidewalk vendor cannot operate in exclusively residential zones. Check the rules for parks and authorized events, and obtain and display any applicable San Joaquin County authorization.",
+        "sources": ["escalon-city-food-truck-permit-to-operate"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -45645,6 +45828,36 @@
           "level": "page_only"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "truck-vending-city-process",
+        "title": "Apply for Galt’s Mobile Food Vendor Permit",
+        "category": "permit",
+        "authority": "City of Galt Planning Division",
+        "description": "Use the Planning Division’s Mobile Food Vendor application and verify that your proposed site is allowed. The city form identifies Light Industrial zoning as the by-right location; do not assume another zone allows the use. County food facility approval is separate from city land-use approval.",
+        "sources": ["galt-truck-vending-city-process", "galt-truck-vending-city-process-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -49779,6 +49992,58 @@
           "level": "page_only"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "sidewalk-vending-city-process",
+        "title": "Apply for Oakdale’s annual permit for a sidewalk food cart",
+        "category": "permit",
+        "authority": "City of Oakdale Community Development",
+        "description": "For a nonmotorized sidewalk food cart, use the city’s annual Temporary Use Permit route under Section 36-29.7. Obtain the city business license and applicable Stanislaus County food permit. Check the code’s exceptions if operating only as part of an authorized event or private catering engagement.",
+        "sources": [
+          "oakdale-sidewalk-vending-city-process",
+          "oakdale-sidewalk-vending-city-process-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending"]
+            },
+            {
+              "any": [
+                {
+                  "field": "foodService",
+                  "op": "==",
+                  "value": true
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["722330"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["mobile-food-facility"]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -51579,6 +51844,36 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "sidewalk-vending-city-process",
+        "title": "Get Ripon’s sidewalk vending permit",
+        "category": "permit",
+        "authority": "City of Ripon Planning Department",
+        "description": "Submit the separate sidewalk vending application to the city and obtain a Ripon business license. Include seller’s permit documentation and the applicable San Joaquin County health permit for food sales. Check whether the proposed site allows stationary or roaming vending.",
+        "sources": ["ripon-sidewalk-vending-city-process", "ripon-sidewalk-vending-city-process-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -51731,6 +52026,39 @@
               "field": "activities",
               "op": "in",
               "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "sidewalk-vending-city-process",
+        "title": "Get Riverbank’s nonmotorized sidewalk vending permit",
+        "category": "permit",
+        "authority": "City of Riverbank Public Works",
+        "description": "Apply to Public Works at least 30 days before the requested permit issuance date. Obtain the city business license as well. The sidewalk permit covers nonmotorized vending; check separate county health requirements if selling food.",
+        "sources": [
+          "riverbank-sidewalk-vending-city-process",
+          "riverbank-sidewalk-vending-city-process-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending"]
             }
           ]
         },
