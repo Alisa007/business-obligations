@@ -67,7 +67,7 @@ function pick(allowed: readonly string[], props: Props = {}): Record<string, Pri
 
 /** The properties an event may carry, or undefined when the event name is not allowed. */
 export function sanitize(name: string, props: Props = {}): Record<string, Primitive> | undefined {
-  const allowed = (ALLOWED as Record<string, readonly string[]>)[name];
+  const allowed = (ALLOWED as Record<string, readonly string[] | undefined>)[name];
   return allowed ? pick(allowed, props) : undefined;
 }
 
@@ -95,8 +95,8 @@ export interface Analytics {
 }
 
 const loadPostHog = async (): Promise<PostHogClient> => {
-  const m = await import("posthog-js");
-  return (m.default ?? m.posthog) as unknown as PostHogClient;
+  const m: { default?: unknown; posthog?: unknown } = await import("posthog-js");
+  return (m.default ?? m.posthog) as PostHogClient;
 };
 
 /**

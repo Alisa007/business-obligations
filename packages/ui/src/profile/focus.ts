@@ -21,7 +21,7 @@ export function focusProfileField(field: string): boolean {
   }
   // A closed section hides its content; its header is the button that controls it.
   const region = row.closest<HTMLElement>('[role="region"]');
-  if (region && region.style.visibility === "hidden") {
+  if (region?.style.visibility === "hidden") {
     document.querySelector<HTMLElement>(`[aria-controls="${CSS.escape(region.id)}"]`)?.click();
   }
   // After the section has had a render to open (its content is focusable as soon as it is visible again).

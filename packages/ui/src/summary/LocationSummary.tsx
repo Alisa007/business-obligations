@@ -50,10 +50,10 @@ export function LocationSummary(props: LocationSummaryProps) {
 
 function LocationSummaryBody({ state, county, city, compact = false, bare = false }: LocationSummaryProps) {
   const { m, date } = useI18n();
-  const stateData = STATES[state];
+  const stateData = (STATES as Partial<typeof STATES>)[state];
   const local = city ? findCity(state, city, county) : county ? findCounty(state, county) : undefined;
   const name = city ?? county ?? stateData?.name ?? state;
-  const status = local ? (local.status ?? (local.items.length ? "rules" : "unverified")) : undefined;
+  const status = local?.status;
   const sources = [...new Set(asList(local?.sourceUrl))];
   const agencies = stateData
     ? ([
@@ -76,7 +76,7 @@ function LocationSummaryBody({ state, county, city, compact = false, bare = fals
           {status ? (
             <Text fontSize="sm" color="placeholder-color">
               {m.summary.status[status]}
-              {local?.checkedOn ? ` · ${m.summary.checkedOn(date(local.checkedOn))}` : ""}
+              {local.checkedOn ? ` · ${m.summary.checkedOn(date(local.checkedOn))}` : ""}
             </Text>
           ) : null}
         </XStack>
@@ -127,9 +127,9 @@ function LocationSummaryBody({ state, county, city, compact = false, bare = fals
         <YStack gap="1">
           <Text>
             {m.summary.status[status]}
-            {local?.checkedOn ? ` · ${m.summary.checkedOn(date(local.checkedOn))}` : ""}
+            {local.checkedOn ? ` · ${m.summary.checkedOn(date(local.checkedOn))}` : ""}
           </Text>
-          {!compact && local?.items.length ? (
+          {!compact && local.items.length ? (
             <YStack gap="1">
               <Text fontWeight="600">{m.summary.localItems}</Text>
               <ul style={{ margin: 0, paddingLeft: 20 }}>

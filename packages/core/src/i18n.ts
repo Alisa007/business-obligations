@@ -232,7 +232,8 @@ export function localizeText(text: string, catalog: Catalog, depth = 0): string 
 
 function localizeItem(item: ComplianceItem, p: ResolvedProfile, catalog: Catalog): LocalizedItem {
   const code = item.state;
-  const messages = (code && catalog.rules?.[`${item.ruleId}:${code}`]) || catalog.rules?.[item.ruleId] || {};
+  const messages =
+    (code ? catalog.rules?.[`${item.ruleId}:${code}`] : undefined) ?? catalog.rules?.[item.ruleId] ?? {};
   const values = {
     state: code ? stateName(code) : undefined,
     stateCode: code,
@@ -243,7 +244,7 @@ function localizeItem(item: ComplianceItem, p: ResolvedProfile, catalog: Catalog
     title: item.title,
     deadline: item.deadline,
     nextDue: item.nextDue,
-    amount: item.cost?.amount,
+    amount: item.cost.amount,
     formationState: stateName(p.formationState),
     entityType: catalog.entityTypes?.[p.entityType] ?? p.entityType,
     formId: item.formId,
@@ -263,7 +264,7 @@ function localizeItem(item: ComplianceItem, p: ResolvedProfile, catalog: Catalog
     ...(item.renewal !== undefined ? { renewal: text(item.renewal) } : {}),
     ...(item.processingTime !== undefined ? { processingTime: text(item.processingTime) } : {}),
     ...(item.exemptions ? { exemptions: item.exemptions.map(text) } : {}),
-    ...(item.cost?.note !== undefined ? { cost: { ...item.cost, note: text(item.cost.note) } } : {}),
+    ...(item.cost.note !== undefined ? { cost: { ...item.cost, note: text(item.cost.note) } } : {}),
     ...(item.penalty?.note !== undefined
       ? { penalty: { ...item.penalty, note: text(item.penalty.note) } }
       : {}),
@@ -277,9 +278,7 @@ function localizeItem(item: ComplianceItem, p: ResolvedProfile, catalog: Catalog
       ...(item.filingMethod
         ? { filingMethod: item.filingMethod.map((m) => catalog.filingMethods?.[m] ?? m) }
         : {}),
-      ...(item.provenance
-        ? { confidence: catalog.confidence?.[item.provenance.confidence] ?? item.provenance.confidence }
-        : {}),
+      confidence: catalog.confidence?.[item.provenance.confidence] ?? item.provenance.confidence,
     },
   };
 }

@@ -1,5 +1,5 @@
 import { evaluate, listRules, scopedRules, type EvaluateOptions } from "./engine";
-import type { BusinessProfile, ResolvedProfile, Rule } from "./types";
+import type { BusinessProfile, Rule } from "./types";
 
 type Field = keyof BusinessProfile;
 

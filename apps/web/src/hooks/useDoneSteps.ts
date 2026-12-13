@@ -10,9 +10,9 @@ export function useDoneSteps() {
 
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+      const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]");
       if (Array.isArray(saved)) {
-        setDone(new Set(saved.filter((x) => typeof x === "string")));
+        setDone(new Set(saved.filter((x): x is string => typeof x === "string")));
       }
     } catch {
       /* unavailable or corrupt: start empty */

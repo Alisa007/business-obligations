@@ -42,9 +42,9 @@ function toEvent(item: ComplianceItem, date: string): CalendarEvent {
     category: item.category,
     frequency: item.frequency,
     ...(item.deadline ? { deadline: item.deadline } : {}),
-    ...(item.cost ? { cost: item.cost } : {}),
+    cost: item.cost,
     ...(item.penalty ? { penalty: item.penalty } : {}),
-    ...(item.url ? { url: item.url } : {}),
+    url: item.url,
   };
 }
 

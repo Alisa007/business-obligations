@@ -93,7 +93,11 @@ export function Playground() {
   // typing is not a calculation per key; there is no button to press. Without a complete ZIP there is nothing to show.
   const key = writeProfileQuery("", choices);
   const choicesRef = useRef(choices);
-  choicesRef.current = choices;
+  const analyticsRef = useRef(analytics);
+  useEffect(() => {
+    choicesRef.current = choices;
+    analyticsRef.current = analytics;
+  });
   // The first plan, for an address that already has details, is worked out at once; only later changes wait.
   const firstRun = useRef(true);
   useEffect(() => {
@@ -102,7 +106,8 @@ export function Playground() {
     const federalOnly = !/^\d{5}$/.test(state.zip);
     let current = true;
     const delay = firstRun.current ? 0 : RECALCULATE_DELAY_MS;
-    const timer = setTimeout(async () => {
+    const run = async () => {
+      const analytics = analyticsRef.current;
       firstRun.current = false;
       try {
         const place = federalOnly ? undefined : await lookupPlace(state.zip);
@@ -149,7 +154,8 @@ export function Playground() {
         setData(undefined);
         setError(message);
       }
-    }, delay);
+    };
+    const timer = setTimeout(() => void run(), delay);
     return () => {
       current = false;
       clearTimeout(timer);
