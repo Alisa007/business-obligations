@@ -135,7 +135,7 @@ export const californiaHomeFoodRule: Rule = {
         ? "Check your cottage food registration or permit"
         : "Check local licensing for a microenterprise home kitchen",
       description: cottage
-        ? "For eligible shelf-stable foods made in a private home, Class A is for direct sales and requires local registration. Class B also allows authorized indirect sales through permitted third parties and requires a local permit. See the approved foods list and confirm sales limits and local requirements before operating."
+        ? "For eligible shelf-stable foods made in a private home, Class A is for direct sales and requires local registration. Class B also allows authorized indirect sales through permitted third parties and requires a local permit. Review CDPH's approved foods and cottage food requirements, including food preparation, packaging and sanitation, and confirm sales limits and local requirements before operating."
         : "A Microenterprise Home Kitchen Operation can serve eligible meals from a private home only in jurisdictions that have opted in. Confirm availability and obtain the local environmental health permit before operating if eligible. Rules limit meals and sales and require food safety training and inspection. This is not a cottage-food registration or an ordinary commercial restaurant permit.",
       authority: "Local environmental health agency",
       category: "permit",
@@ -148,6 +148,7 @@ export const californiaHomeFoodRule: Rule = {
       url: cottage
         ? [
             "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/CottageFoodOperations.aspx",
+            "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/CFORequirements.aspx",
           ]
         : [
             "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/GeneralPermitRequirementsMEHKO.aspx",
