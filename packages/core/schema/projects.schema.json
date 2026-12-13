@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Alisa007/business-obligations/schema/projects.schema.json",
+  "title": "Obligations of a construction project",
+  "description": "Items that apply when a profile names construction `projectTypes`, evaluated by the `project.<id>` rules. Sources are ids in data/project-sources.json.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "title",
+      "category",
+      "authority",
+      "description",
+      "sources",
+      "appliesWhen",
+      "schedule",
+      "verified",
+      "jurisdiction",
+      "reason"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "title": {
+        "type": "string",
+        "minLength": 10
+      },
+      "category": {
+        "$ref": "local-item.schema.json#/properties/category"
+      },
+      "authority": {
+        "type": "string",
+        "minLength": 3
+      },
+      "description": {
+        "type": "string",
+        "minLength": 20
+      },
+      "sources": {
+        "$ref": "common.schema.json#/$defs/sourceIds"
+      },
+      "appliesWhen": {
+        "$ref": "condition.schema.json"
+      },
+      "schedule": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["frequency"],
+        "properties": {
+          "frequency": {
+            "const": "per_event"
+          }
+        }
+      },
+      "verified": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["on"],
+        "properties": {
+          "on": {
+            "$ref": "common.schema.json#/$defs/isoDate"
+          },
+          "level": {
+            "const": "check",
+            "description": "Confirmed, but still something to look at rather than a plain obligation."
+          }
+        }
+      },
+      "jurisdiction": {
+        "enum": ["federal", "state"]
+      },
+      "state": {
+        "$ref": "common.schema.json#/$defs/stateCode",
+        "description": "The state, for an item of a state's law."
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 10,
+        "description": "Why the item is shown, in the profile's terms."
+      }
+    }
+  }
+}

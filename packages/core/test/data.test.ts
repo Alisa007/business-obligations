@@ -540,6 +540,17 @@ describe("local and profession data schemas", () => {
     countyFile(read(`data/counties/${f}`));
     expect(countyFile.errors ?? []).toEqual([]);
   });
+  it("projects.json matches the schema and uses every source it names", () => {
+    const validate = local.compile(read("schema/projects.schema.json"));
+    const projects = read("data/projects.json") as { id: string; sources: string[] }[];
+    validate(projects);
+    expect(validate.errors ?? []).toEqual([]);
+    const registry = read("data/project-sources.json") as Record<string, string>;
+    const used = new Set(projects.flatMap((x) => x.sources));
+    expect([...used].filter((id) => !(id in registry))).toEqual([]);
+    expect(Object.keys(registry).filter((id) => !used.has(id))).toEqual([]);
+    expect(new Set(projects.map((x) => x.id)).size).toBe(projects.length);
+  });
   it("professions.json matches the schema", () => {
     const validate = local.compile(read("schema/professions.schema.json"));
     validate(read("data/professions.json"));
