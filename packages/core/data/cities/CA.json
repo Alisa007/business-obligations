@@ -14154,6 +14154,92 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "initial-rental-housing-license",
+        "title": "Register covered Hesperia rental housing and complete the initial inspection",
+        "category": "license",
+        "authority": "City of Hesperia Code Enforcement",
+        "description": "Covered residential rental properties must enroll in the city's Rental Housing Business License and Inspection Program. Use the new rental housing application, pay applicable fees and complete the city inspection. Check Chapter 5.72 exemptions, including certain owner-occupied arrangements; an ordinary short-stay hotel or motel is not this program.",
+        "sources": ["hesperia-rental-housing-program"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["531110"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "renew-rental-housing-license",
+        "title": "Renew Hesperia rental housing in the assigned month",
+        "category": "license",
+        "authority": "City of Hesperia Code Enforcement",
+        "description": "Use the annual rental housing renewal application for the property's assigned month. If the city approves self-certification, follow its affidavit, checklist and photo instructions; otherwise follow the city inspection process. An owner using a property manager for renewal must include the local agent authorization. Use the date on the city notice.",
+        "sources": ["hesperia-rental-housing-program"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["531110"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -25733,6 +25819,161 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "new-location-zoning-clearance",
+        "title": "Get Yucaipa zoning clearance before opening or moving to a site",
+        "category": "permit",
+        "authority": "City of Yucaipa Planning Division",
+        "description": "The city requires one-time zoning clearance when opening a new business location or relocating within Yucaipa. Use the Yucaipa Permit Exchange; the end of universal annual business licensing did not remove this site approval or industry-specific permits.",
+        "sources": ["yucaipa-6ee18", "yucaipa-gov-zoning-clearance"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Check Yucaipa home occupation approval beyond a home office",
+        "category": "permit",
+        "authority": "City of Yucaipa Planning Division",
+        "description": "The city says ordinary telework does not require a Home Occupation Permit. Check and apply through the Permit Exchange for a covered business that uses the residence beyond a home office or has customer visits. Any zoning clearance or industry-specific approvals are separate.",
+        "sources": ["yucaipa-6ee18"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "sidewalk-itinerant-vendor-permit",
+        "title": "Get Yucaipa's itinerant vendor permit for sidewalk vending",
+        "category": "permit",
+        "authority": "City of Yucaipa Planning Division",
+        "description": "Chapter 5.12 generally requires an itinerant vendor permit before sidewalk sales. Use the city application; a covered food vendor also needs appropriate county health approval. For vending tied to a city-permitted special event, check that event approval and its conditions separately.",
+        "sources": ["yucaipa-sidewalk-vending-code", "yucaipa-6ee18"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending", "sidewalk-vendor"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "food-truck-itinerant-vendor-permit",
+        "title": "Check the Yucaipa food truck permit and its special-event exceptions",
+        "category": "permit",
+        "authority": "City of Yucaipa Planning Division",
+        "description": "Use the food truck itinerary and vehicle requirements in Chapter 5.13 when applying for the city itinerant vendor permit. Check specific event exceptions before using that route; a city-approved special event can exempt a truck that meets the event permit conditions. County health approval is separate.",
+        "sources": ["yucaipa-food-truck-code", "yucaipa-food-truck-exceptions", "yucaipa-6ee18"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "rental-dwelling-special-business-license",
+        "title": "Use Yucaipa's special business license process for rental dwellings",
+        "category": "license",
+        "authority": "City of Yucaipa Business Licensing",
+        "description": "Owners of covered rental dwelling units are among the categories still licensed by Yucaipa. Use the Special Business License application in the Yucaipa Permit Exchange. Check the city's rental classification rather than assuming the general license exemption applies.",
+        "sources": ["yucaipa-6ee18", "yucaipa-rental-license-code"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["531110"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },

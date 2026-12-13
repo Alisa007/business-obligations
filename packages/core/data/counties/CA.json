@@ -5276,27 +5276,36 @@
           "san-bernardino-county-quarterly-occupancy-tax-form"
         ],
         "appliesWhen": {
-          "any": [
+          "all": [
             {
-              "field": "naics",
-              "op": "startsWith",
-              "value": ["721110", "721191"]
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
             },
             {
-              "field": "activities",
-              "op": "in",
-              "value": [
-                "hotel",
-                "motel",
-                "bed-and-breakfast",
-                "bed_and_breakfast",
-                "lodging",
-                "short-term-rental",
-                "short_term_rental",
-                "vacation-rental",
-                "vacation_rental",
-                "homestay",
-                "homeshare"
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["721110", "721191"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "hotel",
+                    "motel",
+                    "bed-and-breakfast",
+                    "bed_and_breakfast",
+                    "lodging",
+                    "short-term-rental",
+                    "short_term_rental",
+                    "vacation-rental",
+                    "vacation_rental",
+                    "homestay",
+                    "homeshare"
+                  ]
+                }
               ]
             }
           ]
@@ -5309,6 +5318,130 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "hotel-motel-license",
+        "title": "Obtain the county Hotel/Motel Business License for an unincorporated site",
+        "category": "license",
+        "authority": "San Bernardino County Code Enforcement",
+        "description": "Use the county Hotel/Motel Business License application for a covered hotel or motel in an unincorporated area. Complete the county inspection sign-offs and fingerprinting. A buyer of an existing hotel or motel must include the bill of sale. The operating license is separate from lodging tax registration and returns.",
+        "sources": ["san-bernardino-county-hotel-motel-license"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["721110"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["hotel", "motel"]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "rental-dwelling-unit-license",
+        "title": "Check the county Rental Dwelling Unit License for stays of 30 days or more",
+        "category": "license",
+        "authority": "San Bernardino County Code Enforcement",
+        "description": "For a covered single-family or multifamily dwelling in unincorporated San Bernardino County, use the Rental Dwelling Unit License process. The county describes stays of 30 consecutive days or more within a consecutive 12-month period. Check each unit and use the separate short-term program for an eligible vacation rental.",
+        "sources": [
+          "san-bernardino-county-rental-dwelling-license",
+          "san-bernardino-county-rental-dwelling-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["531110"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "unincorporated-short-term-rental-permit",
+        "title": "Check the county short-term rental permit for mountain and desert dwellings",
+        "category": "permit",
+        "authority": "San Bernardino County Short-Term Rental Program",
+        "description": "The county accepts applications for dwellings in the unincorporated Mountain and Desert areas. Confirm the parcel is eligible and obtain the county short-term rental permit before advertising or renting. Use the county's application and inspection process; lodging tax registration is separate.",
+        "sources": ["san-bernardino-county-str-apply"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "vacation-rental",
+                "homestay",
+                "homeshare"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
         "requiresUnincorporatedLocation": true
       }
     ]
