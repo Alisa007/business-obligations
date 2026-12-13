@@ -16,6 +16,7 @@ import {
   californiaStormwaterLicenseRule,
 } from "./california-permits";
 import { californiaChildCareChecklist, isCaliforniaFamilyChildCareHome } from "./california-local-audit";
+import { source } from "./sources";
 
 const auth = industryAuthorities;
 
@@ -76,9 +77,9 @@ export const industryRules: Rule[] = [
               frequency: "once",
               cost: { basis: "varies", currency: "USD" },
               url: [
-                "https://ldh.la.gov/page/632",
-                "https://ldh.la.gov/page/for-existing-businesses",
-                "https://ldh.la.gov/assets/oph/center-phch/center-ph/tuber/louisianaadministrativecodetitle51publichealthsanitarycodejan2010.pdf#page=584",
+                source("la-page-632"),
+                source("la-page-for-existing-businesses"),
+                source("la-tuber-louisianaadministrativecodetitle51publichealthsanitarycodejan2010"),
               ],
               reason: "Industry is restaurant / food service",
             },
@@ -92,10 +93,7 @@ export const industryRules: Rule[] = [
                 "A covered retail food establishment generally needs one owner, manager or employee with the Louisiana Department of Health food safety certificate posted at that location. This is separate from the training company's certificate or a food handler card. Check the state exemptions and use a separate certificate holder for each covered location.",
               frequency: "ongoing",
               cost: { basis: "flat", amount: 25, currency: "USD" },
-              url: [
-                "https://ldh.la.gov/page/food-safety-certification",
-                "https://ldh.la.gov/assets/oph/Center-EH/sanitarian/retailfood/FSC-FAQs-8-2025.pdf",
-              ],
+              url: [source("la-page-food-safety-certification"), source("la-retailfood-fsc-faqs-8-2025")],
               reason: "Industry is restaurant / food service",
             },
           ]
@@ -157,9 +155,7 @@ export const industryRules: Rule[] = [
               "Check which license classification you need before bidding or working. California active licenses renew every two years and renewed inactive licenses every four years. Use the expiration in your license record.",
             kind: "prompt",
             frequency: "ongoing",
-            url: [
-              "https://www.cslb.ca.gov/contractors/maintain_license/renew_license/general_renewal_information.aspx",
-            ],
+            url: [source("ca-renew-license-general-renewal-information")],
             reason: "Industry is construction",
           }
         : p.state === "LA" && (evaluationDate() ?? "2026-08-01") >= "2026-08-01"
@@ -176,9 +172,9 @@ export const industryRules: Rule[] = [
               verificationLevel: "page_only",
               cost: { basis: "varies", currency: "USD" },
               url: [
-                "https://lslbc.louisiana.gov/rules-and-regulations/",
-                "https://lslbc.louisiana.gov/wp-content/uploads/LSLBC_Memorandum_Statutory_Changes_July_13_2026_REVISED.pdf",
-                "https://www.lslbc.louisiana.gov/types-of-licenses/",
+                source("louisiana-rules-and-regulations"),
+                source("louisiana-uploads-lslbc-memorandum-statutory-changes-july-13-2026-revised"),
+                source("louisiana-types-of-licenses"),
               ],
               reason: "Industry is construction",
             }
@@ -243,7 +239,7 @@ export const industryRules: Rule[] = [
       formId: "Notice of Intent (NOI)",
       filingMethod: ["online"],
       reason: `Construction site disturbs ${p.disturbedAcres} acres (one acre or more triggers coverage)`,
-      url: ["https://www.epa.gov/npdes/stormwater-discharges-construction-activities"],
+      url: [source("epa-npdes-stormwater-discharges-construction-activities")],
     }),
   },
   {
@@ -342,15 +338,11 @@ export const industryRules: Rule[] = [
           "National Provider Identifier for billing and HIPAA privacy/security program for covered entities.",
         frequency: "once",
         reason: "Industry is healthcare",
-        url: [
-          "https://www.cms.gov/regulations-and-guidance/administrative-simplification/nationalprovidentstand",
-        ],
+        url: [source("cms-administrative-simplification-nationalprovidentstand")],
         provenance: {
           confidence: "checked",
           checkedOn: "2026-10-19",
-          sources: [
-            "https://www.cms.gov/regulations-and-guidance/administrative-simplification/nationalprovidentstand",
-          ],
+          sources: [source("cms-administrative-simplification-nationalprovidentstand")],
         },
       },
     ],
@@ -421,11 +413,11 @@ export const industryRules: Rule[] = [
             "Cannabis businesses remain subject to the federal Controlled Substances Act; while cannabis is a Schedule I or II substance, IRC §280E limits deductions for businesses trafficking in it. Banking and interstate commerce restrictions also apply.",
           frequency: "ongoing" as const,
           reason: "Industry is cannabis",
-          url: ["https://www.irs.gov/newsroom/news-releases-for-june-2024"],
+          url: [source("irs-newsroom-news-releases-for-june-2024")],
           provenance: {
             confidence: "checked",
             checkedOn: "2026-10-19",
-            sources: ["https://www.irs.gov/newsroom/news-releases-for-june-2024"],
+            sources: [source("irs-newsroom-news-releases-for-june-2024")],
           },
         },
       ];
@@ -478,11 +470,11 @@ export const industryRules: Rule[] = [
       rrule: "FREQ=YEARLY;INTERVAL=2",
       anchor: "assigned",
       reason: "Interstate commercial vehicle operations meet the USDOT registration thresholds",
-      url: ["https://www.fmcsa.dot.gov/registration"],
+      url: [source("dot-registration")],
       provenance: {
         confidence: "checked",
         checkedOn: "2026-10-19",
-        sources: ["https://www.fmcsa.dot.gov/registration"],
+        sources: [source("dot-registration")],
       },
     }),
   },

@@ -2,10 +2,12 @@ import { hasEmployees } from "../entity";
 import { findCity, normalizeCity } from "../data";
 import { placeFacts } from "../jurisdiction";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
+import { source } from "./sources";
 
 const familyChildCare = "family-child-care-home";
-const familyHomeGuidance =
-  "https://www.cdss.ca.gov/inforesources/child-care-licensing/resources-for-providers/family-child-care-home-providers-remedies-for-housing-discrimination";
+const familyHomeGuidance = source(
+  "ca-resources-for-providers-family-child-care-home-providers-remedies-for-housing-discrimination",
+);
 
 export const isCaliforniaFamilyChildCareHome = (p: ResolvedProfile): boolean =>
   p.state === "CA" &&
@@ -66,8 +68,8 @@ export function adjustCaliforniaChildCareLocalItem(
 export function californiaChildCareChecklist(p: ResolvedProfile): ItemDraft {
   const isFamilyHome = isCaliforniaFamilyChildCareHome(p);
   const sources = [
-    "https://www.cdss.ca.gov/inforesources/child-care-licensing/how-to-become-licensed/do-i-need-a-license",
-    "https://www.cdss.ca.gov/inforesources/child-care-licensing/how-to-become-licensed",
+    source("ca-how-to-become-licensed-do-i-need-a-license"),
+    source("ca-child-care-licensing-how-to-become-licensed"),
     familyHomeGuidance,
   ];
   return {
@@ -230,9 +232,9 @@ export const laCountyFairChanceRule: Rule = {
       "Check Los Angeles County Fair Chance hiring rules",
       "Check the work address: this county ordinance applies in unincorporated areas, not throughout the county. It generally covers businesses with at least five employees regardless of location and positions averaging at least two hours a week in unincorporated Los Angeles County. Covered employers follow the county’s notice, conditional-offer, assessment and adverse-action process in addition to California law.",
       [
-        "https://dcba.lacounty.gov/fairchance/",
-        "https://planning.lacounty.gov/how-do-i/find-my-zoning/",
-        "https://dcba.lacounty.gov/wp-content/uploads/2024/08/Fair-Chance-Ordinance-For-Employers-8.300.pdf",
+        source("lacounty-fairchance"),
+        source("lacounty-how-do-i-find-my-zoning"),
+        source("lacounty-08-fair-chance-ordinance-for-employers-8-300"),
       ],
     ),
 };
@@ -251,9 +253,9 @@ export const laCountyFairWorkweekRule: Rule = {
       "Check Los Angeles County Fair Workweek scheduling rules",
       "Check whether the retail work address is in unincorporated Los Angeles County. Generally, retail employers with at least 300 employees worldwide are covered for minimum-wage-eligible retail workers who work at least two hours a week in the unincorporated county. Covered employers generally give 14 days of schedule notice and follow the county rules for schedule changes, predictability pay and rest between shifts.",
       [
-        "https://dcba.lacounty.gov/fairworkweek/",
-        "https://planning.lacounty.gov/how-do-i/find-my-zoning/",
-        "https://dcba.lacounty.gov/wp-content/uploads/2025/06/LA-County-Fair-Workweek-Ordinance-FAQs-6.25.25.pdf",
+        source("lacounty-fairworkweek"),
+        source("lacounty-how-do-i-find-my-zoning"),
+        source("lacounty-06-la-county-fair-workweek-ordinance-faqs-6-25-25"),
       ],
     ),
 };

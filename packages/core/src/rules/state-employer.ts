@@ -2,11 +2,12 @@ import { stateInfo as info } from "../data";
 import { penaltyOf } from "../fee";
 import { addDays } from "../iso";
 import type { ItemDraft, Presence, ResolvedProfile } from "../types";
+import { source } from "./sources";
 
 const FREE = (note: string) => ({ basis: "none" as const, amount: 0, currency: "USD" as const, note });
 const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
 const CONDITIONAL = { kind: "prompt", verificationLevel: "page_only" } as const;
-const CA_EDD_REG = "https://edd.ca.gov/en/payroll_taxes/step-1-register-as-an-employer/";
+const CA_EDD_REG = source("ca-payroll-taxes-step-1-register-as-an-employer");
 
 export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
   const s = info(x.state);
@@ -75,10 +76,7 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       ...penaltyOf({ penalty: s.penalties.newHire }),
       reason,
       ...(x.state === "CA" ? { formId: "DE 34" } : {}),
-      url:
-        x.state === "CA"
-          ? ["https://edd.ca.gov/new_hire_reporting"]
-          : ["https://www.acf.hhs.gov/css/employers"],
+      url: x.state === "CA" ? [source("ca-new-hire-reporting")] : [source("hhs-css-employers")],
     },
   ];
   if (x.state === "CA") {
@@ -117,7 +115,7 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
           "Employers with an open EDD payroll tax account must file quarterly reports even if they did not pay wages that quarter.",
         frequency: "ongoing",
         reason,
-        url: ["https://edd.ca.gov/en/payroll_taxes/required_filings_and_due_dates/"],
+        url: [source("ca-payroll-taxes-required-filings-and-due-dates")],
         ...CONDITIONAL,
       };
     }
@@ -192,10 +190,7 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
         : { rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1" }),
       cost: VARIES("Contributions are a share of payroll at the program's rate."),
       reason: `${s.name} has a mandatory paid leave/disability program; ${reason}`,
-      url:
-        x.state === "CA"
-          ? ["https://edd.ca.gov/en/payroll_taxes/timely_payroll_tax_deposits"]
-          : s.links.laborPosters,
+      url: x.state === "CA" ? [source("ca-payroll-taxes-timely-payroll-tax-deposits")] : s.links.laborPosters,
     });
   }
   return items;

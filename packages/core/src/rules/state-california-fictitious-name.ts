@@ -1,9 +1,10 @@
 import type { ItemDraft, ResolvedProfile } from "../types";
+import { source } from "./sources";
 
 const CA_FBN_SOURCES = [
-  "https://www.sos.ca.gov/business-programs/business-entities/faqs",
-  "https://www.sutter.gov/government/county-departments/clerk-recorder/fictitious-business-name-statements",
-  "https://tularecounty.ca.gov/assessor/county-clerk-recorder/fictitious-business-names/frequently-asked-questions",
+  source("ca-business-entities-faqs"),
+  source("sutter-clerk-recorder-fictitious-business-name-statements"),
+  source("ca-fictitious-business-names-frequently-asked-questions"),
 ];
 
 function californiaFbnExpiry(filed: string): string {

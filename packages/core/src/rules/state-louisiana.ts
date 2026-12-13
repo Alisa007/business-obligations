@@ -3,6 +3,7 @@ import type { stateInfo as info } from "../data";
 import { feeCost, penaltyOf } from "../fee";
 import { isPhysical as physical } from "../entity";
 import type { ItemDraft, Presence, ResolvedProfile } from "../types";
+import { source } from "./sources";
 
 const FREE = (note: string) => ({ basis: "none" as const, amount: 0, currency: "USD" as const, note });
 
@@ -15,7 +16,7 @@ export function louisianaIncomeReturns(
     // Federally disregarded entities are not separate Louisiana corporations.
     return [];
   }
-  const statutory = "https://www.legis.la.gov/legis/Law.aspx?d=101072";
+  const statutory = source("la-legis-law");
   const nominal = "15th day of the fifth month after year-end; next business day if necessary";
   const base = {
     category: "filing" as const,
@@ -34,11 +35,7 @@ export function louisianaIncomeReturns(
         title: "File the Louisiana partnership informational return (IT-565)",
         description:
           "A partnership doing business in Louisiana generally files IT-565 as an informational return. The partnership usually does not pay corporate income tax. Review Form R-6922 composite reporting for nonresident partners and its exceptions, including qualifying agreements to file separately; review any state pass-through entity tax election separately.",
-        url: [
-          "https://www.legis.la.gov/legis/Law.aspx?d=101459",
-          statutory,
-          "https://revenue.louisiana.gov/businesses/widely-used-tax-types/partnership-tax/",
-        ],
+        url: [source("la-legis-law-2"), statutory, source("louisiana-widely-used-tax-types-partnership-tax")],
         formId: "IT-565",
       },
     ];
@@ -51,8 +48,8 @@ export function louisianaIncomeReturns(
         description:
           "Louisiana treats an S corporation as a flow-through entity for tax periods beginning on or after January 1, 2026. File the state informational return and consider optional composite filing for nonresident shareholders. For a tax period that began before January 1, 2026, use the prior rules instead.",
         url: [
-          "https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax/",
-          "https://dam.ldr.la.gov/lawspolicies/RIB%2025-032-S%20corp.%20changes.pdf",
+          source("louisiana-widely-used-tax-types-corporate-income-franchise-tax"),
+          source("la-lawspolicies-rib-2025-032-s-20corp-20changes"),
           statutory,
         ],
         formId: "CIT-620Si",
@@ -88,15 +85,8 @@ export function louisianaIncomeReturns(
 export function louisianaSalesTax(x: Presence, reason: string, s: ReturnType<typeof info>): ItemDraft[] {
   const remote = !physical(x);
   const links = remote
-    ? [
-        "https://remotesellers.louisiana.gov/",
-        "https://legis.la.gov/Legis/Law.aspx?d=101815&p=y",
-        "https://www.legis.la.gov/legis/Law.aspx?d=1186690",
-      ]
-    : [
-        "https://revenue.louisiana.gov/businesses/general-sales-and-use-taxes/general-sales-use-tax/",
-        "https://parishe-file.revenue.louisiana.gov/default_1.aspx",
-      ];
+    ? [source("louisiana"), source("la-legis-law-3"), source("la-legis-law-4")]
+    : [source("louisiana-general-sales-and-use-taxes-general-sales-use-tax"), source("louisiana-default-1")];
   const agency = remote ? "Louisiana Sales and Use Tax Commission for Remote Sellers" : s.revenue.name;
   return [
     {
@@ -148,7 +138,7 @@ export function louisianaSalesTax(x: Presence, reason: string, s: ReturnType<typ
               "A Louisiana physical seller confirms registration and filing with the applicable local parish collector. Parish E-File can submit covered state and local returns after registration; use the parish's assigned schedule.",
             frequency: "once" as const,
             reason,
-            url: ["https://parishe-file.revenue.louisiana.gov/default_1.aspx"],
+            url: [source("louisiana-default-1")],
           },
         ]),
   ];

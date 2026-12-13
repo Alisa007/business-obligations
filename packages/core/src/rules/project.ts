@@ -1,6 +1,7 @@
 import { countyLabel } from "../jurisdiction";
 import { hasEmployees } from "../entity";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
+import { source } from "./sources";
 
 type Work = NonNullable<ResolvedProfile["projectTypes"]>[number];
 
@@ -78,7 +79,7 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
             "Covered paid renovation in pre-1978 housing or child-occupied facilities requires a certified firm and a certified renovator. Minor repair can be exempt when paint disturbance does not exceed 6 square feet per interior room or 20 square feet outdoors. Window replacement, demolition of painted surfaces and prohibited work practices do not qualify for that exemption. Check EPA or the authorized state or tribal program.",
           kind: "prompt",
           checkedOn: "2026-12-10",
-          url: "https://www.epa.gov/lead/renovation-repair-and-painting-program-contractors",
+          url: source("epa-lead-renovation-repair-and-painting-program-contractors"),
           reason: "The work disturbs paint in a pre-1978 home or child care building",
         }),
     },
@@ -97,7 +98,9 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
             "Confirm whether the site is a covered facility and arrange a thorough asbestos inspection. Covered demolitions require notice even when regulated asbestos is absent; notice for renovation depends on the amount of regulated asbestos disturbed. Residential buildings with four or fewer units are generally excluded, but grouped demolition can be covered. Contact the delegated air agency about notice timing and any stricter local requirements.",
           kind: "prompt",
           checkedOn: "2026-12-10",
-          url: "https://www.epa.gov/asbestos/overview-asbestos-national-emission-standards-hazardous-air-pollutants-neshap",
+          url: source(
+            "epa-asbestos-overview-asbestos-national-emission-standards-hazardous-air-pollutants-neshap",
+          ),
           reason: "The project includes demolition or alteration",
         }),
     },
@@ -114,7 +117,7 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
           authority: "Occupational Safety and Health Administration",
           description:
             "Construction employers instruct each employee to recognize and avoid unsafe conditions and on the rules that apply to the work (29 CFR 1926.21).",
-          url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.21",
+          url: source("osha-1926-1926-21"),
           reason: "Employees work on a construction project",
         }),
     },
@@ -132,7 +135,7 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
           authority: "California Division of Occupational Safety and Health",
           description:
             "Before excavating, advise the regional notification center at least 2 working days ahead (title 8, section 1541).",
-          url: "https://www.dir.ca.gov/title8/1541.html",
+          url: source("ca-title8-1541"),
           reason: "The project involves digging",
         }),
     },
@@ -152,7 +155,7 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
             "Check title 8, section 341 before digging an entered trench at least 5 feet deep, demolishing a structure over 36 feet high, or doing listed structural work on a structure intended to exceed 36 feet when complete. Verify the project administrator's project permit and any annual permit for employers performing covered work. Exceptions apply.",
           kind: "prompt",
           checkedOn: "2026-12-10",
-          url: "https://www.dir.ca.gov/Title8/341.html",
+          url: source("ca-title8-341"),
           reason: "The project includes excavation, demolition, new construction or an addition",
         }),
     },

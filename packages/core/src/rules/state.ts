@@ -24,6 +24,7 @@ import {
   isSeparateEntity,
   sellsGoods,
 } from "../entity";
+import { source } from "./sources";
 
 /** Employees or property in the state. */
 const physical = isPhysical;
@@ -69,12 +70,12 @@ const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as
 
 const CONDITIONAL = { kind: "prompt", verificationLevel: "page_only" } as const;
 const CA_FTB = "California Franchise Tax Board";
-const CA_LLC = "https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html";
-const CA_FTB_NEXUS = "https://www.ftb.ca.gov/file/business/doing-business-in-california.html";
-const CA_CORPORATIONS = "https://www.ftb.ca.gov/forms/misc/1060.html";
-const CA_SB122 = "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/index.html";
-const CA_MARKETPLACE = "https://cdtfa.ca.gov/formspubs/pub51/getting-started-and-filing-your-return.htm";
-const CA_SOS_STATEMENT = "https://www.sos.ca.gov/business-programs/business-entities/statements";
+const CA_LLC = source("ca-limited-liability-company-index");
+const CA_FTB_NEXUS = source("ca-business-doing-business-in-california");
+const CA_CORPORATIONS = source("ca-misc-1060");
+const CA_SB122 = source("ca-tax-news-index");
+const CA_MARKETPLACE = source("ca-pub51-getting-started-and-filing-your-return");
+const CA_SOS_STATEMENT = source("ca-business-entities-statements");
 
 const taxAsCorporation = (p: ResolvedProfile) => p.taxTreatment === "c_corp" || p.taxTreatment === "s_corp";
 const caRegistration = (p: ResolvedProfile) =>
@@ -244,7 +245,9 @@ export const stateRules: Rule[] = [
         cost: { basis: "flat", amount: isLlcSubtype(p) ? 20 : 25, currency: "USD" },
         reason: "A California LLC or stock corporation, or an equivalent entity registering in California",
         url: [
-          `https://www.sos.ca.gov/business-programs/business-entities/forms/${isLlcSubtype(p) ? "limited-liability-companies" : "corporations"}-statement-information`,
+          source(
+            isLlcSubtype(p) ? "sos-ca-statement-information-llc" : "sos-ca-statement-information-corporation",
+          ),
           CA_SOS_STATEMENT,
         ],
       };
@@ -396,8 +399,8 @@ export const stateRules: Rule[] = [
                 llc
                   ? CA_LLC
                   : p.entityType === "lp"
-                    ? "https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html"
-                    : "https://www.ftb.ca.gov/file/business/types/limited-liability-company/limited-liability-partnership.html",
+                    ? source("ca-when-to-file-due-dates-business")
+                    : source("ca-limited-liability-company-limited-liability-partnership"),
                 CA_SB122,
                 CA_FTB_NEXUS,
               ],
@@ -426,7 +429,7 @@ export const stateRules: Rule[] = [
               ? VARIES("Calculate California-source total income before choosing a fee tier.")
               : { basis: "flat", amount: californiaLLCFee(income), currency: "USD" },
           reason: income === undefined ? reason : `California-source total income is ${usd(income)}`,
-          url: [CA_LLC, "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2024/06.html"],
+          url: [CA_LLC, source("ca-2024-06")],
         });
       }
       return out;
@@ -559,8 +562,8 @@ export const stateRules: Rule[] = [
             url:
               x.state === "CA"
                 ? [
-                    "https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-returns-filing-dates.htm",
-                    "https://cdtfa.ca.gov/services/make-a-prepayment.htm",
+                    source("ca-taxes-and-fees-sales-use-tax-returns-filing-dates"),
+                    source("ca-services-make-a-prepayment"),
                   ]
                 : (s.links.salesTax ?? agency.url),
           },
@@ -868,10 +871,7 @@ export const extraStateRules: Rule[] = [
           frequency: "ongoing" as const,
           cost: FREE("There is no fee; the cost is the paid leave employees earn."),
           reason: `${x.employeeCount} employees in ${x.state}, at or above the state's ${info(x.state).paidSickLeave!.minEmployees}-employee threshold`,
-          url:
-            x.state === "CA"
-              ? ["https://www.dir.ca.gov/dlse/paid_sick_leave.htm"]
-              : info(x.state).links.laborPosters,
+          url: x.state === "CA" ? [source("ca-dlse-paid-sick-leave")] : info(x.state).links.laborPosters,
         })),
   },
 
@@ -899,10 +899,7 @@ export const extraStateRules: Rule[] = [
       anchor: "assigned",
       deadline: "Original due date depends on tax classification and the tax year-end",
       reason: "LLC registered or doing business in California",
-      url: [
-        "https://www.ftb.ca.gov/forms/2025/2025-568-booklet.html",
-        "https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html",
-      ],
+      url: [source("ca-2025-2025-568-booklet"), source("ca-when-to-file-due-dates-business")],
     }),
   },
   {

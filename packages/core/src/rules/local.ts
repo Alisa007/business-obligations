@@ -25,6 +25,7 @@ import {
   worksiteScopeMatches,
   stableWorksiteItemKey,
 } from "./california-worksite";
+import { source } from "./sources";
 
 /**
  * The seed items that apply to this business: one of the item's `appliesTo` tags matches the profile, and every
@@ -512,11 +513,9 @@ export const localRules: Rule[] = [
           verificationLevel: "page_only",
           url:
             city === "Palo Alto"
-              ? [
-                  "https://www.cityofpaloalto.org/files/assets/public/planning-amp-development-services/file-migration/current-planning/forms-and-guidelines/home-business-limitations.pdf",
-                ]
+              ? [source("cityofpaloalto-forms-and-guidelines-home-business-limitations")]
               : city === "San Diego"
-                ? ["https://docs.sandiego.gov/municode/municodechapter14/ch14art01division03.pdf#page=26"]
+                ? [source("sandiego-municodechapter14-ch14art01division03")]
                 : url,
           reason: "Business is home-based",
         };
@@ -581,9 +580,7 @@ export const localRules: Rule[] = [
           frequency: "once",
           kind: "prompt",
           verificationLevel: "page_only",
-          url: sandiego
-            ? ["https://www.sandiego.gov/development-services/forms-publications/information-bulletin/585"]
-            : url,
+          url: sandiego ? [source("sandiego-information-bulletin-585")] : url,
           reason: "Business operates from commercial premises",
         };
       }

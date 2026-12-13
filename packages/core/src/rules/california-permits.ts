@@ -1,16 +1,17 @@
 import { normalizeCity, normalizeCounty } from "../data";
 import type { ResolvedProfile, Rule } from "../types";
+import { source } from "./sources";
 
-const LA_FOOD_COUNTY = "https://publichealth.lacounty.gov/Eh/business/restaurants-retail-food-stores.htm";
-const COUNTY_MEHKO = "https://publichealth.lacounty.gov/eh/faq/microenterprise-home-kitchen-operation.htm";
+const LA_FOOD_COUNTY = source("lacounty-business-restaurants-retail-food-stores");
+const COUNTY_MEHKO = source("lacounty-faq-microenterprise-home-kitchen-operation");
 const cityHealthOffices: Partial<Record<string, { authority: string; url: string }>> = {
   "long beach": {
     authority: "Long Beach Bureau of Environmental Health",
-    url: "https://www.longbeach.gov/health/inspections-and-reporting/inspections/environmental-health-bureau/food-safety-program/",
+    url: source("longbeach-environmental-health-bureau-food-safety-program"),
   },
   pasadena: {
     authority: "Pasadena Public Health Department",
-    url: "https://www.cityofpasadena.net/public-health/environmental-health/",
+    url: source("cityofpasadena-public-health-environmental-health"),
   },
   vernon: { authority: "Vernon Environmental Health Department", url: LA_FOOD_COUNTY },
 };
@@ -70,21 +71,19 @@ const cityFixedFoodDetails: Partial<Record<string, { description: string; url: s
   "long beach": {
     description:
       "Use the city’s Environmental Health Bureau for approval before opening a fixed food facility. Its plan check list includes owners taking over inactive or closed premises, new facilities and applicable renovations. Confirm city health and building clearances rather than using Los Angeles County’s application.",
-    url: [
-      "https://www.longbeach.gov/health/inspections-and-reporting/inspections/environmental-health-bureau/plan-check/",
-    ],
+    url: [source("longbeach-environmental-health-bureau-plan-check")],
   },
   pasadena: {
     description:
       "Pasadena’s city plan review is not required for a currently permitted business that has stayed open if the menu, operations, equipment and services do not change. That does not transfer the seller’s health permit. New facilities and applicable changes use the city’s plan review before construction and the local health permit process before opening.",
-    url: ["https://www.cityofpasadena.net/public-health/environmental-health/"],
+    url: [source("cityofpasadena-public-health-environmental-health")],
   },
   vernon: {
     description:
       "For a fixed food facility in Vernon, use the city Food Safety program’s plan check and operating permit instructions. Vernon issues a consolidated fiscal-year public health permit covering applicable program elements. Confirm the health approval with Vernon before opening rather than relying on a Los Angeles County application.",
     url: [
-      "https://www.cityofvernonca.gov/government/health-and-environmental-control/food-safety-defense-and-consumer-protection",
-      "https://www.cityofvernonca.gov/government/health-and-environmental-control/permits-and-invoices",
+      source("cityofvernonca-health-and-environmental-control-food-safety-defense-and-consumer-protection"),
+      source("cityofvernonca-health-and-environmental-control-permits-and-invoices"),
     ],
   },
 };
@@ -152,11 +151,9 @@ export const californiaHomeFoodRule: Rule = {
       verificationLevel: "page_only",
       reason: "Prepares or serves food from a California home",
       url: cottage
-        ? [
-            "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/CottageFoodOperations.aspx",
-          ]
+        ? [source("ca-foodsafetyprogram-cottagefoodoperations")]
         : [
-            "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/GeneralPermitRequirementsMEHKO.aspx",
+            source("ca-foodsafetyprogram-generalpermitrequirementsmehko"),
             ...(countyRunsMeals ? [COUNTY_MEHKO] : []),
           ],
     };
@@ -179,9 +176,7 @@ export const californiaCottageFoodSafetyRule: Rule = {
       description:
         "People who prepare or package cottage food complete a food processor course within three months of registration or permit, and again every three years.",
       frequency: "ongoing",
-      url: [
-        "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/CFOperatorTraining.aspx",
-      ],
+      url: [source("ca-foodsafetyprogram-cfoperatortraining")],
       reason: "Business reports operating a cottage food business from home",
     },
     {
@@ -194,9 +189,7 @@ export const californiaCottageFoodSafetyRule: Rule = {
       description:
         "Cottage food products must carry labels that comply with state and federal labeling rules.",
       frequency: "ongoing",
-      url: [
-        "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/CottageFoodOperations.aspx",
-      ],
+      url: [source("ca-foodsafetyprogram-cottagefoodoperations")],
       reason: "Business reports operating a cottage food business from home",
     },
   ],
@@ -222,8 +215,6 @@ export const californiaStormwaterLicenseRule: Rule = {
     frequency: "per_event",
     kind: "prompt",
     verificationLevel: "page_only",
-    url: [
-      "https://www.waterboards.ca.gov/water_issues/programs/stormwater/sb_205_business_license_requirements.html",
-    ],
+    url: [source("ca-stormwater-sb-205-business-license-requirements")],
   }),
 };

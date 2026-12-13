@@ -1,5 +1,6 @@
 import { hasStaff } from "../entity";
 import type { ItemDraft, Rule } from "../types";
+import { source } from "./sources";
 
 export const californiaIndustryWageChecks: Rule = {
   id: "state.california-industry-wage-checks",
@@ -26,10 +27,7 @@ export const californiaIndustryWageChecks: Rule = {
         title: "Check California's fast-food minimum wage",
         description:
           "California's fast-food law generally covers limited-service restaurants in standardized national chains with at least 60 establishments and more than half of gross revenue from food or beverages for immediate consumption. A franchise can qualify; specific establishments are exempt. The state order sets a floor of $20 per hour from April 1, 2024. Confirm current rates and any higher general local minimum with the Labor Commissioner.",
-        url: [
-          "https://www.dir.ca.gov/dlse/Fast-Food-Minimum-Wage-FAQ.htm",
-          "https://www.dir.ca.gov/t8/11000_1.html",
-        ],
+        url: [source("ca-dlse-fast-food-minimum-wage-faq"), source("ca-t8-11000-1")],
       });
     }
     if (
@@ -44,8 +42,8 @@ export const californiaIndustryWageChecks: Rule = {
         description:
           "Use the state's wage schedule for the facility category and effective date, not one rate for all health care workers. The rules can cover patient care and support workers, including some contractor employees. Some facilities and roles are excluded. If you supply staff to a covered facility, check joint employment and the more-than-half-of-a-workweek test.",
         url: [
-          "https://www.dir.ca.gov/dlse/Health-Care-Worker-Minimum-Wage-FAQ.htm",
-          "https://www.dir.ca.gov/iwc/MW-2026-Supplement-Health-Care.pdf",
+          source("ca-dlse-health-care-worker-minimum-wage-faq"),
+          source("ca-iwc-mw-2026-supplement-health-care"),
         ],
       });
     }
@@ -61,8 +59,8 @@ export const californiaIndustryWageChecks: Rule = {
           "Starting January 1, 2027, California requires $20.40 per hour for approved temporary or seasonal agricultural employees from outside the state and for California residents doing the same or substantially similar work during the same period for the same employer in the same county. The out-of-state hires must be covered by the specific state-approved application or job-order process. This is not a blanket farmworker wage. Make the official supplement available next to the applicable wage order.",
         cost: { basis: "none", amount: 0, currency: "USD" },
         url: [
-          "https://www.dir.ca.gov/iwc/MW-2027-Supplement-Certain-Agricultural-Workers.pdf",
-          "https://www.dir.ca.gov/dlse/minimum_wage.htm",
+          source("ca-iwc-mw-2027-supplement-certain-agricultural-workers"),
+          source("ca-dlse-minimum-wage"),
         ],
       });
     }

@@ -1,6 +1,7 @@
 import { capitalized, ENTITY_NAMES, TAX_TREATMENT_NAMES } from "../entity-names";
 import { hasEmployees } from "../entity";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
+import { source } from "./sources";
 
 const needsEin = (p: ResolvedProfile) => p.entityType !== "sole_proprietorship" || hasEmployees(p);
 
@@ -187,9 +188,7 @@ const federalRuleDefinitions: Rule[] = [
         p.entityType !== "sole_proprietorship"
           ? `${capitalized(ENTITY_NAMES[p.entityType])} entities need an EIN`
           : "Sole proprietors with employees need an EIN",
-      url: [
-        "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
-      ],
+      url: [source("irs-small-businesses-self-employed-get-an-employer-identification-number")],
     }),
   },
   {
@@ -210,7 +209,7 @@ const federalRuleDefinitions: Rule[] = [
         filingMethod: ["online", "mail"],
         deadline,
         reason: `Your business is taxed as ${TAX_TREATMENT_NAMES[p.taxTreatment]}`,
-        url: ["https://www.irs.gov/businesses"],
+        url: [source("irs-businesses")],
       };
     },
   },
@@ -239,7 +238,7 @@ const federalRuleDefinitions: Rule[] = [
           : "Quarterly estimated payments by owners on business income (Form 1040-ES), including self-employment tax.",
       ...estimatedTaxSchedule(p),
       reason: `Expected net income of ${p.annualNetIncome} is expected to generate tax due during the year`,
-      url: ["https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"],
+      url: [source("irs-small-businesses-self-employed-estimated-taxes")],
     }),
   },
   {
@@ -270,9 +269,7 @@ const federalRuleDefinitions: Rule[] = [
             lookback === undefined
               ? "New employers deposit monthly"
               : `Lookback-period liability of ${lookback} makes the business a ${semiweekly ? "semiweekly" : "monthly"} depositor`,
-          url: [
-            "https://www.irs.gov/businesses/small-businesses-self-employed/depositing-and-reporting-employment-taxes",
-          ],
+          url: [source("irs-small-businesses-self-employed-depositing-and-reporting-employment-taxes")],
         },
         {
           title: "File Form 941 (Employer's Quarterly Federal Tax Return)",
@@ -285,7 +282,7 @@ const federalRuleDefinitions: Rule[] = [
           filingMethod: ["online", "mail"],
           deadline: "April 30, July 31, October 31, January 31",
           reason: "Business has employees",
-          url: ["https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates"],
+          url: [source("irs-small-businesses-self-employed-employment-tax-due-dates")],
         },
         {
           title: "File Form 940 (Federal Unemployment Tax)",
@@ -298,7 +295,7 @@ const federalRuleDefinitions: Rule[] = [
           filingMethod: ["online", "mail"],
           deadline: "January 31",
           reason: "Business has employees",
-          url: ["https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates"],
+          url: [source("irs-small-businesses-self-employed-employment-tax-due-dates")],
         },
         {
           title: "Issue Forms W-2 and file W-3",
@@ -309,7 +306,7 @@ const federalRuleDefinitions: Rule[] = [
           rrule: "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31",
           deadline: "January 31",
           reason: "Business has employees",
-          url: ["https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates"],
+          url: [source("irs-small-businesses-self-employed-employment-tax-due-dates")],
         },
         {
           title: "Complete Form I-9 for each new hire",
@@ -320,7 +317,7 @@ const federalRuleDefinitions: Rule[] = [
             "Employment eligibility verification, retained for 3 years after hire or 1 year after termination.",
           frequency: "per_event",
           reason: "Business has employees",
-          url: ["https://www.uscis.gov/i-9"],
+          url: [source("uscis-i-9")],
         },
       ];
     },
@@ -339,7 +336,7 @@ const federalRuleDefinitions: Rule[] = [
         "Employers must post the FLSA minimum wage, FMLA (50+ employees), EEO, OSHA, USERRA and related notices in a conspicuous place.",
       frequency: "ongoing",
       reason: "Business has employees",
-      url: ["https://www.dol.gov/agencies/whd/posters"],
+      url: [source("dol-whd-posters")],
     }),
   },
   {
@@ -359,7 +356,7 @@ const federalRuleDefinitions: Rule[] = [
       filingMethod: ["online", "mail"],
       deadline: "January 31",
       reason: `Largest contractor payment is ${p.largestContractorPaymentUsd}, at or above the $2,000 threshold`,
-      url: ["https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates"],
+      url: [source("irs-small-businesses-self-employed-employment-tax-due-dates")],
     }),
   },
   {
@@ -380,7 +377,7 @@ const federalRuleDefinitions: Rule[] = [
       processingTime:
         "IRS issues 80% of Form 1023-EZ determinations within 22 days and 80% of Form 1023 determinations within 191 days (IRS status page, reviewed June 2026; queue times change)",
       reason: "Nonprofit without recognized exempt status",
-      url: ["https://www.irs.gov/charities-non-profits/application-for-recognition-of-exemption"],
+      url: [source("irs-charities-non-profits-application-for-recognition-of-exemption")],
     }),
   },
   {
@@ -401,7 +398,7 @@ const federalRuleDefinitions: Rule[] = [
         formId: "1095-C",
         deadline: "March 1 or 2 (January 31, extended automatically by 30 days)",
         reason: `${p.fullTimeEmployeeCount} full-time employees, at or above the 50 that make an applicable large employer`,
-        url: ["https://www.irs.gov/affordable-care-act/employers/employer-shared-responsibility-provisions"],
+        url: [source("irs-employers-employer-shared-responsibility-provisions")],
       },
       {
         title: "File Forms 1094-C and 1095-C with the IRS",
@@ -415,7 +412,7 @@ const federalRuleDefinitions: Rule[] = [
         filingMethod: ["online", "mail"],
         deadline: "March 31 electronically (end of February on paper)",
         reason: `${p.fullTimeEmployeeCount} full-time employees, at or above the 50 that make an applicable large employer`,
-        url: ["https://www.irs.gov/forms-pubs/about-form-1094-c"],
+        url: [source("irs-forms-pubs-about-form-1094-c")],
       },
     ],
   },
@@ -435,7 +432,7 @@ const federalRuleDefinitions: Rule[] = [
       anchor: "announced",
       deadline: "Set each year by the EEOC",
       reason: `${p.employeeCount} employees, at or above the 100 that require an EEO-1 report`,
-      url: ["https://www.eeoc.gov/data/eeo-data-collections"],
+      url: [source("eeoc-data-eeo-data-collections")],
     }),
   },
   {
@@ -459,7 +456,7 @@ const federalRuleDefinitions: Rule[] = [
           "Establishments in partially exempt low-hazard industries such as retail, finance, insurance, real estate and many services (29 CFR 1904 Appendix A)",
         ],
         reason: `${p.employeeCount} employees, above the 10-employee threshold`,
-        url: ["https://www.osha.gov/recordkeeping"],
+        url: [source("osha-recordkeeping")],
       },
       ...(p.employeeCount >= 250
         ? [
@@ -473,7 +470,7 @@ const federalRuleDefinitions: Rule[] = [
               rrule: "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=2",
               deadline: "March 2",
               reason: `${p.employeeCount} employees, at or above the 250 that require electronic submission`,
-              url: ["https://www.osha.gov/injuryreporting"],
+              url: [source("osha-injuryreporting")],
             },
           ]
         : []),
@@ -498,7 +495,7 @@ const federalRuleDefinitions: Rule[] = [
           : "Importers and wholesalers need a federal basic permit under the Federal Alcohol Administration Act before engaging in business.",
       frequency: "once",
       reason: `Alcohol activity is ${p.alcoholActivity}`,
-      url: ["https://www.ttb.gov/regulated-commodities/beverage-alcohol"],
+      url: [source("ttb-regulated-commodities-beverage-alcohol")],
     }),
   },
 ];
