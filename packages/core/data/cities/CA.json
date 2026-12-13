@@ -21914,6 +21914,39 @@
           "level": "page_only"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "food-truck-private-site-permit",
+        "title": "Get Turlock’s Mobile Food Facility Permit for a private vending site",
+        "category": "permit",
+        "authority": "City of Turlock Planning Division",
+        "description": "Get the city Mobile Food Facility Permit before operating a food truck on private property in Turlock. Include the applicable Stanislaus County mobile facility permit and inspection documentation, plus commissary and restroom agreements. This is not the city sidewalk vending permit.",
+        "sources": [
+          "turlock-city-food-truck-private-site-permit",
+          "turlock-city-food-truck-private-site-permit-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -44767,6 +44800,39 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "food-truck-permit-to-operate",
+        "title": "Apply for and renew Escalon’s mobile food permit to operate",
+        "category": "permit",
+        "authority": "City of Escalon Police Department",
+        "description": "Apply through the city for the mobile food permit to operate and renew it annually. This is separate from the city business license and San Joaquin County health permit. Include the applicable commissary documentation and obtain the property owner’s consent when using private property you do not own.",
+        "sources": [
+          "escalon-city-food-truck-permit-to-operate",
+          "escalon-city-food-truck-permit-to-operate-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -46595,6 +46661,39 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-use-zoning-clearance",
+        "title": "Confirm Hughson zoning before licensing a commercial site",
+        "category": "permit",
+        "authority": "City of Hughson Building and Planning",
+        "description": "Check with Building and Planning that the proposed business use is allowed at the address before starting the business license process. Obtain zoning clearance before other permits when the city code requires one for your use.",
+        "sources": [
+          "hughson-city-commercial-use-zoning-clearance",
+          "hughson-city-commercial-use-zoning-clearance-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -49322,6 +49421,36 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-occupancy-inspection",
+        "title": "Arrange Newman’s occupancy inspection for an in-city commercial license",
+        "category": "permit",
+        "authority": "City of Newman Building Department",
+        "description": "Newman lists a one-time occupancy inspection for the inside-city commercial license category. Use the city Building Department’s license inspection checklist and ask whether your site also needs separate zoning or building approval. This is not an annual inspection fee.",
+        "sources": ["cityofnewman-1662f", "newman-city-commercial-occupancy-inspection-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -49584,6 +49713,72 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "food-truck-zoning-approval",
+        "title": "Check Oakdale’s site approval before operating a food truck",
+        "category": "permit",
+        "authority": "City of Oakdale Community Development",
+        "description": "Obtain the city business license and confirm the land-use permit for your vending location with Planning. Oakdale has different routes for private sites, public rights-of-way and special events. Provide the applicable Stanislaus County mobile food health permit; it does not replace city approval.",
+        "sources": [
+          "oakdale-city-food-truck-zoning-approval",
+          "oakdale-city-home-occupation-site-plan-review-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "commercial-zoning-occupancy-clearance",
+        "title": "Clear Oakdale zoning and occupancy before using a commercial site",
+        "category": "permit",
+        "authority": "City of Oakdale Community Development",
+        "description": "Have the city verify the proposed commercial or industrial use before occupying the space. Oakdale requires clearance for consistency with its zoning rules and any approved site plan, use permit or variance. Ask the city about a zoning or occupancy permit for a new occupant or a change of use.",
+        "sources": [
+          "oakdale-city-home-occupation-site-plan-review",
+          "oakdale-city-home-occupation-site-plan-review-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -50093,6 +50288,36 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "food-truck-vendor-approval",
+        "title": "Get Patterson’s city approvals for a motorized food wagon",
+        "category": "permit",
+        "authority": "City of Patterson Planning Department",
+        "description": "Apply for the city permit to operate and obtain conditional use approval before the city business license for a covered motorized food wagon. Provide the current Stanislaus County health permit and commissary proof. Private sites need the owner’s consent, a site plan and required restroom documentation.",
+        "sources": ["patterson-city-food-truck-vendor-approval"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -51484,6 +51709,39 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "food-truck-vending-permit",
+        "title": "Get Riverbank’s mobile food vending permit",
+        "category": "permit",
+        "authority": "City of Riverbank Development Services",
+        "description": "Obtain the city’s mobile food vending permit and maintain the separate city business license and Stanislaus County health approval. Coordinate the required city building and fire inspections before operation, and display the current permits as required for the vehicle or group site.",
+        "sources": [
+          "riverbank-city-food-truck-vending-permit",
+          "riverbank-city-food-truck-vending-permit-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -54337,6 +54595,69 @@
           "level": "page_only"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "food-truck-site-and-vendor-permit",
+        "title": "Check Waterford’s mobile food vending and site permits",
+        "category": "permit",
+        "authority": "City of Waterford Planning and Public Works",
+        "description": "Get the city business license and ask Planning which mobile food permit applies to your site or city-sanctioned event. Public property, street or right-of-way locations can require Public Works encroachment approval before you apply. The city permit is separate from Stanislaus County health approval.",
+        "sources": [
+          "waterford-city-food-truck-site-and-vendor-permit",
+          "waterford-city-food-truck-site-and-vendor-permit-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "commercial-site-zoning-health-fire",
+        "title": "Confirm Waterford zoning, health and fire approvals for a permanent site",
+        "category": "permit",
+        "authority": "City of Waterford Planning",
+        "description": "A permanent business location inside Waterford must meet applicable zoning, health and fire requirements in addition to the city business license. Ask Planning which site approvals and inspections apply to your proposed use; do not assume one permit covers all three.",
+        "sources": ["cityofwaterford-org-business"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
