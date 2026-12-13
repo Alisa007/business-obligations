@@ -2,6 +2,7 @@ import { capitalized, ENTITY_NAMES } from "../entity-names";
 import { californiaFictitiousName } from "./state-california-fictitious-name";
 import { californiaIndustryWageChecks } from "./state-california-industry-wages";
 import { employerItems } from "./state-employer";
+import { formationFeeDetails } from "./state-formation-fees";
 import { louisianaIncomeReturns, louisianaSalesTax } from "./state-louisiana";
 import { describeFee, feeCost, penaltyOf } from "../fee";
 import { addDays } from "../iso";
@@ -150,13 +151,8 @@ export const stateRules: Rule[] = [
                     ? "Articles of Incorporation for a professional corporation."
                     : "Articles of Incorporation (Certificate of Incorporation in some states).",
         frequency: "once",
-        ...(p.formationState === "CA" && p.entityType === "llc"
-          ? { cost: { basis: "flat" as const, amount: 70, currency: "USD" as const } }
-          : {}),
         reason: "Entity has not been formed yet",
-        url: p.formationState === "CA" && p.entityType === "llc"
-          ? ["https://www.sos.ca.gov/business-programs/cannabizfile/cannabis-forms-and-fees/limited-liability-companies-llc-california", ...s.links.formation]
-          : s.links.formation,
+        ...formationFeeDetails(p, s.links.formation),
       };
     },
   },

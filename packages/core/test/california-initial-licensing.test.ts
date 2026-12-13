@@ -84,12 +84,21 @@ describe("California initial filings and licenses", () => {
 
 describe("California formation fees and agency sources", () => {
   it("includes the domestic LLC filing fee in the launch checklist and one-time cost lines", () => {
-    const profile = { state: "CA", entityType: "llc" } as const;
+    const profile = { state: "CA", county: "Sacramento", city: "Sacramento", entityType: "llc" } as const;
     const launch = planLaunch(profile, { startDate: "2026-12-13" });
     const filing = launch.steps.find((s) => s.item.ruleId === "state.formation");
-    expect(filing).toMatchObject({ phase: "form", item: { cost: { basis: "flat", amount: 70, currency: "USD" } } });
-    expect(launch.costs.lines.find((line) => line.id === filing?.item.id)).toMatchObject({ amount: 70, frequency: "once", perYear: 0 });
-    expect(evaluate({ ...profile, isFormed: true }).items.some((item) => item.ruleId === "state.formation")).toBe(false);
+    expect(filing).toMatchObject({
+      phase: "form",
+      item: { cost: { basis: "flat", amount: 70, currency: "USD" } },
+    });
+    expect(launch.costs.lines.find((line) => line.id === filing?.item.id)).toMatchObject({
+      amount: 70,
+      frequency: "once",
+      perYear: 0,
+    });
+    expect(
+      evaluate({ ...profile, isFormed: true }).items.some((item) => item.ruleId === "state.formation"),
+    ).toBe(false);
   });
 
   it("links EDD payroll guidance separately from DIR workplace notices", () => {
