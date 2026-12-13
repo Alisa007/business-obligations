@@ -4,19 +4,28 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const iso = (y: number, m: number, d: number) => `${y}-${pad(m)}-${pad(d)}`;
 const lastDay = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate();
 
-/** Returns the earliest date >= `asOf` for a (month, day) occurrence in years accepted by `ok`. */
+function fixedDate(year: number, month: number, day: number, weekendRollForward?: true): string {
+  const date = iso(year, month, Math.min(day, lastDay(year, month)));
+  if (!weekendRollForward) {
+    return date;
+  }
+  const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
+  return weekday === 6 ? addDays(date, 2) : weekday === 0 ? addDays(date, 1) : date;
+}
+
 function firstOccurrence(
   asOf: string,
   month: number,
   day: number,
   ok: (year: number) => boolean,
+  weekendRollForward?: true,
 ): string | undefined {
   const startYear = Number(asOf.slice(0, 4));
-  for (let y = startYear; y <= startYear + 3; y++) {
+  for (let y = startYear - (weekendRollForward ? 1 : 0); y <= startYear + 3; y++) {
     if (!ok(y)) {
       continue;
     }
-    const d = iso(y, month, Math.min(day, lastDay(y, month)));
+    const d = fixedDate(y, month, day, weekendRollForward);
     if (d >= asOf) {
       return d;
     }
@@ -66,7 +75,7 @@ export function nextDueDate(due: Due, ctx: DueContext): string | undefined {
           Number(ctx.formationDate.slice(0, 4)) + (due.cycleFrom === "year_after_formation" ? 1 : 0);
         ok = (y) => y >= base && (y - base) % 2 === 0;
       }
-      return firstOccurrence(ctx.asOf, due.month, due.day, ok);
+      return firstOccurrence(ctx.asOf, due.month, due.day, ok, due.weekendRollForward);
     }
     case "date":
       return due.date >= ctx.asOf ? due.date : undefined;
@@ -207,9 +216,9 @@ export function occurrencesBetween(
           Number(ctx.formationDate.slice(0, 4)) + (due.cycleFrom === "year_after_formation" ? 1 : 0);
         ok = (y) => y >= base && (y - base) % 2 === 0;
       }
-      for (let y = y0; y <= y1; y++) {
+      for (let y = y0 - (due.weekendRollForward ? 1 : 0); y <= y1; y++) {
         if (ok(y)) {
-          push(iso(y, due.month, Math.min(due.day, lastDay(y, due.month))));
+          push(fixedDate(y, due.month, due.day, due.weekendRollForward));
         }
       }
       break;

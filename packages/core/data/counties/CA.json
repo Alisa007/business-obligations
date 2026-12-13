@@ -374,19 +374,28 @@
         "id": "local-building",
         "title": "Check the building permit rules (Amador County)",
         "category": "permit",
-        "authority": "County of Amador",
-        "description": "The website of Amador County has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
-        "sources": ["amadorcounty-1c494"],
+        "authority": "Amador County Building Department",
+        "description": "Use the county Building Department for covered construction in unincorporated Amador County. If the project includes a commercial generator rated at 50 horsepower or more, submit and pay for the Amador Air District Authority to Construct application before the county issues the building permit.",
+        "sources": ["amador-audit-local-building", "amador-audit-local-building-reference-1"],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": ["236", "237", "238"]
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["236", "237", "238"]
+            }
+          ]
         },
         "schedule": {
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
+          "on": "2026-12-13",
           "level": "page_only"
         },
         "obligationType": "building_permit"
@@ -395,22 +404,36 @@
         "id": "local-home-occupation",
         "title": "Check the home occupation permit (Amador County)",
         "category": "permit",
-        "authority": "County of Amador",
-        "description": "The state's CalGOLD permit database lists a home occupation permit for Amador County. It covers the unincorporated area; inside a city, ask the city.",
-        "sources": ["amador-5af3c"],
+        "authority": "Amador County Planning Department",
+        "description": "For an unincorporated Amador County property, submit the home occupation use permit application to County Planning before starting. Include the operations, number of workers, operating hours, parking and a plot plan. The lack of a general county business license does not waive this zoning permit.",
+        "sources": [
+          "amador-audit-local-home-occupation",
+          "amador-audit-local-home-occupation-reference-1",
+          "amador-audit-local-home-occupation-reference-2"
+        ],
         "appliesWhen": {
-          "field": "homeBased",
-          "op": "==",
-          "value": true
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
         },
         "schedule": {
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-13",
+          "level": "page_only"
         },
-        "obligationType": "home_occupation"
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "county-ca-local-cottage-food",

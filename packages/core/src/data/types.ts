@@ -10,6 +10,8 @@ export interface FixedDue {
   type: "fixed";
   month: number;
   day: number;
+  /** Move a Saturday or Sunday fixed date to Monday when the rule explicitly says so. */
+  weekendRollForward?: true;
   /** Only odd or even calendar years (biennial filings). */
   parity?: "odd" | "even";
   /** Biennial cycle anchored to the formation year or the year after it. */

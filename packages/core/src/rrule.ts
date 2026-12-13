@@ -6,6 +6,7 @@ import type { Frequency, RecurringFrequency } from "./types";
  * from it, so the frequency, the machine-readable due rule and the display text cannot disagree. Supported:
  *
  * - `FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15`: every May 15 (`BYMONTHDAY=-1` is the last day of the month);
+ * - `X-WEEKEND=NEXT-MONDAY`: an annual single-date rule explicitly moves a weekend to Monday;
  * - `INTERVAL=2` (biennial) and `INTERVAL=5` (every five years), anchored by an `anchor`;
  * - several months with one day, for quarterly and monthly cycles: `BYMONTH=1,4,7,10;BYMONTHDAY=-1`;
  * - no `BYMONTH`: relative to the entity's formation date (`BYMONTHDAY=1` or `-1` for the first or last day of
@@ -109,7 +110,7 @@ const int = (rrule: string, v: string | undefined, min: number, max: number): nu
 export function parseRRule(rrule: string, anchor?: ScheduleAnchor): Schedule {
   const p = parts(rrule);
   for (const k of p.keys()) {
-    if (!["FREQ", "INTERVAL", "BYMONTH", "BYMONTHDAY", "X-MONTHS", "X-DAYS"].includes(k)) {
+    if (!["FREQ", "INTERVAL", "BYMONTH", "BYMONTHDAY", "X-MONTHS", "X-DAYS", "X-WEEKEND"].includes(k)) {
       throw new Error(`Unsupported part ${k} in recurrence rule "${rrule}"`);
     }
   }
@@ -126,6 +127,18 @@ export function parseRRule(rrule: string, anchor?: ScheduleAnchor): Schedule {
   const interval = p.has("INTERVAL") ? int(rrule, p.get("INTERVAL"), 1, 5) : 1;
   const frequency = INTERVAL_FREQUENCY[interval];
   const offsets = p.has("X-MONTHS") || p.has("X-DAYS");
+  const weekend = p.has("X-WEEKEND");
+  if (
+    weekend &&
+    (p.get("X-WEEKEND") !== "NEXT-MONDAY" ||
+      !/^\d{1,2}$/.test(p.get("BYMONTH") ?? "") ||
+      !p.has("BYMONTHDAY") ||
+      interval !== 1 ||
+      anchor !== undefined ||
+      offsets)
+  ) {
+    throw bad();
+  }
   if (!p.has("BYMONTH")) {
     if (!frequency) {
       throw bad();
@@ -249,7 +262,12 @@ export function parseRRule(rrule: string, anchor?: ScheduleAnchor): Schedule {
     return { due: { type: "multi", dates }, frequency: cycle };
   }
   const month = months[0]!;
-  const due: Extract<Due, { type: "fixed" }> = { type: "fixed", month, day: rawDay === -1 ? 31 : rawDay };
+  const due: Extract<Due, { type: "fixed" }> = {
+    type: "fixed",
+    month,
+    day: rawDay === -1 ? 31 : rawDay,
+    ...(weekend ? { weekendRollForward: true } : {}),
+  };
   if (!frequency) {
     throw bad();
   }
@@ -308,7 +326,8 @@ export function toRRule(
       return undefined;
     }
     const day = due.day > lastDay(due.month) ? -1 : due.day;
-    const rrule = `FREQ=YEARLY${every};BYMONTH=${due.month};BYMONTHDAY=${day}`;
+    const adjustment = due.weekendRollForward ? ";X-WEEKEND=NEXT-MONDAY" : "";
+    const rrule = `FREQ=YEARLY${every};BYMONTH=${due.month};BYMONTHDAY=${day}${adjustment}`;
     if (due.parity) {
       const year = due.parity === "odd" ? 2027 : 2026;
       const mm = String(due.month).padStart(2, "0");
@@ -471,7 +490,13 @@ export function describeSchedule({ due, frequency }: Schedule, opens?: MonthDay)
 /** The recurrence rule to hand to a calendar app: only rules that stand alone, without a start date. */
 export function dueToRRule(due: Due | undefined, frequency: string): string | undefined {
   const out = toRRule(due, frequency);
-  if (!out || out.anchor || due?.type === "anniversary" || out.rrule.includes("INTERVAL")) {
+  if (
+    !out ||
+    out.anchor ||
+    due?.type === "anniversary" ||
+    (due?.type === "fixed" && due.weekendRollForward) ||
+    out.rrule.includes("INTERVAL")
+  ) {
     return undefined;
   }
   return out.rrule;

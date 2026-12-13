@@ -9982,10 +9982,15 @@
         "title": "Renew San Francisco Business Registration Certificate",
         "category": "filing",
         "authority": "San Francisco Office of the Treasurer & Tax Collector",
-        "description": "Most businesses operating in San Francisco must register and renew annually. Starting in 2026, renewal is due on the last day of February through the unified Annual Business Registration and Tax Form.",
-        "sources": ["sftreasurer-079c2"],
+        "description": "Renew each year through San Francisco’s unified Annual Business Registration and Tax Form. The ordinary deadline is the last day of February; if it falls on a weekend or legal holiday, filing the next business day is timely. Check the Treasurer’s notice for the filing year.",
+        "sources": [
+          "sftreasurer-079c2",
+          "san-francisco-business-tax-weekend-rule",
+          "san-francisco-annual-business-tax-instructions-25-27"
+        ],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
+          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1;X-WEEKEND=NEXT-MONDAY",
+          "text": "Last day of February; next business day if applicable"
         },
         "fee": {
           "basis": "varies",
@@ -43204,8 +43209,38 @@
         "sources": ["corning-c5ca6"]
       },
       {
-        "template": "city-ca-home-occupation-permit",
-        "sources": ["corning-81b71"]
+        "id": "home-occupation-permit",
+        "title": "Check the Corning home occupation rules",
+        "category": "permit",
+        "authority": "City of Corning",
+        "description": "Include Corning’s Home Occupation Form with the city business license application when the home address is also the business location. Use the local form rather than assuming the general license application alone covers a residential business.",
+        "sources": [
+          "corning-audit-home-occupation-permit",
+          "corning-audit-home-occupation-permit-reference-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "id": "corning-ca.city-lodging-tax-filing",
@@ -46690,6 +46725,74 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Check Jackson’s home occupation exemption and permit paths",
+        "category": "permit",
+        "authority": "City of Jackson Planning Department",
+        "description": "An office run only by residents using ordinary office equipment without customer or delivery trips can qualify for the permit exemption. Otherwise, obtain and post the required Home Occupation Permit. Check the Minor Use Permit path if the activity has higher impacts, such as visits by three or more clients at a time.",
+        "sources": [
+          "jackson-audit-home-occupation-permit",
+          "jackson-audit-home-occupation-permit-reference-1",
+          "jackson-audit-home-occupation-permit-reference-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-land-use-approval-sequence",
+        "title": "Clear Jackson land-use conditions before construction or occupancy",
+        "category": "permit",
+        "authority": "City of Jackson Planning Department",
+        "description": "If the commercial use or project requires a land-use permit, obtain Planning approval before the city approves building or grading permits. Satisfy any applicable conditions before requesting the relevant building approval or Certificate of Occupancy.",
+        "sources": [
+          "jackson-audit-commercial-land-use-approval-sequence",
+          "jackson-audit-commercial-land-use-approval-sequence-reference-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -49996,6 +50099,70 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Obtain Plymouth’s Home Occupation Permit before the business license",
+        "category": "permit",
+        "authority": "City of Plymouth Planning Department",
+        "description": "Apply to Planning for a Home Occupation Permit, then obtain the city business license after the permit takes effect. A home-based business that moves needs a permit for the new location. Working remotely for a licensed business based outside a residence is a separate situation.",
+        "sources": [
+          "plymouth-audit-home-occupation-permit",
+          "plymouth-audit-home-occupation-permit-reference-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-license-zoning-clearance",
+        "title": "Check Plymouth zoning clearance for a commercial business license",
+        "category": "permit",
+        "authority": "City of Plymouth Planning Department",
+        "description": "The Planning Director checks zoning compliance for a city business license. If a project also needs a building permit, the zoning clearance is part of that review rather than a separate form; the building-permit trigger excludes permits for interior work only.",
+        "sources": ["plymouth-audit-home-occupation-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -52786,6 +52953,70 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Apply for Sutter Creek’s separate Home Occupation Permit",
+        "category": "permit",
+        "authority": "City of Sutter Creek Planning Department",
+        "description": "Use the city’s Home Occupation Permit application and obtain the city business license. Disclose customer visits and the space used for the business so Planning can apply its home occupation and building standards.",
+        "sources": [
+          "sutter-creek-audit-home-occupation-permit",
+          "sutter-creek-audit-home-occupation-permit-reference-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-development-site-plan",
+        "title": "Check Sutter Creek site plan approval for proposed commercial construction",
+        "category": "permit",
+        "authority": "City of Sutter Creek Planning Department",
+        "description": "Sutter Creek generally requires site plan approval for construction of covered commercial development. Check the city’s process before building; the city identifies an exception for buildings already approved through a Conditional Use Permit or variance. This is not a separate filing for every existing commercial tenant.",
+        "sources": ["sutter-creek-audit-commercial-development-site-plan"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
