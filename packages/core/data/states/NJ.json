@@ -2,19 +2,18 @@
   "name": "New Jersey",
   "filing": {
     "name": "New Jersey Division of Revenue and Enterprise Services",
-    "url": ["https://www.nj.gov/treasury/revenue"]
+    "sources": ["nj-gov-treasury-revenue"]
   },
   "revenue": {
     "name": "New Jersey Division of Taxation",
-    "url": ["https://www.nj.gov/treasury/taxation"]
+    "sources": ["nj-gov-treasury-taxation"]
   },
   "labor": {
     "name": "New Jersey Department of Labor and Workforce Development",
-    "url": ["https://www.nj.gov/labor"]
+    "sources": ["nj-gov-labor"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 75
     },
@@ -22,11 +21,13 @@
       "basis": "flat",
       "amount": 75,
       "note": "Reinstatement filing fee after revocation; delinquent annual reports and current report fees are additional."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 75
     },
@@ -34,6 +35,9 @@
       "basis": "flat",
       "amount": 95,
       "note": "Reinstatement fee for a for-profit corporation, including $75 reinstatement and $20 tax-clearance filing fee; delinquent annual reports are additional."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -108,10 +112,10 @@
   },
   "businessLicense": null,
   "local": {
-    "url": ["https://business.nj.gov/pages/starter-kits"],
     "title": "Municipal business registration",
     "authority": "Municipal clerk",
-    "description": "Municipalities require certificates of occupancy and, in many towns, business registration."
+    "description": "Municipalities require certificates of occupancy and, in many towns, business registration.",
+    "sources": ["business-0e964"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": false,
@@ -128,20 +132,18 @@
     "regulator": "New Jersey Cannabis Regulatory Commission"
   },
   "links": {
-    "formation": ["https://www.nj.gov/treasury/revenue/"],
-    "annualReport": ["https://www.nj.gov/treasury/revenue/"],
-    "uiRegistration": ["https://www.nj.gov/labor/employer-services/"],
-    "withholding": ["https://www.nj.gov/treasury/revenue/gettingregistered.shtml"],
-    "salesTax": ["https://www.nj.gov/treasury/taxation/salestax.shtml"],
-    "entityTax": ["https://www.nj.gov/treasury/taxation/prntcbt.shtml"],
-    "laborPosters": [
-      "https://www.nj.gov/labor/wageandhour/tools-resources/forms-publications/employer-poster-packet/"
-    ],
-    "dba": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"]
+    "formation": ["nj-501fd"],
+    "annualReport": ["nj-501fd"],
+    "uiRegistration": ["nj-0d81d"],
+    "withholding": ["nj-12aec"],
+    "salesTax": ["nj-3e7b4"],
+    "entityTax": ["nj-0be11"],
+    "laborPosters": ["nj-f858a"],
+    "dba": ["nj-5873f"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://business.nj.gov/pages/filings-and-accounting"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["business-3025c"],
     "unconfirmed": []
   }
 }

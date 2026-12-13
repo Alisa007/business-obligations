@@ -2,20 +2,19 @@
   "name": "Arkansas",
   "filing": {
     "name": "Arkansas Secretary of State",
-    "url": ["https://www.sos.arkansas.gov/business-commercial-services-bcs"]
+    "sources": ["sos-e0063"]
   },
   "revenue": {
     "name": "Arkansas Department of Finance and Administration",
-    "url": ["https://www.dfa.arkansas.gov/office/taxes/income-tax-administration/"]
+    "sources": ["dfa-6611e"]
   },
   "labor": {
     "name": "Arkansas Division of Workforce Services",
-    "url": ["https://labor.arkansas.gov/resources/required-postings/"]
+    "sources": ["labor-235e2"]
   },
   "llcReport": {
     "title": "File Annual Franchise Tax Report",
-    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 150
     },
@@ -23,12 +22,14 @@
       "basis": "flat",
       "amount": 25,
       "note": "Late franchise-tax filing penalty; Arkansas also charges daily interest on the tax and penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1"
     }
   },
   "corpReport": {
     "title": "File Annual Franchise Tax Report",
-    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 150,
       "min": 150,
@@ -38,11 +39,13 @@
       "basis": "flat",
       "amount": 25,
       "note": "Late franchise-tax filing penalty; Arkansas also charges daily interest on the tax and penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1"
     }
   },
   "lpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 15,
       "note": "no franchise tax"
@@ -50,11 +53,13 @@
     "penalty": {
       "basis": "none",
       "note": "The Secretary of State annual-report fee page lists no separate late penalty for LP annual reports."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1"
     }
   },
   "llpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 15,
       "note": "no franchise tax"
@@ -62,6 +67,9 @@
     "penalty": {
       "basis": "none",
       "note": "The Secretary of State annual-report fee page lists no separate late penalty for LLP annual reports."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -125,10 +133,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://portal.arkansas.gov/owning-a-business/"],
     "title": "City business license",
     "authority": "City clerk",
-    "description": "Many Arkansas municipalities require a local business license."
+    "description": "Many Arkansas municipalities require a local business license.",
+    "sources": ["portal-eb4fc"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": false,
@@ -145,22 +153,18 @@
     "regulator": "Arkansas Medical Marijuana Commission (licensing) and Alcoholic Beverage Control Division (enforcement)"
   },
   "links": {
-    "formation": ["https://www.sos.arkansas.gov/business-commercial-services-bcs"],
-    "annualReport": ["https://www.sos.arkansas.gov/business-commercial-services-bcs"],
-    "uiRegistration": ["https://dws.arkansas.gov/workforce-services/unemployment/"],
-    "withholding": [
-      "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration//office/taxes/income-tax-administration/withholding-tax-branch/"
-    ],
-    "salesTax": [
-      "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration//office/taxes/excise-tax-administration/sales-use-tax/sales-and-use-tax-faqs/"
-    ],
-    "entityTax": ["https://www.dfa.arkansas.gov/office/taxes/income-tax-administration/"],
-    "laborPosters": ["https://labor.arkansas.gov/resources/required-postings/"],
-    "dba": ["https://www.sos.arkansas.gov/business-commercial-services-bcs/forms-fees/llc"]
+    "formation": ["sos-e0063"],
+    "annualReport": ["sos-e0063"],
+    "uiRegistration": ["dws-f750f"],
+    "withholding": ["dfa-c5092"],
+    "salesTax": ["dfa-7ce1a"],
+    "entityTax": ["dfa-6611e"],
+    "laborPosters": ["labor-235e2"],
+    "dba": ["sos-85438"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://www.sos.arkansas.gov/uploads/bcs/LLC1_FT_2026.pdf"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-089c8"],
     "unconfirmed": []
   }
 }

@@ -33,7 +33,7 @@ export function coverage() {
   return {
     states: {
       total: states.length,
-      withUnconfirmedFields: count(states, (s) => s.verification.unconfirmed.length > 0),
+      withUnconfirmedFields: count(states, (s) => s.verified.unconfirmed.length > 0),
     },
     cities: {
       total: cities.length,
@@ -53,14 +53,14 @@ export function coverage() {
     },
     byState: states.map((s) => ({
       state: s.code,
-      checkedOn: s.verification.checkedOn,
+      checkedOn: s.verified.on,
       entityReports: ["llcReport", "corpReport", "lpReport", "llpReport"]
         .filter((k) => s[k])
         .map((k) => k.replace("Report", "")),
-      dbaLevelChecked: !s.verification.unconfirmed.includes("dbaFiling"),
+      dbaLevelChecked: !s.verified.unconfirmed.includes("dbaFiling"),
       entityTax: s.entityTaxDetail ? "structured" : "text",
       cities: cities.filter((c) => c.state === s.code).map((c) => c.city),
-      unconfirmed: s.verification.unconfirmed,
+      unconfirmed: s.verified.unconfirmed,
     })),
   };
 }

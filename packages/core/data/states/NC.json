@@ -2,33 +2,31 @@
   "name": "North Carolina",
   "filing": {
     "name": "North Carolina Secretary of State",
-    "url": ["https://www.sosnc.gov/divisions/business_registration"]
+    "sources": ["sosnc-4bf4a"]
   },
   "revenue": {
     "name": "North Carolina Department of Revenue",
-    "url": ["https://www.ncdor.gov/taxes-forms/corporate-income-and-franchise-tax"]
+    "sources": ["ncdor-12c5c"]
   },
   "labor": {
     "name": "North Carolina Division of Employment Security",
-    "url": [
-      "https://www.labor.nc.gov/safety-and-health/publications/state-and-federal-workplace-poster-requirements"
-    ]
+    "sources": ["labor-32bee"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 200
     },
     "penalty": {
       "basis": "none",
       "note": "North Carolina publishes administrative dissolution or revocation for missed annual reports, but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-    "deadline": "15th day of the 4th month after fiscal year end",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 18,
       "online": 18,
@@ -37,13 +35,15 @@
     "penalty": {
       "basis": "none",
       "note": "North Carolina publishes administrative dissolution or revocation for missed annual reports, but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+      "text": "15th day of the 4th month after fiscal year end"
     }
   },
   "lpReport": null,
   "llpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-    "deadline": "15th day of the 4th month after fiscal year end",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 200,
       "online": 203
@@ -51,6 +51,10 @@
     "penalty": {
       "basis": "none",
       "note": "North Carolina publishes administrative dissolution or revocation for missed annual reports, but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+      "text": "15th day of the 4th month after fiscal year end"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -117,10 +121,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://www.sosnc.gov/divisions/business_registration"],
     "title": "City/county business registration",
     "authority": "City or county",
-    "description": "North Carolina repealed local privilege licenses; local zoning and occupancy approvals still apply."
+    "description": "North Carolina repealed local privilege licenses; local zoning and occupancy approvals still apply.",
+    "sources": ["sosnc-4bf4a"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": true,
@@ -137,23 +141,18 @@
     "regulator": null
   },
   "links": {
-    "formation": ["https://www.sosnc.gov/divisions/business_registration"],
-    "annualReport": ["https://www.sosnc.gov/divisions/business_registration"],
-    "uiRegistration": ["https://www.des.nc.gov/employers"],
-    "withholding": ["https://www.ncdor.gov/taxes-forms/withholding-tax"],
-    "salesTax": ["https://www.ncdor.gov/taxes-forms/sales-and-use-tax"],
-    "entityTax": ["https://www.ncdor.gov/taxes-forms/corporate-income-and-franchise-tax"],
-    "laborPosters": [
-      "https://www.labor.nc.gov/safety-and-health/publications/state-and-federal-workplace-poster-requirements"
-    ],
-    "dba": ["https://www.sosnc.gov/divisions/business_registration/assumed_business_names"]
+    "formation": ["sosnc-4bf4a"],
+    "annualReport": ["sosnc-4bf4a"],
+    "uiRegistration": ["des-nc-gov-employers"],
+    "withholding": ["ncdor-2c67e"],
+    "salesTax": ["ncdor-e5106"],
+    "entityTax": ["ncdor-12c5c"],
+    "laborPosters": ["labor-32bee"],
+    "dba": ["sosnc-da1f6"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": [
-      "https://sosnc.gov/frequently_asked_questions/by_title/_BRD_FAQ_Annual_Reports",
-      "https://www.sosnc.gov/divisions/business_registration/assumed_business_names"
-    ],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sosnc-36351", "sosnc-da1f6"],
     "unconfirmed": []
   }
 }

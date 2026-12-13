@@ -2,36 +2,40 @@
   "name": "Oregon",
   "filing": {
     "name": "Oregon Secretary of State, Corporation Division",
-    "url": ["https://sos.oregon.gov/business"]
+    "sources": ["sos-oregon-gov-business"]
   },
   "revenue": {
     "name": "Oregon Department of Revenue",
-    "url": ["https://www.oregon.gov/dor"]
+    "sources": ["oregon-gov-dor"]
   },
   "labor": {
     "name": "Oregon Employment Department",
-    "url": ["https://www.oregon.gov/employ"]
+    "sources": ["oregon-gov-employ"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY",
-    "anchor": "formation",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 100
     },
     "penalty": {
       "basis": "none"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "formation"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY",
-    "anchor": "formation",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 100
     },
     "penalty": {
       "basis": "none"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "formation"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -44,7 +48,7 @@
     "rate": 0.57,
     "baseUsd": 250,
     "summary": "$250 plus 0.57% of Oregon commercial activity above $1 million; no tax is owed at or below $1 million",
-    "source": "https://www.oregon.gov/dor/programs/businesses/Pages/Corporate-Activity-Tax.aspx",
+    "source": "oregon-2f665",
     "checkedOn": "2026-10-13"
   },
   "salesTax": {
@@ -108,10 +112,10 @@
   },
   "businessLicense": null,
   "local": {
-    "url": ["https://sos.oregon.gov/business/pages/default.aspx"],
     "title": "City business license and local business income taxes",
     "authority": "City (e.g., Portland Revenue Division)",
-    "description": "Portland and Multnomah County levy business income taxes; many cities require business licenses."
+    "description": "Portland and Multnomah County levy business income taxes; many cities require business licenses.",
+    "sources": ["sos-efeb7"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -127,18 +131,18 @@
     "regulator": "Oregon Liquor and Cannabis Commission"
   },
   "links": {
-    "formation": ["https://sos.oregon.gov/business/register/pages/default.aspx"],
-    "annualReport": ["https://sos.oregon.gov/business/Pages/default.aspx"],
-    "uiRegistration": ["https://www.oregon.gov/employ/Businesses/Pages/default.aspx"],
-    "withholding": ["https://www.oregon.gov/dor/programs/businesses/pages/withholding-and-payroll-tax.aspx"],
-    "salesTax": ["https://www.oregon.gov/dor/programs/businesses/Pages/Sales-tax.aspx"],
-    "entityTax": ["https://www.oregon.gov/dor/programs/businesses/Pages/Corporate-Activity-Tax.aspx"],
-    "laborPosters": ["https://www.oregon.gov/boli/employers/pages/required-worksite-postings.aspx"],
-    "dba": ["https://sos.oregon.gov/business/Pages/obr-assumed-business-name-registration.aspx"]
+    "formation": ["sos-c4466"],
+    "annualReport": ["sos-41f5e"],
+    "uiRegistration": ["oregon-d9006"],
+    "withholding": ["oregon-76c5f"],
+    "salesTax": ["oregon-b6573"],
+    "entityTax": ["oregon-2f665"],
+    "laborPosters": ["oregon-045f5"],
+    "dba": ["sos-84134"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://sos.oregon.gov/business/Pages/obr-annual-report-renewal.aspx"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-7f95e"],
     "unconfirmed": []
   }
 }

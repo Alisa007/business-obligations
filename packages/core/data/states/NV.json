@@ -2,20 +2,19 @@
   "name": "Nevada",
   "filing": {
     "name": "Nevada Secretary of State",
-    "url": ["https://www.nvsos.gov/sos/businesses"]
+    "sources": ["nvsos-gov-sos-businesses"]
   },
   "revenue": {
     "name": "Nevada Department of Taxation",
-    "url": ["https://tax.nv.gov/tax-types/commerce-tax/"]
+    "sources": ["tax-1c06f"]
   },
   "labor": {
     "name": "Nevada DETR Employment Security Division",
-    "url": ["https://labor.nv.gov/Employer/Employer_Posters/"]
+    "sources": ["labor-f3f06"]
   },
   "llcReport": {
     "title": "File Annual List of Managers/Officers and Business License Renewal",
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 150
     },
@@ -23,12 +22,14 @@
       "basis": "flat",
       "amount": 175,
       "note": "$75 list penalty plus $100 business license penalty"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1"
     }
   },
   "corpReport": {
     "title": "File Annual List of Managers/Officers and Business License Renewal",
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 150
     },
@@ -36,6 +37,9 @@
       "basis": "flat",
       "amount": 175,
       "note": "$75 list penalty plus $100 business license penalty"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -46,7 +50,7 @@
     "kind": "gross_receipts",
     "thresholdUsd": 4000000,
     "summary": "Commerce Tax on Nevada gross revenue above $4 million; the rate depends on the industry; the return is due 45 days after the June 30 fiscal year end (August 14)",
-    "source": "https://tax.nv.gov/tax-types/commerce-tax//commerce-tax/",
+    "source": "tax-509de",
     "checkedOn": "2026-10-13"
   },
   "salesTax": {
@@ -110,9 +114,8 @@
   "businessLicense": {
     "title": "Nevada State Business License",
     "authority": "Nevada Secretary of State",
-    "url": ["https://www.nvsos.gov/sos/licensing/state-business-license"],
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "feeDetail": {
+    "sources": ["nvsos-352b2"],
+    "fee": {
       "basis": "flat",
       "amount": 200,
       "note": "$500 for corporations"
@@ -121,13 +124,16 @@
       "basis": "flat",
       "amount": 100,
       "note": "Late state business-license renewal penalty, in addition to the annual license fee."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1"
     }
   },
   "local": {
-    "url": ["https://orion.nv.gov/portal/public/"],
     "title": "City or county business license",
     "authority": "City or county business license office",
-    "description": "Nevada requires a local business license in addition to the state business license."
+    "description": "Nevada requires a local business license in addition to the state business license.",
+    "sources": ["orion-nv-gov-portal-public"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": true,
@@ -144,24 +150,18 @@
     "regulator": "Nevada Cannabis Compliance Board"
   },
   "links": {
-    "formation": ["https://www.nvsos.gov/sos/businesses"],
-    "annualReport": ["https://www.nvsos.gov/sos/licensing/state-business-license"],
-    "uiRegistration": ["https://labor.nv.gov/Employer/Employer_Posters//Page/UI_Information_for_Employers"],
-    "withholding": ["https://tax.nv.gov/tax-types/commerce-tax/"],
-    "salesTax": ["https://tax.nv.gov/tax-types/commerce-tax//tax-types/sales-tax-use-tax/"],
-    "entityTax": ["https://tax.nv.gov/tax-types/commerce-tax/"],
-    "laborPosters": ["https://labor.nv.gov/Employer/Employer_Posters/"],
-    "dba": [
-      "https://www.nvsos.gov/sos-information/office-facts/faqs-all-division/service-marks-trademarks-trade-names"
-    ]
+    "formation": ["nvsos-gov-sos-businesses"],
+    "annualReport": ["nvsos-352b2"],
+    "uiRegistration": ["labor-ac24b"],
+    "withholding": ["tax-1c06f"],
+    "salesTax": ["tax-c0d9b"],
+    "entityTax": ["tax-1c06f"],
+    "laborPosters": ["labor-f3f06"],
+    "dba": ["nvsos-b8066"]
   },
-  "verification": {
-    "checkedOn": "2026-10-18",
-    "sources": [
-      "https://www.nvsos.gov/sos/licensing/state-business-license",
-      "https://www.nvsos.gov/sos-information/office-facts/faqs-all-division/service-marks-trademarks-trade-names",
-      "https://www.nvsos.gov/licensing/state-business-license/state-business-license-faq"
-    ],
+  "verified": {
+    "on": "2026-10-18",
+    "sources": ["nvsos-352b2", "nvsos-b8066", "nvsos-23479"],
     "unconfirmed": []
   }
 }

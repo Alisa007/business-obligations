@@ -2,20 +2,19 @@
   "name": "Minnesota",
   "filing": {
     "name": "Minnesota Secretary of State",
-    "url": ["https://www.sos.state.mn.us/business-liens"]
+    "sources": ["sos-ec079"]
   },
   "revenue": {
     "name": "Minnesota Department of Revenue",
-    "url": ["https://www.revenue.state.mn.us/minimum-fee"]
+    "sources": ["revenue-1a2f9"]
   },
   "labor": {
     "name": "Minnesota DEED Unemployment Insurance",
-    "url": ["https://www.dli.mn.gov/posters"]
+    "sources": ["dli-mn-gov-posters"]
   },
   "llcReport": {
     "title": "File Annual Renewal",
-    "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-    "feeDetail": {
+    "fee": {
       "basis": "free",
       "amount": 0
     },
@@ -23,12 +22,14 @@
       "basis": "flat",
       "amount": 65,
       "note": "Annual renewal reinstatement fee; $85 for online or in-person expedited filing."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
     }
   },
   "corpReport": {
     "title": "File Annual Renewal",
-    "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-    "feeDetail": {
+    "fee": {
       "basis": "free",
       "amount": 0
     },
@@ -36,12 +37,14 @@
       "basis": "flat",
       "amount": 25,
       "note": "Annual renewal reinstatement fee; $45 for online or in-person expedited filing."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
     }
   },
   "lpReport": {
     "title": "File Annual Renewal",
-    "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-    "feeDetail": {
+    "fee": {
       "basis": "free",
       "amount": 0
     },
@@ -49,12 +52,14 @@
       "basis": "flat",
       "amount": 25,
       "note": "Annual renewal reinstatement fee; $45 for online or in-person expedited filing."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
     }
   },
   "llpReport": {
     "title": "File Annual Renewal",
-    "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 135,
       "online": 155,
@@ -64,6 +69,9 @@
       "basis": "flat",
       "amount": 160,
       "note": "Annual LLP reinstatement fee; $180 for online or in-person expedited filing."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -138,10 +146,10 @@
   },
   "businessLicense": null,
   "local": {
-    "url": ["https://mn.gov/deed/business/"],
     "title": "City business licenses",
     "authority": "City clerk",
-    "description": "Minnesota cities license specific activities; no general state-wide business license."
+    "description": "Minnesota cities license specific activities; no general state-wide business license.",
+    "sources": ["mn-gov-deed-business"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -157,18 +165,18 @@
     "regulator": "Minnesota Office of Cannabis Management"
   },
   "links": {
-    "formation": ["https://www.sos.state.mn.us/business-liens/start-a-business/"],
-    "annualReport": ["https://www.sos.mn.gov/business-liens/renewals"],
-    "uiRegistration": ["https://www.dli.mn.gov/posters/employers/employer-account/"],
-    "withholding": ["https://www.revenue.state.mn.us/withholding-tax"],
-    "salesTax": ["https://www.revenue.state.mn.us/sales-and-use-tax"],
-    "entityTax": ["https://www.revenue.state.mn.us/minimum-fee"],
-    "laborPosters": ["https://www.dli.mn.gov/posters"],
-    "dba": ["https://www.sos.mn.gov/business-liens/business-forms-fees/assumed-namedba/"]
+    "formation": ["sos-ed23a"],
+    "annualReport": ["sos-ecd65"],
+    "uiRegistration": ["dli-af209"],
+    "withholding": ["revenue-93ce9"],
+    "salesTax": ["revenue-6475f"],
+    "entityTax": ["revenue-1a2f9"],
+    "laborPosters": ["dli-mn-gov-posters"],
+    "dba": ["sos-71b13"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://www.sos.mn.gov/business-liens/renewals/"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-e76cc"],
     "unconfirmed": []
   }
 }

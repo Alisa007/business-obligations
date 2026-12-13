@@ -2,21 +2,18 @@
   "name": "Vermont",
   "filing": {
     "name": "Vermont Secretary of State",
-    "url": ["https://sos.vermont.gov/business-services/business-filings"]
+    "sources": ["sos-611b0"]
   },
   "revenue": {
     "name": "Vermont Department of Taxes",
-    "url": ["https://tax.vermont.gov/business/corporate-income-tax"]
+    "sources": ["tax-b4175"]
   },
   "labor": {
     "name": "Vermont Department of Labor",
-    "url": ["https://labor.vermont.gov/mandatory-workplace-posters"]
+    "sources": ["labor-a285f"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1;X-MONTHS=3",
-    "anchor": "fiscal_year_end",
-    "deadline": "3 months after fiscal year end",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 45
     },
@@ -24,13 +21,15 @@
       "basis": "flat",
       "amount": 35,
       "note": "Reinstatement fee after termination for failure to file an annual report."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1;X-MONTHS=3",
+      "anchor": "fiscal_year_end",
+      "text": "3 months after fiscal year end"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=3",
-    "anchor": "fiscal_year_end",
-    "deadline": "2.5 months after fiscal year end",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 60
     },
@@ -38,16 +37,16 @@
       "basis": "flat",
       "amount": 50,
       "note": "Reinstatement fee after involuntary termination for failure to file an annual report."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=3",
+      "anchor": "fiscal_year_end",
+      "text": "2.5 months after fiscal year end"
     }
   },
   "lpReport": null,
   "llpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-    "opens": {
-      "month": 1,
-      "day": 1
-    },
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 45
     },
@@ -55,6 +54,13 @@
       "basis": "flat",
       "amount": 35,
       "note": "Application/reinstatement fee after loss of good standing for failure to file an annual report."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
+      "opens": {
+        "month": 1,
+        "day": 1
+      }
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -121,10 +127,10 @@
   },
   "businessLicense": null,
   "local": {
-    "url": ["https://www.vermont.gov/business"],
     "title": "Town licenses and zoning permits",
     "authority": "Town clerk / zoning administrator",
-    "description": "Vermont has no general business license; town zoning and local permits apply."
+    "description": "Vermont has no general business license; town zoning and local permits apply.",
+    "sources": ["vermont-gov-business"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -140,23 +146,18 @@
     "regulator": "Vermont Cannabis Control Board"
   },
   "links": {
-    "formation": ["https://sos.vermont.gov/business-services/business-filings/domestic-formation/llc"],
-    "annualReport": ["https://sos.vermont.gov/business-services/business-filings/annualbiennial-reports"],
-    "uiRegistration": [
-      "https://labor.vermont.gov/mandatory-workplace-posters/unemployment-insurance/unemployment-information-employers/employer-online-services/register-ui"
-    ],
-    "withholding": ["https://tax.vermont.gov/business/corporate-income-tax/business/withholding"],
-    "salesTax": ["https://tax.vermont.gov/business/corporate-income-tax/business/sales-and-use-tax"],
-    "entityTax": ["https://tax.vermont.gov/business/corporate-income-tax"],
-    "laborPosters": ["https://labor.vermont.gov/mandatory-workplace-posters"],
-    "dba": ["https://sos.vermont.gov/business-services/business-filings/assumed-name"]
+    "formation": ["sos-ba404"],
+    "annualReport": ["sos-44995"],
+    "uiRegistration": ["labor-417b5"],
+    "withholding": ["tax-f3a10"],
+    "salesTax": ["tax-7744c"],
+    "entityTax": ["tax-b4175"],
+    "laborPosters": ["labor-a285f"],
+    "dba": ["sos-df333"]
   },
-  "verification": {
-    "checkedOn": "2026-10-19",
-    "sources": [
-      "https://sos.vermont.gov/business-services/fees-statutes",
-      "https://sos.vermont.gov/business-services/business-filings/annualbiennial-reports"
-    ],
+  "verified": {
+    "on": "2026-10-19",
+    "sources": ["sos-9caa6", "sos-44995"],
     "unconfirmed": []
   }
 }

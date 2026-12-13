@@ -2,19 +2,18 @@
   "name": "Kentucky",
   "filing": {
     "name": "Kentucky Secretary of State",
-    "url": ["https://www.sos.ky.gov/bus/business-filings"]
+    "sources": ["sos-76b5a"]
   },
   "revenue": {
     "name": "Kentucky Department of Revenue",
-    "url": ["https://revenue.ky.gov/Business/Pages/default.aspx"]
+    "sources": ["revenue-4f959"]
   },
   "labor": {
     "name": "Kentucky Office of Unemployment Insurance",
-    "url": ["https://labor.ky.gov/standards/Pages/Workplace-Standard-Documents.aspx"]
+    "sources": ["labor-19d79"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 15
     },
@@ -22,11 +21,13 @@
       "basis": "flat",
       "amount": 100,
       "note": "Reinstatement penalty after administrative dissolution."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 15
     },
@@ -34,6 +35,9 @@
       "basis": "flat",
       "amount": 100,
       "note": "Reinstatement penalty after administrative dissolution."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=30"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -98,10 +102,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://onestop.ky.gov/start/pages/occupational.aspx"],
     "title": "City/county occupational license",
     "authority": "City or county occupational tax office",
-    "description": "Local governments levy occupational license taxes on net profits and payroll."
+    "description": "Local governments levy occupational license taxes on net profits and payroll.",
+    "sources": ["onestop-7864d"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": false,
@@ -118,22 +122,18 @@
     "regulator": "Kentucky Office of Medical Cannabis (Cabinet for Health and Family Services)"
   },
   "links": {
-    "formation": ["https://www.sos.ky.gov/bus/business-filings/Pages/default.aspx"],
-    "annualReport": ["https://www.sos.ky.gov/bus/business-filings/Pages/Annual-Reports.aspx"],
-    "uiRegistration": ["https://kewes.ky.gov/EmployerReg/Businesstype.aspx"],
-    "withholding": [
-      "https://revenue.ky.gov/Business/Pages/default.aspx/Business/Pages/Employer-Payroll-Withholding.aspx"
-    ],
-    "salesTax": [
-      "https://revenue.ky.gov/Business/Pages/default.aspx/Business/Sales-Use-Tax/Pages/default.aspx"
-    ],
-    "entityTax": ["https://revenue.ky.gov/Business/Pages/default.aspx"],
-    "laborPosters": ["https://labor.ky.gov/standards/Pages/Workplace-Standard-Documents.aspx"],
-    "dba": ["https://web.sos.ky.gov/forms/corp/ASN-Certificate%20of%20Assumed%20Name.pdf"]
+    "formation": ["sos-1e595"],
+    "annualReport": ["sos-d5a33"],
+    "uiRegistration": ["kewes-02457"],
+    "withholding": ["revenue-ca3a2"],
+    "salesTax": ["revenue-68701"],
+    "entityTax": ["revenue-4f959"],
+    "laborPosters": ["labor-19d79"],
+    "dba": ["web-eb30a"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://www.sos.ky.gov/bus/business-filings/Pages/Annual-Reports.aspx"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-d5a33"],
     "unconfirmed": []
   }
 }

@@ -2,19 +2,18 @@
   "name": "South Dakota",
   "filing": {
     "name": "South Dakota Secretary of State",
-    "url": ["https://sdsos.gov/business-services"]
+    "sources": ["sdsos-gov-business-services"]
   },
   "revenue": {
     "name": "South Dakota Department of Revenue",
-    "url": ["https://dor.sd.gov/businesses/taxes/"]
+    "sources": ["dor-sd-gov-businesses-taxes"]
   },
   "labor": {
     "name": "South Dakota Department of Labor & Regulation",
-    "url": ["https://dlr.sd.gov/employment_laws/posting_requirements.aspx"]
+    "sources": ["dlr-7e45e"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 55,
       "online": 55,
@@ -23,11 +22,13 @@
     "penalty": {
       "basis": "flat",
       "amount": 55
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=1"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 55,
       "online": 55,
@@ -36,6 +37,9 @@
     "penalty": {
       "basis": "flat",
       "amount": 55
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=1"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -101,10 +105,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://sdsos.gov/business-services/"],
     "title": "City business license",
     "authority": "City finance office",
-    "description": "Some South Dakota cities require licenses for specific businesses."
+    "description": "Some South Dakota cities require licenses for specific businesses.",
+    "sources": ["sdsos-979f4"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -120,20 +124,18 @@
     "regulator": "South Dakota Department of Health, Medical Cannabis Program"
   },
   "links": {
-    "formation": ["https://sdsos.gov/business-services/"],
-    "annualReport": ["https://sdsos.gov/business-services/"],
-    "uiRegistration": [
-      "https://dlr.sd.gov/employment_laws/posting_requirements.aspx/ra/businesses/registration.aspx"
-    ],
-    "withholding": ["https://dor.sd.gov/businesses/taxes/"],
-    "salesTax": ["https://dor.sd.gov/businesses/taxes/sales-use-tax/"],
-    "entityTax": ["https://dor.sd.gov/businesses/taxes/"],
-    "laborPosters": ["https://dlr.sd.gov/employment_laws/posting_requirements.aspx"],
-    "dba": ["https://sdsos.gov/business-services/default.aspx"]
+    "formation": ["sdsos-979f4"],
+    "annualReport": ["sdsos-979f4"],
+    "uiRegistration": ["dlr-7c2e1"],
+    "withholding": ["dor-sd-gov-businesses-taxes"],
+    "salesTax": ["dor-0e8ba"],
+    "entityTax": ["dor-sd-gov-businesses-taxes"],
+    "laborPosters": ["dlr-7e45e"],
+    "dba": ["sdsos-f8444"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://sdsos.gov/general-information/filing-fees.aspx"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sdsos-3a57c"],
     "unconfirmed": []
   }
 }

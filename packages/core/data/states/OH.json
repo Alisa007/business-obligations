@@ -2,30 +2,32 @@
   "name": "Ohio",
   "filing": {
     "name": "Ohio Secretary of State",
-    "url": ["https://www.ohiosos.gov/businesses"]
+    "sources": ["ohiosos-gov-businesses"]
   },
   "revenue": {
     "name": "Ohio Department of Taxation",
-    "url": ["https://tax.ohio.gov/business/ohio-business-taxes/commercial-activity-tax"]
+    "sources": ["tax-9bf74"]
   },
   "labor": {
     "name": "Ohio Department of Job and Family Services",
-    "url": ["https://jfs.ohio.gov/unemployment-services/for-employers"]
+    "sources": ["jfs-c9725"]
   },
   "llcReport": null,
   "corpReport": null,
   "lpReport": null,
   "llpReport": {
     "title": "File Biennial Report",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=7;BYMONTHDAY=1",
-    "anchor": "2027-07-01",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 25
     },
     "penalty": {
       "basis": "none",
       "note": "Ohio states that failure to file cancels an LLP, but publishes no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=7;BYMONTHDAY=1",
+      "anchor": "2027-07-01"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -37,7 +39,7 @@
     "thresholdUsd": 6000000,
     "rate": 0.26,
     "summary": "0.26% of Ohio taxable gross receipts above a $6 million exclusion; there is no annual minimum tax",
-    "source": "https://codes.ohio.gov/ohio-revised-code/section-5751.03",
+    "source": "codes-dbcb7",
     "checkedOn": "2026-10-13"
   },
   "salesTax": {
@@ -96,10 +98,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://ohio.gov/business/resources/start-a-business"],
     "title": "Municipal income tax registration",
     "authority": "City tax administrator / Ohio Business Gateway",
-    "description": "Ohio municipalities levy net profits and payroll income taxes; register via the Ohio Business Gateway or the city."
+    "description": "Ohio municipalities levy net profits and payroll income taxes; register via the Ohio Business Gateway or the city.",
+    "sources": ["ohio-5ece9"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -115,28 +117,18 @@
     "regulator": "Ohio Division of Cannabis Control (Department of Commerce)"
   },
   "links": {
-    "formation": ["https://www.ohiosos.gov/business/business-filing-forms"],
-    "annualReport": [
-      "https://www.ohiosos.gov/business/ohio-business-roadmap/keeping-your-business-up-to-date"
-    ],
-    "uiRegistration": ["https://jfs.ohio.gov/unemployment-services/for-employers/register-as-an-employer"],
-    "withholding": [
-      "https://tax.ohio.gov/business/ohio-business-taxes/commercial-activity-tax/business/withholding"
-    ],
-    "salesTax": [
-      "https://tax.ohio.gov/business/ohio-business-taxes/commercial-activity-tax/business/sales-and-use-tax"
-    ],
-    "entityTax": [
-      "https://tax.ohio.gov/business/ohio-business-taxes/commercial-activity-tax/business/ohio-business-taxes/commercial-activity-tax"
-    ],
-    "laborPosters": [
-      "https://com.ohio.gov/divisions-and-programs/industrial-compliance/wage-and-hour/guides-and-resources/minimum-wage-posters"
-    ],
-    "dba": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"]
+    "formation": ["ohiosos-ad4d3"],
+    "annualReport": ["ohiosos-e8107"],
+    "uiRegistration": ["jfs-2cbcf"],
+    "withholding": ["tax-a725b"],
+    "salesTax": ["tax-02034"],
+    "entityTax": ["tax-72275"],
+    "laborPosters": ["com-ead02"],
+    "dba": ["ohiosos-6c5eb"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://www.ohiosos.gov/business/ohio-business-roadmap/frequently-asked-questions"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["ohiosos-41ceb"],
     "unconfirmed": []
   }
 }

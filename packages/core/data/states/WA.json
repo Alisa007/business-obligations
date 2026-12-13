@@ -2,19 +2,18 @@
   "name": "Washington",
   "filing": {
     "name": "Washington Secretary of State, Corporations and Charities",
-    "url": ["https://www.sos.wa.gov/corporations-charities"]
+    "sources": ["sos-8265f"]
   },
   "revenue": {
     "name": "Washington Department of Revenue",
-    "url": ["https://dor.wa.gov/taxes-rates/business-occupation-tax"]
+    "sources": ["dor-2ee17"]
   },
   "labor": {
     "name": "Washington Employment Security Department",
-    "url": ["https://www.lni.wa.gov/forms-publications/required-workplace-posters"]
+    "sources": ["lni-0a11e"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 70
     },
@@ -22,11 +21,13 @@
       "basis": "flat",
       "amount": 25,
       "note": "Delinquency fee after the expiration date (not for nonprofits)"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 70
     },
@@ -34,6 +35,9 @@
       "basis": "flat",
       "amount": 25,
       "note": "Delinquency fee after the expiration date (not for nonprofits)"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -105,10 +109,8 @@
   "businessLicense": {
     "title": "Washington state business license (Business Licensing Service)",
     "authority": "Washington Department of Revenue, Business Licensing Service",
-    "url": ["https://dor.wa.gov/open-business/apply-business-license"],
-    "rrule": "FREQ=YEARLY",
-    "anchor": "license_issued",
-    "feeDetail": {
+    "sources": ["dor-7550b"],
+    "fee": {
       "basis": "varies",
       "note": "the application fee varies"
     },
@@ -117,19 +119,23 @@
       "note": "Late renewal penalty is one-half of endorsement fees, capped at $150; the amount varies with the endorsements on the license.",
       "rate": 50,
       "max": 150
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "license_issued"
     }
   },
   "local": {
-    "url": ["https://dor.wa.gov/taxes-rates/business-occupation-tax/open-business"],
     "title": "City business license endorsement",
     "authority": "City via Business Licensing Service",
-    "description": "City licenses are added as endorsements to the state business license; Seattle and others levy local B&O taxes."
+    "description": "City licenses are added as endorsements to the state business license; Seattle and others levy local B&O taxes.",
+    "sources": ["dor-6dbc3"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
   "dbaAuthority": {
     "name": "Washington Department of Revenue, Business Licensing Service",
-    "url": ["https://dor.wa.gov/open-business/apply-business-license"]
+    "sources": ["dor-7550b"]
   },
   "industry": {
     "contractor": "Washington Department of Labor & Industries (contractor registration)",
@@ -143,24 +149,18 @@
     "regulator": "Washington State Liquor and Cannabis Board"
   },
   "links": {
-    "formation": ["https://www.sos.wa.gov/corporations-charities"],
-    "annualReport": ["https://www.sos.wa.gov/corporations-charities"],
-    "uiRegistration": [
-      "https://www.lni.wa.gov/forms-publications/required-workplace-posters/employer-requirements"
-    ],
-    "withholding": ["https://dor.wa.gov/taxes-rates/business-occupation-tax"],
-    "salesTax": ["https://dor.wa.gov/taxes-rates/retail-sales-tax"],
-    "entityTax": ["https://dor.wa.gov/taxes-rates/business-occupation-tax"],
-    "laborPosters": ["https://www.lni.wa.gov/forms-publications/required-workplace-posters"],
-    "dba": [
-      "https://dor.wa.gov/taxes-rates/business-occupation-tax/manage-business/grow-business/register-trade-names"
-    ]
+    "formation": ["sos-8265f"],
+    "annualReport": ["sos-8265f"],
+    "uiRegistration": ["lni-f5216"],
+    "withholding": ["dor-2ee17"],
+    "salesTax": ["dor-3cc47"],
+    "entityTax": ["dor-2ee17"],
+    "laborPosters": ["lni-0a11e"],
+    "dba": ["dor-671db"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": [
-      "https://www.sos.wa.gov/corporations-charities/frequently-asked-questions-faqs/fee-scheduleexpedited-service"
-    ],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-a29ab"],
     "unconfirmed": []
   }
 }

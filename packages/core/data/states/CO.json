@@ -2,42 +2,46 @@
   "name": "Colorado",
   "filing": {
     "name": "Colorado Secretary of State",
-    "url": ["https://www.sos.state.co.us/pubs/business/main.html"]
+    "sources": ["sos-df996"]
   },
   "revenue": {
     "name": "Colorado Department of Revenue",
-    "url": ["https://tax.colorado.gov/corporate-income-tax-guide"]
+    "sources": ["tax-14aba"]
   },
   "labor": {
     "name": "Colorado Department of Labor and Employment",
-    "url": ["https://cdle.colorado.gov/posters"]
+    "sources": ["cdle-colorado-gov-posters"]
   },
   "llcReport": {
     "title": "File Periodic Report",
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "anchor": "formation",
-    "deadline": "From 2 months before to 2 months after the periodic report month",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 25
     },
     "penalty": {
       "basis": "flat",
       "amount": 50
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
+      "anchor": "formation",
+      "text": "From 2 months before to 2 months after the periodic report month"
     }
   },
   "corpReport": {
     "title": "File Periodic Report",
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "anchor": "formation",
-    "deadline": "From 2 months before to 2 months after the periodic report month",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 25
     },
     "penalty": {
       "basis": "flat",
       "amount": 50
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
+      "anchor": "formation",
+      "text": "From 2 months before to 2 months after the periodic report month"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -108,10 +112,10 @@
   },
   "businessLicense": null,
   "local": {
-    "url": ["https://co.colorado.gov/business"],
     "title": "Local sales tax licenses / business license",
     "authority": "City or county",
-    "description": "Home-rule cities (Denver, Aurora, Colorado Springs, etc.) self-collect sales tax and require their own licenses."
+    "description": "Home-rule cities (Denver, Aurora, Colorado Springs, etc.) self-collect sales tax and require their own licenses.",
+    "sources": ["co-colorado-gov-business"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -127,22 +131,18 @@
     "regulator": "Colorado Marijuana Enforcement Division (Department of Revenue)"
   },
   "links": {
-    "formation": ["https://www.sos.state.co.us/pubs/business/businessHome.html"],
-    "annualReport": ["https://www.sos.state.co.us/pubs/business/FAQs/reports.html"],
-    "uiRegistration": ["https://cdle.colorado.gov/posters/employers"],
-    "withholding": ["https://tax.colorado.gov/withholding-accounts"],
-    "salesTax": ["https://tax.colorado.gov/standard-retail-license"],
-    "entityTax": ["https://tax.colorado.gov/corporate-income-tax-guide"],
-    "laborPosters": ["https://cdle.colorado.gov/posters"],
-    "dba": ["https://www.sos.state.co.us/pubs/business/FAQs/tradeNames.html"]
+    "formation": ["sos-4edb4"],
+    "annualReport": ["sos-aee3c"],
+    "uiRegistration": ["cdle-77264"],
+    "withholding": ["tax-7f505"],
+    "salesTax": ["tax-67107"],
+    "entityTax": ["tax-14aba"],
+    "laborPosters": ["cdle-colorado-gov-posters"],
+    "dba": ["sos-4ef00"]
   },
-  "verification": {
-    "checkedOn": "2026-10-19",
-    "sources": [
-      "https://www.sos.state.co.us/pubs/business/FAQs/reports.html",
-      "https://www.sos.state.co.us/pubs/info_center/fees/business.html",
-      "https://www.sos.state.co.us/pubs/business/FAQs/delinquency.html"
-    ],
+  "verified": {
+    "on": "2026-10-19",
+    "sources": ["sos-aee3c", "sos-4a81a", "sos-3fe77"],
     "unconfirmed": []
   }
 }

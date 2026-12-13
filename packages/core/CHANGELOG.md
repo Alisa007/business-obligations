@@ -7,6 +7,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Breaking changes
 
+- **data:** the state files (`data/states/*.json`) use the same conventions as the city, county, duty, employer and industry data: pages are ids into a per-state registry (`data/state-sources/<XX>.json`; `url` is `sources`, `links` and `verified.sources` list ids), `verification` is `verified` (`checkedOn` is `on`), `feeDetail` is `fee`, and `rrule`, `anchor`, `opens`, `frequency`, `due`, `deadline` and `deadlineNote` of a report or the business license are one `schedule` object (`deadline` is `text`, `deadlineNote` is `note`). `schema/state.schema.json` and the shared `schedule` definition in `common.schema.json` follow. The loaded `StateInfo` is unchanged
 - **package:** the minimum Node is now 22.12 (was 20), which also lets CommonJS callers `require()` the ESM build without a flag
 - **data:** the stored city, county, duty, employer and industry JSON has a new shape (`schema/local-item.schema.json`, `cities.schema.json`, `counties.schema.json`). The data is not a public import, but anyone who copied or validated against it must update:
   - one `appliesWhen` condition tree (`all` / `any` / `not` / `{ "group": ... }` / `{ field, op, value }`) replaces `appliesTo`, `naics`, `activities`, `appliesWhenAny` and the id-keyed checks in code; NAICS scope is the new `startsWith` operator; condition `description` text is gone (the UI words conditions itself)
