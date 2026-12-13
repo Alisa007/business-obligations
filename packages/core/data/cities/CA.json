@@ -13843,6 +13843,71 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-business-license-agreement",
+        "title": "Include Modesto’s Home Business Agreement with the home license application",
+        "category": "permit",
+        "authority": "City of Modesto Business Licensing",
+        "description": "Submit both the home business license application and the Home Business Agreement for a business based in a Modesto residence. The city uses the agreement when processing the license, rather than treating the ordinary commercial application as sufficient.",
+        "sources": ["modesto-city-home-business-license-agreement"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-premises-zoning-fire-review",
+        "title": "Check Modesto zoning and fire requirements for a permanent commercial location",
+        "category": "permit",
+        "authority": "City of Modesto Planning and Fire Prevention",
+        "description": "Verify the proposed commercial use with the city before signing a lease or buying a building. A permanent location inside Modesto must comply with zoning and fire requirements in addition to the city business license. Ask which approvals apply before opening or changing locations.",
+        "sources": [
+          "modesto-city-commercial-premises-zoning-fire-review",
+          "modesto-city-commercial-premises-zoning-fire-review-source-1",
+          "modesto-city-commercial-premises-zoning-fire-review-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -21757,6 +21822,70 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Obtain Turlock’s address-specific Home Occupation Permit",
+        "category": "permit",
+        "authority": "City of Turlock Planning Division",
+        "description": "Obtain the Home Occupation Permit in addition to the city business license when operating from a Turlock residence. The permit is tied to the approved address. Obtain a new permit for a new in-city home rather than transferring it.",
+        "sources": ["turlock-city-home-occupation-permit", "turlock-city-home-occupation-permit-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-occupancy-inspection",
+        "title": "Schedule a Turlock commercial occupancy inspection for a move or ownership change",
+        "category": "permit",
+        "authority": "City of Turlock Building & Safety Division",
+        "description": "Arrange the city’s occupancy inspection when a commercial business moves into a new location or changes ownership. Check the proposed location with Planning before committing; the city business license is not itself an occupancy or zoning clearance.",
+        "sources": [
+          "turlock-city-commercial-occupancy-inspection",
+          "turlock-city-commercial-occupancy-inspection-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -29592,6 +29721,41 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Submit the Ceres home occupation form before city license issuance",
+        "category": "permit",
+        "authority": "City of Ceres Planning and Building Department",
+        "description": "Use the city’s Home Occupation Permit form for a business operated from a residence. Have Planning and Building review it before the city issues the business license, and use the city’s current online licensing portal for the new business application.",
+        "sources": [
+          "ceres-city-home-occupation-permit",
+          "ceres-city-home-occupation-permit-source-1",
+          "ceres-0f240"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -40502,6 +40666,73 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-zoning-standards",
+        "title": "Check Angels Camp’s residential home occupation standards",
+        "category": "permit",
+        "authority": "City of Angels Camp Planning Department",
+        "description": "Check that your residential zone and proposed home business meet the city’s home occupation standards, including limits on floor area and the use of accessory buildings. Special rules apply to some activities, including cottage food. The zoning standards are separate from the city business license.",
+        "sources": [
+          "angels-camp-city-home-occupation-zoning-standards",
+          "angels-camp-city-home-occupation-zoning-standards-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "new-tenant-certificate-of-occupancy",
+        "title": "Get an Angels Camp occupancy certificate after a commercial tenant or use change",
+        "category": "permit",
+        "authority": "City of Angels Camp Building Department",
+        "description": "Obtain a Certificate of Occupancy before occupying a nonresidential building after a change of tenant, business or use, even if the space was only briefly vacant. Temporary uses of existing buildings, such as pop-up shops, also need the certificate before operating.",
+        "sources": [
+          "angels-camp-city-new-tenant-certificate-of-occupancy",
+          "angels-camp-city-new-tenant-certificate-of-occupancy-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -49195,6 +49426,40 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-site-plan-review",
+        "title": "Get Oakdale’s home occupation approval before the city business license",
+        "category": "permit",
+        "authority": "City of Oakdale Site Plan Review Committee",
+        "description": "Submit the city’s Home Occupation Permit application for a business run from an Oakdale dwelling. The Site Plan Review Committee must approve the home permit before the city issues the business license. Review the residential operating conditions in the city form.",
+        "sources": [
+          "oakdale-city-home-occupation-site-plan-review",
+          "oakdale-city-home-occupation-site-plan-review-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -49640,6 +49905,70 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-use-permit",
+        "title": "Apply for Patterson’s Home Occupation Use Permit with operating details",
+        "category": "permit",
+        "authority": "City of Patterson Community Development Department",
+        "description": "File the Home Occupation Use Permit application with Community Development and include a signed description of operations. Obtain the city business license after the permit takes effect. Different rules apply to employees working remotely for a licensed business based outside a home.",
+        "sources": [
+          "patterson-city-home-occupation-use-permit",
+          "patterson-city-home-occupation-use-permit-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-license-zoning-inspections",
+        "title": "Complete Patterson’s zoning review and pre-opening inspections for a commercial license",
+        "category": "permit",
+        "authority": "City of Patterson Planning, Building, Fire and Public Works Departments",
+        "description": "For a new commercial location, submit the city license application for Planning zoning review. Arrange the pre-opening inspections through Building, Fire and Public Works. The city issues the license after the departments complete their signoffs.",
+        "sources": ["pattersonca-ec773"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
