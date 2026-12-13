@@ -100,6 +100,9 @@ export function feeCost(it: { feeDetail: FeeDetail }) {
 
 /** The display text of a stated penalty, including percentages, per-item charges and ranges. */
 export function describePenalty(p: StatedPenalty): string {
+  if (p.basis === "schedule") {
+    return p.note;
+  }
   const min = "min" in p ? p.min : undefined;
   const max = "max" in p ? p.max : undefined;
   const limits =

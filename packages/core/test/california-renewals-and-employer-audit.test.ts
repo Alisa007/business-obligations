@@ -55,10 +55,15 @@ describe("California tax renewal and incident checklists", () => {
 
   it("separates Oakland's initial fee from its dated annual business renewal", () => {
     const p = profile("Oakland", "Alameda");
-    const license = step(p, "Oakland Business Tax Certificate");
-    expect(license?.description).toMatch(/initial registration fee.*within 30 days.*due by March 1/);
-    expect(license?.nextDue).toBe("2027-03-01");
-    expect(toICS(buildCalendar(p, window).events)).toContain("Oakland Business Tax Certificate");
+    const initial = step(p, "Apply for a new Oakland Business Tax Certificate");
+    const renewal = step(p, "Renew Oakland Business Tax Certificate");
+    expect(initial?.description).toMatch(/initial registration.*within 30 days/);
+    expect(initial?.nextDue).toBeUndefined();
+    expect(renewal?.description).toContain("on or before March 1");
+    expect(renewal?.nextDue).toBe("2027-03-01");
+    const ics = toICS(buildCalendar(p, window).events);
+    expect(ics).toContain("Renew Oakland Business Tax Certificate");
+    expect(ics).not.toContain("Apply for a new Oakland Business Tax Certificate");
   });
 
   it("adds an undated Oakland rent registry check for likely residential landlords only", () => {

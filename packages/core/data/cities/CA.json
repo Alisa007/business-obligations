@@ -513,7 +513,8 @@
         "deadline": "Within 30 days of the business start date",
         "url": [
           "https://berkeleyca.gov/doing-business/operating-berkeley/business-tax/new-business-tax-certificates",
-          "https://berkeleyca.gov/sites/default/files/documents/business-license-new-no-calcs.pdf"
+          "https://berkeleyca.gov/sites/default/files/documents/business-license-new-no-calcs.pdf",
+          "https://rentboard.berkeleyca.gov/sites/default/files/documents/business-license-new-with-calcs.pdf#page=2"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
@@ -521,11 +522,10 @@
           "note": "$25 registration fee and a $4 state fee, plus license tax (a $51 minimum for most businesses)."
         },
         "penalty": {
-          "basis": "percent",
-          "rate": 10,
-          "note": "10% if more than 30 days after the start date and a further 40% after 60 days, plus monthly interest."
+          "basis": "schedule",
+          "note": "10% after 30 days from the business start date; add another 40% after 60 days. Monthly interest also applies when delinquent."
         },
-        "checkedOn": "2026-12-10",
+        "checkedOn": "2026-12-13",
         "obligationType": "business_license"
       },
       {
@@ -5073,6 +5073,44 @@
           "city-venue-concessionaire",
           "convention-center-concessionaire"
         ]
+      },
+      {
+        "id": "long-beach.hotel-worker-panic-buttons",
+        "title": "Provide panic buttons to covered Long Beach hotel workers",
+        "category": "recordkeeping",
+        "authority": "City of Long Beach",
+        "description": "Under Long Beach's hotel worker safety rules, provide no-cost panic buttons to covered workers assigned to guest rooms without another employee present, regardless of job classification. Check safety coverage at hotels with at least 50 guest rooms or suites and for covered contractors. The safety threshold is not the 100-room threshold for the separate hotel wage rule.",
+        "frequency": "ongoing",
+        "url": [
+          "https://library.municode.com/ca/Long_Beach/codes/municipal_code?nodeId=TIT5REBUTRPR_CH5.54HOWOSAPR",
+          "https://www.longbeach.gov/globalassets/city-clerk/media-library/documents/elections/2018/hotel-workplace-ordinance-language-ada"
+        ],
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-13",
+        "verificationLevel": "requirement",
+        "obligationType": "other",
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee for this requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "kind": "prompt",
+        "naics": ["721110", "721120"],
+        "activities": [
+          "covered-hospitality-worksite",
+          "hotel-property-services",
+          "hotel-housekeeping-contractor"
+        ]
       }
     ],
     "sourceUrl": ["https://longbeach.gov/finance/business-info/business-licenses/general-business-license/"],
@@ -5957,27 +5995,36 @@
     "items": [
       {
         "id": "oakland.business-tax-certificate",
-        "title": "Register for and renew Oakland Business Tax Certificate",
-        "category": "license",
+        "title": "Renew Oakland Business Tax Certificate",
+        "category": "filing",
         "authority": "City of Oakland Finance Department, Business Tax Office",
-        "description": "Register your business and pay the initial registration fee and applicable special fees within 30 days of starting business or rental activity in Oakland. The annual business tax renewal is generally due by March 1. The certificate expires December 31. Rates vary by business class; check applicable rental or other exemptions with the city.",
+        "description": "For an existing Oakland business or rental activity, file the annual renewal declaration and pay the applicable business tax on or before March 1, even if the renewal notice did not arrive. This is separate from first-time registration. Rates vary by classification, and some exemptions require renewal certification.",
         "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1",
         "deadlineNote": "certificate expires December 31",
         "url": [
-          "https://www.oaklandca.gov/Business/Business-Taxes-Licenses-Permits/Apply-or-Renew-for-a-Business-License-or-Certificate"
+          "https://www.oaklandca.gov/Business/Business-Taxes-Licenses-Permits/Apply-or-Renew-for-a-Business-License-or-Certificate",
+          "https://www.oaklandca.gov/Business/Business-Taxes-Licenses-Permits",
+          "https://library.municode.com/ca/oakland/codes/code_of_ordinances/283553?nodeId=TIT5BUTAPERE_CH5.04BUTAGE_5.04.481NDICABU"
         ],
         "appliesTo": ["all"],
         "feeDetail": {
           "basis": "varies",
-          "note": "Business tax is $13.95 per $1,000 of gross rental income for residential rental property; other classifications and the registration fee have their own rates."
+          "note": "Business tax varies by classification. The standard residential rental rate is $13.95 per $1,000 of gross rental income before applicable exemptions."
         },
         "penalty": {
-          "basis": "percent",
-          "rate": 35,
-          "note": "Add 10% when 31 to 60 days late and an additional 25% at 61 days or more, plus 1% simple interest a month and a $50 late filing fee."
+          "basis": "schedule",
+          "note": "The city lists an initial 10% late penalty and an additional 25% at the later tier, plus 1% simple interest monthly on tax and penalty and a $50 late filing fee. Check the renewal notice for the applicable tier."
         },
         "obligationType": "business_license",
-        "checkedOn": "2026-12-09"
+        "checkedOn": "2026-12-13",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       },
       {
         "id": "oakland.building-permit",
@@ -6546,6 +6593,39 @@
           "covered-hospitality-worksite",
           "hotel-property-services",
           "hotel-housekeeping-contractor"
+        ]
+      },
+      {
+        "id": "oakland.initial-business-tax-certificate",
+        "title": "Apply for a new Oakland Business Tax Certificate",
+        "category": "license",
+        "authority": "City of Oakland Finance Department, Business Tax Office",
+        "description": "When starting business or rental activity in Oakland, register and pay the initial registration and applicable special fees within 30 days of the local start date. Oakland-based businesses should obtain zoning clearance before applying. Check activity-specific exemptions and any estimated first-year tax prepayment; this is not the March 1 annual renewal.",
+        "frequency": "once",
+        "deadline": "Within 30 days of starting business or rental activity",
+        "url": [
+          "https://www.oaklandca.gov/Business/Business-Taxes-Licenses-Permits/Apply-or-Renew-for-a-Business-License-or-Certificate",
+          "https://www.oaklandca.gov/Business/Business-Taxes-Licenses-Permits",
+          "https://library.municode.com/ca/oakland/codes/code_of_ordinances/283553?nodeId=TIT5BUTAPERE_CH5.04BUTAGE_5.04.481NDICABU"
+        ],
+        "appliesTo": ["all"],
+        "checkedOn": "2026-12-13",
+        "verificationLevel": "requirement",
+        "obligationType": "business_license",
+        "feeDetail": {
+          "basis": "varies",
+          "note": "The initial registration fee and applicable special fees are separate from the annual business tax."
+        },
+        "penalty": {
+          "basis": "schedule",
+          "note": "The city lists 10% at the first late-registration tier, a further 25% at the later tier, and 1% simple interest each calendar month on the registration fee, tax and penalty. Check the applicable tier with the city."
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
         ]
       }
     ],
@@ -9646,10 +9726,12 @@
         "title": "Pay at least the San Jose minimum wage",
         "category": "payment",
         "authority": "City of San Jose",
-        "description": "San Jose has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "For covered work in San José, the city minimum wage is $18.45 per hour in 2026, effective January 1, 2026. The ordinance covers qualifying employees who work at least two hours in the city in a calendar week, not just full-time workers. Use the official city notice to confirm the rate for 2027.",
         "frequency": "ongoing",
         "url": [
-          "https://www.sanjoseca.gov/your-government/departments-offices/public-works/labor-compliance/minimum-wage-ordinance"
+          "https://www.sanjoseca.gov/your-government/departments-offices/public-works/labor-compliance/minimum-wage-ordinance",
+          "https://www.sanjoseca.gov/home/showpublisheddocument/125072/638949248001170000#page=1",
+          "https://www.sanjoseca.gov/home/showpublisheddocument/21157/636688150095130000#page=2"
         ],
         "appliesTo": ["employees"],
         "feeDetail": {
@@ -9660,8 +9742,16 @@
         "penalty": {
           "basis": "unknown"
         },
-        "checkedOn": "2026-12-04",
-        "obligationType": "minimum_wage"
+        "checkedOn": "2026-12-13",
+        "obligationType": "minimum_wage",
+        "verificationLevel": "requirement",
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ]
       },
       {
         "id": "san-jose-ca.city-tot-filing-guide",
@@ -15385,6 +15475,141 @@
         "kind": "prompt",
         "naics": ["721110"],
         "activities": ["covered-hospitality-worksite", "hotel-property-services"]
+      },
+      {
+        "id": "santa-monica.hotel-room-cleaning-workload",
+        "title": "Track Santa Monica hotel cleaning workload and premium pay",
+        "category": "payment",
+        "authority": "City of Santa Monica",
+        "description": "For covered Santa Monica hotels, the eight-hour room-cleaning baseline is 4,000 square feet below 40 guest rooms and 3,500 at 40 rooms or more. Apply the required proration and special counting for qualifying checkout or extra-bed assignments; exceeding the applicable limit triggers double the regular rate for every hour worked that day. Keep the required daily workload records for at least three years.",
+        "frequency": "ongoing",
+        "url": ["https://ecode360.com/42728344"],
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-13",
+        "verificationLevel": "requirement",
+        "obligationType": "other",
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee for this requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "kind": "prompt",
+        "naics": ["721110", "721120"],
+        "activities": [
+          "covered-hospitality-worksite",
+          "hotel-property-services",
+          "hotel-housekeeping-contractor"
+        ]
+      },
+      {
+        "id": "santa-monica.hotel-personal-security-devices",
+        "title": "Provide personal security devices to Santa Monica hotel workers",
+        "category": "recordkeeping",
+        "authority": "City of Santa Monica",
+        "description": "Provide a no-cost personal security device to hotel workers assigned to guest rooms or restrooms without another hotel employee present. Designate a responder, post the required door notice, and train workers on device use and response. This applies to covered Santa Monica hotels and is not limited to the larger-hotel workload tier.",
+        "frequency": "ongoing",
+        "url": ["https://ecode360.com/42728342"],
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-13",
+        "verificationLevel": "requirement",
+        "obligationType": "other",
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee for this requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "kind": "prompt",
+        "naics": ["721110", "721120"],
+        "activities": [
+          "covered-hospitality-worksite",
+          "hotel-property-services",
+          "hotel-housekeeping-contractor"
+        ]
+      },
+      {
+        "id": "santa-monica.hotel-public-housekeeping-training",
+        "title": "Arrange certified public housekeeping training in Santa Monica hotels",
+        "category": "recordkeeping",
+        "authority": "City of Santa Monica",
+        "description": "Contract with Santa Monica's designated certified public housekeeping trainer at least annually. A room attendant may not work in that role for more than 120 days without presenting a valid certificate; the certificate is valid for five years. Document training and keep valid certificates on file. This is separate from training on personal security devices.",
+        "frequency": "ongoing",
+        "url": ["https://ecode360.com/42728310"],
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-13",
+        "verificationLevel": "requirement",
+        "obligationType": "other",
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee for this requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "kind": "prompt",
+        "naics": ["721110", "721120"],
+        "activities": [
+          "covered-hospitality-worksite",
+          "hotel-property-services",
+          "hotel-housekeeping-contractor"
+        ]
+      },
+      {
+        "id": "santa-monica.hotel-worker-retention",
+        "title": "Check hotel worker retention after a Santa Monica ownership change",
+        "category": "recordkeeping",
+        "authority": "City of Santa Monica",
+        "description": "For a covered Santa Monica hotel change in control, the outgoing employer provides the successor a list of eligible workers within 15 days. During the retention period, the successor generally offers eligible workers at least 90 days of employment, subject to the ordinance's conduct and staffing exceptions; written offers remain open at least 10 business days. The city excludes managerial, supervisory and confidential staff from these retention rights.",
+        "frequency": "per_event",
+        "url": ["https://ecode360.com/42728310"],
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-13",
+        "verificationLevel": "requirement",
+        "obligationType": "other",
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee for this requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "kind": "prompt",
+        "activities": ["hotel-change-of-control", "hotel-ownership-change"]
       }
     ],
     "checkedOn": "2026-10-18",
@@ -53155,6 +53380,82 @@
             "op": "!=",
             "value": true
           }
+        ]
+      },
+      {
+        "id": "west-hollywood.hotel-room-cleaning-workload",
+        "title": "Track West Hollywood hotel cleaning workload and premium pay",
+        "category": "payment",
+        "authority": "City of West Hollywood",
+        "description": "For covered West Hollywood hotels, the eight-hour room-cleaning baseline is 4,000 square feet below 40 guest rooms and 3,500 at 40 rooms or more. Prorate as required and apply the special 500-square-foot counting rule when seven or more checkout or additional-bed rooms are assigned. Exceeding the applicable limit triggers double the regular rate for all hours worked that day.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.weho.org/home/showpublisheddocument/50480/637635874302630000#page=7",
+          "https://www.weho.org/home/showpublisheddocument/64924/639105846375370000"
+        ],
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-13",
+        "verificationLevel": "requirement",
+        "obligationType": "other",
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee for this requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "kind": "prompt",
+        "naics": ["721110", "721120"],
+        "activities": [
+          "covered-hospitality-worksite",
+          "hotel-property-services",
+          "hotel-housekeeping-contractor"
+        ]
+      },
+      {
+        "id": "west-hollywood.hotel-personal-security-devices",
+        "title": "Provide personal security devices to West Hollywood hotel workers",
+        "category": "recordkeeping",
+        "authority": "City of West Hollywood",
+        "description": "Provide a personal security device at no cost to covered West Hollywood hotel workers assigned to guest rooms or restrooms without another hotel employee present. Designate a response contact, post the required door notice and train workers on use and response. Do not use the separate room-cleaning workload tiers to decide who receives a device.",
+        "frequency": "ongoing",
+        "url": [
+          "https://www.weho.org/home/showpublisheddocument/50480/637635874302630000#page=5",
+          "https://www.weho.org/home/showpublisheddocument/64924/639105846375370000"
+        ],
+        "appliesTo": ["employees"],
+        "checkedOn": "2026-12-13",
+        "verificationLevel": "requirement",
+        "obligationType": "other",
+        "feeDetail": {
+          "basis": "none",
+          "amount": 0,
+          "note": "There is no filing fee for this requirement."
+        },
+        "penalty": {
+          "basis": "unknown"
+        },
+        "appliesWhen": [
+          {
+            "field": "inUnincorporatedArea",
+            "op": "!=",
+            "value": true
+          }
+        ],
+        "kind": "prompt",
+        "naics": ["721110", "721120"],
+        "activities": [
+          "covered-hospitality-worksite",
+          "hotel-property-services",
+          "hotel-housekeeping-contractor"
         ]
       }
     ],
