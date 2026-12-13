@@ -15,7 +15,7 @@ import {
 } from "../data";
 import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
-import { hasEmployees, isCorpLike, isUnincorporated, sellsGoods } from "../entity";
+import { hasEmployees, isCorpLike, isUnincorporated, sellsGoods, taxedAsCorporation } from "../entity";
 import { californiaIndependentFoodOffice, californiaHomeFood } from "./california-permits";
 import { isCaliforniaFixedFoodSeed, matchesCaliforniaFixedFoodSeed } from "./california-fixed-food";
 import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
@@ -25,6 +25,18 @@ import {
   worksiteScopeMatches,
   stableWorksiteItemKey,
 } from "./california-worksite";
+
+type AppliesTo = LocalItem["appliesTo"][number];
+
+/** What each `appliesTo` tag on a seed item means for a business, in one place. */
+const APPLIES_TO_TESTS: Record<AppliesTo, (p: ResolvedProfile) => boolean> = {
+  all: () => true,
+  employees: hasEmployees,
+  sells_goods: sellsGoods,
+  corporation: (p) => isCorpLike(p) || taxedAsCorporation(p),
+  unincorporated: isUnincorporated,
+  trade_name: (p) => p.usesTradeName,
+};
 
 /**
  * The seed items that apply to this business: one of the item's `appliesTo` tags matches the profile, and every
@@ -73,18 +85,7 @@ export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] 
     .filter(
       (it) => allHold(it.appliesWhen, p) && anyHold(it.appliesWhenAny, p) && worksiteScopeMatches(it.id, p),
     )
-    .filter((it) =>
-      it.appliesTo.some(
-        (tag) =>
-          tag === "all" ||
-          (tag === "employees" && hasEmployees(p)) ||
-          (tag === "sells_goods" && sellsGoods(p)) ||
-          (tag === "corporation" &&
-            (isCorpLike(p) || p.taxTreatment === "c_corp" || p.taxTreatment === "s_corp")) ||
-          (tag === "unincorporated" && isUnincorporated(p)) ||
-          (tag === "trade_name" && p.usesTradeName),
-      ),
-    );
+    .filter((it) => it.appliesTo.some((tag) => APPLIES_TO_TESTS[tag](p)));
 }
 
 /** Optional fields a seed item may carry beyond the common ones, copied onto the emitted item when present. */

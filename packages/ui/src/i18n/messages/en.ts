@@ -114,6 +114,28 @@ export const en: Messages = {
     employeeCount: "has employees",
     fullTimeEmployeeCount: "has full-time employees",
   },
+  flags: {
+    homeBased: { yes: "home-based business", no: "not home-based" },
+    hasSignage: { yes: "has exterior signage", no: "no exterior signage" },
+    sellsTaxableGoods: { yes: "sells taxable goods", no: "does not sell taxable goods" },
+    usesTradeName: { yes: "uses a trade name", no: "does not use a trade name" },
+    foodService: { yes: "prepares or serves food", no: "does not prepare or serve food" },
+    inUnincorporatedArea: { yes: "in an unincorporated area", no: "not in an unincorporated area" },
+    hasQualifiedRetirementPlan: {
+      yes: "has a qualified retirement plan",
+      no: "no qualified retirement plan",
+    },
+    hasAutomatedPayrollSystem: { yes: "has an automated payroll system", no: "no automated payroll system" },
+    sCorpElection: { yes: "elected S corporation status", no: "no S corporation election" },
+    californiaIndependentContractorReportRequired: {
+      yes: "California independent contractor report required",
+      no: "California independent contractor report not required",
+    },
+    hasCaliforniaNotifiableDataBreach: {
+      yes: "had a California notifiable data breach",
+      no: "no California notifiable data breach",
+    },
+  },
   fields: {
     employeeCount: "number of employees",
     fullTimeEmployeeCount: "number of full-time employees",

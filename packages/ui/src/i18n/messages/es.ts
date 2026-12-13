@@ -114,6 +114,31 @@ export const es: Messages = {
     employeeCount: "tiene empleados",
     fullTimeEmployeeCount: "tiene empleados a tiempo completo",
   },
+  flags: {
+    homeBased: { yes: "negocio en casa", no: "no es un negocio en casa" },
+    hasSignage: { yes: "tiene letrero exterior", no: "sin letrero exterior" },
+    sellsTaxableGoods: { yes: "vende bienes sujetos a impuestos", no: "no vende bienes sujetos a impuestos" },
+    usesTradeName: { yes: "usa un nombre comercial", no: "no usa un nombre comercial" },
+    foodService: { yes: "prepara o sirve comida", no: "no prepara ni sirve comida" },
+    inUnincorporatedArea: { yes: "en un área no incorporada", no: "no está en un área no incorporada" },
+    hasQualifiedRetirementPlan: {
+      yes: "tiene un plan de jubilación calificado",
+      no: "sin plan de jubilación calificado",
+    },
+    hasAutomatedPayrollSystem: {
+      yes: "tiene un sistema de nómina automatizado",
+      no: "sin sistema de nómina automatizado",
+    },
+    sCorpElection: { yes: "eligió el estatus de corporación S", no: "sin elección de corporación S" },
+    californiaIndependentContractorReportRequired: {
+      yes: "se requiere el informe de contratistas independientes de California",
+      no: "no se requiere el informe de contratistas independientes de California",
+    },
+    hasCaliforniaNotifiableDataBreach: {
+      yes: "sufrió una violación de datos notificable en California",
+      no: "sin violación de datos notificable en California",
+    },
+  },
   fields: {
     employeeCount: "número de empleados",
     fullTimeEmployeeCount: "número de empleados a tiempo completo",

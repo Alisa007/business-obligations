@@ -13,6 +13,7 @@ import {
   ObligationsList,
   type ObligationFilters,
 } from "../index";
+import { withoutImplied } from "./ObligationCard";
 import { stepLayers } from "./StepTree";
 
 const profile: BusinessProfile = {
@@ -137,7 +138,8 @@ describe("business-obligations-ui", () => {
     expect(html).toContain("Applies if");
     expect(html).toContain("number of employees: more than 499");
     expect(html).toContain("number of full-time employees: more than 99");
-    expect(html).toContain("yes");
+    expect(html).toContain("home-based business");
+    expect(html).not.toContain("home-based business: yes");
     // it sits in the group of its own level, after the items there that do apply, and goes away with the search
     const level = (item.jurisdiction[0]?.toUpperCase() ?? "") + item.jurisdiction.slice(1);
     expect(html.indexOf("Only with a payroll")).toBeGreaterThan(html.indexOf(`${level}</`));
@@ -151,6 +153,57 @@ describe("business-obligations-ui", () => {
         </TamaguiProvider>,
       ),
     ).not.toContain("conditionally applicable");
+  });
+
+  it("hides the full-time headcount condition when the headcount one already covers it", () => {
+    const employees = (values: number[]) => ({ field: "employeeCount", values });
+    const fullTime = (values: number[]) => ({ field: "fullTimeEmployeeCount", values });
+    const home = { field: "homeBased", values: [true] };
+    // any employee is enough, so a full-time employee adds nothing
+    expect(withoutImplied([employees([1, 2]), fullTime([1, 2]), home])).toEqual([employees([1, 2]), home]);
+    // a full-time threshold above the headcount one is implied too: 20 full-time staff are 20 employees
+    expect(withoutImplied([employees([5]), fullTime([20])])).toEqual([employees([5])]);
+    // fewer full-time staff than the headcount asks for is a different way in, so it stays
+    expect(withoutImplied([employees([500]), fullTime([100, 500])])).toEqual([
+      employees([500]),
+      fullTime([100, 500]),
+    ]);
+    // alone, or next to a condition that is not a headcount, it is shown
+    expect(withoutImplied([fullTime([1])])).toEqual([fullTime([1])]);
+    expect(withoutImplied([home, fullTime([1])])).toEqual([home, fullTime([1])]);
+    expect(withoutImplied([])).toEqual([]);
+  });
+
+  it('shows only "has employees" when both headcount conditions would bring an item in', () => {
+    const item = items.at(0);
+    if (!item) {
+      throw new Error("expected launch fixture to contain an obligation");
+    }
+    const render = (locale?: "es") =>
+      renderToStaticMarkup(
+        <TamaguiProvider config={tamaguiConfig} defaultTheme="light">
+          <ObligationsList
+            items={items}
+            conditional={[
+              {
+                item: { ...item, id: "maybe-2", title: "Only with staff" },
+                when: [
+                  { field: "employeeCount", values: [1, 2] },
+                  { field: "fullTimeEmployeeCount", values: [1, 2] },
+                ],
+              },
+            ]}
+            asOf="2026-11-02"
+            filters={filters()}
+            onFilters={() => undefined}
+            locale={locale}
+          />
+        </TamaguiProvider>,
+      );
+    expect(render()).toContain("has employees");
+    expect(render()).not.toContain("has full-time employees");
+    expect(render("es")).toContain("tiene empleados");
+    expect(render("es")).not.toContain("tiene empleados a tiempo completo");
   });
 
   it("keeps the conditional group of a date-grouped list behind a closed disclosure, and the note free of the launch plan", () => {

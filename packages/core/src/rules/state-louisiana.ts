@@ -1,7 +1,7 @@
 import { evaluationDate } from "../changes";
 import type { stateInfo as info } from "../data";
 import { feeCost, penaltyOf } from "../fee";
-import { isPhysical as physical } from "../entity";
+import { isNonprofit, isPhysical as physical } from "../entity";
 import type { ItemDraft, Presence, ResolvedProfile } from "../types";
 
 const FREE = (note: string) => ({ basis: "none" as const, amount: 0, currency: "USD" as const, note });
@@ -60,7 +60,7 @@ export function louisianaIncomeReturns(
       },
     ];
   }
-  if (p.taxTreatment === "nonprofit" || p.hasTaxExemptStatus) {
+  if (isNonprofit(p) || p.hasTaxExemptStatus) {
     return [
       {
         ...base,

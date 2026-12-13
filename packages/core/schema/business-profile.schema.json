@@ -356,7 +356,10 @@
       "description": "Construction: the work disturbs painted surfaces."
     },
     "hasSignage": { "type": "boolean", "description": "The business displays exterior signage." },
-    "foodService": { "type": "boolean", "description": "The business prepares or serves food." }
+    "foodService": {
+      "type": "boolean",
+      "description": "The business prepares or serves food. Not needed for a restaurant (`industry`), a NAICS 722 code or the `food_service` activity: those count as serving food already, and the resolved profile says so here."
+    }
   },
   "allOf": [
     {

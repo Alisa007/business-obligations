@@ -5,6 +5,11 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Changed
+
+- **engine:** `foodService` on the resolved profile is now true for every sign of serving food: set by the caller, `industry: "restaurant"`, a NAICS 722 code, or the `food_service` activity. Rules read that one field instead of each repeating the four checks, so a business that lists the `food_service` activity now also gets the food-service health permit and the California fast-food wage prompt that a restaurant already did
+- **engine:** the entity checks that rules repeated (taxed as a corporation, C corporation, nonprofit, sole proprietorship, unincorporated, professional entity) are named helpers in `entity.ts`, and the meaning of each `appliesTo` tag on a seed item is one table in `rules/local.ts`
+
 ### Removed
 
 - **package:** **breaking:** no CommonJS build. The package is ESM only (`dist/*.cjs`, `.d.cts` and the `require` export conditions are gone, and `main` with them). `require("business-obligations")` still works on Node 20.19+ and 22.12+, which load ES modules; older Node needs `import()`

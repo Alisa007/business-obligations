@@ -1,7 +1,14 @@
 import { countyLabel } from "../jurisdiction";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
 import { stateInfo as info } from "../data";
-import { hasEmployees, hasStaff, isSeparateEntity, isCorpLike, isPhysical } from "../entity";
+import {
+  hasEmployees,
+  hasStaff,
+  isSeparateEntity,
+  isCorpLike,
+  isPhysical,
+  taxedAsCorporation,
+} from "../entity";
 import { salesStates } from "./state";
 
 const MONTHS = [
@@ -214,8 +221,7 @@ export const dissolutionRules: Rule[] = [
     id: "dissolution.fed-form-966",
     description: "Form 966 for corporations adopting a plan to dissolve",
     inputs: ["dissolutionDate", "entityType", "llcTaxClassification"],
-    when: (p) =>
-      when(p) && (p.taxTreatment === "c_corp" || p.taxTreatment === "s_corp") && isSeparateEntity(p),
+    when: (p) => when(p) && taxedAsCorporation(p) && isSeparateEntity(p),
     items: (p) => ({
       title: "File IRS Form 966 (corporate dissolution or liquidation)",
       category: "filing",

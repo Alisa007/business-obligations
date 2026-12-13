@@ -277,7 +277,7 @@ export const industryRules: Rule[] = [
     description: "Food permits for businesses that serve food but are not restaurants",
     inputs: californiaFoodInputs,
     when: (p) =>
-      p.foodService === true &&
+      p.foodService &&
       p.industry !== "restaurant" &&
       !californiaHomeFood(p) &&
       !californiaIndependentFoodOffice(p),

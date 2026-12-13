@@ -107,6 +107,8 @@ export interface Messages {
   fields: Record<string, string>;
   /** What a condition that is only "more than 0" says instead of the number, for fields where that is a plain fact. */
   hasAny: Record<string, string>;
+  /** What a yes/no condition says as a plain statement, by field, instead of "field: yes"; other fields keep "field: yes". */
+  flags: Partial<Record<string, { yes: string; no: string }>>;
   // Location summary
   summary: {
     /** Heading of the summary of the smallest place chosen: `place` is its name. */

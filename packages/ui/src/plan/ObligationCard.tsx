@@ -176,6 +176,26 @@ export function ObligationCard({
   );
 }
 
+const lowest = (values: unknown[]): number | undefined => {
+  const numbers = values.filter((value): value is number => typeof value === "number");
+  return numbers.length === values.length && numbers.length > 0 ? Math.min(...numbers) : undefined;
+};
+
+/**
+ * The conditions worth showing. Full-time employees are employees, so a full-time headcount that is enough is already
+ * enough as a headcount: "has employees" says it, and "has full-time employees" next to it adds nothing.
+ */
+export function withoutImplied<T extends { field: string; values: unknown[] }>(when: T[]): T[] {
+  const employees = lowest(when.find((condition) => condition.field === "employeeCount")?.values ?? []);
+  if (employees === undefined) {
+    return when;
+  }
+  return when.filter((condition) => {
+    const fullTime = condition.field === "fullTimeEmployeeCount" ? lowest(condition.values) : undefined;
+    return fullTime === undefined || fullTime < employees;
+  });
+}
+
 /** Describes the values of one profile field that would bring an item in. */
 export function describeWhen(m: Messages, { field, values }: { field: string; values: unknown[] }): string {
   if (
@@ -188,6 +208,10 @@ export function describeWhen(m: Messages, { field, values }: { field: string; va
     return above === 0 && m.hasAny[field]
       ? m.hasAny[field]
       : `${m.fields[field] ?? field}: ${m.operators[">"]} ${above}`;
+  }
+  const flag = m.flags[field];
+  if (flag && values.length === 1 && typeof values[0] === "boolean") {
+    return values[0] ? flag.yes : flag.no;
   }
   const shown = values
     .slice(0, 3)
