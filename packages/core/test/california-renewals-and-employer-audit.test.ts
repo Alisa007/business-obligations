@@ -34,7 +34,7 @@ describe("California tax renewal and incident checklists", () => {
     [
       "Sacramento",
       "Sacramento",
-      "Sacramento Business Operations Tax",
+      "Pay Sacramento business operations tax",
       /pay annually.*first day of the quarter.*not make every business pay quarterly/,
     ],
     [
