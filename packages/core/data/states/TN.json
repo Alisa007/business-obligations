@@ -2,20 +2,18 @@
   "name": "Tennessee",
   "filing": {
     "name": "Tennessee Secretary of State",
-    "url": ["https://sos.tn.gov/business-services"]
+    "sources": ["sos-tn-gov-business-services"]
   },
   "revenue": {
     "name": "Tennessee Department of Revenue",
-    "url": ["https://www.tn.gov/revenue"]
+    "sources": ["tn-gov-revenue"]
   },
   "labor": {
     "name": "Tennessee Department of Labor and Workforce Development",
-    "url": ["https://www.tn.gov/workforce"]
+    "sources": ["tn-gov-workforce"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-    "deadline": "First day of the 4th month after fiscal year end (April 1)",
-    "feeDetail": {
+    "fee": {
       "basis": "per_member",
       "amount": 300,
       "perUnit": 50,
@@ -24,49 +22,59 @@
       "max": 3000
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Tennessee publishes administrative dissolution or revocation for missed annual reports, but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
+      "text": "First day of the 4th month after fiscal year end (April 1)"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-    "deadline": "First day of the 4th month after fiscal year end (April 1)",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 20,
       "min": 20
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Tennessee publishes administrative dissolution or revocation for missed annual reports, but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
+      "text": "First day of the 4th month after fiscal year end (April 1)"
     }
   },
   "lpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-    "deadline": "First day of the 4th month after fiscal year end (April 1)",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 20
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Tennessee publishes administrative dissolution or revocation for missed annual reports, but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
+      "text": "First day of the 4th month after fiscal year end (April 1)"
     }
   },
   "llpReport": {
     "title": "Pay LLP annual fee",
-    "rrule": "FREQ=YEARLY",
-    "anchor": "announced",
-    "deadline": "Date set by the Secretary of State",
-    "feeDetail": {
+    "fee": {
       "basis": "per_partner",
       "perUnit": 50,
       "min": 250,
       "max": 2500
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Tennessee publishes administrative dissolution or revocation for missed annual reports, but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "announced",
+      "text": "Date set by the Secretary of State"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -79,7 +87,6 @@
     "permit": "Tennessee sales and use tax registration",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "Registering for a sales and use tax account with the Department of Revenue is free; a separate $15 business license fee is paid to the local clerk."
     },
     "agency": null,
@@ -130,10 +137,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://www.tn.gov/revenue/taxes/business-tax.html"],
     "title": "City/county business license (Business Tax)",
     "authority": "City or county clerk",
-    "description": "Tennessee businesses obtain a local business license and file state-local Business Tax returns."
+    "description": "Tennessee businesses obtain a local business license and file state-local Business Tax returns.",
+    "sources": ["tn-64034"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": false,
@@ -150,23 +157,18 @@
     "regulator": null
   },
   "links": {
-    "formation": ["https://sos.tn.gov/businesses/services"],
-    "annualReport": ["https://tncab.tnsos.gov/portal/"],
-    "uiRegistration": ["https://www.tn.gov/workforce/employers.html"],
-    "withholding": ["https://www.tn.gov/revenue"],
-    "salesTax": ["https://www.tn.gov/revenue/taxes/sales-and-use-tax.html"],
-    "entityTax": ["https://www.tn.gov/revenue/taxes/franchise---excise-tax.html"],
-    "laborPosters": [
-      "https://www.tn.gov/workforce/general-resources/major-publications0/major-publications-redirect/posters-redirect/required-posters.html"
-    ],
-    "dba": ["https://sos.tn.gov/businesses/services/business-forms-fees"]
+    "formation": ["sos-b8a39"],
+    "annualReport": ["tncab-tnsos-gov-portal"],
+    "uiRegistration": ["tn-76c59"],
+    "withholding": ["tn-gov-revenue"],
+    "salesTax": ["tn-9252f"],
+    "entityTax": ["tn-65121"],
+    "laborPosters": ["tn-d99cb"],
+    "dba": ["sos-bbf5d"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": [
-      "https://sos.tn.gov/businesses/faqs",
-      "https://www.capitol.tn.gov/Archives/Joint/publications/TNCodeBills/2024/TNCodeBill_Volume2_2024.pdf"
-    ],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-tn-gov-businesses-faqs", "capitol-446aa"],
     "unconfirmed": []
   }
 }

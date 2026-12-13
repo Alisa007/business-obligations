@@ -2,22 +2,20 @@
   "name": "South Carolina",
   "filing": {
     "name": "South Carolina Secretary of State",
-    "url": ["https://sos.sc.gov/online-filings"]
+    "sources": ["sos-sc-gov-online-filings"]
   },
   "revenue": {
     "name": "South Carolina Department of Revenue",
-    "url": ["https://dor.sc.gov/business-income-taxes/corporate/c-corporation"]
+    "sources": ["dor-2e7da"]
   },
   "labor": {
     "name": "South Carolina Department of Employment and Workforce",
-    "url": ["https://llr.sc.gov/wage/posters.aspx"]
+    "sources": ["llr-sc-gov-wage-posters-aspx"]
   },
   "llcReport": null,
   "corpReport": {
     "title": "File Annual Report and Corporate License Fee (with SCDOR)",
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-    "deadline": "With the corporate income tax return (April 15)",
-    "feeDetail": {
+    "fee": {
       "basis": "percent",
       "rate": 0.1,
       "min": 25,
@@ -28,20 +26,26 @@
       "note": "Corporate tax return late-filing penalty is 5% of unpaid tax per month, capped at 25%; late license-fee payments also have a 0.5% monthly penalty capped at 25%.",
       "rate": 5,
       "max": 25
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+      "text": "With the corporate income tax return (April 15)"
     }
   },
   "llpReport": {
     "title": "Renew LLP certificate",
-    "rrule": "FREQ=YEARLY",
-    "anchor": "formation",
-    "deadline": "Anniversary of registration",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 100
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "South Carolina publishes no separate late monetary penalty for LLP renewal; failure to maintain required filings can affect authority."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "formation",
+      "text": "Anniversary of registration"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": true,
@@ -110,10 +114,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://www.scbos.sc.gov/business-compliance/licenses/business-license"],
     "title": "Municipal or county business license",
     "authority": "City or county business license office",
-    "description": "Every South Carolina business needs a local business license under the Business License Tax Standardization Act."
+    "description": "Every South Carolina business needs a local business license under the Business License Tax Standardization Act.",
+    "sources": ["scbos-9ebe6"]
   },
   "dbaFiling": "none",
   "dbaEntitiesFileLocally": false,
@@ -129,22 +133,18 @@
     "regulator": null
   },
   "links": {
-    "formation": ["https://sos.sc.gov/online-filings/business-entities"],
-    "annualReport": [
-      "https://dor.sc.gov/business-income-taxes/corporate/c-corporation/business-income-taxes/corporate"
-    ],
-    "uiRegistration": ["https://llr.sc.gov/wage/posters.aspx/employers"],
-    "withholding": ["https://dor.sc.gov/withholding"],
-    "salesTax": ["https://dor.sc.gov/sales-use-tax-index"],
-    "entityTax": ["https://dor.sc.gov/business-income-taxes/corporate/c-corporation"],
-    "laborPosters": ["https://llr.sc.gov/wage/posters.aspx"],
-    "dba": ["https://sos.sc.gov/faqs-about-business-entities"]
+    "formation": ["sos-39381"],
+    "annualReport": ["dor-06d0a"],
+    "uiRegistration": ["llr-c05b9"],
+    "withholding": ["dor-sc-gov-withholding"],
+    "salesTax": ["dor-d023e"],
+    "entityTax": ["dor-2e7da"],
+    "laborPosters": ["llr-sc-gov-wage-posters-aspx"],
+    "dba": ["sos-e8b6d"]
   },
-  "verification": {
-    "checkedOn": "2026-10-19",
-    "sources": [
-      "https://dor.sc.gov/business-income-taxes/corporate/c-corporation/business-income-taxes/corporate/corporate-faqs"
-    ],
+  "verified": {
+    "on": "2026-10-19",
+    "sources": ["dor-14841"],
     "unconfirmed": []
   }
 }

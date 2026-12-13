@@ -2,40 +2,44 @@
   "name": "Wyoming",
   "filing": {
     "name": "Wyoming Secretary of State",
-    "url": ["https://sos.wyo.gov/Business/Default.aspx"]
+    "sources": ["sos-c8403"]
   },
   "revenue": {
     "name": "Wyoming Department of Revenue",
-    "url": ["https://revenue.wyo.gov/divisions/"]
+    "sources": ["revenue-wyo-gov-divisions"]
   },
   "labor": {
     "name": "Wyoming Department of Workforce Services",
-    "url": ["https://dws.wyo.gov/dws-division/labor-standards/forms-and-resources/labor-law-poster/"]
+    "sources": ["dws-2cade"]
   },
   "llcReport": {
     "title": "File Annual Report and pay license tax",
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=1",
-    "feeDetail": {
+    "fee": {
       "basis": "varies",
       "min": 60,
       "note": "or 0.0002 of Wyoming assets, if greater"
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Wyoming marks entities delinquent and may administratively dissolve them after 60 days; no separate annual-report late fee is listed."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=1"
     }
   },
   "corpReport": {
     "title": "File Annual Report and pay license tax",
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=1",
-    "feeDetail": {
+    "fee": {
       "basis": "varies",
       "min": 60,
       "note": "or 0.0002 of Wyoming assets, if greater"
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Wyoming marks entities delinquent and may administratively dissolve them after 60 days; no separate annual-report late fee is listed."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=1"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -98,10 +102,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://wyobiz.wyo.gov/Business/Default.aspx"],
     "title": "City/town business license",
     "authority": "City or town clerk",
-    "description": "Wyoming cities and towns issue local business licenses."
+    "description": "Wyoming cities and towns issue local business licenses.",
+    "sources": ["wyobiz-51b28"]
   },
   "dbaFiling": "none",
   "dbaEntitiesFileLocally": false,
@@ -117,22 +121,18 @@
     "regulator": null
   },
   "links": {
-    "formation": ["https://sos.wyo.gov/Business/Default.aspx"],
-    "annualReport": ["https://sos.wyo.gov/Business/Default.aspx"],
-    "uiRegistration": [
-      "https://dws.wyo.gov/dws-division/labor-standards/forms-and-resources/labor-law-poster//dws-division/unemployment-insurance/"
-    ],
-    "withholding": ["https://revenue.wyo.gov/divisions/"],
-    "salesTax": ["https://revenue.wyo.gov/divisions/"],
-    "entityTax": ["https://revenue.wyo.gov/divisions/"],
-    "laborPosters": [
-      "https://dws.wyo.gov/dws-division/labor-standards/forms-and-resources/labor-law-poster/"
-    ],
-    "dba": ["https://sos.wyo.gov/FAQS.aspx?root=BUS"]
+    "formation": ["sos-c8403"],
+    "annualReport": ["sos-c8403"],
+    "uiRegistration": ["dws-f002e"],
+    "withholding": ["revenue-wyo-gov-divisions"],
+    "salesTax": ["revenue-wyo-gov-divisions"],
+    "entityTax": ["revenue-wyo-gov-divisions"],
+    "laborPosters": ["dws-2cade"],
+    "dba": ["sos-bf0d5"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://sos.wyo.gov/faqs.aspx?root=BUS"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-deb2e"],
     "unconfirmed": []
   }
 }

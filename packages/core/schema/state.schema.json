@@ -31,7 +31,7 @@
     "industry",
     "cannabis",
     "links",
-    "verification"
+    "verified"
   ],
   "allOf": [
     {
@@ -155,7 +155,7 @@
               "type": "string"
             },
             "source": {
-              "$ref": "common.schema.json#/$defs/httpsUrl"
+              "$ref": "common.schema.json#/$defs/sourceId"
             },
             "checkedOn": {
               "$ref": "common.schema.json#/$defs/isoDate"
@@ -390,16 +390,7 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["title", "authority", "url", "feeDetail", "penalty"],
-          "allOf": [{ "$ref": "common.schema.json#/$defs/exactSchedule" }],
-          "oneOf": [
-            {
-              "required": ["rrule"]
-            },
-            {
-              "required": ["frequency"]
-            }
-          ],
+          "required": ["title", "authority", "sources", "fee", "penalty", "schedule"],
           "properties": {
             "title": {
               "type": "string"
@@ -407,29 +398,17 @@
             "authority": {
               "type": "string"
             },
-            "url": {
-              "$ref": "common.schema.json#/$defs/httpsUrlList"
+            "sources": {
+              "$ref": "common.schema.json#/$defs/sourceIds"
             },
             "fee": {
-              "type": "string",
-              "minLength": 1,
-              "description": "Fee text; stored only when feeDetail cannot say it all, otherwise generated from feeDetail."
-            },
-            "rrule": {
-              "$ref": "common.schema.json#/$defs/rrule"
-            },
-            "anchor": {
-              "$ref": "common.schema.json#/$defs/scheduleAnchor"
-            },
-            "frequency": {
-              "enum": ["once"],
-              "description": "For a licence that is not renewed; anything that recurs is written as an rrule."
-            },
-            "feeDetail": {
               "$ref": "common.schema.json#/$defs/feeDetail"
             },
             "penalty": {
               "$ref": "common.schema.json#/$defs/penalty"
+            },
+            "schedule": {
+              "$ref": "common.schema.json#/$defs/schedule"
             }
           }
         }
@@ -439,11 +418,8 @@
       "description": "Typical general local licensing in the state.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["title", "authority", "description", "url"],
+      "required": ["title", "authority", "description", "sources"],
       "properties": {
-        "url": {
-          "$ref": "common.schema.json#/$defs/httpsUrlList"
-        },
         "title": {
           "type": "string"
         },
@@ -452,6 +428,9 @@
         },
         "description": {
           "type": "string"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sourceIds"
         }
       }
     },
@@ -530,38 +509,38 @@
       ],
       "properties": {
         "formation": {
-          "$ref": "common.schema.json#/$defs/httpsUrlList"
+          "$ref": "common.schema.json#/$defs/sourceIds"
         },
         "annualReport": {
-          "$ref": "common.schema.json#/$defs/httpsUrlList"
+          "$ref": "common.schema.json#/$defs/sourceIds"
         },
         "uiRegistration": {
-          "$ref": "common.schema.json#/$defs/httpsUrlList"
+          "$ref": "common.schema.json#/$defs/sourceIds"
         },
         "withholding": {
-          "$ref": "common.schema.json#/$defs/httpsUrlList"
+          "$ref": "common.schema.json#/$defs/sourceIds"
         },
         "salesTax": {
-          "$ref": "common.schema.json#/$defs/httpsUrlList"
+          "$ref": "common.schema.json#/$defs/sourceIds"
         },
         "entityTax": {
-          "$ref": "common.schema.json#/$defs/httpsUrlList"
+          "$ref": "common.schema.json#/$defs/sourceIds"
         },
         "laborPosters": {
-          "$ref": "common.schema.json#/$defs/httpsUrlList"
+          "$ref": "common.schema.json#/$defs/sourceIds"
         },
         "dba": {
-          "$ref": "common.schema.json#/$defs/httpsUrlList"
+          "$ref": "common.schema.json#/$defs/sourceIds"
         }
       }
     },
-    "verification": {
+    "verified": {
       "description": "What was checked, when, and against which sources.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["checkedOn", "sources", "unconfirmed"],
+      "required": ["on", "sources", "unconfirmed"],
       "properties": {
-        "checkedOn": {
+        "on": {
           "$ref": "common.schema.json#/$defs/isoDate",
           "description": "Date (YYYY-MM-DD) of the review."
         },
@@ -571,12 +550,7 @@
           "description": "What the review covered. Stored only when it differs from the shared text in data/verification.json."
         },
         "sources": {
-          "type": "array",
-          "minItems": 1,
-          "uniqueItems": true,
-          "items": {
-            "$ref": "common.schema.json#/$defs/httpsUrl"
-          },
+          "$ref": "common.schema.json#/$defs/sourceIds",
           "description": "Official pages the review relied on."
         },
         "unconfirmed": {
@@ -595,14 +569,14 @@
     "agency": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "url"],
+      "required": ["name", "sources"],
       "properties": {
         "name": {
           "type": "string",
           "minLength": 3
         },
-        "url": {
-          "$ref": "common.schema.json#/$defs/httpsUrlList"
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sourceIds"
         }
       }
     },
@@ -622,95 +596,21 @@
     "report": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["feeDetail", "penalty"],
+      "required": ["fee", "penalty", "schedule"],
       "properties": {
         "title": {
           "type": "string"
         },
-        "rrule": {
-          "$ref": "common.schema.json#/$defs/rrule",
-          "description": "iCalendar (RFC 5545) recurrence rule. The source of truth for frequency and due date; see src/rrule.ts for the supported subset."
-        },
-        "anchor": {
-          "$ref": "common.schema.json#/$defs/scheduleAnchor"
-        },
-        "opens": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["month", "day"],
-          "properties": {
-            "month": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 12
-            },
-            "day": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 31
-            }
-          },
-          "description": "The day a filing window opens; the rule's date is the day it closes. Gives text such as \"January 1 – May 1\"."
-        },
-        "frequency": {
-          "enum": ["periodic"],
-          "description": "Only for a report with no regular schedule; anything that recurs is written as an rrule."
-        },
-        "deadline": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Full deadline text, only for what the rule cannot say (for example \"Before the first day of the anniversary month\"). Generated from rrule when omitted."
-        },
-        "deadlineNote": {
-          "type": "string",
-          "minLength": 3,
-          "description": "Qualifier shown in parentheses after the generated deadline (\"calendar-year filers\"). Must not repeat the rule's own date."
-        },
         "fee": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Fee text; stored only when feeDetail cannot say it all (a waiver, an estimate, a rate), otherwise generated from feeDetail."
-        },
-        "feeDetail": {
           "$ref": "common.schema.json#/$defs/feeDetail"
         },
         "penalty": {
           "$ref": "common.schema.json#/$defs/penalty"
-        }
-      },
-      "oneOf": [
-        {
-          "required": ["rrule"]
         },
-        {
-          "required": ["frequency", "deadline"]
+        "schedule": {
+          "$ref": "common.schema.json#/$defs/schedule"
         }
-      ],
-      "allOf": [
-        {
-          "if": {
-            "required": ["rrule"]
-          },
-          "then": {
-            "not": {
-              "anyOf": [
-                {
-                  "required": ["frequency"]
-                },
-                {
-                  "required": ["due"]
-                }
-              ]
-            }
-          },
-          "else": {
-            "not": {
-              "required": ["anchor"]
-            }
-          }
-        },
-        { "$ref": "common.schema.json#/$defs/exactSchedule" }
-      ]
+      }
     }
   },
   "description": "One state's rule data (data/states/<XX>.json; the file name is the state code)."

@@ -2,23 +2,19 @@
   "name": "District of Columbia",
   "filing": {
     "name": "DC Department of Licensing and Consumer Protection",
-    "url": ["https://dlcp.dc.gov/page/corporations-division-business-registration-faqs"]
+    "sources": ["dlcp-42f91"]
   },
   "revenue": {
     "name": "DC Office of Tax and Revenue",
-    "url": [
-      "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D-20_Book_Final_wLinks_02272026.pdf"
-    ]
+    "sources": ["otr-cef0f"]
   },
   "labor": {
     "name": "DC Department of Employment Services",
-    "url": ["https://does.dc.gov/page/office-wage-hour-employers"]
+    "sources": ["does-07364"]
   },
   "llcReport": {
     "title": "File Biennial Report",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=1",
-    "anchor": "year_after_formation",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 300
     },
@@ -26,13 +22,15 @@
       "basis": "flat",
       "amount": 100,
       "note": "Biennial report late fee after April 1."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=1",
+      "anchor": "year_after_formation"
     }
   },
   "corpReport": {
     "title": "File Biennial Report",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=1",
-    "anchor": "year_after_formation",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 300
     },
@@ -40,6 +38,10 @@
       "basis": "flat",
       "amount": 100,
       "note": "Biennial report late fee after April 1."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=1",
+      "anchor": "year_after_formation"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -52,7 +54,6 @@
     "permit": "Sales and use tax registration (FR-500)",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "There is no charge to register for sales tax with the Office of Tax and Revenue; business license fees are separate."
     },
     "agency": null,
@@ -114,10 +115,8 @@
   "businessLicense": {
     "title": "DC Basic Business License (BBL)",
     "authority": "DC Department of Licensing and Consumer Protection",
-    "url": ["https://dlcp.dc.gov/page/steps-obtaining-basic-business-license-0"],
-    "rrule": "FREQ=YEARLY;INTERVAL=2",
-    "anchor": "license_issued",
-    "feeDetail": {
+    "sources": ["dlcp-4ebe2"],
+    "fee": {
       "basis": "varies",
       "note": "by license category"
     },
@@ -126,15 +125,17 @@
       "note": "Business-license late penalties: $75 first penalty, $75 second penalty, and $200 at enforcement.",
       "min": 75,
       "max": 200
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2",
+      "anchor": "license_issued"
     }
   },
   "local": {
-    "url": [
-      "https://dlcp.dc.gov/page/corporations-division-business-registration-faqs/page/business-licensing"
-    ],
     "title": "DC Certificate of Occupancy / Home Occupation permit",
     "authority": "DC Department of Buildings / DLCP",
-    "description": "The District is both city and state; occupancy and zoning approvals are issued locally."
+    "description": "The District is both city and state; occupancy and zoning approvals are issued locally.",
+    "sources": ["dlcp-625e2"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -151,24 +152,18 @@
     "note": "Adult possession is legal but commercial adult-use sales are not licensed; the medical program is licensed."
   },
   "links": {
-    "formation": ["https://dlcp.dc.gov/page/corporations-division-business-registration-faqs"],
-    "annualReport": ["https://dlcp.dc.gov/page/corporations-division-business-registration-faqs"],
-    "uiRegistration": ["https://does.dc.gov/page/office-wage-hour-employers/page/ui-tax-employers"],
-    "withholding": [
-      "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D-20_Book_Final_wLinks_02272026.pdf/sites/default/files/dc/sites/otr/publication/attachments/FR-500_314.pdf"
-    ],
-    "salesTax": [
-      "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D-20_Book_Final_wLinks_02272026.pdf/sites/default/files/dc/sites/otr/publication/attachments/FR-500_314.pdf"
-    ],
-    "entityTax": [
-      "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D-20_Book_Final_wLinks_02272026.pdf"
-    ],
-    "laborPosters": ["https://does.dc.gov/page/office-wage-hour-employers"],
-    "dba": ["https://dlcp.dc.gov/page/corporations-division-business-registration-faqs/node/1619191"]
+    "formation": ["dlcp-42f91"],
+    "annualReport": ["dlcp-42f91"],
+    "uiRegistration": ["does-0c176"],
+    "withholding": ["otr-20290"],
+    "salesTax": ["otr-20290"],
+    "entityTax": ["otr-cef0f"],
+    "laborPosters": ["does-07364"],
+    "dba": ["dlcp-5c7a7"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://dlcp.dc.gov/page/corporations-division-fees-limited-liability-company"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["dlcp-e7e02"],
     "unconfirmed": []
   }
 }

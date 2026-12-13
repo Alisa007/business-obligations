@@ -2,19 +2,18 @@
   "name": "North Dakota",
   "filing": {
     "name": "North Dakota Secretary of State",
-    "url": ["https://sos.nd.gov/business"]
+    "sources": ["sos-nd-gov-business"]
   },
   "revenue": {
     "name": "North Dakota Office of State Tax Commissioner",
-    "url": ["https://www.tax.nd.gov/corporate-income-tax"]
+    "sources": ["tax-9f112"]
   },
   "labor": {
     "name": "Job Service North Dakota",
-    "url": ["https://www.nd.gov/labor/required-employer-posters"]
+    "sources": ["nd-67b50"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=15",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 50
     },
@@ -22,11 +21,13 @@
       "basis": "flat",
       "amount": 5,
       "note": "Late fee for an annual report received after the deadline."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=15"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=8;BYMONTHDAY=1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 25
     },
@@ -34,11 +35,13 @@
       "basis": "flat",
       "amount": 5,
       "note": "Late fee for an annual report received after the deadline."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=8;BYMONTHDAY=1"
     }
   },
   "lpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=31",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 25
     },
@@ -46,11 +49,13 @@
       "basis": "flat",
       "amount": 5,
       "note": "Late fee for an annual report received after the deadline."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=31"
     }
   },
   "llpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=31",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 25
     },
@@ -58,6 +63,9 @@
       "basis": "flat",
       "amount": 5,
       "note": "Late fee for an annual report received after the deadline."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=31"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -70,7 +78,6 @@
     "permit": "North Dakota sales tax permit",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "Compliance guides report no registration fee; the state's own fee page was not read."
     },
     "agency": null,
@@ -122,12 +129,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": [
-      "https://www.commerce.nd.gov/economic-development-finance/finance-and-incentives/finance-and-incentive-forms"
-    ],
     "title": "City business license",
     "authority": "City auditor/clerk",
-    "description": "Some North Dakota cities license specific businesses."
+    "description": "Some North Dakota cities license specific businesses.",
+    "sources": ["commerce-1f602"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -143,18 +148,18 @@
     "regulator": "North Dakota Department of Health and Human Services, Division of Medical Marijuana"
   },
   "links": {
-    "formation": ["https://www.sos.nd.gov/business/business-services"],
-    "annualReport": ["https://www.sos.nd.gov/business"],
-    "uiRegistration": ["https://www.nd.gov/labor/required-employer-posters/unemployment-business-tax"],
-    "withholding": ["https://www.tax.nd.gov/income-tax-withholding"],
-    "salesTax": ["https://www.tax.nd.gov/sales-and-use-tax"],
-    "entityTax": ["https://www.tax.nd.gov/corporate-income-tax"],
-    "laborPosters": ["https://www.nd.gov/labor/required-employer-posters"],
-    "dba": ["https://sos.nd.gov/business/business-services/trade-name-franchise-name"]
+    "formation": ["sos-f22d8"],
+    "annualReport": ["sos-598f0"],
+    "uiRegistration": ["nd-15069"],
+    "withholding": ["tax-ef1b5"],
+    "salesTax": ["tax-nd-gov-sales-and-use-tax"],
+    "entityTax": ["tax-9f112"],
+    "laborPosters": ["nd-67b50"],
+    "dba": ["sos-69f68"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://www.sos.nd.gov/business/business-services/business-structures/corporation"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-cbee6"],
     "unconfirmed": []
   }
 }

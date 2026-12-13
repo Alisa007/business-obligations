@@ -2,36 +2,38 @@
   "name": "Idaho",
   "filing": {
     "name": "Idaho Secretary of State",
-    "url": ["https://sos.idaho.gov/business-services/"]
+    "sources": ["sos-6b601"]
   },
   "revenue": {
     "name": "Idaho State Tax Commission",
-    "url": ["https://tax.idaho.gov/taxes/income-tax/"]
+    "sources": ["tax-5f6b7"]
   },
   "labor": {
     "name": "Idaho Department of Labor",
-    "url": ["https://www.labor.idaho.gov/businesses/labor-laws/required-posters/"]
+    "sources": ["labor-4dc71"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "feeDetail": {
-      "basis": "free",
-      "amount": 0
+    "fee": {
+      "basis": "free"
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Idaho publishes annual-report filing requirements but no separate late monetary penalty; noncompliance can affect entity status."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
-    "feeDetail": {
-      "basis": "free",
-      "amount": 0
+    "fee": {
+      "basis": "free"
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Idaho publishes annual-report filing requirements but no separate late monetary penalty; noncompliance can affect entity status."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=-1"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -44,7 +46,6 @@
     "permit": "Idaho seller's permit",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "Applying for a seller's permit through the Idaho Business Registration process is free."
     },
     "agency": null,
@@ -78,7 +79,7 @@
       "note": "No current official penalty amount for a late wage report was found in the state agency's published sources."
     },
     "newHire": {
-      "basis": "none",
+      "basis": "free",
       "note": "Idaho sets no penalty for late new hire reports; a 2012 bill to add one died."
     },
     "laborPosters": {
@@ -96,10 +97,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://business.idaho.gov/licenses/"],
     "title": "City business license",
     "authority": "City clerk",
-    "description": "Some Idaho cities require business licenses; most licensing is industry-specific."
+    "description": "Some Idaho cities require business licenses; most licensing is industry-specific.",
+    "sources": ["business-idaho-gov-licenses"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -115,18 +116,18 @@
     "regulator": null
   },
   "links": {
-    "formation": ["https://sos.idaho.gov/business-resources/"],
-    "annualReport": ["https://sos.idaho.gov/business-resources/"],
-    "uiRegistration": ["https://www.labor.idaho.gov/businesses/labor-laws/required-posters//businesses/"],
-    "withholding": ["https://tax.idaho.gov/taxes/income-tax/withholding/"],
-    "salesTax": ["https://tax.idaho.gov/taxes/sales-use/"],
-    "entityTax": ["https://tax.idaho.gov/taxes/income-tax/"],
-    "laborPosters": ["https://www.labor.idaho.gov/businesses/labor-laws/required-posters/"],
-    "dba": ["https://sos.idaho.gov/business-services-resources/business-entities-assumed-business-names-faq/"]
+    "formation": ["sos-9baf4"],
+    "annualReport": ["sos-9baf4"],
+    "uiRegistration": ["labor-3653f"],
+    "withholding": ["tax-b3fcb"],
+    "salesTax": ["tax-4d8e6"],
+    "entityTax": ["tax-5f6b7"],
+    "laborPosters": ["labor-4dc71"],
+    "dba": ["sos-0d145"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://sos.idaho.gov/business-services/"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-6b601"],
     "unconfirmed": []
   }
 }

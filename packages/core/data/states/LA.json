@@ -2,20 +2,18 @@
   "name": "Louisiana",
   "filing": {
     "name": "Louisiana Secretary of State",
-    "url": ["https://www.sos.la.gov/business-services"]
+    "sources": ["sos-la-gov-business-services"]
   },
   "revenue": {
     "name": "Louisiana Department of Revenue",
-    "url": ["https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax/"]
+    "sources": ["revenue-46727"]
   },
   "labor": {
     "name": "Louisiana Workforce Commission",
-    "url": ["https://www.laworks.net/downloads/downloads_posters.asp"]
+    "sources": ["laworks-46cb2"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY",
-    "anchor": "formation",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 35
     },
@@ -23,12 +21,14 @@
       "basis": "flat",
       "amount": 35,
       "note": "Reinstatement requires an additional $35 for each annual report due."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "formation"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY",
-    "anchor": "formation",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 35
     },
@@ -36,13 +36,15 @@
       "basis": "flat",
       "amount": 35,
       "note": "Reinstatement requires an additional $35 for each annual report due."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "formation"
     }
   },
   "llpReport": {
     "title": "Renew LLP registration",
-    "frequency": "periodic",
-    "deadline": "Renewal before the registration term expires",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 155
     },
@@ -50,6 +52,10 @@
       "basis": "flat",
       "amount": 35,
       "note": "Reinstatement requires an additional $35 for each annual report due."
+    },
+    "schedule": {
+      "frequency": "periodic",
+      "text": "Renewal before the registration term expires"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -62,7 +68,6 @@
     "permit": "Louisiana sales tax account (LaTAP)",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "Compliance guides report no registration fee; the state's own fee page was not read."
     },
     "agency": null,
@@ -114,10 +119,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://www.opportunitylouisiana.gov/faqs/do-i-need-a-license-or-permit-to-start-my-business"],
     "title": "Parish/municipal occupational license",
     "authority": "Parish or city",
-    "description": "Parishes and cities issue occupational licenses and many collect their own sales tax."
+    "description": "Parishes and cities issue occupational licenses and many collect their own sales tax.",
+    "sources": ["opportunitylou-13299"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": false,
@@ -134,22 +139,18 @@
     "regulator": "Louisiana Department of Agriculture and Forestry (production) and Louisiana Board of Pharmacy (dispensing)"
   },
   "links": {
-    "formation": ["https://www.sos.la.gov/business-services/forms-fee-schedule"],
-    "annualReport": ["https://www.sos.la.gov/business-services/file-business-documents"],
-    "uiRegistration": ["https://www.laworks.net/unemploymentinsurance/ui_employers.asp"],
-    "withholding": ["https://revenue.louisiana.gov/businesses/widely-used-tax-types/withholding/"],
-    "salesTax": [
-      "https://revenue.louisiana.gov/businesses/general-sales-and-use-taxes/general-sales-use-tax/"
-    ],
-    "entityTax": [
-      "https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax/"
-    ],
-    "laborPosters": ["https://www.laworks.net/downloads/downloads_posters.asp"],
-    "dba": ["https://www.sos.la.gov/business-services/file-business-documents"]
+    "formation": ["sos-81d99"],
+    "annualReport": ["sos-23a13"],
+    "uiRegistration": ["laworks-17c43"],
+    "withholding": ["revenue-706e3"],
+    "salesTax": ["revenue-f47b9"],
+    "entityTax": ["revenue-46727"],
+    "laborPosters": ["laworks-46cb2"],
+    "dba": ["sos-23a13"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://static.sos.la.gov/shared/fee_changes_2026.pdf"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["static-188c7"],
     "unconfirmed": []
   }
 }

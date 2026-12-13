@@ -7,8 +7,8 @@ import { useFixedChoices, useProfileChoices } from "../store";
 import { firstError, naicsTextSchema, type FieldError } from "../validation";
 import { ClearButton, ErrorText, Labeled, borderOf, type ProfileFieldProps } from "./controls";
 
-type NaicsModule = typeof import("business-obligations/naics");
-let naicsModule: Promise<NaicsModule> | undefined;
+import type * as NaicsModule from "business-obligations/naics";
+let naicsModule: Promise<typeof NaicsModule> | undefined;
 /** Loads the NAICS code list on first use; it is a separate bundle. */
 const loadNaics = () => (naicsModule ??= import("business-obligations/naics"));
 
@@ -90,7 +90,7 @@ function IndustryControl({ id }: { id: string }) {
       setUnknown(false);
       return;
     }
-    loadNaics().then((module) => {
+    void loadNaics().then((module) => {
       if (!current) {
         return;
       }
@@ -111,7 +111,7 @@ function IndustryControl({ id }: { id: string }) {
       close();
       return;
     }
-    loadNaics().then((module) => {
+    void loadNaics().then((module) => {
       setResults(module.searchNaics(query, 6));
       setActive(0);
     });
@@ -142,7 +142,7 @@ function IndustryControl({ id }: { id: string }) {
       setActive((active + step) % results.length);
     } else if (event.key === "Enter") {
       event.preventDefault();
-      const chosen = results[active];
+      const chosen = results.at(active);
       if (chosen) {
         pick(chosen.code, chosen.title);
       }

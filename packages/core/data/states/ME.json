@@ -2,19 +2,18 @@
   "name": "Maine",
   "filing": {
     "name": "Maine Secretary of State, Bureau of Corporations",
-    "url": ["https://www.maine.gov/sos/corporations-commissions"]
+    "sources": ["maine-50bbe"]
   },
   "revenue": {
     "name": "Maine Revenue Services",
-    "url": ["https://www.maine.gov/revenue"]
+    "sources": ["maine-gov-revenue"]
   },
   "labor": {
     "name": "Maine Department of Labor",
-    "url": ["https://www.maine.gov/labor"]
+    "sources": ["maine-gov-labor"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 85
     },
@@ -22,11 +21,13 @@
       "basis": "flat",
       "amount": 50,
       "note": "Added when the annual report is received after June 1"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=1"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 85,
       "note": "$35 for nonprofit corporations"
@@ -35,6 +36,9 @@
       "basis": "flat",
       "amount": 50,
       "note": "Added when the annual report is received after June 1"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=6;BYMONTHDAY=1"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -47,7 +51,6 @@
     "permit": "Maine sales tax registration (Retailer's Registration)",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "Maine charges no fee to register for a sales and use tax account."
     },
     "agency": null,
@@ -103,10 +106,10 @@
   },
   "businessLicense": null,
   "local": {
-    "url": ["https://www.maine.gov/business/"],
     "title": "Municipal licenses",
     "authority": "Town or city clerk",
-    "description": "Maine has no general business license; municipalities license specific activities."
+    "description": "Maine has no general business license; municipalities license specific activities.",
+    "sources": ["maine-gov-business"]
   },
   "dbaFiling": "town",
   "dbaEntitiesFileLocally": false,
@@ -123,18 +126,18 @@
     "regulator": "Maine Office of Cannabis Policy (Department of Administrative and Financial Services)"
   },
   "links": {
-    "formation": ["https://www.maine.gov/sos/corporations-commissions/corporations-business-services"],
-    "annualReport": ["https://www.maine.gov/sos/corporations-commissions/filing-an-annual-report"],
-    "uiRegistration": ["https://www.maine.gov/unemployment/employers/"],
-    "withholding": ["https://www.maine.gov/revenue/faq/income-tax-withholding"],
-    "salesTax": ["https://www.maine.gov/revenue/taxes/sales-use-service-provider-tax"],
-    "entityTax": ["https://www.maine.gov/revenue/taxes/income-estate-tax"],
-    "laborPosters": ["https://www.maine.gov/labor/posters"],
-    "dba": ["https://legislature.maine.gov/statutes/31/title31sec1510.html"]
+    "formation": ["maine-4be8c"],
+    "annualReport": ["maine-36871"],
+    "uiRegistration": ["maine-9685e"],
+    "withholding": ["maine-e2e38"],
+    "salesTax": ["maine-0ea4d"],
+    "entityTax": ["maine-0be9d"],
+    "laborPosters": ["maine-gov-labor-posters"],
+    "dba": ["legislature-3cfd5"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://www.maine.gov/sos/corporations-commissions/filing-an-annual-report"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["maine-36871"],
     "unconfirmed": []
   }
 }

@@ -2,30 +2,32 @@
   "name": "Oklahoma",
   "filing": {
     "name": "Oklahoma Secretary of State",
-    "url": ["https://www.sos.ok.gov/business/default.aspx"]
+    "sources": ["sos-ffd2d"]
   },
   "revenue": {
     "name": "Oklahoma Tax Commission",
-    "url": ["https://oklahoma.gov/tax"]
+    "sources": ["oklahoma-gov-tax"]
   },
   "labor": {
     "name": "Oklahoma Employment Security Commission",
-    "url": ["https://oklahoma.gov/oesc"]
+    "sources": ["oklahoma-gov-oesc"]
   },
   "llcReport": null,
   "corpReport": null,
   "lpReport": {
     "title": "File Annual Certificate",
-    "rrule": "FREQ=YEARLY",
-    "anchor": "formation",
-    "deadline": "On the anniversary of registration",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 50
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Oklahoma publishes the annual certificate filing requirement but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "formation",
+      "text": "On the anniversary of registration"
     }
   },
   "llpReport": null,
@@ -73,7 +75,7 @@
       "min": 200
     },
     "newHire": {
-      "basis": "none",
+      "basis": "free",
       "note": "Oklahoma charges no penalty for late new hire reports."
     },
     "laborPosters": {
@@ -89,10 +91,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://okcommerce.gov/doing-business/"],
     "title": "City business license",
     "authority": "City clerk",
-    "description": "Some Oklahoma cities require business licenses and local sales tax registration."
+    "description": "Some Oklahoma cities require business licenses and local sales tax registration.",
+    "sources": ["okcommerce-9c15e"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -108,18 +110,18 @@
     "regulator": "Oklahoma Medical Marijuana Authority"
   },
   "links": {
-    "formation": ["https://www.sos.ok.gov/business/default.aspx"],
-    "annualReport": ["https://www.sos.ok.gov/business/default.aspx"],
-    "uiRegistration": ["https://oklahoma.gov/oesc/employers.html"],
-    "withholding": ["https://oklahoma.gov/tax/businesses/withholding.html"],
-    "salesTax": ["https://oklahoma.gov/tax/businesses/sales-use-tax.html"],
-    "entityTax": ["https://oklahoma.gov/tax/businesses.html"],
-    "laborPosters": ["https://oklahoma.gov/labor/workplace-rights/workplace-posters.html"],
-    "dba": ["https://www.sos.ok.gov/business/default.aspx/corp/tradeName.aspx?Ety=3"]
+    "formation": ["sos-ffd2d"],
+    "annualReport": ["sos-ffd2d"],
+    "uiRegistration": ["oklahoma-71bbf"],
+    "withholding": ["oklahoma-fc9a4"],
+    "salesTax": ["oklahoma-bffcc"],
+    "entityTax": ["oklahoma-ed8b4"],
+    "laborPosters": ["oklahoma-a62f6"],
+    "dba": ["sos-df03a"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://www.sos.ok.gov/business/default.aspx/business/fees.aspx"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-359e0"],
     "unconfirmed": []
   }
 }

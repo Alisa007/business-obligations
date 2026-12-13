@@ -2,19 +2,18 @@
   "name": "Montana",
   "filing": {
     "name": "Montana Secretary of State",
-    "url": ["https://sosmt.gov/business"]
+    "sources": ["sosmt-gov-business"]
   },
   "revenue": {
     "name": "Montana Department of Revenue",
-    "url": ["https://revenue.mt.gov/taxes/corporate-income-tax"]
+    "sources": ["revenue-89a8b"]
   },
   "labor": {
     "name": "Montana Department of Labor & Industry",
-    "url": ["https://wsd.dli.mt.gov/employers/labor-law-posters"]
+    "sources": ["wsd-7a9ad"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 0,
       "waived": true,
@@ -24,11 +23,13 @@
       "basis": "flat",
       "amount": 35,
       "note": "Fee after April 15 (fee is waived before then)"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 0,
       "waived": true,
@@ -38,34 +39,41 @@
       "basis": "flat",
       "amount": 35,
       "note": "Fee after April 15 (fee is waived before then)"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15"
     }
   },
   "lpReport": {
     "title": "Renew limited partnership certificate",
-    "rrule": "FREQ=YEARLY;INTERVAL=5",
-    "anchor": "assigned",
-    "deadline": "File within the 90 days before the five-year registration or certificate expires",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 15
     },
     "penalty": {
       "basis": "not_stated",
       "note": "Failure to renew during the filing window results in cancellation; the $35 late corporate annual report fee does not apply."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=5",
+      "anchor": "assigned",
+      "text": "File within the 90 days before the five-year registration or certificate expires"
     }
   },
   "llpReport": {
     "title": "Renew LLP registration",
-    "rrule": "FREQ=YEARLY;INTERVAL=5",
-    "anchor": "assigned",
-    "deadline": "File within the 90 days before the five-year registration or certificate expires",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 20
     },
     "penalty": {
       "basis": "not_stated",
       "note": "Failure to renew during the filing window results in cancellation; the $35 late corporate annual report fee does not apply."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=5",
+      "anchor": "assigned",
+      "text": "File within the 90 days before the five-year registration or certificate expires"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -78,13 +86,12 @@
     "permit": "Local option resort tax registration",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "The state has no statewide sales tax, so there is no sales tax permit fee."
     },
     "agency": null,
     "alternative": "Montana has no statewide sales tax; designated resort communities levy a local resort tax and require registration.",
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "The state has no statewide sales tax, so there is no late sales tax return penalty."
     }
   },
@@ -126,10 +133,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://sosmt.gov/business"],
     "title": "City/county business license",
     "authority": "City or county clerk",
-    "description": "Some Montana cities and counties require a local business license."
+    "description": "Some Montana cities and counties require a local business license.",
+    "sources": ["sosmt-gov-business"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -145,23 +152,18 @@
     "regulator": "Montana Department of Revenue, Cannabis and Alcohol Regulation Division (formerly Cannabis Control Division)"
   },
   "links": {
-    "formation": ["https://sosmt.gov/business/"],
-    "annualReport": [
-      "https://sosmt.gov/business/",
-      "https://sosmt.gov/business/fees/",
-      "https://mca.legmt.gov/bills/mca/title_0350/chapter_0120/part_0060/section_0100/0350-0120-0060-0100.html",
-      "https://mca.legmt.gov/bills/mca/title_0350/chapter_0100/part_0070/section_0150/0350-0100-0070-0150.html"
-    ],
-    "uiRegistration": ["https://uid.dli.mt.gov/employers/"],
-    "withholding": ["https://revenue.mt.gov/taxes/withholding-tax/accounts"],
-    "salesTax": ["https://revenue.mt.gov/taxes/"],
-    "entityTax": ["https://revenue.mt.gov/taxes/corporate-income-tax"],
-    "laborPosters": ["https://wsd.dli.mt.gov/employers/labor-law-posters"],
-    "dba": ["https://help.sosmt.gov/en/article/how-do-i-register-as-a-sole-proprietor-gpqio4/"]
+    "formation": ["sosmt-b9548"],
+    "annualReport": ["sosmt-b9548", "sosmt-gov-business-fees", "mca-a65a1", "mca-cb69c"],
+    "uiRegistration": ["uid-dli-mt-gov-employers"],
+    "withholding": ["revenue-f19ea"],
+    "salesTax": ["revenue-mt-gov-taxes"],
+    "entityTax": ["revenue-89a8b"],
+    "laborPosters": ["wsd-7a9ad"],
+    "dba": ["help-6530d"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://help.sosmt.gov/en-us/article/how-do-i-file-my-annual-report-ywawrv/"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["help-57d98"],
     "unconfirmed": []
   }
 }

@@ -2,21 +2,19 @@
   "name": "Illinois",
   "filing": {
     "name": "Illinois Secretary of State, Business Services",
-    "url": ["https://www.ilsos.gov/departments/business_services"]
+    "sources": ["ilsos-e676d"]
   },
   "revenue": {
     "name": "Illinois Department of Revenue",
-    "url": ["https://tax.illinois.gov/businesses.html"]
+    "sources": ["tax-d76f7"]
   },
   "labor": {
     "name": "Illinois Department of Employment Security",
-    "url": ["https://labor.illinois.gov/employers/posters.html"]
+    "sources": ["labor-2a72e"]
   },
   "llcReport": {
     "title": "File Annual Report",
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=1",
-    "deadline": "Before the first day of the anniversary month",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 75
     },
@@ -24,13 +22,15 @@
       "basis": "flat",
       "amount": 100,
       "note": "When filed more than 60 days after the due date"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=1",
+      "text": "Before the first day of the anniversary month"
     }
   },
   "corpReport": {
     "title": "File Annual Report",
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=1",
-    "deadline": "Before the first day of the anniversary month",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 75
     },
@@ -39,12 +39,14 @@
       "percentPerMonth": 2,
       "note": "Late annual report penalty is 10% of Illinois franchise tax; late franchise tax also accrues 2% per month, minimum $1. No penalty or interest is computed when no franchise tax is due.",
       "rate": 10
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=1",
+      "text": "Before the first day of the anniversary month"
     }
   },
   "lpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTHDAY=1",
-    "deadline": "Before the first day of the anniversary month",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 100
     },
@@ -52,14 +54,15 @@
       "basis": "flat",
       "amount": 100,
       "note": "When filed more than 60 days after the due date"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTHDAY=1",
+      "text": "Before the first day of the anniversary month"
     }
   },
   "llpReport": {
     "title": "File LLP renewal statement",
-    "rrule": "FREQ=YEARLY",
-    "anchor": "formation",
-    "deadline": "Within the 60 days before the registration expires; registration lasts one year",
-    "feeDetail": {
+    "fee": {
       "basis": "per_partner",
       "perUnit": 100,
       "min": 200,
@@ -70,6 +73,11 @@
       "basis": "flat",
       "amount": 100,
       "note": "When filed more than 60 days after the due date"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "formation",
+      "text": "Within the 60 days before the registration expires; registration lasts one year"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -82,7 +90,6 @@
     "permit": "Illinois Certificate of Registration (Retailers' Occupation Tax)",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "Illinois charges no registration fee for a sales and use tax Certificate of Registration."
     },
     "agency": null,
@@ -135,10 +142,10 @@
   },
   "businessLicense": null,
   "local": {
-    "url": ["https://tax.illinois.gov/businesses.html"],
     "title": "Municipal business license",
     "authority": "City/village clerk",
-    "description": "Chicago and many municipalities require business licenses (Chicago: BACP)."
+    "description": "Chicago and many municipalities require business licenses (Chicago: BACP).",
+    "sources": ["tax-d76f7"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": false,
@@ -155,22 +162,18 @@
     "regulator": "Illinois Department of Financial and Professional Regulation and Department of Agriculture"
   },
   "links": {
-    "formation": ["https://www.ilsos.gov/departments/business-services.html"],
-    "annualReport": ["https://www.ilsos.gov/departments/business-services/annual-reports.html"],
-    "uiRegistration": [
-      "https://labor.illinois.gov/employers/posters.html/employer-resources/taxes-reporting/are-you-a-new-employer-register.html"
-    ],
-    "withholding": ["https://tax.illinois.gov/research/taxinformation/withholdingincometax.html"],
-    "salesTax": ["https://tax.illinois.gov/businesses/registration.html"],
-    "entityTax": ["https://tax.illinois.gov/businesses.html"],
-    "laborPosters": ["https://labor.illinois.gov/employers/posters.html"],
-    "dba": [
-      "https://www.ilsos.gov/departments/business-services/assumed-name-adoptions/corpinstructions.html"
-    ]
+    "formation": ["ilsos-8ca9f"],
+    "annualReport": ["ilsos-b07e5"],
+    "uiRegistration": ["labor-e2ad9"],
+    "withholding": ["tax-58434"],
+    "salesTax": ["tax-d0abb"],
+    "entityTax": ["tax-d76f7"],
+    "laborPosters": ["labor-2a72e"],
+    "dba": ["ilsos-ee08a"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://www.ilsos.gov/departments/business-services/annual-reports/llc-instructions.html"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["ilsos-3fb81"],
     "unconfirmed": []
   }
 }

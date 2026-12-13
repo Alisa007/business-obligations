@@ -372,7 +372,47 @@ for (const code of stateFiles) {
 // ---- states -----------------------------------------------------------------------------------------------------------------------
 const stateSchema = read("schema/state.schema.json");
 const required = stateSchema.required ?? [];
-const stateData = Object.fromEntries(stateFiles.map((code) => [code, read(`data/states/${code}.json`)]));
+/** A state file as the checks below read it: page ids resolved to URLs, `fee` as `feeDetail`, `verified` as `verification`. */
+function legacyState(code) {
+  const raw = read(`data/states/${code}.json`);
+  const pages = read(`data/state-sources/${code}.json`);
+  const urls = (ids) => ids?.map((id) => pages[id]);
+  const withUrl = ({ sources, ...rest }) => ({ ...rest, ...(sources ? { url: urls(sources) } : {}) });
+  const flat = (r) => {
+    if (!r) {
+      return r;
+    }
+    const { fee, schedule: { text, note, ...schedule } = {}, ...rest } = withUrl(r);
+    return { ...rest, feeDetail: fee, ...schedule, deadline: text, deadlineNote: note };
+  };
+  const { verified, links, ...state } = raw;
+  return {
+    ...state,
+    filing: withUrl(raw.filing),
+    revenue: withUrl(raw.revenue),
+    labor: withUrl(raw.labor),
+    local: withUrl(raw.local),
+    ...(raw.dbaAuthority ? { dbaAuthority: withUrl(raw.dbaAuthority) } : {}),
+    salesTax: { ...raw.salesTax, agency: raw.salesTax.agency ? withUrl(raw.salesTax.agency) : null },
+    llcReport: flat(raw.llcReport),
+    corpReport: flat(raw.corpReport),
+    lpReport: flat(raw.lpReport),
+    llpReport: flat(raw.llpReport),
+    businessLicense: flat(raw.businessLicense),
+    entityTaxDetail: raw.entityTaxDetail && {
+      ...raw.entityTaxDetail,
+      source: pages[raw.entityTaxDetail.source],
+    },
+    links: Object.fromEntries(Object.entries(links).map(([k, ids]) => [k, urls(ids)])),
+    verification: {
+      checkedOn: verified.on,
+      scope: verified.scope,
+      sources: urls(verified.sources),
+      unconfirmed: verified.unconfirmed,
+    },
+  };
+}
+const stateData = Object.fromEntries(stateFiles.map((code) => [code, legacyState(code)]));
 const keyCount = new Map();
 for (const state of Object.values(stateData)) {
   for (const key of Object.keys(state)) {

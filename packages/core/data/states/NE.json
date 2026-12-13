@@ -2,53 +2,57 @@
   "name": "Nebraska",
   "filing": {
     "name": "Nebraska Secretary of State",
-    "url": ["https://sos.nebraska.gov/business-services"]
+    "sources": ["sos-45e67"]
   },
   "revenue": {
     "name": "Nebraska Department of Revenue",
-    "url": [
-      "https://revenue.nebraska.gov/about/legal-information/regulations/chapter-24-corporate-income-tax"
-    ]
+    "sources": ["revenue-ea03d"]
   },
   "labor": {
     "name": "Nebraska Department of Labor",
-    "url": ["https://dol.nebraska.gov/laborstandards/compliance/requiredposters"]
+    "sources": ["dol-dcb07"]
   },
   "llcReport": {
     "title": "File Biennial Report",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=1",
-    "anchor": "2027-04-01",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 30
     },
     "penalty": {
-      "basis": "none"
+      "basis": "free"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=1",
+      "anchor": "2027-04-01"
     }
   },
   "corpReport": {
     "title": "File Biennial Occupation Tax Report",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=3;BYMONTHDAY=1",
-    "anchor": "2026-03-01",
-    "feeDetail": {
+    "fee": {
       "basis": "varies",
       "min": 26,
       "note": "occupation tax by paid-in capital; $40 for $10,001–$20,000, plus $20 per further $10,000"
     },
     "penalty": {
-      "basis": "none"
+      "basis": "free"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=3;BYMONTHDAY=1",
+      "anchor": "2026-03-01"
     }
   },
   "lpReport": null,
   "llpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 25,
       "note": "$50 if engaged in the practice of law"
     },
     "penalty": {
-      "basis": "none"
+      "basis": "free"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -61,7 +65,6 @@
     "permit": "Nebraska sales tax permit",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "Nebraska charges no fee for a sales and use tax permit."
     },
     "agency": null,
@@ -111,10 +114,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://www.nebraska.gov/business/"],
     "title": "City occupation tax / license",
     "authority": "City clerk",
-    "description": "Omaha, Lincoln and others require occupation taxes or business licenses."
+    "description": "Omaha, Lincoln and others require occupation taxes or business licenses.",
+    "sources": ["nebraska-gov-business"]
   },
   "dbaFiling": "none",
   "dbaEntitiesFileLocally": false,
@@ -130,20 +133,18 @@
     "regulator": "Nebraska Medical Cannabis Commission"
   },
   "links": {
-    "formation": ["https://sos.nebraska.gov/business-services/business-services-division"],
-    "annualReport": ["https://sos.nebraska.gov/business-services/business-services-division"],
-    "uiRegistration": ["https://dol.nebraska.gov/laborstandards/compliance/requiredposters/UITax"],
-    "withholding": ["https://revenue.nebraska.gov/businesses/starting-business-nebraska"],
-    "salesTax": ["https://revenue.nebraska.gov/businesses/nebraska-sales-and-use-tax"],
-    "entityTax": [
-      "https://revenue.nebraska.gov/about/legal-information/regulations/chapter-24-corporate-income-tax"
-    ],
-    "laborPosters": ["https://dol.nebraska.gov/laborstandards/compliance/requiredposters"],
-    "dba": ["https://sos.nebraska.gov/business-services/forms-and-fee-information"]
+    "formation": ["sos-ca355"],
+    "annualReport": ["sos-ca355"],
+    "uiRegistration": ["dol-ad9d4"],
+    "withholding": ["revenue-b339b"],
+    "salesTax": ["revenue-32582"],
+    "entityTax": ["revenue-ea03d"],
+    "laborPosters": ["dol-dcb07"],
+    "dba": ["sos-98619"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://sos.nebraska.gov/business-services/annualbiennial-reporting"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-55876"],
     "unconfirmed": []
   }
 }

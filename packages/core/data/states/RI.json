@@ -2,23 +2,18 @@
   "name": "Rhode Island",
   "filing": {
     "name": "Rhode Island Secretary of State",
-    "url": ["https://www.sos.ri.gov/divisions/business-services"]
+    "sources": ["sos-90c90"]
   },
   "revenue": {
     "name": "Rhode Island Division of Taxation",
-    "url": ["https://tax.ri.gov/resources/businesses/corporate"]
+    "sources": ["tax-e89e8"]
   },
   "labor": {
     "name": "Rhode Island Department of Labor and Training",
-    "url": ["https://dlt.ri.gov/employers/required-workplace-posters"]
+    "sources": ["dlt-f828e"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
-    "opens": {
-      "month": 2,
-      "day": 1
-    },
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 50
     },
@@ -26,15 +21,17 @@
       "basis": "flat",
       "amount": 25,
       "note": "Penalty when filed more than 30 days late"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
+      "opens": {
+        "month": 2,
+        "day": 1
+      }
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
-    "opens": {
-      "month": 2,
-      "day": 1
-    },
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 50
     },
@@ -42,6 +39,13 @@
       "basis": "flat",
       "amount": 25,
       "note": "Penalty when filed more than 30 days late"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
+      "opens": {
+        "month": 2,
+        "day": 1
+      }
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -54,7 +58,6 @@
     "permit": "Rhode Island seller's permit",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "Rhode Island eliminated the $10 sales permit fee for permit periods beginning on or after July 1, 2022; the permit must still be applied for and renewed."
     },
     "agency": null,
@@ -115,10 +118,10 @@
   },
   "businessLicense": null,
   "local": {
-    "url": ["https://www.ri.gov/business/"],
     "title": "City/town licenses",
     "authority": "City or town clerk",
-    "description": "Local licensing councils issue specific business licenses; no general license."
+    "description": "Local licensing councils issue specific business licenses; no general license.",
+    "sources": ["ri-gov-business"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -134,18 +137,18 @@
     "regulator": "Rhode Island Cannabis Control Commission"
   },
   "links": {
-    "formation": ["https://www.sos.ri.gov/divisions/business-services"],
-    "annualReport": ["https://www.sos.ri.gov/divisions/business-services"],
-    "uiRegistration": ["https://dlt.ri.gov/employers/required-workplace-posters/employers"],
-    "withholding": ["https://tax.ri.gov/tax-sections/withholding-tax"],
-    "salesTax": ["https://tax.ri.gov/tax-sections/sales-excise-taxes/sales-use-tax"],
-    "entityTax": ["https://tax.ri.gov/resources/businesses/corporate"],
-    "laborPosters": ["https://dlt.ri.gov/employers/required-workplace-posters"],
-    "dba": ["https://www.sos.ri.gov/divisions/business-services/ri-trade-names"]
+    "formation": ["sos-90c90"],
+    "annualReport": ["sos-90c90"],
+    "uiRegistration": ["dlt-e4346"],
+    "withholding": ["tax-bdb56"],
+    "salesTax": ["tax-47de8"],
+    "entityTax": ["tax-e89e8"],
+    "laborPosters": ["dlt-f828e"],
+    "dba": ["sos-bb9fa"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://www.sos.ri.gov/divisions/business-services/ri-business/file-your-annual-report"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-9439f"],
     "unconfirmed": []
   }
 }

@@ -2,33 +2,32 @@
   "name": "Mississippi",
   "filing": {
     "name": "Mississippi Secretary of State",
-    "url": ["https://www.sos.ms.gov/business-services"]
+    "sources": ["sos-ms-gov-business-services"]
   },
   "revenue": {
     "name": "Mississippi Department of Revenue",
-    "url": ["https://www.dor.ms.gov/business/corporate-income-and-franchise-tax"]
+    "sources": ["dor-da0e8"]
   },
   "labor": {
     "name": "Mississippi Department of Employment Security",
-    "url": ["https://mdes.ms.gov/employers/unemployment-tax/employer-resources/required-posters/"]
+    "sources": ["mdes-eefb9"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-    "deadlineNote": "calendar-year filers",
-    "feeDetail": {
-      "basis": "free",
-      "amount": 0
+    "fee": {
+      "basis": "free"
     },
     "penalty": {
       "basis": "flat",
       "amount": 50,
       "note": "Reinstatement fee following administrative dissolution; Mississippi publishes no separate late annual-report fine."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+      "note": "calendar-year filers"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-    "deadlineNote": "calendar-year filers",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 25
     },
@@ -36,6 +35,10 @@
       "basis": "flat",
       "amount": 50,
       "note": "Reinstatement fee following administrative dissolution; Mississippi publishes no separate late annual-report fine."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+      "note": "calendar-year filers"
     }
   },
   "lpReport": null,
@@ -50,7 +53,6 @@
     "permit": "Mississippi sales tax permit",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "Mississippi charges no fee for a sales tax permit."
     },
     "agency": null,
@@ -102,10 +104,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://www.sos.ms.gov/business-services-external-affairs"],
     "title": "Privilege license",
     "authority": "Municipal clerk / State privilege license (MS DOR)",
-    "description": "Mississippi cities and the state issue privilege licenses for businesses and professions."
+    "description": "Mississippi cities and the state issue privilege licenses for businesses and professions.",
+    "sources": ["sos-fcbd4"]
   },
   "dbaFiling": "none",
   "dbaEntitiesFileLocally": false,
@@ -121,20 +123,18 @@
     "regulator": "Mississippi Department of Revenue, Alcoholic Beverage Control (dispensaries) and Mississippi Department of Health (all other facilities)"
   },
   "links": {
-    "formation": ["https://www.sos.ms.gov/business-services-external-affairs"],
-    "annualReport": ["https://www.sos.ms.gov/business-services/annual-reports"],
-    "uiRegistration": ["https://mdes.ms.gov/employers/"],
-    "withholding": ["https://www.dor.ms.gov/business/withholding-tax"],
-    "salesTax": ["https://www.dor.ms.gov/business/sales-use-tax/mississippi-sales-and-use-taxes"],
-    "entityTax": ["https://www.dor.ms.gov/business/corporate-income-and-franchise-tax"],
-    "laborPosters": ["https://mdes.ms.gov/employers/unemployment-tax/employer-resources/required-posters/"],
-    "dba": [
-      "https://www.sos.ms.gov/content/documents/pol_res/trade_name_registration/1trade-names-summary.pdf"
-    ]
+    "formation": ["sos-fcbd4"],
+    "annualReport": ["sos-1e24d"],
+    "uiRegistration": ["mdes-ms-gov-employers"],
+    "withholding": ["dor-4ab02"],
+    "salesTax": ["dor-b1fbe"],
+    "entityTax": ["dor-da0e8"],
+    "laborPosters": ["mdes-eefb9"],
+    "dba": ["sos-a70ad"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://www.sos.ms.gov/business-services/annual-reports"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-1e24d"],
     "unconfirmed": []
   }
 }

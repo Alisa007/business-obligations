@@ -133,9 +133,6 @@ export function estimateCosts(items: ComplianceItem[], options: CostOptions = {}
   let annual = 0;
   let oneTime = 0;
   for (const item of items) {
-    if (!item.cost) {
-      continue;
-    }
     const amount = itemAmount(item.cost, options, item.state);
     if (amount === undefined) {
       unknown.push({

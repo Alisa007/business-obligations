@@ -2,21 +2,19 @@
   "name": "Hawaii",
   "filing": {
     "name": "Hawaii Department of Commerce and Consumer Affairs, Business Registration Division",
-    "url": ["https://cca.hawaii.gov/breg"]
+    "sources": ["cca-hawaii-gov-breg"]
   },
   "revenue": {
     "name": "Hawaii Department of Taxation",
-    "url": ["https://tax.hawaii.gov/get/FAQ/"]
+    "sources": ["tax-hawaii-gov-get-faq"]
   },
   "labor": {
     "name": "Hawaii Department of Labor and Industrial Relations",
-    "url": ["https://labor.hawaii.gov/ui"]
+    "sources": ["labor-hawaii-gov-ui"]
   },
   "llcReport": {
     "title": "File Annual Return",
-    "rrule": "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=-1",
-    "anchor": "formation_quarter",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 15
     },
@@ -24,13 +22,15 @@
       "basis": "flat",
       "amount": 10,
       "note": "Per year delinquent"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=-1",
+      "anchor": "formation_quarter"
     }
   },
   "corpReport": {
     "title": "File Annual Return",
-    "rrule": "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=-1",
-    "anchor": "formation_quarter",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 15,
       "online": 12.5
@@ -39,6 +39,10 @@
       "basis": "flat",
       "amount": 10,
       "note": "Per year delinquent"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=-1",
+      "anchor": "formation_quarter"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -56,7 +60,7 @@
     },
     "agency": {
       "name": "Hawaii Department of Taxation",
-      "url": ["https://tax.hawaii.gov/get/FAQ/"]
+      "sources": ["tax-hawaii-gov-get-faq"]
     },
     "alternative": null,
     "penalty": {
@@ -112,10 +116,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://cca.hawaii.gov/breg/"],
     "title": "County permits",
     "authority": "County business/permit office",
-    "description": "Hawaii has no general local business license; counties issue zoning, building and industry permits."
+    "description": "Hawaii has no general local business license; counties issue zoning, building and industry permits.",
+    "sources": ["cca-e253e"]
   },
   "dbaFiling": "none",
   "dbaEntitiesFileLocally": false,
@@ -132,18 +136,18 @@
     "note": "Adult-use sales are not authorised; possession is decriminalized."
   },
   "links": {
-    "formation": ["https://cca.hawaii.gov/breg/registration/"],
-    "annualReport": ["https://cca.hawaii.gov/breg/"],
-    "uiRegistration": ["https://labor.hawaii.gov/ui/"],
-    "withholding": ["https://tax.hawaii.gov/geninfo/a2_b2_4empl_whhold/"],
-    "salesTax": ["https://tax.hawaii.gov/get/FAQ/"],
-    "entityTax": ["https://tax.hawaii.gov/forms/a1_2taxforms/"],
-    "laborPosters": ["https://labor.hawaii.gov/labor-law-poster/"],
-    "dba": ["https://cca.hawaii.gov/breg/registration/"]
+    "formation": ["cca-ad525"],
+    "annualReport": ["cca-e253e"],
+    "uiRegistration": ["labor-f22fb"],
+    "withholding": ["tax-2371a"],
+    "salesTax": ["tax-hawaii-gov-get-faq"],
+    "entityTax": ["tax-995ab"],
+    "laborPosters": ["labor-5e8f8"],
+    "dba": ["cca-ad525"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://cca.hawaii.gov/breg/registration/dllc/fees/"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["cca-0a849"],
     "unconfirmed": []
   }
 }

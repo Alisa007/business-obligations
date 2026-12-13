@@ -5,8 +5,14 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Added
+
+- **core:** `unless`, a condition for when an item does not apply even though `appliesWhen` holds. The engine leaves the item out when the profile satisfies it, and the item carries it so the UI can say "Does not apply when ..." in the user's language instead of free text. It is on `ComplianceItem`, in `schema/local-item.schema.json` and in `schema/compliance-result.schema.json`. The OregonSaves and MarylandSaves registrations use it for employers with a qualified retirement plan; `exemptions` stays for exemptions a profile cannot express
+
 ### Breaking changes
 
+- **data:** `fee` and `penalty` are one shape per `basis` in the schemas (`oneOf`), so an editor names the missing number; the types (`FeeDetail`, `FeeAmount`, `FeeTier`) narrow the same way. A penalty with no charge is `{ "basis": "free" }` (was `none`), matching the fee, and a free fee no longer carries `amount: 0` (results still report cost 0). `FeeFields` is the loose shape of a result's `cost`
+- **data:** the state files (`data/states/*.json`) use the same conventions as the city, county, duty, employer and industry data: pages are ids into a per-state registry (`data/state-sources/<XX>.json`; `url` is `sources`, `links` and `verified.sources` list ids), `verification` is `verified` (`checkedOn` is `on`), `feeDetail` is `fee`, and `rrule`, `anchor`, `opens`, `frequency`, `due`, `deadline` and `deadlineNote` of a report or the business license are one `schedule` object (`deadline` is `text`, `deadlineNote` is `note`). `schema/state.schema.json` and the shared `schedule` definition in `common.schema.json` follow. The loaded `StateInfo` is unchanged
 - **package:** the minimum Node is now 22.12 (was 20), which also lets CommonJS callers `require()` the ESM build without a flag
 - **data:** the stored city, county, duty, employer and industry JSON has a new shape (`schema/local-item.schema.json`, `cities.schema.json`, `counties.schema.json`). The data is not a public import, but anyone who copied or validated against it must update:
   - one `appliesWhen` condition tree (`all` / `any` / `not` / `{ "group": ... }` / `{ field, op, value }`) replaces `appliesTo`, `naics`, `activities`, `appliesWhenAny` and the id-keyed checks in code; NAICS scope is the new `startsWith` operator; condition `description` text is gone (the UI words conditions itself)

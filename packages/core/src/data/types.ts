@@ -106,51 +106,87 @@ export interface UnemploymentInfo {
   year: number;
 }
 
-/** A fee amount selected by profile conditions inside a tiered fee. */
-export interface FeeTier {
-  label: string;
-  basis: "flat" | "per_partner" | "per_member" | "percent" | "varies" | "free";
-  /** The tier applies when the profile satisfies this; a tier with no condition is the fallback. */
-  when?: Condition;
-  amount?: number;
-  online?: number;
-  paper?: number;
-  rate?: number;
-  base?: number;
-  perUnit?: number;
-  freeUnits?: number;
-  min?: number;
-  max?: number;
-  waived?: boolean;
-  estimate?: boolean;
+interface FeeNote {
+  /** Qualifier shown in parentheses after the generated text. It must not repeat the numbers. */
   note?: string;
 }
 
-/** Machine-readable fee. `amount` is the standard/base figure; `online`/`paper` apply when they differ. */
-export interface FeeDetail {
-  basis: "flat" | "per_partner" | "per_member" | "percent" | "varies" | "free" | "tiered" | "unknown";
+/** A fee that is not a choice between schedules: what each basis carries is what it needs and no more. */
+export type FeeAmount = FeeNote &
+  (
+    | { basis: "free" }
+    | {
+        basis: "flat";
+        amount: number;
+        /** The fee when filed online or on paper, where it differs from `amount`. */
+        online?: number;
+        paper?: number;
+        min?: number;
+        max?: number;
+        /** The fee is waived when the filing is on time. */
+        waived?: boolean;
+        /** The amount is an estimate that could not be confirmed against the statute or schedule. */
+        estimate?: boolean;
+      }
+    | {
+        basis: "per_partner" | "per_member";
+        /** Charge per partner or member. */
+        perUnit: number;
+        /** The base amount, charged before `perUnit` applies. */
+        amount?: number;
+        /** Units covered by the base `amount` before `perUnit` applies (per_member). */
+        freeUnits?: number;
+        min?: number;
+        max?: number;
+        estimate?: boolean;
+      }
+    | {
+        basis: "percent";
+        /** Percentage rate, e.g. 2.7 for 2.7%. */
+        rate: number;
+        /** Cap on the amount the rate applies to, per employee or per period. */
+        base?: number;
+        min?: number;
+        max?: number;
+        estimate?: boolean;
+      }
+    | { basis: "varies"; amount?: number; min?: number; max?: number; estimate?: boolean }
+  );
+
+/**
+ * Every field a fee can carry, all optional: the shape of an item's `cost` in a result and of what `describeFee` reads,
+ * which any `FeeDetail` fits. Data is written as a `FeeDetail`, where each basis has only its own fields.
+ */
+export interface FeeFields {
+  basis: FeeDetail["basis"];
   amount?: number;
   online?: number;
   paper?: number;
-  /** Percentage rate (basis percent), e.g. 2.7 for 2.7%. */
   rate?: number;
-  /** Cap on the amount the rate applies to, per employee or per period (basis percent). */
   base?: number;
-  /** Charge per partner/member (basis per_partner / per_member). */
   perUnit?: number;
-  /** Units covered by the base `amount` before `perUnit` applies (per_member). */
   freeUnits?: number;
   min?: number;
   max?: number;
-  /** The fee is waived when the filing is on time. */
   waived?: boolean;
-  /** The amount is an estimate that could not be confirmed against the statute or schedule. */
   estimate?: boolean;
-  /** Qualifier shown in parentheses after the generated text. It must not repeat the numbers above. */
   note?: string;
-  /** Alternative fee schedules selected by profile conditions; unmatched tiers cannot be totalled. */
   tiers?: FeeTier[];
 }
+
+/** A fee amount selected by profile conditions inside a tiered fee. */
+export type FeeTier = FeeAmount & {
+  label: string;
+  /** The tier applies when the profile satisfies this; a tier with no condition is the fallback. */
+  when?: Condition;
+};
+
+/**
+ * Machine-readable fee, one shape per `basis`. `free` is nothing to pay; `varies` depends on facts the data cannot
+ * know; `tiered` picks among `tiers` by profile; `unknown` is not yet researched.
+ */
+export type FeeDetail =
+  FeeAmount | (FeeNote & { basis: "tiered"; tiers: FeeTier[] }) | (FeeNote & { basis: "unknown" });
 
 /** Legacy flat penalty fields retained for callers that only need a fixed amount. */
 export interface LateFee {
@@ -169,7 +205,7 @@ interface PenaltyQualifiers {
 }
 
 /**
- * The penalty for missing the obligation, written on every item. `none` means the government states no penalty;
+ * The penalty for missing the obligation, written on every item. `free` means the government states no penalty;
  * `unknown` means it has not been researched yet; `not_stated` means the government says a penalty applies but its
  * published sources give no amount (a `note` says where this was checked).
  */
@@ -179,11 +215,11 @@ export type StatedPenalty =
   | ({ basis: "per_item"; perUnit: number; min?: number; max?: number } & PenaltyQualifiers)
   | ({ basis: "range"; min: number; max?: number } & PenaltyQualifiers)
   | { basis: "schedule"; note: string };
-export type Penalty = StatedPenalty | { basis: "none" | "unknown" } | { basis: "not_stated"; note?: string };
+export type Penalty = StatedPenalty | { basis: "free" | "unknown" } | { basis: "not_stated"; note?: string };
 
 /** The `penalty` of an item from its data, when there is a stated amount. */
 export function statedPenalty(p: Penalty): StatedPenalty | undefined {
-  return p.basis === "none" || p.basis === "unknown" || p.basis === "not_stated"
+  return p.basis === "free" || p.basis === "unknown" || p.basis === "not_stated"
     ? undefined
     : (p as StatedPenalty);
 }
@@ -396,7 +432,13 @@ export interface LocalItem {
    * An item without one applies to every business at its place.
    */
   appliesWhen?: Condition;
-  /** Situations in which the item does not apply even when it otherwise would. */
+  /**
+   * When the item does not apply even though `appliesWhen` holds: the same kind of condition tree. The engine drops the
+   * item when it is satisfied, and the UI words it as "Does not apply if ...". Use `exemptions` for the exemptions
+   * the profile cannot express.
+   */
+  unless?: Condition;
+  /** Situations in which the item does not apply even when it otherwise would, as text (see `unless` for conditions). */
   exemptions?: string[];
   /**
    * Items this one replaces, by item id (for example `state.annual-report:TX`) or by rule id (every item of that

@@ -2,58 +2,64 @@
   "name": "Iowa",
   "filing": {
     "name": "Iowa Secretary of State",
-    "url": ["https://sos.iowa.gov/businesses/business-entity-forms-and-fees"]
+    "sources": ["sos-2af1a"]
   },
   "revenue": {
     "name": "Iowa Department of Revenue",
-    "url": ["https://revenue.iowa.gov/taxes/file-my-taxes/business-taxes/starting-business"]
+    "sources": ["revenue-f06d5"]
   },
   "labor": {
     "name": "Iowa Workforce Development",
-    "url": ["https://workforce.iowa.gov/employers/resources/posters"]
+    "sources": ["workforce-2b7cd"]
   },
   "llcReport": {
     "title": "File Biennial Report",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=1",
-    "anchor": "2027-04-01",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 30,
       "online": 30,
       "paper": 45
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Iowa publishes delinquency notices and dissolution/revocation after continued non-filing, but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=1",
+      "anchor": "2027-04-01"
     }
   },
   "corpReport": {
     "title": "File Biennial Report",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=1",
-    "anchor": "2026-04-01",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 60
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Iowa publishes delinquency notices and dissolution/revocation after continued non-filing, but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=1",
+      "anchor": "2026-04-01"
     }
   },
   "lpReport": {
     "title": "File Biennial Report",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=1",
-    "anchor": "year_after_formation",
-    "deadline": "April 1 of the biennial reporting year",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 30,
       "online": 30,
       "paper": 45
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Iowa publishes delinquency notices and dissolution/revocation after continued non-filing, but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTH=4;BYMONTHDAY=1",
+      "anchor": "year_after_formation",
+      "text": "April 1 of the biennial reporting year"
     }
   },
   "llpReport": null,
@@ -67,7 +73,6 @@
     "permit": "Iowa sales tax permit",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "Iowa sales tax permits are issued free of charge."
     },
     "agency": null,
@@ -115,10 +120,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://sos.iowa.gov/businesses/business-entity-forms-and-feesbusinesses/business-faqs"],
     "title": "Local permits",
     "authority": "City or county",
-    "description": "Iowa has no general local business license; zoning and industry permits apply."
+    "description": "Iowa has no general local business license; zoning and industry permits apply.",
+    "sources": ["sos-52c09"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": false,
@@ -136,18 +141,18 @@
     "note": "Iowa's medical program caps THC content."
   },
   "links": {
-    "formation": ["https://sos.iowa.gov/businesses/business-entity-forms-and-fees"],
-    "annualReport": ["https://help.sos.iowa.gov/how-do-i-file-biennial-report"],
-    "uiRegistration": ["https://workforce.iowa.gov/employers/resources/posters/employers"],
-    "withholding": ["https://revenue.iowa.gov/taxes/tax-guidance/withholding-tax"],
-    "salesTax": ["https://revenue.iowa.gov/permits-licensing/business-permit-registration"],
-    "entityTax": ["https://revenue.iowa.gov/taxes/file-my-taxes/business-taxes/starting-business"],
-    "laborPosters": ["https://workforce.iowa.gov/employers/resources/posters"],
-    "dba": ["https://help.sos.iowa.gov/understanding-name-availability-iowa"]
+    "formation": ["sos-2af1a"],
+    "annualReport": ["help-52aca"],
+    "uiRegistration": ["workforce-e7216"],
+    "withholding": ["revenue-81aa5"],
+    "salesTax": ["revenue-99a74"],
+    "entityTax": ["revenue-f06d5"],
+    "laborPosters": ["workforce-2b7cd"],
+    "dba": ["help-344c1"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://sos.iowa.gov/businesses/business-entity-forms-and-fees"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-2af1a"],
     "unconfirmed": []
   }
 }

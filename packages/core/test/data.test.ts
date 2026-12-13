@@ -8,6 +8,7 @@ import { INDUSTRIES, STATES } from "../src";
 import { COUNTY_JURISDICTIONS, LOCAL_JURISDICTIONS, findCity, findCounty } from "../src/data";
 import { describeFee, describePenalty, feeCost, penaltyOf } from "../src/fee";
 import { describeTrigger } from "../src/trigger";
+import type { StoredState } from "../src/data/normalize";
 
 const root = path.resolve(__dirname, "..");
 const read = (p: string) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
@@ -38,25 +39,79 @@ describe("state data files", () => {
     expect(typeof data.wageWithholding, "withholding is explicit").toBe("boolean");
   });
 
-  it("the loader adds the code and the fields that follow from other fields", () => {
+  it("the loader adds the code, resolves page ids and maps the stored names", () => {
     for (const f of files) {
       const code = f.slice(0, 2);
-      const raw = read(`data/states/${f}`);
-      expect(STATES[code]).toEqual({
-        code,
-        ...raw,
-        wageWithholding: raw.wageWithholding,
-        unemployment: { ...raw.unemployment, year: read("data/ui-source.json").year },
-        workersComp: {
-          ...raw.workersComp,
-          threshold: raw.workersComp.threshold ?? describeTrigger(raw.workersComp.trigger) ?? "Varies",
-        },
-        verification: {
-          ...raw.verification,
-          scope: raw.verification.scope ?? read("data/verification.json").scope,
-          dba: raw.verification.unconfirmed.includes("dbaFiling") ? "unconfirmed" : "checked",
-        },
+      const raw = read(`data/states/${f}`) as StoredState;
+      const pages = read(`data/state-sources/${f}`) as Record<string, string>;
+      const urls = (ids: string[]) => ids.map((id) => pages[id]);
+      const loaded = STATES[code]!;
+      expect(loaded.code).toBe(code);
+      expect(loaded.filing, code).toEqual({ name: raw.filing.name, url: urls(raw.filing.sources) });
+      expect(loaded.links.formation, code).toEqual(urls(raw.links.formation));
+      const uiYear = (read("data/ui-source.json") as { year: number }).year;
+      expect(loaded.unemployment, code).toEqual({ ...raw.unemployment, year: uiYear });
+      expect(loaded.workersComp.threshold).toBe(
+        raw.workersComp.threshold ?? describeTrigger(raw.workersComp.trigger) ?? "Varies",
+      );
+      expect(loaded.verification, code).toEqual({
+        checkedOn: raw.verified.on,
+        scope: raw.verified.scope ?? (read("data/verification.json") as { scope: string }).scope,
+        sources: urls(raw.verified.sources),
+        unconfirmed: raw.verified.unconfirmed,
+        dba: raw.verified.unconfirmed.includes("dbaFiling") ? "unconfirmed" : "checked",
       });
+      for (const key of ["llcReport", "corpReport", "lpReport", "llpReport"] as const) {
+        const stored = raw[key];
+        const report = loaded[key];
+        if (stored) {
+          expect(report?.feeDetail, `${code} ${key}`).toEqual(stored.fee);
+          expect(report?.rrule, `${code} ${key}`).toBe(stored.schedule.rrule);
+          expect(report?.deadline, `${code} ${key}`).toBe(stored.schedule.text);
+        } else {
+          expect(report ?? null, `${code} ${key}`).toBeNull();
+        }
+      }
+    }
+  });
+
+  it("names each page once in the state's registry, and every id in the data is in it", () => {
+    for (const f of files) {
+      const pages = read(`data/state-sources/${f}`) as Record<string, string>;
+      expect(new Set(Object.values(pages)).size, f).toBe(Object.keys(pages).length);
+      const used = new Set<string>();
+      const walk = (v: unknown): void => {
+        if (Array.isArray(v)) {
+          for (const x of v) {
+            walk(x);
+          }
+        } else if (v && typeof v === "object") {
+          for (const [k, x] of Object.entries(v)) {
+            if (k === "sources" && Array.isArray(x)) {
+              for (const id of x as string[]) {
+                used.add(id);
+              }
+            } else if (k === "links") {
+              for (const ids of Object.values(x as Record<string, string[]>)) {
+                for (const id of ids) {
+                  used.add(id);
+                }
+              }
+            } else if (k === "source" && typeof x === "string") {
+              used.add(x);
+            } else {
+              walk(x);
+            }
+          }
+        }
+      };
+      walk(read(`data/states/${f}`));
+      for (const id of used) {
+        expect(pages[id], `${f}: unknown page ${id}`).toBeDefined();
+      }
+      for (const id of Object.keys(pages)) {
+        expect(used.has(id), `${f}: ${id} is not used`).toBe(true);
+      }
     }
   });
 
@@ -81,8 +136,13 @@ describe("state data files", () => {
         : n;
     const pick = (n: SchemaNode, v: unknown): SchemaNode => {
       n = resolve(n);
+      const basis = v && typeof v === "object" ? (v as { basis?: string }).basis : undefined;
       for (const b of n.oneOf ?? n.anyOf ?? []) {
         const r = resolve(b);
+        const named = r.properties?.basis as unknown as { const?: string; enum?: string[] } | undefined;
+        if (basis && named && named.const !== basis && !named.enum?.includes(basis)) {
+          continue;
+        }
         if (
           (r.type === "object" && v && typeof v === "object" && !Array.isArray(v)) ||
           (r.type === "array" && Array.isArray(v))
@@ -130,7 +190,7 @@ describe("state data files", () => {
       if (u.newEmployerRate !== null) {
         expect(u.newEmployerRate).toBeLessThanOrEqual(u.maxRate);
       }
-      for (const path of s.verification.unconfirmed as string[]) {
+      for (const path of s.verified.unconfirmed as string[]) {
         const found = path
           .split(".")
           .reduce<unknown>(
@@ -163,7 +223,7 @@ describe("state data files", () => {
         if (!n) {
           continue;
         }
-        for (const text of [n.feeDetail.note, n.penalty?.note]) {
+        for (const text of [n.fee.note, n.penalty?.note]) {
           if (text) {
             expect(text, `${f} ${k}: "${text}" says nothing the amount does not`).not.toMatch(empty);
           }
@@ -173,7 +233,7 @@ describe("state data files", () => {
   });
 
   it("generates the fee text from feeDetail", () => {
-    const text = (code: string, key: string) => describeFee(read(`data/states/${code}.json`)[key].feeDetail);
+    const text = (code: string, key: string) => describeFee(STATES[code]![key as "llcReport"]!.feeDetail);
     expect(text("TX", "llcReport")).toBe(
       "Free (no tax due at or below $2.65 million of annualized revenue (2026 report))",
     );
@@ -210,7 +270,7 @@ describe("state data files", () => {
         expect(s.salesTax.alternative, `${code} alternative`).toBeTruthy();
       }
       if (s.businessLicense) {
-        expect(s.businessLicense.url, `${code} license page`).toSatisfy(
+        expect(STATES[code]!.businessLicense?.url, `${code} license page`).toSatisfy(
           (urls) => Array.isArray(urls) && urls.every((url: string) => url.startsWith("https://")),
         );
       }
@@ -240,7 +300,7 @@ describe("state data files", () => {
     }
   });
 
-  it("writes each fee once, in feeDetail, and never repeats its numbers in the note", () => {
+  it("writes each fee once, in `fee`, and never repeats its numbers in the note", () => {
     const money = (n: number) => `$${Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2)}`;
     for (const f of files) {
       const s = read(`data/states/${f}`);
@@ -249,18 +309,17 @@ describe("state data files", () => {
         if (!node) {
           continue;
         }
-        expect(node.fee, `${f} ${k} has fee text next to feeDetail`).toBeUndefined();
-        expect(node.feeDetail, `${f} ${k}`).toBeDefined();
-        const note: string = node.feeDetail.note ?? "";
+        expect(node.fee, `${f} ${k}`).toBeDefined();
+        const note: string = node.fee.note ?? "";
         for (const key of ["amount", "online", "paper", "perUnit", "min", "max"] as const) {
-          const v = node.feeDetail[key];
+          const v = node.fee[key];
           if (typeof v === "number") {
             expect(note.includes(money(v)) && v !== 0, `${f} ${k}: note repeats ${key} ${money(v)}`).toBe(
               false,
             );
           }
         }
-        expect(describeFee(node.feeDetail), `${f} ${k}`).not.toMatch(/undefined|NaN/);
+        expect(describeFee(node.fee), `${f} ${k}`).not.toMatch(/undefined|NaN/);
       }
     }
   });
@@ -557,9 +616,9 @@ describe("local and profession data schemas", () => {
       { ...rules, items: [{ ...item, due: { type: "fixed", month: 13, day: 1 } }] },
       // A fee or penalty is left out until it is researched; `unknown` is no longer written.
       { ...rules, items: [{ ...item, penalty: { basis: "flat" } }] },
-      { ...rules, items: [{ ...item, penalty: { basis: "none", amount: 50 } }] },
+      { ...rules, items: [{ ...item, penalty: { basis: "free", amount: 50 } }] },
       { ...rules, items: [{ ...item, penalty: { amount: 50 } }] },
-      { ...rules, items: [{ ...item, fee: { basis: "none" } }] },
+      { ...rules, items: [{ ...item, fee: { basis: "bogus" } }] },
       // A condition names a real profile field, with an operator and value that fit it.
       { ...rules, items: [{ ...item, appliesWhen: { field: "nope", op: "==", value: true } }] },
       { ...rules, items: [{ ...item, appliesWhen: { field: "employeeCount", op: "in", value: [1] } }] },
@@ -603,11 +662,11 @@ describe("local and profession data schemas", () => {
     expect(feeCost({ feeDetail: { basis: "unknown" } })).toEqual({
       cost: { basis: "unknown", currency: "USD" },
     });
-    expect(feeCost({ feeDetail: { basis: "free", amount: 0 } })).toEqual({
+    expect(feeCost({ feeDetail: { basis: "free" } })).toEqual({
       cost: { basis: "free", amount: 0, currency: "USD" },
     });
     expect(penaltyOf({ penalty: { basis: "unknown" } })).toEqual({});
-    expect(penaltyOf({ penalty: { basis: "none" } })).toEqual({});
+    expect(penaltyOf({ penalty: { basis: "free" } })).toEqual({});
     expect(penaltyOf({ penalty: { basis: "flat", amount: 50, note: "per month late" } })).toEqual({
       penalty: { basis: "flat", amount: 50, note: "per month late", currency: "USD" },
     });
@@ -625,12 +684,14 @@ describe("local and profession data schemas", () => {
 
   it("requires the numbers a fee basis needs", () => {
     const report = read("data/states/AK.json");
-    const withFee = (feeDetail: unknown) => ({ ...report, llcReport: { ...report.llcReport, feeDetail } });
+    const withFee = (fee: unknown) => ({ ...report, llcReport: { ...report.llcReport, fee } });
     const fresh = newAjv();
     const validate = fresh.compile(read("schema/state.schema.json"));
     expect(validate(withFee({ basis: "flat", amount: 100 }))).toBe(true);
     expect(validate(withFee({ basis: "flat" }))).toBe(false);
-    expect(validate(withFee({ basis: "free" }))).toBe(false);
+    expect(validate(withFee({ basis: "free" }))).toBe(true);
+    expect(validate(withFee({ basis: "free", amount: 0 }))).toBe(false);
+    expect(validate(withFee({ basis: "flat", amount: 100, rate: 5 }))).toBe(false);
     expect(validate(withFee({ basis: "per_partner", amount: 100 }))).toBe(false);
     expect(validate(withFee({ basis: "percent", min: 25 }))).toBe(false);
     expect(validate(withFee({ basis: "varies", note: "by license category" }))).toBe(true);

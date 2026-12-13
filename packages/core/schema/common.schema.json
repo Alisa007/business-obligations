@@ -292,443 +292,706 @@
       "description": "Ruleset version, YYYY-MM-DD.n."
     },
     "penalty": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["basis"],
-      "properties": {
-        "basis": {
-          "enum": ["flat", "percent", "per_item", "range", "schedule", "none", "not_stated", "unknown"],
-          "description": "flat = fixed charge; percent = percentage of a stated base; per_item = charge per filing or unit; range = a published minimum/maximum; schedule = a stated penalty schedule without a single headline amount; none = no penalty; not_stated = a penalty applies but the published sources give no amount; unknown = not yet researched."
-        },
-        "amount": {
-          "type": "number",
-          "minimum": 0
-        },
-        "percentPerMonth": {
-          "type": "number",
-          "minimum": 0
-        },
-        "note": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 3
+      "description": "The penalty for missing the obligation, one shape per `basis`.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis", "amount"],
+          "properties": {
+            "basis": {
+              "const": "flat"
             },
-            {
-              "$ref": "#/$defs/textRef"
-            }
-          ]
-        },
-        "rate": {
-          "type": "number",
-          "minimum": 0
-        },
-        "base": {
-          "type": "number",
-          "minimum": 0
-        },
-        "perUnit": {
-          "type": "number",
-          "minimum": 0
-        },
-        "min": {
-          "type": "number",
-          "minimum": 0
-        },
-        "max": {
-          "type": "number",
-          "minimum": 0
-        }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "basis": {
-                "const": "flat"
-              }
-            }
-          },
-          "then": {
-            "required": ["amount"],
-            "not": {
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "percentPerMonth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "note": {
               "anyOf": [
                 {
-                  "required": ["rate"]
+                  "type": "string",
+                  "minLength": 3
                 },
                 {
-                  "required": ["perUnit"]
-                },
-                {
-                  "required": ["min"]
+                  "$ref": "#/$defs/textRef"
                 }
               ]
             }
-          }
+          },
+          "description": "A fixed charge."
         },
         {
-          "if": {
-            "properties": {
-              "basis": {
-                "const": "percent"
-              }
-            }
-          },
-          "then": {
-            "required": ["rate"],
-            "not": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis", "rate"],
+          "properties": {
+            "basis": {
+              "const": "percent"
+            },
+            "percentPerMonth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "note": {
               "anyOf": [
                 {
-                  "required": ["amount"]
+                  "type": "string",
+                  "minLength": 3
                 },
                 {
-                  "required": ["perUnit"]
+                  "$ref": "#/$defs/textRef"
+                }
+              ]
+            },
+            "rate": {
+              "type": "number",
+              "minimum": 0
+            },
+            "base": {
+              "type": "number",
+              "minimum": 0
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "description": "A percentage of a stated base."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis", "perUnit"],
+          "properties": {
+            "basis": {
+              "const": "per_item"
+            },
+            "percentPerMonth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 3
+                },
+                {
+                  "$ref": "#/$defs/textRef"
+                }
+              ]
+            },
+            "perUnit": {
+              "type": "number",
+              "minimum": 0
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "description": "A charge per filing or unit."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis", "min"],
+          "properties": {
+            "basis": {
+              "const": "range"
+            },
+            "percentPerMonth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 3
+                },
+                {
+                  "$ref": "#/$defs/textRef"
+                }
+              ]
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "description": "A published minimum and maximum."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis", "note"],
+          "properties": {
+            "basis": {
+              "const": "schedule"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 3
+                },
+                {
+                  "$ref": "#/$defs/textRef"
                 }
               ]
             }
-          }
+          },
+          "description": "A stated penalty schedule without a single headline amount."
         },
         {
-          "if": {
-            "properties": {
-              "basis": {
-                "const": "per_item"
-              }
-            }
-          },
-          "then": {
-            "required": ["perUnit"],
-            "not": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis"],
+          "properties": {
+            "basis": {
+              "const": "free"
+            },
+            "note": {
               "anyOf": [
                 {
-                  "required": ["amount"]
+                  "type": "string",
+                  "minLength": 3
                 },
                 {
-                  "required": ["rate"]
+                  "$ref": "#/$defs/textRef"
                 }
               ]
             }
-          }
+          },
+          "description": "The government states no penalty."
         },
         {
-          "if": {
-            "properties": {
-              "basis": {
-                "const": "range"
-              }
-            }
-          },
-          "then": {
-            "required": ["min"],
-            "not": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis"],
+          "properties": {
+            "basis": {
+              "const": "not_stated"
+            },
+            "note": {
               "anyOf": [
                 {
-                  "required": ["amount"]
+                  "type": "string",
+                  "minLength": 3
                 },
                 {
-                  "required": ["rate"]
-                },
-                {
-                  "required": ["perUnit"]
+                  "$ref": "#/$defs/textRef"
                 }
               ]
             }
-          }
+          },
+          "description": "A penalty applies but the published sources give no amount."
         },
         {
-          "if": {
-            "properties": {
-              "basis": {
-                "const": "schedule"
-              }
-            }
-          },
-          "then": {
-            "required": ["note"],
-            "not": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis"],
+          "properties": {
+            "basis": {
+              "const": "unknown"
+            },
+            "note": {
               "anyOf": [
                 {
-                  "required": ["amount"]
+                  "type": "string",
+                  "minLength": 3
                 },
                 {
-                  "required": ["rate"]
-                },
-                {
-                  "required": ["base"]
-                },
-                {
-                  "required": ["perUnit"]
-                },
-                {
-                  "required": ["min"]
-                },
-                {
-                  "required": ["max"]
-                },
-                {
-                  "required": ["percentPerMonth"]
+                  "$ref": "#/$defs/textRef"
                 }
               ]
             }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "basis": {
-                "enum": ["none", "not_stated", "unknown"]
-              }
-            }
           },
-          "then": {
-            "not": {
-              "anyOf": [
-                {
-                  "required": ["amount"]
-                },
-                {
-                  "required": ["rate"]
-                },
-                {
-                  "required": ["perUnit"]
-                },
-                {
-                  "required": ["min"]
-                },
-                {
-                  "required": ["max"]
-                },
-                {
-                  "required": ["percentPerMonth"]
-                }
-              ]
-            }
-          }
+          "description": "Not yet researched (written only in state files; other data leaves `penalty` out)."
         }
       ]
     },
     "feeDetail": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["basis"],
-      "properties": {
-        "basis": {
-          "enum": ["flat", "per_partner", "per_member", "percent", "varies", "free", "tiered", "unknown"],
-          "description": "free = the government charges nothing; varies = the fee depends on facts the data cannot know; unknown = not yet researched (leave `fee` out of city, county, duty, employer and industry data instead)."
-        },
-        "amount": {
-          "type": "number",
-          "minimum": 0
-        },
-        "online": {
-          "type": "number",
-          "minimum": 0
-        },
-        "paper": {
-          "type": "number",
-          "minimum": 0
-        },
-        "rate": {
-          "type": "number",
-          "minimum": 0
-        },
-        "base": {
-          "type": "number",
-          "minimum": 0
-        },
-        "perUnit": {
-          "type": "number",
-          "minimum": 0
-        },
-        "freeUnits": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "min": {
-          "type": "number",
-          "minimum": 0
-        },
-        "max": {
-          "type": "number",
-          "minimum": 0
-        },
-        "waived": {
-          "type": "boolean"
-        },
-        "estimate": {
-          "type": "boolean"
-        },
-        "note": {
-          "anyOf": [
-            {
-              "type": "string"
+      "description": "The government fee, one shape per `basis`.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis"],
+          "properties": {
+            "basis": {
+              "const": "free"
             },
-            {
-              "$ref": "#/$defs/textRef"
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/textRef"
+                }
+              ]
             }
-          ]
+          },
+          "description": "The government charges nothing."
         },
-        "tiers": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["label", "basis"],
-            "properties": {
-              "label": {
-                "type": "string",
-                "minLength": 1
-              },
-              "basis": {
-                "enum": ["flat", "per_partner", "per_member", "percent", "varies", "free"]
-              },
-              "when": {
-                "$ref": "condition.schema.json",
-                "description": "The tier applies when the profile satisfies this; a tier with no condition is the fallback."
-              },
-              "amount": {
-                "type": "number",
-                "minimum": 0
-              },
-              "online": {
-                "type": "number",
-                "minimum": 0
-              },
-              "paper": {
-                "type": "number",
-                "minimum": 0
-              },
-              "rate": {
-                "type": "number",
-                "minimum": 0
-              },
-              "base": {
-                "type": "number",
-                "minimum": 0
-              },
-              "perUnit": {
-                "type": "number",
-                "minimum": 0
-              },
-              "freeUnits": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "min": {
-                "type": "number",
-                "minimum": 0
-              },
-              "max": {
-                "type": "number",
-                "minimum": 0
-              },
-              "waived": {
-                "type": "boolean"
-              },
-              "estimate": {
-                "type": "boolean"
-              },
-              "note": {
-                "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis", "amount"],
+          "properties": {
+            "basis": {
+              "const": "flat"
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "online": {
+              "type": "number",
+              "minimum": 0
+            },
+            "paper": {
+              "type": "number",
+              "minimum": 0
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "waived": {
+              "type": "boolean"
+            },
+            "estimate": {
+              "type": "boolean"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/textRef"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis", "perUnit"],
+          "properties": {
+            "basis": {
+              "enum": ["per_partner", "per_member"]
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "perUnit": {
+              "type": "number",
+              "minimum": 0
+            },
+            "freeUnits": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "estimate": {
+              "type": "boolean"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/textRef"
+                }
+              ]
+            }
+          },
+          "description": "A charge per partner or member, after a base `amount` that covers `freeUnits`."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis", "rate"],
+          "properties": {
+            "basis": {
+              "const": "percent"
+            },
+            "rate": {
+              "type": "number",
+              "minimum": 0
+            },
+            "base": {
+              "type": "number",
+              "minimum": 0
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "estimate": {
+              "type": "boolean"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/textRef"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis"],
+          "properties": {
+            "basis": {
+              "const": "varies"
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "estimate": {
+              "type": "boolean"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/textRef"
+                }
+              ]
+            }
+          },
+          "description": "The fee depends on facts the data cannot know."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis", "tiers"],
+          "properties": {
+            "basis": {
+              "const": "tiered"
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "#/$defs/textRef"
+                }
+              ]
+            },
+            "tiers": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "oneOf": [
                   {
-                    "type": "string"
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["label", "basis"],
+                    "properties": {
+                      "basis": {
+                        "const": "free"
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "when": {
+                        "$ref": "condition.schema.json",
+                        "description": "The tier applies when the profile satisfies this; a tier with no condition is the fallback."
+                      },
+                      "note": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "$ref": "#/$defs/textRef"
+                          }
+                        ]
+                      }
+                    },
+                    "description": "The government charges nothing."
                   },
                   {
-                    "$ref": "#/$defs/textRef"
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["label", "basis", "amount"],
+                    "properties": {
+                      "basis": {
+                        "const": "flat"
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "when": {
+                        "$ref": "condition.schema.json",
+                        "description": "The tier applies when the profile satisfies this; a tier with no condition is the fallback."
+                      },
+                      "amount": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "online": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "paper": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "min": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "waived": {
+                        "type": "boolean"
+                      },
+                      "estimate": {
+                        "type": "boolean"
+                      },
+                      "note": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "$ref": "#/$defs/textRef"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["label", "basis", "perUnit"],
+                    "properties": {
+                      "basis": {
+                        "enum": ["per_partner", "per_member"]
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "when": {
+                        "$ref": "condition.schema.json",
+                        "description": "The tier applies when the profile satisfies this; a tier with no condition is the fallback."
+                      },
+                      "amount": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "perUnit": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "freeUnits": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "min": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "estimate": {
+                        "type": "boolean"
+                      },
+                      "note": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "$ref": "#/$defs/textRef"
+                          }
+                        ]
+                      }
+                    },
+                    "description": "A charge per partner or member, after a base `amount` that covers `freeUnits`."
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["label", "basis", "rate"],
+                    "properties": {
+                      "basis": {
+                        "const": "percent"
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "when": {
+                        "$ref": "condition.schema.json",
+                        "description": "The tier applies when the profile satisfies this; a tier with no condition is the fallback."
+                      },
+                      "rate": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "base": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "min": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "estimate": {
+                        "type": "boolean"
+                      },
+                      "note": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "$ref": "#/$defs/textRef"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["label", "basis"],
+                    "properties": {
+                      "basis": {
+                        "const": "varies"
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "when": {
+                        "$ref": "condition.schema.json",
+                        "description": "The tier applies when the profile satisfies this; a tier with no condition is the fallback."
+                      },
+                      "amount": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "min": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "max": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "estimate": {
+                        "type": "boolean"
+                      },
+                      "note": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "$ref": "#/$defs/textRef"
+                          }
+                        ]
+                      }
+                    },
+                    "description": "The fee depends on facts the data cannot know."
                   }
                 ]
               }
+            }
+          },
+          "description": "The fee is one of several schedules, chosen by the profile."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis"],
+          "properties": {
+            "basis": {
+              "const": "unknown"
             },
-            "allOf": [
-              {
-                "if": {
-                  "properties": {
-                    "basis": {
-                      "enum": ["flat", "free"]
-                    }
-                  }
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string"
                 },
-                "then": {
-                  "required": ["amount"]
+                {
+                  "$ref": "#/$defs/textRef"
                 }
-              },
-              {
-                "if": {
-                  "properties": {
-                    "basis": {
-                      "enum": ["per_partner", "per_member"]
-                    }
-                  }
-                },
-                "then": {
-                  "required": ["perUnit"]
-                }
-              },
-              {
-                "if": {
-                  "properties": {
-                    "basis": {
-                      "const": "percent"
-                    }
-                  }
-                },
-                "then": {
-                  "required": ["rate"]
-                }
-              }
-            ]
-          }
-        }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "basis": {
-                "const": "tiered"
-              }
+              ]
             }
           },
-          "then": {
-            "required": ["tiers"]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "basis": {
-                "enum": ["flat", "free"]
-              }
-            }
-          },
-          "then": {
-            "required": ["amount"]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "basis": {
-                "enum": ["per_partner", "per_member"]
-              }
-            }
-          },
-          "then": {
-            "required": ["perUnit"]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "basis": {
-                "const": "percent"
-              }
-            }
-          },
-          "then": {
-            "required": ["rate"]
-          }
+          "description": "Not yet researched (written only in state files; city, county, duty, employer and industry data leave `fee` out)."
         }
       ]
     },
@@ -756,6 +1019,97 @@
       "items": {
         "$ref": "#/$defs/sourceId"
       }
+    },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "When it is due. Either an iCalendar `rrule` (the source of truth for frequency and due date) or a `frequency` for what does not recur on a schedule (`periodic`: a report with no regular date, which then needs `text`).",
+      "properties": {
+        "rrule": {
+          "$ref": "common.schema.json#/$defs/rrule",
+          "description": "iCalendar (RFC 5545) recurrence rule. The source of truth for frequency and due date; see src/rrule.ts for the supported subset."
+        },
+        "anchor": {
+          "$ref": "common.schema.json#/$defs/scheduleAnchor"
+        },
+        "opens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["month", "day"],
+          "properties": {
+            "month": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "day": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 31
+            }
+          },
+          "description": "The day a filing window opens; the rule's date is the day it closes. Gives text such as \"January 1 – May 1\"."
+        },
+        "frequency": {
+          "enum": ["once", "per_event", "ongoing", "periodic"],
+          "description": "Only for what does not recur on a schedule; anything that recurs is written as an rrule."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 3,
+          "pattern": "^\\S(.*[^\\s.])?$",
+          "description": "Full deadline text, only for what the rule cannot say. Generated from the rrule when omitted."
+        },
+        "note": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Qualifier shown in parentheses after the generated deadline (\"calendar-year filers\"). Must not repeat the rule's own date."
+        }
+      },
+      "oneOf": [
+        {
+          "required": ["rrule"]
+        },
+        {
+          "required": ["frequency"]
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": ["rrule"]
+          },
+          "then": {},
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": ["anchor"]
+                },
+                {
+                  "required": ["opens"]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["frequency"],
+            "properties": {
+              "frequency": {
+                "const": "periodic"
+              }
+            }
+          },
+          "then": {
+            "required": ["text"]
+          }
+        },
+        {
+          "$ref": "common.schema.json#/$defs/exactSchedule"
+        }
+      ]
     }
   }
 }

@@ -68,7 +68,7 @@ const { items } = evaluate({
 
 Each item also carries a `provenance.reviewBy` date and `stale` flag, per-source archive links, a stable
 `jurisdictionId` (for example `US-TX/city/austin`) and a `feedbackUrl` that opens a pre-filled correction issue. Where
-the trigger is a number, `appliesWhen` and `exemptions` state it.
+the trigger is a number, `appliesWhen` states it; `unless` is a condition for what exempts a business (the engine leaves the item out when it holds), and `exemptions` lists the exemptions a profile cannot express.
 
 Every item says **why** it applies (`reason`), **who** to deal with (`authority`, `url`), **when** (`nextDue`),
 **how much** (`cost`, `penalty`) and **how sure we are** (`provenance`: checked, compiled or unconfirmed, with sources).
@@ -257,7 +257,7 @@ For California activity-specific checks, use `homeBased: true` with `activities:
 Intentionally not modelled: FinCEN beneficial ownership reporting (domestic companies are exempt under FinCEN's final
 rule effective August 14, 2026; only foreign entities registered in a US state report), local
 sales-tax _rates_, professions beyond the five bundled directories (use `profession: "other"`), and non-US countries.
-Each state file records what was checked and what was not in its `verification` block.
+Each state file records what was checked and what was not in its `verified` block.
 
 ## Rule versions and upcoming changes
 

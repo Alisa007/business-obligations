@@ -18,19 +18,15 @@ function ObligationDetails({
 }) {
   const { m, money, date } = useI18n();
   const rows: [string, ReactNode][] = [[m.whyItApplies, item.reason]];
-  rows.push([
-    m.feeLabel,
-    item.cost
-      ? item.cost.amount !== undefined
-        ? money(item.cost.amount)
-        : describeFee(item.cost)
-      : m.notListed,
-  ]);
+  rows.push([m.feeLabel, item.cost.amount !== undefined ? money(item.cost.amount) : describeFee(item.cost)]);
   if (item.preemptedBy) {
     rows.push([m.replacedBy, titleOf(item.preemptedBy) ?? item.preemptedBy]);
   }
   if (item.appliesWhen) {
     rows.push([m.appliesWhen, describeCondition(m, item.appliesWhen)]);
+  }
+  if (item.unless) {
+    rows.push([m.unless, describeCondition(m, item.unless)]);
   }
   if (item.exemptions?.length) {
     rows.push([m.exceptions, item.exemptions.join("; ")]);
@@ -39,7 +35,7 @@ function ObligationDetails({
   const how = [
     item.formId ? m.form(item.formId) : undefined,
     item.filingMethod?.length
-      ? item.filingMethod.map((method) => m.filingMethods[method] ?? method).join(", ")
+      ? item.filingMethod.map((method) => m.filingMethods[method]).join(", ")
       : undefined,
     item.processingTime,
   ].filter(Boolean);
@@ -51,7 +47,7 @@ function ObligationDetails({
   }
   rows.push([m.ifLate, item.penalty ? describePenalty(item.penalty) : m.notListed]);
   const provenance = item.provenance;
-  if (provenance?.sources.length) {
+  if (provenance.sources.length) {
     // The same page can be listed twice (React needs unique keys), so keep the first of each address.
     const listed =
       provenance.sourceDetails ??
@@ -78,12 +74,10 @@ function ObligationDetails({
       </>,
     ]);
   }
-  if (provenance) {
-    rows.push([
-      m.data,
-      `${provenance.confidence === "checked" && provenance.checkedOn ? m.checkedAgainst(date(provenance.checkedOn)) : m.compiledFrom(provenance.compiledOn ? date(provenance.compiledOn) : undefined)}${provenance.reviewBy ? `. ${provenance.stale ? m.reviewOverdueSince(date(provenance.reviewBy)) : m.reviewDueBy(date(provenance.reviewBy))}.` : ""}`,
-    ]);
-  }
+  rows.push([
+    m.data,
+    `${provenance.confidence === "checked" && provenance.checkedOn ? m.checkedAgainst(date(provenance.checkedOn)) : m.compiledFrom(provenance.compiledOn ? date(provenance.compiledOn) : undefined)}${provenance.reviewBy ? `. ${provenance.stale ? m.reviewOverdueSince(date(provenance.reviewBy)) : m.reviewDueBy(date(provenance.reviewBy))}.` : ""}`,
+  ]);
   if (item.feedbackUrl) {
     rows.push([m.seeAnError, <ExternalLink url={item.feedbackUrl}>{m.reportIt}</ExternalLink>]);
   }
@@ -153,7 +147,7 @@ export function ObligationCard({
           </Text>
           {note}
           <XStack gap="1.5" flexWrap="wrap">
-            <Chip>{m.frequencies[item.frequency] ?? item.frequency}</Chip>
+            <Chip>{m.frequencies[item.frequency]}</Chip>
             {showLevel && <Chip tone="info">{m.jurisdictions[item.jurisdiction]}</Chip>}
             <Fee item={item} />
             <Confidence item={item} />

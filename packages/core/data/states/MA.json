@@ -2,32 +2,32 @@
   "name": "Massachusetts",
   "filing": {
     "name": "Massachusetts Secretary of the Commonwealth, Corporations Division",
-    "url": ["https://www.sec.state.ma.us/divisions/corporations/"]
+    "sources": ["sec-bca89"]
   },
   "revenue": {
     "name": "Massachusetts Department of Revenue",
-    "url": ["https://www.mass.gov/orgs/massachusetts-department-of-revenue"]
+    "sources": ["mass-362d8"]
   },
   "labor": {
     "name": "Massachusetts Department of Unemployment Assistance",
-    "url": ["https://www.mass.gov/orgs/department-of-unemployment-assistance"]
+    "sources": ["mass-9a0fb"]
   },
   "llcReport": {
-    "rrule": "FREQ=YEARLY",
-    "anchor": "formation",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 500
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "The Massachusetts LLC fee schedule lists the $500 annual report fee but no separate late penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "formation"
     }
   },
   "corpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=15",
-    "deadline": "15th day of the 3rd month after fiscal year end (March 15)",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 125,
       "online": 100
@@ -36,31 +36,39 @@
       "basis": "flat",
       "amount": 25,
       "note": "Additional fee for a late corporation annual report; electronic filing can use a different late filing fee."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=15",
+      "text": "15th day of the 3rd month after fiscal year end (March 15)"
     }
   },
   "lpReport": {
-    "rrule": "FREQ=YEARLY",
-    "anchor": "formation",
-    "deadline": "On or before the anniversary of the certificate of limited partnership",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 500,
       "online": 450
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "The Massachusetts limited partnership fee schedule lists the annual report fee but no separate late penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "formation",
+      "text": "On or before the anniversary of the certificate of limited partnership"
     }
   },
   "llpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 500
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "The Massachusetts limited liability partnership fee schedule lists the annual report fee but no separate late penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -73,7 +81,6 @@
     "permit": "Massachusetts sales tax registration (MassTaxConnect)",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "Compliance guides report no registration fee; the state's own fee page was not read."
     },
     "agency": null,
@@ -132,10 +139,10 @@
   },
   "businessLicense": null,
   "local": {
-    "url": ["https://www.mass.gov/info-details/starting-a-business-in-massachusetts"],
     "title": "City/town clerk business certificate and local licenses",
     "authority": "City or town clerk",
-    "description": "DBAs are filed with the town/city clerk; boards of health and licensing boards issue permits."
+    "description": "DBAs are filed with the town/city clerk; boards of health and licensing boards issue permits.",
+    "sources": ["mass-a7b88"]
   },
   "dbaFiling": "town",
   "dbaEntitiesFileLocally": true,
@@ -152,25 +159,18 @@
     "regulator": "Massachusetts Cannabis Control Commission"
   },
   "links": {
-    "formation": [
-      "https://www.mass.gov/info-details/starting-a-limited-liability-company-llc-in-massachusetts"
-    ],
-    "annualReport": [
-      "https://www.mass.gov/info-details/dcms-tip-sheet-volume-5-edition-13-reminders-regarding-your-annual-report"
-    ],
-    "uiRegistration": ["https://www.mass.gov/orgs/department-of-unemployment-assistance"],
-    "withholding": ["https://www.mass.gov/info-details/massachusetts-withholding-tax-guide"],
-    "salesTax": ["https://www.mass.gov/guides/sales-and-use-tax"],
-    "entityTax": ["https://www.mass.gov/corporate-excise-tax"],
-    "laborPosters": ["https://www.mass.gov/info-details/massachusetts-workplace-poster-requirements"],
-    "dba": ["https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"]
+    "formation": ["mass-47843"],
+    "annualReport": ["mass-44486"],
+    "uiRegistration": ["mass-9a0fb"],
+    "withholding": ["mass-9b762"],
+    "salesTax": ["mass-b24bd"],
+    "entityTax": ["mass-3fe4b"],
+    "laborPosters": ["mass-d4091"],
+    "dba": ["mass-481dc"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": [
-      "https://www.mass.gov/info-details/starting-a-limited-liability-company-llc-in-massachusetts",
-      "https://www.mass.gov/info-details/business-certificates-dba-in-massachusetts"
-    ],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["mass-47843", "mass-481dc"],
     "unconfirmed": []
   }
 }

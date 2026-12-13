@@ -2,64 +2,72 @@
   "name": "Indiana",
   "filing": {
     "name": "Indiana Secretary of State (INBiz)",
-    "url": ["https://www.in.gov/sos/business/"]
+    "sources": ["in-gov-sos-business"]
   },
   "revenue": {
     "name": "Indiana Department of Revenue",
-    "url": ["https://www.in.gov/dor"]
+    "sources": ["in-gov-dor"]
   },
   "labor": {
     "name": "Indiana Department of Workforce Development",
-    "url": ["https://www.in.gov/dwd"]
+    "sources": ["in-gov-dwd"]
   },
   "llcReport": {
     "title": "File Business Entity Report",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 31,
       "online": 31
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Indiana describes administrative dissolution or revocation for non-filing, but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1"
     }
   },
   "corpReport": {
     "title": "File Business Entity Report",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 31,
       "online": 31
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Indiana describes administrative dissolution or revocation for non-filing, but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1"
     }
   },
   "lpReport": {
     "title": "File Business Entity Report",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 50
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Indiana describes administrative dissolution or revocation for non-filing, but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1"
     }
   },
   "llpReport": {
     "title": "File Business Entity Report",
-    "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 50
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Indiana describes administrative dissolution or revocation for non-filing, but no separate late monetary penalty."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;INTERVAL=2;BYMONTHDAY=-1"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -123,10 +131,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://www.in.gov/sos/business/"],
     "title": "Local permits",
     "authority": "City or county",
-    "description": "Indiana has no general local business license; local zoning/occupancy and industry permits apply."
+    "description": "Indiana has no general local business license; local zoning/occupancy and industry permits apply.",
+    "sources": ["in-gov-sos-business"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": false,
@@ -143,20 +151,18 @@
     "regulator": null
   },
   "links": {
-    "formation": ["https://www.in.gov/sos/business/"],
-    "annualReport": ["https://inbiz.in.gov/business-filings/business-entityreport/"],
-    "uiRegistration": ["https://www.in.gov/dwd/indiana-unemployment/employers/ess"],
-    "withholding": ["https://www.in.gov/dor/i-am-a/business-corp/withholding/"],
-    "salesTax": ["https://www.in.gov/dor/i-am-a/business-corp/sales-tax/"],
-    "entityTax": ["https://www.in.gov/dor/i-am-a/business-corp/business-education/register-business/"],
-    "laborPosters": [
-      "https://www.in.gov/dwd/indiana-unemployment/employers/forms-downloads/required-employer-posters"
-    ],
-    "dba": ["https://faqs.in.gov/hc/en-us/articles/115005053207-How-do-I-file-an-Assumed-Business-Name-DBA"]
+    "formation": ["in-gov-sos-business"],
+    "annualReport": ["inbiz-dfb69"],
+    "uiRegistration": ["in-482ec"],
+    "withholding": ["in-f3e8c"],
+    "salesTax": ["in-4ad73"],
+    "entityTax": ["in-0787a"],
+    "laborPosters": ["in-ebf2b"],
+    "dba": ["faqs-68847"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://inbiz.in.gov/business-filings/business-entityreport/"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["inbiz-dfb69"],
     "unconfirmed": []
   }
 }

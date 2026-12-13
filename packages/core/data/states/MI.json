@@ -2,20 +2,19 @@
   "name": "Michigan",
   "filing": {
     "name": "Michigan LARA, Corporations Division",
-    "url": ["https://www.michigan.gov/lara/bureau-list/cscl"]
+    "sources": ["michigan-19008"]
   },
   "revenue": {
     "name": "Michigan Department of Treasury",
-    "url": ["https://www.michigan.gov/treasury"]
+    "sources": ["michigan-gov-treasury"]
   },
   "labor": {
     "name": "Michigan Unemployment Insurance Agency",
-    "url": ["https://www.michigan.gov/leo/bureaus-agencies/uia"]
+    "sources": ["michigan-2e8de"]
   },
   "llcReport": {
     "title": "File Annual Statement",
-    "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=15",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 25
     },
@@ -23,12 +22,14 @@
       "basis": "flat",
       "amount": 50,
       "note": "Late LLC annual statement penalty after February 15."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=15"
     }
   },
   "corpReport": {
     "title": "File Annual Report",
-    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 25
     },
@@ -37,21 +38,26 @@
       "note": "$10 per month or part of a month after May 15, capped at $50.",
       "min": 10,
       "max": 50
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
     }
   },
   "lpReport": null,
   "llpReport": {
     "title": "Renew LLP registration",
-    "rrule": "FREQ=YEARLY",
-    "anchor": "formation",
-    "deadline": "Before the first anniversary of registration, then annually",
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 100
     },
     "penalty": {
-      "basis": "none",
+      "basis": "free",
       "note": "Michigan states that limited partnerships and limited liability partnerships do not file these annual reports."
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "formation",
+      "text": "Before the first anniversary of registration, then annually"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -64,7 +70,6 @@
     "permit": "Michigan sales tax license",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "Michigan charges no fee for a sales tax license."
     },
     "agency": null,
@@ -121,10 +126,10 @@
   },
   "businessLicense": null,
   "local": {
-    "url": ["https://www.michigan.gov/business"],
     "title": "City business license",
     "authority": "City clerk",
-    "description": "Michigan cities may require local business licenses; several levy city income taxes (e.g., Detroit)."
+    "description": "Michigan cities may require local business licenses; several levy city income taxes (e.g., Detroit).",
+    "sources": ["michigan-gov-business"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": false,
@@ -141,24 +146,18 @@
     "regulator": "Michigan Cannabis Regulatory Agency (Department of Licensing and Regulatory Affairs)"
   },
   "links": {
-    "formation": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/michigan-business-roadmap"],
-    "annualReport": [
-      "https://www.michigan.gov/lara/bureau-list/cscl/corps/michigan-business-roadmap/annual-reports-and-annual-statements"
-    ],
-    "uiRegistration": [
-      "https://www.michigan.gov/leo/bureaus-agencies/uia/tools/employer-help-center/register-your-business"
-    ],
-    "withholding": ["https://www.michigan.gov/taxes/business-taxes/new-biz"],
-    "salesTax": ["https://www.michigan.gov/taxes/business-taxes/new-biz"],
-    "entityTax": ["https://www.michigan.gov/taxes/business-taxes/cit"],
-    "laborPosters": [
-      "https://www.michigan.gov/leo/bureaus-agencies/ber/wage-and-hour/poster-wage-and-hour-posting-requirements-for-employers"
-    ],
-    "dba": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/forms/limited-liability-company-forms"]
+    "formation": ["michigan-1469b"],
+    "annualReport": ["michigan-65949"],
+    "uiRegistration": ["michigan-45d76"],
+    "withholding": ["michigan-48980"],
+    "salesTax": ["michigan-48980"],
+    "entityTax": ["michigan-9a5bb"],
+    "laborPosters": ["michigan-e8d51"],
+    "dba": ["michigan-2413d"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://www.michigan.gov/lara/bureau-list/cscl/corps/frequently-asked-questions"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["michigan-eac9d"],
     "unconfirmed": []
   }
 }

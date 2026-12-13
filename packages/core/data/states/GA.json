@@ -2,24 +2,19 @@
   "name": "Georgia",
   "filing": {
     "name": "Georgia Secretary of State, Corporations Division",
-    "url": ["https://sos.ga.gov/corporations-division"]
+    "sources": ["sos-bc269"]
   },
   "revenue": {
     "name": "Georgia Department of Revenue",
-    "url": ["https://dor.georgia.gov/taxes/taxes-corporations"]
+    "sources": ["dor-18a51"]
   },
   "labor": {
     "name": "Georgia Department of Labor",
-    "url": ["https://dol.georgia.gov/laws-and-rules/gdol-required-workplace-posters"]
+    "sources": ["dol-7cd48"]
   },
   "llcReport": {
     "title": "File Annual Registration",
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-    "opens": {
-      "month": 1,
-      "day": 1
-    },
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 50,
       "online": 60,
@@ -28,16 +23,18 @@
     "penalty": {
       "basis": "flat",
       "amount": 25
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
+      "opens": {
+        "month": 1,
+        "day": 1
+      }
     }
   },
   "corpReport": {
     "title": "File Annual Registration",
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-    "opens": {
-      "month": 1,
-      "day": 1
-    },
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 50,
       "online": 60,
@@ -46,6 +43,13 @@
     "penalty": {
       "basis": "flat",
       "amount": 25
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
+      "opens": {
+        "month": 1,
+        "day": 1
+      }
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -58,7 +62,6 @@
     "permit": "Georgia sales tax number (Georgia Tax Center)",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "No fee was found for registering a sales and use tax number through the Georgia Tax Center."
     },
     "agency": null,
@@ -112,10 +115,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://georgia.gov/starting-business-guide"],
     "title": "City or county occupation tax certificate",
     "authority": "City or county business license office",
-    "description": "Georgia local governments issue business/occupation tax certificates."
+    "description": "Georgia local governments issue business/occupation tax certificates.",
+    "sources": ["georgia-72359"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": true,
@@ -133,21 +136,18 @@
     "note": "Georgia's program is limited to low-THC oil."
   },
   "links": {
-    "formation": ["https://sos.ga.gov/corporations-division-georgia-secretary-states-office"],
-    "annualReport": ["https://ecorp.sos.ga.gov/OneClickAR"],
-    "uiRegistration": ["https://dol.georgia.gov/laws-and-rules/gdol-required-workplace-posters/employers"],
-    "withholding": ["https://dor.georgia.gov/taxes/withholding-tax-employers"],
-    "salesTax": ["https://dor.georgia.gov/taxes/sales-use-tax"],
-    "entityTax": ["https://dor.georgia.gov/taxes/taxes-corporations"],
-    "laborPosters": ["https://dol.georgia.gov/laws-and-rules/gdol-required-workplace-posters"],
-    "dba": ["https://sos.ga.gov/page/business-division-faq"]
+    "formation": ["sos-ae8bb"],
+    "annualReport": ["ecorp-sos-ga-gov-oneclickar"],
+    "uiRegistration": ["dol-3856d"],
+    "withholding": ["dor-e097c"],
+    "salesTax": ["dor-87f46"],
+    "entityTax": ["dor-18a51"],
+    "laborPosters": ["dol-7cd48"],
+    "dba": ["sos-8bcc8"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": [
-      "https://sos.ga.gov/how-to-guide/how-file-annual-registration",
-      "https://sos.ga.gov/page/business-division-faq"
-    ],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["sos-c7b2e", "sos-8bcc8"],
     "unconfirmed": []
   }
 }

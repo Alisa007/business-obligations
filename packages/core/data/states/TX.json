@@ -2,22 +2,20 @@
   "name": "Texas",
   "filing": {
     "name": "Texas Secretary of State",
-    "url": ["https://www.sos.state.tx.us/corp/index.shtml"]
+    "sources": ["sos-489c8"]
   },
   "revenue": {
     "name": "Texas Comptroller of Public Accounts",
-    "url": ["https://comptroller.texas.gov/taxes/franchise/"]
+    "sources": ["comptroller-88c3c"]
   },
   "labor": {
     "name": "Texas Workforce Commission",
-    "url": ["https://www.twc.texas.gov/programs/unemployment-tax/posters-workplace"]
+    "sources": ["twc-8aa7f"]
   },
   "llcReport": {
     "title": "File Franchise Tax Report and Public Information Report",
-    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-    "feeDetail": {
+    "fee": {
       "basis": "free",
-      "amount": 0,
       "note": "no tax due at or below $2.65 million of annualized revenue (2026 report)"
     },
     "penalty": {
@@ -25,14 +23,15 @@
       "note": "$50 late-filing penalty applies to a franchise tax report; entities filing only a Public Information Report or Ownership Information Report at or below the no-tax-due threshold have no $50 penalty.",
       "min": 0,
       "max": 50
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
     }
   },
   "corpReport": {
     "title": "File Franchise Tax Report and Public Information Report",
-    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-    "feeDetail": {
+    "fee": {
       "basis": "free",
-      "amount": 0,
       "note": "no tax due at or below $2.65 million of annualized revenue (2026 report)"
     },
     "penalty": {
@@ -40,6 +39,9 @@
       "note": "$50 late-filing penalty applies to a franchise tax report; entities filing only a Public Information Report or Ownership Information Report at or below the no-tax-due threshold have no $50 penalty.",
       "min": 0,
       "max": 50
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15"
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -51,7 +53,7 @@
     "thresholdUsd": 2650000,
     "rate": 0.75,
     "summary": "0.75% of taxable margin (0.375% for retail and wholesale); no tax due at or below $2.65 million of annualized total revenue, though the report is still filed",
-    "source": "https://comptroller.texas.gov/taxes/franchise/",
+    "source": "comptroller-88c3c",
     "checkedOn": "2026-10-13"
   },
   "salesTax": {
@@ -59,7 +61,6 @@
     "permit": "Texas Sales and Use Tax Permit",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "There is no fee for a Texas sales and use tax permit, though a security bond may be required."
     },
     "agency": null,
@@ -103,7 +104,7 @@
       "note": "No penalty amount specific to the required workplace notices was found in the state's labor and workers' compensation sources."
     },
     "workersComp": {
-      "basis": "none",
+      "basis": "free",
       "note": "Coverage is elective; non-subscribers lose common-law defenses in injury suits."
     }
   },
@@ -111,10 +112,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://gov.texas.gov/business"],
     "title": "Local permits",
     "authority": "City or county",
-    "description": "Texas has no general state or city business license; occupancy, health, signage and industry permits are local, and DBAs go to the county clerk."
+    "description": "Texas has no general state or city business license; occupancy, health, signage and industry permits are local, and DBAs go to the county clerk.",
+    "sources": ["gov-texas-gov-business"]
   },
   "dbaFiling": "county",
   "dbaEntitiesFileLocally": false,
@@ -132,20 +133,18 @@
     "note": "Texas's compassionate-use program is limited in scope."
   },
   "links": {
-    "formation": ["https://www.sos.state.tx.us/corp/forms_boc.shtml"],
-    "annualReport": ["https://comptroller.texas.gov/taxes/franchise/"],
-    "uiRegistration": [
-      "https://www.twc.texas.gov/programs/unemployment-tax/posters-workplace/services/register-tax"
-    ],
-    "withholding": ["https://comptroller.texas.gov/taxes/franchise/"],
-    "salesTax": ["https://comptroller.texas.gov/taxes/sales/"],
-    "entityTax": ["https://comptroller.texas.gov/taxes/franchise/"],
-    "laborPosters": ["https://www.twc.texas.gov/programs/unemployment-tax/posters-workplace"],
-    "dba": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"]
+    "formation": ["sos-8326d"],
+    "annualReport": ["comptroller-88c3c"],
+    "uiRegistration": ["twc-6e585"],
+    "withholding": ["comptroller-88c3c"],
+    "salesTax": ["comptroller-3ebe6"],
+    "entityTax": ["comptroller-88c3c"],
+    "laborPosters": ["twc-8aa7f"],
+    "dba": ["sos-d407a"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://comptroller.texas.gov/taxes/franchise/"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["comptroller-88c3c"],
     "unconfirmed": []
   }
 }

@@ -2,26 +2,19 @@
   "name": "Florida",
   "filing": {
     "name": "Florida Division of Corporations (Sunbiz)",
-    "url": ["https://dos.fl.gov/sunbiz/"]
+    "sources": ["dos-fl-gov-sunbiz"]
   },
   "revenue": {
     "name": "Florida Department of Revenue",
-    "url": ["https://floridarevenue.com/taxes/taxesfees/Pages/corporate.aspx"]
+    "sources": ["floridarevenue-3bb0d"]
   },
   "labor": {
     "name": "Florida Department of Revenue (Reemployment Tax)",
-    "url": [
-      "https://floridarevenue.com/taxes/taxesfees/Pages/corporate.aspx/taxes/taxesfees/Pages/reemployment.aspx"
-    ]
+    "sources": ["floridarevenue-fab0e"]
   },
   "llcReport": {
     "title": "File Annual Report",
-    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
-    "opens": {
-      "month": 1,
-      "day": 1
-    },
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 138.75
     },
@@ -29,16 +22,18 @@
       "basis": "flat",
       "amount": 400,
       "note": "Added to the annual report after May 1; no provision to waive"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
+      "opens": {
+        "month": 1,
+        "day": 1
+      }
     }
   },
   "corpReport": {
     "title": "File Annual Report",
-    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
-    "opens": {
-      "month": 1,
-      "day": 1
-    },
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 150,
       "note": "$61.25 for nonprofit corporations"
@@ -47,15 +42,17 @@
       "basis": "flat",
       "amount": 400,
       "note": "Profit corporations only; added after May 1"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
+      "opens": {
+        "month": 1,
+        "day": 1
+      }
     }
   },
   "lpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
-    "opens": {
-      "month": 1,
-      "day": 1
-    },
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 500,
       "note": "$411.25 plus $88.75 supplemental fee"
@@ -64,15 +61,17 @@
       "basis": "flat",
       "amount": 400,
       "note": "Added to the annual report after May 1; no provision to waive"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
+      "opens": {
+        "month": 1,
+        "day": 1
+      }
     }
   },
   "llpReport": {
-    "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
-    "opens": {
-      "month": 1,
-      "day": 1
-    },
-    "feeDetail": {
+    "fee": {
       "basis": "flat",
       "amount": 25
     },
@@ -80,6 +79,13 @@
       "basis": "flat",
       "amount": 400,
       "note": "Added to the annual report after May 1; no provision to waive"
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1",
+      "opens": {
+        "month": 1,
+        "day": 1
+      }
     }
   },
   "llcReportAppliesWhenTaxedAsCorp": false,
@@ -92,7 +98,6 @@
     "permit": "Florida Certificate of Registration (sales and use tax)",
     "permitFee": {
       "basis": "free",
-      "amount": 0,
       "note": "No registration fee was found for the Florida Business Tax Application for sales and use tax."
     },
     "agency": null,
@@ -143,10 +148,10 @@
   "paidSickLeave": null,
   "businessLicense": null,
   "local": {
-    "url": ["https://dos.fl.gov/sunbiz/start-business/"],
     "title": "County and city Local Business Tax Receipt",
     "authority": "County tax collector and city",
-    "description": "Florida counties and cities each issue a Local Business Tax Receipt (renewed annually by September 30)."
+    "description": "Florida counties and cities each issue a Local Business Tax Receipt (renewed annually by September 30).",
+    "sources": ["dos-7382f"]
   },
   "dbaFiling": "state",
   "dbaEntitiesFileLocally": false,
@@ -162,22 +167,18 @@
     "regulator": "Florida Office of Medical Marijuana Use (Department of Health)"
   },
   "links": {
-    "formation": ["https://dos.fl.gov/sunbiz/start-business/"],
-    "annualReport": ["https://dos.fl.gov/sunbiz/manage-business/efile/annual-report/"],
-    "uiRegistration": [
-      "https://floridarevenue.com/taxes/taxesfees/Pages/corporate.aspx/taxes/taxesfees/Pages/reemployment.aspx"
-    ],
-    "withholding": ["https://floridarevenue.com/taxes/taxesfees/Pages/corporate.aspx"],
-    "salesTax": [
-      "https://floridarevenue.com/taxes/taxesfees/Pages/corporate.aspx/taxes/taxesfees/Pages/sales_tax.aspx"
-    ],
-    "entityTax": ["https://floridarevenue.com/taxes/taxesfees/Pages/corporate.aspx"],
-    "laborPosters": ["https://floridajobs.org/florida-minimum-wage"],
-    "dba": ["https://dos.fl.gov/sunbiz/start-business/efile/fl-fictitious-name-registration/"]
+    "formation": ["dos-7382f"],
+    "annualReport": ["dos-17b65"],
+    "uiRegistration": ["floridarevenue-fab0e"],
+    "withholding": ["floridarevenue-3bb0d"],
+    "salesTax": ["floridarevenue-acf11"],
+    "entityTax": ["floridarevenue-3bb0d"],
+    "laborPosters": ["floridajobs-4c936"],
+    "dba": ["dos-ea739"]
   },
-  "verification": {
-    "checkedOn": "2026-10-13",
-    "sources": ["https://dos.fl.gov/sunbiz/forms/fees/llc-fees/"],
+  "verified": {
+    "on": "2026-10-13",
+    "sources": ["dos-1c632"],
     "unconfirmed": []
   }
 }
