@@ -71,6 +71,7 @@ export const es: Messages = {
     "Todavía no están en su lista. Cada una aplica solo si un dato que dejó en blanco resulta ser de cierta manera.",
   appliesIf: (condition) => `Aplica si ${condition}`,
   exceptions: "Excepciones",
+  unless: "No aplica cuando",
   authority: "Autoridad",
   howToFile: "Cómo presentarla",
   form: (id) => `Formulario ${id}`,

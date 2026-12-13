@@ -467,7 +467,12 @@ export interface ComplianceItem {
   url: string[];
   /** When the item applies, when that can be expressed as profile checks. */
   appliesWhen?: Condition;
-  /** Situations in which the item does not apply even if `appliesWhen` holds. */
+  /**
+   * When the item does not apply even if `appliesWhen` holds. The engine has already left out an item whose `unless`
+   * the profile satisfies, so an item that comes back carries it only to say what would exempt the business.
+   */
+  unless?: Condition;
+  /** Exemptions the profile cannot express, as text. Those it can express are in `unless`. */
   exemptions?: string[];
   /** Ids of items this one replaces (for example a local requirement that replaces a state default). */
   supersedes?: string[];

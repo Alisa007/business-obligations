@@ -5,6 +5,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Added
+
+- **core:** `unless`, a condition for when an item does not apply even though `appliesWhen` holds. The engine leaves the item out when the profile satisfies it, and the item carries it so the UI can say "Does not apply when ..." in the user's language instead of free text. It is on `ComplianceItem`, in `schema/local-item.schema.json` and in `schema/compliance-result.schema.json`. The OregonSaves and MarylandSaves registrations use it for employers with a qualified retirement plan; `exemptions` stays for exemptions a profile cannot express
+
 ### Breaking changes
 
 - **data:** `fee` and `penalty` are one shape per `basis` in the schemas (`oneOf`), so an editor names the missing number; the types (`FeeDetail`, `FeeAmount`, `FeeTier`) narrow the same way. A penalty with no charge is `{ "basis": "free" }` (was `none`), matching the fee, and a free fee no longer carries `amount: 0` (results still report cost 0). `FeeFields` is the loose shape of a result's `cost`

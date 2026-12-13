@@ -16,14 +16,19 @@ import type { ResolvedProfile } from "../types";
 import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
 import { isIncorporatedAlamedaCity, stableWorksiteItemKey } from "./california-worksite";
 
-/** The seed items that apply to this business: those whose `appliesWhen` condition the profile satisfies. */
+/** The seed items that apply to this business: those whose `appliesWhen` the profile satisfies and whose `unless` it does not. */
 export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] {
   return items.filter((it) => {
-    const issue = it.appliesWhen && validateCondition(it.appliesWhen);
-    if (issue) {
-      throw new Error(`Invalid appliesWhen on ${it.id}: ${issue}`);
+    for (const [name, condition] of [
+      ["appliesWhen", it.appliesWhen],
+      ["unless", it.unless],
+    ] as const) {
+      const issue = condition && validateCondition(condition);
+      if (issue) {
+        throw new Error(`Invalid ${name} on ${it.id}: ${issue}`);
+      }
     }
-    return satisfies(it.appliesWhen, p);
+    return satisfies(it.appliesWhen, p) && !(it.unless && satisfies(it.unless, p));
   });
 }
 
@@ -40,6 +45,7 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
     ...(it.classification ? { classification: it.classification } : {}),
     ...(it.issuerLevel ? { issuerLevel: it.issuerLevel } : {}),
     ...(it.appliesWhen ? { appliesWhen: it.appliesWhen } : {}),
+    ...(it.unless ? { unless: it.unless } : {}),
     ...(it.exemptions ? { exemptions: it.exemptions } : {}),
     ...(it.supersedes ? { supersedes: it.supersedes } : {}),
     ...(it.preemptedBy ? { preemptedBy: it.preemptedBy } : {}),
