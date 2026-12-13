@@ -2,6 +2,27 @@ import previewStartup from "./strings/california-preview-startup.json";
 import entityNames from "./strings/entity-names.json";
 import caPremises165 from "./strings/california-premises-approval-audit-165.json";
 import caApprovals166 from "./strings/california-city-approval-audit-166.json";
+import caRental173 from "./strings/california-rental-audit-173.json";
+import caEventPremises174 from "./strings/california-event-premises-audit-174.json";
+import caOccupancy175 from "./strings/california-occupancy-audit-175.json";
+import caRiverside179 from "./strings/california-riverside-premises-179.json";
+import caCapital180 from "./strings/california-capital-premises-180.json";
+import caCapital181 from "./strings/california-capital-premises-181.json";
+import caFoothills182 from "./strings/california-foothills-premises-182.json";
+import caAmador183 from "./strings/california-amador-premises-183.json";
+import caInitialLocal189 from "./strings/california-initial-local-189.json";
+import caVendors188 from "./strings/california-local-vendors-188.json";
+import caVendor187 from "./strings/california-vendor-permits-187.json";
+import caMobileVending186 from "./strings/california-mobile-vending-186.json";
+import caLocalLicensing185 from "./strings/california-local-licensing-185.json";
+import caStanislaus184 from "./strings/california-stanislaus-premises-184.json";
+import caRiverside178 from "./strings/california-riverside-premises-178.json";
+import caRiverside177 from "./strings/california-riverside-premises-177.json";
+import caValley176 from "./strings/california-coachella-valley-premises-176.json";
+import caSanBernardino172 from "./strings/california-san-bernardino-audit-172.json";
+import caPremises171 from "./strings/california-premises-audit-171.json";
+import caPremises170 from "./strings/california-premises-audit-170.json";
+import caPremises169 from "./strings/california-premises-audit-169.json";
 import caPremises168 from "./strings/california-premises-audit-168.json";
 import caPremises167 from "./strings/california-premises-audit-167.json";
 import caCityLodging58 from "./strings/california-city-hotel-tax-audit-58.json";
@@ -147,6 +168,11 @@ import deadlines from "./strings/deadlines.json";
 import californiaWageAndLocalAudit from "./strings/california-wage-and-local-audit.json";
 import authority from "./strings/authority.json";
 import californiaAudit from "./strings/california-audit.json";
+import californiaHomeOccupation194 from "./strings/california-home-occupation-194.json";
+import californiaHomeOccupation193 from "./strings/california-home-occupation-193.json";
+import californiaLicensing192 from "./strings/california-licensing-192.json";
+import californiaLicensing191 from "./strings/california-licensing-191.json";
+import californiaLicensing190 from "./strings/california-licensing-190.json";
 import californiaInitialLicensing from "./strings/california-initial-licensing.json";
 import descriptions from "./strings/descriptions.json";
 import californiaRenewalsAndEmployer from "./strings/california-renewals-and-employer-audit.json";
@@ -308,6 +334,27 @@ export const es: Catalog = {
     ...caApprovals166,
     ...caPremises167,
     ...caPremises168,
+    ...caPremises169,
+    ...caPremises170,
+    ...caPremises171,
+    ...caSanBernardino172,
+    ...caRental173,
+    ...caEventPremises174,
+    ...caOccupancy175,
+    ...caValley176,
+    ...caRiverside177,
+    ...caRiverside178,
+    ...caRiverside179,
+    ...caCapital180,
+    ...caCapital181,
+    ...caFoothills182,
+    ...caAmador183,
+    ...caStanislaus184,
+    ...caLocalLicensing185,
+    ...caMobileVending186,
+    ...caVendor187,
+    ...caVendors188,
+    ...caInitialLocal189,
     ...caLicenseRenewals65,
     ...caLicenseRenewals66,
     ...caLicenseRenewals67,
@@ -375,6 +422,11 @@ export const es: Catalog = {
     ...laLodgingAudit30,
     ...californiaAudit,
     ...californiaInitialLicensing,
+    ...californiaLicensing190,
+    ...californiaLicensing191,
+    ...californiaLicensing192,
+    ...californiaHomeOccupation193,
+    ...californiaHomeOccupation194,
     ...californiaConstructionAudit,
     ...penaltyNotes,
     ...costNotes,

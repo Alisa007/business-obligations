@@ -49,7 +49,7 @@ const renewals = [
   [
     "Pleasanton",
     "Alameda",
-    "Check the Pleasanton business license rules",
+    "Apply for a new Pleasanton business license before opening",
     "Renew the Pleasanton business license and report the required figures",
     "expire December 31",
   ],

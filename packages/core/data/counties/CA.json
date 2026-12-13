@@ -374,19 +374,28 @@
         "id": "local-building",
         "title": "Check the building permit rules (Amador County)",
         "category": "permit",
-        "authority": "County of Amador",
-        "description": "The website of Amador County has a page about building permit. Confirm whether it applies to your work or premises, and any fee, with the county.",
-        "sources": ["amadorcounty-1c494"],
+        "authority": "Amador County Building Department",
+        "description": "Use the county Building Department for covered construction in unincorporated Amador County. If the project includes a commercial generator rated at 50 horsepower or more, submit and pay for the Amador Air District Authority to Construct application before the county issues the building permit.",
+        "sources": ["amador-audit-local-building", "amador-audit-local-building-reference-1"],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": ["236", "237", "238"]
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["236", "237", "238"]
+            }
+          ]
         },
         "schedule": {
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
+          "on": "2026-12-13",
           "level": "page_only"
         },
         "obligationType": "building_permit"
@@ -395,22 +404,36 @@
         "id": "local-home-occupation",
         "title": "Check the home occupation permit (Amador County)",
         "category": "permit",
-        "authority": "County of Amador",
-        "description": "The state's CalGOLD permit database lists a home occupation permit for Amador County. It covers the unincorporated area; inside a city, ask the city.",
-        "sources": ["amador-5af3c"],
+        "authority": "Amador County Planning Department",
+        "description": "For an unincorporated Amador County property, submit the home occupation use permit application to County Planning before starting. Include the operations, number of workers, operating hours, parking and a plot plan. The lack of a general county business license does not waive this zoning permit.",
+        "sources": [
+          "amador-audit-local-home-occupation",
+          "amador-audit-local-home-occupation-reference-1",
+          "amador-audit-local-home-occupation-reference-2"
+        ],
         "appliesWhen": {
-          "field": "homeBased",
-          "op": "==",
-          "value": true
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
         },
         "schedule": {
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-13",
+          "level": "page_only"
         },
-        "obligationType": "home_occupation"
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "county-ca-local-cottage-food",
@@ -4886,6 +4909,69 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "sidewalk-vending-local-approval",
+        "title": "Get the Sacramento County sidewalk vendor business license outside city limits",
+        "category": "permit",
+        "authority": "Sacramento County Business Licensing",
+        "description": "Apply for the county Sidewalk Vendor Business License before vending in covered unincorporated areas. Food vendors also need applicable Environmental Management health approval. Check any exemption for a valid county permit that already authorizes the activity. Do not use this county license for incorporated city vending.",
+        "sources": [
+          "sacramento-county-sidewalk-vending-local-approval",
+          "sacramento-county-sidewalk-vending-local-approval-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "truck-vending-special-business-license",
+        "title": "Get Sacramento County’s special business license for a mobile food truck",
+        "category": "license",
+        "authority": "Sacramento County Business Licensing",
+        "description": "Apply through Sacramento County Business Licensing if you will operate a covered mobile food vehicle in unincorporated Sacramento County. The special license may apply even if the business is based inside a city or outside the county. It is separate from health approval, the general business license, and the sidewalk vendor license for nonmotorized vending.",
+        "sources": ["sacramento-county-business-license-applicability", "finance-5ff3e"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -4990,7 +5076,7 @@
     "verified": {
       "on": "2026-10-16"
     },
-    "note": "San Bernardino County collects a transient occupancy tax in unincorporated areas through its Tax Collector (909-387-8308), but the due date was not found.",
+    "note": "The county’s transient occupancy tax applies in unincorporated areas. City lodging returns are separate.",
     "idPrefix": "san-bernardino-ca",
     "items": [
       {
@@ -5177,6 +5263,182 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "quarterly-lodging-tax-return",
+        "title": "Check San Bernardino County's quarterly lodging tax return",
+        "category": "filing",
+        "authority": "San Bernardino County Tax Collector",
+        "description": "In unincorporated San Bernardino County, the ordinary lodging tax return and payment are due by the last day of the month after each calendar quarter. File even if nothing is due. Follow any different reporting period assigned by the Tax Collector. If the operation closes, file and pay immediately.",
+        "sources": [
+          "san-bernardino-county-occupancy-tax-code",
+          "san-bernardino-county-quarterly-occupancy-tax-form"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["721110", "721191"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "hotel",
+                    "motel",
+                    "bed-and-breakfast",
+                    "lodging",
+                    "short-term-rental",
+                    "vacation-rental",
+                    "homestay",
+                    "homeshare"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "hotel-motel-license",
+        "title": "Obtain the county Hotel/Motel Business License for an unincorporated site",
+        "category": "license",
+        "authority": "San Bernardino County Code Enforcement",
+        "description": "Use the county Hotel/Motel Business License application for a covered hotel or motel in an unincorporated area. Complete the county inspection sign-offs and fingerprinting. A buyer of an existing hotel or motel must include the bill of sale. The operating license is separate from lodging tax registration and returns.",
+        "sources": ["san-bernardino-county-hotel-motel-license"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["721110"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["hotel", "motel"]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "rental-dwelling-unit-license",
+        "title": "Check the county Rental Dwelling Unit License for stays of 30 days or more",
+        "category": "license",
+        "authority": "San Bernardino County Code Enforcement",
+        "description": "For a covered single-family or multifamily dwelling in unincorporated San Bernardino County, use the Rental Dwelling Unit License process. The county describes stays of 30 consecutive days or more within a consecutive 12-month period. Check each unit and use the separate short-term program for an eligible vacation rental.",
+        "sources": [
+          "san-bernardino-county-rental-dwelling-license",
+          "san-bernardino-county-rental-dwelling-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["531110"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "unincorporated-short-term-rental-permit",
+        "title": "Check the county short-term rental permit for mountain and desert dwellings",
+        "category": "permit",
+        "authority": "San Bernardino County Short-Term Rental Program",
+        "description": "The county accepts applications for dwellings in the unincorporated Mountain and Desert areas. Confirm the parcel is eligible and obtain the county short-term rental permit before advertising or renting. Use the county's application and inspection process; lodging tax registration is separate.",
+        "sources": ["san-bernardino-county-str-apply"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "vacation-rental",
+                "homestay",
+                "homeshare"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -7395,6 +7657,39 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "truck-vending-local-approval",
+        "title": "Check Stanislaus County’s itinerant vendor permit outside city limits",
+        "category": "permit",
+        "authority": "Stanislaus County Treasurer and Tax Collector",
+        "description": "Use the Treasurer and Tax Collector’s itinerant vendor permit application for a covered food truck in unincorporated Stanislaus County. Check applicable site restrictions and exemptions; an approved mobile food health route can affect where you may operate. The itinerant vendor permit and food health permit are separate.",
+        "sources": [
+          "stanislaus-county-truck-vending-local-approval",
+          "stanislaus-county-truck-vending-local-approval-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },

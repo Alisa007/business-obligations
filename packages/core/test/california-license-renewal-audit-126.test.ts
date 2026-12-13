@@ -6,7 +6,7 @@ const cases = [
   [
     "Mountain View",
     "Santa Clara",
-    "Check the Mountain View business license rules",
+    "Apply for a new Mountain View business license",
     "Renew and pay the Mountain View business license tax",
     "before the current license expires",
   ],
@@ -20,14 +20,14 @@ const cases = [
   [
     "Livermore",
     "Alameda",
-    "Check the Livermore business license rules",
+    "Apply for an initial Livermore business license",
     "Renew the Livermore business license and pay its annual tax",
     "due in advance January 1",
   ],
   [
     "Milpitas",
     "Santa Clara",
-    "Check the Milpitas business license rules",
+    "Start a Milpitas business license application",
     "Pay for renewal of your Milpitas business license",
     "state-licensed contractor notices are sent 45 days before expiration",
   ],
