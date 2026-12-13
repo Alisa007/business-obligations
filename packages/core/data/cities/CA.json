@@ -447,6 +447,37 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "category": "permit",
+        "title": "Complete Antioch’s Home Occupation Use Permit affidavits",
+        "description": "For a covered business based at an Antioch residence, use the Home-Based Business License Application and complete its Home Occupation Use Permit section. The form calls for an applicant affidavit and, when the applicant is a tenant, a property-owner authorization. Use the current city application for the rest of the license and zoning review.",
+        "authority": "City of Antioch Business License Division",
+        "sources": ["antioch-city-home-occupation-193"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -9342,6 +9373,37 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "home-occupation-permit",
+        "category": "permit",
+        "title": "Obtain Richmond’s Certificate of Home Occupation Authorization",
+        "description": "For a covered Richmond home business, obtain the Certificate of Home Occupation Authorization from Planning as part of the business license process. Use the residential home occupation form rather than the zoning form for a new commercial location.",
+        "authority": "City of Richmond Planning Division",
+        "sources": ["richmond-city-home-occupation-193"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -10163,8 +10225,35 @@
         "obligationType": "business_license"
       },
       {
-        "template": "city-ca-home-occupation-permit",
-        "sources": ["salinas-38246"]
+        "id": "home-occupation-permit",
+        "category": "permit",
+        "title": "Get Salinas’s Home Occupation Permit approval before applying for the license",
+        "description": "For a covered Salinas home business, submit the Home Occupation Permit through the city’s permit portal. Wait for approval before using the separate business license portal to apply for the city business license.",
+        "authority": "City of Salinas Community Development Department",
+        "sources": ["salinas-38246"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-local-fire",
@@ -11629,6 +11718,37 @@
           "on": "2026-12-13"
         },
         "obligationType": "minimum_wage"
+      },
+      {
+        "id": "home-occupation-permit",
+        "category": "permit",
+        "title": "Obtain San Mateo’s Home Occupation Certificate",
+        "description": "For a covered business operating from a San Mateo dwelling, obtain a Home Occupation Certificate and include a floor plan showing the operating and storage areas. The code limits the business to the smaller of 400 square feet or 20% of the dwelling’s floor area, excluding parking. This certificate is separate from the business tax certificate.",
+        "authority": "City of San Mateo Planning Division",
+        "sources": ["san-mateo-city-home-occupation-193"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -19510,6 +19630,37 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "category": "permit",
+        "title": "Apply for Livermore’s Home Occupation Permit for a covered home business",
+        "description": "Use the city’s Home Occupation Permit application for covered work based at your Livermore residence, including qualifying businesses that perform services off site but use the home as their base. Follow Planning’s rules for the activity and get the separate city business license as applicable.",
+        "authority": "City of Livermore Planning Division",
+        "sources": ["livermore-city-home-occupation-193"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -20782,6 +20933,37 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "category": "permit",
+        "title": "Use Milpitas’s home-business application and Planning review",
+        "description": "Apply through the city’s home-based business license route, which sends the application to Planning for review before payment. Do not use the commercial occupancy permit route just because you are starting a business from a home in Milpitas. Check the city's special instructions for a family daycare.",
+        "authority": "City of Milpitas Business License Center",
+        "sources": ["milpitas-gov-243-apply"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -21249,7 +21431,7 @@
         "title": "Obtain Alameda zoning clearance for your business location",
         "category": "permit",
         "authority": "City of Alameda",
-        "description": "Get zoning clearance for a business located in Alameda, including a home-based one. Businesses located outside Alameda do not need it.",
+        "description": "Get zoning clearance for a non-home business location in Alameda. A business based outside Alameda does not need clearance for an outside location. Use the separate Home Occupation Permit for a business based at an Alameda residence.",
         "sources": ["alamedaca-47ebe"],
         "schedule": {
           "frequency": "once"
@@ -21257,7 +21439,21 @@
         "verified": {
           "on": "2026-12-10"
         },
-        "obligationType": "zoning"
+        "obligationType": "zoning",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        }
       },
       {
         "id": "local-licenses",
@@ -21427,6 +21623,37 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "category": "permit",
+        "title": "Get Alameda’s Home Occupation Permit before applying for the business license",
+        "description": "For a covered business at your Alameda residence, submit the Home Occupation Permit through the city’s online Planning portal. Get its approval first and include the approved permit receipt with your separate business license application.",
+        "authority": "City of Alameda Planning Division",
+        "sources": ["alameda-city-home-occupation-193"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -23285,8 +23512,42 @@
         "sources": ["walnutcreekca-e3011"]
       },
       {
-        "template": "city-ca-home-occupation-permit",
-        "sources": ["walnutcreekca-388de"]
+        "id": "home-occupation-permit",
+        "category": "permit",
+        "title": "Apply for Walnut Creek’s Home Occupation Permit for a qualifying home business",
+        "description": "Apply to Planning for a covered business run from your Walnut Creek home. The city does not require this permit merely because you work remotely as an employee for a company located elsewhere. Check the separate local instructions for a cottage food business.",
+        "authority": "City of Walnut Creek Planning Division",
+        "sources": ["walnutcreekca-388de"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "not": {
+                "field": "activities",
+                "op": "in",
+                "value": ["cottage-food"]
+              }
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-sign-permit",
@@ -23328,6 +23589,42 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "cottage-food-home-zoning",
+        "category": "permit",
+        "title": "Check Walnut Creek’s city zoning approval for a cottage food business",
+        "description": "Use the city’s cottage food zoning instructions. The city lists a Home Occupation Permit when no employees or customers come to the home and a Conditional Use Permit application when they do. Confirm which branch applies with Planning; the separate Contra Costa County cottage food approval and city business license still apply where required.",
+        "authority": "City of Walnut Creek Planning Division",
+        "sources": ["walnut-creek-city-cottage-food-zoning-193"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["cottage-food"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -45866,6 +46163,37 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "category": "permit",
+        "title": "Submit El Cerrito’s Home Occupation Permit with the business license application",
+        "description": "For a covered home-based business at an El Cerrito residential address, complete the city’s Home Occupation Permit form and submit it with the business license application for Planning review. The one-time permit is separate from the business license tax.",
+        "authority": "City of El Cerrito Planning Division",
+        "sources": ["elcerrito-6fa35"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
