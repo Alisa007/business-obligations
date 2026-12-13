@@ -17,6 +17,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
   - a place has `name` (not `city` / `county`), `verified.on`, `sources` and an `idPrefix` that item ids are written relative to; a place with no items has no `items` key
   - shared text is `{ "ref": ... }` into `data/texts.json`, which replaces `data/local-notes.json` and `reason`
 - **result:** `ComplianceItem.appliesWhen` is one `Condition`, not an array of comparisons, and its comparisons have no `description`; `FeeDetail.tiers[].when` is a `Condition` and `whenAny` is gone. `allHold` and `anyHold` are replaced by `satisfies`; `validateCondition` and `leaves` are new. Fee basis `none` is `free` in `FeeDetail`, `ItemCost` and the result schema
+
 ### Fixed
 
 - **data:** San Diego's business tax fee note includes the $2.82 per employee Minimum Wage Enforcement Fee in effect since July 1, 2025
