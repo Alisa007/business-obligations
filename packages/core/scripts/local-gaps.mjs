@@ -1,5 +1,6 @@
 // Lists, per obligation type, the places of a state with nothing confirmed. Usage: node scripts/local-gaps.mjs CA
 import { readFileSync } from "node:fs";
+import { expandPlace } from "./templates.mjs";
 
 const state = process.argv[2] ?? "CA";
 const KINDS = {
@@ -7,7 +8,9 @@ const KINDS = {
   counties: ["property_tax_return", "building_permit", "zoning", "fire_permit", "food_permit", "air_permit"],
 };
 for (const [kind, types] of Object.entries(KINDS)) {
-  const entries = JSON.parse(readFileSync(new URL(`../data/${kind}/${state}.json`, import.meta.url), "utf8"));
+  const entries = JSON.parse(
+    readFileSync(new URL(`../data/${kind}/${state}.json`, import.meta.url), "utf8"),
+  ).map(expandPlace);
   for (const type of types) {
     const unconfirmed = [];
     const missing = [];

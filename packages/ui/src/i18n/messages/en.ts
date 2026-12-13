@@ -118,13 +118,8 @@ export const en: Messages = {
     corporation: "is taxed as a corporation",
     unincorporated: "is unincorporated",
     trade_name: "uses a trade name",
-    alameda_fire_authority: "is served by an Alameda County fire authority",
     california_fixed_food: "serves food from a fixed location",
-    california_independent_food_office: "is in a city with its own health department",
     california_home_food: "makes food at home",
-    california_la_city_scope: "is in the City of Los Angeles",
-    california_la_county_scope: "is in unincorporated Los Angeles County",
-    california_alameda_zoning_scope: "is under Alameda County zoning",
     california_retail_without_naics: "is a retail business without a NAICS code",
   },
   conditionWords: { or: "or", not: "not" },
@@ -133,6 +128,19 @@ export const en: Messages = {
     fullTimeEmployeeCount: "has full-time employees",
   },
   flags: {
+    "place.incorporated": { yes: "is in an incorporated city", no: "is in an unincorporated area" },
+    "place.ownHealthDepartment": {
+      yes: "is in a city with its own health department",
+      no: "is not in a city with its own health department",
+    },
+    "place.ownFireAuthority": {
+      yes: "is in a city with its own fire code authority",
+      no: "is not in a city with its own fire code authority",
+    },
+    "place.otherFireDistrict": {
+      yes: "is in a fire district outside the county authority",
+      no: "is not in a separate fire district",
+    },
     homeBased: { yes: "home-based business", no: "not home-based" },
     hasSignage: { yes: "has exterior signage", no: "no exterior signage" },
     sellsTaxableGoods: { yes: "sells taxable goods", no: "does not sell taxable goods" },

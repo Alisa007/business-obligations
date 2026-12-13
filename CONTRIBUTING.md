@@ -172,6 +172,21 @@ Cities live in `data/cities/<STATE>.json` (one file per state and DC). Each entr
 }
 ```
 
+### Repeated items (templates)
+
+An item that many places share (a county's business personal property return, a city's "building permit page" prompt)
+is written once in `data/templates.json` and used as `{ "template": "<name>", "sources": [...] }`. The template is a
+whole item without `sources`, and `{place}` stands for the place's `name`:
+
+```json
+{ "template": "county-tx-business-personal-property", "sources": ["bellcad-982e7"] }
+```
+
+A field you write next to `template` replaces the template's whole field (a different `fee`, `title`, `verified`, or an
+`id` that carries a place prefix); nothing is merged. Write only what differs: a test fails when an item repeats its
+template's value. Use a template when six or more places say the same thing; an item that is only a little like others
+stays written out, because a reader has to open the template to see what the item says. A test fails for a template used fewer than six times.
+
 A city that has no general business license or tax of its own is still worth recording, so nobody has to check
 again: set `"status": "none"`, `"verified": { "on": "YYYY-MM-DD" }`, `"sources"` (the official pages) and a
 short `"note"`, with no `items`, on what the city requires instead.

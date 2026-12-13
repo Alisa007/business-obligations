@@ -5,9 +5,15 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-13
+
 ### Added
 
 - **core:** `unless`, a condition for when an item does not apply even though `appliesWhen` holds. The engine leaves the item out when the profile satisfies it, and the item carries it so the UI can say "Does not apply when ..." in the user's language instead of free text. It is on `ComplianceItem`, in `schema/local-item.schema.json` and in `schema/compliance-result.schema.json`. The OregonSaves and MarylandSaves registrations use it for employers with a qualified retirement plan; `exemptions` stays for exemptions a profile cannot express
+
+### Changed
+
+- **data:** a city entry can state `facts` (`incorporated`, `ownHealthDepartment`, `ownFireAuthority`, `otherFireDistrict`), which a condition reads as `place.<name>` (`ResolvedProfile.place`). The Los Angeles and Alameda scope tests, the Alameda fire authority and the cities with their own health department are now conditions in the data instead of groups, so the groups `alameda_fire_authority`, `california_independent_food_office`, `california_la_city_scope`, `california_la_county_scope` and `california_alameda_zoning_scope` are removed. Added a Fairview entry (an unincorporated Alameda place with its own fire district)
 
 ### Breaking changes
 
@@ -31,6 +37,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Changed
 
+- **data:** items that repeat across places are stored once in `data/templates.json` (88 templates, 3,792 city and county items) and written as `{ "template": ..., "sources": [...] }` plus the fields that differ, with `{place}` for the place's name. This takes about 1.6 MB out of the city and county JSON, and `dist/index.js` from 6.5 MB to 5.2 MB (980 to 931 KB gzipped). The loaded `LocalItem`s are unchanged. New `schema/templated-item.schema.json` and `schema/templates.schema.json`; `scripts/templates.mjs` expands templates for scripts that read the stored JSON
 - **data:** one-time requirements no longer sit under "Recurring, no date set": plan reviews, takeover and new-facility food permits (about 45 California county and city items, e.g. Berkeley, San Diego), Berkeley's short-term rental certification, Oakland's short-stay zoning check, Brawley's hotel zoning check and the Long Beach and San Pablo rental registrations are now `once` or `per_event`
 - **data:** Pasadena's two overlapping hotel lodging tax items are one (`pasadena-ca.lodging-tax-guide`, due the 20th, with the tax and district rates); `pasadena.hotel-tot-tbid` is removed
 - **data:** San Francisco's Rent Board housing inventory (March 1) and San Mateo's short-term rental registration renewal (July 1) carry their annual date as a recurrence rule instead of showing as "Recurring, no date set"
@@ -48,6 +55,28 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - **package:** the long sentences and source links that repeat across the city and county data are stored once in a shared table and restored on load, so the bundles shrink by about 16% before compression (22.4 to 18.8 MB of JavaScript) and the unpacked package from 60.8 MB to about 20 MB together with the two removals above
 - **engine:** one shared definition each for "has employees", "has staff in a state", "operates physically in a state" and "sells goods" (`entity.ts`), replacing about 20 copies of the same checks
 - **schema:** `business-profile.schema.json` is now generated from the `BusinessProfile` type (`npm run gen:schema`), so the type is the single source for its properties, descriptions and constraints. Validation behavior is unchanged; only descriptions now follow the type's doc comments
+
+### Breaking changes
+
+- **core:** fee and penalty as a union by basis (draft)
+- **core:** state data in the same format as the local data
+- **core:** schema v2 for local data
+- **core:** ESM only, no raw data in the package, shared string table for local data
+
+### Added
+
+- **core:** templates for repeated city and county items
+- **core:** place facts readable as condition fields (draft)
+- **core:** unless, a condition for exemptions the engine honours
+
+### Fixed
+
+- **data:** San Diego employee enforcement fee, correct CA labor authority
+- **data:** verify 50 California worker and premises obligations
+- **data:** give two undated California items their annual date
+- **data:** merge duplicate lodging item, file one-time requirements as once or per_event
+- **data:** add ten Bay Area lodging tax filings
+- recurring steps follow the setup steps they belong to
 
 ## [0.21.0] - 2026-12-12
 

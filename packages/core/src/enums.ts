@@ -123,18 +123,21 @@ export const BUILDING_USES = ["residential", "child_care", "commercial", "indust
  * tags meant; the rest are the California rules that used to be keyed on item ids. Each is a function of the
  * profile in `groups.ts`.
  */
+/** What the data knows about a place beyond its rules. A condition reads one as the field `place.<name>`. */
+export const PLACE_FACTS = [
+  "incorporated",
+  "ownHealthDepartment",
+  "ownFireAuthority",
+  "otherFireDistrict",
+] as const;
+
 export const CONDITION_GROUPS = [
   "employees",
   "sells_goods",
   "corporation",
   "unincorporated",
   "trade_name",
-  "alameda_fire_authority",
   "california_fixed_food",
-  "california_independent_food_office",
   "california_home_food",
-  "california_la_city_scope",
-  "california_la_county_scope",
-  "california_alameda_zoning_scope",
   "california_retail_without_naics",
 ] as const;

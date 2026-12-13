@@ -1,4 +1,4 @@
-import type { OBLIGATION_TYPES, VERIFICATION_LEVELS } from "../enums";
+import type { OBLIGATION_TYPES, PLACE_FACTS, VERIFICATION_LEVELS } from "../enums";
 import type { Condition, FilingMethod, Frequency, ItemCategory } from "../types";
 import type { ScheduleFields } from "../rrule";
 export interface Agency {
@@ -512,6 +512,8 @@ export interface LocalJurisdiction {
    * `unverified`: researched, but no official city page confirmed either way (`items` is empty).
    */
   status: "rules" | "none" | "unverified";
+  /** True facts about the place that conditions can test (`place.<name>`); see `PLACE_FACTS`. */
+  facts?: Partial<Record<(typeof PLACE_FACTS)[number], boolean>>;
   /** Date (YYYY-MM-DD) the entry was last checked against the city's official pages. */
   checkedOn: string;
   /** Official page, or pages, backing a `none` status. */

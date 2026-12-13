@@ -118,13 +118,8 @@ export const es: Messages = {
     corporation: "tributa como sociedad",
     unincorporated: "no está constituido como sociedad",
     trade_name: "usa un nombre comercial",
-    alameda_fire_authority: "depende de una autoridad de bomberos del condado de Alameda",
     california_fixed_food: "sirve comida en un local fijo",
-    california_independent_food_office: "está en una ciudad con su propio departamento de salud",
     california_home_food: "prepara comida en casa",
-    california_la_city_scope: "está en la ciudad de Los Ángeles",
-    california_la_county_scope: "está en el condado de Los Ángeles no incorporado",
-    california_alameda_zoning_scope: "está bajo la zonificación del condado de Alameda",
     california_retail_without_naics: "es un comercio minorista sin código NAICS",
   },
   conditionWords: { or: "o", not: "no" },
@@ -133,6 +128,19 @@ export const es: Messages = {
     fullTimeEmployeeCount: "tiene empleados a tiempo completo",
   },
   flags: {
+    "place.incorporated": { yes: "está en una ciudad incorporada", no: "está en un área no incorporada" },
+    "place.ownHealthDepartment": {
+      yes: "está en una ciudad con su propio departamento de salud",
+      no: "no está en una ciudad con su propio departamento de salud",
+    },
+    "place.ownFireAuthority": {
+      yes: "está en una ciudad con su propia autoridad de código de incendios",
+      no: "no está en una ciudad con su propia autoridad de código de incendios",
+    },
+    "place.otherFireDistrict": {
+      yes: "está en un distrito de bomberos fuera de la autoridad del condado",
+      no: "no está en un distrito de bomberos aparte",
+    },
     homeBased: { yes: "negocio en casa", no: "no es un negocio en casa" },
     hasSignage: { yes: "tiene letrero exterior", no: "sin letrero exterior" },
     sellsTaxableGoods: { yes: "vende bienes sujetos a impuestos", no: "no vende bienes sujetos a impuestos" },

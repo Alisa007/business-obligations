@@ -210,7 +210,40 @@ const profileBase = { zip: "10001", employeeCount: 4, sellsTaxableGoods: true, u
 
 const TEXT_KEYS = new Set(["title", "description", "deadline", "renewal", "processingTime", "summary"]);
 const NOTE_PARENTS = new Set(["feeDetail", "penalty", "unemployment"]);
-const SKIP = new Set(["zips.json", "naics.json"]);
+// `templates.json` holds the text of items that repeat across places with `{place}` for the name; it is read below
+// with each place's name in it, as the engine shows it.
+const SKIP = new Set(["zips.json", "naics.json", "templates.json"]);
+
+interface StoredPlace {
+  name: string;
+  items?: Record<string, unknown>[];
+}
+
+const templates = JSON.parse(
+  fs.readFileSync(path.join(import.meta.dirname, "..", "..", "data", "templates.json"), "utf8"),
+) as Record<string, Record<string, unknown>>;
+
+const named = (v: unknown, place: string): unknown =>
+  typeof v === "string"
+    ? v.replaceAll("{place}", place)
+    : Array.isArray(v)
+      ? v.map((x) => named(x, place))
+      : v && typeof v === "object"
+        ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, named(x, place)]))
+        : v;
+
+/** A stored place with its templated items written out, the way the engine shows them. */
+function expandPlace(place: StoredPlace): StoredPlace {
+  return {
+    ...place,
+    items: place.items?.map((it) => {
+      const { template, ...own } = it;
+      return typeof template === "string"
+        ? { ...(named(templates[template], place.name) as object), ...own }
+        : it;
+    }),
+  };
+}
 
 function collectDataText(
   root: string,
@@ -255,7 +288,14 @@ function collectDataText(
         ? [entry.name]
         : [];
     for (const rel of files) {
-      walk(JSON.parse(fs.readFileSync(path.join(dataRoot, rel), "utf8")), "", rel);
+      const data = JSON.parse(fs.readFileSync(path.join(dataRoot, rel), "utf8")) as unknown;
+      walk(
+        entry.name === "cities" || entry.name === "counties"
+          ? (data as StoredPlace[]).map(expandPlace)
+          : data,
+        "",
+        rel,
+      );
     }
   }
 }

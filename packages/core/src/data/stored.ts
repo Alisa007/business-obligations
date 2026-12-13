@@ -1,4 +1,5 @@
 import texts from "../../data/texts.json";
+import templateData from "../../data/templates.json";
 import type { Condition } from "../types";
 import type { FeeDetail, FeeTier, LocalItem, LocalJurisdiction, CountyJurisdiction, Penalty } from "./types";
 
@@ -67,6 +68,18 @@ export interface StoredItem extends Omit<
   issuer?: "district";
 }
 
+/**
+ * An item that repeats across places, kept once in `data/templates.json` with `{place}` standing for the place's name.
+ * It is everything a `StoredItem` is except the `sources`, which every place gives for itself.
+ */
+export type StoredTemplate = Omit<StoredItem, "sources">;
+
+/**
+ * An item written as a template plus what differs: its `sources`, and any field (a fee, a title, a date) whose value is
+ * not the template's. A field written here replaces the template's whole field; nothing is merged.
+ */
+export type TemplatedItem = Partial<StoredItem> & { template: string };
+
 export interface StoredPlace {
   name: string;
   /** Cities only: the counties the city lies in. */
@@ -79,7 +92,7 @@ export interface StoredPlace {
   note?: StoredText;
   /** The id prefix of the items that do not carry a full id. */
   idPrefix?: string;
-  items?: StoredItem[];
+  items?: Array<StoredItem | TemplatedItem>;
 }
 
 const textOf = (t: StoredText): string => {
@@ -92,6 +105,35 @@ const textOf = (t: StoredText): string => {
   }
   return text;
 };
+
+const templates = templateData as unknown as Record<string, StoredTemplate>;
+
+/** The text with the place's name where the template says `{place}`, in every string of a template field. */
+const named = <T>(value: T, place: string): T => {
+  if (typeof value === "string") {
+    return value.replaceAll("{place}", place) as T;
+  }
+  if (Array.isArray(value)) {
+    return value.map((v) => named(v, place)) as T;
+  }
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, named(v, place)])) as T;
+  }
+  return value;
+};
+
+/** The complete stored item a templated one stands for: the template with the place's name, then what the item sets. */
+function fromTemplate(s: TemplatedItem, place: string | undefined): StoredItem {
+  const { template, ...own } = s;
+  const base = templates[template];
+  if (base === undefined) {
+    throw new Error(`Unknown template "${template}" (add it to data/templates.json)`);
+  }
+  if (place === undefined) {
+    throw new Error(`Template "${template}" is used where there is no place to name`);
+  }
+  return { ...named(base, place), ...own } as StoredItem;
+}
 
 function sourceOf(registry: SourceRegistry, id: string, where: string): string {
   const url = registry[id];
@@ -129,7 +171,13 @@ function penaltyOf(penalty: StoredPenalty | undefined): Penalty {
 }
 
 /** Completes one stored item: its full id, text, URLs, schedule, fee, penalty and verification. */
-export function item(prefix: string, registry: SourceRegistry, s: StoredItem): LocalItem {
+export function item(
+  prefix: string,
+  registry: SourceRegistry,
+  stored: StoredItem | TemplatedItem,
+  place?: string,
+): LocalItem {
+  const s = "template" in stored ? fromTemplate(stored, place) : stored;
   const { id, description, sources, schedule, fee, penalty, verified, issuer, ...rest } = s;
   const full = id.includes(".") ? id : `${prefix}.${id}`;
   const { text, note, ...when } = schedule;
@@ -173,7 +221,7 @@ export function places<T extends LocalJurisdiction | CountyJurisdiction>(
       ...(verified ? { checkedOn: verified.on } : {}),
       ...(sources ? { sourceUrl: sources.map((s) => sourceOf(registry, s, `${code} ${name}`)) } : {}),
       ...(note !== undefined ? { note: textOf(note) } : {}),
-      items: (list ?? []).map((s) => item(idPrefix ?? "", registry, s)),
+      items: (list ?? []).map((s) => item(idPrefix ?? "", registry, s, name)),
     } as unknown as T;
   });
 }

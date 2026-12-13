@@ -139,7 +139,11 @@ describe("data conditions", () => {
                     ? value + 1
                     : "__not_equal__"
                 : value;
-        const base = { [condition.field]: Array.isArray(condition.value) ? [baseValue] : baseValue };
+        const asProfile = (v: unknown) =>
+          condition.field.startsWith("place.")
+            ? { place: { [condition.field.slice(6)]: v } }
+            : { [condition.field]: v };
+        const base = asProfile(Array.isArray(condition.value) ? [baseValue] : baseValue);
         expect(holds(condition, base as never), `${item.id} true condition`).toBe(true);
         const opposite =
           condition.op === ">=" || condition.op === ">"
@@ -155,16 +159,20 @@ describe("data conditions", () => {
                     : typeof value === "number"
                       ? value + 1
                       : "__not_in_condition__";
-        expect(holds(condition, { [condition.field]: opposite } as never), `${item.id} false condition`).toBe(
-          false,
-        );
+        expect(holds(condition, asProfile(opposite) as never), `${item.id} false condition`).toBe(false);
       }
     }
   });
 
   it("declares every data condition as a rule input", () => {
     const required = (items: LocalItem[]) =>
-      new Set(items.flatMap((item) => leaves(item.appliesWhen).map((condition) => condition.field)));
+      new Set(
+        items.flatMap((item) =>
+          leaves(item.appliesWhen).map((condition) =>
+            condition.field.startsWith("place.") ? "city" : condition.field,
+          ),
+        ),
+      );
     const city = defaultRules.find((rule) => rule.id === "local.seeded-city")!;
     const county = defaultRules.find((rule) => rule.id === "local.seeded-county")!;
     const industry = defaultRules.find((rule) => rule.id === "industry.naics-licences")!;
@@ -358,6 +366,7 @@ describe("schedules in data files", () => {
       collect(read(`data/${dir}/${f}`), `${dir}/${f}`);
     }
   }
+  collect(read("data/templates.json"), "templates.json");
 
   it("has recurrence rules", () => {
     expect(nodes.length).toBeGreaterThan(300);
@@ -541,6 +550,7 @@ describe("sources as a list of registry ids", () => {
   it("accepts a non-empty list of source ids", () => {
     const local = newAjv();
     local.addSchema(read("schema/local-item.schema.json") as object);
+    local.addSchema(read("schema/templated-item.schema.json") as object);
     const city = local.compile(read("schema/cities.schema.json"));
     const none = (sources: unknown) => [
       {
