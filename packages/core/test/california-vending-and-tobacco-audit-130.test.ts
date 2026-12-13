@@ -66,7 +66,7 @@ describe("California local vending and tobacco permits (batch 130)", () => {
         expect(permit.description).toContain("June 1–30");
       }
       if (city === "Hayward") {
-        expect(permit.cost).toMatchObject({ basis: "none", amount: 0 });
+        expect(permit.cost).toMatchObject({ basis: "free", amount: 0 });
       }
       expect(permit.url[0]).toMatch(/^https:\/\//);
       expect(permit.due).toBeUndefined();

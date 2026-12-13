@@ -1,147 +1,187 @@
 [
   {
-    "city": "Abilene",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Abilene",
     "counties": ["Taylor", "Jones"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["abilenetx-gov-606-permits"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "abilene",
     "items": [
       {
-        "id": "abilene.itinerant-business-permit",
+        "id": "itinerant-business-permit",
         "title": "Obtain an Abilene itinerant business permit",
         "category": "license",
-        "frequency": "once",
         "authority": "City of Abilene",
         "description": "Businesses operating as itinerant businesses in Abilene must obtain the applicable city permit; the current city fee schedule lists an itinerant business permit fee of $150.",
-        "url": ["https://abilenetx.gov/563/Fee-Schedule"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["abilenetx-41cb2"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 150
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this permit give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-permit"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://abilenetx.gov/606/Permits"],
-    "checkedOn": "2026-10-18"
-  },
-  {
-    "city": "Allen",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
-    "counties": ["Collin"],
-    "items": [
-      {
-        "id": "allen.local-licenses",
-        "title": "Review applicable local licenses and permits in Allen",
-        "category": "license",
-        "authority": "Allen local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": [
-          "https://cms3.revize.com/revize/allentx/Documents/Departments/Community%20Development/Building%20and%20Permitting/Contractor%20and%20Commercial%20Services/Forms/General%20Forms/Commercial%20Permit%20and%20Construction%20Packet.pdf"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
-        }
-      }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://cms3.revize.com/revize/allentx/Documents/Departments/Community%20Development/Building%20and%20Permitting/Contractor%20and%20Commercial%20Services/Forms/General%20Forms/Commercial%20Permit%20and%20Construction%20Packet.pdf"
     ]
   },
   {
-    "city": "Amarillo",
-    "counties": ["Potter", "Randall"],
-    "note": "No general city business license was found on the city's pages or code; the items cover the hotel occupancy tax, which applies to lodging providers only.",
+    "name": "Allen",
+    "counties": ["Collin"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cms3-88bb0"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "allen",
     "items": [
       {
-        "id": "amarillo.hotel-occupancy-registration",
+        "id": "local-licenses",
+        "title": "Review applicable local licenses and permits in Allen",
+        "category": "license",
+        "authority": "Allen local licensing authority",
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["cms3-88bb0"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
+        },
+        "penalty": {
+          "basis": "not_stated",
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Amarillo",
+    "counties": ["Potter", "Randall"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["amarillo-gov-building-safety"],
+    "note": "No general city business license was found on the city's pages or code; the items cover the hotel occupancy tax, which applies to lodging providers only.",
+    "idPrefix": "amarillo",
+    "items": [
+      {
+        "id": "hotel-occupancy-registration",
         "title": "Register as a lodging provider for Amarillo hotel occupancy tax",
         "category": "registration",
         "authority": "City of Amarillo Finance Department",
         "description": "Lodging providers register with the city each year through Localgov, at no fee, by January 1.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
-        "url": ["https://amarillo.gov/finance/hotel-motel-taxes"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["amarillo-04855"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       },
       {
-        "id": "amarillo.hotel-occupancy-tax-return",
+        "id": "hotel-occupancy-tax-return",
         "title": "File the Amarillo hotel occupancy tax report",
         "category": "filing",
         "authority": "City of Amarillo Finance Department",
         "description": "Lodging providers file a monthly hotel occupancy tax report and payment through Localgov, including a zero return when there was no revenue. The city rate is 7%, plus 2% for the Amarillo-Potter Events Venue District.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=10",
-        "url": ["https://amarillo.gov/finance/hotel-motel-taxes"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["amarillo-04855"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=10"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.amarillo.gov/building-safety/"],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Arlington",
-    "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "name": "Arlington",
     "counties": ["Tarrant"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["arlingtontx-470fd"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "arlington",
     "items": [
       {
-        "id": "arlington.alcohol-permit",
+        "id": "alcohol-permit",
         "title": "Obtain or renew an Arlington local alcohol permit",
         "category": "license",
-        "frequency": "once",
         "authority": "City of Arlington City Secretary",
         "description": "Businesses seeking local alcohol authorization in Arlington apply through the city's permit portal, obtain city approval, and complete the related Texas Alcoholic Beverage Commission application.",
-        "url": ["https://www.arlingtontx.gov/Government/City-Government/City-Secretary/Alcohol-Permits"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["arlingtontx-d7b18"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The city fee is capped at half the state permit fee, which depends on the permit type."
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this permit give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-permit"
+          }
         }
       },
       {
-        "id": "arlington.food-operating-permit",
+        "id": "food-operating-permit",
         "title": "Renew an Arlington food-establishment operating permit",
         "category": "permit",
         "authority": "City of Arlington Health Services",
         "description": "Food establishments in Arlington need the applicable operating permit; the city's current fee schedule lists high-, medium- and low-priority permits as valid for one year from issuance.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.arlingtontx.gov/Business/Health-Services/Health-Services/Health-Permits-Fees"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["arlingtontx-4929d"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "varies",
           "note": "Operating permits are $425 high priority, $325 medium priority and $300 low priority; new permit and plan review $500, catering $225, commissary kitchen $325 (effective October 1, 2026)."
         },
@@ -152,66 +192,75 @@
         }
       },
       {
-        "id": "arlington.contractor-registration",
+        "id": "contractor-registration",
         "title": "Renew Arlington contractor registration",
         "category": "registration",
         "authority": "City of Arlington Planning and Development Services",
         "description": "Contractors performing regulated work in Arlington must meet the city's registration requirements; the city offers one-year and two-year registrations with listed fees.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": [
-          "https://www.arlingtontx.gov/files/assets/city/v/1/planning-and-development-services/documents/permitting-amp-inspections/technical-bulletins/registration_requirements_for_contractors.pdf"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["arlingtontx-7beaa"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 100
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this permit give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-permit"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.arlingtontx.gov/City-Services/Permits"]
+    ]
   },
   {
-    "city": "Austin",
-    "status": "rules",
-    "note": "The city's start-a-business page says Texas has no general business license, that most Austin businesses need permits or licenses depending on type, location and activity (issued through Austin Development Services), and lists no general city business license. Business personal property tax is administered by the Travis County Appraisal District, not the city.",
+    "name": "Austin",
     "counties": ["Travis", "Williamson"],
-    "sourceUrl": ["https://www.austintexas.gov/economic-development/start-business"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "sources": ["austintexas-822d2"],
+    "note": "The city's start-a-business page says Texas has no general business license, that most Austin businesses need permits or licenses depending on type, location and activity (issued through Austin Development Services), and lists no general city business license. Business personal property tax is administered by the Travis County Appraisal District, not the city.",
+    "idPrefix": "austin",
     "items": [
       {
-        "id": "austin.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain an Austin certificate of occupancy when required",
         "category": "permit",
         "authority": "City of Austin Development Services",
         "description": "Austin issues a certificate of occupancy after successful final inspection for new construction or significant renovations; a change of use may require an updated certificate for a business space.",
-        "frequency": "once",
-        "url": ["https://www.austintexas.gov/development-services/certificate-occupancy"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["austintexas-1ca47"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       },
       {
-        "id": "austin.food-enterprise-operating-permit",
+        "id": "food-enterprise-operating-permit",
         "title": "Obtain an Austin food enterprise operating permit",
         "category": "permit",
         "authority": "Austin Public Health",
         "description": "A food business operating in Austin or Travis County must obtain a Food Enterprise Operating Permit; the facility must pass the required pre-opening inspection before the permit is issued and the business operates.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.austintexas.gov/health/programs/fixed-food-establishments"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["austintexas-cb13b"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The permit fee depends on the type and size of the food establishment in the city's fee schedule."
         },
@@ -221,227 +270,281 @@
           "note": "Austin Public Health lists a $120 late fee on retail food permits; collection was suspended for a period in 2025."
         }
       }
-    ],
-    "checkedOn": "2026-10-16"
+    ]
   },
   {
-    "city": "Beaumont",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Beaumont",
     "counties": ["Jefferson"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["beaumonttexas-fce44"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "beaumont",
     "items": [
       {
-        "id": "beaumont.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Beaumont certificate of occupancy before opening",
         "category": "permit",
-        "frequency": "once",
         "authority": "City of Beaumont Building Codes",
         "description": "A new building or a change in occupancy in Beaumont cannot be occupied until the city issues a certificate of occupancy; the application requires the business name, address, proposed use and related inspection approvals.",
-        "url": ["https://www.beaumonttexas.gov/246/New-Business-Requirements"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["beaumonttexas-fce44"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 125
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.beaumonttexas.gov/246/New-Business-Requirements"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Brownsville",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Brownsville",
     "counties": ["Cameron"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["brownsvilletx-1e504"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "brownsville",
     "items": [
       {
-        "id": "brownsville.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Brownsville certificate of occupancy",
         "category": "permit",
         "authority": "City of Brownsville Planning and Development Services",
         "description": "Brownsville requires a certificate of occupancy before a space or building is used or occupied and for changes in use or occupancy, major repairs, alterations or additions; the city lists a $100 CO fee plus a fire-inspection fee.",
-        "frequency": "once",
-        "url": ["https://www.brownsvilletx.gov/1919/Certificate-of-Occupancy"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["brownsvilletx-68ba6"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 100
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       },
       {
-        "id": "brownsville.food-health-license",
+        "id": "food-health-license",
         "title": "Obtain a Brownsville health license for food businesses",
         "category": "license",
         "authority": "City of Brownsville Health Department",
         "description": "Brownsville states that businesses handling or serving food must contact the health department for a health license before operating.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.brownsvilletx.gov/1919/Certificate-of-Occupancy"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
+        "sources": ["brownsvilletx-68ba6"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this permit give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-permit"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.brownsvilletx.gov/666/Permits-Licenses"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Carrollton",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Carrollton",
     "counties": ["Dallas", "Denton", "Collin"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityserve-f815a"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "carrollton",
     "items": [
       {
-        "id": "carrollton.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Carrollton certificate of occupancy",
         "category": "permit",
         "authority": "City of Carrollton Building Inspection",
         "description": "Carrollton requires a certificate of occupancy for all commercial buildings or suites that are occupied or used; the city lists a $100 certificate fee.",
-        "frequency": "once",
-        "url": ["https://www.cityofcarrollton.com/departments/departments-a-f/building-inspection/faqs"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityofcarrollt-547e7"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 100
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       },
       {
-        "id": "carrollton.fire-permit",
+        "id": "fire-permit",
         "title": "Obtain a Carrollton fire permit when required",
         "category": "permit",
         "authority": "City of Carrollton Fire Prevention",
         "description": "Carrollton requires a fire permit when a building or business installs, modifies or replaces covered fire alarm, access-control, gate, sprinkler, kitchen-hood, spray-booth or flammable-liquid systems.",
-        "frequency": "once",
-        "url": [
-          "https://www.cityofcarrollton.com/departments/departments-a-f/fire/i-want-to/frequently-asked-questions"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityofcarrollt-e5f40"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://cityserve.cityofcarrollton.com/cityviewportal"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "College Station",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "College Station",
     "counties": ["Brazos"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cstx-7f58a"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "college-station",
     "items": [
       {
-        "id": "college-station.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a College Station certificate of occupancy when required",
         "category": "permit",
         "authority": "City of College Station Planning & Development Services",
         "description": "College Station requires a certificate of occupancy for occupancy or use of a newly erected or enlarged building, a change to a different use category, or other cases required by the adopted building code.",
-        "frequency": "once",
-        "url": ["https://www.cstx.gov/living-here/building-and-renovating/certificate-of-occupancy/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cstx-7f58a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.cstx.gov/living-here/building-and-renovating/certificate-of-occupancy/"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Corpus Christi",
-    "status": "rules",
-    "note": "The current city business and development pages list activity-specific permits, taxes and registrations; no blanket general business license is listed.",
+    "name": "Corpus Christi",
     "counties": ["Nueces", "Kleberg"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["corpuschristit-06fab"],
+    "note": "The current city business and development pages list activity-specific permits, taxes and registrations; no blanket general business license is listed.",
+    "idPrefix": "corpus-christi",
     "items": [
       {
-        "id": "corpus-christi.development-permit",
+        "id": "development-permit",
         "title": "Obtain a Corpus Christi development permit",
         "category": "permit",
         "authority": "City of Corpus Christi Development Services",
         "description": "All development in Corpus Christi requires a permit through Development Services.",
-        "frequency": "once",
-        "url": [
-          "https://www.corpuschristitx.gov/department-directory/development-services/flood-information/development-requirements/"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["corpuschristit-44e9f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       },
       {
-        "id": "corpus-christi.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Corpus Christi certificate of occupancy",
         "category": "permit",
         "authority": "City of Corpus Christi Development Services",
         "description": "A building or structure in Corpus Christi may not be used or occupied until the building official issues a certificate of occupancy; commercial construction, remodels, additions and qualifying business-name changes use the applicable certificate process.",
-        "frequency": "once",
-        "url": ["https://www.corpuschristitx.gov/media/eu1apumv/ibs-017-co_tco_com.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["corpuschristit-ff10d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.corpuschristitx.gov/department-directory/development-services/applications-permits-and-guidance/"
     ]
   },
   {
-    "city": "Dallas",
-    "note": "No official Dallas, Texas page on a general business license was found; a certificate of occupancy applies to premises.",
+    "name": "Dallas",
     "counties": ["Dallas", "Rockwall"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dallascityhall-b5785"],
+    "note": "No official Dallas, Texas page on a general business license was found; a certificate of occupancy applies to premises.",
+    "idPrefix": "dallas",
     "items": [
       {
-        "id": "dallas.food-establishment-permit",
+        "id": "food-establishment-permit",
         "title": "Renew your Dallas food establishment permit",
         "category": "license",
         "authority": "Dallas Code Compliance Services, Consumer Health Division",
         "description": "Restaurants, bars, grocery stores and other food establishments need an annual Dallas health permit. The city's page lists annual fees of $141 to $513 depending on risk level and size (under or over 2,000 square feet), plus a $121 application fee for a new permit. The annual fee is due December 31. A payment received after December 31 adds a $199 reinstatement fee, and one not paid by January 30 adds a $158 pre-closure fee. A re-inspection costs $191 if the score is below 80%. The page is not dated, so confirm the amounts with the city.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": [
-          "https://dallascityhall.com/departments/codecompliance/consumer-health/Pages/food-establishment.aspx"
-        ],
-        "naics": ["722", "445", "311", "4244", "493120"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["dallascityhall-b5785"],
+        "appliesWhen": {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["722", "445", "311", "4244", "493120"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
           "basis": "varies",
           "min": 141
         },
@@ -451,335 +554,401 @@
           "note": "Late reinstatement fee when payment is received after December 31, plus a $158 pre-closure fee if not paid by January 30."
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://dallascityhall.com/departments/codecompliance/consumer-health/Pages/food-establishment.aspx"
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Denton",
+    "name": "Denton",
     "counties": ["Denton"],
-    "note": "The official development code documents a business-registration requirement and activity-specific permits; the complete city obligation set has not yet been entered.",
     "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityofdenton-44a70"],
+    "note": "The official development code documents a business-registration requirement and activity-specific permits; the complete city obligation set has not yet been entered.",
+    "idPrefix": "denton",
     "items": [
       {
-        "id": "denton.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Denton certificate of occupancy",
         "category": "permit",
         "authority": "City of Denton Development Services",
         "description": "Denton requires a certificate of occupancy for all new businesses and for changes in use, business name or ownership; the current fee schedule lists a $75 certificate fee.",
-        "frequency": "once",
-        "url": ["https://www.cityofdenton.com/660/Certificate-of-Occupancy"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityofdenton-ee0c8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 75
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       },
       {
-        "id": "denton.sign-permit",
+        "id": "sign-permit",
         "title": "Obtain a Denton sign permit",
         "category": "permit",
         "authority": "City of Denton Development Services",
         "description": "Denton requires an individual permit for each new sign and requires a certificate of occupancy or building-permit approval before approving a sign permit.",
-        "frequency": "once",
-        "url": ["https://www.cityofdenton.com/708/Signs"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityofdenton-com-708-signs"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       },
       {
-        "id": "denton.itinerant-merchant-permit",
+        "id": "itinerant-merchant-permit",
         "title": "Obtain a Denton itinerant-merchant permit when applicable",
         "category": "permit",
         "authority": "City of Denton Police Department",
         "description": "Solicitors, handbill distributors and itinerant merchants must obtain the applicable Denton permit before conducting that business within the city limits.",
-        "frequency": "once",
-        "url": ["https://www.cityofdenton.com/376/Permits"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
+        "sources": ["cityofdenton-com-376-permits"],
+        "schedule": {
+          "frequency": "once"
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this permit give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-permit"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.cityofdenton.com/DocumentCenter/View/427/Denton-Development-Code-PDF"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Edinburg",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Edinburg",
     "counties": ["Hidalgo"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityofedinburg-70978"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "edinburg",
     "items": [
       {
-        "id": "edinburg.commercial-building-permit",
+        "id": "commercial-building-permit",
         "title": "Obtain an Edinburg commercial building permit",
         "category": "permit",
         "authority": "City of Edinburg Building Safety",
         "description": "Edinburg's Building Safety Department issues permits and conducts inspections for new construction, alterations, repairs, demolitions and other building operations; commercial applicants use the city's commercial permit process.",
-        "frequency": "once",
-        "url": ["https://www.cityofedinburg.com/departments/building_safety/permit_center.php"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityofedinburg-f2b78"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.cityofedinburg.com/business/index.php"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "El Paso",
-    "status": "rules",
-    "note": "The Business Licensing Center issues activity-specific licenses (alarm, alcohol and others); a general license was not confirmed.",
+    "name": "El Paso",
     "counties": ["El Paso"],
-    "sourceUrl": ["https://www.elpasotexas.gov/planning-and-inspections/business-licensing"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-13"
+    },
+    "sources": ["elpasotexas-9feeb"],
+    "note": "The Business Licensing Center issues activity-specific licenses (alarm, alcohol and others); a general license was not confirmed.",
+    "idPrefix": "el-paso",
     "items": [
       {
-        "id": "el-paso.credit-access-business-registration",
+        "id": "credit-access-business-registration",
         "title": "Register an El Paso credit access business when applicable",
         "category": "registration",
         "authority": "City of El Paso Planning and Inspections",
         "description": "El Paso's credit-access-business application requires a current certificate of occupancy for the business address and a valid state license before the city registration can be processed.",
-        "frequency": "once",
-        "url": [
-          "https://www.elpasotexas.gov/assets/Documents/CoEP/Planning-and-Inspections/Applications/License-Applications/Credit-Access-Business-Application.pdf"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
+        "sources": ["elpasotexas-1fb26"],
+        "schedule": {
+          "frequency": "once"
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this permit give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-permit"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-13"
+    ]
   },
   {
-    "city": "Fort Worth",
-    "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "name": "Fort Worth",
     "counties": ["Tarrant", "Denton"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["fortworthtexas-gov-business"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "fort-worth",
     "items": [
       {
-        "id": "fort-worth.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Fort Worth certificate of occupancy",
         "category": "permit",
-        "frequency": "once",
         "authority": "City of Fort Worth Development Services",
         "description": "Every Fort Worth business with a physical location requires a certificate-of-occupancy permit before operating from that location.",
-        "url": ["https://www.fortworthtexas.gov/business/starting-business"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["fortworthtexas-1cc7a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       },
       {
-        "id": "fort-worth.commercial-building-permit",
+        "id": "commercial-building-permit",
         "title": "Obtain required Fort Worth commercial building permits",
         "category": "permit",
-        "frequency": "once",
         "authority": "City of Fort Worth Development Services",
         "description": "New commercial construction, additions, remodels, accessory structures and changes of use require the applicable commercial building permits before work proceeds.",
-        "url": ["https://www.fortworthtexas.gov/departments/development-services/permits/commercial"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["fortworthtexas-b98af"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.fortworthtexas.gov/business"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Frisco",
-    "reason": "tx-city-license-not-researched",
+    "name": "Frisco",
     "counties": ["Collin", "Denton"],
     "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["friscotexas-ca835"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "frisco",
     "items": [
       {
-        "id": "frisco.commercial-permit",
+        "id": "commercial-permit",
         "title": "Obtain required Frisco commercial permits",
         "category": "permit",
         "authority": "City of Frisco Building Inspections",
         "description": "Frisco requires permits for commercial structures and related work including construction, enlargement, alteration, repair, movement, improvement, removal, conversion or demolition.",
-        "frequency": "once",
-        "url": ["https://www.friscotexas.gov/401/Permit-Applications-Plan-Review-Forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["friscotexas-ca835"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       },
       {
-        "id": "frisco.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Frisco certificate of occupancy",
         "category": "permit",
         "authority": "City of Frisco Building Inspections",
         "description": "Frisco provides a certificate-of-occupancy process for new tenants or owners, business-name changes and changes in building use.",
-        "frequency": "once",
-        "url": [
-          "https://www.friscotexas.gov/DocumentCenter/View/873/Certificate-of-Occupancy-Application-Information-PDF?bidId="
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["friscotexas-4ef67"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.friscotexas.gov/401/Permit-Applications-Plan-Review-Forms"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Garland",
-    "status": "rules",
+    "name": "Garland",
     "counties": ["Dallas"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["garlandtx-240cf"],
     "note": "The city's official business page documents zoning, commercial permits and certificates of occupancy; a complete general-license determination is not yet entered.",
+    "idPrefix": "garland",
     "items": [
       {
-        "id": "garland.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Garland certificate of occupancy",
         "category": "permit",
         "authority": "City of Garland Building Inspection",
         "description": "Garland requires a certificate of occupancy for businesses within the city limits; a new certificate is required when ownership, business use or occupied space changes.",
-        "frequency": "once",
-        "url": ["https://www.garlandtx.gov/3263/Certificate-of-Occupancy-Documents"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["garlandtx-240cf"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 232
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       },
       {
-        "id": "garland.sales-tax-permit",
+        "id": "sales-tax-permit",
         "title": "Obtain a Texas sales tax permit when required",
         "category": "registration",
-        "frequency": "once",
         "authority": "Texas Comptroller of Public Accounts",
         "description": "Garland's business occupancy guidance states that businesses must be registered with the State Comptroller and obtain a sales tax permit when applicable.",
-        "url": ["https://www.garlandtx.gov/3263/Certificate-of-Occupancy-Documents"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
-        },
-        "penalty": {
-          "basis": "unknown"
+        "sources": ["garlandtx-240cf"],
+        "schedule": {
+          "frequency": "once"
         }
       }
-    ],
-    "sourceUrl": ["https://www.garlandtx.gov/3263/Certificate-of-Occupancy-Documents"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Grand Prairie",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Grand Prairie",
     "counties": ["Dallas", "Tarrant", "Ellis"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["gptx-d942f"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "grand-prairie",
     "items": [
       {
-        "id": "grand-prairie.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Grand Prairie certificate of occupancy",
         "category": "permit",
         "authority": "City of Grand Prairie Building Inspections",
         "description": "Grand Prairie requires a certificate of occupancy before a commercial building, suite or structure is used or occupied and for changes in use or occupancy; the city states that it does not require a general business license.",
-        "frequency": "once",
-        "url": ["https://www.gptx.org/Departments/Building-Inspections/Certificate-of-Occupancy"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["gptx-0d287"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       },
       {
-        "id": "grand-prairie.health-permit",
+        "id": "health-permit",
         "title": "Obtain a Grand Prairie health permit when required",
         "category": "permit",
         "authority": "City of Grand Prairie Public Health & Environmental Quality",
         "description": "Grand Prairie requires a health permit when applicable for food service, sales, storage or preparation, day care, chemical storage and similar covered uses.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.gptx.org/Departments/Building-Inspections/Certificate-of-Occupancy"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
+        "sources": ["gptx-0d287"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this permit give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-permit"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.gptx.org/Business/Apply-for-Permits"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Houston",
-    "sourceUrl": ["https://cohips.houstontx.gov/ara/business-licensing.html"],
-    "note": "The city issues no general business license; permits are activity-specific (alcohol, coin-operated machines, dealers, game rooms, noise, street vendors). Physical businesses need a certificate of occupancy.",
+    "name": "Houston",
     "counties": ["Harris"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cohips-6a2ab"],
+    "note": "The city issues no general business license; permits are activity-specific (alcohol, coin-operated machines, dealers, game rooms, noise, street vendors). Physical businesses need a certificate of occupancy.",
+    "idPrefix": "houston",
     "items": [
       {
-        "id": "houston.food-establishment-permit",
+        "id": "food-establishment-permit",
         "title": "Renew your Houston food establishment permit",
         "category": "license",
         "authority": "Houston Health Department",
         "description": "Any operation that stores, prepares, packages, serves or sells food, such as a restaurant, food warehouse, packaged-food store or commissary, needs a Houston Health Department permit. The permit fee runs from $224.44 to $739.44 depending on risk level, and the permit is valid for one year. Renewal invoices are mailed 30 to 45 days before it expires, and the late fee is $66.21. New construction or a remodel also needs plan review and a preoperational inspection first.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.houstonpermittingcenter.org/hhd1003"],
-        "naics": ["722", "445", "311", "4244", "493120"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["houstonpermitt-246cf"],
+        "appliesWhen": {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["722", "445", "311", "4244", "493120"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "varies",
           "min": 224.44
         },
@@ -789,540 +958,685 @@
         }
       },
       {
-        "id": "houston.mobile-food-unit-medallion",
+        "id": "mobile-food-unit-medallion",
         "title": "Renew your Houston mobile food unit medallion",
         "category": "license",
         "authority": "Houston Health Department",
         "description": "A food truck, food trailer, ice cream truck or cart needs a mobile food unit medallion from the Houston Health Department. The fee is $258.00 plus a $112.57 inspection fee, and the medallion is valid for one year. A new unit needs plan review and an inspection first. Renewal invoices are mailed 30 to 45 days before it expires.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.houstonpermittingcenter.org/hhd1008"],
-        "naics": ["722330", "722515"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["houstonpermitt-a97f2"],
+        "appliesWhen": {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["722330", "722515"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 258
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Irving",
-    "status": "none",
-    "note": "The City of Irving states that it does not issue business permits; businesses may still need activity-specific permits and a certificate of occupancy.",
+    "name": "Irving",
     "counties": ["Dallas"],
-    "items": [],
-    "sourceUrl": ["https://irvingtx.gov/servicefinder"],
-    "checkedOn": "2026-10-18"
+    "status": "none",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["irvingtx-gov-servicefinder"],
+    "note": "The City of Irving states that it does not issue business permits; businesses may still need activity-specific permits and a certificate of occupancy."
   },
   {
-    "city": "Killeen",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Killeen",
     "counties": ["Bell"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["killeentexas-7dc31"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "killeen",
     "items": [
       {
-        "id": "killeen.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Killeen certificate of occupancy before opening",
         "category": "permit",
         "authority": "City of Killeen Building Inspections",
         "description": "Killeen prohibits opening a place of business without a certificate of occupancy; a new CO is required for a change of owner, business name, tenant or use, with a $90 application fee plus a $10 technology fee.",
-        "frequency": "once",
-        "url": ["https://www.killeentexas.gov/204/Building-Inspections"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["killeentexas-7dc31"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 100
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.killeentexas.gov/204/Building-Inspections"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Laredo",
-    "status": "rules",
-    "note": "Laredo requires new businesses to register and obtain a certificate of occupancy before opening; the complete obligation item has not yet been entered.",
+    "name": "Laredo",
     "counties": ["Webb"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityoflaredo-28da4"],
+    "note": "Laredo requires new businesses to register and obtain a certificate of occupancy before opening; the complete obligation item has not yet been entered.",
+    "idPrefix": "laredo",
     "items": [
       {
-        "id": "laredo.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Laredo certificate of occupancy before opening",
         "category": "permit",
         "authority": "City of Laredo Building Development Services",
         "description": "New Laredo businesses must register with the city and obtain a certificate of occupancy, plus a sign permit when applicable, before opening to the public.",
-        "frequency": "once",
-        "url": ["https://www.cityoflaredo.com/departments/building-development-services"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityoflaredo-28da4"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       },
       {
-        "id": "laredo.food-truck-permit",
+        "id": "food-truck-permit",
         "title": "Obtain a Laredo food truck permit",
         "category": "permit",
-        "frequency": "once",
         "authority": "City of Laredo Building Development Services",
         "description": "Food trucks operating in Laredo apply for the city food truck permit; the city lists a $200 permit fee plus a fire fee determined during review.",
-        "url": [
-          "https://www.cityoflaredo.com/departments/building-development-services/permit-applications-requirements"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityoflaredo-524ef"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 200
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this permit give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-permit"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.cityoflaredo.com/departments/building-development-services"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Lewisville",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Lewisville",
     "counties": ["Denton"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityoflewisvil-7c03b"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "lewisville",
     "items": [
       {
-        "id": "lewisville.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Lewisville certificate of occupancy",
         "category": "permit",
         "authority": "City of Lewisville Building Services",
         "description": "Lewisville requires a certificate of occupancy for commercial projects when ownership, tenant, business name or use changes, for new construction, and for enlarged or altered existing buildings; each applicable suite and building requires a separate application.",
-        "frequency": "once",
-        "url": ["https://www.cityoflewisville.com/for-business/building-services/certificate-of-occupancy"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityoflewisvil-78233"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.cityoflewisville.com/for-business/building-services/building-permits"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Lubbock",
-    "status": "none",
-    "note": "The City of Lubbock states that it does not have a business-licensing process; businesses still need applicable activity, zoning, building, health, and other permits.",
+    "name": "Lubbock",
     "counties": ["Lubbock"],
-    "items": [],
-    "sourceUrl": ["https://www.mylubbock.us/227/Business-Development"],
-    "checkedOn": "2026-10-18"
+    "status": "none",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mylubbock-a8b41"],
+    "note": "The City of Lubbock states that it does not have a business-licensing process; businesses still need applicable activity, zoning, building, health, and other permits."
   },
   {
-    "city": "McAllen",
-    "reason": "tx-city-license-not-researched",
+    "name": "McAllen",
     "counties": ["Hidalgo"],
     "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mcallen-e72ec"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "mcallen",
     "items": [
       {
-        "id": "mcallen.commercial-building-permit",
+        "id": "commercial-building-permit",
         "title": "Obtain a McAllen commercial building permit",
         "category": "permit",
         "authority": "City of McAllen Building Permits & Inspections",
         "description": "McAllen requires commercial construction work to be submitted through its commercial permit process, and the commercial application states that improvements may not be occupied until a certificate of occupancy is issued.",
-        "frequency": "once",
-        "url": [
-          "https://www.mcallen.net/docs/default-source/permits-inspections-files/permit-application-commercial.pdf?sfvrsn=2"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["mcallen-46191"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       },
       {
-        "id": "mcallen.sign-permit",
+        "id": "sign-permit",
         "title": "Obtain a McAllen sign permit when required",
         "category": "permit",
         "authority": "City of McAllen Permits Department",
         "description": "McAllen requires a sign permit and applicable sign-license registration before erecting, constructing, installing, replacing, renting, leasing or servicing a sign covered by the city code.",
-        "frequency": "once",
-        "url": ["https://mcallen.net/departments/permits/permits"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["mcallen-cd4f9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.mcallen.net/departments/permits/home"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "McKinney",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "McKinney",
     "counties": ["Collin"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mckinneytexas-7f19d"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "mckinney",
     "items": [
       {
-        "id": "mckinney.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a McKinney certificate of occupancy",
         "category": "permit",
         "authority": "City of McKinney Building Inspections",
         "description": "McKinney provides a commercial certificate-of-occupancy process for new businesses and commercial occupancy, with the certificate allowing the business to operate and be occupied by employees and the public.",
-        "frequency": "once",
-        "url": ["https://www.mckinneytexas.org/243/Building-Inspections"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["mckinneytexas-534fd"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       },
       {
-        "id": "mckinney.operational-fire-permit",
+        "id": "operational-fire-permit",
         "title": "Obtain a McKinney operational fire permit when required",
         "category": "permit",
         "authority": "City of McKinney Fire Marshal's Office",
         "description": "McKinney requires operational fire permits for covered businesses or operations such as hazardous materials, high-piled storage, fuel dispensing, propane cylinder exchange and repair garages; permits must be obtained and inspected before the operation begins.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.mckinneytexas.org/1163/Permit-and-Inspection-Fee-Schedule"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["mckinneytexas-ac81c"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.mckinneytexas.org/165/Permits"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Mesquite",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Mesquite",
     "counties": ["Dallas", "Kaufman"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityofmesquite-350fd"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "mesquite",
     "items": [
       {
-        "id": "mesquite.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Mesquite certificate of occupancy",
         "category": "permit",
         "authority": "City of Mesquite Building Inspection",
         "description": "Mesquite requires a certificate of occupancy for commercial properties and before occupancy, use or utility connection; the standard fee is $125 unless the CO is included with a building permit.",
-        "frequency": "once",
-        "url": ["https://www.cityofmesquite.com/4227/Certificate-of-Occupancy"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityofmesquite-fc0a9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 125
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       },
       {
-        "id": "mesquite.fire-permit",
+        "id": "fire-permit",
         "title": "Obtain a Mesquite fire permit when required",
         "category": "permit",
         "authority": "Mesquite Fire Marshal's Office",
         "description": "Mesquite Fire Marshal services include permits and inspections for covered systems and activities such as alarms, access control, storage tanks, food trucks, hood suppression, sprinklers and special events.",
-        "frequency": "once",
-        "url": ["https://www.cityofmesquite.com/4041/Requesting-A-Fire-Inspection"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityofmesquite-cf392"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://cityofmesquite.com/924/Business-Services"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Midland",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Midland",
     "counties": ["Midland", "Martin"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["midlandtexas-52f18"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "midland",
     "items": [
       {
-        "id": "midland.commercial-building-permit",
+        "id": "commercial-building-permit",
         "title": "Obtain a Midland commercial building permit",
         "category": "permit",
         "authority": "City of Midland Development Services",
         "description": "Midland requires a commercial permit for all work performed on commercial structures, and work may begin only after the permit is issued by the city.",
-        "frequency": "once",
-        "url": ["https://midlandtexas.gov/1269/Building-Permits"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["midlandtexas-37f1a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       },
       {
-        "id": "midland.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Midland certificate of occupancy",
         "category": "permit",
         "authority": "City of Midland Development Services",
         "description": "Midland issues a certificate of occupancy after final inspection and completion of required paperwork; the certificate allows the completed space to be used or occupied.",
-        "frequency": "once",
-        "url": ["https://midlandtexas.gov/1269/Building-Permits"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["midlandtexas-37f1a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://midlandtexas.gov/1424/PermitMidland"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Mission",
-    "status": "rules",
+    "name": "Mission",
     "counties": ["Hidalgo"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["missiontexas-fce90"],
     "note": "Mission states that a business permit must be issued before a business operates; the complete permit requirements and item data have not yet been entered.",
+    "idPrefix": "mission",
     "items": [
       {
-        "id": "mission.business-permit",
+        "id": "business-permit",
         "title": "Obtain a Mission business permit before operating",
         "category": "license",
-        "frequency": "once",
         "authority": "City of Mission Planning Department",
         "description": "Mission states that a business permit must be issued before a business officially operates, after all applicable requirements are met.",
-        "url": [
-          "https://www.missiontexas.us/DocumentCenter/View/539/Business-License-Application-English-PDF"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["missiontexas-b6808"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 50
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this permit give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-permit"
+          }
         }
       },
       {
-        "id": "mission.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Mission certificate of occupancy when required",
         "category": "permit",
         "authority": "City of Mission Inspections Division",
         "description": "Mission's commercial building application states that the improvements may not be used until a certificate of occupancy has been issued; the listed issuance fee is $50.",
-        "frequency": "once",
-        "url": ["https://missiontexas.us/DocumentCenter/View/1553/Commercial-Building-Permit-Applicationpdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["missiontexas-25c4e"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 50
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://missiontexas.us/169/Planning-Department"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Odessa",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Odessa",
     "counties": ["Ector", "Midland"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["odessatx-43cac"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "odessa",
     "items": [
       {
-        "id": "odessa.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain an Odessa certificate of occupancy",
         "category": "permit",
         "authority": "City of Odessa Building Inspection",
         "description": "Odessa requires a certificate-of-occupancy permit for existing structures and requires the applicable inspections before the space can be occupied or utilities reconnected.",
-        "frequency": "once",
-        "url": ["https://www.odessa-tx.gov/1222/Building-Inspection-Permits"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["odessatx-dc5f9"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       },
       {
-        "id": "odessa.contractor-registration",
+        "id": "contractor-registration",
         "title": "Register an Odessa contractor when required",
         "category": "registration",
         "authority": "City of Odessa Building Inspection",
         "description": "Odessa lists contractor registration for building, remodeling, electrical, plumbing, mechanical and water-well contractors among its municipal permits and licenses.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.odessa-tx.gov/1249/PermitsLicenses"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
+        "sources": ["odessatx-43cac"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this permit give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-permit"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.odessa-tx.gov/1249/PermitsLicenses"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Pasadena",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Pasadena",
     "counties": ["Harris"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["pasadenatx-2558a"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "pasadena",
     "items": [
       {
-        "id": "pasadena.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Pasadena certificate of occupancy",
         "category": "permit",
         "authority": "City of Pasadena Permit Department",
         "description": "Pasadena requires a certificate of occupancy before a commercial change in use or occupancy and before utilities are released for the property.",
-        "frequency": "once",
-        "url": ["https://www.pasadenatx.gov/2002/Fee-Schedule"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["pasadenatx-6e1de"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://pasadenatx.gov/399/Permits-Licenses"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Pearland",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Pearland",
     "counties": ["Brazoria", "Harris"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["pearlandtx-e0294"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "pearland",
     "items": [
       {
-        "id": "pearland.sign-permit",
+        "id": "sign-permit",
         "title": "Obtain a Pearland sign permit",
         "category": "permit",
         "authority": "City of Pearland Community Development",
         "description": "Pearland requires a sign permit before erecting, installing or modifying a sign; new tenants and business-name changes must have an approved operating certificate or certificate of occupancy before applying.",
-        "frequency": "once",
-        "url": ["https://www.pearlandtx.gov/departments/community-development/permits"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["pearlandtx-e0294"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       },
       {
-        "id": "pearland.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Pearland certificate of occupancy when required",
         "category": "permit",
         "authority": "City of Pearland Community Development",
         "description": "Pearland requires a certificate of occupancy before a structure is occupied or used and before a change to a different use occurs.",
-        "frequency": "once",
-        "url": ["https://www.pearlandtx.gov/departments/community-development/permits"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["pearlandtx-e0294"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.pearlandtx.gov/departments/community-development/permits"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Plano",
-    "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "name": "Plano",
     "counties": ["Collin", "Denton"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["plano-gov-city-services"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "plano",
     "items": [
       {
-        "id": "plano.commercial-permit",
+        "id": "commercial-permit",
         "title": "Obtain required Plano commercial permits",
         "category": "permit",
-        "frequency": "once",
         "authority": "City of Plano Building Inspections",
         "description": "Plano provides commercial permitting and certificate-of-occupancy applications through Building Inspections for commercial construction and occupancy work.",
-        "url": ["https://www.plano.gov/commercial-permits"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["plano-gov-commercial-permits"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       },
       {
-        "id": "plano.food-permit",
+        "id": "food-permit",
         "title": "Obtain a Plano food permit for a food facility",
         "category": "permit",
-        "frequency": "once",
         "authority": "City of Plano Environmental Health",
         "description": "Food facilities in Plano must submit the food permit application and cannot open until the city's certificate of occupancy has been issued.",
-        "url": ["https://www.plano.gov/food-permits"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["plano-gov-food-permits"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The permit fee depends on the establishment type, from $240 for Type I to $640 for Type IV."
         },
@@ -1332,123 +1646,150 @@
           "note": "The city fee schedule: 10% of the permit fee for renewals 1 to 30 days past expiration and 20% of the fee, up to $100, for 31 to 60 days."
         }
       }
-    ],
-    "sourceUrl": ["https://www.plano.gov/city-services"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Richardson",
-    "reason": "tx-city-license-not-researched",
+    "name": "Richardson",
     "counties": ["Dallas", "Collin"],
     "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cor-a66ab"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "richardson",
     "items": [
       {
-        "id": "richardson.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Richardson certificate of occupancy",
         "category": "permit",
         "authority": "City of Richardson Building Inspection",
         "description": "Richardson prohibits use or occupancy, occupancy-classification changes, and tenancy or ownership changes for an existing building or lease space until a certificate of occupancy is issued; the filing fee is $100 unless included with a building permit.",
-        "frequency": "once",
-        "url": [
-          "https://www.cor.net/departments/building-inspection/commercial/permit-types/certificate-of-occupancy"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cor-a66ab"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 100
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       }
-    ],
-    "sourceUrl": [
-      "https://www.cor.net/departments/building-inspection/commercial/permit-types/certificate-of-occupancy"
-    ],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Round Rock",
-    "status": "none",
-    "note": "The City of Round Rock states that it does not require a general business license; activity-specific permits, contractor registration, alcohol permits, and solicitor permits may still apply.",
+    "name": "Round Rock",
     "counties": ["Williamson", "Travis"],
-    "items": [],
-    "sourceUrl": ["https://www.roundrocktexas.gov/city-businesses/locating-a-buisness-in-round-rock/"],
-    "checkedOn": "2026-10-18"
+    "status": "none",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["roundrocktexas-d7b13"],
+    "note": "The City of Round Rock states that it does not require a general business license; activity-specific permits, contractor registration, alcohol permits, and solicitor permits may still apply."
   },
   {
-    "city": "San Angelo",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "San Angelo",
     "counties": ["Tom Green"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sanangelo-56130"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "san-angelo",
     "items": [
       {
-        "id": "san-angelo.change-of-occupancy-permit",
+        "id": "change-of-occupancy-permit",
         "title": "Obtain a San Angelo change-of-occupancy permit when required",
         "category": "permit",
         "authority": "City of San Angelo Permits & Inspections",
         "description": "San Angelo requires a change-of-occupancy permit when moving into an existing commercial structure if the building use changes; building permits may also be required for alterations or additions.",
-        "frequency": "once",
-        "url": ["https://www.sanangelo.gov/DocumentCenter/View/191"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["sanangelo-d51af"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.sanangelo.gov/185/Building-Permits-Inspections"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "San Antonio",
-    "status": "none",
-    "sourceUrl": ["https://311.sanantonio.gov/kb/docs/articles/business-and-licensing/business-license"],
-    "note": "The city has no general business license; the license or permit needed depends on the product or service.",
+    "name": "San Antonio",
     "counties": ["Bexar"],
-    "items": [],
-    "checkedOn": "2026-10-13"
+    "status": "none",
+    "verified": {
+      "on": "2026-10-13"
+    },
+    "sources": ["311-72881"],
+    "note": "The city has no general business license; the license or permit needed depends on the product or service."
   },
   {
-    "city": "Sugar Land",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Sugar Land",
     "counties": ["Fort Bend"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sugarlandtx-gov-340-business"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "sugar-land",
     "items": [
       {
-        "id": "sugar-land.building-permit",
+        "id": "building-permit",
         "title": "Obtain a Sugar Land building permit when required",
         "category": "permit",
         "authority": "City of Sugar Land Permits and Inspections",
         "description": "Sugar Land requires a permit before a person, firm or corporation erects, constructs, enlarges, alters, repairs, replaces, improves, removes, installs, converts, equips, uses, occupies or maintains a regulated structure or building service equipment.",
-        "frequency": "once",
-        "url": ["https://www.sugarlandtx.gov/2541/Frequently-Asked-Questions"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["sugarlandtx-4734e"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       },
       {
-        "id": "sugar-land.food-permit",
+        "id": "food-permit",
         "title": "Obtain a Sugar Land food permit when applicable",
         "category": "permit",
         "authority": "City of Sugar Land Food Inspection Program",
         "description": "Sugar Land's Food Inspection Program permits and inspects temporary, mobile and fixed food establishments operating in the city.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.sugarlandtx.gov/340/Business"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["sugarlandtx-gov-340-business"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The permit fee depends on risk level: $258, $515 or $773 in the city's FY 2026 schedule."
         },
@@ -1458,1567 +1799,2200 @@
           "note": "The city's FY 2026 food establishment fee schedule lists a $100 permit late fee."
         }
       }
-    ],
-    "sourceUrl": ["https://www.sugarlandtx.gov/340/Business"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Tyler",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Tyler",
     "counties": ["Smith"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityoftyler-04645"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "tyler",
     "items": [
       {
-        "id": "tyler.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Tyler certificate of occupancy",
         "category": "permit",
         "authority": "City of Tyler Building Services",
         "description": "Tyler requires a certificate of occupancy for a same-use business space and reviews new business uses through its occupancy process, including floor plans, restroom, exit and parking details.",
-        "frequency": "once",
-        "url": [
-          "https://www.cityoftyler.org/City-Government/Development-Planning/Property-Owners/Development-Planning-FAQs"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityoftyler-4afab"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.cityoftyler.org/City-Government/Development-Planning/Property-Owners/Forms-and-Applications"
     ]
   },
   {
-    "city": "Waco",
-    "reason": "tx-city-license-not-researched",
+    "name": "Waco",
     "counties": ["McLennan"],
     "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["wacotexas-34777"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "waco",
     "items": [
       {
-        "id": "waco.certificate-of-occupancy",
+        "id": "certificate-of-occupancy",
         "title": "Obtain a Waco certificate of occupancy",
         "category": "permit",
         "authority": "City of Waco Inspection Services",
         "description": "Waco requires a certificate of occupancy before initial occupancy and when the occupancy classification, tenancy, ownership, business name or business type changes.",
-        "frequency": "once",
-        "url": [
-          "https://www.waco-texas.com/Departments/Development-Services/Inspection-Services/Commercial-Construction-Permits/Certificate-of-Occupancy"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["wacotexas-db25d"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for occupying without a certificate was found in the city's published building pages."
+          "note": {
+            "ref": "no-penalty-amount-for-occupying-without-a"
+          }
         }
       },
       {
-        "id": "waco.commercial-construction-permit",
+        "id": "commercial-construction-permit",
         "title": "Obtain a Waco commercial construction permit",
         "category": "permit",
         "authority": "City of Waco Inspection Services",
         "description": "Waco requires approved permits before commercial construction, alteration or renovation work begins; contractors must register before plumbing, electrical or mechanical permits can be issued.",
-        "frequency": "once",
-        "url": [
-          "https://www.waco-texas.com/Departments/Development-Services/Inspection-Services/Commercial-Construction-Permits"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["wacotexas-db20a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.waco-texas.com/Departments/Development-Services/Inspection-Services/Commercial-Construction-Permits/Start-Business-New-Space"
     ]
   },
   {
-    "city": "Wichita Falls",
-    "status": "rules",
-    "reason": "tx-city-license-not-researched",
+    "name": "Wichita Falls",
     "counties": ["Wichita"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["wichitafallstx-6bf9b"],
+    "note": {
+      "ref": "tx-city-license-not-researched"
+    },
+    "idPrefix": "wichita-falls",
     "items": [
       {
-        "id": "wichita-falls.itinerant-merchant-permit",
+        "id": "itinerant-merchant-permit",
         "title": "Obtain a Wichita Falls itinerant-merchant permit when applicable",
         "category": "permit",
         "authority": "City of Wichita Falls Building and Code Administration",
         "description": "Wichita Falls requires certain permits and licenses for city operations, including itinerant-merchant permits, solicitor permits, transient-show permits and dealer registration for crafted precious metals.",
-        "frequency": "once",
-        "url": ["https://www.wichitafallstx.gov/1404/Permit-Applications"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["wichitafallstx-bb686"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 30,
-          "note": "The City Clerk's application sheet lists $30 per permit and $30 for each additional location."
+          "note": "The City Clerk's application sheet lists $30 per permit and $30 for each additional location.",
+          "amount": 30
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this permit give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-permit"
+          }
         }
       },
       {
-        "id": "wichita-falls.contractor-registration",
+        "id": "contractor-registration",
         "title": "Renew Wichita Falls contractor registration",
         "category": "registration",
         "authority": "City of Wichita Falls Building and Code Administration",
         "description": "Wichita Falls contractor registration expires one year from issuance; the application warns that work requiring a permit may not begin before permit issuance or occupancy before the required certificate of occupancy.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.wichitafallstx.gov/DocumentCenter/View/20292"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
+        "sources": ["wichitafallstx-70be0"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this permit give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-permit"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.wichitafallstx.gov/2256/33696/Checklists-Applications"]
+    ]
   },
   {
-    "city": "New Braunfels",
+    "name": "New Braunfels",
+    "counties": ["Comal"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "new-braunfels",
     "items": [
       {
-        "id": "new-braunfels.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in New Braunfels",
         "category": "license",
         "authority": "New Braunfels local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Comal"]
+    ]
   },
   {
-    "city": "League City",
+    "name": "League City",
+    "counties": ["Galveston"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "league-city",
     "items": [
       {
-        "id": "league-city.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in League City",
         "category": "license",
         "authority": "League City local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Galveston"]
+    ]
   },
   {
-    "city": "Conroe",
+    "name": "Conroe",
+    "counties": ["Montgomery"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "conroe",
     "items": [
       {
-        "id": "conroe.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Conroe",
         "category": "license",
         "authority": "Conroe local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Montgomery"]
+    ]
   },
   {
-    "city": "Georgetown",
+    "name": "Georgetown",
+    "counties": ["Williamson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "georgetown",
     "items": [
       {
-        "id": "georgetown.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Georgetown",
         "category": "license",
         "authority": "Georgetown local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Williamson"]
+    ]
   },
   {
-    "city": "Temple",
+    "name": "Temple",
+    "counties": ["Bell"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "temple",
     "items": [
       {
-        "id": "temple.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Temple",
         "category": "license",
         "authority": "Temple local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Bell"]
+    ]
   },
   {
-    "city": "Bryan",
+    "name": "Bryan",
+    "counties": ["Brazos"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "bryan",
     "items": [
       {
-        "id": "bryan.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Bryan",
         "category": "license",
         "authority": "Bryan local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Brazos"]
+    ]
   },
   {
-    "city": "Leander",
+    "name": "Leander",
+    "counties": ["Williamson", "Travis"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "leander",
     "items": [
       {
-        "id": "leander.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Leander",
         "category": "license",
         "authority": "Leander local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Williamson", "Travis"]
+    ]
   },
   {
-    "city": "Baytown",
+    "name": "Baytown",
+    "counties": ["Harris", "Chambers"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "baytown",
     "items": [
       {
-        "id": "baytown.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Baytown",
         "category": "license",
         "authority": "Baytown local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Harris", "Chambers"]
+    ]
   },
   {
-    "city": "Mansfield",
+    "name": "Mansfield",
+    "counties": ["Tarrant"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "mansfield-tx",
     "items": [
       {
-        "id": "mansfield-tx.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Mansfield",
         "category": "license",
         "authority": "Mansfield local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Tarrant"]
+    ]
   },
   {
-    "city": "Longview",
+    "name": "Longview",
+    "counties": ["Gregg"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "longview",
     "items": [
       {
-        "id": "longview.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Longview",
         "category": "license",
         "authority": "Longview local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Gregg"]
+    ]
   },
   {
-    "city": "Pharr",
+    "name": "Pharr",
+    "counties": ["Hidalgo"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "pharr",
     "items": [
       {
-        "id": "pharr.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Pharr",
         "category": "license",
         "authority": "Pharr local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Hidalgo"]
+    ]
   },
   {
-    "city": "Flower Mound",
+    "name": "Flower Mound",
+    "counties": ["Denton"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "flower-mound",
     "items": [
       {
-        "id": "flower-mound.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Flower Mound",
         "category": "license",
         "authority": "Flower Mound local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Denton"]
+    ]
   },
   {
-    "city": "Cedar Park",
+    "name": "Cedar Park",
+    "counties": ["Williamson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "cedar-park",
     "items": [
       {
-        "id": "cedar-park.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Cedar Park",
         "category": "license",
         "authority": "Cedar Park local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Williamson"]
+    ]
   },
   {
-    "city": "San Marcos",
+    "name": "San Marcos",
+    "counties": ["Hays"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "san-marcos",
     "items": [
       {
-        "id": "san-marcos.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in San Marcos",
         "category": "license",
         "authority": "San Marcos local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Hays"]
+    ]
   },
   {
-    "city": "Missouri City",
+    "name": "Missouri City",
+    "counties": ["Fort Bend"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "missouri-city",
     "items": [
       {
-        "id": "missouri-city.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Missouri City",
         "category": "license",
         "authority": "Missouri City local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Fort Bend"]
+    ]
   },
   {
-    "city": "Harlingen",
+    "name": "Harlingen",
+    "counties": ["Cameron"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "harlingen",
     "items": [
       {
-        "id": "harlingen.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Harlingen",
         "category": "license",
         "authority": "Harlingen local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Cameron"]
+    ]
   },
   {
-    "city": "North Richland Hills",
+    "name": "North Richland Hills",
+    "counties": ["Tarrant"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "north-richland-hills",
     "items": [
       {
-        "id": "north-richland-hills.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in North Richland Hills",
         "category": "license",
         "authority": "North Richland Hills local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Tarrant"]
+    ]
   },
   {
-    "city": "Kyle",
+    "name": "Kyle",
+    "counties": ["Hays"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "kyle",
     "items": [
       {
-        "id": "kyle.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Kyle",
         "category": "license",
         "authority": "Kyle local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Hays"]
+    ]
   },
   {
-    "city": "Pflugerville",
+    "name": "Pflugerville",
+    "counties": ["Travis"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "pflugerville",
     "items": [
       {
-        "id": "pflugerville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Pflugerville",
         "category": "license",
         "authority": "Pflugerville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Travis"]
+    ]
   },
   {
-    "city": "Rowlett",
+    "name": "Rowlett",
+    "counties": ["Dallas"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "rowlett",
     "items": [
       {
-        "id": "rowlett.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Rowlett",
         "category": "license",
         "authority": "Rowlett local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Dallas"]
+    ]
   },
   {
-    "city": "Victoria",
+    "name": "Victoria",
+    "counties": ["Victoria"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "victoria",
     "items": [
       {
-        "id": "victoria.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Victoria",
         "category": "license",
         "authority": "Victoria local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Victoria"]
+    ]
   },
   {
-    "city": "Fulshear",
+    "name": "Fulshear",
+    "counties": ["Fort Bend"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "fulshear",
     "items": [
       {
-        "id": "fulshear.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Fulshear",
         "category": "license",
         "authority": "Fulshear local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Fort Bend"]
+    ]
   },
   {
-    "city": "Celina",
+    "name": "Celina",
+    "counties": ["Collin"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "celina",
     "items": [
       {
-        "id": "celina.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Celina",
         "category": "license",
         "authority": "Celina local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Collin"]
+    ]
   },
   {
-    "city": "Wylie",
+    "name": "Wylie",
+    "counties": ["Dallas"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "wylie",
     "items": [
       {
-        "id": "wylie.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Wylie",
         "category": "license",
         "authority": "Wylie local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Dallas"]
+    ]
   },
   {
-    "city": "Little Elm",
+    "name": "Little Elm",
+    "counties": ["Denton"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "little-elm",
     "items": [
       {
-        "id": "little-elm.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Little Elm",
         "category": "license",
         "authority": "Little Elm local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Denton"]
+    ]
   },
   {
-    "city": "Euless",
+    "name": "Euless",
+    "counties": ["Tarrant"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "euless",
     "items": [
       {
-        "id": "euless.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Euless",
         "category": "license",
         "authority": "Euless local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Tarrant"]
+    ]
   },
   {
-    "city": "Texas City",
+    "name": "Texas City",
+    "counties": ["Galveston"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "texas-city",
     "items": [
       {
-        "id": "texas-city.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Texas City",
         "category": "license",
         "authority": "Texas City local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Galveston"]
+    ]
   },
   {
-    "city": "Burleson",
+    "name": "Burleson",
+    "counties": ["Johnson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "burleson",
     "items": [
       {
-        "id": "burleson.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Burleson",
         "category": "license",
         "authority": "Burleson local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Johnson"]
+    ]
   },
   {
-    "city": "DeSoto",
+    "name": "DeSoto",
+    "counties": ["Dallas"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "desoto",
     "items": [
       {
-        "id": "desoto.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in DeSoto",
         "category": "license",
         "authority": "DeSoto local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Dallas"]
+    ]
   },
   {
-    "city": "Port Arthur",
+    "name": "Port Arthur",
+    "counties": ["Jefferson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "port-arthur",
     "items": [
       {
-        "id": "port-arthur.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Port Arthur",
         "category": "license",
         "authority": "Port Arthur local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Jefferson"]
+    ]
   },
   {
-    "city": "Rockwall",
+    "name": "Rockwall",
+    "counties": ["Rockwall"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "rockwall",
     "items": [
       {
-        "id": "rockwall.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Rockwall",
         "category": "license",
         "authority": "Rockwall local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Rockwall"]
+    ]
   },
   {
-    "city": "Galveston",
+    "name": "Galveston",
+    "counties": ["Galveston"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "galveston",
     "items": [
       {
-        "id": "galveston.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Galveston",
         "category": "license",
         "authority": "Galveston local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Galveston"]
+    ]
   },
   {
-    "city": "Sherman",
+    "name": "Sherman",
+    "counties": ["Grayson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "sherman",
     "items": [
       {
-        "id": "sherman.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Sherman",
         "category": "license",
         "authority": "Sherman local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Grayson"]
+    ]
   },
   {
-    "city": "Grapevine",
+    "name": "Grapevine",
+    "counties": ["Tarrant"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "grapevine",
     "items": [
       {
-        "id": "grapevine.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Grapevine",
         "category": "license",
         "authority": "Grapevine local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Tarrant"]
+    ]
   },
   {
-    "city": "Waxahachie",
+    "name": "Waxahachie",
+    "counties": ["Ellis"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "waxahachie",
     "items": [
       {
-        "id": "waxahachie.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Waxahachie",
         "category": "license",
         "authority": "Waxahachie local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Ellis"]
+    ]
   },
   {
-    "city": "Cedar Hill",
+    "name": "Cedar Hill",
+    "counties": ["Dallas"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "cedar-hill",
     "items": [
       {
-        "id": "cedar-hill.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Cedar Hill",
         "category": "license",
         "authority": "Cedar Hill local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Dallas"]
+    ]
   },
   {
-    "city": "Huntsville",
+    "name": "Huntsville",
+    "counties": ["Walker"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "huntsville",
     "items": [
       {
-        "id": "huntsville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Huntsville",
         "category": "license",
         "authority": "Huntsville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Walker"]
+    ]
   },
   {
-    "city": "Bedford",
+    "name": "Bedford",
+    "counties": ["Tarrant"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "bedford",
     "items": [
       {
-        "id": "bedford.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Bedford",
         "category": "license",
         "authority": "Bedford local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Tarrant"]
+    ]
   },
   {
-    "city": "Midlothian",
+    "name": "Midlothian",
+    "counties": ["Ellis"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "midlothian",
     "items": [
       {
-        "id": "midlothian.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Midlothian",
         "category": "license",
         "authority": "Midlothian local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Ellis"]
+    ]
   },
   {
-    "city": "The Colony",
+    "name": "The Colony",
+    "counties": ["Denton"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "the-colony",
     "items": [
       {
-        "id": "the-colony.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in The Colony",
         "category": "license",
         "authority": "The Colony local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Denton"]
+    ]
   },
   {
-    "city": "Keller",
+    "name": "Keller",
+    "counties": ["Tarrant"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "keller",
     "items": [
       {
-        "id": "keller.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Keller",
         "category": "license",
         "authority": "Keller local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Tarrant"]
+    ]
   },
   {
-    "city": "Hutto",
+    "name": "Hutto",
+    "counties": ["Williamson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "hutto",
     "items": [
       {
-        "id": "hutto.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Hutto",
         "category": "license",
         "authority": "Hutto local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Williamson"]
+    ]
   },
   {
-    "city": "Schertz",
+    "name": "Schertz",
+    "counties": ["Guadalupe"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "schertz",
     "items": [
       {
-        "id": "schertz.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Schertz",
         "category": "license",
         "authority": "Schertz local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Guadalupe"]
+    ]
   },
   {
-    "city": "Prosper",
+    "name": "Prosper",
+    "counties": ["Collin"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "prosper",
     "items": [
       {
-        "id": "prosper.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Prosper",
         "category": "license",
         "authority": "Prosper local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Collin"]
+    ]
   },
   {
-    "city": "Haltom City",
+    "name": "Haltom City",
+    "counties": ["Tarrant"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "haltom-city",
     "items": [
       {
-        "id": "haltom-city.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Haltom City",
         "category": "license",
         "authority": "Haltom City local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Tarrant"]
+    ]
   },
   {
-    "city": "Weslaco",
+    "name": "Weslaco",
+    "counties": ["Hidalgo"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "weslaco",
     "items": [
       {
-        "id": "weslaco.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Weslaco",
         "category": "license",
         "authority": "Weslaco local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Hidalgo"]
+    ]
   },
   {
-    "city": "Princeton",
+    "name": "Princeton",
+    "counties": ["Collin"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "princeton",
     "items": [
       {
-        "id": "princeton.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Princeton",
         "category": "license",
         "authority": "Princeton local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Collin"]
+    ]
   },
   {
-    "city": "Rosenberg",
+    "name": "Rosenberg",
+    "counties": ["Fort Bend"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "rosenberg",
     "items": [
       {
-        "id": "rosenberg.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Rosenberg",
         "category": "license",
         "authority": "Rosenberg local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Fort Bend"]
+    ]
   },
   {
-    "city": "Forney",
+    "name": "Forney",
+    "counties": ["Kaufman"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "forney",
     "items": [
       {
-        "id": "forney.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Forney",
         "category": "license",
         "authority": "Forney local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Kaufman"]
+    ]
   },
   {
-    "city": "Coppell",
+    "name": "Coppell",
+    "counties": ["Dallas"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "coppell",
     "items": [
       {
-        "id": "coppell.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Coppell",
         "category": "license",
         "authority": "Coppell local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Dallas"]
+    ]
   },
   {
-    "city": "Friendswood",
+    "name": "Friendswood",
+    "counties": ["Galveston"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-d407a"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "friendswood",
     "items": [
       {
-        "id": "friendswood.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Friendswood",
         "category": "license",
         "authority": "Friendswood local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-d407a"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.state.tx.us/corp/namefilingsfaqs.shtml"],
-    "counties": ["Galveston"]
+    ]
   }
 ]

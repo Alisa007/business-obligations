@@ -1,5 +1,5 @@
-import type { APPLIES_TO, OBLIGATION_TYPES, VERIFICATION_LEVELS } from "../enums";
-import type { Applicability, FilingMethod, Frequency, ItemCategory } from "../types";
+import type { OBLIGATION_TYPES, VERIFICATION_LEVELS } from "../enums";
+import type { Condition, FilingMethod, Frequency, ItemCategory } from "../types";
 import type { ScheduleFields } from "../rrule";
 export interface Agency {
   name: string;
@@ -109,9 +109,9 @@ export interface UnemploymentInfo {
 /** A fee amount selected by profile conditions inside a tiered fee. */
 export interface FeeTier {
   label: string;
-  basis: "flat" | "per_partner" | "per_member" | "percent" | "varies" | "none";
-  when?: Applicability[];
-  whenAny?: Applicability[];
+  basis: "flat" | "per_partner" | "per_member" | "percent" | "varies" | "free";
+  /** The tier applies when the profile satisfies this; a tier with no condition is the fallback. */
+  when?: Condition;
   amount?: number;
   online?: number;
   paper?: number;
@@ -128,7 +128,7 @@ export interface FeeTier {
 
 /** Machine-readable fee. `amount` is the standard/base figure; `online`/`paper` apply when they differ. */
 export interface FeeDetail {
-  basis: "flat" | "per_partner" | "per_member" | "percent" | "varies" | "none" | "tiered" | "unknown";
+  basis: "flat" | "per_partner" | "per_member" | "percent" | "varies" | "free" | "tiered" | "unknown";
   amount?: number;
   online?: number;
   paper?: number;
@@ -387,24 +387,15 @@ export interface LocalItem {
   /** Machine-readable form of `deadline` for data without an `rrule`. */
   due?: Due;
   url?: string[];
-  /**
-   * NAICS code prefixes (2 to 6 digits). When present, the item applies only if the business's `naics` starts with
-   * one of them, so a business that gave no code does not get it.
-   */
-  naics?: string[];
   /** Level of government that issues the item when it is not the state (industry items only); defaults to `state`. */
   jurisdiction?: "city" | "county";
   /** Date (YYYY-MM-DD) this item was checked against its official page; overrides the entry's `checkedOn`. */
   checkedOn?: string;
-  /** Tags; the item applies if any matches. */
-  appliesTo: Array<(typeof APPLIES_TO)[number]>;
   /**
-   * Conditions on the business profile that must all hold for the item to be returned, beyond the `appliesTo` tags
-   * (for example `activities in ["lodging"]`). A list-valued profile field matches when any entry does.
+   * When the item applies: a tree of profile comparisons, named groups and `all` / `any` / `not` (see `Condition`).
+   * An item without one applies to every business at its place.
    */
-  appliesWhen?: Applicability[];
-  /** Alternative conditions; at least one must hold when present. */
-  appliesWhenAny?: Applicability[];
+  appliesWhen?: Condition;
   /** Situations in which the item does not apply even when it otherwise would. */
   exemptions?: string[];
   /**
@@ -421,8 +412,6 @@ export interface LocalItem {
   verificationLevel?: (typeof VERIFICATION_LEVELS)[number];
   /** A verified rule may still need a prompt when its applicability cannot be determined from the profile. */
   kind?: "prompt";
-  /** Profile `activities` that trigger the item even when the NAICS code does not match. */
-  activities?: string[];
   /** License classification, for example the CSLB class "C-10". */
   classification?: string;
   /** Set when a special district, not the city or county, issues the item. */
@@ -460,8 +449,6 @@ export interface CountyJurisdiction {
   checkedOn?: string;
   /** Official page, or pages, backing a `none` status. */
   sourceUrl?: string[];
-  /** Code of a shared explanation in `data/local-notes.json`; resolved into `note` on load. Not together with `note`. */
-  reason?: string;
   note?: string;
   items: LocalItem[];
 }
@@ -487,8 +474,6 @@ export interface LocalJurisdiction {
   checkedOn: string;
   /** Official page, or pages, backing a `none` status. */
   sourceUrl?: string[];
-  /** Code of a shared explanation in `data/local-notes.json`; resolved into `note` on load. Not together with `note`. */
-  reason?: string;
   /** Short explanation shown to maintainers (for example what the city does require instead). */
   note?: string;
   items: LocalItem[];

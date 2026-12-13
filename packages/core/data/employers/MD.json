@@ -1,43 +1,48 @@
 [
   {
-    "id": "md.marylandsaves-registration",
+    "id": "marylandsaves-registration",
     "title": "Register with MarylandSaves or certify a retirement plan exemption",
     "category": "registration",
     "authority": "MarylandSaves (Maryland Supplemental Retirement Plans)",
     "description": "Employers in business at least two calendar years with at least one employee and an automated payroll system must register or certify another qualified plan; the state notifies each employer of its date. There is no penalty, but participating or certifying waives the $300 annual report fee.",
-    "frequency": "ongoing",
-    "url": ["https://www.marylandsaves.org/employers"],
-    "appliesTo": ["employees"],
-    "appliesWhen": [
-      {
-        "field": "businessAgeYears",
-        "op": ">=",
-        "value": 2,
-        "description": "Has been in business for at least two calendar years"
-      },
-      {
-        "field": "hasAutomatedPayrollSystem",
-        "op": "==",
-        "value": true,
-        "description": "Uses an automated payroll system"
-      },
-      {
-        "field": "hasQualifiedRetirementPlan",
-        "op": "!=",
-        "value": true,
-        "description": "Does not sponsor a qualified retirement plan"
-      }
-    ],
-    "checkedOn": "2026-10-16",
-    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"],
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["marylandsaves-org-employers"],
+    "appliesWhen": {
+      "all": [
+        {
+          "group": "employees"
+        },
+        {
+          "field": "businessAgeYears",
+          "op": ">=",
+          "value": 2
+        },
+        {
+          "field": "hasAutomatedPayrollSystem",
+          "op": "==",
+          "value": true
+        },
+        {
+          "field": "hasQualifiedRetirementPlan",
+          "op": "!=",
+          "value": true
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "none",
       "note": "There is no penalty; participating or certifying waives the $300 annual report fee."
-    }
+    },
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"]
   }
 ]

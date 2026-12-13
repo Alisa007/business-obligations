@@ -5,12 +5,24 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Breaking changes
+
+- **data:** the stored city, county, duty, employer and industry JSON has a new shape (`schema/local-item.schema.json`, `cities.schema.json`, `counties.schema.json`). The data is not a public import, but anyone who copied or validated against it must update:
+  - one `appliesWhen` condition tree (`all` / `any` / `not` / `{ "group": ... }` / `{ field, op, value }`) replaces `appliesTo`, `naics`, `activities`, `appliesWhenAny` and the id-keyed checks in code; NAICS scope is the new `startsWith` operator; condition `description` text is gone (the UI words conditions itself)
+  - `schema/condition.schema.json` (generated from `src/condition-meta.ts`) rejects an unknown field, an operator or value that does not fit the field, and an `activities` value outside `ACTIVITIES`
+  - `sources` are ids into a per-state registry, `data/sources/<XX>.json`, instead of URLs on each item
+  - `verified: { on, level }` replaces `checkedOn`, `verificationLevel` and `kind: "prompt"`; `schedule` replaces `rrule`, `frequency`, `anchor`, `opens`, `deadline` and `deadlineNote`
+  - `fee` and `penalty` are left out until researched (no more `{ basis: "unknown" }`); the fee basis `none` is now `free`
+  - a place has `name` (not `city` / `county`), `verified.on`, `sources` and an `idPrefix` that item ids are written relative to; a place with no items has no `items` key
+  - shared text is `{ "ref": ... }` into `data/texts.json`, which replaces `data/local-notes.json` and `reason`
+- **result:** `ComplianceItem.appliesWhen` is one `Condition`, not an array of comparisons, and its comparisons have no `description`; `FeeDetail.tiers[].when` is a `Condition` and `whenAny` is gone. `allHold` and `anyHold` are replaced by `satisfies`; `validateCondition` and `leaves` are new. Fee basis `none` is `free` in `FeeDetail`, `ItemCost` and the result schema
+
 ### Changed
 
 - **data:** one-time requirements no longer sit under "Recurring, no date set": plan reviews, takeover and new-facility food permits (about 45 California county and city items, e.g. Berkeley, San Diego), Berkeley's short-term rental certification, Oakland's short-stay zoning check, Brawley's hotel zoning check and the Long Beach and San Pablo rental registrations are now `once` or `per_event`
 - **data:** Pasadena's two overlapping hotel lodging tax items are one (`pasadena-ca.lodging-tax-guide`, due the 20th, with the tax and district rates); `pasadena.hotel-tot-tbid` is removed
 - **engine:** `foodService` on the resolved profile is now true for every sign of serving food: set by the caller, `industry: "restaurant"`, a NAICS 722 code, or the `food_service` activity. Rules read that one field instead of each repeating the four checks, so a business that lists the `food_service` activity now also gets the food-service health permit and the California fast-food wage prompt that a restaurant already did
-- **engine:** the entity checks that rules repeated (taxed as a corporation, C corporation, nonprofit, sole proprietorship, unincorporated, professional entity) are named helpers in `entity.ts`, and the meaning of each `appliesTo` tag on a seed item is one table in `rules/local.ts`
+- **engine:** the entity checks that rules repeated (taxed as a corporation, C corporation, nonprofit, sole proprietorship, unincorporated, professional entity) are named helpers in `entity.ts`, and the groups a seed item can name in `appliesWhen` are defined once, in `groups.ts`
 
 ### Removed
 

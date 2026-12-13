@@ -1,59 +1,75 @@
 [
   {
-    "id": "ct.myctsavings-registration",
+    "id": "myctsavings-registration",
     "title": "Register with MyCTSavings or certify a retirement plan exemption",
     "category": "registration",
     "authority": "MyCTSavings (Connecticut Retirement Security Authority)",
     "description": "Private employers with five or more employees (at least five earning $5,000 or more in the prior year) and no qualified plan must offer MyCTSavings or certify an exemption on the portal. Deadlines moved from March 30, 2023 to August 31, 2023 and then annual; the current date was not confirmed. A 2023 law-firm alert found no penalty for failing to certify.",
-    "frequency": "ongoing",
-    "url": ["https://www.myctsavings.com/employers"],
-    "appliesTo": ["employees"],
-    "checkedOn": "2026-10-16",
-    "appliesWhen": [
-      {
-        "field": "employeeCount",
-        "op": ">=",
-        "value": 5,
-        "description": "5 or more employees in the state"
-      }
-    ],
-    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"],
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["myctsavings-com-employers"],
+    "appliesWhen": {
+      "all": [
+        {
+          "group": "employees"
+        },
+        {
+          "field": "employeeCount",
+          "op": ">=",
+          "value": 5
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "none",
       "note": "A 2023 law-firm alert found no penalty for failing to certify."
-    }
+    },
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"]
   },
   {
-    "id": "ct.harassment-prevention-training",
+    "id": "harassment-prevention-training",
     "title": "Train employees on sexual harassment prevention",
     "category": "recordkeeping",
     "authority": "Connecticut Commission on Human Rights and Opportunities",
     "description": "Employers with three or more employees must give two hours of training to all employees within six months of hire, and to supervisors regardless of employer size; supplemental training is required periodically (sources say every 10 years or every three).",
-    "frequency": "ongoing",
-    "url": ["https://portal.ct.gov/chro"],
-    "appliesTo": ["employees"],
-    "checkedOn": "2026-10-16",
-    "appliesWhen": [
-      {
-        "field": "employeeCount",
-        "op": ">=",
-        "value": 3,
-        "description": "3 or more employees in the state"
-      }
-    ],
-    "feeDetail": {
+    "sources": ["portal-ct-gov-chro"],
+    "appliesWhen": {
+      "all": [
+        {
+          "group": "employees"
+        },
+        {
+          "field": "employeeCount",
+          "op": ">=",
+          "value": 3
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "fee": {
       "basis": "varies",
-      "note": "The cost depends on the training provider and the number of employees."
+      "note": {
+        "ref": "the-cost-depends-on-the-training-provider"
+      }
     },
     "penalty": {
       "basis": "flat",
       "amount": 750,
       "note": "Law-firm summaries of Public Act 19-16: employers that fail to provide the required training can be fined up to $750."
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   }
 ]

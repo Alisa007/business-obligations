@@ -1,87 +1,120 @@
 [
   {
-    "city": "Edison",
-    "status": "rules",
-    "note": "No official township page on general registration was found; door-to-door and tobacco rules exist by code.",
+    "name": "Edison",
     "counties": ["Middlesex"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["edisonnj-91a12"],
+    "note": "No official township page on general registration was found; door-to-door and tobacco rules exist by code.",
+    "idPrefix": "edison",
     "items": [
       {
-        "id": "edison.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Edison",
         "category": "license",
         "authority": "Edison local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://www.edisonnj.org/Departments/Fire-Division"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["edisonnj-91a12"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.edisonnj.org/Departments/Fire-Division"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Elizabeth",
-    "status": "rules",
-    "note": "No official city page on general licensing was found.",
+    "name": "Elizabeth",
     "counties": ["Union"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["elizabethnj-org-35-business"],
+    "note": "No official city page on general licensing was found.",
+    "idPrefix": "elizabeth",
     "items": [
       {
-        "id": "elizabeth.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Elizabeth",
         "category": "license",
         "authority": "Elizabeth local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://www.elizabethnj.org/35/Business"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["elizabethnj-org-35-business"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.elizabethnj.org/35/Business"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Jersey City",
-    "note": "Penalties for late filing were not stated on the city's payroll tax page.",
+    "name": "Jersey City",
     "counties": ["Hudson"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["jerseycitynj-07746"],
+    "note": "Penalties for late filing were not stated on the city's payroll tax page.",
+    "idPrefix": "jerseycity",
     "items": [
       {
-        "id": "jerseycity.payroll-tax-registration",
+        "id": "payroll-tax-registration",
         "title": "Register for the Jersey City payroll tax",
         "category": "registration",
         "authority": "City of Jersey City Payroll Tax Unit",
         "description": "Employers with a Jersey City zip code register once, online, through the city's payment portal before they file. Employers with quarterly gross payroll under $2,500 are exempt, and so are the wages of Jersey City residents.",
-        "frequency": "once",
-        "deadline": "Before the first return is due",
-        "url": ["https://www.jerseycitynj.gov/cityhall/finance/taxes/payrolltaxfaq"],
-        "appliesTo": ["employees"],
-        "appliesWhen": [
-          {
-            "field": "quarterlyPayrollUsd",
-            "op": ">=",
-            "value": 2500,
-            "description": "Quarterly gross payroll is at least $2,500"
-          }
-        ],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["jerseycitynj-07746"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "quarterlyPayrollUsd",
+              "op": ">=",
+              "value": 2500
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once",
+          "text": "Before the first return is due"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
@@ -89,529 +122,732 @@
         }
       },
       {
-        "id": "jerseycity.payroll-tax",
+        "id": "payroll-tax",
         "title": "File and pay the Jersey City payroll tax",
         "category": "payment",
         "authority": "City of Jersey City Payroll Tax Unit",
         "description": "Employers located in Jersey City pay a 1% tax on gross payroll, generally the amount reported on federal Form 941, and file each quarter. The tax cannot be deducted from employees' wages, and a postmark does not count as the payment date.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-        "url": ["https://www.jerseycitynj.gov/cityhall/finance/taxes/payrolltaxfaq"],
-        "appliesTo": ["employees"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["jerseycitynj-07746"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
           "note": "The city's published pages give no penalty amount; vendor summaries describe interest only."
         }
       }
-    ],
-    "sourceUrl": ["https://www.jerseycitynj.gov/cityhall/finance/taxes/payrolltaxfaq"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Newark",
+    "name": "Newark",
     "counties": ["Essex"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["newarknj-9b857"],
+    "idPrefix": "newark",
     "items": [
       {
-        "id": "newark.employer-payroll-tax",
+        "id": "employer-payroll-tax",
         "title": "File Newark employer payroll tax returns",
         "category": "payment",
         "authority": "City of Newark Department of Finance",
         "description": "Employers with payroll in Newark register with the city and file quarterly returns for the 1% employer payroll tax.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-        "url": ["https://www.newarknj.gov/DocumentCenter/View/1475/Payroll-Tax-Booklet-2022-PDF"],
-        "appliesTo": ["employees"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["newarknj-9b857"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.newarknj.gov/DocumentCenter/View/1475/Payroll-Tax-Booklet-2022-PDF"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Paterson",
+    "name": "Paterson",
     "counties": ["Passaic"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["patersonnj-0a8ab"],
+    "idPrefix": "paterson",
     "items": [
       {
-        "id": "paterson.mercantile-license",
+        "id": "mercantile-license",
         "title": "Hold a Paterson mercantile license",
         "category": "license",
         "authority": "City of Paterson Mercantile Licensing",
         "description": "City ordinance requires businesses operating in Paterson to register and obtain a mercantile license; operating a business, trade or occupation without one is prohibited.",
-        "frequency": "ongoing",
-        "url": ["https://patersonnj.gov/department/division.php?fDD=9-140"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
+        "sources": ["patersonnj-0a8ab"],
+        "schedule": {
+          "frequency": "ongoing"
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://patersonnj.gov/department/division.php?fDD=9-140"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Trenton",
+    "name": "Trenton",
     "counties": ["Mercer"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["trentonnj-6b93d"],
+    "idPrefix": "trenton",
     "items": [
       {
-        "id": "trenton.business-license",
+        "id": "business-license",
         "title": "Hold a Trenton business license",
         "category": "license",
         "authority": "City of Trenton City Clerk",
         "description": "Businesses with a permanent location or branch in Trenton in the Chapter 146 categories need an annual city license from the City Clerk, which also requires a current New Jersey business registration. The 2011 ordinance fee schedule sets $300 per location for merchants and retail sales and $500 for wholesalers and manufacturers; other categories differ, and the codified schedule may have been amended.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31",
-        "deadline": "January 31 (renewal applications from December 1)",
-        "url": ["https://trentonnj.org/DocumentCenter/View/4042/2012-BUSINESS-LICENSE-ORDINANCE"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["trentonnj-6b93d"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31",
+          "text": "January 31 (renewal applications from December 1)"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The 2011 ordinance schedule sets $300 per location for merchants and retail sales and $500 for wholesalers and manufacturers; other categories differ."
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://trentonnj.org/DocumentCenter/View/4042/2012-BUSINESS-LICENSE-ORDINANCE"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Clifton",
+    "name": "Clifton",
+    "counties": ["Passaic"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "clifton",
     "items": [
       {
-        "id": "clifton.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Clifton",
         "category": "license",
         "authority": "Clifton local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Passaic"]
+    ]
   },
   {
-    "city": "Bayonne",
+    "name": "Bayonne",
+    "counties": ["Hudson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "bayonne",
     "items": [
       {
-        "id": "bayonne.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Bayonne",
         "category": "license",
         "authority": "Bayonne local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Hudson"]
+    ]
   },
   {
-    "city": "East Orange",
+    "name": "East Orange",
+    "counties": ["Essex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "east-orange",
     "items": [
       {
-        "id": "east-orange.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in East Orange",
         "category": "license",
         "authority": "East Orange local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Essex"]
+    ]
   },
   {
-    "city": "Camden",
+    "name": "Camden",
+    "counties": ["Camden"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "camden",
     "items": [
       {
-        "id": "camden.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Camden",
         "category": "license",
         "authority": "Camden local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Camden"]
+    ]
   },
   {
-    "city": "Passaic",
+    "name": "Passaic",
+    "counties": ["Passaic"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "passaic",
     "items": [
       {
-        "id": "passaic.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Passaic",
         "category": "license",
         "authority": "Passaic local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Passaic"]
+    ]
   },
   {
-    "city": "Union City",
+    "name": "Union City",
+    "counties": ["Hudson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "union-city-nj",
     "items": [
       {
-        "id": "union-city-nj.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Union City",
         "category": "license",
         "authority": "Union City local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Hudson"]
+    ]
   },
   {
-    "city": "Vineland",
+    "name": "Vineland",
+    "counties": ["Cumberland"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "vineland",
     "items": [
       {
-        "id": "vineland.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Vineland",
         "category": "license",
         "authority": "Vineland local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Cumberland"]
+    ]
   },
   {
-    "city": "Hoboken",
+    "name": "Hoboken",
+    "counties": ["Hudson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "hoboken",
     "items": [
       {
-        "id": "hoboken.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Hoboken",
         "category": "license",
         "authority": "Hoboken local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Hudson"]
+    ]
   },
   {
-    "city": "Plainfield",
+    "name": "Plainfield",
+    "counties": ["Union"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "plainfield-nj",
     "items": [
       {
-        "id": "plainfield-nj.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Plainfield",
         "category": "license",
         "authority": "Plainfield local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Union"]
+    ]
   },
   {
-    "city": "New Brunswick",
+    "name": "New Brunswick",
+    "counties": ["Middlesex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "new-brunswick",
     "items": [
       {
-        "id": "new-brunswick.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in New Brunswick",
         "category": "license",
         "authority": "New Brunswick local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Middlesex"]
+    ]
   },
   {
-    "city": "Perth Amboy",
+    "name": "Perth Amboy",
+    "counties": ["Middlesex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "perth-amboy",
     "items": [
       {
-        "id": "perth-amboy.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Perth Amboy",
         "category": "license",
         "authority": "Perth Amboy local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Middlesex"]
+    ]
   },
   {
-    "city": "West New York",
+    "name": "West New York",
+    "counties": ["Hudson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "west-new-york",
     "items": [
       {
-        "id": "west-new-york.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in West New York",
         "category": "license",
         "authority": "West New York local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Hudson"]
+    ]
   },
   {
-    "city": "Sayreville",
+    "name": "Sayreville",
+    "counties": ["Middlesex"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "sayreville",
     "items": [
       {
-        "id": "sayreville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Sayreville",
         "category": "license",
         "authority": "Sayreville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Middlesex"]
+    ]
   },
   {
-    "city": "Hackensack",
+    "name": "Hackensack",
+    "counties": ["Bergen"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "hackensack",
     "items": [
       {
-        "id": "hackensack.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Hackensack",
         "category": "license",
         "authority": "Hackensack local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Bergen"]
+    ]
   },
   {
-    "city": "Linden",
+    "name": "Linden",
+    "counties": ["Union"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["nj-5873f"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "linden",
     "items": [
       {
-        "id": "linden.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Linden",
         "category": "license",
         "authority": "Linden local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["nj-5873f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.nj.gov/state/bac/assets/pdf/how/regsiter-a-trade-name.pdf"],
-    "counties": ["Union"]
+    ]
   }
 ]

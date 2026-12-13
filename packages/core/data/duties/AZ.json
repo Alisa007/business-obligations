@@ -1,46 +1,52 @@
 [
   {
-    "id": "az.unclaimed-property-report",
+    "id": "unclaimed-property-report",
     "title": "File the annual unclaimed property holder report (Arizona)",
     "category": "filing",
     "authority": "Arizona unclaimed property program",
     "description": "Businesses holding property that has gone unclaimed — uncashed payroll or vendor checks, customer credits and refunds, unused gift cards, deposits — must report and turn it over to the state each year, after sending the owner a due diligence notice before the deadline. The annual report and payment are due November 1 for general property. Reports and payment are due before November 1. Which state's law applies depends on the owner's last known address, or the business's state of incorporation when there is none, so a business can owe reports to several states.",
-    "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=1",
-    "url": ["https://azdor.gov/unclaimed-property/holders-report-property"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["azdor-72aee"],
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=1"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "percent",
       "percentPerMonth": 1.5,
       "note": "Interest of 1.5% per month or fraction of a month on property remitted late (A.R.S. 44-326); a civil penalty applies to willful failures.",
       "rate": 1.5
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   },
   {
-    "id": "az.data-breach-notification",
+    "id": "data-breach-notification",
     "title": "Notify residents and regulators of a data breach within 45 days (Arizona)",
     "category": "filing",
     "authority": "Arizona Attorney General",
     "description": "If personal information of residents of the state is acquired without authorization, notify affected residents within 45 days of discovering the breach and the Attorney General if more than 1,000 residents are affected (Ariz. Rev. Stat. 18-552). This is an event-driven duty, so it has no calendar date. Sources in the PR describe the state's rule in different words; check the statute for the exact trigger and content of the notice.",
-    "frequency": "per_event",
-    "url": ["https://www.azag.gov/consumer/data-breach"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["azag-22dd7"],
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "per_item",
       "note": "The attorney general may impose a civil penalty up to the lesser of $10,000 per affected individual or their economic loss, capped at $500,000 per breach, for knowing and willful violations (Arizona Revised Statutes 18-552).",
       "perUnit": 10000,
       "max": 500000
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   }
 ]

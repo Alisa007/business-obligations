@@ -1,79 +1,94 @@
 [
   {
-    "city": "Columbia",
+    "name": "Columbia",
     "counties": ["Boone"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["como-35992"],
+    "idPrefix": "columbia-mo",
     "items": [
       {
-        "id": "columbia-mo.business-license",
+        "id": "business-license",
         "title": "Renew Columbia business license",
         "category": "license",
         "authority": "City of Columbia Business Licenses",
         "description": "Businesses in Columbia hold an annual business license, renewed online with the license number from the renewal postcard.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.como.gov/?p=8900"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["como-35992"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "varies",
           "note": "A local business publication reports the fee is based on gross receipts at 25 cents per $1,000, with a $75 minimum and a $25 renewal processing fee."
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.como.gov/?p=8900"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Independence",
+    "name": "Independence",
     "counties": ["Jackson"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["independencemo-a5896"],
+    "idPrefix": "independence-mo",
     "items": [
       {
-        "id": "independence-mo.business-license",
+        "id": "business-license",
         "title": "Renew Independence business license",
         "category": "license",
         "authority": "City of Independence Regulated Industries Division",
         "description": "Business licenses are effective for one year from the month issued and renewed each year; the fee scales with projected gross receipts.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "deadline": "Anniversary of the month issued",
-        "url": [
-          "https://independencemo.gov/government/city-departments/community-development/business-license-liquor-license-and-employee-permitting"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["independencemo-a5896"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued",
+          "text": "Anniversary of the month issued"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The city's guide charges $75 for gross receipts up to $25,000 and $75 plus $0.31 per $1,000 over that."
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "sourceUrl": [
-      "https://independencemo.gov/government/city-departments/community-development/business-license-liquor-license-and-employee-permitting"
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Kansas City",
+    "name": "Kansas City",
     "counties": ["Jackson", "Clay", "Platte"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["kcmo-917cf"],
+    "idPrefix": "kansascity",
     "items": [
       {
-        "id": "kansascity.business-license",
+        "id": "business-license",
         "title": "Obtain and renew Kansas City business license",
         "category": "license",
         "authority": "City of Kansas City, Missouri Finance Department",
         "description": "New businesses register (Form RD-100) and file the business license (Form RD-105) within 60 days of opening, renewing by March 1 each year; the fee depends on prior-year gross receipts.",
-        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1",
-        "url": ["https://www.kcmo.gov/city-hall/departments/finance"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["kcmo-917cf"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The license tax depends on the business's classification and receipts under the city's schedule."
         },
@@ -86,19 +101,22 @@
         }
       },
       {
-        "id": "kansascity.earnings-profits-tax",
+        "id": "earnings-profits-tax",
         "title": "File Kansas City earnings and profits tax return (RD-108)",
         "category": "filing",
         "authority": "City of Kansas City, Missouri Finance Department",
         "description": "Businesses pay the 1% tax on net profits (return due April 15, even in a loss year) while the earnings tax remains in effect.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-        "deadlineNote": "calendar-year filers",
-        "url": ["https://www.kcmo.gov/city-hall/departments/finance"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file; the tax is the amount the return reports."
+        "sources": ["kcmo-917cf"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+          "note": "calendar-year filers"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -109,19 +127,25 @@
         }
       },
       {
-        "id": "kansascity.earnings-tax-withholding",
+        "id": "earnings-tax-withholding",
         "title": "Withhold and remit Kansas City earnings tax (RD-110)",
         "category": "payment",
         "authority": "City of Kansas City, Missouri Finance Department",
         "description": "Employers withhold the 1% earnings tax for employees who live or work in the city and file the quarterly return.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10",
-        "anchor": "assigned",
-        "url": ["https://www.kcmo.gov/city-hall/departments/finance"],
-        "appliesTo": ["employees"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["kcmo-917cf"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10",
+          "anchor": "assigned"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -131,395 +155,546 @@
           "note": "The city's RD-110 instructions: 5% of the withheld amount per month, up to 25%, plus interest."
         }
       }
-    ],
-    "sourceUrl": ["https://www.kcmo.gov/city-hall/departments/finance"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Lee's Summit",
-    "status": "rules",
-    "note": "City letters confirm an annual renewal but with license-specific penalty dates; no single date was found.",
+    "name": "Lee's Summit",
     "counties": ["Jackson", "Cass"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityofls-31e7f"],
+    "note": "City letters confirm an annual renewal but with license-specific penalty dates; no single date was found.",
+    "idPrefix": "lee-s-summit",
     "items": [
       {
-        "id": "lee-s-summit.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lee's Summit",
         "category": "license",
         "authority": "Lee's Summit local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://cityofls.net/development-services/doing-business/business-and-contractor-licensing"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["cityofls-31e7f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "sourceUrl": [
-      "https://cityofls.net/development-services/doing-business/business-and-contractor-licensing"
-    ],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Springfield",
-    "status": "rules",
-    "note": "Only a third-party listing (December 31) was found for the renewal; the city's own page was not confirmed.",
+    "name": "Springfield",
     "counties": ["Greene", "Christian"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["springfieldmo-0942e"],
+    "note": "Only a third-party listing (December 31) was found for the renewal; the city's own page was not confirmed.",
+    "idPrefix": "springfield-mo",
     "items": [
       {
-        "id": "springfield-mo.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Springfield",
         "category": "license",
         "authority": "Springfield local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://www.springfieldmo.gov/2171/Business-License-Applications"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["springfieldmo-0942e"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.springfieldmo.gov/2171/Business-License-Applications"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "St. Louis",
+    "name": "St. Louis",
     "counties": ["St. Louis City"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["stlouismo-58fc8"],
+    "idPrefix": "stlouis",
     "items": [
       {
-        "id": "stlouis.business-earnings-tax",
+        "id": "business-earnings-tax",
         "title": "File St. Louis business earnings tax return",
         "category": "filing",
         "authority": "City of St. Louis Collector of Revenue, Earnings Tax Department",
         "description": "Businesses located in or working in the City of St. Louis pay a 1% tax on business earnings; account application Form E-9; return due April 15 (calendar year).",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-        "deadlineNote": "calendar-year filers",
-        "url": ["https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file; the tax is the amount the return reports."
+        "sources": ["stlouismo-58fc8"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+          "note": "calendar-year filers"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       },
       {
-        "id": "stlouis.payroll-expense-tax",
+        "id": "payroll-expense-tax",
         "title": "File St. Louis payroll expense tax and earnings tax withholding (P-10/W-10)",
         "category": "payment",
         "authority": "City of St. Louis Collector of Revenue, Earnings Tax Department",
         "description": "Employers pay the 0.5% payroll expense tax and withhold earnings tax for employees working in the city, filing quarterly.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-        "url": ["https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/"],
-        "appliesTo": ["employees"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["stlouismo-58fc8"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "O'Fallon",
+    "name": "O'Fallon",
+    "counties": ["Saint Charles"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-52b7c"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "o-fallon",
     "items": [
       {
-        "id": "o-fallon.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in O'Fallon",
         "category": "license",
         "authority": "O'Fallon local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-52b7c"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-    "counties": ["Saint Charles"]
+    ]
   },
   {
-    "city": "St. Charles",
+    "name": "St. Charles",
+    "counties": ["Saint Charles"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-52b7c"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "st-charles",
     "items": [
       {
-        "id": "st-charles.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in St. Charles",
         "category": "license",
         "authority": "St. Charles local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-52b7c"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-    "counties": ["Saint Charles"]
+    ]
   },
   {
-    "city": "St. Joseph",
+    "name": "St. Joseph",
+    "counties": ["Buchanan", "Andrew"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-52b7c"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "st-joseph",
     "items": [
       {
-        "id": "st-joseph.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in St. Joseph",
         "category": "license",
         "authority": "St. Joseph local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-52b7c"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-    "counties": ["Buchanan", "Andrew"]
+    ]
   },
   {
-    "city": "Blue Springs",
+    "name": "Blue Springs",
+    "counties": ["Jackson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-52b7c"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "blue-springs",
     "items": [
       {
-        "id": "blue-springs.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Blue Springs",
         "category": "license",
         "authority": "Blue Springs local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-52b7c"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-    "counties": ["Jackson"]
+    ]
   },
   {
-    "city": "St. Peters",
+    "name": "St. Peters",
+    "counties": ["Saint Charles"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-52b7c"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "st-peters",
     "items": [
       {
-        "id": "st-peters.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in St. Peters",
         "category": "license",
         "authority": "St. Peters local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-52b7c"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-    "counties": ["Saint Charles"]
+    ]
   },
   {
-    "city": "Joplin",
+    "name": "Joplin",
+    "counties": ["Jasper"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-52b7c"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "joplin",
     "items": [
       {
-        "id": "joplin.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Joplin",
         "category": "license",
         "authority": "Joplin local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-52b7c"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-    "counties": ["Jasper"]
+    ]
   },
   {
-    "city": "Florissant",
+    "name": "Florissant",
+    "counties": ["St. Louis"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-52b7c"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "florissant",
     "items": [
       {
-        "id": "florissant.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Florissant",
         "category": "license",
         "authority": "Florissant local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-52b7c"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-    "counties": ["St. Louis"]
+    ]
   },
   {
-    "city": "Wentzville",
+    "name": "Wentzville",
+    "counties": ["Saint Charles"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-52b7c"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "wentzville",
     "items": [
       {
-        "id": "wentzville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Wentzville",
         "category": "license",
         "authority": "Wentzville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-52b7c"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-    "counties": ["Saint Charles"]
+    ]
   },
   {
-    "city": "Chesterfield",
+    "name": "Chesterfield",
+    "counties": ["St. Louis"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-52b7c"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "chesterfield",
     "items": [
       {
-        "id": "chesterfield.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Chesterfield",
         "category": "license",
         "authority": "Chesterfield local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-52b7c"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-    "counties": ["St. Louis"]
+    ]
   },
   {
-    "city": "Jefferson City",
+    "name": "Jefferson City",
+    "counties": ["Cole"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-52b7c"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "jefferson-city",
     "items": [
       {
-        "id": "jefferson-city.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Jefferson City",
         "category": "license",
         "authority": "Jefferson City local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-52b7c"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.mo.gov/business/corporations/fictitious_faq"],
-    "counties": ["Cole"]
+    ]
   }
 ]

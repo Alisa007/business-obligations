@@ -1,1087 +1,1475 @@
 [
   {
-    "county": "Autauga",
+    "name": "Autauga",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "autauga",
     "items": [
       {
-        "id": "autauga.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Autauga County business personal property return",
         "category": "filing",
         "authority": "Autauga County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Baldwin",
+    "name": "Baldwin",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "idPrefix": "baldwin-al",
     "items": [
       {
-        "id": "baldwin-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Baldwin County business personal property return",
         "category": "filing",
         "authority": "Baldwin County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       },
       {
-        "id": "baldwin-al.lodging-tax-return",
+        "id": "lodging-tax-return",
         "title": "File the Baldwin County lodging tax return",
         "category": "filing",
         "authority": "Baldwin County Sales and Use Tax Department",
         "description": "Baldwin County's sales, use and rental taxes, which cover lodging, are filed and paid electronically through My Alabama Taxes by 4 p.m. Central on the 20th of the month after the month of the taxable transactions (next business day if a weekend or holiday). Returns are monthly at first, and a return is required even with no taxable activity. Call 251-972-6844 with questions about the county portion of an account. The link is the state's local lodgings tax FAQ (the county's own page moved).",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
-        "url": ["https://www.revenue.alabama.gov/faqs/local-lodgings-tax/"],
-        "appliesTo": ["all"],
-        "appliesWhen": [
-          {
-            "field": "activities",
-            "op": "in",
-            "value": ["lodging"],
-            "description": "Operates a hotel, motel or short-term rental"
-          }
-        ],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["revenue-f62c1"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["lodging"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The county's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-county-s-published-pages-for-this-item"
+          }
         }
       },
       {
-        "id": "baldwin-al.county-sales-tax-return",
+        "id": "county-sales-tax-return",
         "title": "File the Baldwin County sales, use and rental tax return",
+        "category": "filing",
         "authority": "Baldwin County Sales and Use Tax Department",
         "description": "Baldwin County's sales, use and rental taxes are filed and paid electronically through My Alabama Taxes by 4 p.m. Central on the 20th of the month after the period (next business day if a weekend or holiday). New filers file monthly, and a return is required even with no taxable activity; quarterly or annual filing can be requested in writing after 12 months. Questions about the county portion: 251-972-6844.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
-        "url": ["https://www.revenue.alabama.gov/faqs/local-lodgings-tax/"],
-        "appliesTo": ["sells_goods"],
-        "category": "filing",
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["revenue-f62c1"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The county's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-county-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Barbour",
+    "name": "Barbour",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "barbour-al",
     "items": [
       {
-        "id": "barbour-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Barbour County business personal property return",
         "category": "filing",
         "authority": "Barbour County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Bibb",
+    "name": "Bibb",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "bibb-al",
     "items": [
       {
-        "id": "bibb-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Bibb County business personal property return",
         "category": "filing",
         "authority": "Bibb County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Blount",
+    "name": "Blount",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "blount-al",
     "items": [
       {
-        "id": "blount-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Blount County business personal property return",
         "category": "filing",
         "authority": "Blount County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Bullock",
+    "name": "Bullock",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "bullock",
     "items": [
       {
-        "id": "bullock.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Bullock County business personal property return",
         "category": "filing",
         "authority": "Bullock County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Butler",
+    "name": "Butler",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "butler-al",
     "items": [
       {
-        "id": "butler-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Butler County business personal property return",
         "category": "filing",
         "authority": "Butler County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Calhoun",
+    "name": "Calhoun",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "calhoun-al",
     "items": [
       {
-        "id": "calhoun-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Calhoun County business personal property return",
         "category": "filing",
         "authority": "Calhoun County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Chambers",
+    "name": "Chambers",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "chambers-al",
     "items": [
       {
-        "id": "chambers-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Chambers County business personal property return",
         "category": "filing",
         "authority": "Chambers County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Cherokee",
+    "name": "Cherokee",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "cherokee-al",
     "items": [
       {
-        "id": "cherokee-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Cherokee County business personal property return",
         "category": "filing",
         "authority": "Cherokee County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Chilton",
+    "name": "Chilton",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "chilton",
     "items": [
       {
-        "id": "chilton.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Chilton County business personal property return",
         "category": "filing",
         "authority": "Chilton County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Choctaw",
+    "name": "Choctaw",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "choctaw-al",
     "items": [
       {
-        "id": "choctaw-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Choctaw County business personal property return",
         "category": "filing",
         "authority": "Choctaw County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Clarke",
+    "name": "Clarke",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "clarke-al",
     "items": [
       {
-        "id": "clarke-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Clarke County business personal property return",
         "category": "filing",
         "authority": "Clarke County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Clay",
+    "name": "Clay",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "clay-al",
     "items": [
       {
-        "id": "clay-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Clay County business personal property return",
         "category": "filing",
         "authority": "Clay County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Cleburne",
+    "name": "Cleburne",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "cleburne-al",
     "items": [
       {
-        "id": "cleburne-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Cleburne County business personal property return",
         "category": "filing",
         "authority": "Cleburne County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Coffee",
+    "name": "Coffee",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "coffee-al",
     "items": [
       {
-        "id": "coffee-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Coffee County business personal property return",
         "category": "filing",
         "authority": "Coffee County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Colbert",
+    "name": "Colbert",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "colbert",
     "items": [
       {
-        "id": "colbert.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Colbert County business personal property return",
         "category": "filing",
         "authority": "Colbert County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Conecuh",
+    "name": "Conecuh",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "conecuh",
     "items": [
       {
-        "id": "conecuh.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Conecuh County business personal property return",
         "category": "filing",
         "authority": "Conecuh County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Coosa",
+    "name": "Coosa",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "coosa",
     "items": [
       {
-        "id": "coosa.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Coosa County business personal property return",
         "category": "filing",
         "authority": "Coosa County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Covington",
+    "name": "Covington",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "covington-al",
     "items": [
       {
-        "id": "covington-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Covington County business personal property return",
         "category": "filing",
         "authority": "Covington County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Crenshaw",
+    "name": "Crenshaw",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "crenshaw",
     "items": [
       {
-        "id": "crenshaw.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Crenshaw County business personal property return",
         "category": "filing",
         "authority": "Crenshaw County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Cullman",
+    "name": "Cullman",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "cullman",
     "items": [
       {
-        "id": "cullman.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Cullman County business personal property return",
         "category": "filing",
         "authority": "Cullman County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Dale",
+    "name": "Dale",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "dale",
     "items": [
       {
-        "id": "dale.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Dale County business personal property return",
         "category": "filing",
         "authority": "Dale County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Dallas",
+    "name": "Dallas",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "dallas-al",
     "items": [
       {
-        "id": "dallas-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Dallas County business personal property return",
         "category": "filing",
         "authority": "Dallas County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "DeKalb",
+    "name": "DeKalb",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "dekalb-al",
     "items": [
       {
-        "id": "dekalb-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File DeKalb County business personal property return",
         "category": "filing",
         "authority": "DeKalb County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Elmore",
+    "name": "Elmore",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "elmore-al",
     "items": [
       {
-        "id": "elmore-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Elmore County business personal property return",
         "category": "filing",
         "authority": "Elmore County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Escambia",
+    "name": "Escambia",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "escambia",
     "items": [
       {
-        "id": "escambia.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Escambia County business personal property return",
         "category": "filing",
         "authority": "Escambia County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Etowah",
+    "name": "Etowah",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "etowah",
     "items": [
       {
-        "id": "etowah.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Etowah County business personal property return",
         "category": "filing",
         "authority": "Etowah County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Fayette",
+    "name": "Fayette",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "fayette-al",
     "items": [
       {
-        "id": "fayette-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Fayette County business personal property return",
         "category": "filing",
         "authority": "Fayette County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Franklin",
+    "name": "Franklin",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "franklin-al",
     "items": [
       {
-        "id": "franklin-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Franklin County business personal property return",
         "category": "filing",
         "authority": "Franklin County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Geneva",
+    "name": "Geneva",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "geneva",
     "items": [
       {
-        "id": "geneva.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Geneva County business personal property return",
         "category": "filing",
         "authority": "Geneva County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Greene",
+    "name": "Greene",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "greene-al",
     "items": [
       {
-        "id": "greene-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Greene County business personal property return",
         "category": "filing",
         "authority": "Greene County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Hale",
+    "name": "Hale",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "hale-al",
     "items": [
       {
-        "id": "hale-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Hale County business personal property return",
         "category": "filing",
         "authority": "Hale County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Henry",
+    "name": "Henry",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "henry-al",
     "items": [
       {
-        "id": "henry-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Henry County business personal property return",
         "category": "filing",
         "authority": "Henry County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Houston",
+    "name": "Houston",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "houston-al",
     "items": [
       {
-        "id": "houston-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Houston County business personal property return",
         "category": "filing",
         "authority": "Houston County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Jackson",
+    "name": "Jackson",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "jackson-al",
     "items": [
       {
-        "id": "jackson-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Jackson County business personal property return",
         "category": "filing",
         "authority": "Jackson County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Jefferson",
+    "name": "Jefferson",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "idPrefix": "jefferson-al",
     "items": [
       {
-        "id": "jefferson-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Jefferson County business personal property return",
         "category": "filing",
         "authority": "Jefferson County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       },
       {
-        "id": "jefferson-al.lodging-tax-return",
+        "id": "lodging-tax-return",
         "title": "File the Jefferson County lodging tax return",
         "category": "filing",
         "authority": "Jefferson County Department of Revenue",
         "description": "The lodgings tax return (Form LL) must be postmarked by the 20th of the month after the reporting period; most filers use My Alabama Taxes (select Jefferson County, code 7537) and must not file both on paper and electronically. The tax applies to rentals of fewer than 180 days. Some cities in the county levy their own lodging taxes.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
-        "url": [
-          "https://www.jccal.org/Sites/Jefferson_County/Documents/Revenue/Business%20Tax%20Returns/Lodgings%20Tax%20Return.pdf"
-        ],
-        "appliesTo": ["all"],
-        "appliesWhen": [
-          {
-            "field": "activities",
-            "op": "in",
-            "value": ["lodging"],
-            "description": "Operates a hotel, motel or short-term rental"
-          }
-        ],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["jccal-7f4a0"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["lodging"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The county's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-county-s-published-pages-for-this-item"
+          }
         }
       },
       {
-        "id": "jefferson-al.county-sales-tax-return",
+        "id": "county-sales-tax-return",
         "title": "File the Jefferson County sales tax return",
+        "category": "filing",
         "authority": "Jefferson County Department of Revenue",
         "description": "Jefferson County collects its own sales tax, separate from the state's. The return and payment must reach the county Department of Revenue by the 20th of the month after the period, filed through My Alabama Taxes (select Jefferson County; do not also file on paper). Since January 1, 2025 the general and special revenue sales taxes are one return; seller's use tax and consumer's use tax each need their own return. A late return costs 10% of the tax (minimum $50) plus interest; a 5% discount applies to tax up to $100 and 2% above that if paid before the 20th.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
-        "url": ["https://paca.jccal.org/763/Frequently-Asked-Questions"],
-        "appliesTo": ["sells_goods"],
-        "category": "filing",
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["paca-6503f"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -1090,352 +1478,472 @@
           "note": "The county's sales tax form: the greater of 10% of the tax or $50 for late filing, plus a separate 10% for late payment."
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Lamar",
+    "name": "Lamar",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "lamar-al",
     "items": [
       {
-        "id": "lamar-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Lamar County business personal property return",
         "category": "filing",
         "authority": "Lamar County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Lauderdale",
+    "name": "Lauderdale",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "lauderdale-al",
     "items": [
       {
-        "id": "lauderdale-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Lauderdale County business personal property return",
         "category": "filing",
         "authority": "Lauderdale County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Lawrence",
+    "name": "Lawrence",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "lawrence-al",
     "items": [
       {
-        "id": "lawrence-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Lawrence County business personal property return",
         "category": "filing",
         "authority": "Lawrence County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Lee",
+    "name": "Lee",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "lee-al",
     "items": [
       {
-        "id": "lee-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Lee County business personal property return",
         "category": "filing",
         "authority": "Lee County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Limestone",
+    "name": "Limestone",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "limestone-al",
     "items": [
       {
-        "id": "limestone-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Limestone County business personal property return",
         "category": "filing",
         "authority": "Limestone County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Lowndes",
+    "name": "Lowndes",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "lowndes-al",
     "items": [
       {
-        "id": "lowndes-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Lowndes County business personal property return",
         "category": "filing",
         "authority": "Lowndes County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Macon",
+    "name": "Macon",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "macon-al",
     "items": [
       {
-        "id": "macon-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Macon County business personal property return",
         "category": "filing",
         "authority": "Macon County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Madison",
+    "name": "Madison",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "note": "Alabama taxes lodging at the state level and not every county or city lodging tax is state-administered; Madison County's own lodging tax rules were not found. Madison County runs its own Sales Tax Department (256-532-3498); the page read gives a 15th-of-the-month due date only for beer, wine and liquor excise taxes, so the general sales tax due date is unconfirmed.",
+    "idPrefix": "madison-al",
     "items": [
       {
-        "id": "madison-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Madison County business personal property return",
         "category": "filing",
         "authority": "Madison County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "note": "Alabama taxes lodging at the state level and not every county or city lodging tax is state-administered; Madison County's own lodging tax rules were not found. Madison County runs its own Sales Tax Department (256-532-3498); the page read gives a 15th-of-the-month due date only for beer, wine and liquor excise taxes, so the general sales tax due date is unconfirmed.",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Marengo",
+    "name": "Marengo",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "marengo",
     "items": [
       {
-        "id": "marengo.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Marengo County business personal property return",
         "category": "filing",
         "authority": "Marengo County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Marion",
+    "name": "Marion",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "marion-al",
     "items": [
       {
-        "id": "marion-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Marion County business personal property return",
         "category": "filing",
         "authority": "Marion County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Marshall",
+    "name": "Marshall",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "marshall-al",
     "items": [
       {
-        "id": "marshall-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Marshall County business personal property return",
         "category": "filing",
         "authority": "Marshall County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Mobile",
+    "name": "Mobile",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "idPrefix": "mobile-al",
     "items": [
       {
-        "id": "mobile-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Mobile County business personal property return",
         "category": "filing",
         "authority": "Mobile County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       },
       {
-        "id": "mobile-al.lodging-tax-return",
+        "id": "lodging-tax-return",
         "title": "File the Mobile County lodging tax return",
         "category": "filing",
         "authority": "Mobile County License Commission",
         "description": "Lodging returns are due on or before the 20th of the month after the month the tax accrued; the county recommends filing through My Alabama Taxes (ONE SPOT). Late returns pay the greater of 10% or $50, and late payments 10%; a zero return filed on time avoids the $50 minimum. Operators in the City of Mobile also file the city's lodging tax form.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
-        "url": ["https://www.mobilecountylc.gov/information/sales-tax/penalty"],
-        "appliesTo": ["all"],
-        "appliesWhen": [
-          {
-            "field": "activities",
-            "op": "in",
-            "value": ["lodging"],
-            "description": "Operates a hotel, motel or short-term rental"
-          }
-        ],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["mobilecountylc-8b277"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["lodging"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -1444,18 +1952,24 @@
         }
       },
       {
-        "id": "mobile-al.county-sales-tax-return",
+        "id": "county-sales-tax-return",
         "title": "File the Mobile County sales and use tax return",
+        "category": "filing",
         "authority": "Mobile County License Commission",
         "description": "Mobile County's sales, use, lease and lodging tax returns are due on the 20th of the month after the period, filed through ONE SPOT in My Alabama Taxes (EFT by 4 p.m. Central). The general rate is 1.5% (1% county plus 0.5% school tax, not reported separately). A late return costs the greater of 10% or $50, a zero return must still be filed on time, and there is no on-time discount (penalty page dated 2016; confirm current rules). Phone 251-574-4800.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20",
-        "url": ["https://www.mobilecountylc.gov/information/sales-tax/penalty"],
-        "appliesTo": ["sells_goods"],
-        "category": "filing",
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["mobilecountylc-8b277"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -1464,496 +1978,674 @@
           "note": "Greater of 10% or $50 for a late return (penalty page dated 2016; confirm current rules)."
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Monroe",
+    "name": "Monroe",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "monroe-al",
     "items": [
       {
-        "id": "monroe-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Monroe County business personal property return",
         "category": "filing",
         "authority": "Monroe County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Montgomery",
+    "name": "Montgomery",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "note": "Montgomery County's lodging tax rules were not checked. Whether the county's sales tax is state-administered or self-administered was not confirmed (see the Department of Revenue's list of self-administered localities).",
+    "idPrefix": "montgomery-al",
     "items": [
       {
-        "id": "montgomery-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Montgomery County business personal property return",
         "category": "filing",
         "authority": "Montgomery County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "note": "Montgomery County's lodging tax rules were not checked. Whether the county's sales tax is state-administered or self-administered was not confirmed (see the Department of Revenue's list of self-administered localities).",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Morgan",
+    "name": "Morgan",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "morgan-al",
     "items": [
       {
-        "id": "morgan-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Morgan County business personal property return",
         "category": "filing",
         "authority": "Morgan County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Perry",
+    "name": "Perry",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "perry-al",
     "items": [
       {
-        "id": "perry-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Perry County business personal property return",
         "category": "filing",
         "authority": "Perry County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Pickens",
+    "name": "Pickens",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "pickens-al",
     "items": [
       {
-        "id": "pickens-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Pickens County business personal property return",
         "category": "filing",
         "authority": "Pickens County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Pike",
+    "name": "Pike",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "pike-al",
     "items": [
       {
-        "id": "pike-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Pike County business personal property return",
         "category": "filing",
         "authority": "Pike County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Randolph",
+    "name": "Randolph",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "randolph-al",
     "items": [
       {
-        "id": "randolph-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Randolph County business personal property return",
         "category": "filing",
         "authority": "Randolph County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Russell",
+    "name": "Russell",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "russell-al",
     "items": [
       {
-        "id": "russell-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Russell County business personal property return",
         "category": "filing",
         "authority": "Russell County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Shelby",
+    "name": "Shelby",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "shelby-al",
     "items": [
       {
-        "id": "shelby-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Shelby County business personal property return",
         "category": "filing",
         "authority": "Shelby County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "St. Clair",
+    "name": "St. Clair",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "st-clair-al",
     "items": [
       {
-        "id": "st-clair-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File St. Clair County business personal property return",
         "category": "filing",
         "authority": "St. Clair County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Sumter",
+    "name": "Sumter",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "sumter-al",
     "items": [
       {
-        "id": "sumter-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Sumter County business personal property return",
         "category": "filing",
         "authority": "Sumter County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Talladega",
+    "name": "Talladega",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "talladega",
     "items": [
       {
-        "id": "talladega.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Talladega County business personal property return",
         "category": "filing",
         "authority": "Talladega County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Tallapoosa",
+    "name": "Tallapoosa",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "tallapoosa",
     "items": [
       {
-        "id": "tallapoosa.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Tallapoosa County business personal property return",
         "category": "filing",
         "authority": "Tallapoosa County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Tuscaloosa",
+    "name": "Tuscaloosa",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "note": "Tuscaloosa County's lodging tax rules were not checked. Whether the county's sales tax is state-administered or self-administered was not confirmed (see the Department of Revenue's list of self-administered localities).",
+    "idPrefix": "tuscaloosa-al",
     "items": [
       {
-        "id": "tuscaloosa-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Tuscaloosa County business personal property return",
         "category": "filing",
         "authority": "Tuscaloosa County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-16",
-    "note": "Tuscaloosa County's lodging tax rules were not checked. Whether the county's sales tax is state-administered or self-administered was not confirmed (see the Department of Revenue's list of self-administered localities).",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Walker",
+    "name": "Walker",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "walker-al",
     "items": [
       {
-        "id": "walker-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Walker County business personal property return",
         "category": "filing",
         "authority": "Walker County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Washington",
+    "name": "Washington",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "washington-al",
     "items": [
       {
-        "id": "washington-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Washington County business personal property return",
         "category": "filing",
         "authority": "Washington County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Wilcox",
+    "name": "Wilcox",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "wilcox-al",
     "items": [
       {
-        "id": "wilcox-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Wilcox County business personal property return",
         "category": "filing",
         "authority": "Wilcox County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "county": "Winston",
+    "name": "Winston",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "idPrefix": "winston-al",
     "items": [
       {
-        "id": "winston-al.business-personal-property",
+        "id": "business-personal-property",
         "title": "File Winston County business personal property return",
         "category": "filing",
         "authority": "Winston County property tax assessing official",
-        "description": "Alabama business personal property returns are filed with the county assessing official; late returns carry a penalty. The county's own page was not individually confirmed; the state's guidance applies and the return goes to the county.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": ["https://www.revenue.alabama.gov/oppal-ready-for-personal-property-returns-through-jan-31/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file the return; the personal property tax is billed on the assessed value at the local rate."
+        "description": {
+          "ref": "alabama-business-personal-property-returns-are-f"
+        },
+        "sources": ["revenue-13832"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the-2"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
-          "note": "10% penalty plus fees added to the tax bill when the return is not filed by the third Monday in January (Ala. Code 40-7-22)."
+          "note": {
+            "ref": "10-penalty-plus-fees-added-to-the"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   }
 ]

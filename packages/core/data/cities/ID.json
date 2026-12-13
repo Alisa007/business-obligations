@@ -1,257 +1,315 @@
 [
   {
-    "city": "Boise",
-    "status": "rules",
-    "note": "The City Clerk requires licenses for specific business types and services; no blanket general business license is listed.",
+    "name": "Boise",
     "counties": ["Ada"],
-    "sourceUrl": ["https://cityclerk.cityofboise.org/licensing/"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-13"
+    },
+    "sources": ["cityclerk-51411"],
+    "note": "The City Clerk requires licenses for specific business types and services; no blanket general business license is listed.",
+    "idPrefix": "boise",
     "items": [
       {
-        "id": "boise.home-occupation-permit",
+        "id": "home-occupation-permit",
         "title": "Obtain a Boise home occupation permit when required",
         "category": "permit",
         "authority": "City of Boise Planning and Development Services",
         "description": "A business operated from a Boise home requires a home occupation permit when the city’s home-business conditions apply; zoning approval should be confirmed before operating.",
-        "frequency": "once",
-        "url": ["https://www.cityofboise.org/media/3862/pds-smallbusinessstartup-onlineguide.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
+        "sources": ["cityofboise-36c2a"],
+        "schedule": {
+          "frequency": "once"
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       },
       {
-        "id": "boise.building-permit",
+        "id": "building-permit",
         "title": "Obtain a Boise building permit when required",
         "category": "permit",
         "authority": "City of Boise Planning and Development Services",
         "description": "Boise’s building and development codes require the applicable permit for regulated construction and alterations; the city’s code directs applicants to the Planning and Development Services Building Division.",
-        "frequency": "once",
-        "url": ["https://codelibrary.amlegal.com/codes/boise_id/latest/boise/0-0-0-10165"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["codelibrary-52a0f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-13"
+    ]
   },
   {
-    "city": "Meridian",
-    "status": "none",
-    "sourceUrl": ["https://dir.meridiancity.org/city-clerk/license-and-permit-applications/"],
-    "note": "The City Clerk says the city does not require a general business license; specific activities (pawnbrokers, precious metal dealers, alcohol and others) need a license or permit.",
+    "name": "Meridian",
     "counties": ["Ada"],
-    "items": [],
-    "checkedOn": "2026-10-13"
-  },
-  {
-    "city": "Nampa",
     "status": "none",
-    "sourceUrl": ["https://www.cityofnampa.us/1602/FAQs"],
-    "note": "The city does not issue general business licenses; licenses are required only for specific types of businesses such as alcohol, solicitors, pawnbrokers and alarm installers.",
-    "counties": ["Canyon"],
-    "items": [],
-    "checkedOn": "2026-10-13"
+    "verified": {
+      "on": "2026-10-13"
+    },
+    "sources": ["dir-68fbf"],
+    "note": "The City Clerk says the city does not require a general business license; specific activities (pawnbrokers, precious metal dealers, alcohol and others) need a license or permit."
   },
   {
-    "city": "Caldwell",
+    "name": "Nampa",
+    "counties": ["Canyon"],
+    "status": "none",
+    "verified": {
+      "on": "2026-10-13"
+    },
+    "sources": ["cityofnampa-us-1602-faqs"],
+    "note": "The city does not issue general business licenses; licenses are required only for specific types of businesses such as alcohol, solicitors, pawnbrokers and alarm installers."
+  },
+  {
+    "name": "Caldwell",
+    "counties": ["Canyon"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-0d145"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "caldwell",
     "items": [
       {
-        "id": "caldwell.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Caldwell",
         "category": "license",
         "authority": "Caldwell local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://sos.idaho.gov/business-services-resources/business-entities-assumed-business-names-faq/"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-0d145"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://sos.idaho.gov/business-services-resources/business-entities-assumed-business-names-faq/"
-    ],
-    "counties": ["Canyon"]
+    ]
   },
   {
-    "city": "Idaho Falls",
+    "name": "Idaho Falls",
+    "counties": ["Bonneville"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-0d145"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "idaho-falls",
     "items": [
       {
-        "id": "idaho-falls.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Idaho Falls",
         "category": "license",
         "authority": "Idaho Falls local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://sos.idaho.gov/business-services-resources/business-entities-assumed-business-names-faq/"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-0d145"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://sos.idaho.gov/business-services-resources/business-entities-assumed-business-names-faq/"
-    ],
-    "counties": ["Bonneville"]
+    ]
   },
   {
-    "city": "Pocatello",
+    "name": "Pocatello",
+    "counties": ["Bannock"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-0d145"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "pocatello",
     "items": [
       {
-        "id": "pocatello.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Pocatello",
         "category": "license",
         "authority": "Pocatello local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://sos.idaho.gov/business-services-resources/business-entities-assumed-business-names-faq/"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-0d145"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://sos.idaho.gov/business-services-resources/business-entities-assumed-business-names-faq/"
-    ],
-    "counties": ["Bannock"]
+    ]
   },
   {
-    "city": "Coeur d'Alene",
+    "name": "Coeur d'Alene",
+    "counties": ["Kootenai"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-0d145"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "coeur-d-alene",
     "items": [
       {
-        "id": "coeur-d-alene.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Coeur d'Alene",
         "category": "license",
         "authority": "Coeur d'Alene local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://sos.idaho.gov/business-services-resources/business-entities-assumed-business-names-faq/"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-0d145"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://sos.idaho.gov/business-services-resources/business-entities-assumed-business-names-faq/"
-    ],
-    "counties": ["Kootenai"]
+    ]
   },
   {
-    "city": "Twin Falls",
+    "name": "Twin Falls",
+    "counties": ["Twin Falls"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-0d145"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "twin-falls",
     "items": [
       {
-        "id": "twin-falls.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Twin Falls",
         "category": "license",
         "authority": "Twin Falls local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://sos.idaho.gov/business-services-resources/business-entities-assumed-business-names-faq/"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-0d145"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://sos.idaho.gov/business-services-resources/business-entities-assumed-business-names-faq/"
-    ],
-    "counties": ["Twin Falls"]
+    ]
   },
   {
-    "city": "Post Falls",
+    "name": "Post Falls",
+    "counties": ["Kootenai"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-0d145"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "post-falls",
     "items": [
       {
-        "id": "post-falls.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Post Falls",
         "category": "license",
         "authority": "Post Falls local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://sos.idaho.gov/business-services-resources/business-entities-assumed-business-names-faq/"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-0d145"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://sos.idaho.gov/business-services-resources/business-entities-assumed-business-names-faq/"
-    ],
-    "counties": ["Kootenai"]
+    ]
   }
 ]

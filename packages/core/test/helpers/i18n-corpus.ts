@@ -63,9 +63,6 @@ export function collectCorpus(root = path.join(import.meta.dirname, "..", ".."),
         for (const e of it.exemptions ?? []) {
           add(e, "exemption", it.ruleId, it.id);
         }
-        for (const w of it.appliesWhen ?? []) {
-          add(w.description, "appliesWhen", it.ruleId, it.id);
-        }
         add(it.cost?.note, "costNote", it.ruleId, it.id);
         add(it.penalty?.note, "penaltyNote", it.ruleId, it.id);
         for (const c of it.upcomingChanges ?? []) {

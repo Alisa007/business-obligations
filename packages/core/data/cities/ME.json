@@ -1,29 +1,32 @@
 [
   {
-    "city": "Portland",
-    "status": "rules",
+    "name": "Portland",
     "counties": ["Cumberland"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["portlandmaine-gov-business"],
     "note": "Portland’s Business License Administrator coordinates applications and interdepartmental approvals under licensing ordinances; requirements are activity-specific, so confirm the applicable license before operating.",
-    "sourceUrl": ["https://www.portlandmaine.gov/business"],
+    "idPrefix": "portland",
     "items": [
       {
-        "id": "portland.activity-license",
+        "id": "activity-license",
         "title": "Confirm Portland activity-specific business licensing",
         "category": "license",
         "authority": "City of Portland Business License Administrator",
         "description": "Portland’s Business License Administrator coordinates applications and interdepartmental approvals under licensing ordinances; requirements are activity-specific, so confirm the applicable license before operating.",
-        "frequency": "once",
-        "url": ["https://www.portlandmaine.gov/business"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
+        "sources": ["portlandmaine-gov-business"],
+        "schedule": {
+          "frequency": "once"
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18"
+    ]
   }
 ]

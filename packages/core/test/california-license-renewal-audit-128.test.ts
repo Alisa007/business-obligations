@@ -127,7 +127,7 @@ describe("California city licensing corrections (batch 128)", () => {
     }
     if (city === "City Of Industry") {
       expect(items[0]!.description).toContain("does not charge business-license or renewal fees");
-      expect(items[0]!.cost).toMatchObject({ basis: "none", amount: 0 });
+      expect(items[0]!.cost).toMatchObject({ basis: "free", amount: 0 });
     }
   });
 });

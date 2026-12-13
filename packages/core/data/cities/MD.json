@@ -1,171 +1,237 @@
 [
   {
-    "city": "Baltimore",
+    "name": "Baltimore",
     "counties": ["Baltimore City"],
-    "checkedOn": "2026-10-19",
-    "sourceUrl": ["https://finance.baltimorecity.gov/bureaus/collections"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "sources": ["finance-4f152"],
+    "idPrefix": "baltimore",
     "items": [
       {
-        "id": "baltimore.traders-license",
+        "id": "traders-license",
         "title": "Obtain and renew Maryland trader's license from the Baltimore City Clerk of the Circuit Court",
         "category": "license",
         "authority": "Clerk of the Circuit Court for Baltimore City",
         "description": "A retail or wholesale seller in a fixed location needs a trader's license from the Clerk of the Circuit Court. The license year runs May 1 to April 30, the fee rises with the average commercial inventory (from $15, up to $2,125 in Baltimore City), and renewal requires proof that state taxes are paid or covered by a payment arrangement.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
-        "url": ["https://www.marylandcomptroller.gov/businesses/new-business/license-faq.html"],
-        "appliesTo": ["sells_goods"],
-        "deadlineNote": "license year ends",
-        "feeDetail": {
-          "basis": "varies",
-          "min": 15,
-          "note": "by average inventory; up to $2,125 in Baltimore City"
+        "sources": ["marylandcomptr-89041"],
+        "appliesWhen": {
+          "group": "sells_goods"
         },
-        "checkedOn": "2026-10-18",
-        "penalty": {
-          "basis": "unknown"
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+          "note": "license year ends"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": "by average inventory; up to $2,125 in Baltimore City",
+          "min": 15
+        },
+        "verified": {
+          "on": "2026-10-18"
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Frederick",
+    "name": "Frederick",
+    "counties": ["Frederick"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dat-77ebc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "frederick",
     "items": [
       {
-        "id": "frederick.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Frederick",
         "category": "license",
         "authority": "Frederick local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dat.maryland.gov/sdat%20forms/nameappl.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dat-77ebc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dat.maryland.gov/sdat%20forms/nameappl.pdf"],
-    "counties": ["Frederick"]
+    ]
   },
   {
-    "city": "Gaithersburg",
+    "name": "Gaithersburg",
+    "counties": ["Montgomery"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dat-77ebc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "gaithersburg",
     "items": [
       {
-        "id": "gaithersburg.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Gaithersburg",
         "category": "license",
         "authority": "Gaithersburg local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dat.maryland.gov/sdat%20forms/nameappl.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dat-77ebc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dat.maryland.gov/sdat%20forms/nameappl.pdf"],
-    "counties": ["Montgomery"]
+    ]
   },
   {
-    "city": "Rockville",
+    "name": "Rockville",
+    "counties": ["Montgomery"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dat-77ebc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "rockville",
     "items": [
       {
-        "id": "rockville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Rockville",
         "category": "license",
         "authority": "Rockville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dat.maryland.gov/sdat%20forms/nameappl.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dat-77ebc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dat.maryland.gov/sdat%20forms/nameappl.pdf"],
-    "counties": ["Montgomery"]
+    ]
   },
   {
-    "city": "Bowie",
+    "name": "Bowie",
+    "counties": ["Prince George's"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dat-77ebc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "bowie",
     "items": [
       {
-        "id": "bowie.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Bowie",
         "category": "license",
         "authority": "Bowie local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dat.maryland.gov/sdat%20forms/nameappl.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dat-77ebc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dat.maryland.gov/sdat%20forms/nameappl.pdf"],
-    "counties": ["Prince George's"]
+    ]
   },
   {
-    "city": "Hagerstown",
+    "name": "Hagerstown",
+    "counties": ["Washington"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dat-77ebc"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "hagerstown",
     "items": [
       {
-        "id": "hagerstown.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Hagerstown",
         "category": "license",
         "authority": "Hagerstown local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://dat.maryland.gov/sdat%20forms/nameappl.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["dat-77ebc"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dat.maryland.gov/sdat%20forms/nameappl.pdf"],
-    "counties": ["Washington"]
+    ]
   }
 ]

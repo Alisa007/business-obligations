@@ -104,7 +104,7 @@ describe("California local rules", () => {
     expect(zoning?.kind).toBe("prompt");
     expect(zoning?.description).toContain("without a separate home occupation permit");
     expect(domestic.find((i) => i.title.includes("home business registry exemption"))?.cost).toMatchObject({
-      basis: "none",
+      basis: "free",
       amount: 0,
     });
     expect(domestic.some((i) => i.title.includes("whether to obtain a Palo Alto Business Registry"))).toBe(

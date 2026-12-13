@@ -207,6 +207,53 @@ function checkLocalItem(where, item, ownerChecked) {
   }
 }
 
+// ---- the stored shape, read back as the audit's checks expect it ---------------------------------------------------------------
+const texts = read("data/texts.json");
+const registries = {};
+const registry = (code) => (registries[code] ??= read(`data/sources/${code}.json`));
+/** Resolves `{ref}` text references anywhere in a value. */
+const resolveTexts = (v) =>
+  Array.isArray(v)
+    ? v.map(resolveTexts)
+    : v && typeof v === "object"
+      ? Object.keys(v).length === 1 && typeof v.ref === "string"
+        ? texts[v.ref]
+        : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, resolveTexts(x)]))
+      : v;
+/** A place from data/cities or data/counties, with the fields the checks read (`city` or `county`, `checkedOn`, urls). */
+function legacyPlace(code, e, kind) {
+  const urls = (ids) => ids?.map((id) => registry(code)[id]);
+  const place = {
+    ...e,
+    [kind]: e.name,
+    checkedOn: e.verified?.on,
+    note: e.note === undefined ? undefined : resolveTexts(e.note),
+    sourceUrl: urls(e.sources),
+    items: (e.items ?? []).map((it) => {
+      const { id, sources, schedule = {}, fee, penalty, verified, ...rest } = resolveTexts(it);
+      return {
+        ...rest,
+        id: id.includes(".") ? id : `${e.idPrefix}.${id}`,
+        url: urls(sources),
+        appliesTo: ["all"],
+        rrule: schedule.rrule,
+        anchor: schedule.anchor,
+        opens: schedule.opens,
+        frequency: schedule.frequency,
+        deadline: schedule.text,
+        deadlineNote: schedule.note,
+        feeDetail: fee ?? { basis: "unknown" },
+        penalty: penalty ?? { basis: "unknown" },
+        checkedOn: verified?.on,
+      };
+    }),
+  };
+  delete place.name;
+  delete place.verified;
+  delete place.sources;
+  return place;
+}
+
 let cityEntries = 0,
   countyEntries = 0;
 const stateFiles = fs
@@ -214,8 +261,8 @@ const stateFiles = fs
   .filter((f) => f.endsWith(".json"))
   .map((f) => f.slice(0, 2));
 for (const code of stateFiles) {
-  const countyList = read(`data/counties/${code}.json`);
-  const cityList = read(`data/cities/${code}.json`);
+  const countyList = read(`data/counties/${code}.json`).map((e) => legacyPlace(code, e, "county"));
+  const cityList = read(`data/cities/${code}.json`).map((e) => legacyPlace(code, e, "city"));
   const zc = zipCounties.get(code) ?? new Set();
   const zcNorm = new Set([...zc].map(normalize));
 
@@ -442,7 +489,7 @@ const sampled = [];
 for (const code of stateFiles) {
   const cities = read(`data/cities/${code}.json`);
   for (const city of cities) {
-    sampled.push({ state: code, city: city.city, county: city.counties?.[0] });
+    sampled.push({ state: code, city: city.name, county: city.counties?.[0] });
   }
 }
 const byJurisdiction = { federal: 0, state: 0, county: 0, city: 0 };

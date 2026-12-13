@@ -1,47 +1,52 @@
 [
   {
-    "city": "Charleston",
+    "name": "Charleston",
     "counties": ["Charleston", "Berkeley"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://charleston-sc.gov/134/Business-License-Information"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["charlestonsc-607e1"],
+    "idPrefix": "charleston-sc",
     "items": [
       {
-        "id": "charleston-sc.business-license",
+        "id": "business-license",
         "title": "Renew City of Charleston business license",
         "category": "license",
         "authority": "City of Charleston Revenue Collections Division",
         "description": "Business licenses expire April 30 each year and are renewed on the previous year's gross income; the city's page gives the fee as payable by May 31 with penalties after June 30.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
-        "url": ["https://charleston-sc.gov/134/Business-License-Information"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
+        "sources": ["charlestonsc-607e1"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Columbia",
+    "name": "Columbia",
     "counties": ["Richland", "Lexington"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://businesslicensing.columbiasc.gov/new-business-license/"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["businesslicens-fce67"],
+    "idPrefix": "columbia-sc",
     "items": [
       {
-        "id": "columbia-sc.business-license",
+        "id": "business-license",
         "title": "Renew City of Columbia business license",
         "category": "license",
         "authority": "City of Columbia Business Licenses Division",
         "description": "Business licenses expire April 30 each year; a 5% penalty accrues per month from May 1.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
-        "url": ["https://businesslicensing.columbiasc.gov/business-license-renewal/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
+        "sources": ["businesslicens-4014d"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
         },
         "penalty": {
           "basis": "percent",
@@ -50,231 +55,326 @@
           "note": "5% a month from May 1."
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "North Charleston",
+    "name": "North Charleston",
+    "counties": ["Charleston", "Dorchester"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-39381"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "north-charleston",
     "items": [
       {
-        "id": "north-charleston.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in North Charleston",
         "category": "license",
         "authority": "North Charleston local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.sc.gov/online-filings/business-entities"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-39381"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.sc.gov/online-filings/business-entities"],
-    "counties": ["Charleston", "Dorchester"]
+    ]
   },
   {
-    "city": "Mount Pleasant",
+    "name": "Mount Pleasant",
+    "counties": ["Charleston"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-39381"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "mount-pleasant",
     "items": [
       {
-        "id": "mount-pleasant.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Mount Pleasant",
         "category": "license",
         "authority": "Mount Pleasant local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.sc.gov/online-filings/business-entities"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-39381"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.sc.gov/online-filings/business-entities"],
-    "counties": ["Charleston"]
+    ]
   },
   {
-    "city": "Rock Hill",
+    "name": "Rock Hill",
+    "counties": ["York"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-39381"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "rock-hill",
     "items": [
       {
-        "id": "rock-hill.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Rock Hill",
         "category": "license",
         "authority": "Rock Hill local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.sc.gov/online-filings/business-entities"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-39381"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.sc.gov/online-filings/business-entities"],
-    "counties": ["York"]
+    ]
   },
   {
-    "city": "Greenville",
+    "name": "Greenville",
+    "counties": ["Greenville"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-39381"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "greenville-sc",
     "items": [
       {
-        "id": "greenville-sc.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Greenville",
         "category": "license",
         "authority": "Greenville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.sc.gov/online-filings/business-entities"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-39381"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.sc.gov/online-filings/business-entities"],
-    "counties": ["Greenville"]
+    ]
   },
   {
-    "city": "Summerville",
+    "name": "Summerville",
+    "counties": ["Dorchester", "Berkeley"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-39381"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "summerville",
     "items": [
       {
-        "id": "summerville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Summerville",
         "category": "license",
         "authority": "Summerville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.sc.gov/online-filings/business-entities"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-39381"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.sc.gov/online-filings/business-entities"],
-    "counties": ["Dorchester", "Berkeley"]
+    ]
   },
   {
-    "city": "Goose Creek",
+    "name": "Goose Creek",
+    "counties": ["Berkeley"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-39381"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "goose-creek",
     "items": [
       {
-        "id": "goose-creek.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Goose Creek",
         "category": "license",
         "authority": "Goose Creek local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.sc.gov/online-filings/business-entities"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-39381"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.sc.gov/online-filings/business-entities"],
-    "counties": ["Berkeley"]
+    ]
   },
   {
-    "city": "Greer",
+    "name": "Greer",
+    "counties": ["Greenville"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-39381"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "greer",
     "items": [
       {
-        "id": "greer.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Greer",
         "category": "license",
         "authority": "Greer local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.sc.gov/online-filings/business-entities"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-39381"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.sc.gov/online-filings/business-entities"],
-    "counties": ["Greenville"]
+    ]
   },
   {
-    "city": "Sumter",
+    "name": "Sumter",
+    "counties": ["Sumter"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-39381"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "sumter",
     "items": [
       {
-        "id": "sumter.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Sumter",
         "category": "license",
         "authority": "Sumter local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.sc.gov/online-filings/business-entities"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-39381"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.sc.gov/online-filings/business-entities"],
-    "counties": ["Sumter"]
+    ]
   }
 ]

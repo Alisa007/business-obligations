@@ -1,59 +1,70 @@
 [
   {
-    "city": "Cheyenne",
-    "status": "rules",
+    "name": "Cheyenne",
     "counties": ["Laramie"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cheyennecity-org-business"],
     "note": "Cheyenne directs businesses to its licensing applications and city departments; the city licensing guide says to confirm with the City Clerk whether a license or permit is required before operating.",
-    "sourceUrl": ["https://www.cheyennecity.org/Business"],
+    "idPrefix": "cheyenne",
     "items": [
       {
-        "id": "cheyenne.business-license",
+        "id": "business-license",
         "title": "Confirm the required Cheyenne business license",
         "category": "license",
         "authority": "City of Cheyenne City Clerk",
         "description": "Cheyenne directs businesses to its licensing applications and city departments; the city licensing guide says to confirm with the City Clerk whether a license or permit is required before operating.",
-        "frequency": "once",
-        "url": ["https://www.cheyennecity.org/Business"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
+        "sources": ["cheyennecity-org-business"],
+        "schedule": {
+          "frequency": "once"
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Casper",
+    "name": "Casper",
+    "counties": ["Natrona"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-c8403"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "casper",
     "items": [
       {
-        "id": "casper.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Casper",
         "category": "license",
         "authority": "Casper local licensing authority",
         "description": "Casper licenses several city-regulated business and professional activities through Community Development and the City Clerk, including contractors, mechanical and plumbing trades, utility contractors and installers, mobile-home work, water treatment, and health-related businesses; application and renewal fees vary by license class and qualification review is required before permits.",
-        "url": [
-          "https://www.casperwy.gov/UserFiles/Servers/Server_62983/File/Government/Departments/Community%20Development/Building%20%26%20Inspection/Individual%20Contractor%20License%20PDF.pdf"
-        ],
-        "frequency": "once",
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["casperwy-8a0a8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.wyo.gov/Business/Default.aspx"],
-    "counties": ["Natrona"]
+    ]
   }
 ]

@@ -1,100 +1,133 @@
 [
   {
-    "city": "Akron",
+    "name": "Akron",
     "counties": ["Summit"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["akronohio-06a39"],
+    "idPrefix": "akron",
     "items": [
       {
-        "id": "akron.net-profit-tax",
+        "id": "net-profit-tax",
         "title": "File Akron business net profit tax return",
         "category": "filing",
         "authority": "City of Akron Income Tax Division",
         "description": "Businesses with income in Akron file the municipal net profit tax return (2.5% rate).",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-        "deadlineNote": "calendar-year filers",
-        "url": ["https://www.akronohio.gov/cms/INCOMETAX/index.html"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["akronohio-06a39"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+          "note": "calendar-year filers"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.akronohio.gov/cms/INCOMETAX/index.html"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Cincinnati",
+    "name": "Cincinnati",
     "counties": ["Hamilton"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "sources": ["cincinnatioh-c0fad"],
+    "idPrefix": "cincinnati",
     "items": [
       {
-        "id": "cincinnati.business-income-tax",
+        "id": "business-income-tax",
         "title": "File Cincinnati business income tax return",
         "category": "filing",
         "authority": "City of Cincinnati Income Tax Division",
         "description": "Businesses engaged in Cincinnati (rental property, sole proprietorships, partnerships, corporations) file the business net profit return at the city's 1.8% rate.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-        "deadlineNote": "calendar-year filers",
-        "url": ["https://www.cincinnati-oh.gov/finance/income-taxes/due-dates/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file; the tax is the amount the return reports."
+        "sources": ["cincinnatioh-b67ff"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+          "note": "calendar-year filers"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       },
       {
-        "id": "cincinnati.withholding",
+        "id": "withholding",
         "title": "Withhold and remit Cincinnati income tax",
         "category": "payment",
         "authority": "City of Cincinnati Income Tax Division",
         "description": "Employers register for and remit withholding for employees working in Cincinnati.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-        "deadlineNote": "quarterly filers; larger employers deposit monthly or semi-monthly",
-        "url": ["https://www.cincinnati-oh.gov/finance/income-taxes/due-dates/"],
-        "appliesTo": ["employees"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["cincinnatioh-b67ff"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+          "note": "quarterly filers; larger employers deposit monthly or semi-monthly"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.cincinnati-oh.gov/finance/income-taxes/"],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Cleveland",
+    "name": "Cleveland",
     "counties": ["Cuyahoga"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "sources": ["ccaohio-e43c7"],
+    "idPrefix": "cleveland",
     "items": [
       {
-        "id": "cleveland.net-profit-tax",
+        "id": "net-profit-tax",
         "title": "File Cleveland municipal net profit return (CCA)",
         "category": "filing",
         "authority": "Central Collection Agency (CCA)",
         "description": "C and S corporations, partnerships and LLCs doing business in Cleveland file the net profit return with the Central Collection Agency; due the 15th day of the fourth month after fiscal year end.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-        "deadlineNote": "calendar-year filers",
-        "url": ["https://www.ccaohio.gov/due-dates/business-filing"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["ccaohio-d724e"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+          "note": "calendar-year filers"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
@@ -102,19 +135,25 @@
         }
       },
       {
-        "id": "cleveland.withholding",
+        "id": "withholding",
         "title": "Withhold and remit Cleveland municipal income tax (CCA)",
         "category": "payment",
         "authority": "Central Collection Agency (CCA)",
         "description": "Employers withhold and remit municipal income tax through the Central Collection Agency using the employer EIN.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-        "deadlineNote": "quarterly filers; larger employers deposit monthly or semi-monthly",
-        "url": ["https://www.ccaohio.gov/due-dates/business-filing"],
-        "appliesTo": ["employees"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["ccaohio-d724e"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+          "note": "quarterly filers; larger employers deposit monthly or semi-monthly"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -122,31 +161,35 @@
           "note": "The Central Collection Agency's 2026 withholding form states a 50% penalty on each late return or payment, plus interest."
         }
       }
-    ],
-    "sourceUrl": ["https://www.ccaohio.gov/tax-forms/business"],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Columbus",
+    "name": "Columbus",
     "counties": ["Franklin"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "sources": ["columbus-b5806"],
+    "idPrefix": "columbus",
     "items": [
       {
-        "id": "columbus.net-profit-tax",
+        "id": "net-profit-tax",
         "title": "File Columbus municipal net profit tax return",
         "category": "filing",
         "authority": "City of Columbus Income Tax Division (City Auditor)",
         "description": "Businesses (sole proprietorships, partnerships, corporations) with activity in Columbus file the city's annual business net profit return; some businesses may elect to file through the Ohio Department of Taxation.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-        "deadlineNote": "calendar-year filers",
-        "url": [
-          "https://www.columbus.gov/Government/City-Auditor/Income-Tax-Division/Filing-Payment-Information/Filing-Season-Information"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["columbus-1d988"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+          "note": "calendar-year filers"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -155,21 +198,25 @@
         }
       },
       {
-        "id": "columbus.withholding",
+        "id": "withholding",
         "title": "Withhold and remit Columbus municipal income tax",
         "category": "payment",
         "authority": "City of Columbus Income Tax Division (City Auditor)",
         "description": "Employers withhold municipal income tax on wages for work performed in Columbus.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-        "deadlineNote": "quarterly filers; larger employers deposit monthly or semi-monthly",
-        "url": [
-          "https://www.columbus.gov/Government/City-Auditor/Income-Tax-Division/General-Income-Tax-Information"
-        ],
-        "appliesTo": ["employees"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["columbus-fd851"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+          "note": "quarterly filers; larger employers deposit monthly or semi-monthly"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -177,57 +224,73 @@
           "note": "The city's 2026 filing-season page sets a 50% penalty on employer withholding not received on time, plus 9% interest for 2026."
         }
       }
-    ],
-    "sourceUrl": ["https://www.columbus.gov/Government/City-Auditor/Income-Tax-Division"],
-    "checkedOn": "2026-10-19",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Dayton",
-    "status": "rules",
-    "note": "No Dayton-specific business return due date was found in the search results.",
+    "name": "Dayton",
     "counties": ["Montgomery"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["daytonohio-gov-279-tax-forms"],
+    "note": "No Dayton-specific business return due date was found in the search results.",
+    "idPrefix": "dayton",
     "items": [
       {
-        "id": "dayton.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Dayton",
         "category": "license",
         "authority": "Dayton local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://www.daytonohio.gov/279/Tax-Forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["daytonohio-gov-279-tax-forms"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "This entry covers the city's local licenses and taxes generally, each of which carries its own late charge in the municipal code; no single amount is stated."
+          "note": {
+            "ref": "this-entry-covers-the-city-s-local-licenses"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://www.daytonohio.gov/279/Tax-Forms"],
-    "checkedOn": "2026-10-18"
+    ]
   },
   {
-    "city": "Toledo",
+    "name": "Toledo",
     "counties": ["Lucas"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["toledo-oh-gov-pay-taxes"],
+    "idPrefix": "toledo",
     "items": [
       {
-        "id": "toledo.net-profit-tax",
+        "id": "net-profit-tax",
         "title": "File Toledo municipal net profit tax return",
         "category": "filing",
         "authority": "City of Toledo Division of Taxation",
         "description": "Businesses with income in Toledo file the net profit tax return (2.5% rate); partnerships and corporations must have 90% of the tax paid by December 15. A federal extension does not extend the time to pay.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-        "deadlineNote": "calendar-year filers",
-        "url": ["https://toledo.oh.gov/pay-taxes"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["toledo-oh-gov-pay-taxes"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+          "note": "calendar-year filers"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
@@ -235,709 +298,1006 @@
           "note": "The city's estimate worksheets state a 15% penalty plus interest when quarterly estimated payments fall short of the required amount."
         }
       }
-    ],
-    "sourceUrl": ["https://toledo.oh.gov/pay-taxes"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Parma",
+    "name": "Parma",
+    "counties": ["Cuyahoga"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "parma",
     "items": [
       {
-        "id": "parma.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Parma",
         "category": "license",
         "authority": "Parma local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Cuyahoga"]
+    ]
   },
   {
-    "city": "Canton",
+    "name": "Canton",
+    "counties": ["Stark"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "canton",
     "items": [
       {
-        "id": "canton.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Canton",
         "category": "license",
         "authority": "Canton local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Stark"]
+    ]
   },
   {
-    "city": "Lorain",
+    "name": "Lorain",
+    "counties": ["Lorain"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lorain",
     "items": [
       {
-        "id": "lorain.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lorain",
         "category": "license",
         "authority": "Lorain local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Lorain"]
+    ]
   },
   {
-    "city": "Hamilton",
+    "name": "Hamilton",
+    "counties": ["Butler"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "hamilton",
     "items": [
       {
-        "id": "hamilton.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Hamilton",
         "category": "license",
         "authority": "Hamilton local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Butler"]
+    ]
   },
   {
-    "city": "Youngstown",
+    "name": "Youngstown",
+    "counties": ["Mahoning"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "youngstown",
     "items": [
       {
-        "id": "youngstown.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Youngstown",
         "category": "license",
         "authority": "Youngstown local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Mahoning"]
+    ]
   },
   {
-    "city": "Springfield",
+    "name": "Springfield",
+    "counties": ["Clark"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "springfield-oh",
     "items": [
       {
-        "id": "springfield-oh.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Springfield",
         "category": "license",
         "authority": "Springfield local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Clark"]
+    ]
   },
   {
-    "city": "Kettering",
+    "name": "Kettering",
+    "counties": ["Montgomery"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "kettering",
     "items": [
       {
-        "id": "kettering.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Kettering",
         "category": "license",
         "authority": "Kettering local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Montgomery"]
+    ]
   },
   {
-    "city": "Elyria",
+    "name": "Elyria",
+    "counties": ["Lorain"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "elyria",
     "items": [
       {
-        "id": "elyria.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Elyria",
         "category": "license",
         "authority": "Elyria local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Lorain"]
+    ]
   },
   {
-    "city": "Middletown",
+    "name": "Middletown",
+    "counties": ["Butler"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "middletown-oh",
     "items": [
       {
-        "id": "middletown-oh.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Middletown",
         "category": "license",
         "authority": "Middletown local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Butler"]
+    ]
   },
   {
-    "city": "Newark",
+    "name": "Newark",
+    "counties": ["Licking"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "newark-oh",
     "items": [
       {
-        "id": "newark-oh.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Newark",
         "category": "license",
         "authority": "Newark local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
-        },
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
+        }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Licking"]
+    ]
   },
   {
-    "city": "Cuyahoga Falls",
+    "name": "Cuyahoga Falls",
+    "counties": ["Summit"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "cuyahoga-falls",
     "items": [
       {
-        "id": "cuyahoga-falls.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Cuyahoga Falls",
         "category": "license",
         "authority": "Cuyahoga Falls local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Summit"]
+    ]
   },
   {
-    "city": "Dublin",
+    "name": "Dublin",
+    "counties": ["Franklin"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "dublin-oh",
     "items": [
       {
-        "id": "dublin-oh.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Dublin",
         "category": "license",
         "authority": "Dublin local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Franklin"]
+    ]
   },
   {
-    "city": "Lakewood",
+    "name": "Lakewood",
+    "counties": ["Cuyahoga"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lakewood-oh",
     "items": [
       {
-        "id": "lakewood-oh.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lakewood",
         "category": "license",
         "authority": "Lakewood local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Cuyahoga"]
+    ]
   },
   {
-    "city": "Beavercreek",
+    "name": "Beavercreek",
+    "counties": ["Greene"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "beavercreek",
     "items": [
       {
-        "id": "beavercreek.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Beavercreek",
         "category": "license",
         "authority": "Beavercreek local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Greene"]
+    ]
   },
   {
-    "city": "Euclid",
+    "name": "Euclid",
+    "counties": ["Cuyahoga"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "euclid",
     "items": [
       {
-        "id": "euclid.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Euclid",
         "category": "license",
         "authority": "Euclid local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Cuyahoga"]
+    ]
   },
   {
-    "city": "Mansfield",
+    "name": "Mansfield",
+    "counties": ["Richland"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "mansfield-oh",
     "items": [
       {
-        "id": "mansfield-oh.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Mansfield",
         "category": "license",
         "authority": "Mansfield local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Richland"]
+    ]
   },
   {
-    "city": "Mentor",
+    "name": "Mentor",
+    "counties": ["Lake"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "mentor",
     "items": [
       {
-        "id": "mentor.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Mentor",
         "category": "license",
         "authority": "Mentor local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Lake"]
+    ]
   },
   {
-    "city": "Delaware",
+    "name": "Delaware",
+    "counties": ["Delaware"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "delaware",
     "items": [
       {
-        "id": "delaware.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Delaware",
         "category": "license",
         "authority": "Delaware local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Delaware"]
+    ]
   },
   {
-    "city": "Strongsville",
+    "name": "Strongsville",
+    "counties": ["Cuyahoga", "Medina"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "strongsville",
     "items": [
       {
-        "id": "strongsville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Strongsville",
         "category": "license",
         "authority": "Strongsville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Cuyahoga", "Medina"]
+    ]
   },
   {
-    "city": "Grove City",
+    "name": "Grove City",
+    "counties": ["Franklin"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "grove-city",
     "items": [
       {
-        "id": "grove-city.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Grove City",
         "category": "license",
         "authority": "Grove City local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Franklin"]
+    ]
   },
   {
-    "city": "Fairfield",
+    "name": "Fairfield",
+    "counties": ["Butler"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "fairfield",
     "items": [
       {
-        "id": "fairfield.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Fairfield",
         "category": "license",
         "authority": "Fairfield local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Butler"]
+    ]
   },
   {
-    "city": "Huber Heights",
+    "name": "Huber Heights",
+    "counties": ["Montgomery"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "huber-heights",
     "items": [
       {
-        "id": "huber-heights.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Huber Heights",
         "category": "license",
         "authority": "Huber Heights local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Montgomery"]
+    ]
   },
   {
-    "city": "Cleveland Heights",
+    "name": "Cleveland Heights",
+    "counties": ["Cuyahoga"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "cleveland-heights",
     "items": [
       {
-        "id": "cleveland-heights.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Cleveland Heights",
         "category": "license",
         "authority": "Cleveland Heights local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Cuyahoga"]
+    ]
   },
   {
-    "city": "Reynoldsburg",
+    "name": "Reynoldsburg",
+    "counties": ["Franklin"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "reynoldsburg",
     "items": [
       {
-        "id": "reynoldsburg.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Reynoldsburg",
         "category": "license",
         "authority": "Reynoldsburg local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Franklin"]
+    ]
   },
   {
-    "city": "Lancaster",
+    "name": "Lancaster",
+    "counties": ["Fairfield"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["ohiosos-6c5eb"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lancaster-oh",
     "items": [
       {
-        "id": "lancaster-oh.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lancaster",
         "category": "license",
         "authority": "Lancaster local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["ohiosos-6c5eb"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.ohiosos.gov/globalassets/business/forms/534A_instructions.pdf"],
-    "counties": ["Fairfield"]
+    ]
   }
 ]

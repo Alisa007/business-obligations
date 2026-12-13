@@ -57,17 +57,17 @@ for (const f of readdirSync(root("../data/counties/"))) {
   const st = f.replace(".json", "");
   for (const e of JSON.parse(readFileSync(root(`../data/counties/${f}`), "utf8"))) {
     // "Baltimore (city)" and "City of Richmond" are independent cities; "Baltimore" is the county of that name.
-    const wantsCity = /^city of\b|\(city\)$|\bcity$/i.test(e.county.trim());
-    const plain = e.county.replace(/^city of\s+/i, "").replace(/\s*\(city\)$/i, "");
+    const wantsCity = /^city of\b|\(city\)$|\bcity$/i.test(e.name.trim());
+    const plain = e.name.replace(/^city of\s+/i, "").replace(/\s*\(city\)$/i, "");
     const m = (counties.get(`${st}|${slug(strip(plain))}`) ?? []).filter(
       (x) => /\scity$/i.test(x.full) === wantsCity,
     );
     const hit = m.length === 1 ? m[0] : undefined;
     if (hit) {
-      out[`${st}/county/${slug(strip(e.county))}`] = { fips: hit.fips };
+      out[`${st}/county/${slug(strip(e.name))}`] = { fips: hit.fips };
       c++;
     } else {
-      skipped.push(`${st} county ${e.county}`);
+      skipped.push(`${st} county ${e.name}`);
     }
   }
 }
@@ -84,7 +84,7 @@ const aliasRows = rows("place.txt");
 for (const f of readdirSync(root("../data/cities/"))) {
   const st = f.replace(".json", "");
   for (const e of JSON.parse(readFileSync(root(`../data/cities/${f}`), "utf8"))) {
-    const alias = PLACE_ALIASES[`${st}|${slug(e.city)}`];
+    const alias = PLACE_ALIASES[`${st}|${slug(e.name)}`];
     let m = alias
       ? aliasRows
           .filter((r) => r[0] === st && r[4] === alias)
@@ -94,7 +94,7 @@ for (const f of readdirSync(root("../data/cities/"))) {
             cos: r[8] ?? "",
             full: r[4],
           }))
-      : (places.get(`${st}|${slug(strip(e.city))}`) ?? []);
+      : (places.get(`${st}|${slug(strip(e.name))}`) ?? []);
     if (m.length > 1) {
       const inc = m.filter((x) => x.incorporated);
       if (inc.length) {
@@ -110,10 +110,10 @@ for (const f of readdirSync(root("../data/cities/"))) {
       }
     }
     if (m.length === 1) {
-      out[`${st}/city/${slug(e.city)}`] = { fips: m[0].fips, incorporated: m[0].incorporated };
+      out[`${st}/city/${slug(e.name)}`] = { fips: m[0].fips, incorporated: m[0].incorporated };
       p++;
     } else {
-      skipped.push(`${st} city ${e.city} (${m.length} matches)`);
+      skipped.push(`${st} city ${e.name} (${m.length} matches)`);
     }
   }
 }

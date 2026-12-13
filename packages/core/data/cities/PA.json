@@ -1,79 +1,84 @@
 [
   {
-    "city": "Allentown",
+    "name": "Allentown",
     "counties": ["Lehigh"],
-    "checkedOn": "2026-10-19",
-    "sourceUrl": [
-      "https://www.allentownpa.gov/en-us/Government/Departments/Finance/Revenue-and-Audit/Business-Licenses"
-    ],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "sources": ["allentownpa-a3c18"],
+    "idPrefix": "allentown",
     "items": [
       {
-        "id": "allentown.business-license",
+        "id": "business-license",
         "title": "Hold an Allentown business license",
         "category": "license",
         "authority": "City of Allentown Bureau of Revenue and Audit",
         "description": "Anyone conducting business in Allentown needs a city business license, valid for the calendar year.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
-        "deadline": "Calendar year",
-        "url": [
-          "https://www.allentownpa.gov/en-us/Government/Departments/Finance/Revenue-and-Audit/Business-Licenses"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["allentownpa-a3c18"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
+          "text": "Calendar year"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 35
-        },
-        "penalty": {
-          "basis": "unknown"
         }
       },
       {
-        "id": "allentown.business-privilege-tax",
+        "id": "business-privilege-tax",
         "title": "File Allentown business privilege tax",
         "category": "filing",
         "authority": "City of Allentown Bureau of Revenue and Audit",
         "description": "The business privilege tax is an annual tax on gross receipts for the privilege of conducting business in the city, under the city's regulations and Chapter 570.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-        "url": [
-          "https://www.allentownpa.gov/Portals/0/adam/Content/ZbVw9jFxvEW93nQF87-3wA/Url/Business_Privilege_Tax_Regulations.pdf"
-        ],
-        "appliesTo": ["all"],
-        "checkedOn": "2026-10-19",
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file; the tax is the amount the return reports."
+        "sources": ["allentownpa-3f42d"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
+        },
+        "verified": {
+          "on": "2026-10-19"
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Philadelphia",
+    "name": "Philadelphia",
     "counties": ["Philadelphia"],
-    "checkedOn": "2026-10-19",
-    "sourceUrl": [
-      "https://www.phila.gov/departments/department-of-licenses-and-inspections/licenses/business-licenses/"
-    ],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "sources": ["phila-af224"],
+    "idPrefix": "philly",
     "items": [
       {
-        "id": "philly.commercial-activity-license",
+        "id": "commercial-activity-license",
         "title": "Obtain Philadelphia Commercial Activity License",
         "category": "license",
         "authority": "Philadelphia Department of Revenue",
         "description": "Free license required for any business operating in Philadelphia; required before other city licenses.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.phila.gov/services/business-self-employment/register-a-business/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "The city says it does not charge a fee for a Commercial Activity License."
+        "sources": ["phila-d953f"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
+          "basis": "free",
+          "note": "The city says it does not charge a fee for a Commercial Activity License.",
+          "amount": 0
         },
         "penalty": {
           "basis": "flat",
@@ -82,371 +87,464 @@
         }
       },
       {
-        "id": "philly.birt",
+        "id": "birt",
         "title": "File Philadelphia Business Income & Receipts Tax (BIRT)",
         "category": "payment",
         "authority": "Philadelphia Department of Revenue",
         "description": "Annual tax on gross receipts and net income for entities doing business in Philadelphia.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-        "deadlineNote": "calendar-year filers",
-        "url": ["https://www.phila.gov/services/payments-assistance-taxes/business-taxes/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file; the tax is the amount the return reports."
+        "sources": ["phila-c2896"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
+          "note": "calendar-year filers"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-the"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       },
       {
-        "id": "philly.wage-tax",
+        "id": "wage-tax",
         "title": "Withhold and remit Philadelphia Wage Tax",
         "category": "payment",
         "authority": "Philadelphia Department of Revenue",
         "description": "Employers withhold the city wage tax from employees and remit it on the schedule set by the amount withheld; no separate annual reconciliation is required, because the fourth-quarter return is the final reconciliation.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-        "url": [
-          "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/"
-        ],
-        "appliesTo": ["employees"],
-        "deadlineNote": "quarterly filers under $350 withheld per month; larger employers deposit monthly, semi-monthly or weekly",
-        "checkedOn": "2026-10-19",
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["phila-16aa8"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+          "note": "quarterly filers under $350 withheld per month; larger employers deposit monthly, semi-monthly or weekly"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
+        },
+        "verified": {
+          "on": "2026-10-19"
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Pittsburgh",
+    "name": "Pittsburgh",
     "counties": ["Allegheny"],
-    "checkedOn": "2026-10-19",
-    "sourceUrl": ["https://www.pittsburghpa.gov/City-Government/Finance-Budget/New-Business-Registration"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-19"
+    },
+    "sources": ["pittsburghpa-58004"],
+    "idPrefix": "pittsburgh",
     "items": [
       {
-        "id": "pittsburgh.payroll-expense-tax",
+        "id": "payroll-expense-tax",
         "title": "Register for Pittsburgh payroll expense tax and local services tax",
         "category": "registration",
         "authority": "City of Pittsburgh Department of Finance",
         "description": "Employers with employees working in Pittsburgh register for the payroll expense tax and withhold the local services tax per employee.",
-        "rrule": "FREQ=YEARLY;BYMONTH=2,5,8,11;BYMONTHDAY=-1",
-        "url": [
-          "https://www.pittsburghpa.gov/files/assets/city/v/1/finance/documents/tax-faqs/et-2025-fillable.pdf"
-        ],
-        "appliesTo": ["employees"],
-        "deadlineNote": "payroll expense tax, quarterly; the local services tax is due the last day of the month after each quarter",
-        "checkedOn": "2026-10-19",
-        "feeDetail": {
-          "basis": "none",
-          "amount": 0,
-          "note": "There is no fee to file or register; the tax is the amount the return reports."
+        "sources": ["pittsburghpa-77a91"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=2,5,8,11;BYMONTHDAY=-1",
+          "note": "payroll expense tax, quarterly; the local services tax is due the last day of the month after each quarter"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-fee-to-file-or"
+          },
+          "amount": 0
         },
         "penalty": {
           "basis": "percent",
           "rate": 1,
           "percentPerMonth": 1,
           "note": "The city's ET-1 forms list a penalty of 1% per month on late payments, plus interest of 0.5% per month."
+        },
+        "verified": {
+          "on": "2026-10-19"
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Reading",
+    "name": "Reading",
+    "counties": ["Berks"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["pa-75d35"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "reading",
     "items": [
       {
-        "id": "reading.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Reading",
         "category": "license",
         "authority": "Reading local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["pa-75d35"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-    ],
-    "counties": ["Berks"]
+    ]
   },
   {
-    "city": "Erie",
+    "name": "Erie",
+    "counties": ["Erie"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["pa-75d35"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "erie",
     "items": [
       {
-        "id": "erie.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Erie",
         "category": "license",
         "authority": "Erie local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["pa-75d35"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-    ],
-    "counties": ["Erie"]
+    ]
   },
   {
-    "city": "Bethlehem",
+    "name": "Bethlehem",
+    "counties": ["Northampton", "Lehigh"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["pa-75d35"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "bethlehem",
     "items": [
       {
-        "id": "bethlehem.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Bethlehem",
         "category": "license",
         "authority": "Bethlehem local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["pa-75d35"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-    ],
-    "counties": ["Northampton", "Lehigh"]
+    ]
   },
   {
-    "city": "Scranton",
+    "name": "Scranton",
+    "counties": ["Lackawanna"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["pa-75d35"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "scranton",
     "items": [
       {
-        "id": "scranton.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Scranton",
         "category": "license",
         "authority": "Scranton local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["pa-75d35"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-    ],
-    "counties": ["Lackawanna"]
+    ]
   },
   {
-    "city": "Lancaster",
+    "name": "Lancaster",
+    "counties": ["Lancaster"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["pa-75d35"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lancaster-pa",
     "items": [
       {
-        "id": "lancaster-pa.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lancaster",
         "category": "license",
         "authority": "Lancaster local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["pa-75d35"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-    ],
-    "counties": ["Lancaster"]
+    ]
   },
   {
-    "city": "Harrisburg",
+    "name": "Harrisburg",
+    "counties": ["Dauphin"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["pa-75d35"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "harrisburg",
     "items": [
       {
-        "id": "harrisburg.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Harrisburg",
         "category": "license",
         "authority": "Harrisburg local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["pa-75d35"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-    ],
-    "counties": ["Dauphin"]
+    ]
   },
   {
-    "city": "York",
+    "name": "York",
+    "counties": ["York"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["pa-75d35"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "york",
     "items": [
       {
-        "id": "york.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in York",
         "category": "license",
         "authority": "York local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["pa-75d35"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-    ],
-    "counties": ["York"]
+    ]
   },
   {
-    "city": "Wilkes-Barre",
+    "name": "Wilkes-Barre",
+    "counties": ["Luzerne"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["pa-75d35"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "wilkes-barre",
     "items": [
       {
-        "id": "wilkes-barre.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Wilkes-Barre",
         "category": "license",
         "authority": "Wilkes-Barre local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["pa-75d35"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-    ],
-    "counties": ["Luzerne"]
+    ]
   },
   {
-    "city": "Altoona",
+    "name": "Altoona",
+    "counties": ["Blair"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["pa-75d35"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "altoona",
     "items": [
       {
-        "id": "altoona.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Altoona",
         "category": "license",
         "authority": "Altoona local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": [
-          "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["pa-75d35"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.pa.gov/agencies/dos/programs/business/types-of-filings-and-registrations/fictitious-names"
-    ],
-    "counties": ["Blair"]
+    ]
   }
 ]

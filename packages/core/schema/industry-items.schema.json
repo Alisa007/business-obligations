@@ -7,6 +7,11 @@
   "minItems": 1,
   "items": {
     "$ref": "local-item.schema.json",
-    "required": ["naics", "checkedOn", "url"]
+    "required": ["appliesWhen", "sources", "verified"],
+    "properties": {
+      "verified": {
+        "required": ["on"]
+      }
+    }
   }
 }

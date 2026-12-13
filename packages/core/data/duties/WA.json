@@ -1,42 +1,45 @@
 [
   {
-    "id": "wa.unclaimed-property-report",
+    "id": "unclaimed-property-report",
     "title": "File the annual unclaimed property holder report (Washington)",
     "category": "filing",
     "authority": "Washington unclaimed property program",
     "description": "Businesses holding property that has gone unclaimed — uncashed payroll or vendor checks, customer credits and refunds, unused gift cards, deposits — must report and turn it over to the state each year, after sending the owner a due diligence notice before the deadline. The annual report and payment are due October 31 for general property. Life insurance reports are due April 30. Which state's law applies depends on the owner's last known address, or the business's state of incorporation when there is none, so a business can owe reports to several states.",
-    "rrule": "FREQ=YEARLY;BYMONTH=10;BYMONTHDAY=31",
-    "url": ["https://ucp.dor.wa.gov/app/submit-a-report"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["ucp-15691"],
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=10;BYMONTHDAY=31"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "percent",
       "note": "A 10% penalty for failing to file a report or pay or deliver property on time (Department of Revenue rule); the 2023 rewrite of the act was not confirmed.",
       "rate": 10
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   },
   {
-    "id": "wa.data-breach-notification",
+    "id": "data-breach-notification",
     "title": "Notify residents and regulators of a data breach within 30 days (Washington)",
     "category": "filing",
     "authority": "Washington Attorney General",
     "description": "If personal information of residents of the state is acquired without authorization, notify affected residents within 30 days of discovering the breach and the Attorney General if more than 500 residents are affected (RCW 19.255.010). This is an event-driven duty, so it has no calendar date. Sources in the PR describe the state's rule in different words; check the statute for the exact trigger and content of the notice.",
-    "frequency": "per_event",
-    "url": ["https://www.atg.wa.gov/data-breach-notifications"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["atg-8d9b1"],
+    "schedule": {
+      "frequency": "per_event"
     },
-    "penalty": {
-      "basis": "unknown"
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   }
 ]

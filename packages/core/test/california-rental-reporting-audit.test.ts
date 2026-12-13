@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { CITIES } from "../src/data/cities";
 import { evaluate, type BusinessProfile } from "../src";
 import { localize } from "../src/i18n";
 import { es } from "../src/locales/es";
-import cities from "../data/cities/CA.json";
 
+const cities = CITIES.CA!;
 const opts = { asOf: "2026-12-09" };
 const base = (city: string, county: string, more: Partial<BusinessProfile> = {}): BusinessProfile => ({
   entityType: "sole_proprietorship",

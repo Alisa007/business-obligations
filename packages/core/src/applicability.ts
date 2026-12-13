@@ -1,99 +1,88 @@
-import type { Applicability, ResolvedProfile } from "./types";
-import { PROFILE_ENUMS, PROFILE_FIELDS } from "./validate";
+import { CONDITION_GROUPS } from "./enums";
+import { CONDITION_NODES, leafRules } from "./condition-meta";
+import { GROUPS, type ConditionGroup } from "./groups";
+import { normalizeCity, normalizeCounty } from "./names";
+import type { Applicability, Condition, ResolvedProfile } from "./types";
 
-const same = (a: unknown, b: unknown) => (typeof a === "string" && typeof b === "string" ? a === b : a === b);
+/** Fields compared by name, so "Berkeley", "berkeley" and "City of Berkeley" are the same place. */
+const NORMALIZED: Partial<Record<string, (s: string) => string>> = {
+  city: normalizeCity,
+  county: normalizeCounty,
+};
 
-const NUMBER_FIELDS = new Set([
-  "californiaFreelanceContractTotalUsd",
-  "californiaHarassmentCoveredWorkerCount",
-  "ownerCount",
-  "employeeCount",
-  "fullTimeEmployeeCount",
-  "annualPayroll",
-  "businessPropertyValueUsd",
-  "quarterlyPayrollUsd",
-  "businessAgeYears",
-  "priorYearPayrollTaxLiability",
-  "largestContractorPaymentUsd",
-  "annualRevenue",
-  "annualNetIncome",
-  "fiscalYearEndMonth",
-  "projectValueUsd",
-  "disturbedAcres",
-  "floorAreaSqFt",
-  "buildingYearBuilt",
-]);
-const BOOLEAN_FIELDS = new Set([
-  "californiaIndependentContractorReportRequired",
-  "hasCaliforniaNotifiableDataBreach",
-  "sCorpElection",
-  "isFormed",
-  "sellsTaxableGoods",
-  "homeBased",
-  "inUnincorporatedArea",
-  "usesTradeName",
-  "hasTaxExemptStatus",
-  "hasSignage",
-  "disturbsPaint",
-  "foodService",
-  "hasAutomatedPayrollSystem",
-  "hasQualifiedRetirementPlan",
-]);
-const ARRAY_FIELDS = new Set(["activities", "projectTypes"]);
-const UNSUPPORTED_FIELDS = new Set(["multistate", "commercialVehicles"]);
-const SCALAR_COMPARISONS = new Set([">=", ">", "<=", "<", "==", "!="]);
-const INTEGER_FIELDS = new Set([
-  "ownerCount",
-  "employeeCount",
-  "fullTimeEmployeeCount",
-  "fiscalYearEndMonth",
-  "buildingYearBuilt",
-]);
+const same = (field: string, a: unknown, b: unknown) => {
+  const normalize = NORMALIZED[field];
+  return normalize && typeof a === "string" && typeof b === "string"
+    ? normalize(a) === normalize(b)
+    : a === b;
+};
 
-/** Returns a data-authoring error when a condition cannot be evaluated from a profile field. */
+const isLeaf = (c: Condition): c is Applicability => "field" in c;
+
+/** Returns a data-authoring error when a leaf condition cannot be evaluated from a profile field. */
 export function validateApplicability(c: Applicability): string | undefined {
-  if (!PROFILE_FIELDS.includes(c.field)) {
-    return `unknown profile field "${c.field}"`;
-  }
-  if (UNSUPPORTED_FIELDS.has(c.field)) {
+  const rules = leafRules().filter((r) => r.fields.includes(c.field));
+  if (rules.length === 0) {
     return `field "${c.field}" cannot be used in a condition`;
   }
-  if (c.op === "in") {
-    if (!Array.isArray(c.value) || c.value.length === 0 || c.value.some((v) => typeof v !== "string")) {
-      return `"in" requires a non-empty string array`;
-    }
-  } else if (Array.isArray(c.value)) {
-    return `operator "${c.op}" requires a scalar value`;
+  const rule = rules.find((r) => r.ops.includes(c.op));
+  if (!rule) {
+    return `field "${c.field}" does not support the operator "${c.op}" (use ${[...new Set(rules.flatMap((r) => r.ops))].join(", ")})`;
   }
-  if (NUMBER_FIELDS.has(c.field)) {
-    if (!SCALAR_COMPARISONS.has(c.op) || typeof c.value !== "number") {
-      return `field "${c.field}" requires a scalar numeric comparison`;
+  const { value } = c;
+  const check = (v: unknown): string | undefined => {
+    if (rule.value === "number" || rule.value === "integer") {
+      return typeof v !== "number" || !Number.isFinite(v)
+        ? `field "${c.field}" requires a number`
+        : rule.value === "integer" && !Number.isInteger(v)
+          ? `field "${c.field}" requires an integer value`
+          : undefined;
     }
-    if (INTEGER_FIELDS.has(c.field) && !Number.isInteger(c.value)) {
-      return `field "${c.field}" requires an integer value`;
+    if (rule.value === "boolean") {
+      return typeof v === "boolean" ? undefined : `field "${c.field}" requires true or false`;
     }
-  } else if (BOOLEAN_FIELDS.has(c.field)) {
-    if (!["==", "!="].includes(c.op) || typeof c.value !== "boolean") {
-      return `field "${c.field}" only supports ==/!= with a boolean value`;
+    if (typeof v !== "string") {
+      return `field "${c.field}" requires a string`;
     }
-  } else if (ARRAY_FIELDS.has(c.field)) {
-    if (c.op !== "in" && typeof c.value !== "string") {
-      return `field "${c.field}" requires a string or string array`;
+    if (rule.value === "prefixes" && !/^\d{2,6}$/.test(v)) {
+      return `"${v}" is not a NAICS prefix of 2 to 6 digits`;
     }
-  } else if (c.op !== "in" && typeof c.value !== "string") {
-    return `field "${c.field}" requires a string value`;
+    return rule.oneOf && !rule.oneOf.includes(v) ? `"${v}" is not a valid value for "${c.field}"` : undefined;
+  };
+  if (rule.value === "string[]" || rule.value === "prefixes") {
+    return !Array.isArray(value) || value.length === 0
+      ? `operator "${c.op}" requires a non-empty list`
+      : value.map(check).find(Boolean);
   }
-  const enumValues = PROFILE_ENUMS[c.field];
-  if (enumValues) {
-    const values = Array.isArray(c.value) ? c.value : [c.value];
-    if (values.some((v) => typeof v !== "string" || !enumValues.includes(v))) {
-      return `condition value is not valid for enum field "${c.field}"`;
-    }
-  }
-  return undefined;
+  return Array.isArray(value) ? `operator "${c.op}" requires a single value` : check(value);
 }
 
-/** True when a profile field satisfies one condition. A list-valued field (such as `activities`) matches when any of its entries does. */
+/** Returns a data-authoring error when a condition tree is malformed or names something unknown. */
+export function validateCondition(c: Condition): string | undefined {
+  const keys = Object.keys(c);
+  const node = CONDITION_NODES.find((n) => n in c);
+  if (!node) {
+    return isLeaf(c) ? validateApplicability(c) : `unknown condition ${JSON.stringify(c)}`;
+  }
+  if (keys.length !== 1) {
+    return `a "${node}" condition has no other keys`;
+  }
+  if ("group" in c) {
+    return (CONDITION_GROUPS as readonly string[]).includes(c.group)
+      ? undefined
+      : `unknown group "${c.group}"`;
+  }
+  if ("not" in c) {
+    return validateCondition(c.not);
+  }
+  const list = "all" in c ? c.all : (c as { any: Condition[] }).any;
+  if (!Array.isArray(list) || list.length === 0) {
+    return `"${node}" requires a non-empty list`;
+  }
+  return list.map(validateCondition).find(Boolean);
+}
+
+/** True when a profile field satisfies one leaf condition. A list-valued field (such as `activities`) matches when any entry does. */
 export function holds(c: Applicability, p: ResolvedProfile): boolean {
   const actual = (p as unknown as Record<string, unknown>)[c.field];
   if (actual === undefined || actual === null) {
@@ -102,11 +91,20 @@ export function holds(c: Applicability, p: ResolvedProfile): boolean {
   const values = Array.isArray(actual) ? actual : [actual];
   switch (c.op) {
     case "==":
-      return values.some((v) => same(v, c.value));
+      return values.some((v) => same(c.field, v, c.value));
     case "!=":
-      return !values.some((v) => same(v, c.value));
+      return !values.some((v) => same(c.field, v, c.value));
     case "in":
-      return Array.isArray(c.value) && values.some((v) => (c.value as unknown[]).includes(v));
+      return (
+        Array.isArray(c.value) && values.some((v) => (c.value as unknown[]).some((w) => same(c.field, v, w)))
+      );
+    case "startsWith":
+      return (
+        Array.isArray(c.value) &&
+        values.some(
+          (v) => typeof v === "string" && (c.value as string[]).some((prefix) => v.startsWith(prefix)),
+        )
+      );
     case ">=":
       return typeof actual === "number" && typeof c.value === "number" && actual >= c.value;
     case ">":
@@ -118,12 +116,64 @@ export function holds(c: Applicability, p: ResolvedProfile): boolean {
   }
 }
 
-/** All conditions hold (an item without conditions always applies). */
-export function allHold(conditions: Applicability[] | undefined, p: ResolvedProfile): boolean {
-  return (conditions ?? []).every((c) => holds(c, p));
+/** True when the profile satisfies the condition; an absent condition is always satisfied. */
+export function satisfies(c: Condition | undefined, p: ResolvedProfile): boolean {
+  if (!c) {
+    return true;
+  }
+  if ("all" in c) {
+    return c.all.every((x) => satisfies(x, p));
+  }
+  if ("any" in c) {
+    return c.any.some((x) => satisfies(x, p));
+  }
+  if ("not" in c) {
+    return !satisfies(c.not, p);
+  }
+  if ("group" in c) {
+    return GROUPS[c.group as ConditionGroup](p);
+  }
+  return holds(c, p);
 }
 
-/** True when at least one alternative condition holds, or when no alternatives were supplied. */
-export function anyHold(conditions: Applicability[] | undefined, p: ResolvedProfile): boolean {
-  return !conditions?.length || conditions.some((c) => holds(c, p));
+/** Every leaf condition of a tree, in order. */
+export function leaves(c: Condition | undefined): Applicability[] {
+  if (!c) {
+    return [];
+  }
+  if ("all" in c) {
+    return c.all.flatMap(leaves);
+  }
+  if ("any" in c) {
+    return c.any.flatMap(leaves);
+  }
+  if ("not" in c) {
+    return leaves(c.not);
+  }
+  return "group" in c ? [] : [c];
+}
+
+/** Whether the tree names the group anywhere. */
+export function usesGroup(c: Condition | undefined, name: ConditionGroup): boolean {
+  if (!c) {
+    return false;
+  }
+  if ("all" in c) {
+    return c.all.some((x) => usesGroup(x, name));
+  }
+  if ("any" in c) {
+    return c.any.some((x) => usesGroup(x, name));
+  }
+  if ("not" in c) {
+    return usesGroup(c.not, name);
+  }
+  return "group" in c && c.group === name;
+}
+
+/** The NAICS prefix of the tree that the code starts with, for explaining why an industry item applies. */
+export function matchedNaicsPrefix(c: Condition | undefined, naics: string): string | undefined {
+  return leaves(c)
+    .filter((leaf) => leaf.field === "naics" && leaf.op === "startsWith" && Array.isArray(leaf.value))
+    .flatMap((leaf) => leaf.value as string[])
+    .find((prefix) => naics.startsWith(prefix));
 }

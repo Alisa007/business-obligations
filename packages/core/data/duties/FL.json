@@ -1,46 +1,52 @@
 [
   {
-    "id": "fl.unclaimed-property-report",
+    "id": "unclaimed-property-report",
     "title": "File the annual unclaimed property holder report (Florida)",
     "category": "filing",
     "authority": "Florida unclaimed property program",
     "description": "Businesses holding property that has gone unclaimed — uncashed payroll or vendor checks, customer credits and refunds, unused gift cards, deposits — must report and turn it over to the state each year, after sending the owner a due diligence notice before the deadline. The annual report and payment are due April 30 for general property. A negative report is required even when the business holds nothing. The state's portal gives April 30; the national directory says May 1. Which state's law applies depends on the owner's last known address, or the business's state of incorporation when there is none, so a business can owe reports to several states.",
-    "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
-    "url": ["https://www.fltreasurehunt.gov/UP-Web/sitePages/ReportUnclaimedPropertyHR.jsf"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["fltreasurehunt-4073a"],
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "per_item",
       "note": "Willful failures to report: $500 a day up to $5,000 plus 25% of the unreported property's value; waived for good faith (Florida unclaimed property act).",
       "perUnit": 500,
       "max": 5000
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   },
   {
-    "id": "fl.data-breach-notification",
+    "id": "data-breach-notification",
     "title": "Notify residents and regulators of a data breach within 30 days (Florida)",
     "category": "filing",
     "authority": "Florida Department of Legal Affairs",
     "description": "If personal information of residents of the state is acquired without authorization, notify affected residents within 30 days of discovering the breach and the Attorney General if 500 or more residents are affected (Fla. Stat. 501.171). This is an event-driven duty, so it has no calendar date. Sources in the PR describe the state's rule in different words; check the statute for the exact trigger and content of the notice.",
-    "frequency": "per_event",
-    "url": ["https://www.flsenate.gov/Laws/Statutes/2024/501.171"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["flsenate-3df9f"],
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "per_item",
       "note": "Under the Florida Information Protection Act: $1,000 a day for the first 30 days, then $50,000 for each further 30-day period up to 180 days, capped at $500,000 per breach; law-firm and Senate analyses were the source.",
       "perUnit": 1000,
       "max": 500000
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   }
 ]

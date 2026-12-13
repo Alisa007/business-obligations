@@ -36,7 +36,7 @@ describe("structured fees", () => {
           label: "Revenue at or below $100,000",
           basis: "flat",
           amount: 50,
-          when: [{ field: "annualRevenue", op: "<=", value: 100000 }],
+          when: { field: "annualRevenue", op: "<=", value: 100000 },
         },
         { label: "Revenue above $100,000", basis: "flat", amount: 200 },
       ],

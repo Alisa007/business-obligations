@@ -63,7 +63,7 @@ export const reportKey = (p: ResolvedProfile, state: string): ReportKey => {
 const reportFor = (p: ResolvedProfile, state: string): ReportRule | null =>
   info(state)[reportKey(p, state)] ?? null;
 
-const FREE = (note: string) => ({ basis: "none" as const, amount: 0, currency: "USD" as const, note });
+const FREE = (note: string) => ({ basis: "free" as const, amount: 0, currency: "USD" as const, note });
 const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
 
 const CONDITIONAL = { kind: "prompt", verificationLevel: "page_only" } as const;

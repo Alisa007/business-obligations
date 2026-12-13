@@ -13,8 +13,9 @@ const read = (p: string) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8
 describe("state duties", () => {
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   addFormats(ajv);
-  ajv.addSchema(read("schema/common.schema.json"));
-  ajv.addSchema(read("schema/local-item.schema.json"));
+  ajv.addSchema(read("schema/common.schema.json") as object);
+  ajv.addSchema(read("schema/condition.schema.json") as object);
+  ajv.addSchema(read("schema/local-item.schema.json") as object);
   const validate = ajv.compile(read("schema/duties-items.schema.json"));
 
   it("lists every file in data/duties", () => {
@@ -38,7 +39,7 @@ describe("state duties", () => {
   for (const [state, items] of Object.entries(DUTY_ITEMS)) {
     describe(state, () => {
       it("matches the schema", () => {
-        expect(validate(items)).toBe(true);
+        expect(validate(read(`data/duties/${state}.json`))).toBe(true);
         expect(validate.errors ?? []).toEqual([]);
       });
 

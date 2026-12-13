@@ -1,32 +1,39 @@
 [
   {
-    "id": "vt.vermont-saves-registration",
+    "id": "vermont-saves-registration",
     "title": "Register with Vermont Saves or certify a retirement plan exemption",
     "category": "registration",
     "authority": "Vermont Saves (Vermont State Treasurer)",
     "description": "Employers with five or more employees and no qualified plan must register or certify an exemption; phase-in ended around July 1, 2026. Penalty up to $20 per covered employee through September 30, 2026 and $75 per covered employee per calendar year from October 1, 2026; paying does not end the obligation.",
-    "frequency": "ongoing",
-    "url": ["https://www.vermonttreasurer.gov/vermont-saves"],
-    "appliesTo": ["employees"],
-    "checkedOn": "2026-10-16",
-    "appliesWhen": [
-      {
-        "field": "employeeCount",
-        "op": ">=",
-        "value": 5,
-        "description": "5 or more employees in the state"
-      }
-    ],
-    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"],
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["vermonttreasur-91f68"],
+    "appliesWhen": {
+      "all": [
+        {
+          "group": "employees"
+        },
+        {
+          "field": "employeeCount",
+          "op": ">=",
+          "value": 5
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "per_item",
       "note": "$20 per covered employee through September 30, 2026 and $75 per covered employee per calendar year from October 1, 2026.",
       "perUnit": 75
-    }
+    },
+    "verified": {
+      "on": "2026-10-16"
+    },
+    "exemptions": ["Employers that sponsor a qualified retirement plan (they still certify the exemption)"]
   }
 ]

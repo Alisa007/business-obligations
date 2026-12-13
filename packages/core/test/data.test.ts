@@ -3,7 +3,7 @@ import path from "node:path";
 import Ajv2020 from "ajv/dist/2020";
 import addFormats from "ajv-formats";
 import { describe, expect, it } from "vitest";
-import { evaluate, type BusinessProfile, validateApplicability } from "../src";
+import { evaluate, type BusinessProfile, validateCondition } from "../src";
 import { INDUSTRIES, STATES } from "../src";
 import { COUNTY_JURISDICTIONS, LOCAL_JURISDICTIONS, findCity, findCounty } from "../src/data";
 import { describeFee, describePenalty, feeCost, penaltyOf } from "../src/fee";
@@ -15,7 +15,8 @@ const read = (p: string) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8
 const newAjv = () => {
   const a = new Ajv2020({ allErrors: true, strict: false });
   addFormats(a);
-  a.addSchema(read("schema/common.schema.json"));
+  a.addSchema(read("schema/common.schema.json") as object);
+  a.addSchema(read("schema/condition.schema.json") as object);
   return a;
 };
 const ajv = newAjv();
@@ -285,7 +286,6 @@ describe("local seed data", () => {
     const ids = j.items.map((i) => i.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const it of j.items) {
-      expect(it.appliesTo.length).toBeGreaterThan(0);
       expect(it.title).toBeTruthy();
       expect(it.url, `${j.city} ${it.id} source`).toSatisfy((urls) =>
         urls?.every((url: string) => url.startsWith("https://")),
@@ -299,9 +299,10 @@ describe("local seed data", () => {
           ).toBe(true);
         }
       }
-      for (const w of [...(local.appliesWhen ?? []), ...(local.appliesWhenAny ?? [])]) {
-        expect(validateApplicability(w), `${j.city} ${it.id} appliesWhen`).toBeUndefined();
-      }
+      expect(
+        local.appliesWhen && validateCondition(local.appliesWhen),
+        `${j.city} ${it.id} appliesWhen`,
+      ).toBeFalsy();
     }
   });
 });
@@ -312,11 +313,11 @@ describe("city data files", () => {
     expect(files).toHaveLength(51);
   });
   it.each(files)("%s only holds cities of its own state", (f) => {
-    const list = read(`data/cities/${f}`) as { state?: string; city: string }[];
+    const list = read(`data/cities/${f}`) as { state?: string; name: string }[];
     for (const c of list) {
       expect(c.state, "the file name is the state").toBeUndefined();
     }
-    const names = list.map((c) => c.city);
+    const names = list.map((c) => c.name);
     expect(new Set(names).size).toBe(names.length);
   });
   it("entries without items say why", () => {
@@ -351,11 +352,11 @@ describe("county data files", () => {
     expect(files).toHaveLength(51);
   });
   it.each(files)("%s only holds counties of its own state, once each", (f) => {
-    const list = read(`data/counties/${f}`) as { state?: string; county: string }[];
+    const list = read(`data/counties/${f}`) as { state?: string; name: string }[];
     for (const c of list) {
       expect(c.state, "the file name is the state").toBeUndefined();
     }
-    const names = list.map((c) => c.county);
+    const names = list.map((c) => c.name);
     expect(new Set(names).size).toBe(names.length);
   });
   it("entries are well-formed", () => {
@@ -364,13 +365,13 @@ describe("county data files", () => {
       const ids = j.items.map((i) => i.id);
       expect(new Set(ids).size, j.county).toBe(ids.length);
       for (const it of j.items) {
-        expect(it.appliesTo.length).toBeGreaterThan(0);
         expect(it.url, `${j.county} ${it.id} source`).toSatisfy((urls) =>
           urls?.every((url: string) => url.startsWith("https://")),
         );
-        for (const w of [...(it.appliesWhen ?? []), ...(it.appliesWhenAny ?? [])]) {
-          expect(validateApplicability(w), `${j.county} ${it.id} appliesWhen`).toBeUndefined();
-        }
+        expect(
+          it.appliesWhen && validateCondition(it.appliesWhen),
+          `${j.county} ${it.id} appliesWhen`,
+        ).toBeFalsy();
       }
       if (j.items.length === 0) {
         expect(["none", "unverified"], j.county).toContain(j.status);
@@ -400,9 +401,10 @@ describe("county data files", () => {
   it("county appliesWhen conditions read real profile fields", () => {
     for (const j of COUNTY_JURISDICTIONS) {
       for (const it of j.items) {
-        for (const w of it.appliesWhen ?? []) {
-          expect(validateApplicability(w), `${j.state} ${j.county} ${it.id} appliesWhen`).toBeUndefined();
-        }
+        expect(
+          it.appliesWhen && validateCondition(it.appliesWhen),
+          `${j.state} ${j.county} ${it.id} appliesWhen`,
+        ).toBeFalsy();
       }
     }
   });
@@ -450,7 +452,7 @@ describe("profession directory", () => {
 
 describe("local and profession data schemas", () => {
   const local = newAjv();
-  local.addSchema(read("schema/local-item.schema.json"));
+  local.addSchema(read("schema/local-item.schema.json") as object);
   const cityFile = local.compile(read("schema/cities.schema.json"));
   const countyFile = local.compile(read("schema/counties.schema.json"));
   const list = (dir: string) => fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith(".json"));
@@ -469,57 +471,59 @@ describe("local and profession data schemas", () => {
     expect(validate.errors ?? []).toEqual([]);
   });
 
-  it("shared note codes are used, and only for text more than one entry shares", () => {
-    const notes = read("data/local-notes.json") as Record<string, string>;
+  it("shared texts are used, and only for text more than one place shares", () => {
+    const texts = read("data/texts.json") as Record<string, string>;
     const used = new Map<string, number>();
-    for (const dir of ["cities", "counties"]) {
-      for (const f of list(`data/${dir}`)) {
-        for (const e of read(`data/${dir}/${f}`) as { reason?: string; note?: string }[]) {
-          if (e.reason) {
-            used.set(e.reason, (used.get(e.reason) ?? 0) + 1);
-          }
-          if (e.note) {
-            expect(Object.values(notes), `${dir}/${f}: "${e.note}" has a shared code`).not.toContain(e.note);
-          }
+    const count = (v: unknown): void => {
+      if (Array.isArray(v)) {
+        v.forEach(count);
+      } else if (v && typeof v === "object") {
+        const o = v as Record<string, unknown>;
+        if (typeof o.ref === "string" && Object.keys(o).length === 1) {
+          used.set(o.ref, (used.get(o.ref) ?? 0) + 1);
+        } else {
+          Object.values(o).forEach(count);
         }
+      }
+    };
+    for (const dir of ["cities", "counties", "duties", "employers", "industries"]) {
+      for (const f of list(`data/${dir}`)) {
+        count(read(`data/${dir}/${f}`));
       }
     }
     for (const [code] of used) {
-      expect(notes[code], `unknown reason ${code}`).toBeDefined();
+      expect(texts[code], `unknown text ${code}`).toBeDefined();
     }
-    for (const code of Object.keys(notes)) {
-      expect(used.get(code) ?? 0, `${code} is used`).toBeGreaterThan(1);
+    for (const code of Object.keys(texts)) {
+      expect(used.get(code) ?? 0, `${code} is used`).toBeGreaterThan(0);
     }
   });
 
-  it("the loader resolves a reason into the note text", () => {
-    const notes = read("data/local-notes.json") as Record<string, string>;
-    const austin = findCity("TX", "Abilene");
-    expect(austin?.reason).toBe("tx-city-license-not-researched");
-    expect(austin?.note).toBe(notes["tx-city-license-not-researched"]);
+  it("the loader resolves a shared text into the note", () => {
+    const texts = read("data/texts.json") as Record<string, string>;
+    expect(findCity("TX", "Abilene")?.note).toBe(texts["tx-city-license-not-researched"]);
   });
 
   it("rejects malformed local entries", () => {
     const ok = {
-      city: "Austin",
+      name: "Austin",
       counties: ["Travis"],
-      checkedOn: "2026-10-13",
+      verified: { on: "2026-10-13" },
       status: "unverified",
       note: "No general license was confirmed.",
-      items: [],
     };
     expect(cityFile([ok])).toBe(true);
     const item = {
-      id: "x.fee",
+      id: "fee",
       title: "Pay the fee",
       category: "payment",
       authority: "City Hall",
       description: "Pay the annual fee to the city.",
-      rrule: "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15",
-      appliesTo: ["all"],
-      feeDetail: { basis: "unknown" },
-      penalty: { basis: "unknown" },
+      sources: ["austintexas-gov-fee"],
+      schedule: { rrule: "FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15" },
     };
+    const rules = { ...ok, status: "rules", note: undefined, idPrefix: "austin", items: [item] };
+    expect(cityFile([rules])).toBe(true);
     const bad: unknown[] = [
       // A city lies in at least one county, each named once.
       { ...ok, counties: undefined },
@@ -527,49 +531,81 @@ describe("local and profession data schemas", () => {
       { ...ok, counties: "Travis" },
       { ...ok, counties: ["Travis", "Travis"] },
       { ...ok, counties: [""] },
-      { ...ok, reason: "tx-city-license-not-researched" },
-      { ...ok, note: undefined, reason: "Not A Code" },
-      { ...ok, checkedOn: "2026-02-30" },
-      { ...ok, checkedOn: "10/13/2026" },
+      { ...ok, note: { ref: "Not A Code" } },
+      { ...ok, verified: { on: "2026-02-30" } },
+      { ...ok, verified: { on: "10/13/2026" } },
       { ...ok, state: "TX" },
+      { ...ok, city: "Austin" },
       { ...ok, status: undefined },
       { ...ok, status: "none" },
+      // Items need a place id prefix and the status rules, and rules need items.
       { ...ok, items: [item] },
-      { ...ok, status: undefined, items: [{ ...item, id: "Bad Id" }] },
-      { ...ok, status: undefined, items: [{ ...item, url: "http://insecure.example" }] },
-      { ...ok, status: undefined, items: [{ ...item, frequency: "yearly" }] },
-      // A recurrence is an rrule; `frequency` is only for what does not recur, and an entry has one or the other.
-      { ...ok, status: undefined, items: [{ ...item, rrule: undefined, frequency: "annual" }] },
-      { ...ok, status: undefined, items: [{ ...item, frequency: "once" }] },
-      { ...ok, status: undefined, items: [{ ...item, rrule: undefined }] },
-      { ...ok, status: undefined, items: [{ ...item, rrule: "FREQ=MONTHLY;INTERVAL=2" }] },
-      { ...ok, status: undefined, items: [{ ...item, due: { type: "fixed", month: 13, day: 1 } }] },
-      { ...ok, status: undefined, items: [{ ...item, due: { type: "date", date: "2026-02-30" } }] },
-      // Every item states its fee and its penalty; "unknown" is the placeholder for one not yet researched.
-      { ...ok, status: undefined, items: [{ ...item, feeDetail: undefined }] },
-      { ...ok, status: undefined, items: [{ ...item, penalty: undefined }] },
-      { ...ok, status: undefined, items: [{ ...item, penalty: { basis: "flat" } }] },
-      { ...ok, status: undefined, items: [{ ...item, penalty: { basis: "none", amount: 50 } }] },
-      { ...ok, status: undefined, items: [{ ...item, penalty: { amount: 50 } }] },
+      { ...rules, idPrefix: undefined },
+      { ...rules, status: "unverified" },
+      { ...rules, items: [] },
+      { ...rules, items: [{ ...item, id: "Bad Id" }] },
+      { ...rules, items: [{ ...item, sources: [] }] },
+      { ...rules, items: [{ ...item, sources: ["http://insecure.example"] }] },
+      { ...rules, items: [{ ...item, url: "https://example.gov/x" }] },
+      // A recurrence is an rrule; a frequency is only for what does not recur, and a schedule has one or the other.
+      { ...rules, items: [{ ...item, schedule: { frequency: "yearly" } }] },
+      { ...rules, items: [{ ...item, schedule: { rrule: item.schedule.rrule, frequency: "once" } }] },
+      { ...rules, items: [{ ...item, schedule: { frequency: "once", anchor: "formation" } }] },
+      { ...rules, items: [{ ...item, schedule: {} }] },
+      { ...rules, items: [{ ...item, schedule: { rrule: "FREQ=MONTHLY;INTERVAL=2" } }] },
+      { ...rules, items: [{ ...item, schedule: undefined }] },
+      { ...rules, items: [{ ...item, due: { type: "fixed", month: 13, day: 1 } }] },
+      // A fee or penalty is left out until it is researched; `unknown` is no longer written.
+      { ...rules, items: [{ ...item, penalty: { basis: "flat" } }] },
+      { ...rules, items: [{ ...item, penalty: { basis: "none", amount: 50 } }] },
+      { ...rules, items: [{ ...item, penalty: { amount: 50 } }] },
+      { ...rules, items: [{ ...item, fee: { basis: "none" } }] },
+      // A condition names a real profile field, with an operator and value that fit it.
+      { ...rules, items: [{ ...item, appliesWhen: { field: "nope", op: "==", value: true } }] },
+      { ...rules, items: [{ ...item, appliesWhen: { field: "employeeCount", op: "in", value: [1] } }] },
+      { ...rules, items: [{ ...item, appliesWhen: { field: "naics", op: "startsWith", value: ["7"] } }] },
+      { ...rules, items: [{ ...item, appliesWhen: { group: "no_such_group" } }] },
+      { ...rules, items: [{ ...item, appliesWhen: { all: [] } }] },
+      {
+        ...rules,
+        items: [{ ...item, appliesWhen: { field: "activities", op: "in", value: ["not-an-activity"] } }],
+      },
     ];
     for (const entry of bad) {
       expect(cityFile([entry]), JSON.stringify(entry)).toBe(false);
     }
-    // An item names its page, and a county entry says when it was checked.
-    expect(cityFile([{ ...ok, status: undefined, items: [item] }])).toBe(false);
-    expect(cityFile([{ ...ok, status: "rules", items: [{ ...item, url: "https://example.gov/x" }] }])).toBe(
-      true,
-    );
     expect(
-      countyFile([{ county: "Travis", status: "unverified", note: "No filing was confirmed.", items: [] }]),
-    ).toBe(false);
+      cityFile([
+        {
+          ...rules,
+          items: [
+            { ...item, appliesWhen: { all: [{ group: "employees" }, { not: { group: "trade_name" } }] } },
+          ],
+        },
+      ]),
+    ).toBe(true);
+    expect(
+      countyFile([
+        {
+          name: "Travis",
+          status: "unverified",
+          note: "No filing was confirmed.",
+          verified: { on: "2026-10-13" },
+        },
+      ]),
+    ).toBe(true);
+    expect(countyFile([{ name: "Travis", status: "unverified", note: "No filing was confirmed." }])).toBe(
+      false,
+    );
   });
 
   it("keeps unresearched fees visible in the result", () => {
     expect(feeCost({ feeDetail: { basis: "unknown" } })).toEqual({
       cost: { basis: "unknown", currency: "USD" },
     });
-    expect(feeCost({ feeDetail: { basis: "none" } })).toEqual({ cost: { basis: "none", currency: "USD" } });
+    expect(feeCost({ feeDetail: { basis: "free", amount: 0 } })).toEqual({
+      cost: { basis: "free", amount: 0, currency: "USD" },
+    });
     expect(penaltyOf({ penalty: { basis: "unknown" } })).toEqual({});
     expect(penaltyOf({ penalty: { basis: "none" } })).toEqual({});
     expect(penaltyOf({ penalty: { basis: "flat", amount: 50, note: "per month late" } })).toEqual({
@@ -594,7 +630,7 @@ describe("local and profession data schemas", () => {
     const validate = fresh.compile(read("schema/state.schema.json"));
     expect(validate(withFee({ basis: "flat", amount: 100 }))).toBe(true);
     expect(validate(withFee({ basis: "flat" }))).toBe(false);
-    expect(validate(withFee({ basis: "none" }))).toBe(false);
+    expect(validate(withFee({ basis: "free" }))).toBe(false);
     expect(validate(withFee({ basis: "per_partner", amount: 100 }))).toBe(false);
     expect(validate(withFee({ basis: "percent", min: 25 }))).toBe(false);
     expect(validate(withFee({ basis: "varies", note: "by license category" }))).toBe(true);

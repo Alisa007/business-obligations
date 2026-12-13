@@ -1,52 +1,63 @@
 [
   {
-    "city": "Chandler",
+    "name": "Chandler",
     "counties": ["Maricopa"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["chandleraz-f57cd"],
+    "idPrefix": "chandler",
     "items": [
       {
-        "id": "chandler.business-registration",
+        "id": "business-registration",
         "title": "Renew Chandler business registration",
         "category": "license",
         "authority": "City of Chandler Tax and License Division",
         "description": "Businesses operating from a physical Chandler location need a city business registration for each location and entity, renewed annually, in addition to the state TPT license.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.chandleraz.gov/business/tax-and-license"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["chandleraz-ff42c"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 45,
-          "note": "annual"
+          "note": "annual",
+          "amount": 45
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.chandleraz.gov/business/tax-and-license/business-registration"],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Gilbert",
+    "name": "Gilbert",
     "counties": ["Maricopa"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.gilbertaz.gov/business/business-registration-and-licensing"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["gilbertaz-09929"],
+    "idPrefix": "gilbert",
     "items": [
       {
-        "id": "gilbert.business-license",
+        "id": "business-license",
         "title": "Hold a Town of Gilbert business license",
         "category": "license",
         "authority": "Town of Gilbert Tax Compliance Division",
         "description": "Businesses with a physical location in Gilbert need a Town business license; this is separate from the state-administered transaction privilege tax license.",
-        "frequency": "ongoing",
-        "url": ["https://www.gilbertaz.gov/business/business-registration-and-licensing"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["gilbertaz-09929"],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 25,
-          "note": "New license application fee; the renewal fee is also $25 per year."
+          "note": "New license application fee; the renewal fee is also $25 per year.",
+          "amount": 25
         },
         "penalty": {
           "basis": "flat",
@@ -54,55 +65,65 @@
           "note": "Late fee for operating without a license or renewing late."
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Glendale",
+    "name": "Glendale",
     "counties": ["Maricopa"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.glendaleaz.gov/Business/Licensing-Sales-Tax/Business-Licenses"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["glendaleaz-cf4c1"],
+    "idPrefix": "glendale-az",
     "items": [
       {
-        "id": "glendale-az.business-license",
+        "id": "business-license",
         "title": "Renew Glendale business license",
         "category": "license",
         "authority": "City of Glendale Licensing and Sales Tax",
         "description": "Any business with a permanent physical location in Glendale needs a city business license, renewed every year; a late penalty can apply when an application or renewal is more than 30 days late. TPT is licensed separately through the state.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.glendaleaz.gov/Business/Licensing-Sales-Tax/Business-Licenses"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["glendaleaz-cf4c1"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 25,
-          "note": "annual"
+          "note": "annual",
+          "amount": 25
         },
         "penalty": {
           "basis": "not_stated",
           "note": "The city's page says penalties apply but gives no amount: a late penalty may be assessed when an application or renewal is more than 30 days late."
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Mesa",
+    "name": "Mesa",
     "counties": ["Maricopa"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mesaaz-7f2f0"],
+    "idPrefix": "mesa",
     "items": [
       {
-        "id": "mesa.business-license",
+        "id": "business-license",
         "title": "Hold a Mesa general business license",
         "category": "license",
         "authority": "City of Mesa Licensing Office",
         "description": "Most businesses operating in Mesa need a general business license (since January 3, 2022). Businesses with taxable activity also need a valid Arizona TPT license with the Mesa location added.",
-        "frequency": "ongoing",
-        "url": ["https://www.mesaaz.gov/business/licensing/mesa-general-business-license"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["mesaaz-f4b87"],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 25,
-          "note": "Application or renewal fee; card payments add a 2.37% service fee."
+          "note": "Application or renewal fee; card payments add a 2.37% service fee.",
+          "amount": 25
         },
         "penalty": {
           "basis": "flat",
@@ -110,27 +131,29 @@
           "note": "Late fee for renewing less than 30 days before expiration or for operating without a license."
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mesaaz.gov/Business-Development/Licensing/Mesa-General-Business-License"],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Peoria",
+    "name": "Peoria",
     "counties": ["Maricopa", "Yavapai"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://peoriaed.com/home/showpublisheddocument/22424/638121474728870000"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["peoriaed-34488"],
+    "idPrefix": "peoria-az",
     "items": [
       {
-        "id": "peoria-az.business-license",
+        "id": "business-license",
         "title": "Hold a Peoria business license",
         "category": "license",
         "authority": "City of Peoria Sales Tax and Business License",
         "description": "The city requires a business license for anyone conducting business in Peoria, including home-based businesses; reviews can take up to 30 days and the state TPT license is separate.",
-        "frequency": "ongoing",
-        "url": ["https://peoriaed.com/home/showpublisheddocument/22424/638121474728870000"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["peoriaed-34488"],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The city's page does not publish fee amounts: the fee depends on business activity and is in the city's fee schedule."
         },
@@ -140,28 +163,35 @@
           "note": "50% late fee if the license fee is paid more than 30 days after starting business."
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Phoenix",
+    "name": "Phoenix",
     "counties": ["Maricopa"],
-    "sourceUrl": ["https://www.phoenix.gov/business/license-services.html"],
-    "checkedOn": "2026-10-18",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["phoenix-4a6c0"],
+    "idPrefix": "phoenix",
     "items": [
       {
-        "id": "phoenix.privilege-tax-license",
+        "id": "privilege-tax-license",
         "title": "Obtain City of Phoenix transaction privilege (sales) tax license",
         "category": "permit",
         "authority": "City of Phoenix Finance Department, Tax Compliance and Education",
         "description": "Businesses making taxable sales within Phoenix hold a city privilege tax license and report city TPT in addition to the state TPT; retail tax is based on the seller's location.",
-        "frequency": "once",
-        "url": ["https://www.phoenix.gov/finance/plt/licensing/privilege-tax-license"],
-        "appliesTo": ["sells_goods"],
-        "feeDetail": {
+        "sources": ["phoenix-18168"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 50,
-          "note": "First-year and annual renewal fee per license."
+          "note": "First-year and annual renewal fee per license.",
+          "amount": 50
         },
         "penalty": {
           "basis": "flat",
@@ -169,147 +199,179 @@
           "note": "A 50% late fee on the $50 license fee when it is not paid on time (the last business day of January for renewals)."
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Scottsdale",
-    "status": "rules",
-    "note": "Only the state-administered TPT license was confirmed from the city's pages; a separate city business registration was not.",
+    "name": "Scottsdale",
     "counties": ["Maricopa"],
-    "sourceUrl": ["https://www.scottsdaleaz.gov/taxes/resources"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-13"
+    },
+    "sources": ["scottsdaleaz-18234"],
+    "note": "Only the state-administered TPT license was confirmed from the city's pages; a separate city business registration was not.",
+    "idPrefix": "scottsdale",
     "items": [
       {
-        "id": "scottsdale.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Scottsdale",
         "category": "license",
         "authority": "Scottsdale local licensing authority",
-        "description": "Review the cited local licensing source before operating; requirements may be activity-specific and can differ by business type or location.",
-        "frequency": "once",
-        "url": ["https://www.scottsdaleaz.gov/taxes/resources"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "review-the-cited-local-licensing-source-before"
+        },
+        "sources": ["scottsdaleaz-18234"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-13"
+    ]
   },
   {
-    "city": "Surprise",
+    "name": "Surprise",
     "counties": ["Maricopa"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://primeweb.surpriseaz.gov/Apply/GettingStarted/BusinessLicense"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["primeweb-14fc2"],
+    "idPrefix": "surprise",
     "items": [
       {
-        "id": "surprise.business-license",
+        "id": "business-license",
         "title": "Hold a City of Surprise business license",
         "category": "license",
         "authority": "City of Surprise Community Development",
         "description": "Businesses operating in Surprise need a city business license, reviewed in up to 20 calendar days with payment requested after review; the state TPT license is separate.",
-        "frequency": "ongoing",
-        "url": ["https://primeweb.surpriseaz.gov/Apply/GettingStarted/BusinessLicense"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["primeweb-14fc2"],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The city's page does not publish fee amounts; see its fee schedule."
+          "note": {
+            "ref": "the-city-s-page-does-not-publish-fee"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Tempe",
+    "name": "Tempe",
     "counties": ["Maricopa"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.tempe.gov/government/financial-services/sales-tax-licensing/general-business-license"
-    ],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["tempe-0fa20"],
+    "idPrefix": "tempe",
     "items": [
       {
-        "id": "tempe.general-business-license",
+        "id": "general-business-license",
         "title": "Renew Tempe general business license",
         "category": "license",
         "authority": "City of Tempe Financial Services, Sales Tax and Licensing",
         "description": "The general business license (effective August 1, 2025) applies to businesses with a permanent Tempe location, including those with no TPT license; the first renewal is due before January 1, 2027 and annually after that. Regulatory licenses are separate.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "deadline": "Before January 1 each year (first renewal before January 1, 2027)",
-        "url": [
-          "https://www.tempe.gov/government/financial-services/sales-tax-licensing/general-business-license"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["tempe-0fa20"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
+          "text": "Before January 1 each year (first renewal before January 1, 2027)"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 25,
-          "note": "Annual fee from January 1, 2026; businesses that applied by December 31, 2025 had fees waived until January 1, 2027."
+          "note": "Annual fee from January 1, 2026; businesses that applied by December 31, 2025 had fees waived until January 1, 2027.",
+          "amount": 25
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Tucson",
+    "name": "Tucson",
     "counties": ["Pima"],
-    "sourceUrl": [
-      "https://www.tucsonaz.gov/Departments/Business-Services-Department/Apply-for-a-Business-License"
-    ],
-    "checkedOn": "2026-10-18",
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["tucsonaz-37eaa"],
+    "idPrefix": "tucson",
     "items": [
       {
-        "id": "tucson.business-license",
+        "id": "business-license",
         "title": "Renew Tucson business license",
         "category": "license",
         "authority": "City of Tucson Business Services Department",
         "description": "Businesses in Tucson hold a city business license in addition to the state transaction privilege tax license, renewed annually.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": [
-          "https://www.tucsonaz.gov/Departments/Business-Services-Department/Business-License-and-Tax-Information"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["tucsonaz-241a3"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The city's page does not publish fee amounts; see its fee schedule."
+          "note": {
+            "ref": "the-city-s-page-does-not-publish-fee"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Buckeye",
+    "name": "Buckeye",
+    "counties": ["Maricopa"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "buckeye",
     "items": [
       {
-        "id": "buckeye.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Buckeye",
         "category": "license",
         "authority": "Buckeye local licensing authority",
         "description": "Buckeye publishes city business-license fees by business type; common mercantile, professional, restaurant, and mobile-food licenses have a $25 application fee and $50 annual fee, with a $25 late fee.",
-        "frequency": "once",
-        "url": ["https://www.buckeyeaz.gov/business/business-licenses/business-license-fee-schedule"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["buckeyeaz-98b94"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 50,
-          "note": "Annual fee, plus a $25 application fee."
+          "note": "Annual fee, plus a $25 application fee.",
+          "amount": 50
         },
         "penalty": {
           "basis": "flat",
@@ -317,85 +379,109 @@
           "note": "Late fee."
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Maricopa"]
+    ]
   },
   {
-    "city": "Goodyear",
+    "name": "Goodyear",
+    "counties": ["Maricopa"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "goodyear",
     "items": [
       {
-        "id": "goodyear.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Goodyear",
         "category": "license",
         "authority": "Goodyear local licensing authority",
         "description": "Goodyear requires every person conducting business within the city, whether or not they have a fixed location, to obtain a city business license; businesses should apply through the city's Business License Request Form.",
-        "frequency": "once",
-        "url": ["https://www.goodyearaz.gov/business/business-license"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["goodyearaz-20ff8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Maricopa"]
+    ]
   },
   {
-    "city": "Yuma",
+    "name": "Yuma",
+    "counties": ["Yuma"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "yuma",
     "items": [
       {
-        "id": "yuma.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Yuma",
         "category": "license",
         "authority": "Yuma local licensing authority",
         "description": "Yuma requires businesses to obtain the applicable city business license; the city publishes the complete fee schedule and license code through its Business License and Sales Tax Office, with tax periods due in advance under city code.",
-        "frequency": "once",
-        "url": ["https://www.yumaaz.gov/business/business-license"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["yumaaz-b7218"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
           "note": "The city's page says penalties apply but gives no amount: fees run $40 to $120 per calendar year under the city code."
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Yuma"]
+    ]
   },
   {
-    "city": "Avondale",
+    "name": "Avondale",
+    "counties": ["Maricopa"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "avondale",
     "items": [
       {
-        "id": "avondale.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Avondale",
         "category": "license",
         "authority": "Avondale local licensing authority",
         "description": "Avondale business licenses are annual; the city's fee schedule lists a $40 annual license fee, a $25 processing fee, and renewal late fees, with application-period fees varying by quarter.",
-        "frequency": "once",
-        "url": ["https://www.avondaleaz.gov/home/showpublisheddocument/19725/638566332814270000"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["avondaleaz-00aaa"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 40,
-          "note": "Annual license fee, plus a $25 processing fee; application-period fees vary by quarter."
+          "note": "Annual license fee, plus a $25 processing fee; application-period fees vary by quarter.",
+          "amount": 40
         },
         "penalty": {
           "basis": "flat",
@@ -403,388 +489,481 @@
           "note": "Late payment fee per renewal (FY 2026 fee schedule)."
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Maricopa"]
+    ]
   },
   {
-    "city": "Queen Creek",
+    "name": "Queen Creek",
+    "counties": ["Maricopa"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "queen-creek",
     "items": [
       {
-        "id": "queen-creek.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Queen Creek",
         "category": "license",
         "authority": "Queen Creek local licensing authority",
         "description": "Queen Creek requires all businesses located or operating in town to obtain a license before beginning; a new license costs $60, expires 12 months after issue, and renewal is annual with a $40 in-town renewal fee.",
-        "frequency": "once",
-        "url": ["https://www.queencreekaz.gov/business/business-licenses"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["queencreekaz-fa31f"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 60,
-          "note": "New license; the in-town annual renewal fee is $40."
+          "note": "New license; the in-town annual renewal fee is $40.",
+          "amount": 60
         },
         "penalty": {
           "basis": "not_stated",
           "note": "The city's page says penalties apply but gives no amount: a renewal must be made within 30 days of expiration to avoid a late fee."
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Maricopa"]
+    ]
   },
   {
-    "city": "Maricopa",
+    "name": "Maricopa",
+    "counties": ["Pinal"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "maricopa",
     "items": [
       {
-        "id": "maricopa.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Maricopa",
         "category": "license",
         "authority": "Maricopa local licensing authority",
         "description": "Maricopa generally does not issue business licenses; regulated businesses must obtain a city regulated-business license after zoning approval, with an annual initial or renewal fee of $50.",
-        "frequency": "once",
-        "url": [
-          "https://www.maricopa-az.gov/Departments/Development-Services/Permit-Center/Regulated-Business-License"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["maricopaaz-fee57"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 50,
-          "note": "Annual initial or renewal fee for the regulated-business license."
+          "note": "Annual initial or renewal fee for the regulated-business license.",
+          "amount": 50
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Pinal"]
+    ]
   },
   {
-    "city": "Flagstaff",
+    "name": "Flagstaff",
+    "counties": ["Coconino"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "flagstaff",
     "items": [
       {
-        "id": "flagstaff.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Flagstaff",
         "category": "license",
         "authority": "Flagstaff local licensing authority",
         "description": "Flagstaff requires a Transaction Privilege (sales) Tax License for taxable business activity; the city lists a $20 license fee and $20 annual renewal fee, filed through the Arizona Department of Revenue process.",
-        "frequency": "once",
-        "url": ["https://flagstaff.az.gov/47/Sales-Tax-License"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["flagstaff-e375b"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 20,
-          "note": "License fee; the annual renewal fee is $20."
+          "note": "License fee; the annual renewal fee is $20.",
+          "amount": 20
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Coconino"]
+    ]
   },
   {
-    "city": "Casa Grande",
+    "name": "Casa Grande",
+    "counties": ["Pinal"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "casa-grande",
     "items": [
       {
-        "id": "casa-grande.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Casa Grande",
         "category": "license",
         "authority": "Casa Grande local licensing authority",
         "description": "Casa Grande requires a city business tax receipt after applicable approvals; home-based businesses must obtain a Home Occupation Permit, which carries a $31.50 application fee, before obtaining the city business tax receipt.",
-        "frequency": "once",
-        "url": ["https://casagrandeaz.gov/697/Home-Occupation-Permit"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["casagrandeaz-12896"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
           "note": "A home occupation permit carries a $31.50 application fee; the business tax receipt fee depends on the business."
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Pinal"]
+    ]
   },
   {
-    "city": "Marana",
+    "name": "Marana",
+    "counties": ["Pima", "Pinal"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "marana",
     "items": [
       {
-        "id": "marana.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Marana",
         "category": "license",
         "authority": "Marana local licensing authority",
         "description": "Marana requires businesses conducting business in town to obtain a license; the standard license costs $60 new, $40 annually to renew, and becomes subject to a $10 late fee 15 days after expiration.",
-        "feeDetail": {
+        "sources": ["maranaaz-813f7"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
           "amount": 40
         },
-        "frequency": "once",
-        "url": ["https://www.maranaaz.gov/Departments/Finance/Business-Licenses/Standard-Business-License"],
-        "appliesTo": ["all"],
         "penalty": {
           "basis": "flat",
           "amount": 10
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Pima", "Pinal"]
+    ]
   },
   {
-    "city": "Lake Havasu City",
+    "name": "Lake Havasu City",
+    "counties": ["Mohave"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lake-havasu-city",
     "items": [
       {
-        "id": "lake-havasu-city.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lake Havasu City",
         "category": "license",
         "authority": "Lake Havasu City local licensing authority",
         "description": "Lake Havasu City requires a business license before operating; licenses run for one year from approval and renew annually, with city license fees of $5, $25, or $50 depending on the class.",
-        "frequency": "once",
-        "url": ["https://www.lhcaz.gov/211/Licenses"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["lhcaz-gov-211-licenses"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
           "note": "City license fees are $5, $25 or $50 depending on the class."
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Mohave"]
+    ]
   },
   {
-    "city": "Prescott Valley",
+    "name": "Prescott Valley",
+    "counties": ["Yavapai"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "prescott-valley",
     "items": [
       {
-        "id": "prescott-valley.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Prescott Valley",
         "category": "license",
         "authority": "Prescott Valley local licensing authority",
         "description": "Prescott Valley requires applicable business registration and license fees under its municipal code; the town's published fee analysis lists a $45 business-license fee and $45 annual renewal fee, subject to late-renewal penalties.",
-        "frequency": "once",
-        "url": [
-          "https://codelibrary.amlegal.com/codes/prescottvalleyaz/latest/prescottvalley_az/0-0-0-23499"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["codelibrary-b538e"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 45,
-          "note": "Business-license fee; the annual renewal fee is also $45."
+          "note": "Business-license fee; the annual renewal fee is also $45.",
+          "amount": 45
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Yavapai"]
+    ]
   },
   {
-    "city": "Prescott",
+    "name": "Prescott",
+    "counties": ["Yavapai"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "prescott",
     "items": [
       {
-        "id": "prescott.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Prescott",
         "category": "license",
         "authority": "Prescott local licensing authority",
         "description": "Prescott businesses engaged in taxable activity must obtain an Arizona Transaction Privilege Tax license and file the applicable city tax returns; the city lists a $5 privilege-tax license application fee and $5 annual renewal fee.",
-        "frequency": "once",
-        "url": ["https://prescott-az.gov/budget-and-finance/tpt-license/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["prescottaz-54455"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 5,
-          "note": "Privilege-tax license application fee; the annual renewal fee is $5."
+          "note": "Privilege-tax license application fee; the annual renewal fee is $5.",
+          "amount": 5
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Yavapai"]
+    ]
   },
   {
-    "city": "Oro Valley",
+    "name": "Oro Valley",
+    "counties": ["Pima"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "oro-valley",
     "items": [
       {
-        "id": "oro-valley.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Oro Valley",
         "category": "license",
         "authority": "Oro Valley local licensing authority",
         "description": "Oro Valley requires a general business or home-occupation license; the annual fee is $80, prorated by month, and the town reports a typical processing time of 3–5 business days.",
-        "frequency": "once",
-        "url": [
-          "https://www.orovalleyaz.gov/Government/Departments/Community-and-Economic-Development/Services/Apply-for-a-Business-License"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["orovalleyaz-f5439"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 80,
-          "note": "Annual fee, prorated by month."
+          "note": "Annual fee, prorated by month.",
+          "amount": 80
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Pima"]
+    ]
   },
   {
-    "city": "Apache Junction",
+    "name": "Apache Junction",
+    "counties": ["Pinal"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "apache-junction",
     "items": [
       {
-        "id": "apache-junction.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Apache Junction",
         "category": "license",
         "authority": "Apache Junction local licensing authority",
         "description": "Apache Junction requires approval and payment before a business may operate; the city business-license fee is $50, with separate privilege-tax or operating-license requirements possible by business type.",
-        "frequency": "once",
-        "url": ["https://www.apachejunctionaz.gov/997/Business-License"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["apachejunction-35f6c"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 50,
-          "note": "City business-license fee."
+          "note": "City business-license fee.",
+          "amount": 50
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Pinal"]
+    ]
   },
   {
-    "city": "Sierra Vista",
+    "name": "Sierra Vista",
+    "counties": ["Cochise"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "sierra-vista",
     "items": [
       {
-        "id": "sierra-vista.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Sierra Vista",
         "category": "license",
         "authority": "Sierra Vista local licensing authority",
         "description": "Sierra Vista requires businesses to use the city's business-license process before operating; separate licenses may apply by activity, and the city publishes the current application and renewal instructions through its Business Licenses office.",
-        "frequency": "once",
-        "url": ["https://www.sierravistaaz.gov/business/business-licenses"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["sierravistaaz-2d7af"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Cochise"]
+    ]
   },
   {
-    "city": "Bullhead City",
+    "name": "Bullhead City",
+    "counties": ["Mohave"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "bullhead-city",
     "items": [
       {
-        "id": "bullhead-city.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Bullhead City",
         "category": "license",
         "authority": "Bullhead City local licensing authority",
         "description": "Bullhead City requires a business license to operate; the typical general license costs $60 annually plus a one-time $60 application fee, with amounts varying by license type.",
-        "frequency": "once",
-        "url": ["https://www.bullheadcityaz.gov/business-development/business-licenses/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["bullheadcityaz-c5c87"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 60,
-          "note": "Typical annual general license, plus a one-time $60 application fee; amounts vary by license type."
+          "note": "Typical annual general license, plus a one-time $60 application fee; amounts vary by license type.",
+          "amount": 60
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Mohave"]
+    ]
   },
   {
-    "city": "San Luis",
+    "name": "San Luis",
+    "counties": ["Yuma"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["azsos-gov-business-tntm"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "san-luis",
     "items": [
       {
-        "id": "san-luis.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in San Luis",
         "category": "license",
         "authority": "San Luis local licensing authority",
         "description": "San Luis requires a business-license application to be filed and approved before lawful operation; the Arizona TPT license fee for San Luis is $2, and the city reviews applications through multiple departments.",
-        "frequency": "once",
-        "url": ["https://sanluisaz.gov/departments/finance/billing_collections/licensing/business_license"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["sanluisaz-555e7"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 2,
-          "note": "Arizona TPT license fee for San Luis."
+          "note": "Arizona TPT license fee for San Luis.",
+          "amount": 2
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's page gives no penalty amount."
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://azsos.gov/business/tntm"],
-    "counties": ["Yuma"]
+    ]
   }
 ]

@@ -1,22 +1,30 @@
 [
   {
-    "city": "Athens",
+    "name": "Athens",
     "counties": ["Clarke"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.accgov.com/138/Business-Occupation-Tax"],
+    "aliases": ["Athens-Clarke County"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["accgov-83409"],
+    "idPrefix": "athens-clarke",
     "items": [
       {
-        "id": "athens-clarke.occupation-tax",
+        "id": "occupation-tax",
         "title": "Renew Athens-Clarke occupation tax certificate",
         "category": "license",
         "authority": "Athens-Clarke County Business Tax Office",
         "description": "Occupation tax certificates are valid for the calendar year; renewal is due on or before April 1 and later applications carry a 10% penalty.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "url": ["https://www.accgov.com/138/Business-Occupation-Tax"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["accgov-83409"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set by business classification in the local business tax schedule, so no single amount applies."
+          "note": {
+            "ref": "the-fee-is-set-by-business-classification"
+          }
         },
         "penalty": {
           "basis": "percent",
@@ -24,30 +32,29 @@
           "note": "10% on applications after April 1."
         }
       }
-    ],
-    "status": "rules",
-    "aliases": ["Athens-Clarke County"]
+    ]
   },
   {
-    "city": "Atlanta",
+    "name": "Atlanta",
     "counties": ["Fulton", "DeKalb"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": [
-      "https://www.atlantaga.gov/government/departments/finance/office-of-revenue/apply-for-a-new-business-occupational-tax-certificate"
-    ],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["atlantaga-fdf0f"],
+    "idPrefix": "atlanta",
     "items": [
       {
-        "id": "atlanta.occupational-tax-certificate",
+        "id": "occupational-tax-certificate",
         "title": "Obtain and renew Atlanta Business Occupational Tax Certificate",
         "category": "license",
         "authority": "City of Atlanta Office of Revenue",
         "description": "Businesses operating in Atlanta hold an occupational tax certificate, renewed annually through the city's online portal; certificates expire December 31.",
-        "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31",
-        "url": [
-          "https://www.atlantaga.gov/government/departments/finance/office-of-revenue/apply-for-a-new-business-occupational-tax-certificate"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["atlantaga-fdf0f"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The tax is set by the business's gross receipts or number of employees under the city's schedule, so no single amount applies."
         },
@@ -57,58 +64,70 @@
           "note": "The city's 2025 renewal notice: a 10% failure-to-pay fee after the April 1 deadline and a $500 failure-to-file fee after February 15, plus 1.5% monthly interest."
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Augusta",
+    "name": "Augusta",
     "counties": ["Richmond"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.augustaga.gov/203/Business-Tax-Certificate"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["augustaga-9fcc6"],
+    "idPrefix": "augusta-ga",
     "items": [
       {
-        "id": "augusta-ga.occupation-tax",
+        "id": "occupation-tax",
         "title": "Renew Augusta occupation tax certificate",
         "category": "license",
         "authority": "Augusta-Richmond County Business Tax",
         "description": "Businesses operating in Augusta pay the annual occupation tax and receive a business tax certificate. The tax is payable January 1 of each year; if not paid within 30 days of the due date, a 10% penalty and interest of 1.5% per month apply.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
-        "url": ["https://www.augustaga.gov/207/Occupation-Tax"],
-        "checkedOn": "2026-10-18",
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["augustaga-06c97"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set by business classification in the local business tax schedule, so no single amount applies."
+          "note": {
+            "ref": "the-fee-is-set-by-business-classification"
+          }
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
           "note": "10% penalty plus 1.5% monthly interest when unpaid 30 days after the due date."
+        },
+        "verified": {
+          "on": "2026-10-18"
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Columbus",
+    "name": "Columbus",
     "counties": ["Muscogee"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://columbusga.gov/finance/Divisions/Revenue/Business-Alcohol-Licenses"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["columbusga-192f9"],
+    "idPrefix": "columbus-ga",
     "items": [
       {
-        "id": "columbus-ga.occupation-tax",
+        "id": "occupation-tax",
         "title": "Renew Columbus occupation tax certificate",
         "category": "license",
         "authority": "Columbus Consolidated Government Occupation Tax Section",
         "description": "Renewal runs January 1 through April 1 with a signed return, SAVE and E-Verify affidavits; unpaid tax carries a 10% penalty and 1.5% monthly interest.",
-        "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1",
-        "url": [
-          "https://resources.columbusga.gov/finance/revenue/2025-2026%20OCCUPATION%20TAX%20RETURN%20INSTRUCTIONS.pdf"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["resources-9e69d"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set by business classification in the local business tax schedule, so no single amount applies."
+          "note": {
+            "ref": "the-fee-is-set-by-business-classification"
+          }
         },
         "penalty": {
           "basis": "percent",
@@ -116,25 +135,29 @@
           "note": "10% penalty plus 1.5% monthly interest."
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Sandy Springs",
+    "name": "Sandy Springs",
     "counties": ["Fulton"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sandyspringsga.gov/annual-business-license-payment-and-renewal/"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sandyspringsga-b59e8"],
+    "idPrefix": "sandysprings",
     "items": [
       {
-        "id": "sandysprings.business-license",
+        "id": "business-license",
         "title": "Renew Sandy Springs business license",
         "category": "license",
         "authority": "City of Sandy Springs Revenue Department",
         "description": "Licenses expire December 31; the city allows a 90-day grace period to March 31, after which a 10% penalty and 1.5% monthly interest apply.",
-        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=31",
-        "url": ["https://www.sandyspringsga.gov/annual-business-license-payment-and-renewal/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["sandyspringsga-b59e8"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=31"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The city says there is no standard amount; the tax is based on estimated gross receipts, number of employees and similar factors."
         },
@@ -144,26 +167,30 @@
           "note": "10% penalty and 1.5% monthly interest after March 31."
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Savannah",
+    "name": "Savannah",
     "counties": ["Chatham"],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://savannahga.gov/1587/Business-License"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["savannahga-043e9"],
+    "idPrefix": "savannah",
     "items": [
       {
-        "id": "savannah.business-tax-certificate",
+        "id": "business-tax-certificate",
         "title": "Renew Savannah business tax certificate",
         "category": "license",
         "authority": "City of Savannah Revenue Department",
         "description": "Business tax certificates expire December 31 and renew annually. The city's pages give March 1 for renewal (the 2026 form says March 31) and a January 31 payment date, so confirm on your renewal packet.",
-        "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31",
-        "deadlineNote": "certificates expire December 31; the renewal packet date varies",
-        "url": ["https://savannahga.gov/1587/Business-License"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["savannahga-043e9"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31",
+          "note": "certificates expire December 31; the renewal packet date varies"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The tax is set by the business's gross receipts or number of employees under the city's schedule, so no single amount applies."
         },
@@ -175,80 +202,103 @@
           "note": "The city's Revenue Enforcement page: 10% in April, rising 1.5 points each month to 17.5% in September, plus interest."
         }
       }
-    ],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Macon",
+    "name": "Macon",
+    "counties": ["Bibb"],
     "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["maconbibb-0bbed"],
+    "note": "Macon city-specific licensing was confirmed from the cited official source.",
+    "idPrefix": "macon-bibb",
     "items": [
       {
-        "id": "macon-bibb.occupation-tax",
+        "id": "occupation-tax",
         "title": "Obtain the Macon-Bibb occupation tax certificate",
         "category": "license",
         "authority": "Macon-Bibb County Business License Office",
         "description": "Every business, trade, profession, and occupation operating in Macon-Bibb County must obtain an occupation tax certificate (business license) unless exempt; confirm the applicable classification and fee with the county before operating.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.maconbibb.us/businesslicenseprocess/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["maconbibb-0bbed"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set by business classification in the local business tax schedule, so no single amount applies."
+          "note": {
+            "ref": "the-fee-is-set-by-business-classification"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.maconbibb.us/businesslicenseprocess/"],
-    "note": "Macon city-specific licensing was confirmed from the cited official source.",
-    "counties": ["Bibb"]
+    ]
   },
   {
-    "city": "South Fulton",
+    "name": "South Fulton",
+    "counties": ["Fulton"],
     "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cityofsouthful-260fc"],
+    "note": "South Fulton city-specific licensing was confirmed from the cited official source.",
+    "idPrefix": "south-fulton",
     "items": [
       {
-        "id": "south-fulton.occupation-tax",
+        "id": "occupation-tax",
         "title": "Renew the South Fulton occupational tax certificate",
         "category": "license",
         "authority": "City of South Fulton Business License Office",
         "description": "Businesses operating in South Fulton must maintain an annual occupational tax certificate for the calendar year; renew by March 31, with penalties and interest beginning April 1.",
-        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=31",
-        "url": ["https://www.cityofsouthfultonga.gov/3775/Business-License"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cityofsouthful-260fc"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=31"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set by business classification in the local business tax schedule, so no single amount applies."
+          "note": {
+            "ref": "the-fee-is-set-by-business-classification"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.cityofsouthfultonga.gov/3775/Business-License"],
-    "note": "South Fulton city-specific licensing was confirmed from the cited official source.",
-    "counties": ["Fulton"]
+    ]
   },
   {
-    "city": "Roswell",
+    "name": "Roswell",
+    "counties": ["Fulton"],
     "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["roswellgov-014cf"],
+    "note": "Roswell city-specific licensing was confirmed from the cited official source.",
+    "idPrefix": "roswell",
     "items": [
       {
-        "id": "roswell.occupation-tax",
+        "id": "occupation-tax",
         "title": "Renew the Roswell occupation tax certificate",
         "category": "license",
         "authority": "City of Roswell Business Registration",
         "description": "Businesses must obtain an occupation tax certificate before opening; the certificate expires December 31 and the occupation tax is due March 15, with a 10% penalty after the deadline.",
-        "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=15",
-        "url": ["https://www.roswellgov.com/business/business-registration/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["roswellgov-014cf"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=15"
+        },
+        "fee": {
           "basis": "varies",
           "note": "Rates are in the city's Schedule of Rates; professional businesses may pay a flat $400 per practitioner."
         },
@@ -258,57 +308,71 @@
           "note": "10% after the March 15 deadline."
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.roswellgov.com/business/business-registration/"],
-    "note": "Roswell city-specific licensing was confirmed from the cited official source.",
-    "counties": ["Fulton"]
+    ]
   },
   {
-    "city": "Warner Robins",
+    "name": "Warner Robins",
+    "counties": ["Houston"],
     "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["wrga-07847"],
+    "note": "Warner Robins requires an occupational tax certificate (business license) to conduct business in the city, including when sales tax is not collected; fees depend on employees or business type.",
+    "idPrefix": "warner-robins",
     "items": [
       {
-        "id": "warner-robins.occupation-tax",
+        "id": "occupation-tax",
         "title": "Obtain the Warner Robins occupational tax certificate",
         "category": "license",
         "authority": "City of Warner Robins Business License Office",
         "description": "Warner Robins requires an occupational tax certificate (business license) to conduct business in the city, including when sales tax is not collected; fees depend on employees or business type.",
-        "frequency": "once",
-        "url": ["https://www.wrga.gov/page/business-license"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["wrga-07847"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set by business classification in the local business tax schedule, so no single amount applies."
+          "note": {
+            "ref": "the-fee-is-set-by-business-classification"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.wrga.gov/page/business-license"],
-    "note": "Warner Robins requires an occupational tax certificate (business license) to conduct business in the city, including when sales tax is not collected; fees depend on employees or business type.",
-    "counties": ["Houston"]
+    ]
   },
   {
-    "city": "Johns Creek",
+    "name": "Johns Creek",
+    "counties": ["Fulton"],
     "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["johnscreekga-gov-businesses"],
+    "note": "Johns Creek provides a city business license and occupational tax process through its business portal; apply for or renew the license before conducting business and complete any applicable zoning, health or professional requirements.",
+    "idPrefix": "johns-creek",
     "items": [
       {
-        "id": "johns-creek.occupation-tax",
+        "id": "occupation-tax",
         "title": "Apply for or renew the Johns Creek business license",
         "category": "license",
         "authority": "City of Johns Creek Revenue Department",
         "description": "Johns Creek provides a city business license and occupational tax process through its business portal; apply for or renew the license before conducting business and complete any applicable zoning, health or professional requirements.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://johnscreekga.gov/businesses/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["johnscreekga-gov-businesses"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set by business classification in the local business tax schedule, so no single amount applies."
+          "note": {
+            "ref": "the-fee-is-set-by-business-classification"
+          }
         },
         "penalty": {
           "basis": "percent",
@@ -316,402 +380,556 @@
           "note": "The city's business license page: a 10% late filing penalty plus interest if not renewed by March 31."
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://johnscreekga.gov/businesses/"],
-    "note": "Johns Creek provides a city business license and occupational tax process through its business portal; apply for or renew the license before conducting business and complete any applicable zoning, health or professional requirements.",
-    "counties": ["Fulton"]
+    ]
   },
   {
-    "city": "Mableton",
+    "name": "Mableton",
+    "counties": ["Cobb"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8bcc8"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "mableton",
     "items": [
       {
-        "id": "mableton.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Mableton",
         "category": "license",
         "authority": "Mableton local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ga.gov/page/business-division-faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8bcc8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ga.gov/page/business-division-faq"],
-    "counties": ["Cobb"]
+    ]
   },
   {
-    "city": "Alpharetta",
+    "name": "Alpharetta",
+    "counties": ["Fulton"],
     "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["alpharetta-4fcae"],
+    "note": "All businesses operating within Alpharetta must possess a current occupational tax certificate (business license) on the first day of business; fees and application requirements depend on the business category.",
+    "idPrefix": "alpharetta",
     "items": [
       {
-        "id": "alpharetta.occupation-tax",
+        "id": "occupation-tax",
         "title": "Obtain the Alpharetta occupational tax certificate",
         "category": "license",
         "authority": "City of Alpharetta Business License Office",
         "description": "All businesses operating within Alpharetta must possess a current occupational tax certificate (business license) on the first day of business; fees and application requirements depend on the business category.",
-        "frequency": "once",
-        "url": ["https://www.alpharetta.ga.us/business-licenses"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["alpharetta-4fcae"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set by business classification in the local business tax schedule, so no single amount applies."
+          "note": {
+            "ref": "the-fee-is-set-by-business-classification"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.alpharetta.ga.us/business-licenses"],
-    "note": "All businesses operating within Alpharetta must possess a current occupational tax certificate (business license) on the first day of business; fees and application requirements depend on the business category.",
-    "counties": ["Fulton"]
+    ]
   },
   {
-    "city": "Albany",
+    "name": "Albany",
+    "counties": ["Dougherty", "Baker"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8bcc8"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "albany-ga",
     "items": [
       {
-        "id": "albany-ga.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Albany",
         "category": "license",
         "authority": "Albany local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ga.gov/page/business-division-faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8bcc8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ga.gov/page/business-division-faq"],
-    "counties": ["Dougherty", "Baker"]
+    ]
   },
   {
-    "city": "Marietta",
+    "name": "Marietta",
+    "counties": ["Cobb"],
     "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["mariettaga-a1016"],
+    "note": "Every business operating within Marietta city limits must have a current city business license; most businesses complete a general application, and fees are based on annual gross receipts or employee count.",
+    "idPrefix": "marietta",
     "items": [
       {
-        "id": "marietta.business-license",
+        "id": "business-license",
         "title": "Obtain the Marietta business license",
         "category": "license",
         "authority": "City of Marietta Business License Division",
         "description": "Every business operating within Marietta city limits must have a current city business license; most businesses complete a general application, and fees are based on annual gross receipts or employee count.",
-        "frequency": "once",
-        "url": ["https://www.mariettaga.gov/1094/Applications-Forms"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["mariettaga-a1016"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
           "note": "The tax is set by the business's gross receipts or number of employees under the city's schedule, so no single amount applies."
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.mariettaga.gov/1094/Applications-Forms"],
-    "note": "Every business operating within Marietta city limits must have a current city business license; most businesses complete a general application, and fees are based on annual gross receipts or employee count.",
-    "counties": ["Cobb"]
+    ]
   },
   {
-    "city": "Stonecrest",
+    "name": "Stonecrest",
+    "counties": ["DeKalb"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8bcc8"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "stonecrest",
     "items": [
       {
-        "id": "stonecrest.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Stonecrest",
         "category": "license",
         "authority": "Stonecrest local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ga.gov/page/business-division-faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8bcc8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ga.gov/page/business-division-faq"],
-    "counties": ["DeKalb"]
+    ]
   },
   {
-    "city": "Brookhaven",
+    "name": "Brookhaven",
+    "counties": ["DeKalb"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8bcc8"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "brookhaven",
     "items": [
       {
-        "id": "brookhaven.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Brookhaven",
         "category": "license",
         "authority": "Brookhaven local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ga.gov/page/business-division-faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8bcc8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ga.gov/page/business-division-faq"],
-    "counties": ["DeKalb"]
+    ]
   },
   {
-    "city": "Smyrna",
+    "name": "Smyrna",
+    "counties": ["Cobb"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8bcc8"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "smyrna-ga",
     "items": [
       {
-        "id": "smyrna-ga.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Smyrna",
         "category": "license",
         "authority": "Smyrna local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ga.gov/page/business-division-faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8bcc8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ga.gov/page/business-division-faq"],
-    "counties": ["Cobb"]
+    ]
   },
   {
-    "city": "Valdosta",
+    "name": "Valdosta",
+    "counties": ["Lowndes"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8bcc8"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "valdosta",
     "items": [
       {
-        "id": "valdosta.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Valdosta",
         "category": "license",
         "authority": "Valdosta local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ga.gov/page/business-division-faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8bcc8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ga.gov/page/business-division-faq"],
-    "counties": ["Lowndes"]
+    ]
   },
   {
-    "city": "Dunwoody",
+    "name": "Dunwoody",
+    "counties": ["DeKalb"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8bcc8"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "dunwoody",
     "items": [
       {
-        "id": "dunwoody.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Dunwoody",
         "category": "license",
         "authority": "Dunwoody local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ga.gov/page/business-division-faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8bcc8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ga.gov/page/business-division-faq"],
-    "counties": ["DeKalb"]
+    ]
   },
   {
-    "city": "Gainesville",
+    "name": "Gainesville",
+    "counties": ["Hall"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8bcc8"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "gainesville",
     "items": [
       {
-        "id": "gainesville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Gainesville",
         "category": "license",
         "authority": "Gainesville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ga.gov/page/business-division-faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8bcc8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ga.gov/page/business-division-faq"],
-    "counties": ["Hall"]
+    ]
   },
   {
-    "city": "Newnan",
+    "name": "Newnan",
+    "counties": ["Coweta"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8bcc8"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "newnan",
     "items": [
       {
-        "id": "newnan.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Newnan",
         "category": "license",
         "authority": "Newnan local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ga.gov/page/business-division-faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8bcc8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ga.gov/page/business-division-faq"],
-    "counties": ["Coweta"]
+    ]
   },
   {
-    "city": "Peachtree Corners",
+    "name": "Peachtree Corners",
+    "counties": ["Gwinnett"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8bcc8"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "peachtree-corners",
     "items": [
       {
-        "id": "peachtree-corners.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Peachtree Corners",
         "category": "license",
         "authority": "Peachtree Corners local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ga.gov/page/business-division-faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8bcc8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ga.gov/page/business-division-faq"],
-    "counties": ["Gwinnett"]
+    ]
   },
   {
-    "city": "Douglasville",
+    "name": "Douglasville",
+    "counties": ["Douglas"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8bcc8"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "douglasville",
     "items": [
       {
-        "id": "douglasville.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Douglasville",
         "category": "license",
         "authority": "Douglasville local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ga.gov/page/business-division-faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8bcc8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ga.gov/page/business-division-faq"],
-    "counties": ["Douglas"]
+    ]
   },
   {
-    "city": "Mulberry",
+    "name": "Mulberry",
+    "counties": ["Gwinnett"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8bcc8"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "mulberry",
     "items": [
       {
-        "id": "mulberry.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Mulberry",
         "category": "license",
         "authority": "Mulberry local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ga.gov/page/business-division-faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8bcc8"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ga.gov/page/business-division-faq"],
-    "counties": ["Gwinnett"]
+    ]
   }
 ]

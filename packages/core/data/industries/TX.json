@@ -1,23 +1,27 @@
 [
   {
-    "id": "tx.electrical-contractor-license",
+    "id": "electrical-contractor-license",
     "title": "Obtain and renew a Texas electrical contractor license",
     "category": "license",
     "authority": "Texas Department of Licensing and Regulation",
     "description": "A business designing, installing, erecting, repairing or altering electrical wiring or conductors in Texas must hold an Electrical Contractor license. The business must employ or be owned by a licensed Master Electrician, maintain the required liability insurance and submit the $110 application fee; the license is valid for one year and renews annually.",
-    "naics": ["238210"],
-    "appliesTo": ["all"],
-    "url": ["https://www.tdlr.texas.gov/electricians/apply/businesses/contractor-elec.htm"],
-    "checkedOn": "2026-10-18",
-    "rrule": "FREQ=YEARLY",
-    "anchor": "license_issued",
-    "renewal": "Renew annually with the $110 non-refundable renewal fee; maintain the required liability insurance and a qualifying Master Electrician of Record.",
-    "feeDetail": {
+    "sources": ["tdlr-93542"],
+    "appliesWhen": {
+      "field": "naics",
+      "op": "startsWith",
+      "value": ["238210"]
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "license_issued"
+    },
+    "fee": {
       "basis": "flat",
       "amount": 110
     },
-    "penalty": {
-      "basis": "unknown"
-    }
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "renewal": "Renew annually with the $110 non-refundable renewal fee; maintain the required liability insurance and a qualifying Master Electrician of Record."
   }
 ]

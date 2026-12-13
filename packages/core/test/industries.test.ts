@@ -6,6 +6,10 @@ import { describe, expect, it } from "vitest";
 import { evaluate, type BusinessProfile } from "../src";
 import { INDUSTRY_ITEMS } from "../src/data/industries";
 import { NAICS_CODES } from "../src/naics-entry";
+import { leaves } from "../src";
+
+const naicsPrefixes = (c: Parameters<typeof leaves>[0]) =>
+  leaves(c).flatMap((l) => (l.field === "naics" && l.op === "startsWith" ? (l.value as string[]) : []));
 import { parseRRule } from "../src/rrule";
 
 const root = path.resolve(__dirname, "..");
@@ -14,14 +18,15 @@ const read = (p: string) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8
 describe("industry items by NAICS code", () => {
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   addFormats(ajv);
-  ajv.addSchema(read("schema/common.schema.json"));
-  ajv.addSchema(read("schema/local-item.schema.json"));
+  ajv.addSchema(read("schema/common.schema.json") as object);
+  ajv.addSchema(read("schema/condition.schema.json") as object);
+  ajv.addSchema(read("schema/local-item.schema.json") as object);
   const validate = ajv.compile(read("schema/industry-items.schema.json"));
 
   for (const [state, items] of Object.entries(INDUSTRY_ITEMS)) {
     describe(state, () => {
       it("matches the schema", () => {
-        expect(validate(items)).toBe(true);
+        expect(validate(read(`data/industries/${state}.json`))).toBe(true);
         expect(validate.errors ?? []).toEqual([]);
       });
 
@@ -35,7 +40,7 @@ describe("industry items by NAICS code", () => {
 
       it("names only prefixes that belong to real NAICS codes", () => {
         for (const item of items) {
-          for (const prefix of item.naics!) {
+          for (const prefix of naicsPrefixes(item.appliesWhen)) {
             expect(
               NAICS_CODES.some((c) => c.code.startsWith(prefix)),
               `${item.id}: ${prefix}`,

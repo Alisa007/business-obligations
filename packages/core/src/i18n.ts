@@ -263,13 +263,6 @@ function localizeItem(item: ComplianceItem, p: ResolvedProfile, catalog: Catalog
     ...(item.renewal !== undefined ? { renewal: text(item.renewal) } : {}),
     ...(item.processingTime !== undefined ? { processingTime: text(item.processingTime) } : {}),
     ...(item.exemptions ? { exemptions: item.exemptions.map(text) } : {}),
-    ...(item.appliesWhen
-      ? {
-          appliesWhen: item.appliesWhen.map((w) =>
-            w.description ? { ...w, description: text(w.description) } : w,
-          ),
-        }
-      : {}),
     ...(item.cost?.note !== undefined ? { cost: { ...item.cost, note: text(item.cost.note) } } : {}),
     ...(item.penalty?.note !== undefined
       ? { penalty: { ...item.penalty, note: text(item.penalty.note) } }

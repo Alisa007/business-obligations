@@ -1,208 +1,266 @@
 [
   {
-    "city": "Kansas City",
+    "name": "Kansas City",
     "counties": ["Wyandotte"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["dottebiz-452e8"],
+    "idPrefix": "kansascity-ks",
     "items": [
       {
-        "id": "kansascity-ks.occupation-tax-license",
+        "id": "occupation-tax-license",
         "title": "Renew Kansas City, Kansas occupation tax license",
         "category": "license",
         "authority": "Unified Government of Wyandotte County and Kansas City, Kansas, Business License Division",
         "description": "Businesses and services in Kansas City, Kansas need an occupation tax license; the licensing year runs January 1 to December 31, and a zoning application comes first for physical locations.",
-        "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1",
-        "deadlineNote": "renewal period opens December 1; delinquent penalties begin March 1",
-        "url": [
-          "https://www.wycokck.org/Departments/Neighborhood-Resource-Center/Business-License/Business-Licenses-and-Permits"
-        ],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
-        },
-        "penalty": {
-          "basis": "unknown"
+        "sources": ["wycokck-2fdcd"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1",
+          "note": "renewal period opens December 1; delinquent penalties begin March 1"
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://dottebiz.wycokck.org/tax-requirements"],
-    "status": "rules"
+    ]
   },
   {
-    "city": "Olathe",
-    "status": "none",
-    "sourceUrl": ["https://www.olatheks.gov/government/city-clerk/opening-a-new-business"],
-    "note": "The City Clerk says the city does not require a general business license; liquor, massage, pawnbroker, payday-loan, taxi and tow businesses are licensed.",
+    "name": "Olathe",
     "counties": ["Johnson"],
-    "items": [],
-    "checkedOn": "2026-10-13"
+    "status": "none",
+    "verified": {
+      "on": "2026-10-13"
+    },
+    "sources": ["olatheks-617f0"],
+    "note": "The City Clerk says the city does not require a general business license; liquor, massage, pawnbroker, payday-loan, taxi and tow businesses are licensed."
   },
   {
-    "city": "Overland Park",
-    "status": "none",
-    "sourceUrl": [
-      "https://kslegislature.gov/li_2022/b2021_22/committees/ctte_s_cmrce_1/documents/testimony/20210127_16.pdf"
-    ],
-    "note": "City testimony to the Kansas Senate states the city has no general business license and uses specific occupational licenses (massage, pawn, scrap metal, payday lenders, taxis and others).",
+    "name": "Overland Park",
     "counties": ["Johnson"],
-    "items": [],
-    "checkedOn": "2026-10-13"
+    "status": "none",
+    "verified": {
+      "on": "2026-10-13"
+    },
+    "sources": ["kslegislature-94ceb"],
+    "note": "City testimony to the Kansas Senate states the city has no general business license and uses specific occupational licenses (massage, pawn, scrap metal, payday lenders, taxis and others)."
   },
   {
-    "city": "Topeka",
-    "status": "none",
-    "sourceUrl": ["https://www.topeka.org/cityclerk/?p=46"],
-    "note": "The City Clerk says the city does not issue general business licenses; specific regulated activities require a license or occupation tax.",
+    "name": "Topeka",
     "counties": ["Shawnee"],
-    "items": [],
-    "checkedOn": "2026-10-13"
-  },
-  {
-    "city": "Wichita",
     "status": "none",
-    "sourceUrl": ["https://www.wichita.gov/344"],
-    "note": "The city does not require a standard business license for all businesses, only for certain activities listed on its Business Licenses page.",
-    "counties": ["Sedgwick"],
-    "items": [],
-    "checkedOn": "2026-10-13"
+    "verified": {
+      "on": "2026-10-13"
+    },
+    "sources": ["topeka-7f66e"],
+    "note": "The City Clerk says the city does not issue general business licenses; specific regulated activities require a license or occupation tax."
   },
   {
-    "city": "Lawrence",
+    "name": "Wichita",
+    "counties": ["Sedgwick"],
+    "status": "none",
+    "verified": {
+      "on": "2026-10-13"
+    },
+    "sources": ["wichita-gov-344"],
+    "note": "The city does not require a standard business license for all businesses, only for certain activities listed on its Business Licenses page."
+  },
+  {
+    "name": "Lawrence",
+    "counties": ["Douglas"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8688b"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lawrence-ks",
     "items": [
       {
-        "id": "lawrence-ks.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lawrence",
         "category": "license",
         "authority": "Lawrence local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ks.gov/business/business.html"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8688b"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ks.gov/business/business.html"],
-    "counties": ["Douglas"]
+    ]
   },
   {
-    "city": "Shawnee",
+    "name": "Shawnee",
+    "counties": ["Johnson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8688b"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "shawnee",
     "items": [
       {
-        "id": "shawnee.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Shawnee",
         "category": "license",
         "authority": "Shawnee local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ks.gov/business/business.html"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8688b"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ks.gov/business/business.html"],
-    "counties": ["Johnson"]
+    ]
   },
   {
-    "city": "Lenexa",
+    "name": "Lenexa",
+    "counties": ["Johnson"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8688b"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "lenexa",
     "items": [
       {
-        "id": "lenexa.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Lenexa",
         "category": "license",
         "authority": "Lenexa local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ks.gov/business/business.html"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8688b"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ks.gov/business/business.html"],
-    "counties": ["Johnson"]
+    ]
   },
   {
-    "city": "Manhattan",
+    "name": "Manhattan",
+    "counties": ["Riley"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8688b"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "manhattan",
     "items": [
       {
-        "id": "manhattan.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Manhattan",
         "category": "license",
         "authority": "Manhattan local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ks.gov/business/business.html"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8688b"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ks.gov/business/business.html"],
-    "counties": ["Riley"]
+    ]
   },
   {
-    "city": "Salina",
+    "name": "Salina",
+    "counties": ["Saline"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-8688b"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "salina",
     "items": [
       {
-        "id": "salina.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Salina",
         "category": "license",
         "authority": "Salina local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://sos.ks.gov/business/business.html"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-8688b"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://sos.ks.gov/business/business.html"],
-    "counties": ["Saline"]
+    ]
   }
 ]

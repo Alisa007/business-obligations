@@ -371,15 +371,21 @@ export interface SourceRef {
   archiveUrl: string;
 }
 
-/** A machine-readable condition under which an item applies, for example `disturbedAcres >= 1`. */
+/** A comparison of one profile field, for example `disturbedAcres >= 1` or `naics startsWith ["722"]`. */
 export interface Applicability {
   /** Profile field the condition reads. */
   field: string;
-  op: ">=" | ">" | "<=" | "<" | "==" | "!=" | "in";
+  /** `in`: the field is one of the values (a list-valued field: any entry is). `startsWith`: a NAICS code starts with one of the prefixes. */
+  op: ">=" | ">" | "<=" | "<" | "==" | "!=" | "in" | "startsWith";
   value: string | number | boolean | string[];
-  /** Plain-language form of the condition. */
-  description?: string;
 }
+
+/**
+ * When an item applies, as a tree: a comparison, a named group (`employees`, see `CONDITION_GROUPS`), or `all`, `any`
+ * and `not` over other conditions. An item with no condition applies to every business.
+ */
+export type Condition =
+  Applicability | { group: string } | { all: Condition[] } | { any: Condition[] } | { not: Condition };
 
 export type FilingMethod = (typeof FILING_METHODS)[number];
 
@@ -449,10 +455,8 @@ export interface ComplianceItem {
   reason: string;
   /** Official sources for this obligation. */
   url: string[];
-  /** Conditions under which the item applies (all must hold), when they can be expressed as profile checks. */
-  appliesWhen?: Applicability[];
-  /** Alternative conditions; at least one must hold when present. */
-  appliesWhenAny?: Applicability[];
+  /** When the item applies, when that can be expressed as profile checks. */
+  appliesWhen?: Condition;
   /** Situations in which the item does not apply even if `appliesWhen` holds. */
   exemptions?: string[];
   /** Ids of items this one replaces (for example a local requirement that replaces a state default). */

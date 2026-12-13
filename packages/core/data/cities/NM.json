@@ -1,22 +1,29 @@
 [
   {
-    "city": "Albuquerque",
+    "name": "Albuquerque",
     "counties": ["Bernalillo"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["cabq-67ee5"],
+    "idPrefix": "albuquerque",
     "items": [
       {
-        "id": "albuquerque.business-license",
+        "id": "business-license",
         "title": "Hold an Albuquerque business license",
         "category": "license",
         "authority": "City of Albuquerque Department of Finance and Administrative Services",
         "description": "Businesses must register with the city for each location before operating. Since July 1, 2025 the city is moving from business registration to an annual business license; existing registrations need no action.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://cabq.gov/dfa/business-licenses"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["cabq-cc460"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 35,
-          "note": "The city's announcement keeps the fee at $35; a proposed increase was reported but not confirmed."
+          "note": "The city's announcement keeps the fee at $35; a proposed increase was reported but not confirmed.",
+          "amount": 35
         },
         "penalty": {
           "basis": "flat",
@@ -24,150 +31,190 @@
           "note": "The license ordinance allows a late fee of $10 for each calendar day on a delinquent license fee."
         }
       }
-    ],
-    "sourceUrl": ["https://www.cabq.gov/planning/business-registration-information"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Las Cruces",
+    "name": "Las Cruces",
     "counties": ["Doña Ana"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["lascruces-d6120"],
+    "idPrefix": "lascruces",
     "items": [
       {
-        "id": "lascruces.business-registration",
+        "id": "business-registration",
         "title": "Renew Las Cruces business registration",
         "category": "registration",
         "authority": "City of Las Cruces Business Registrations",
         "description": "Any business with a physical location in the city needs a registration before operating, after getting a New Mexico CRS tax ID; registrations last 12 months and the city mails a renewal notice about a month before expiration.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "deadline": "12 months from issuance",
-        "url": ["https://lascruces.gov/directories-resources/permits-licenses-and-registrations/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
-          "basis": "unknown"
+        "sources": ["lascruces-d6120"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued",
+          "text": "12 months from issuance"
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The city's published pages for this item give no late-penalty amount."
+          "note": {
+            "ref": "the-city-s-published-pages-for-this-item"
+          }
         }
       }
-    ],
-    "sourceUrl": ["https://lascruces.gov/directories-resources/permits-licenses-and-registrations/"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Rio Rancho",
+    "name": "Rio Rancho",
     "counties": ["Sandoval", "Bernalillo"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["rrnm-f1872"],
+    "idPrefix": "riorancho",
     "items": [
       {
-        "id": "riorancho.business-registration",
+        "id": "business-registration",
         "title": "Renew Rio Rancho business registration",
         "category": "registration",
         "authority": "City of Rio Rancho City Clerk",
         "description": "Businesses operating in Rio Rancho need a registration or license (commercial, home-based, out-of-city or limited-time), and every business must hold a New Mexico business tax ID.",
-        "rrule": "FREQ=YEARLY",
-        "anchor": "license_issued",
-        "url": ["https://www.rrnm.gov/409/Business-LicenseRegistration-Instruction"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["rrnm-f1872"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "license_issued"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 35,
-          "note": "The City Clerk's page lists a $35 annual registration fee."
+          "note": "The City Clerk's page lists a $35 annual registration fee.",
+          "amount": 35
         },
         "penalty": {
           "basis": "not_stated",
           "note": "The city code imposes a late fee on delinquent registrations but does not state the amount."
         }
       }
-    ],
-    "sourceUrl": ["https://www.rrnm.gov/409/Business-LicenseRegistration-Instruction"],
-    "checkedOn": "2026-10-18",
-    "status": "rules"
+    ]
   },
   {
-    "city": "Santa Fe",
+    "name": "Santa Fe",
+    "counties": ["Santa Fe"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-nm-gov-business-services"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "santa-fe",
     "items": [
       {
-        "id": "santa-fe.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Santa Fe",
         "category": "license",
         "authority": "Santa Fe local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.nm.gov/business-services/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-nm-gov-business-services"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.nm.gov/business-services/"],
-    "counties": ["Santa Fe"]
+    ]
   },
   {
-    "city": "Roswell",
+    "name": "Roswell",
+    "counties": ["Chaves"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-nm-gov-business-services"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "roswell",
     "items": [
       {
-        "id": "roswell.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Roswell",
         "category": "license",
         "authority": "Roswell local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.nm.gov/business-services/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-nm-gov-business-services"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.nm.gov/business-services/"],
-    "counties": ["Chaves"]
+    ]
   },
   {
-    "city": "Farmington",
+    "name": "Farmington",
+    "counties": ["San Juan"],
     "status": "rules",
-    "reason": "city-license-unconfirmed",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["sos-nm-gov-business-services"],
+    "note": {
+      "ref": "city-license-unconfirmed"
+    },
+    "idPrefix": "farmington",
     "items": [
       {
-        "id": "farmington.local-licenses",
+        "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Farmington",
         "category": "license",
         "authority": "Farmington local licensing authority",
-        "description": "Use the cited official state business resource as a starting point, then confirm city and county licensing requirements before operating.",
-        "frequency": "once",
-        "url": ["https://www.sos.nm.gov/business-services/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "description": {
+          "ref": "use-the-cited-official-state-business-resource"
+        },
+        "sources": ["sos-nm-gov-business-services"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee depends on the type of business and license; the city or county sets it in its fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "The state page this entry cites gives no penalty amount."
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://www.sos.nm.gov/business-services/"],
-    "counties": ["San Juan"]
+    ]
   }
 ]

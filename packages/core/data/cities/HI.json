@@ -1,23 +1,29 @@
 [
   {
-    "city": "Honolulu",
-    "status": "rules",
-    "note": "No City and County of Honolulu general business license was found; the state General Excise Tax license is the main registration.",
+    "name": "Honolulu",
     "counties": ["Honolulu"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-10-18"
+    },
+    "sources": ["honolulu-gov-csd"],
+    "note": "No City and County of Honolulu general business license was found; the state General Excise Tax license is the main registration.",
+    "idPrefix": "honolulu",
     "items": [
       {
-        "id": "honolulu.general-excise-tax-license",
+        "id": "general-excise-tax-license",
         "title": "Obtain a Hawaii General Excise Tax license for Honolulu business activity",
         "category": "license",
         "authority": "Hawaii Department of Taxation",
         "description": "Businesses operating in Honolulu, City and County of Honolulu, generally need a Hawaii General Excise Tax license; the license is a state registration rather than a separate general city business license.",
-        "frequency": "once",
-        "url": ["https://dev2-tax.hawaii.gov/geninfo/licensing/"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["dev2tax-4a020"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "flat",
-          "amount": 20,
-          "note": "The state Department of Taxation charges a one-time $20 registration fee on the Basic Business Application."
+          "note": "The state Department of Taxation charges a one-time $20 registration fee on the Basic Business Application.",
+          "amount": 20
         },
         "penalty": {
           "basis": "percent",
@@ -28,25 +34,28 @@
         }
       },
       {
-        "id": "honolulu.building-permit",
+        "id": "building-permit",
         "title": "Obtain a Honolulu building permit when required",
         "category": "permit",
         "authority": "City and County of Honolulu Department of Planning and Permitting",
         "description": "Building permits are required under Revised Ordinances of Honolulu Chapter 18 for covered construction in Honolulu, including additions; the city provides online and plan-review application paths.",
-        "frequency": "once",
-        "url": ["https://honolulu.gov/dpp/home/faq"],
-        "appliesTo": ["all"],
-        "feeDetail": {
+        "sources": ["honolulu-gov-dpp-home-faq"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
           "basis": "varies",
-          "note": "The fee is set in the city's permit fee schedule and depends on the scope or valuation of the work."
+          "note": {
+            "ref": "the-fee-is-set-in-the-city-s"
+          }
         },
         "penalty": {
           "basis": "not_stated",
-          "note": "No penalty amount for work done without a permit was found in the city's published permit pages."
+          "note": {
+            "ref": "no-penalty-amount-for-work-done-without"
+          }
         }
       }
-    ],
-    "checkedOn": "2026-10-18",
-    "sourceUrl": ["https://honolulu.gov/csd"]
+    ]
   }
 ]

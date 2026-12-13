@@ -7,11 +7,19 @@ import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
-/** The entries of every per-state file in a data folder; the file name is the state, so entries do not carry it. */
+/** A place as the scripts see it: the file name is the state, the name goes under `city` or `county`. */
+const view = (dir, state, e) => ({
+  state,
+  ...e,
+  [dir.endsWith("cities") ? "city" : "county"]: e.name,
+  checkedOn: e.verified?.on,
+  items: e.items ?? [],
+});
+/** The entries of every per-state file in a data folder. */
 const readPlaces = (dir) =>
   readdirSync(join(root, dir))
     .filter((f) => f.endsWith(".json"))
-    .flatMap((f) => read(`${dir}/${f}`).map((e) => ({ state: f.slice(0, 2), ...e })));
+    .flatMap((f) => read(`${dir}/${f}`).map((e) => view(dir, f.slice(0, 2), e)));
 
 export function coverage() {
   const states = readdirSync(join(root, "data/states"))

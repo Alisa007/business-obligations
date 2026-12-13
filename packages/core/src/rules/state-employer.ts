@@ -3,7 +3,7 @@ import { penaltyOf } from "../fee";
 import { addDays } from "../iso";
 import type { ItemDraft, Presence, ResolvedProfile } from "../types";
 
-const FREE = (note: string) => ({ basis: "none" as const, amount: 0, currency: "USD" as const, note });
+const FREE = (note: string) => ({ basis: "free" as const, amount: 0, currency: "USD" as const, note });
 const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
 const CONDITIONAL = { kind: "prompt", verificationLevel: "page_only" } as const;
 const CA_EDD_REG = "https://edd.ca.gov/en/payroll_taxes/step-1-register-as-an-employer/";

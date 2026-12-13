@@ -13,7 +13,7 @@ import {
   ObligationsList,
   type ObligationFilters,
 } from "../index";
-import { withoutImplied } from "./ObligationCard";
+import { describeCondition, withoutImplied } from "./ObligationCard";
 import { stepLayers } from "./StepTree";
 
 const profile: BusinessProfile = {
@@ -153,6 +153,17 @@ describe("business-obligations-ui", () => {
         </TamaguiProvider>,
       ),
     ).not.toContain("conditionally applicable");
+  });
+
+  it("describes a condition tree in words", () => {
+    const m = messages.en;
+    const naics = { field: "naics", op: "startsWith" as const, value: ["7225", "7224"] };
+    const lodging = { field: "activities", op: "in" as const, value: ["lodging"] };
+    expect(describeCondition(m, { group: "employees" })).toBe("has employees");
+    expect(describeCondition(m, { all: [{ group: "employees" }, { any: [naics, lodging] }] })).toBe(
+      "has employees; (NAICS code starts with 7225, 7224 or activities is one of lodging)",
+    );
+    expect(describeCondition(m, { not: { group: "trade_name" } })).toBe("not uses a trade name");
   });
 
   it("hides the full-time headcount condition when the headcount one already covers it", () => {

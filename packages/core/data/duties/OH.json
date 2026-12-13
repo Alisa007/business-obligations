@@ -1,44 +1,52 @@
 [
   {
-    "id": "oh.unclaimed-property-report",
+    "id": "unclaimed-property-report",
     "title": "File the annual unclaimed property holder report (Ohio)",
     "category": "filing",
     "authority": "Ohio unclaimed property program",
-    "description": "Businesses holding property that has gone unclaimed — uncashed payroll or vendor checks, customer credits and refunds, unused gift cards, deposits — must report and turn it over to the state each year, after sending the owner a due diligence notice before the deadline. The annual report and payment are due November 1 for general property. A negative report is required even when the business holds nothing. Which state's law applies depends on the owner's last known address, or the business's state of incorporation when there is none, so a business can owe reports to several states.",
-    "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=1",
-    "url": ["https://www.com.ohio.gov/unfd/HolderFaq.aspx"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "description": {
+      "ref": "businesses-holding-property-that-has-gone-unclai-2"
+    },
+    "sources": ["com-33d6c"],
+    "schedule": {
+      "rrule": "FREQ=YEARLY;BYMONTH=11;BYMONTHDAY=1"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "per_item",
       "note": "Civil penalty of $100 a day for knowingly failing to report by the deadline, and another $100 a day for failing to file on request within four months (Revised Code section 169.12).",
       "perUnit": 100
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   },
   {
-    "id": "oh.data-breach-notification",
+    "id": "data-breach-notification",
     "title": "Notify residents and regulators of a data breach within 45 days (Ohio)",
     "category": "filing",
     "authority": "Ohio Attorney General",
     "description": "If personal information of residents of the state is acquired without authorization, notify affected residents within 45 days of discovering the breach (Ohio Rev. Code 1349.19). This is an event-driven duty, so it has no calendar date. Sources in the PR describe the state's rule in different words; check the statute for the exact trigger and content of the notice.",
-    "frequency": "per_event",
-    "url": ["https://codes.ohio.gov/ohio-revised-code/section-1349.19"],
-    "appliesTo": ["all"],
-    "checkedOn": "2026-10-16",
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["codes-901ae"],
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "per_item",
       "note": "For intentional or reckless violations: up to $1,000 a day for the first 60 days, $5,000 a day for days 61 to 90 and $10,000 a day after that (Revised Code section 1349.192).",
       "perUnit": 1000
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   }
 ]

@@ -1,31 +1,38 @@
 [
   {
-    "id": "tn.e-verify",
+    "id": "e-verify",
     "title": "Enroll in E-Verify and verify new hires (Tennessee)",
     "category": "registration",
     "authority": "Tennessee employment eligibility law / U.S. Citizenship and Immigration Services",
     "description": "Tennessee requires employers with 35 or more employees to use E-Verify; sources also give 50 or more, with smaller employers allowed to use E-Verify or collect identity documents.",
-    "frequency": "ongoing",
-    "url": ["https://www.e-verify.gov/about-e-verify/e-verify-mandates"],
-    "appliesTo": ["employees"],
-    "checkedOn": "2026-10-16",
-    "appliesWhen": [
-      {
-        "field": "employeeCount",
-        "op": ">=",
-        "value": 35,
-        "description": "35 or more employees in the state"
-      }
-    ],
-    "feeDetail": {
-      "basis": "none",
-      "amount": 0,
-      "note": "There is no fee to file or register."
+    "sources": ["everify-7e548"],
+    "appliesWhen": {
+      "all": [
+        {
+          "group": "employees"
+        },
+        {
+          "field": "employeeCount",
+          "op": ">=",
+          "value": 35
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "fee": {
+      "basis": "free",
+      "note": "There is no fee to file or register.",
+      "amount": 0
     },
     "penalty": {
       "basis": "per_item",
       "note": "First knowing violation: a $500 company penalty plus $500 for each unverified employee; repeat violations up to $2,500 plus $2,500 per employee (state Department of Labor page).",
       "perUnit": 500
+    },
+    "verified": {
+      "on": "2026-10-16"
     }
   }
 ]

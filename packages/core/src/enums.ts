@@ -66,14 +66,6 @@ export const FREQUENCIES = [
   "ongoing",
 ] as const;
 export const FILING_METHODS = ["online", "mail", "in_person", "fax"] as const;
-export const APPLIES_TO = [
-  "all",
-  "employees",
-  "sells_goods",
-  "corporation",
-  "unincorporated",
-  "trade_name",
-] as const;
 
 /** What kind of local obligation an item is, whatever its title or id calls it. */
 export const OBLIGATION_TYPES = [
@@ -125,3 +117,24 @@ export const PROJECT_TYPES = [
 ] as const;
 
 export const BUILDING_USES = ["residential", "child_care", "commercial", "industrial", "other"] as const;
+
+/**
+ * Named conditions an item can reference as `{ "group": "employees" }`. The first five are what the old `appliesTo`
+ * tags meant; the rest are the California rules that used to be keyed on item ids. Each is a function of the
+ * profile in `groups.ts`.
+ */
+export const CONDITION_GROUPS = [
+  "employees",
+  "sells_goods",
+  "corporation",
+  "unincorporated",
+  "trade_name",
+  "alameda_fire_authority",
+  "california_fixed_food",
+  "california_independent_food_office",
+  "california_home_food",
+  "california_la_city_scope",
+  "california_la_county_scope",
+  "california_alameda_zoning_scope",
+  "california_retail_without_naics",
+] as const;
