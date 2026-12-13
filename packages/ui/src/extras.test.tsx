@@ -193,9 +193,11 @@ describe("conditions that lead to an input", () => {
     const en = list("en").replace(/<[^>]+>/g, "");
     expect(en).toContain("Applies if");
     expect(en).toContain("has employees");
-    expect(en).toContain("home-based business: yes");
+    expect(en).toContain("home-based business");
+    expect(en).not.toContain("home-based business: yes");
     expect(list("es").replace(/<[^>]+>/g, "")).toContain("Aplica si");
     expect(list("es").replace(/<[^>]+>/g, "")).toContain("tiene empleados");
+    expect(list("es").replace(/<[^>]+>/g, "")).toContain("negocio en casa");
   });
 
   it("turns a condition into a button for the host to handle", () => {

@@ -22,6 +22,7 @@ import { validateProfile, type ProfileIssue } from "./validate";
 import { localRules, premisesRules } from "./rules/local";
 import { projectRules } from "./rules/project";
 import { industryFromNaics } from "./naics";
+import { isProfessionalEntity } from "./entity";
 import { industryRules } from "./rules/industry";
 import { nextDueDate } from "./dates";
 import { dueToRRule, intervalYearsOf, parseRRule } from "./rrule";
@@ -141,11 +142,7 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
   if (industry === "transportation" && !input.commercialVehicles) {
     throw new InvalidProfileError('`commercialVehicles` is required when industry is "transportation"');
   }
-  const needsProfession =
-    input.entityType === "pllc" ||
-    input.entityType === "pc" ||
-    input.entityType === "llp" ||
-    industry === "professional_services";
+  const needsProfession = isProfessionalEntity(input) || industry === "professional_services";
   if (needsProfession && !profession) {
     throw new InvalidProfileError(
       '`profession` is required for pllc, pc, llp and the "professional_services" industry (use "other" if unlisted)',
@@ -323,6 +320,11 @@ export function resolveProfile(input: BusinessProfile, options: { scope?: Scope 
     annualNetIncome: input.annualNetIncome ?? 0,
     presence,
     sellsTaxableGoods: input.sellsTaxableGoods ?? false,
+    foodService:
+      input.foodService === true ||
+      industry === "restaurant" ||
+      !!input.naics?.startsWith("722") ||
+      !!input.activities?.includes("food_service"),
     homeBased: input.homeBased ?? false,
     usesTradeName: input.usesTradeName ?? false,
     hasTaxExemptStatus: input.hasTaxExemptStatus ?? false,

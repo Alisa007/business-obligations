@@ -344,7 +344,10 @@ export interface BusinessProfile {
   disturbsPaint?: boolean;
   /** The business displays exterior signage. */
   hasSignage?: boolean;
-  /** The business prepares or serves food. */
+  /**
+   * The business prepares or serves food. Not needed for a restaurant (`industry`), a NAICS 722 code or the
+   * `food_service` activity: those count as serving food already, and the resolved profile says so here.
+   */
   foodService?: boolean;
 }
 
@@ -523,6 +526,7 @@ export interface ResolvedProfile extends BusinessProfile {
   annualRevenue: number;
   annualNetIncome: number;
   sellsTaxableGoods: boolean;
+  foodService: boolean;
   homeBased: boolean;
   usesTradeName: boolean;
   hasTaxExemptStatus: boolean;

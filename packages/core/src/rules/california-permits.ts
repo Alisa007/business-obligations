@@ -28,11 +28,7 @@ export function californiaHomeFood(p: ResolvedProfile) {
   if (p.activities?.some((a) => a === "cottage_food" || a === "cottage-food")) {
     return "cottage";
   }
-  if (
-    p.activities?.some((a) => a === "mehko" || a === "home_kitchen") ||
-    p.foodService ||
-    p.industry === "restaurant"
-  ) {
+  if (p.activities?.some((a) => a === "mehko" || a === "home_kitchen") || p.foodService) {
     return "meals";
   }
   return undefined;
@@ -63,7 +59,7 @@ export function matchesCaliforniaFixedFoodProfile(p: ResolvedProfile): boolean {
   ) {
     return false;
   }
-  return /^(445|722)/.test(p.naics ?? "") || p.industry === "restaurant" || p.foodService === true;
+  return p.naics?.startsWith("445") === true || p.foodService;
 }
 
 const cityFixedFoodDetails: Partial<Record<string, { description: string; url: string[] }>> = {
@@ -119,9 +115,7 @@ export const californiaLocalFoodRule: Rule = {
       jurisdiction: "city",
       state: "CA",
       frequency: "ongoing",
-      ...(!p.foodService && p.industry !== "restaurant"
-        ? { kind: "prompt" as const, verificationLevel: "page_only" as const }
-        : {}),
+      ...(!p.foodService ? { kind: "prompt" as const, verificationLevel: "page_only" as const } : {}),
       reason: "Retail food facility in a city with its own health department",
     };
   },

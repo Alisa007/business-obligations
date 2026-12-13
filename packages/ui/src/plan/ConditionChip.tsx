@@ -3,7 +3,7 @@ import { Text, XStack } from "tamagui";
 import { useI18n } from "../i18n/context";
 import { Chip } from "../shared/primitives";
 import { focusProfileField, hasProfileField } from "../profile/focus";
-import { describeWhen } from "./ObligationCard";
+import { describeWhen, withoutImplied } from "./ObligationCard";
 
 /**
  * "Applies if" and then one chip per condition, e.g. "has employees" or "number of employees: more than 499": each takes the visitor to the input that answers it
@@ -34,7 +34,7 @@ export function ConditionChip({
           {before.trim()}
         </Text>
       )}
-      {when.map((condition) => (
+      {withoutImplied(when).map((condition) => (
         <Chip key={condition.field}>
           {onEditField || linked.has(condition.field) ? (
             <button

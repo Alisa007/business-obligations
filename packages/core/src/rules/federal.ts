@@ -1,8 +1,8 @@
 import { capitalized, ENTITY_NAMES, TAX_TREATMENT_NAMES } from "../entity-names";
-import { hasEmployees } from "../entity";
+import { hasEmployees, isCCorp, isNonprofit, isSoleProprietorship } from "../entity";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
 
-const needsEin = (p: ResolvedProfile) => p.entityType !== "sole_proprietorship" || hasEmployees(p);
+const needsEin = (p: ResolvedProfile) => !isSoleProprietorship(p) || hasEmployees(p);
 
 const free = { basis: "flat" as const, amount: 0, currency: "USD" as const };
 const informationReturnPenalty = {
@@ -156,10 +156,9 @@ function incomeTaxForm(p: ResolvedProfile): { form: string; rrule: string; deadl
  * corporations pay on the 15th day of the 4th, 6th, 9th and 12th months of their own tax year (Form 1120-W).
  */
 function estimatedTaxSchedule(p: ResolvedProfile): { deadline: string; rrule: string } {
-  const months =
-    p.taxTreatment === "c_corp"
-      ? [4, 6, 9, 12].map((n) => ((p.fiscalYearEndMonth - 1 + n) % 12) + 1)
-      : [4, 6, 9, 1];
+  const months = isCCorp(p)
+    ? [4, 6, 9, 12].map((n) => ((p.fiscalYearEndMonth - 1 + n) % 12) + 1)
+    : [4, 6, 9, 1];
   const names = months.map((m) => `${MONTHS[m - 1]} 15`);
   return {
     deadline: `${names.slice(0, -1).join(", ")}, ${names.at(-1)}`,
@@ -183,10 +182,9 @@ const federalRuleDefinitions: Rule[] = [
       formId: "SS-4",
       filingMethod: ["online", "fax", "mail"],
       processingTime: "Immediate online; about four business days by fax; about four weeks by mail",
-      reason:
-        p.entityType !== "sole_proprietorship"
-          ? `${capitalized(ENTITY_NAMES[p.entityType])} entities need an EIN`
-          : "Sole proprietors with employees need an EIN",
+      reason: !isSoleProprietorship(p)
+        ? `${capitalized(ENTITY_NAMES[p.entityType])} entities need an EIN`
+        : "Sole proprietors with employees need an EIN",
       url: [
         "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number",
       ],
@@ -222,21 +220,17 @@ const federalRuleDefinitions: Rule[] = [
     // owners ~14.1% self-employment tax, corporations 21% federal rate.
     when: (p) =>
       p.isFormed &&
-      (p.taxTreatment === "c_corp"
-        ? p.annualNetIncome >= 500 / 0.21
-        : p.taxTreatment !== "nonprofit" && p.annualNetIncome >= 1000 / 0.141),
+      (isCCorp(p) ? p.annualNetIncome >= 500 / 0.21 : !isNonprofit(p) && p.annualNetIncome >= 1000 / 0.141),
     items: (p) => ({
-      title:
-        p.taxTreatment === "c_corp"
-          ? "Pay federal estimated corporate income tax"
-          : "Pay federal estimated income tax (owners)",
+      title: isCCorp(p)
+        ? "Pay federal estimated corporate income tax"
+        : "Pay federal estimated income tax (owners)",
       category: "payment",
       jurisdiction: "federal",
       authority: "IRS",
-      description:
-        p.taxTreatment === "c_corp"
-          ? "Quarterly estimated payments by corporations, deposited through EFTPS."
-          : "Quarterly estimated payments by owners on business income (Form 1040-ES), including self-employment tax.",
+      description: isCCorp(p)
+        ? "Quarterly estimated payments by corporations, deposited through EFTPS."
+        : "Quarterly estimated payments by owners on business income (Form 1040-ES), including self-employment tax.",
       ...estimatedTaxSchedule(p),
       reason: `Expected net income of ${p.annualNetIncome} is expected to generate tax due during the year`,
       url: ["https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes"],
@@ -366,7 +360,7 @@ const federalRuleDefinitions: Rule[] = [
     id: "fed.exempt-application",
     description: "Federal tax-exempt recognition for nonprofits",
     inputs: ["entityType", "hasTaxExemptStatus"],
-    when: (p) => p.entityType === "nonprofit" && !p.hasTaxExemptStatus,
+    when: (p) => isNonprofit(p) && !p.hasTaxExemptStatus,
     items: () => ({
       title: "Apply for federal tax-exempt status (Form 1023 or 1023-EZ)",
       category: "registration",

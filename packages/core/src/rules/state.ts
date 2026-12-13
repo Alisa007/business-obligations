@@ -19,10 +19,14 @@ import {
   isCorpLike,
   isLlcLike,
   isLlcSubtype,
+  isNonprofit,
   isPhysical,
   isProfessionalEntity,
   isSeparateEntity,
+  isSoleProprietorship,
+  isUnincorporated,
   sellsGoods,
+  taxedAsCorporation,
 } from "../entity";
 
 /** Employees or property in the state. */
@@ -48,12 +52,7 @@ export const reportKey = (p: ResolvedProfile, state: string): ReportKey => {
     return "llpReport";
   }
   if (isLlcLike(p)) {
-    if (
-      s.llcReport === null &&
-      s.llcReportAppliesWhenTaxedAsCorp &&
-      p.taxTreatment !== "sole_prop" &&
-      p.taxTreatment !== "partnership"
-    ) {
+    if (s.llcReport === null && s.llcReportAppliesWhenTaxedAsCorp && !isUnincorporated(p)) {
       return "corpReport";
     }
     return "llcReport";
@@ -76,7 +75,6 @@ const CA_SB122 = "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/index.html"
 const CA_MARKETPLACE = "https://cdtfa.ca.gov/formspubs/pub51/getting-started-and-filing-your-return.htm";
 const CA_SOS_STATEMENT = "https://www.sos.ca.gov/business-programs/business-entities/statements";
 
-const taxAsCorporation = (p: ResolvedProfile) => p.taxTreatment === "c_corp" || p.taxTreatment === "s_corp";
 const caRegistration = (p: ResolvedProfile) =>
   p.californiaRegistrationDate ?? (p.formationState === "CA" ? p.formationDate : undefined);
 const caEntityTaxReason = (p: ResolvedProfile): string | undefined =>
@@ -226,7 +224,7 @@ export const stateRules: Rule[] = [
     ],
     when: (p) =>
       p.isFormed &&
-      (isLlcSubtype(p) || (isCorpLike(p) && p.entityType !== "nonprofit")) &&
+      (isLlcSubtype(p) || (isCorpLike(p) && !isNonprofit(p))) &&
       (registeredIn(p).includes("CA") || !!p.californiaRegistrationDate),
     items: (p) => {
       const date = caRegistration(p);
@@ -294,7 +292,7 @@ export const stateRules: Rule[] = [
       "californiaRegistrationDate",
       "californiaDoingBusiness",
     ],
-    when: (p) => p.isFormed && p.entityType !== "sole_proprietorship",
+    when: (p) => p.isFormed && !isSoleProprietorship(p),
     items: (p) => {
       const states = operating(p);
       if (isSeparateEntity(p) && caEntityTaxReason(p) && !states.some((x) => x.state === "CA")) {
@@ -346,12 +344,9 @@ export const stateRules: Rule[] = [
       "firstTaxYearStartDate",
       "californiaLlcTotalIncomeUsd",
     ],
-    when: (p) =>
-      p.isFormed &&
-      !!caEntityTaxReason(p) &&
-      (isLlcLike(p) || (isCorpLike(p) && p.entityType !== "nonprofit")),
+    when: (p) => p.isFormed && !!caEntityTaxReason(p) && (isLlcLike(p) || (isCorpLike(p) && !isNonprofit(p))),
     items: (p) => {
-      const corp = taxAsCorporation(p);
+      const corp = taxedAsCorporation(p);
       const llc = isLlcSubtype(p);
       const first = p.firstTaxYearStartDate;
       const year = first ? Number(first.slice(0, 4)) : undefined;
@@ -883,7 +878,7 @@ export const extraStateRules: Rule[] = [
     when: (p) =>
       p.isFormed &&
       isLlcSubtype(p) &&
-      (p.taxTreatment === "sole_prop" || p.taxTreatment === "partnership") &&
+      isUnincorporated(p) &&
       (p.formationState === "CA" || operating(p).some((x) => x.state === "CA")),
     items: () => ({
       title: "Check the California LLC return (Form 568)",

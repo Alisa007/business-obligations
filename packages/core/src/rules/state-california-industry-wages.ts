@@ -19,7 +19,7 @@ export const californiaIndustryWageChecks: Rule = {
       reason: "Has employees working in California",
     };
     const items: ItemDraft[] = [];
-    if (p.foodService === true || p.industry === "restaurant" || p.naics?.startsWith("722")) {
+    if (p.foodService) {
       items.push({
         ...prompt,
         key: "fast-food",
