@@ -4,11 +4,26 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-13
+
 ### Changed
 
 - **ui:** a condition that is only "more than 0" employees reads "has employees" or "has full-time employees" (Spanish: "tiene empleados", "tiene empleados a tiempo completo") instead of "number of employees: more than 0"; larger thresholds keep the number. New message `hasAny` names the fields that get this wording
 - **ui:** a yes/no condition reads as a statement instead of "field: yes" ("sells taxable goods", "home-based business", "does not sell taxable goods"); new message `flags` names the fields that get this wording
 - **ui:** "has full-time employees" is not shown next to "has employees" when the headcount already covers it (full-time staff are employees)
+
+### Breaking changes
+
+- **core:** schema v2 for local data
+
+### Added
+
+- **core:** place facts readable as condition fields (draft)
+- **core:** unless, a condition for exemptions the engine honours
+
+### Fixed
+
+- **ui:** say "has employees" for a condition that is only more than 0
 
 ## [0.13.0] - 2026-12-12
 
