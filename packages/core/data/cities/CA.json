@@ -1939,6 +1939,67 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-zoning-standards",
+        "title": "Check Corona’s zoning standards for a home-based business",
+        "category": "permit",
+        "authority": "City of Corona Planning Division",
+        "description": "Review Corona’s home occupation standards before using a residence for ordinary business activity. The city limits the space used for work and storage and sets limits on visitors and on-site employees. Review exceptions for your activity instead of assuming every activity is allowed or that a separate general home occupation permit is required.",
+        "sources": ["corona-home-occupation-code"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-site-approval",
+        "title": "Get Corona’s site approval before opening a commercial location",
+        "category": "permit",
+        "authority": "City of Corona Community Development Department",
+        "description": "Confirm the proposed location and business use with Community Development. Corona says payment for the business license certificate alone does not authorize opening. Get Community Development approval before opening. Obtain a separate license certificate for each business location.",
+        "sources": ["corona-commercial-approval-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -4718,8 +4779,35 @@
         "obligationType": "business_license"
       },
       {
-        "template": "city-ca-home-occupation-permit-2",
-        "sources": ["jurupavalley-3b0e0"]
+        "id": "home-occupation-permit",
+        "title": "Check the Jurupa Valley home occupation permit",
+        "category": "permit",
+        "authority": "City of Jurupa Valley Planning Division",
+        "description": "Check Jurupa Valley’s home occupation permit if you operate from a residence or use a home address for your business. Verify the parcel’s zoning: the city lists an additional Site Development Permit in its R-3 and R-6 districts. Business registration is a separate step.",
+        "sources": ["jurupavalley-3b0e0"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-building-permit",
@@ -4757,6 +4845,36 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "commercial-final-occupancy-review",
+        "title": "Check Jurupa Valley’s final inspection and occupancy approvals",
+        "category": "permit",
+        "authority": "City of Jurupa Valley Building Department",
+        "description": "For new commercial construction, tenant improvements or a change of occupancy, check the city’s final inspection and Certificate of Occupancy matrix. Obtain the approvals listed for your project before final inspection. The matrix includes Riverside County Environmental Health review for restaurant or food projects where listed.",
+        "sources": ["jurupa-valley-occupancy-policy"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -13550,6 +13668,67 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get Moreno Valley’s home occupation permit for a residential business",
+        "category": "permit",
+        "authority": "City of Moreno Valley Planning Division",
+        "description": "Apply for the home occupation permit as well as the annual business license when the business operates from a Moreno Valley residence. This includes online or mobile businesses based at the home, not just businesses that receive customers there. The city describes a separate path for cannabis businesses.",
+        "sources": ["moval-bf88e", "moreno-valley-license-occupancy-faq"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-certificate-of-occupancy",
+        "title": "Get Moreno Valley’s certificate of occupancy for commercial premises",
+        "category": "permit",
+        "authority": "City of Moreno Valley Building & Safety Division",
+        "description": "If the business will occupy a retail or commercial establishment in Moreno Valley, apply to Building and Safety for the Certificate of Occupancy. The business license alone is not sufficient to open. Use the occupancy application rather than the home occupation permit application for these premises.",
+        "sources": ["moval-bf88e", "moreno-valley-license-occupancy-faq"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -20417,6 +20596,70 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-business-planning-clearance",
+        "title": "Get Lake Elsinore Planning approval for a home-based business",
+        "category": "permit",
+        "authority": "City of Lake Elsinore Planning Division",
+        "description": "Choose the city’s Home Based Businesses application if the physical business location is a residence in Lake Elsinore. Submit it to the Planning counter for approval as part of the licensing process rather than following the commercial or out-of-town application path.",
+        "sources": ["lakeelsinore-54e8f"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-nonconstruction-occupancy",
+        "title": "Follow Lake Elsinore’s zoning and occupancy process for commercial licensing",
+        "category": "permit",
+        "authority": "City of Lake Elsinore Building & Safety Division",
+        "description": "Verify zoning with Planning, then submit the Non-Construction Certificate of Occupancy application with the approved zoning verification. The city’s commercial licensing flowchart places the fire inspection before the building inspection and both before submitting the final license documents to Finance.",
+        "sources": [
+          "lake-elsinore-commercial-license-workflow",
+          "lake-elsinore-commercial-occupancy-flowchart"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -47638,6 +47881,67 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-review",
+        "title": "Submit Norco’s home occupation questionnaire for a residential business",
+        "category": "permit",
+        "authority": "City of Norco Planning Division",
+        "description": "Use Norco’s Home Occupation business license packet and include its questionnaire for Planning review. The packet asks where work and storage occur and limits who can work onsite; confirm any applicable exception rather than using the commercial or out-of-town packet.",
+        "sources": ["norco-bb4a4", "norco-home-occupation-license-packet"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-zoning-and-occupancy",
+        "title": "Verify Norco’s commercial site use and occupancy before opening",
+        "category": "permit",
+        "authority": "City of Norco Building & Safety Division",
+        "description": "Start with Planning’s review of whether the proposed use fits the location. Ask Building and Safety to verify the approved occupancy for the building or suite and determine whether construction permits, inspections or a new Certificate of Occupancy are needed. A city business license does not establish premises approval.",
+        "sources": ["norco-bb4a4", "norco-commercial-occupancy-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
