@@ -5,6 +5,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.22.0] - 2026-12-13
+
 ### Added
 
 - **core:** `unless`, a condition for when an item does not apply even though `appliesWhen` holds. The engine leaves the item out when the profile satisfies it, and the item carries it so the UI can say "Does not apply when ..." in the user's language instead of free text. It is on `ComplianceItem`, in `schema/local-item.schema.json` and in `schema/compliance-result.schema.json`. The OregonSaves and MarylandSaves registrations use it for employers with a qualified retirement plan; `exemptions` stays for exemptions a profile cannot express
@@ -53,6 +55,28 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - **package:** the long sentences and source links that repeat across the city and county data are stored once in a shared table and restored on load, so the bundles shrink by about 16% before compression (22.4 to 18.8 MB of JavaScript) and the unpacked package from 60.8 MB to about 20 MB together with the two removals above
 - **engine:** one shared definition each for "has employees", "has staff in a state", "operates physically in a state" and "sells goods" (`entity.ts`), replacing about 20 copies of the same checks
 - **schema:** `business-profile.schema.json` is now generated from the `BusinessProfile` type (`npm run gen:schema`), so the type is the single source for its properties, descriptions and constraints. Validation behavior is unchanged; only descriptions now follow the type's doc comments
+
+### Breaking changes
+
+- **core:** fee and penalty as a union by basis (draft)
+- **core:** state data in the same format as the local data
+- **core:** schema v2 for local data
+- **core:** ESM only, no raw data in the package, shared string table for local data
+
+### Added
+
+- **core:** templates for repeated city and county items
+- **core:** place facts readable as condition fields (draft)
+- **core:** unless, a condition for exemptions the engine honours
+
+### Fixed
+
+- **data:** San Diego employee enforcement fee, correct CA labor authority
+- **data:** verify 50 California worker and premises obligations
+- **data:** give two undated California items their annual date
+- **data:** merge duplicate lodging item, file one-time requirements as once or per_event
+- **data:** add ten Bay Area lodging tax filings
+- recurring steps follow the setup steps they belong to
 
 ## [0.21.0] - 2026-12-12
 
