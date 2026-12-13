@@ -2799,6 +2799,36 @@
           "level": "check"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "commercial-zoning-before-lease",
+        "title": "Verify Elk Grove commercial zoning and any use permit before signing a lease",
+        "category": "permit",
+        "authority": "City of Elk Grove Planning Department",
+        "description": "Before signing a lease or moving into a commercial location, ask Planning to verify that the proposed activity is allowed at the address and whether a separate Use Permit is needed. This site review is distinct from the tenant improvement and Fire approvals for construction.",
+        "sources": ["elkgrove-f5092", "elk-grove-city-commercial-zoning-before-lease-reference-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -33471,6 +33501,73 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-tier-check",
+        "title": "Check Truckee’s home occupation exemption and permit tiers",
+        "category": "permit",
+        "authority": "Town of Truckee Planning Division",
+        "description": "A resident-only desk or computer business with no customer or delivery trips can qualify for the town’s home occupation permit exemption. Other home businesses should check the standard Home Occupation Permit criteria. Operations that exceed those limits may require a Minor Use Permit instead.",
+        "sources": [
+          "truckee-city-home-occupation-tier-check",
+          "truckee-city-home-occupation-tier-check-reference-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-tenant-improvement-review",
+        "title": "Check Truckee tenant-improvement review for a commercial move or buildout",
+        "category": "permit",
+        "authority": "Town of Truckee Building and Safety Division",
+        "description": "Truckee calls for tenant-improvement review and a permit when relocating a business or proposing covered work in a new or existing commercial space. Check with the town about zoning verification and permit processing before the move or construction; this is not a general business license.",
+        "sources": [
+          "truckee-city-commercial-tenant-improvement-review",
+          "truckee-city-commercial-tenant-improvement-review-reference-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "building_permit"
       }
     ]
   },
@@ -35676,6 +35773,70 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-standards-form",
+        "title": "File Grass Valley’s home occupation standards form",
+        "category": "permit",
+        "authority": "City of Grass Valley Planning Division",
+        "description": "Complete Planning’s Home Occupation Standards for Approval form and keep an active city business license. If the home business changes its operations or address, update both the standards form and the license.",
+        "sources": ["grass-valley-city-home-occupation-standards-form"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-new-or-changed-use-occupancy",
+        "title": "Check Grass Valley’s occupancy certificate for a new or changed commercial use",
+        "category": "permit",
+        "authority": "City of Grass Valley Building Division",
+        "description": "Apply to the city Building Inspector for a Certificate of Occupancy before using a site for a new or changed use, moving into a new structure, or using an altered or relocated structure. Check Planning approvals first where required; the business license is not the occupancy certificate.",
+        "sources": [
+          "grass-valley-city-commercial-new-or-changed-use-occupancy",
+          "grass-valley-city-commercial-new-or-changed-use-occupancy-reference-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -47532,6 +47693,40 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "in-home-business-approval",
+        "title": "Use Loomis’s in-home business license application",
+        "category": "permit",
+        "authority": "Town of Loomis Planning Department",
+        "description": "Use the town’s in-home business license application for the home occupation review. The approval is not transferable to another person or location. Notify the town if you move or materially change the operations described in the application.",
+        "sources": [
+          "loomis-city-in-home-business-approval",
+          "loomis-city-in-home-business-approval-reference-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -48558,6 +48753,67 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Submit Nevada City’s separate Home Occupation Permit application",
+        "category": "permit",
+        "authority": "City of Nevada City",
+        "description": "Submit the Home Occupation Permit application to City Hall if operating a business from a Nevada City residence. The home permit has its own application in addition to the city business license paperwork.",
+        "sources": ["nevadacityca-cc867", "nevada-city-city-home-occupation-permit-reference-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "city-then-county-building-permit",
+        "title": "Route Nevada City commercial building permits through the city before the county",
+        "category": "permit",
+        "authority": "City of Nevada City Planning Department and Nevada County Building Department",
+        "description": "If a commercial project in Nevada City requires a building permit, apply with the city first. After city approval, submit the city-approved plans to the Nevada County Building Department, which provides building services for the city. This is separate from the city business license.",
+        "sources": ["nevada-city-city-city-then-county-building-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "building_permit"
       }
     ]
   },
@@ -52032,8 +52288,35 @@
         "obligationType": "business_license"
       },
       {
-        "template": "city-ca-home-occupation-permit",
-        "sources": ["sonoraca-9d720"]
+        "id": "home-occupation-permit",
+        "title": "Check the Sonora home occupation rules",
+        "category": "permit",
+        "authority": "City of Sonora Building and Planning Department",
+        "description": "Submit the signed Home Occupation Permit application to Building and Planning for review. After the home permit is approved, obtain the city business license if required. The city’s low-gross-income exception applies to the business license, not to obtaining the home occupation permit.",
+        "sources": ["sonoraca-9d720", "sonora-city-home-occupation-permit-reference-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "id": "sonora-ca.city-lodging-tax-filing",
@@ -52096,6 +52379,39 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "commercial-occupancy-permit-inspection",
+        "title": "Get Sonora’s commercial occupancy permit and inspection",
+        "category": "permit",
+        "authority": "City of Sonora",
+        "description": "For a new business at an in-city commercial location, include the Occupancy Permit application in the business license packet and obtain the occupancy approval and inspection. Ask Planning whether the proposed activity also needs a separate use permit.",
+        "sources": [
+          "sonora-city-commercial-occupancy-permit-inspection",
+          "sonora-city-commercial-occupancy-permit-inspection-reference-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },

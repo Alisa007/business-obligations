@@ -8,6 +8,7 @@ import caOccupancy175 from "./strings/california-occupancy-audit-175.json";
 import caRiverside179 from "./strings/california-riverside-premises-179.json";
 import caCapital180 from "./strings/california-capital-premises-180.json";
 import caCapital181 from "./strings/california-capital-premises-181.json";
+import caFoothills182 from "./strings/california-foothills-premises-182.json";
 import caRiverside178 from "./strings/california-riverside-premises-178.json";
 import caRiverside177 from "./strings/california-riverside-premises-177.json";
 import caValley176 from "./strings/california-coachella-valley-premises-176.json";
@@ -334,6 +335,7 @@ export const es: Catalog = {
     ...caRiverside179,
     ...caCapital180,
     ...caCapital181,
+    ...caFoothills182,
     ...caLicenseRenewals65,
     ...caLicenseRenewals66,
     ...caLicenseRenewals67,
