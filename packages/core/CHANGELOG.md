@@ -5,6 +5,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Changed
+
+- **data:** the five construction-project obligations that do not depend on the address (lead-safe renovation, asbestos notice, safety training, California dig notice and Cal/OSHA permit) are now data (`data/projects.json`, `schema/projects.schema.json`) with their conditions written as conditions; the rule ids (`project.<id>`) and the results are unchanged. The building permit prompt stays in code because its text names the city or county- **data:** a city entry can state `facts` (`incorporated`, `ownHealthDepartment`, `ownFireAuthority`, `otherFireDistrict`), which a condition reads as `place.<name>` (`ResolvedProfile.place`). The Los Angeles and Alameda scope tests, the Alameda fire authority and the cities with their own health department are now conditions in the data instead of groups, so the groups `alameda_fire_authority`, `california_independent_food_office`, `california_la_city_scope`, `california_la_county_scope` and `california_alameda_zoning_scope` are removed. Added a Fairview entry (an unincorporated Alameda place with its own fire district)
+
 ### Breaking changes
 
 - **data:** `fee` and `penalty` are one shape per `basis` in the schemas (`oneOf`), so an editor names the missing number; the types (`FeeDetail`, `FeeAmount`, `FeeTier`) narrow the same way. A penalty with no charge is `{ "basis": "free" }` (was `none`), matching the fee, and a free fee no longer carries `amount: 0` (results still report cost 0). `FeeFields` is the loose shape of a result's `cost`
