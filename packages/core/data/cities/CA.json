@@ -15957,6 +15957,37 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Obtain Folsom’s address-specific Home Occupation Permit",
+        "category": "permit",
+        "authority": "City of Folsom Planning Division",
+        "description": "Obtain the home occupation permit from Planning before operating and obtain the city business license if required. The permit is nontransferable and specific to the named resident, activity and address. Have Planning review a move instead of assuming the permit follows the business.",
+        "sources": ["folsom-city-home-occupation-permit", "folsom-city-home-occupation-permit-supplement-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -17126,6 +17157,74 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-zoning-certification",
+        "title": "Obtain Rancho Cordova zoning certification for a home occupation",
+        "category": "permit",
+        "authority": "City of Rancho Cordova Planning Division",
+        "description": "Get city zoning certification for the proposed activity before obtaining the business license and before operating from the residence. Use the city’s home-based licensing instructions and check the home occupation standards for the location.",
+        "sources": [
+          "rancho-cordova-city-home-occupation-zoning-certification",
+          "rancho-cordova-city-home-occupation-zoning-certification-supplement-1",
+          "cityofranchoco-2c5d6"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-building-occupancy-review",
+        "title": "Get Rancho Cordova Building and Safety occupancy approval for a new commercial business",
+        "category": "permit",
+        "authority": "City of Rancho Cordova Building & Safety Division",
+        "description": "Have Building and Safety approve occupancy of the proposed commercial space as part of the new business license process. Planning also checks whether the use requires a separate permit that must be approved before licensing.",
+        "sources": [
+          "rancho-cordova-city-commercial-building-occupancy-review",
+          "rancho-cordova-city-commercial-building-occupancy-review-supplement-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -17267,8 +17366,38 @@
         "sources": ["citrusheights-0f0b5"]
       },
       {
-        "template": "city-ca-home-occupation-permit-2",
-        "sources": ["citrusheights-af52d"]
+        "id": "home-occupation-permit",
+        "title": "Check the Citrus Heights home occupation permit",
+        "category": "permit",
+        "authority": "City of Citrus Heights",
+        "description": "Complete the Home Occupation Clearance form inside the city’s online business license application. Review the city’s residential operating standards; any individual conditions imposed by Planning are attached to the business license.",
+        "sources": [
+          "citrus-heights-city-home-occupation-permit",
+          "citrus-heights-city-home-occupation-permit-supplement-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "id": "sign-permit",
@@ -17367,6 +17496,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "commercial-use-zoning-check",
+        "title": "Check Citrus Heights zoning and change-of-use review before committing to a commercial site",
+        "category": "permit",
+        "authority": "City of Citrus Heights Planning and Building Divisions",
+        "description": "Before signing a commercial lease or purchase agreement, verify the planned activity and site zoning with Planning. Ask Building whether a change of use or proposed work needs tenant-improvement approval; do not assume the business license authorizes the new use.",
+        "sources": ["citrus-heights-city-home-occupation-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -20246,6 +20405,67 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-business-permit",
+        "title": "Submit Rocklin’s Home Business Permit for a residential location",
+        "category": "permit",
+        "authority": "City of Rocklin Business License Division",
+        "description": "Submit a Home Business Permit along with the city business license application for a Rocklin home or apartment. Renters need a letter from the property owner or landlord authorizing the use. A separate permit may be needed for each distinct home business.",
+        "sources": ["rocklin-city-home-business-permit", "rocklin-city-home-business-permit-supplement-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-certificate-of-occupancy-check",
+        "title": "Verify the Certificate of Occupancy for a Rocklin commercial building",
+        "category": "permit",
+        "authority": "City of Rocklin Building Department",
+        "description": "The building must have a Certificate of Occupancy if your principal place of business is a commercial building in Rocklin. Ask the Building Department to confirm its status and the approved use before opening; a business license by itself does not establish zoning approval.",
+        "sources": ["rocklin-city-home-business-permit", "rocklin-city-home-business-permit-supplement-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -26340,6 +26560,73 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-standards",
+        "title": "Use West Sacramento’s home occupation license and current residential standards",
+        "category": "permit",
+        "authority": "City of West Sacramento Community Development Department",
+        "description": "Use the city’s Home Occupation Business License application for a business at a local residence. Check the current zoning standards, including the 25 percent dwelling floor-area limit and the on-site worker rules. State-law exceptions, including those for cottage food, can affect which standards apply.",
+        "sources": [
+          "west-sacramento-city-home-occupation-standards",
+          "west-sacramento-city-home-occupation-standards-supplement-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-site-zoning-and-building-review",
+        "title": "Verify West Sacramento’s commercial site zoning and any separate building approval",
+        "category": "permit",
+        "authority": "City of West Sacramento Planning and Building Divisions",
+        "description": "Before signing a lease or purchase agreement, verify the proposed use for the site with Planning. Use the city’s commercial business license application for a local commercial premises. Ask Building which separate permit or occupancy review applies if an existing building will be put to a new commercial use.",
+        "sources": [
+          "west-sacramento-city-commercial-site-zoning-and-building-review",
+          "west-sacramento-city-commercial-site-zoning-and-building-review-supplement-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -44558,6 +44845,39 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "non-construction-occupancy",
+        "title": "Check Galt’s non-construction occupancy process for a new commercial tenant",
+        "category": "permit",
+        "authority": "City of Galt Building Division",
+        "description": "For a move into an existing space with no work and the same approved occupancy, check eligibility for the Non-Construction Certificate of Occupancy with the Building Division. Submit floor plans and obtain the separate fire approval and building inspection. Food sales also require county health approval. If the use changes or the city requires work, ask about the tenant-improvement process instead.",
+        "sources": [
+          "galt-city-non-construction-occupancy",
+          "galt-city-non-construction-occupancy-supplement-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
