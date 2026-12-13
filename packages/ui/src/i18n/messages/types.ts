@@ -105,6 +105,8 @@ export interface Messages {
   operators: Record<Operator, string>;
   /** Names of the profile fields that an "applies when" condition can read; unknown fields are shown as they are. */
   fields: Record<string, string>;
+  /** What a condition that is only "more than 0" says instead of the number, for fields where that is a plain fact. */
+  hasAny: Record<string, string>;
   // Location summary
   summary: {
     /** Heading of the summary of the smallest place chosen: `place` is its name. */

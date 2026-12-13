@@ -184,7 +184,10 @@ export function describeWhen(m: Messages, { field, values }: { field: string; va
     values.every((value): value is number => typeof value === "number") &&
     Math.min(...values) > 0
   ) {
-    return `${m.fields[field] ?? field}: ${m.operators[">"]} ${Math.min(...values) - 1}`;
+    const above = Math.min(...values) - 1;
+    return above === 0 && m.hasAny[field]
+      ? m.hasAny[field]
+      : `${m.fields[field] ?? field}: ${m.operators[">"]} ${above}`;
   }
   const shown = values
     .slice(0, 3)

@@ -6,7 +6,7 @@ import { focusProfileField, hasProfileField } from "../profile/focus";
 import { describeWhen } from "./ObligationCard";
 
 /**
- * "Applies if" and then one chip per condition, e.g. "number of employees: more than 0": each takes the visitor to the input that answers it
+ * "Applies if" and then one chip per condition, e.g. "has employees" or "number of employees: more than 499": each takes the visitor to the input that answers it
  * (`onEditField` replaces that for a host with its own form). A condition no input answers is plain text.
  */
 export function ConditionChip({

@@ -289,7 +289,7 @@ describe("a condition on an item", () => {
       />,
     );
     const text = host.textContent ?? "";
-    expect(text).toContain("number of full-time employees: more than 0");
+    expect(text).toContain("has full-time employees");
     expect(
       [...host.querySelectorAll("button")].some((b) => (b.textContent ?? "").includes("full-time employees")),
     ).toBe(false);
