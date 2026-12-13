@@ -14093,6 +14093,67 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "commercial-certificate-of-occupancy",
+        "title": "Get Hesperia's certificate of occupancy for a commercial or industrial site",
+        "category": "permit",
+        "authority": "City of Hesperia Building and Safety",
+        "description": "For a business at a commercial or industrial address in Hesperia, apply in person at Building and Safety for a certificate of occupancy as well as a valid city business license.",
+        "sources": ["hesperia-business-center"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "home-occupation-application",
+        "title": "Complete Hesperia's home occupation section on the license form",
+        "category": "permit",
+        "authority": "City of Hesperia Building and Safety",
+        "description": "Use the city's business license application for a Hesperia home business and complete its Home Occupation section. The form asks whether you own the residence and refers to the applicable home occupation rules; submit it to Building and Safety.",
+        "sources": ["hesperia-business-center", "hesperia-business-application"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -31151,6 +31212,67 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Obtain Loma Linda's Home Occupation Permit",
+        "category": "permit",
+        "authority": "City of Loma Linda Community Development",
+        "description": "If you will operate from your residence in Loma Linda, get the Home Occupation Permit through Community Development in addition to the city business license.",
+        "sources": ["lomalindaca-7ccf0"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-zoning-land-use-change",
+        "title": "Obtain Loma Linda zoning clearance for a commercial or industrial site",
+        "category": "permit",
+        "authority": "City of Loma Linda Community Development",
+        "description": "The city directs businesses in a commercial or industrial zone to obtain a Zoning Clearance Land Use Change Permit through Community Development. The city also lists a separate annual fire inspection and operational permit. A business license alone does not clear the location.",
+        "sources": ["lomalindaca-7ccf0"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -37371,22 +37493,25 @@
         "title": "Obtain and renew a Yucca Valley business registration certificate",
         "category": "license",
         "authority": "Town of Yucca Valley Finance Division",
-        "description": "Businesses conducting activity in Yucca Valley must maintain a current business registration certificate; certificates are valid for one year and renew annually.",
-        "sources": ["yuccavalley-3f0f0", "yuccavalley-65788"],
+        "description": "Businesses conducting covered activity in Yucca Valley must have a current registration certificate and renew annually. The town code's small or occasional activity exclusion applies only when both conditions hold: it is unlikely to exceed $1,500 in annual gross revenue and is no more than a single or occasional act in town. Check with the town clerk before relying on an exclusion or claiming an exemption; zoning rules still apply.",
+        "sources": ["yucca-valley-business-registration-code", "yuccavalley-3f0f0", "yuccavalley-65788"],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued"
         },
         "fee": {
-          "basis": "flat",
-          "note": "The town lists $94 for the first year and $62 for each subsequent year.",
-          "amount": 62
+          "basis": "varies",
+          "note": "The town lists $94 for the first year and $62 for each subsequent year."
         },
         "penalty": {
           "basis": "not_stated",
           "note": "The town page does not state one universal late penalty."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        }
       },
       {
         "template": "city-ca-building-permit",
@@ -37424,6 +37549,67 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-review",
+        "title": "Check Yucca Valley's prior review for certain home occupations",
+        "category": "permit",
+        "authority": "Town of Yucca Valley Planning Division",
+        "description": "The town requires prior Planning review for certain home-based activities. Check whether the proposed use needs review and, if it does, submit the Home Occupation application in person by appointment. Business registration is a separate process.",
+        "sources": ["yucca-valley-planning-applications"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-land-use-compliance",
+        "title": "Check Yucca Valley Land Use Compliance Review before changing a commercial site",
+        "category": "permit",
+        "authority": "Town of Yucca Valley Planning Division",
+        "description": "The town lists Land Use Compliance Review for some additions to commercial or industrial sites and some changes of use. Ask Planning whether your project needs this review before work or a change in operations. If required, apply in person by appointment.",
+        "sources": ["yucca-valley-planning-applications"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -42657,6 +42843,37 @@
           "on": "2026-12-10"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Submit a floor plan and letter for Grand Terrace's Home Occupation Permit",
+        "category": "permit",
+        "authority": "City of Grand Terrace Community Development",
+        "description": "Apply to Community Development for an eligible home occupation separately from the Finance Department business license. Include a complete residence floor plan showing the office and a letter explaining the business. Check that the proposed activity qualifies before applying.",
+        "sources": ["grand-terrace-home-business"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -45642,8 +45859,35 @@
         "sources": ["cityofmontclai-440bc"]
       },
       {
-        "template": "city-ca-home-occupation-permit",
-        "sources": ["cityofmontclai-6aede"]
+        "id": "home-occupation-permit",
+        "title": "File Montclair's Home Occupation Permit application",
+        "category": "permit",
+        "authority": "City of Montclair Planning Division",
+        "description": "Use the city's separate Home Occupation Permit application for an eligible home business. It asks about employees, products or services, deliveries and equipment, and includes a signature line for the property owner.",
+        "sources": ["montclair-home-occupation-form", "cityofmontclai-6aede"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-sign-permit",

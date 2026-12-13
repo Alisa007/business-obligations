@@ -5072,7 +5072,7 @@
     "verified": {
       "on": "2026-10-16"
     },
-    "note": "San Bernardino County collects a transient occupancy tax in unincorporated areas through its Tax Collector (909-387-8308), but the due date was not found.",
+    "note": "The county’s transient occupancy tax applies in unincorporated areas. City lodging returns are separate.",
     "idPrefix": "san-bernardino-ca",
     "items": [
       {
@@ -5264,6 +5264,52 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "quarterly-lodging-tax-return",
+        "title": "Check San Bernardino County's quarterly lodging tax return",
+        "category": "filing",
+        "authority": "San Bernardino County Tax Collector",
+        "description": "In unincorporated San Bernardino County, the ordinary lodging tax return and payment are due by the last day of the month after each calendar quarter. File even if nothing is due. Follow any different reporting period assigned by the Tax Collector. If the operation closes, file and pay immediately.",
+        "sources": [
+          "san-bernardino-county-occupancy-tax-code",
+          "san-bernardino-county-quarterly-occupancy-tax-form"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["721110", "721191"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "hotel",
+                "motel",
+                "bed-and-breakfast",
+                "bed_and_breakfast",
+                "lodging",
+                "short-term-rental",
+                "short_term_rental",
+                "vacation-rental",
+                "vacation_rental",
+                "homestay",
+                "homeshare"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
