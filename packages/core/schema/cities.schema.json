@@ -35,6 +35,17 @@
       "status": {
         "enum": ["rules", "none", "unverified"]
       },
+      "facts": {
+        "type": "object",
+        "additionalProperties": {
+          "const": true
+        },
+        "minProperties": 1,
+        "description": "Facts about the place that conditions can test as `place.<name>`: incorporated = a city (not a place in the county's unincorporated area); ownHealthDepartment = the city runs its own environmental health department; ownFireAuthority = the city has its own fire code authority; otherFireDistrict = served by a fire district, not the county.",
+        "propertyNames": {
+          "enum": ["incorporated", "ownHealthDepartment", "ownFireAuthority", "otherFireDistrict"]
+        }
+      },
       "verified": {
         "type": "object",
         "additionalProperties": false,

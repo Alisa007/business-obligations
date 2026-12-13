@@ -9,6 +9,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 - **core:** `unless`, a condition for when an item does not apply even though `appliesWhen` holds. The engine leaves the item out when the profile satisfies it, and the item carries it so the UI can say "Does not apply when ..." in the user's language instead of free text. It is on `ComplianceItem`, in `schema/local-item.schema.json` and in `schema/compliance-result.schema.json`. The OregonSaves and MarylandSaves registrations use it for employers with a qualified retirement plan; `exemptions` stays for exemptions a profile cannot express
 
+### Changed
+
+- **data:** a city entry can state `facts` (`incorporated`, `ownHealthDepartment`, `ownFireAuthority`, `otherFireDistrict`), which a condition reads as `place.<name>` (`ResolvedProfile.place`). The Los Angeles and Alameda scope tests, the Alameda fire authority and the cities with their own health department are now conditions in the data instead of groups, so the groups `alameda_fire_authority`, `california_independent_food_office`, `california_la_city_scope`, `california_la_county_scope` and `california_alameda_zoning_scope` are removed. Added a Fairview entry (an unincorporated Alameda place with its own fire district)
+
 ### Breaking changes
 
 - **data:** `fee` and `penalty` are one shape per `basis` in the schemas (`oneOf`), so an editor names the missing number; the types (`FeeDetail`, `FeeAmount`, `FeeTier`) narrow the same way. A penalty with no charge is `{ "basis": "free" }` (was `none`), matching the fee, and a free fee no longer carries `amount: 0` (results still report cost 0). `FeeFields` is the loose shape of a result's `cost`

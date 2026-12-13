@@ -8,6 +8,8 @@ import { INDUSTRIES, STATES } from "../src";
 import { COUNTY_JURISDICTIONS, LOCAL_JURISDICTIONS, findCity, findCounty } from "../src/data";
 import { describeFee, describePenalty, feeCost, penaltyOf } from "../src/fee";
 import { describeTrigger } from "../src/trigger";
+import { resolveProfile } from "../src/engine";
+import { californiaIndependentFoodOffice } from "../src/rules/california-permits";
 import type { StoredState } from "../src/data/normalize";
 
 const root = path.resolve(__dirname, "..");
@@ -378,6 +380,19 @@ describe("city data files", () => {
     }
     const names = list.map((c) => c.name);
     expect(new Set(names).size).toBe(names.length);
+  });
+  it("facts agree with the code that still reads them", () => {
+    const named = (fact: string) =>
+      LOCAL_JURISDICTIONS.filter((j) => j.facts?.[fact as keyof NonNullable<typeof j.facts>]).map(
+        (j) => j.city,
+      );
+    expect(named("ownHealthDepartment").sort()).toEqual(["Long Beach", "Pasadena", "Vernon"]);
+    expect(named("ownFireAuthority")).toHaveLength(9);
+    expect(named("incorporated")).toHaveLength(102);
+    for (const j of LOCAL_JURISDICTIONS.filter((x) => x.facts?.ownHealthDepartment)) {
+      const p = resolveProfile({ entityType: "llc", state: "CA", city: j.city, county: "Los Angeles" });
+      expect(californiaIndependentFoodOffice(p), j.city).toBeTruthy();
+    }
   });
   it("entries without items say why", () => {
     for (const j of LOCAL_JURISDICTIONS.filter((x) => x.items.length === 0)) {
