@@ -29,6 +29,9 @@ import {
   taxedAsCorporation,
 } from "../entity";
 
+// The workplace notices and sick-leave pages are the Department of Industrial Relations', not the EDD's.
+const CA_DIR = "California Department of Industrial Relations";
+
 /** Employees or property in the state. */
 const physical = isPhysical;
 
@@ -855,7 +858,7 @@ export const extraStateRules: Rule[] = [
           category: "recordkeeping" as const,
           jurisdiction: "state" as const,
           state: x.state,
-          authority: info(x.state).labor.name,
+          authority: x.state === "CA" ? CA_DIR : info(x.state).labor.name,
           description:
             x.state === "CA"
               ? "Generally, California employees qualify after working for the same employer in California for at least 30 days within a year and may use leave beginning on their 90th day of employment. Allow at least 40 hours or five days of paid sick leave per year, whichever is greater. Follow the accrual or frontloading rules, post the notice, show available leave on wage statements or a separate writing, and check for more protective local rules."
@@ -913,7 +916,7 @@ export const extraStateRules: Rule[] = [
           category: "recordkeeping" as const,
           jurisdiction: "state" as const,
           state: x.state,
-          authority: info(x.state).labor.name,
+          authority: x.state === "CA" ? CA_DIR : info(x.state).labor.name,
           description:
             "State minimum wage, unemployment insurance, workers' compensation and anti-discrimination notices must be posted where employees can see them.",
           frequency: "ongoing" as const,
