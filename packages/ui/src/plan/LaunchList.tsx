@@ -255,7 +255,7 @@ function LaunchListBody({
                       <XStack flexWrap="wrap" gap="1.5">
                         <ConditionChip when={when} onEditField={onEditField} />
                         <Fee item={item} />
-                        <Chip>{m.frequencies[item.frequency] ?? item.frequency}</Chip>
+                        <Chip>{m.frequencies[item.frequency]}</Chip>
                       </XStack>
                       <FeeNote item={item} />
                     </YStack>

@@ -51,8 +51,8 @@ for (const [st, sfp, pfp, , name, , cls, , cos] of rows("place.txt")) {
 }
 
 let c = 0,
-  p = 0,
-  skipped = [];
+  p = 0;
+const skipped = [];
 for (const f of readdirSync(root("../data/counties/"))) {
   const st = f.replace(".json", "");
   for (const e of JSON.parse(readFileSync(root(`../data/counties/${f}`), "utf8"))) {

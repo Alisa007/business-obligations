@@ -495,7 +495,7 @@ export const stateRules: Rule[] = [
               description: s.salesTax.alternative ?? "",
               frequency: "once" as const,
               reason,
-              url: s.links.salesTax ?? agency.url,
+              url: s.links.salesTax,
             },
           ];
         }
@@ -513,7 +513,7 @@ export const stateRules: Rule[] = [
                   anchor: "assigned",
                   cost: VARIES("Each city or county sets its own registration fee, if any."),
                   reason,
-                  url: s.links.salesTax ?? s.revenue.url,
+                  url: s.links.salesTax,
                 },
               ]
             : [];
@@ -528,7 +528,7 @@ export const stateRules: Rule[] = [
             frequency: "once" as const,
             ...feeCost({ feeDetail: s.salesTax.permitFee }),
             reason,
-            url: s.links.salesTax ?? agency.url,
+            url: s.links.salesTax,
           },
           {
             title: `File sales tax returns and remit tax (${s.name})`,
@@ -560,7 +560,7 @@ export const stateRules: Rule[] = [
                     "https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-returns-filing-dates.htm",
                     "https://cdtfa.ca.gov/services/make-a-prepayment.htm",
                   ]
-                : (s.links.salesTax ?? agency.url),
+                : s.links.salesTax,
           },
           ...local,
         ];
@@ -624,7 +624,7 @@ export const stateRules: Rule[] = [
           : `${s.name} registers sole proprietors' and partnerships' assumed names at the ${where} level, in each ${where} where business is conducted.`,
         frequency: "once" as const,
         reason: "Business operates under a trade name",
-        url: state ? (s.links.dba ?? agency.url) : s.local.url,
+        url: state ? s.links.dba : s.local.url,
       };
     },
   },
