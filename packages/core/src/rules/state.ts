@@ -1,4 +1,5 @@
 import { capitalized, ENTITY_NAMES } from "../entity-names";
+import { CA_LLC_FORMATION_FEE } from "./state-california-formation";
 import { californiaFictitiousName } from "./state-california-fictitious-name";
 import { californiaIndustryWageChecks } from "./state-california-industry-wages";
 import { employerItems } from "./state-employer";
@@ -150,6 +151,7 @@ export const stateRules: Rule[] = [
                     ? "Articles of Incorporation for a professional corporation."
                     : "Articles of Incorporation (Certificate of Incorporation in some states).",
         frequency: "once",
+        ...(p.formationState === "CA" && isLlcSubtype(p) ? { cost: CA_LLC_FORMATION_FEE } : {}),
         reason: "Entity has not been formed yet",
         url: s.links.formation,
       };
