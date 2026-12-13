@@ -33,9 +33,18 @@ export type CannabisActivity = (typeof CANNABIS_ACTIVITIES)[number];
 export interface CommercialVehicles {
   /** Crosses state lines (or carries interstate cargo/passengers). */
   interstate: boolean;
-  /** Largest gross vehicle weight rating or combination weight, in pounds. */
+  /**
+   * Largest gross vehicle weight rating or combination weight, in pounds.
+   *
+   * @minimum 0
+   */
   grossWeightLbs?: number;
-  /** Largest passenger capacity including the driver. */
+  /**
+   * Largest passenger capacity including the driver.
+   *
+   * @asType integer
+   * @minimum 0
+   */
   passengerCapacity?: number;
   /** Carries hazardous materials in placardable quantities. */
   carriesHazmat?: boolean;
@@ -45,11 +54,22 @@ export interface CommercialVehicles {
 
 /** Activity in a state other than the home state. */
 export interface MultiStateActivity {
+  /**
+   * @ref stateCode
+   */
   state: string;
+  /**
+   * @asType integer
+   * @minimum 0
+   */
   employeeCount?: number;
   /** Owns or leases real or tangible personal property there. */
   hasProperty?: boolean;
-  /** Annual sales of taxable goods into the state, in USD. */
+  /**
+   * Annual sales of taxable goods into the state, in USD.
+   *
+   * @minimum 0
+   */
   salesUsd?: number;
 }
 
@@ -60,21 +80,47 @@ export interface BusinessProfile {
   /**
    * 5-digit ZIP of the principal place of business. Optional when `state` is given: the place is then named by
    * `city`, `county` and `state`, and the local authority names leave the ZIP out.
+   *
+   * @pattern ^\d{5}(-\d{4})?$
    */
   zip?: string;
-  /** City / town of the principal place of business (names the local licensing authority). Required except for the `"federal"` scope. */
+  /**
+   * City / town of the principal place of business (names the local licensing authority). Required except for the `"federal"` scope.
+   *
+   * @minLength 1
+   */
   city?: string;
-  /** County of the principal place of business (names the county clerk / health department). Required except for the `"federal"` scope. */
+  /**
+   * County of the principal place of business (names the county clerk / health department). Required except for the `"federal"` scope.
+   *
+   * @minLength 1
+   */
   county?: string;
   /** The business address is outside incorporated municipal limits. Use an address-level determination, not a ZIP/postal city. */
   inUnincorporatedArea?: boolean;
-  /** Placer County transient occupancy tax collected in the prior fiscal year, not gross lodging revenue. */
+  /**
+   * Placer County transient occupancy tax collected in the prior fiscal year, not gross lodging revenue.
+   *
+   * @minimum 0
+   */
   placerTotCollectedPriorFiscalYearUsd?: number;
-  /** ISO date of the most recent open California fictitious business name statement filing. */
+  /**
+   * ISO date of the most recent open California fictitious business name statement filing.
+   *
+   * @ref isoDate
+   */
   californiaFictitiousNameFiledOn?: string;
-  /** Two-letter code. Optional when `zip` is given (derived from it); required without a ZIP. */
+  /**
+   * Two-letter code. Optional when `zip` is given (derived from it); required without a ZIP.
+   *
+   * @ref stateCode
+   */
   state?: string;
-  /** State of formation if different from the operating state (e.g. a Delaware LLC operating in TX). */
+  /**
+   * State of formation if different from the operating state (e.g. a Delaware LLC operating in TX).
+   *
+   * @ref stateCode
+   */
   formationState?: string;
   /** Activity in other states: employees, property or sales. */
   multistate?: MultiStateActivity[];
@@ -82,29 +128,61 @@ export interface BusinessProfile {
   llcTaxClassification?: LlcTaxClassification;
   /** Professional and benefit corporations: true when an S election is in effect. */
   sCorpElection?: boolean;
-  /** ISO date (YYYY-MM-DD) the entity was formed; enables anniversary-based due dates. */
+  /**
+   * ISO date (YYYY-MM-DD) the entity was formed; enables anniversary-based due dates.
+   *
+   * @ref isoDate
+   */
   formationDate?: string;
-  /** First California Secretary of State formation/registration date if not already given as domestic formationDate. */
+  /**
+   * First California Secretary of State formation/registration date if not already given as domestic formationDate.
+   *
+   * @ref isoDate
+   */
   californiaRegistrationDate?: string;
   /** Meets California FTB doing-business tests independently of physical presence; omit if not known. */
   californiaDoingBusiness?: boolean;
-  /** Start of the entity's first taxable year, not necessarily the date it registers in California. */
+  /**
+   * Start of the entity's first taxable year, not necessarily the date it registers in California.
+   *
+   * @ref isoDate
+   */
   firstTaxYearStartDate?: string;
-  /** Form 568 California-source total income (including applicable cost of goods sold), not worldwide revenue. */
+  /**
+   * Form 568 California-source total income (including applicable cost of goods sold), not worldwide revenue.
+   *
+   * @minimum 0
+   */
   californiaLlcTotalIncomeUsd?: number;
   /** All California retail sales are covered by registered marketplace facilitators; no separate California sales-tax activity. */
   californiaMarketplaceOnly?: boolean;
-  /** Wages paid by a commercial employer in California in the relevant calendar quarter. */
+  /**
+   * Wages paid by a commercial employer in California in the relevant calendar quarter.
+   *
+   * @minimum 0
+   */
   californiaQuarterlyWagesUsd?: number;
-  /** Date within the quarter the commercial employer first paid over $100 of California wages. */
+  /**
+   * Date within the quarter the commercial employer first paid over $100 of California wages.
+   *
+   * @ref isoDate
+   */
   californiaPayrollThresholdDate?: string;
   /** Already has a California EDD employer payroll tax account. */
   californiaPayrollRegistered?: boolean;
-  /** Fiscal year-end month, 1–12. Defaults to 12 (calendar year). */
+  /**
+   * Fiscal year-end month, 1–12. Defaults to 12 (calendar year).
+   *
+   * @asType integer
+   * @minimum 1
+   * @maximum 12
+   */
   fiscalYearEndMonth?: number;
   /**
    * ISO date (YYYY-MM-DD) the business is dissolved or ceases operations, or the date the resolution to
    * dissolve is adopted. Adds the wind-down obligations (final returns, dissolution filing, withdrawals).
+   *
+   * @ref isoDate
    */
   dissolutionDate?: string;
   /** Defaults to true. Set false for a business that is still being set up. */
@@ -117,22 +195,49 @@ export interface BusinessProfile {
   /**
    * Number of members (LLC) or partners (LP, LLP, partnership); used for per-member and per-partner fees.
    * Defaults to 1.
+   *
+   * @asType integer
+   * @minimum 1
    */
   ownerCount?: number;
-  /** W-2 employees at the home location. Defaults to 0. */
+  /**
+   * W-2 employees at the home location. Defaults to 0.
+   *
+   * @asType integer
+   * @minimum 0
+   */
   employeeCount?: number;
   /**
    * Employees regularly working 35+ hours per week. Defaults to `employeeCount` (all full-time).
    * Only some states' workers' compensation rules depend on hours (e.g. Michigan).
+   *
+   * @asType integer
+   * @minimum 0
    */
   fullTimeEmployeeCount?: number;
-  /** Total annual gross wages paid to employees, USD. Defaults to 0. */
+  /**
+   * Total annual gross wages paid to employees, USD. Defaults to 0.
+   *
+   * @minimum 0
+   */
   annualPayroll?: number;
-  /** Taxable value of business personal property, USD. Defaults to 0. */
+  /**
+   * Taxable value of business personal property, USD. Defaults to 0.
+   *
+   * @minimum 0
+   */
   businessPropertyValueUsd?: number;
-  /** Gross payroll for the relevant quarter, USD. Defaults to 0. */
+  /**
+   * Gross payroll for the relevant quarter, USD. Defaults to 0.
+   *
+   * @minimum 0
+   */
   quarterlyPayrollUsd?: number;
-  /** Number of completed calendar years the business has operated. Defaults to 0. */
+  /**
+   * Number of completed calendar years the business has operated. Defaults to 0.
+   *
+   * @minimum 0
+   */
   businessAgeYears?: number;
   /** The business uses an automated payroll system. */
   hasAutomatedPayrollSystem?: boolean;
@@ -141,19 +246,34 @@ export interface BusinessProfile {
   /**
    * Federal employment tax liability reported for the lookback period, USD. Omit for
    * new employers (monthly depositors). Over $50,000 means semiweekly deposits.
+   *
+   * @minimum 0
    */
   priorYearPayrollTaxLiability?: number;
-  /** Largest amount paid to any single independent contractor in the year, USD. Defaults to 0. */
+  /**
+   * Largest amount paid to any single independent contractor in the year, USD. Defaults to 0.
+   *
+   * @minimum 0
+   */
   largestContractorPaymentUsd?: number;
   /** California reportable property status: none, general non-life-insurance schedule, or the separate life-insurance schedule. Omit if not confirmed. */
   californiaUnclaimedPropertySchedule?: "none" | "general" | "life_insurance";
-  /** Qualifying professional-services contract amount plus covered same-party contracts in the immediately preceding 120 days. */
+  /**
+   * Qualifying professional-services contract amount plus covered same-party contracts in the immediately preceding 120 days.
+   *
+   * @minimum 0
+   */
   californiaFreelanceContractTotalUsd?: number;
   /** The service recipient has confirmed this contractor requires California EDD form DE 542. */
   californiaIndependentContractorReportRequired?: boolean;
   /** An incident has occurred that requires notification of affected California residents. */
   hasCaliforniaNotifiableDataBreach?: boolean;
-  /** Employer-wide count under California harassment-training rules, including countable nonemployees, when known. */
+  /**
+   * Employer-wide count under California harassment-training rules, including countable nonemployees, when known.
+   *
+   * @asType integer
+   * @minimum 0
+   */
   californiaHarassmentCoveredWorkerCount?: number;
   sellsTaxableGoods?: boolean;
   /** Operated from the owner's residence. */
@@ -167,29 +287,56 @@ export interface BusinessProfile {
   profession?: Profession;
   /** Federal tax-exempt status (501(c)) already granted. */
   hasTaxExemptStatus?: boolean;
-  /** Annual gross receipts, USD. Defaults to 0. */
+  /**
+   * Annual gross receipts, USD. Defaults to 0.
+   *
+   * @minimum 0
+   */
   annualRevenue?: number;
-  /** Expected annual net income (profit) of the business, USD. Defaults to 0. */
+  /**
+   * Expected annual net income (profit) of the business, USD. Defaults to 0.
+   *
+   * @minimum 0
+   */
   annualNetIncome?: number;
   /**
    * NAICS code (2 to 6 digits) of the main activity. The preferred way to say what the business does: it decides
    * `industry` (and the alcohol activity or profession where the code says so) unless those are given. The
    * `business-obligations/naics` subpath has the code list and a search.
+   *
+   * @pattern ^\d{2,6}$
    */
   naics?: string;
   /** Free-form activity tags (for example "demolition", "roofing") that rules may match. */
   activities?: string[];
-  /** Construction: total value of the project, USD. */
+  /**
+   * Construction: total value of the project, USD.
+   *
+   * @minimum 0
+   */
   projectValueUsd?: number;
-  /** Construction: acres of land disturbed. One or more triggers stormwater permit coverage. */
+  /**
+   * Construction: acres of land disturbed. One or more triggers stormwater permit coverage.
+   *
+   * @minimum 0
+   */
   disturbedAcres?: number;
   /** Construction: contractor license class or classification the business holds or needs. */
   licenseClass?: string;
-  /** Premises floor area in square feet (occupancy, signage and health permits). */
+  /**
+   * Premises floor area in square feet (occupancy, signage and health permits).
+   *
+   * @minimum 0
+   */
   floorAreaSqFt?: number;
   /** Construction: the kinds of work in the project. Adds permit, inspection and safety items for that work. */
   projectTypes?: (typeof PROJECT_TYPES)[number][];
-  /** Construction: year the building being worked on was built. */
+  /**
+   * Construction: year the building being worked on was built.
+   *
+   * @asType integer
+   * @minimum 0
+   */
   buildingYearBuilt?: number;
   /** Construction: how the building being worked on is used. */
   buildingUse?: (typeof BUILDING_USES)[number];

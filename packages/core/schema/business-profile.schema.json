@@ -5,18 +5,12 @@
   "description": "Input to getComplianceItems(). `state` is derived from `zip` when omitted; `zip` may be omitted when `state` is given.",
   "type": "object",
   "required": ["entityType", "city", "county"],
-  "anyOf": [
-    {
-      "required": ["zip"]
-    },
-    {
-      "required": ["state"]
-    }
-  ],
+  "anyOf": [{ "required": ["zip"] }, { "required": ["state"] }],
   "additionalProperties": false,
   "properties": {
     "country": {
-      "const": "US"
+      "const": "US",
+      "description": "Jurisdiction rule pack. Only \"US\" exists today; defaults to \"US\"."
     },
     "entityType": {
       "enum": [
@@ -35,101 +29,122 @@
     },
     "zip": {
       "type": "string",
+      "description": "5-digit ZIP of the principal place of business. Optional when `state` is given: the place is then named by `city`, `county` and `state`, and the local authority names leave the ZIP out.",
       "pattern": "^\\d{5}(-\\d{4})?$"
     },
     "city": {
       "type": "string",
+      "description": "City / town of the principal place of business (names the local licensing authority). Required except for the `\"federal\"` scope.",
       "minLength": 1
     },
     "county": {
       "type": "string",
+      "description": "County of the principal place of business (names the county clerk / health department). Required except for the `\"federal\"` scope.",
       "minLength": 1
     },
     "inUnincorporatedArea": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "The business address is outside incorporated municipal limits. Use an address-level determination, not a ZIP/postal city."
     },
     "placerTotCollectedPriorFiscalYearUsd": {
       "type": "number",
+      "description": "Placer County transient occupancy tax collected in the prior fiscal year, not gross lodging revenue.",
       "minimum": 0
     },
     "californiaFictitiousNameFiledOn": {
+      "description": "ISO date of the most recent open California fictitious business name statement filing.",
       "$ref": "common.schema.json#/$defs/isoDate"
     },
     "state": {
+      "description": "Two-letter code. Optional when `zip` is given (derived from it); required without a ZIP.",
       "$ref": "common.schema.json#/$defs/stateCode"
     },
     "formationState": {
+      "description": "State of formation if different from the operating state (e.g. a Delaware LLC operating in TX).",
       "$ref": "common.schema.json#/$defs/stateCode"
     },
     "multistate": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["state"],
-        "additionalProperties": false,
         "properties": {
-          "state": {
-            "$ref": "common.schema.json#/$defs/stateCode"
-          },
-          "employeeCount": {
-            "type": "integer",
-            "minimum": 0
-          },
+          "state": { "$ref": "common.schema.json#/$defs/stateCode" },
+          "employeeCount": { "type": "integer", "minimum": 0 },
           "hasProperty": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Owns or leases real or tangible personal property there."
           },
           "salesUsd": {
             "type": "number",
+            "description": "Annual sales of taxable goods into the state, in USD.",
             "minimum": 0
           }
-        }
-      }
+        },
+        "required": ["state"],
+        "additionalProperties": false,
+        "description": "Activity in a state other than the home state."
+      },
+      "description": "Activity in other states: employees, property or sales."
     },
     "llcTaxClassification": {
-      "enum": ["disregarded", "partnership", "s_corp", "c_corp"]
+      "enum": ["disregarded", "partnership", "s_corp", "c_corp"],
+      "description": "Federal tax classification of an LLC or PLLC."
     },
     "sCorpElection": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Professional and benefit corporations: true when an S election is in effect."
     },
     "formationDate": {
+      "description": "ISO date (YYYY-MM-DD) the entity was formed; enables anniversary-based due dates.",
       "$ref": "common.schema.json#/$defs/isoDate"
     },
     "californiaRegistrationDate": {
+      "description": "First California Secretary of State formation/registration date if not already given as domestic formationDate.",
       "$ref": "common.schema.json#/$defs/isoDate"
     },
     "californiaDoingBusiness": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Meets California FTB doing-business tests independently of physical presence; omit if not known."
     },
     "firstTaxYearStartDate": {
+      "description": "Start of the entity's first taxable year, not necessarily the date it registers in California.",
       "$ref": "common.schema.json#/$defs/isoDate"
     },
     "californiaLlcTotalIncomeUsd": {
       "type": "number",
+      "description": "Form 568 California-source total income (including applicable cost of goods sold), not worldwide revenue.",
       "minimum": 0
     },
     "californiaMarketplaceOnly": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "All California retail sales are covered by registered marketplace facilitators; no separate California sales-tax activity."
     },
     "californiaQuarterlyWagesUsd": {
       "type": "number",
+      "description": "Wages paid by a commercial employer in California in the relevant calendar quarter.",
       "minimum": 0
     },
     "californiaPayrollThresholdDate": {
+      "description": "Date within the quarter the commercial employer first paid over $100 of California wages.",
       "$ref": "common.schema.json#/$defs/isoDate"
     },
     "californiaPayrollRegistered": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Already has a California EDD employer payroll tax account."
     },
     "fiscalYearEndMonth": {
       "type": "integer",
+      "description": "Fiscal year-end month, 1–12. Defaults to 12 (calendar year).",
       "minimum": 1,
       "maximum": 12
     },
     "dissolutionDate": {
+      "description": "ISO date (YYYY-MM-DD) the business is dissolved or ceases operations, or the date the resolution to dissolve is adopted. Adds the wind-down obligations (final returns, dissolution filing, withdrawals).",
       "$ref": "common.schema.json#/$defs/isoDate"
     },
     "isFormed": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "Defaults to true. Set false for a business that is still being set up."
     },
     "industry": {
       "enum": [
@@ -144,163 +159,175 @@
         "alcohol",
         "childcare",
         "cannabis"
-      ]
+      ],
+      "description": "Overrides what `naics` implies. Leave it out when you give a NAICS code."
     },
     "alcoholActivity": {
-      "enum": ["manufacture", "import", "wholesale", "retail"]
+      "enum": ["manufacture", "import", "wholesale", "retail"],
+      "description": "What the business does with alcohol; required when `industry` is \"alcohol\"."
+    },
+    "cannabisActivity": {
+      "enum": ["cultivation", "manufacturing", "retail", "distribution", "testing"],
+      "description": "What the business does with cannabis; required when `industry` is \"cannabis\"."
     },
     "commercialVehicles": {
       "type": "object",
-      "required": ["interstate"],
-      "additionalProperties": false,
       "properties": {
         "interstate": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Crosses state lines (or carries interstate cargo/passengers)."
         },
         "grossWeightLbs": {
           "type": "number",
+          "description": "Largest gross vehicle weight rating or combination weight, in pounds.",
           "minimum": 0
         },
         "passengerCapacity": {
           "type": "integer",
+          "description": "Largest passenger capacity including the driver.",
           "minimum": 0
         },
         "carriesHazmat": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "Carries hazardous materials in placardable quantities."
         },
-        "forHire": {
-          "type": "boolean"
-        }
-      }
+        "forHire": { "type": "boolean", "description": "Passengers or cargo are carried for compensation." }
+      },
+      "required": ["interstate"],
+      "additionalProperties": false,
+      "description": "Commercial vehicle operations; required when `industry` is \"transportation\"."
+    },
+    "ownerCount": {
+      "type": "integer",
+      "description": "Number of members (LLC) or partners (LP, LLP, partnership); used for per-member and per-partner fees. Defaults to 1.",
+      "minimum": 1
     },
     "employeeCount": {
       "type": "integer",
-      "minimum": 0
-    },
-    "annualPayroll": {
-      "type": "number",
-      "minimum": 0
-    },
-    "businessPropertyValueUsd": {
-      "type": "number",
-      "minimum": 0
-    },
-    "quarterlyPayrollUsd": {
-      "type": "number",
-      "minimum": 0
-    },
-    "businessAgeYears": {
-      "type": "number",
-      "minimum": 0
-    },
-    "hasAutomatedPayrollSystem": {
-      "type": "boolean"
-    },
-    "hasQualifiedRetirementPlan": {
-      "type": "boolean"
-    },
-    "priorYearPayrollTaxLiability": {
-      "type": "number",
-      "minimum": 0
-    },
-    "largestContractorPaymentUsd": {
-      "type": "number",
-      "minimum": 0
-    },
-    "californiaUnclaimedPropertySchedule": {
-      "enum": ["none", "general", "life_insurance"]
-    },
-    "californiaFreelanceContractTotalUsd": {
-      "type": "number",
-      "minimum": 0
-    },
-    "californiaIndependentContractorReportRequired": {
-      "type": "boolean"
-    },
-    "hasCaliforniaNotifiableDataBreach": {
-      "type": "boolean"
-    },
-    "californiaHarassmentCoveredWorkerCount": {
-      "type": "integer",
-      "minimum": 0
-    },
-    "sellsTaxableGoods": {
-      "type": "boolean"
-    },
-    "homeBased": {
-      "type": "boolean"
-    },
-    "usesTradeName": {
-      "type": "boolean"
-    },
-    "profession": {
-      "enum": ["attorney", "cpa", "physician", "architect", "engineer", "other"]
-    },
-    "hasTaxExemptStatus": {
-      "type": "boolean"
-    },
-    "annualRevenue": {
-      "type": "number",
-      "minimum": 0
-    },
-    "annualNetIncome": {
-      "type": "number",
+      "description": "W-2 employees at the home location. Defaults to 0.",
       "minimum": 0
     },
     "fullTimeEmployeeCount": {
       "type": "integer",
+      "description": "Employees regularly working 35+ hours per week. Defaults to `employeeCount` (all full-time). Only some states' workers' compensation rules depend on hours (e.g. Michigan).",
       "minimum": 0
     },
-    "cannabisActivity": {
-      "enum": ["cultivation", "manufacturing", "retail", "distribution", "testing"]
+    "annualPayroll": {
+      "type": "number",
+      "description": "Total annual gross wages paid to employees, USD. Defaults to 0.",
+      "minimum": 0
     },
-    "ownerCount": {
+    "businessPropertyValueUsd": {
+      "type": "number",
+      "description": "Taxable value of business personal property, USD. Defaults to 0.",
+      "minimum": 0
+    },
+    "quarterlyPayrollUsd": {
+      "type": "number",
+      "description": "Gross payroll for the relevant quarter, USD. Defaults to 0.",
+      "minimum": 0
+    },
+    "businessAgeYears": {
+      "type": "number",
+      "description": "Number of completed calendar years the business has operated. Defaults to 0.",
+      "minimum": 0
+    },
+    "hasAutomatedPayrollSystem": {
+      "type": "boolean",
+      "description": "The business uses an automated payroll system."
+    },
+    "hasQualifiedRetirementPlan": {
+      "type": "boolean",
+      "description": "The business sponsors a qualified retirement plan."
+    },
+    "priorYearPayrollTaxLiability": {
+      "type": "number",
+      "description": "Federal employment tax liability reported for the lookback period, USD. Omit for new employers (monthly depositors). Over $50,000 means semiweekly deposits.",
+      "minimum": 0
+    },
+    "largestContractorPaymentUsd": {
+      "type": "number",
+      "description": "Largest amount paid to any single independent contractor in the year, USD. Defaults to 0.",
+      "minimum": 0
+    },
+    "californiaUnclaimedPropertySchedule": {
+      "enum": ["none", "general", "life_insurance"],
+      "description": "California reportable property status: none, general non-life-insurance schedule, or the separate life-insurance schedule. Omit if not confirmed."
+    },
+    "californiaFreelanceContractTotalUsd": {
+      "type": "number",
+      "description": "Qualifying professional-services contract amount plus covered same-party contracts in the immediately preceding 120 days.",
+      "minimum": 0
+    },
+    "californiaIndependentContractorReportRequired": {
+      "type": "boolean",
+      "description": "The service recipient has confirmed this contractor requires California EDD form DE 542."
+    },
+    "hasCaliforniaNotifiableDataBreach": {
+      "type": "boolean",
+      "description": "An incident has occurred that requires notification of affected California residents."
+    },
+    "californiaHarassmentCoveredWorkerCount": {
       "type": "integer",
-      "minimum": 1
+      "description": "Employer-wide count under California harassment-training rules, including countable nonemployees, when known.",
+      "minimum": 0
+    },
+    "sellsTaxableGoods": { "type": "boolean" },
+    "homeBased": { "type": "boolean", "description": "Operated from the owner's residence." },
+    "usesTradeName": {
+      "type": "boolean",
+      "description": "Operates under a name different from the legal name."
+    },
+    "profession": {
+      "enum": ["attorney", "cpa", "physician", "architect", "engineer", "other"],
+      "description": "Licensed profession practiced through the business. Required for `pllc`, `pc`, `llp` and the `professional_services` industry; use \"other\" for professions without a bundled board directory."
+    },
+    "hasTaxExemptStatus": {
+      "type": "boolean",
+      "description": "Federal tax-exempt status (501(c)) already granted."
+    },
+    "annualRevenue": {
+      "type": "number",
+      "description": "Annual gross receipts, USD. Defaults to 0.",
+      "minimum": 0
+    },
+    "annualNetIncome": {
+      "type": "number",
+      "description": "Expected annual net income (profit) of the business, USD. Defaults to 0.",
+      "minimum": 0
     },
     "naics": {
       "type": "string",
-      "pattern": "^\\d{2,6}$",
-      "description": "NAICS code (2 to 6 digits) of the main activity. When industry is not set, the code decides it: construction (23), food service (722), retail (44-45), real estate (531), healthcare (621-623), childcare (6244), legal, accounting and architecture/engineering (5411-5413, which also set the profession) and alcohol (312121-4, 4248, 4453, 7224, which also set alcoholActivity)."
+      "description": "NAICS code (2 to 6 digits) of the main activity. The preferred way to say what the business does: it decides `industry` (and the alcohol activity or profession where the code says so) unless those are given. The `business-obligations/naics` subpath has the code list and a search.",
+      "pattern": "^\\d{2,6}$"
     },
     "activities": {
       "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Free-form activity tags that rules may match."
+      "items": { "type": "string" },
+      "description": "Free-form activity tags (for example \"demolition\", \"roofing\") that rules may match."
     },
     "projectValueUsd": {
       "type": "number",
-      "minimum": 0,
-      "description": "Construction: total project value, USD."
+      "description": "Construction: total value of the project, USD.",
+      "minimum": 0
     },
     "disturbedAcres": {
       "type": "number",
-      "minimum": 0,
-      "description": "Construction: acres of land disturbed; 1 or more triggers stormwater permit coverage."
+      "description": "Construction: acres of land disturbed. One or more triggers stormwater permit coverage.",
+      "minimum": 0
     },
     "licenseClass": {
       "type": "string",
-      "description": "Construction: contractor license class or classification."
+      "description": "Construction: contractor license class or classification the business holds or needs."
     },
     "floorAreaSqFt": {
       "type": "number",
-      "minimum": 0,
-      "description": "Premises floor area in square feet."
-    },
-    "hasSignage": {
-      "type": "boolean",
-      "description": "The business displays exterior signage."
-    },
-    "foodService": {
-      "type": "boolean",
-      "description": "The business prepares or serves food."
+      "description": "Premises floor area in square feet (occupancy, signage and health permits).",
+      "minimum": 0
     },
     "projectTypes": {
       "type": "array",
       "items": {
-        "type": "string",
         "enum": [
           "new_construction",
           "addition",
@@ -313,88 +340,44 @@
           "excavation"
         ]
       },
-      "description": "Construction: kinds of work in the project."
+      "description": "Construction: the kinds of work in the project. Adds permit, inspection and safety items for that work."
     },
     "buildingYearBuilt": {
       "type": "integer",
-      "minimum": 0,
-      "description": "Construction: year the building was built."
+      "description": "Construction: year the building being worked on was built.",
+      "minimum": 0
     },
     "buildingUse": {
-      "type": "string",
       "enum": ["residential", "child_care", "commercial", "industrial", "other"],
-      "description": "Construction: use of the building."
+      "description": "Construction: how the building being worked on is used."
     },
     "disturbsPaint": {
       "type": "boolean",
       "description": "Construction: the work disturbs painted surfaces."
-    }
+    },
+    "hasSignage": { "type": "boolean", "description": "The business displays exterior signage." },
+    "foodService": { "type": "boolean", "description": "The business prepares or serves food." }
   },
   "allOf": [
     {
-      "if": {
-        "properties": {
-          "industry": {
-            "const": "alcohol"
-          }
-        },
-        "required": ["industry"]
-      },
-      "then": {
-        "required": ["alcoholActivity"]
-      }
+      "if": { "properties": { "industry": { "const": "alcohol" } }, "required": ["industry"] },
+      "then": { "required": ["alcoholActivity"] }
     },
     {
-      "if": {
-        "properties": {
-          "industry": {
-            "const": "transportation"
-          }
-        },
-        "required": ["industry"]
-      },
-      "then": {
-        "required": ["commercialVehicles"]
-      }
+      "if": { "properties": { "industry": { "const": "transportation" } }, "required": ["industry"] },
+      "then": { "required": ["commercialVehicles"] }
     },
     {
-      "if": {
-        "properties": {
-          "entityType": {
-            "enum": ["pllc", "pc", "llp"]
-          }
-        },
-        "required": ["entityType"]
-      },
-      "then": {
-        "required": ["profession"]
-      }
+      "if": { "properties": { "entityType": { "enum": ["pllc", "pc", "llp"] } }, "required": ["entityType"] },
+      "then": { "required": ["profession"] }
     },
     {
-      "if": {
-        "properties": {
-          "industry": {
-            "const": "professional_services"
-          }
-        },
-        "required": ["industry"]
-      },
-      "then": {
-        "required": ["profession"]
-      }
+      "if": { "properties": { "industry": { "const": "professional_services" } }, "required": ["industry"] },
+      "then": { "required": ["profession"] }
     },
     {
-      "if": {
-        "properties": {
-          "industry": {
-            "const": "cannabis"
-          }
-        },
-        "required": ["industry"]
-      },
-      "then": {
-        "required": ["cannabisActivity"]
-      }
+      "if": { "properties": { "industry": { "const": "cannabis" } }, "required": ["industry"] },
+      "then": { "required": ["cannabisActivity"] }
     }
   ]
 }
