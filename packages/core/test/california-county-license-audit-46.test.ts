@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 
 const cases = [
-  ["Newark", "Alameda", "Obtain the Alameda County business license", "required", "Renew each January 1"],
+  [
+    "Newark",
+    "Alameda",
+    "Obtain the Alameda County business license",
+    "required",
+    "ordinary renewal is January 1",
+  ],
   [
     "Lafayette",
     "Contra Costa",
@@ -82,7 +88,14 @@ describe("Verified California county business licensing", () => {
     expect(license(outside)).toMatchObject({
       title,
       jurisdiction: "county",
-      provenance: { checkedOn: ["El Dorado", "San Benito"].includes(county) ? "2026-12-11" : asOf },
+      provenance: {
+        checkedOn:
+          county === "Alameda"
+            ? "2026-12-12"
+            : ["El Dorado", "San Benito"].includes(county)
+              ? "2026-12-11"
+              : asOf,
+      },
     });
     expect(license(outside)?.description).toContain(detail);
     if (mode === "required") {
@@ -110,15 +123,12 @@ describe("Verified California county business licensing", () => {
     ).toBe(true);
   });
 
-  it("includes Alameda County for an explicit unincorporated worksite and distinguishes its January 1 renewal", () => {
+  it("includes Alameda County for an explicit unincorporated worksite without assigning one renewal date", () => {
     const p = { ...profile("Newark", "Alameda", false), activities: ["unincorporated-alameda-site"] };
     const title = cases[0][2];
     expect(license(p)?.reason).toContain("conducts work");
-    expect(
-      calendar(p)
-        .filter((e) => e.title === title)
-        .map((e) => e.date),
-    ).toEqual(["2027-01-01"]);
+    expect(license(p)?.description).toContain("by March 1");
+    expect(calendar(p).some((e) => e.title === title)).toBe(false);
     expect(calendar(profile("Newark", "Alameda")).some((e) => e.title === title)).toBe(false);
   });
 

@@ -27,10 +27,10 @@ const cityLicenses = (p: BusinessProfile) =>
   evaluateAt(p).filter((item) => item.jurisdiction === "city" && item.obligationType === "business_license");
 
 describe("Source-confirmed California municipal license routes", () => {
-  it.each(cases)("replaces the generic %s prompt with one city license", (city, county) => {
+  it.each(cases)("replaces the generic %s prompt with one initial city license", (city, county) => {
     expect(findCity("CA", city, county)?.status).toBe("rules");
     const p = profile(city, county);
-    const licenses = cityLicenses(p);
+    const licenses = cityLicenses(p).filter((item) => item.kind !== "prompt");
     expect(licenses).toHaveLength(1);
     expect(licenses[0]).toMatchObject({
       ruleId: "local.seeded-city",

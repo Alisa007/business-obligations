@@ -177,7 +177,8 @@ export type StatedPenalty =
   | ({ basis: "flat"; amount: number } & PenaltyQualifiers)
   | ({ basis: "percent"; rate: number; base?: number; min?: number; max?: number } & PenaltyQualifiers)
   | ({ basis: "per_item"; perUnit: number; min?: number; max?: number } & PenaltyQualifiers)
-  | ({ basis: "range"; min: number; max?: number } & PenaltyQualifiers);
+  | ({ basis: "range"; min: number; max?: number } & PenaltyQualifiers)
+  | { basis: "schedule"; note: string };
 export type Penalty = StatedPenalty | { basis: "none" | "unknown" } | { basis: "not_stated"; note?: string };
 
 /** The `penalty` of an item from its data, when there is a stated amount. */

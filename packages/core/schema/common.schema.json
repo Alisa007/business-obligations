@@ -269,8 +269,8 @@
       "required": ["basis"],
       "properties": {
         "basis": {
-          "enum": ["flat", "percent", "per_item", "range", "none", "not_stated", "unknown"],
-          "description": "flat = fixed charge; percent = percentage of a stated base; per_item = charge per filing or unit; range = a published minimum/maximum; none = no penalty; not_stated = a penalty applies but the published sources give no amount; unknown = not yet researched."
+          "enum": ["flat", "percent", "per_item", "range", "schedule", "none", "not_stated", "unknown"],
+          "description": "flat = fixed charge; percent = percentage of a stated base; per_item = charge per filing or unit; range = a published minimum/maximum; schedule = a stated penalty schedule without a single headline amount; none = no penalty; not_stated = a penalty applies but the published sources give no amount; unknown = not yet researched."
         },
         "amount": { "type": "number", "minimum": 0 },
         "percentPerMonth": { "type": "number", "minimum": 0 },
@@ -311,6 +311,23 @@
             "required": ["min"],
             "not": {
               "anyOf": [{ "required": ["amount"] }, { "required": ["rate"] }, { "required": ["perUnit"] }]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "basis": { "const": "schedule" } } },
+          "then": {
+            "required": ["note"],
+            "not": {
+              "anyOf": [
+                { "required": ["amount"] },
+                { "required": ["rate"] },
+                { "required": ["base"] },
+                { "required": ["perUnit"] },
+                { "required": ["min"] },
+                { "required": ["max"] },
+                { "required": ["percentPerMonth"] }
+              ]
             }
           }
         },

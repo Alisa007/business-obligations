@@ -9,7 +9,7 @@ const cases = [
   ["San Carlos", "San Mateo", "anniversary of issuance", ""],
   ["San Juan Capistrano", "Orange", "payment by January 31", "01-01"],
   ["Millbrae", "San Mateo", "August 15", ""],
-  ["Pinole", "Contra Costa", "Certificate of Compliance", "12-31"],
+  ["Pinole", "Contra Costa", "Certificate of Compliance", ""],
 ] as const;
 
 const asOf = "2026-12-11";
@@ -18,7 +18,7 @@ const lookup = (profile: BusinessProfile) =>
     (i) =>
       i.ruleId === "local.seeded-city" &&
       i.obligationType === "business_license" &&
-      i.provenance.checkedOn === asOf,
+      i.provenance.checkedOn === (profile.city === "Pinole" ? "2026-12-12" : asOf),
   );
 
 describe("California city license payment deadlines", () => {

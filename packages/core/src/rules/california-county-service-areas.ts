@@ -77,10 +77,35 @@ const sanMateoCountyPlaces = new Set([
   "west menlo park",
 ]);
 
-/** Only these three authority/service-area questions require more than a county match. */
+// County of Marin's 2025 annual financial report lists these eleven incorporated municipalities.
+const marinMunicipalities = new Set([
+  "belvedere",
+  "corte madera",
+  "fairfax",
+  "larkspur",
+  "mill valley",
+  "novato",
+  "ross",
+  "san anselmo",
+  "san rafael",
+  "sausalito",
+  "tiburon",
+]);
+
+/** Some county programs require a more precise service-area check. */
 export function matchesCaliforniaCountyServiceArea(id: string, p: ResolvedProfile): boolean {
   if (p.state !== "CA") {
     return true;
+  }
+  if (
+    id === "marin-ca.unincorporated-residential-rent-registry" ||
+    id === "marin-ca.unincorporated-multifamily-rental-health-permit"
+  ) {
+    const city = normalizeCity(findCity(p.state, p.city, p.county)?.city ?? p.city).replace(
+      /^(?:town|city) of /,
+      "",
+    );
+    return p.inUnincorporatedArea === true || !marinMunicipalities.has(city);
   }
   const orangeLand = id === "orange.local-zoning" || id === "orange.local-building";
   const orangeFire = id === "orange.local-fire";

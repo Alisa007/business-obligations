@@ -25,7 +25,16 @@ const statePermitLinks = (state: string) => stateInfo(state).local.url;
 const naicsLicences: Rule = {
   id: "industry.naics-licences",
   description: "State licenses, permits and registrations that depend on the business's NAICS code",
-  inputs: ["naics", "state", "county", "employeeCount", "entityType", "usesTradeName", "sellsTaxableGoods"],
+  inputs: [
+    "naics",
+    "state",
+    "county",
+    "employeeCount",
+    "entityType",
+    "usesTradeName",
+    "sellsTaxableGoods",
+    "activities",
+  ],
   when: (p) => !!p.naics && applicable(INDUSTRY_ITEMS[p.state] ?? [], p).length > 0,
   items: (p) =>
     applicable(INDUSTRY_ITEMS[p.state] ?? [], p).map((it) => ({
@@ -134,61 +143,77 @@ export const industryRules: Rule[] = [
   {
     id: "industry.construction",
     description: "Contractor licensing",
-    inputs: ["industry", "state", "zip", "licenseClass"],
-    when: (p) => p.industry === "construction",
+    inputs: ["industry", "state", "zip", "licenseClass", "naics"],
+    when: (p) => p.industry === "construction" && !(p.state === "CA" && /^23[678]/.test(p.naics ?? "")),
     items: (p) =>
-      p.state === "LA" && (evaluationDate() ?? "2026-08-01") >= "2026-08-01"
+      p.state === "CA"
         ? {
-            title: "Check current Louisiana contractor classifications and insurance",
+            title: "Check your California contractor license and renewal status",
             category: "license",
             jurisdiction: "state",
-            state: "LA",
-            authority: "Louisiana State Licensing Board for Contractors",
+            state: "CA",
+            authority: "California Contractors State License Board",
             description:
-              "Check the state classification for your project before bidding or performing work; commercial, residential, and home improvement have separate thresholds. From August 1, 2026, covered residential roofing jobs of $7,500 or more require the Residential Roofing or Residential Construction classification. Residential construction and its specialties, mold remediation and home improvement require at least $500,000 in liability insurance or qualifying trust-fund coverage. The latest rules also require appropriate licensing for covered water-well work. Check the current classification and license term rather than assuming a biennial renewal.",
-            frequency: "once",
+              "Check which license classification you need before bidding or working. California active licenses renew every two years and renewed inactive licenses every four years. Use the expiration in your license record.",
             kind: "prompt",
-            verificationLevel: "page_only",
-            cost: { basis: "varies", currency: "USD" },
+            frequency: "ongoing",
             url: [
-              "https://lslbc.louisiana.gov/rules-and-regulations/",
-              "https://lslbc.louisiana.gov/wp-content/uploads/LSLBC_Memorandum_Statutory_Changes_July_13_2026_REVISED.pdf",
-              "https://www.lslbc.louisiana.gov/types-of-licenses/",
+              "https://www.cslb.ca.gov/contractors/maintain_license/renew_license/general_renewal_information.aspx",
             ],
             reason: "Industry is construction",
           }
-        : {
-            title: auth(p.state).contractor
-              ? `Obtain contractor license or registration (${stateName(p.state)})`
-              : `Obtain local/trade contractor licenses (${stateName(p.state)} has no statewide general contractor license)`,
-            category: "license",
-            jurisdiction: auth(p.state).contractor ? "state" : "city",
-            state: p.state,
-            authority:
-              auth(p.state).contractor ??
-              `${p.city} building department and state trade boards (${stateName(p.state)})`,
-            description:
-              "Contractors generally need a license or registration, bonding and proof of insurance; thresholds and classifications vary." +
-              (p.licenseClass ? ` Classification requested: ${p.licenseClass}.` : ""),
-            rrule: "FREQ=YEARLY;INTERVAL=2",
-            anchor: "license_issued",
-            cost: {
-              basis: "varies",
-              currency: "USD",
-              note: "License, exam, bond and insurance costs depend on the classification and the licensing board.",
+        : p.state === "LA" && (evaluationDate() ?? "2026-08-01") >= "2026-08-01"
+          ? {
+              title: "Check current Louisiana contractor classifications and insurance",
+              category: "license",
+              jurisdiction: "state",
+              state: "LA",
+              authority: "Louisiana State Licensing Board for Contractors",
+              description:
+                "Check the state classification for your project before bidding or performing work; commercial, residential, and home improvement have separate thresholds. From August 1, 2026, covered residential roofing jobs of $7,500 or more require the Residential Roofing or Residential Construction classification. Residential construction and its specialties, mold remediation and home improvement require at least $500,000 in liability insurance or qualifying trust-fund coverage. The latest rules also require appropriate licensing for covered water-well work. Check the current classification and license term rather than assuming a biennial renewal.",
+              frequency: "once",
+              kind: "prompt",
+              verificationLevel: "page_only",
+              cost: { basis: "varies", currency: "USD" },
+              url: [
+                "https://lslbc.louisiana.gov/rules-and-regulations/",
+                "https://lslbc.louisiana.gov/wp-content/uploads/LSLBC_Memorandum_Statutory_Changes_July_13_2026_REVISED.pdf",
+                "https://www.lslbc.louisiana.gov/types-of-licenses/",
+              ],
+              reason: "Industry is construction",
+            }
+          : {
+              title: auth(p.state).contractor
+                ? `Obtain contractor license or registration (${stateName(p.state)})`
+                : `Obtain local/trade contractor licenses (${stateName(p.state)} has no statewide general contractor license)`,
+              category: "license",
+              jurisdiction: auth(p.state).contractor ? "state" : "city",
+              state: p.state,
+              authority:
+                auth(p.state).contractor ??
+                `${p.city} building department and state trade boards (${stateName(p.state)})`,
+              description:
+                "Contractors generally need a license or registration, bonding and proof of insurance; thresholds and classifications vary." +
+                (p.licenseClass ? ` Classification requested: ${p.licenseClass}.` : ""),
+              rrule: "FREQ=YEARLY;INTERVAL=2",
+              anchor: "license_issued",
+              cost: {
+                basis: "varies",
+                currency: "USD",
+                note: "License, exam, bond and insurance costs depend on the classification and the licensing board.",
+              },
+              url: statePermitLinks(p.state),
+              // Florida s. 163.211, F.S. (ch. 2021-214): occupational licensing is preempted to the state, so cities and
+              // counties cannot license scopes outside the Construction Industry Licensing Board's categories.
+              ...(p.state === "FL"
+                ? {
+                    exemptions: [
+                      "Cities and counties cannot require their own license for work outside the state contractor categories, such as painting, flooring, cabinetry, interior remodeling or handyman work (s. 163.211 and s. 489.117(4)(a), Florida Statutes)",
+                    ],
+                  }
+                : {}),
+              reason: "Industry is construction",
             },
-            url: statePermitLinks(p.state),
-            // Florida s. 163.211, F.S. (ch. 2021-214): occupational licensing is preempted to the state, so cities and
-            // counties cannot license scopes outside the Construction Industry Licensing Board's categories.
-            ...(p.state === "FL"
-              ? {
-                  exemptions: [
-                    "Cities and counties cannot require their own license for work outside the state contractor categories, such as painting, flooring, cabinetry, interior remodeling or handyman work (s. 163.211 and s. 489.117(4)(a), Florida Statutes)",
-                  ],
-                }
-              : {}),
-            reason: "Industry is construction",
-          },
   },
   {
     id: "industry.construction-stormwater",
