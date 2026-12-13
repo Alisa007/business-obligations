@@ -10,6 +10,7 @@ export const es: Messages = {
   noKnownFees: "Sin tarifas conocidas",
   oneTime: "únicas",
   perYear: (amount) => `${amount} por año`,
+  everyTwoYears: (amount) => `incluye ${amount} cada 2 años`,
   done: "listo",
   after: "Después de:",
   doneWhenLabel: "Listo cuando",

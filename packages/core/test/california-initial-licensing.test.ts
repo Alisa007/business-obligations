@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, planLaunch } from "../src";
+import { buildCalendar, estimateCosts, planLaunch } from "../src";
 
 const plan = (city: string, county: string) =>
   planLaunch({ state: "CA", city, county, entityType: "llc" }, { startDate: "2026-12-11" });
@@ -78,5 +78,14 @@ describe("California initial filings and licenses", () => {
     expect(
       step("Alameda", "Alameda", "Obtain Alameda zoning clearance for your business location"),
     ).toBeDefined();
+  });
+});
+
+describe("California LLC formation fee", () => {
+  it("counts the $70 Articles of Organization with the $20 initial Statement of Information", () => {
+    const launch = plan("San Diego", "San Diego");
+    const costs = estimateCosts(launch.steps.map((s) => s.item));
+    expect(costs.lines.find((l) => l.id.startsWith("state.formation"))?.amount).toBe(70);
+    expect(costs.oneTime).toBe(90);
   });
 });

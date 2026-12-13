@@ -87,7 +87,11 @@ function ongoingCosts(profile: BusinessProfile, asOf: string) {
     profile: formed.profile,
     ownerCount: formed.profile.ownerCount,
   });
-  return { ...costs, oneTime: 0 };
+  // What the "per year" figure hides: the fees paid every two years, at their real amount.
+  const biennial = costs.lines
+    .filter((line) => line.frequency === "biennial")
+    .reduce((sum, line) => sum + line.amount, 0);
+  return { ...costs, oneTime: 0, biennial };
 }
 
 /** Runs every analysis the playground shows. Throws the library's errors for the UI to display. */

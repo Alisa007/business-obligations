@@ -5,6 +5,11 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Fixed
+
+- **data:** a California LLC's formation step carries the $70 Articles of Organization fee, so the launch total is $90 with the initial Statement of Information
+- **ui:** the recurring-fees line shows fees paid every two years at their real amount next to the per-year figure, e.g. "$10 per year · includes $20 every 2 years"
+
 ### Removed
 
 - **engine:** `ResolvedProfile.hasEmployees` is gone; it was always `employeeCount > 0`. Read `employeeCount` instead

@@ -20,7 +20,7 @@ export interface ObligationsSummaryProps {
   /** How many of the obligations were checked against official pages. */
   checked?: number;
   /** Known government fees, shown when there are any. */
-  costs?: { oneTime: number; annual: number };
+  costs?: { oneTime: number; annual: number; biennial?: number };
   /** See `LaunchListProps.locale`. */
   locale?: string;
   /** See `LaunchListProps.messages`. */
@@ -95,6 +95,7 @@ function ObligationsSummaryBody({
             {[
               costs.oneTime > 0 ? `${money(costs.oneTime)} ${m.oneTime}` : null,
               costs.annual > 0 ? m.perYear(money(costs.annual)) : null,
+              costs.biennial ? m.everyTwoYears(money(costs.biennial)) : null,
             ]
               .filter(Boolean)
               .join(" · ")}
