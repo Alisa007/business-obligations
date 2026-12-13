@@ -232,9 +232,9 @@ Use the issue templates. For security issues see [SECURITY.md](SECURITY.md).
 
 ## Node versions
 
-The library and CLI support Node 20+. The repository's tooling (ESLint 10, Vitest, Next.js) needs Node 20.19+, and
-`.nvmrc` pins the current LTS (22) for day-to-day work (`nvm use`). CI runs the built package on 20, 22 and 24 and the
-full check on 20.19, so don't add dependencies or syntax that need newer.
+The library, CLI and repository tooling support Node 22.12+. `.nvmrc` pins the current LTS (22) for day-to-day work
+(`nvm use`). CI runs the built package on 24 and the
+full check on 22.12, so don't add dependencies or syntax that need newer.
 
 ## Playground
 
