@@ -15147,6 +15147,67 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "commercial-premises-code-compliance-review",
+        "title": "Complete Indio’s commercial-location code review for business licensing",
+        "category": "permit",
+        "authority": "City of Indio Business License Department",
+        "description": "For a commercial location in Indio, submit the business license application and workers’ compensation declaration. Indio’s license guide says Building, Planning, Police and Fire review the location for code compliance. Confirm any further approvals for the proposed use rather than treating the license as premises clearance.",
+        "sources": ["indio-business-premises-license-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "city-home-occupation-permit",
+        "title": "Obtain Indio’s home occupation approval and separate business license",
+        "category": "permit",
+        "authority": "City of Indio Planning Division",
+        "description": "For a covered home occupation, apply under Indio’s development code so the Director can confirm that the residence use meets Chapter 4.15. Indio’s code separately requires a city business license for home occupations. Check current operating standards for your home activity.",
+        "sources": ["indio-home-occupations-code", "indio-business-premises-license-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -26728,6 +26789,71 @@
           "on": "2026-12-10"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "commercial-planning-clearance-startup",
+        "title": "Check Palm Desert Planning approval before licensing a commercial site",
+        "category": "permit",
+        "authority": "City of Palm Desert Planning Division",
+        "description": "For a proposed commercial location inside Palm Desert, start with Planning approval before applying for a city business license. Confirm the proposed use and whether a Certificate of Use or another premises approval applies. The City’s business-license page lists the Certificate of Use separately.",
+        "sources": ["palm-desert-premises-startup-guide", "palm-desert-business-license-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "city-home-occupation-approval",
+        "title": "Check Palm Desert’s home occupation permit for a residential business address",
+        "category": "permit",
+        "authority": "City of Palm Desert Planning Division",
+        "description": "If your physical business address is a Palm Desert residence, check Planning approval and the City’s Home Occupation Permit procedure under section 25.34.020. The City says California-licensed in-home family daycares do not need a city business license or special permit; ordinary home businesses are a separate case.",
+        "sources": [
+          "palm-desert-business-license-guide",
+          "palm-desert-premises-startup-guide",
+          "palm-desert-special-uses-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -26835,6 +26961,67 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "city-home-occupation-permit",
+        "title": "Apply for Cathedral City’s in-town home occupation permit",
+        "category": "permit",
+        "authority": "City of Cathedral City Planning Division",
+        "description": "For a covered business at a Cathedral City residence, use the in-town home occupation option online. If using paper forms, submit the Home Occupation Permit form with the Business License application. The City’s general commercial occupancy inspection form is a separate pathway.",
+        "sources": ["cathedral-city-business-license-guide", "cathedral-city-permitting-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "city-commercial-occupancy-clearance",
+        "title": "Include Cathedral City’s occupancy clearance form for commercial licensing",
+        "category": "permit",
+        "authority": "City of Cathedral City Business Licensing",
+        "description": "For the general in-city commercial license application, submit the Building Occupancy Clearance Inspection Form with the application. The City routes it for internal review and may require inspections before approval. This is not the separate home or out-of-city license path.",
+        "sources": ["cathedral-city-business-license-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -29639,6 +29826,37 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "city-home-occupation-approval",
+        "title": "Apply through Palm Springs business licensing for a home occupation permit",
+        "category": "permit",
+        "authority": "City of Palm Springs Business License Department",
+        "description": "For a covered home occupation in Palm Springs, apply through the City’s Business License Department and check Chapter 5.22’s operating standards before starting. The code describes initial permit issuance; do not assume the permit removes separate business-license obligations.",
+        "sources": ["palm-springs-home-occupations-code", "palm-springs-planning-resident-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -31535,6 +31753,70 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "city-premises-zoning-before-license",
+        "title": "Confirm zoning for a physical La Quinta location before applying for the license",
+        "category": "permit",
+        "authority": "City of La Quinta Planning Department",
+        "description": "If you will occupy a physical business location in La Quinta, confirm with Planning that the zoning permits your proposed use before applying for the business license. This is a site-use check, not a claim that the City always requires a separate zoning permit.",
+        "sources": ["la-quinta-business-location-license-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "city-home-occupation-inspection",
+        "title": "Get the La Quinta home occupation permit and property inspection",
+        "category": "permit",
+        "authority": "City of La Quinta Planning and Code Compliance",
+        "description": "If you run a covered home-based business in La Quinta, obtain the Home Occupation Permit before the business license. The City’s home-business guide says Code Compliance inspects the property before approving the permit and business license application.",
+        "sources": [
+          "la-quinta-business-location-license-guide",
+          "la-quinta-home-occupation-inspection-guide"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -33810,6 +34092,39 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "city-commercial-certificate-of-occupancy",
+        "title": "Check Desert Hot Springs commercial occupancy before the business license",
+        "category": "permit",
+        "authority": "City of Desert Hot Springs Building and Safety",
+        "description": "For a covered new commercial location or a change in use, follow the City’s Certificate of Occupancy process. The City's business guide directs commercial applicants to obtain Building and Safety’s occupancy approval before filing for a new business license. Check the existing approvals and required inspections for your site.",
+        "sources": [
+          "desert-hot-springs-commercial-occupancy-code",
+          "desert-hot-springs-commercial-occupancy-step-guide"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
