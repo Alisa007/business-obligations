@@ -1,6 +1,7 @@
 import entityNames from "./strings/entity-names.json";
 import caPremises165 from "./strings/california-premises-approval-audit-165.json";
 import caApprovals166 from "./strings/california-city-approval-audit-166.json";
+import caRental173 from "./strings/california-rental-audit-173.json";
 import caSanBernardino172 from "./strings/california-san-bernardino-audit-172.json";
 import caPremises171 from "./strings/california-premises-audit-171.json";
 import caPremises170 from "./strings/california-premises-audit-170.json";
@@ -314,6 +315,7 @@ export const es: Catalog = {
     ...caPremises170,
     ...caPremises171,
     ...caSanBernardino172,
+    ...caRental173,
     ...caLicenseRenewals65,
     ...caLicenseRenewals66,
     ...caLicenseRenewals67,

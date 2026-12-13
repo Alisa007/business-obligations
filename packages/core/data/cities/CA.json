@@ -12699,6 +12699,124 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "residential-rental-initial-license",
+        "title": "Apply for Victorville rental licensing and the initial exterior inspection",
+        "category": "license",
+        "authority": "City of Victorville Business License Division",
+        "description": "For covered residential rental property within Victorville, apply through Citizen Self Service for a separate Rental Business License for each property or parcel. Follow the single-family or multifamily checklist and complete the initial exterior inspection by Code Compliance.",
+        "sources": ["victorville-residential-rental-application"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "field": "naics",
+                      "op": "startsWith",
+                      "value": ["531110"]
+                    },
+                    {
+                      "not": {
+                        "field": "activities",
+                        "op": "in",
+                        "value": [
+                          "short-term-rental",
+                          "short-term-residential-rental",
+                          "short-term-vacation-rental",
+                          "vacation-rental"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "residential-rental-renewal-and-inspection",
+        "title": "Renew the Victorville residential rental license under the current inspection rules",
+        "category": "license",
+        "authority": "City of Victorville Business License Division",
+        "description": "Renew the Residential Rental Business License annually. City Ordinance 2464 repealed the prior rental self-inspection privilege effective in 2026; use the city's current inspection process rather than assuming a self-inspection will satisfy it. Follow the renewal date and inspection instructions for the property.",
+        "sources": ["library-bb4bb", "victorvilleca-d7b2b"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "field": "naics",
+                      "op": "startsWith",
+                      "value": ["531110"]
+                    },
+                    {
+                      "not": {
+                        "field": "activities",
+                        "op": "in",
+                        "value": [
+                          "short-term-rental",
+                          "short-term-residential-rental",
+                          "short-term-vacation-rental",
+                          "vacation-rental"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -32517,6 +32635,124 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "initial-residential-rental-registration",
+        "title": "Register covered Barstow residential rentals for the initial inspection",
+        "category": "license",
+        "authority": "City of Barstow Building and Safety",
+        "description": "Use Barstow's Residential Rental Registration and Inspection Program for covered units in the city. Register the rental property for an Annual Rental Permit and make the requested areas available for the city's initial inspection. The program has its own registration and is not a lodging tax return.",
+        "sources": ["barstow-residential-rental-program", "barstow-rental-ordinance-993"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "field": "naics",
+                      "op": "startsWith",
+                      "value": ["531110"]
+                    },
+                    {
+                      "not": {
+                        "field": "activities",
+                        "op": "in",
+                        "value": [
+                          "short-term-rental",
+                          "short-term-residential-rental",
+                          "short-term-vacation-rental",
+                          "vacation-rental"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "annual-residential-rental-permit",
+        "title": "Maintain the Barstow Annual Rental Permit and inspection status",
+        "category": "license",
+        "authority": "City of Barstow Building and Safety",
+        "description": "Keep the Annual Rental Permit current for a covered Barstow rental property. Follow the city's registration and inspection instructions for the current cycle. If the property is vacant, confirm whether the city's vacancy exemption applies and file for it rather than assuming that vacancy ends the requirement.",
+        "sources": ["barstow-rental-ordinance-993", "barstow-residential-rental-program"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "field": "naics",
+                      "op": "startsWith",
+                      "value": ["531110"]
+                    },
+                    {
+                      "not": {
+                        "field": "activities",
+                        "op": "in",
+                        "value": [
+                          "short-term-rental",
+                          "short-term-residential-rental",
+                          "short-term-vacation-rental",
+                          "vacation-rental"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -37515,6 +37751,76 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "initial-vacation-home-rental-approval",
+        "title": "Get Twentynine Palms vacation rental approval before listing",
+        "category": "permit",
+        "authority": "City of Twentynine Palms Planning Department",
+        "description": "Use the city's vacation home rental application and obtain both the Vacation Home Rental approval and the city business license before listing, advertising or renting the property. Follow the city application and property-eligibility instructions; lodging tax filing is separate.",
+        "sources": ["twentynine-palms-vhr-application-faq"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "vacation-rental-training-and-renewal",
+        "title": "Renew Twentynine Palms vacation rental approval with current training",
+        "category": "license",
+        "authority": "City of Twentynine Palms Planning Department",
+        "description": "Start the annual vacation home rental renewal before the expiration on your license. Submit the required training certificate and renew the business license through the same city portal. Check whether the city requires a renewal safety inspection for your property.",
+        "sources": ["twentynine-palms-vhr-renewal-faq"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -39424,6 +39730,80 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "initial-vacation-rental-registration",
+        "title": "Register a Big Bear Lake vacation rental and complete the city approval process",
+        "category": "permit",
+        "authority": "City of Big Bear Lake Vacation Rental Program",
+        "description": "Use the Big Bear Lake Vacation Rental Program online application for an eligible property inside the city. Submit supporting documentation and complete required inspections before operating. A property outside city limits follows the authority for its actual location rather than the city's program.",
+        "sources": ["big-bear-lake-vacation-rental-program", "big-bear-lake-vacation-rental-code"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "annual-vacation-rental-renewal",
+        "title": "Renew the Big Bear Lake vacation rental license before expiration",
+        "category": "license",
+        "authority": "City of Big Bear Lake Vacation Rental Program",
+        "description": "Submit the annual vacation rental license renewal before expiration. If the city requests missing information, its current FAQ says the renewal closes and a new application and fee are required if it is not supplied within 60 days of written demand. Use the property's own renewal date rather than a citywide calendar date.",
+        "sources": [
+          "big-bear-lake-vacation-rental-program",
+          "big-bear-lake-vacation-rental-faq",
+          "big-bear-lake-vacation-rental-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -46359,6 +46739,76 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "initial-short-term-rental-approval",
+        "title": "Obtain both Needles short-term rental approvals",
+        "category": "permit",
+        "authority": "City of Needles Code Enforcement",
+        "description": "Follow Needles' short-term rental application and property inspection checklist. A covered property needs a current city short-term rental permit and business license; neither the lodging tax return nor an ordinary license application alone replaces this process.",
+        "sources": ["needles-str-permit-and-inspection", "cityofneedles-90e52"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "short-term-rental-business-license-renewal",
+        "title": "Use the Needles short-term rental business license renewal form",
+        "category": "license",
+        "authority": "City of Needles Customer and Utility Services",
+        "description": "Choose the city's Short Term Rental Business License Renewal form rather than the general business renewal. Business licenses follow an annual fiscal-year cycle beginning July 1; use your renewal notice and check the short-term rental permit's validity separately.",
+        "sources": ["cityofneedles-90e52", "needles-str-permit-and-inspection"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
