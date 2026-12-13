@@ -5,6 +5,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Changed
+
+- **data:** the five construction-project obligations that do not depend on the address (lead-safe renovation, asbestos notice, safety training, California dig notice and Cal/OSHA permit) are now data (`data/projects.json`, `schema/projects.schema.json`) with their conditions written as conditions; the rule ids (`project.<id>`) and the results are unchanged. The building permit prompt stays in code because its text names the city or county.
+
 ## [0.22.0] - 2026-12-13
 
 ### Added
