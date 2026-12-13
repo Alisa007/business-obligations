@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
-import { readFile } from "node:fs/promises";
 import { defineConfig } from "tsup";
+import { compactLocalData } from "./tsup.dedupe";
 
 export default defineConfig([
   {
@@ -18,25 +18,11 @@ export default defineConfig([
           .map((f) => [`local/${f.slice(0, 2)}`, `src/local/${f}`]),
       ),
     },
-    format: ["esm", "cjs"],
+    format: ["esm"],
     dts: true,
     clean: true,
     sourcemap: true,
-    esbuildPlugins: [
-      {
-        name: "compact-local-data",
-        setup(build) {
-          build.onLoad(
-            { filter: /[\\/]data[\\/](cities|counties)[\\/][A-Z]{2}\.json$/ },
-            async ({ path }) => {
-              const data: unknown = JSON.parse(await readFile(path, "utf8"));
-              const payload = JSON.stringify(JSON.stringify(data));
-              return { contents: `export default /* @__PURE__ */ JSON.parse(${payload});`, loader: "js" };
-            },
-          );
-        },
-      },
-    ],
+    esbuildPlugins: [compactLocalData(import.meta.dirname)],
     target: "es2022",
   },
   {
@@ -48,5 +34,6 @@ export default defineConfig([
     sourcemap: false,
     // Self-contained executable: the ZIP data is bundled so `--zip` works without extra files.
     noExternal: [/.*/],
+    esbuildPlugins: [compactLocalData(import.meta.dirname)],
   },
 ]);
