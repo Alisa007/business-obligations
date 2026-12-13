@@ -2829,6 +2829,69 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "sidewalk-vending-local-approval",
+        "title": "Use Elk Grove’s business license process for sidewalk or park vending",
+        "category": "permit",
+        "authority": "City of Elk Grove Business Licensing",
+        "description": "Apply for the city business license before nonmotorized sidewalk or park vending. Submit applicable seller’s permit and food health documentation, and confirm the location rules for sidewalks and parks. Do not use the special business license process for motorized food vendors.",
+        "sources": ["elk-grove-city-sidewalk-vending-local-approval", "elkgrove-f5092"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "truck-vending-local-approval",
+        "title": "Get Elk Grove’s special business license for a mobile food truck",
+        "category": "permit",
+        "authority": "City of Elk Grove Business Licensing",
+        "description": "Obtain the special business license for covered motorized food vending. Check employee permits for workers who will vend and obtain applicable site approvals before operating. County health approvals do not replace the city license.",
+        "sources": [
+          "elk-grove-city-truck-vending-local-approval",
+          "elk-grove-city-truck-vending-local-approval-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -9530,6 +9593,36 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "truck-vending-local-approval",
+        "title": "Check Sacramento’s special business permits for food trucks",
+        "category": "permit",
+        "authority": "City of Sacramento Revenue Division",
+        "description": "Use the city’s mobile food vending permit process for the vehicle and its drivers. If selling on private property, check the separate food vending vehicle application and site notice rules. Sacramento County health approval remains separate.",
+        "sources": ["cityofsacramen-e7afa", "sacramento-city-truck-vending-local-approval-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -17478,6 +17571,39 @@
           "level": "page_only"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "sidewalk-vending-local-approval",
+        "title": "Apply for Rancho Cordova’s nonmotorized sidewalk vendor permit",
+        "category": "permit",
+        "authority": "City of Rancho Cordova Planning Division",
+        "description": "Submit the city’s Sidewalk Vendor Permit application to Planning before selling on a public sidewalk or pedestrian path. Include California seller’s permit and county health permit information where applicable. This application is for nonmotorized vending, not a food truck.",
+        "sources": [
+          "rancho-cordova-city-sidewalk-vending-local-approval",
+          "rancho-cordova-city-sidewalk-vending-local-approval-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -27190,6 +27316,39 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "truck-vending-local-approval",
+        "title": "Apply for West Sacramento’s itinerant vendor permit for a food truck",
+        "category": "permit",
+        "authority": "City of West Sacramento Community Development",
+        "description": "Use the city itinerant vendor permit process for a covered food truck, including the background investigation form. Check mobile vendor vehicle location standards and the applicable county health permit separately before choosing a site.",
+        "sources": [
+          "west-sacramento-city-truck-vending-local-approval",
+          "west-sacramento-city-truck-vending-local-approval-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -29940,6 +30099,69 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "sidewalk-vending-local-approval",
+        "title": "Apply for Ceres’s sidewalk vendor permit",
+        "category": "permit",
+        "authority": "City of Ceres Planning Division",
+        "description": "Use the Planning Division sidewalk vendor application for nonmotorized vending. The city provides English and Spanish forms. Confirm which seller’s permit and county health documents apply to your setup; a motorized food truck uses a separate city process.",
+        "sources": ["ceres-city-sidewalk-vending-local-approval"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "truck-vending-local-approval",
+        "title": "Check the Ceres permit for a motorized food vendor",
+        "category": "permit",
+        "authority": "City of Ceres Planning Division",
+        "description": "Obtain the applicable Ceres mobile food vendor permit and city business license. Ask Planning which permit fits a single site, a multi-vendor site or an event before committing to the location. County health approval is separate.",
+        "sources": [
+          "ceres-city-truck-vending-local-approval",
+          "ceres-city-truck-vending-local-approval-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -31818,6 +32040,36 @@
               "field": "activities",
               "op": "in",
               "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "sidewalk-vending-local-approval",
+        "title": "File Lathrop’s sidewalk vending permit application",
+        "category": "permit",
+        "authority": "City of Lathrop Finance Department",
+        "description": "File the nonmotorized sidewalk vending application with the Finance Department before operating. Provide seller’s permit information and, if vending food, the current San Joaquin County health permit as applicable. Do not use the Motorized Food Wagon application for a pushcart.",
+        "sources": ["lathrop-city-sidewalk-vending-local-approval"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending"]
             }
           ]
         },

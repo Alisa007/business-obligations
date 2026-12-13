@@ -4909,6 +4909,39 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "sidewalk-vending-local-approval",
+        "title": "Get the Sacramento County sidewalk vendor business license outside city limits",
+        "category": "permit",
+        "authority": "Sacramento County Business Licensing",
+        "description": "Apply for the county Sidewalk Vendor Business License before vending in covered unincorporated areas. Food vendors also need applicable Environmental Management health approval. Check any exemption for a valid county permit that already authorizes the activity. Do not use this county license for incorporated city vending.",
+        "sources": [
+          "sacramento-county-sidewalk-vending-local-approval",
+          "sacramento-county-sidewalk-vending-local-approval-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -7594,6 +7627,39 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "truck-vending-local-approval",
+        "title": "Check Stanislaus County’s itinerant vendor permit outside city limits",
+        "category": "permit",
+        "authority": "Stanislaus County Treasurer and Tax Collector",
+        "description": "Use the Treasurer and Tax Collector’s itinerant vendor permit application for a covered food truck in unincorporated Stanislaus County. Check applicable site restrictions and exemptions; an approved mobile food health route can affect where you may operate. The itinerant vendor permit and food health permit are separate.",
+        "sources": [
+          "stanislaus-county-truck-vending-local-approval",
+          "stanislaus-county-truck-vending-local-approval-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
