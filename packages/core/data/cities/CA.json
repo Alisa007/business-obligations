@@ -9081,6 +9081,37 @@
           "level": "check"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "home-occupation-clearance",
+        "title": "Get Roseville’s Home Occupation Clearance and check visitor rules",
+        "category": "permit",
+        "authority": "City of Roseville Planning Division",
+        "description": "Submit the city’s Home Occupation Clearance form for Planning review in addition to obtaining the business license from Finance. Check the administrative permit requirement before bringing customers or nonresident employees to the home; qualifying private instruction has separate rules.",
+        "sources": ["roseville-city-home-occupation-clearance"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -9438,6 +9469,37 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "File Sacramento’s Home Occupation Permit with the Business Operations Tax application",
+        "category": "permit",
+        "authority": "City of Sacramento Revenue and Planning Divisions",
+        "description": "Submit the city’s Home Occupation Permit application with the Business Operations Tax Certificate application for a business run from a Sacramento residence. Planning reviews the home permit; the tax certificate is a separate requirement.",
+        "sources": ["cityofsacramen-f7e8a", "sacramento-city-home-occupation-permit-reference-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -23175,6 +23237,67 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "in-home-business-zoning",
+        "title": "Get Davis zoning approval for an in-home business",
+        "category": "permit",
+        "authority": "City of Davis Community Development Department",
+        "description": "Use the home occupancy business license packet and complete its in-home zoning permit section. The business license alone does not clear the location; obtain Community Development approval before starting the activity.",
+        "sources": ["davis-city-in-home-business-zoning", "cityofdavis-06b1c"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-zoning-permit",
+        "title": "Get Davis commercial zoning approval before starting at the site",
+        "category": "permit",
+        "authority": "City of Davis Community Development Department",
+        "description": "Complete the commercial zoning permit section of the local commercial business license packet. Community Development must approve the use at the address before activity starts. The license and zoning approval do not replace applicable building and accessibility requirements.",
+        "sources": ["davis-city-commercial-zoning-permit", "cityofdavis-06b1c"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -24099,6 +24222,37 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-zoning-clearance",
+        "title": "Complete Woodland’s home occupation zoning clearance with business registration",
+        "category": "permit",
+        "authority": "City of Woodland Community Development Department",
+        "description": "Complete the city’s home occupation zoning clearance during business registration. Renters must submit written property-owner approval with the license application. Review the separate cottage-food provisions if preparing food for sale from the home.",
+        "sources": ["woodland-city-home-occupation-zoning-clearance", "cityofwoodland-f9c5c"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -26479,6 +26633,67 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-clearance",
+        "title": "Submit Lincoln’s Home Occupation Clearance form",
+        "category": "permit",
+        "authority": "City of Lincoln Planning Department",
+        "description": "Use Lincoln’s Home Occupation Clearance form for a business based at a city residence. Ask Planning whether a conditional use permit is also needed if customers visit, merchandise is made for sale, or there are at least three home occupations in the dwelling.",
+        "sources": ["lincoln-city-home-occupation-clearance", "lincolnca-f3f99"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "new-commercial-building-clearances",
+        "title": "Check Lincoln’s clearances for a business opening in a new commercial building",
+        "category": "permit",
+        "authority": "City of Lincoln",
+        "description": "If opening a new business in a newly built commercial building, include the required zoning, fire, planning and code-enforcement clearances in the city licensing process. For an existing building, check the approvals for that site rather than assuming the new-building list applies.",
+        "sources": ["lincolnca-f3f99"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -49329,6 +49544,70 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-application",
+        "title": "Include Placerville’s Home Occupation Form with the business tax application",
+        "category": "permit",
+        "authority": "City of Placerville Planning and Finance Divisions",
+        "description": "For a business operating from an in-city residence, submit the city’s Home Occupation Form in addition to the Business Tax Certificate application before doing business. Ask Planning whether your residential activity also needs a Home Occupation Permit.",
+        "sources": ["cityofplacervi-9eaf9", "placerville-city-home-occupation-application-reference-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "commercial-location-planning-fire-approval",
+        "title": "Get Placerville Planning and Fire approval for a commercial business location",
+        "category": "permit",
+        "authority": "City of Placerville Planning and Fire Departments",
+        "description": "Get Planning and Fire approval of the commercial location before the city processes the license for a new business, relocation or ownership change. If the project changes the use or occupancy of the building or tenant space, check the separate building permit process.",
+        "sources": [
+          "placerville-city-home-occupation-application-reference-1",
+          "placerville-city-commercial-location-planning-fire-approval-reference-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -53792,6 +54071,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get the separate Winters Home Occupation Permit",
+        "category": "permit",
+        "authority": "City of Winters Community Development Department",
+        "description": "Use the city Planning forms to apply for the Home Occupation Permit when operating from a Winters residence. The permit is separate from the city business license; check the city’s guidance if using a different property in a residential zone.",
+        "sources": ["winters-city-home-occupation-permit", "winters-city-home-occupation-permit-reference-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
