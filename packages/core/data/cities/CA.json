@@ -328,6 +328,27 @@
     "idPrefix": "antioch",
     "items": [
       {
+        "id": "initial-local-business-registration",
+        "title": "Apply for an initial Antioch business license",
+        "category": "license",
+        "authority": "City of Antioch Business License Division",
+        "description": "Choose the city's in-city, home-based, residential landlord, or outside contractor application as appropriate. Planning reviews new in-city licenses for zoning compliance, but the city excludes its residential landlord and outside contractor applications from that review. Include your NAICS code.",
+        "sources": ["antioch-city-initial-local-business-registration-191"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
         "id": "business-license",
         "title": "Renew Antioch business license",
         "category": "license",
@@ -1029,6 +1050,27 @@
     "note": "Burbank requires businesses operating in or entering the city to register for a business license or tax account and publishes building-permit and occupancy requirements.",
     "idPrefix": "burbank",
     "items": [
+      {
+        "id": "initial-local-business-registration",
+        "title": "Register a new Burbank business tax account",
+        "category": "license",
+        "authority": "City of Burbank Community Development Department",
+        "description": "Use the city’s HdL portal for the first business tax application. Some activities also require a separate regulatory business license. An outside contractor performing a construction project in Burbank pays the separate contractor business tax per job when the building permit is issued.",
+        "sources": ["burbankca-7b076"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
       {
         "id": "business-license-tax",
         "title": "Use Burbank’s new portal for business tax and license renewals",
@@ -2279,6 +2321,27 @@
     "sources": ["dalycity-0b1bc"],
     "idPrefix": "daly-city",
     "items": [
+      {
+        "id": "initial-local-business-registration",
+        "title": "Obtain a Daly City Business License Tax Certificate before operating",
+        "category": "license",
+        "authority": "Daly City Business License Division",
+        "description": "Use the city’s new application and obtain the Business License Tax Certificate before conducting covered business in Daly City. A home-based business also needs the separate Home Occupation Permit, and rental properties have a separate application.",
+        "sources": ["daly-city-city-initial-local-business-registration-191"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
       {
         "id": "dalycity.business-license",
         "title": "Renew Daly City business license",
@@ -4017,6 +4080,36 @@
     "idPrefix": "glendale-ca",
     "items": [
       {
+        "id": "initial-local-business-registration",
+        "title": "Obtain a Glendale Business Registration Certificate before opening",
+        "category": "license",
+        "authority": "City of Glendale Neighborhood Services",
+        "description": "For a covered non-home business located in Glendale, apply through GlendalePermits before opening, including when taking a sublease. Check the city’s certificate exemptions. For a business at your Glendale residence, use the separate Home Occupation Permit instead.",
+        "sources": ["glendaleca-5e0cd"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
         "id": "business-registration",
         "title": "Renew Glendale’s business registration before it expires",
         "category": "license",
@@ -4041,7 +4134,21 @@
         "verified": {
           "on": "2026-12-10"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        }
       },
       {
         "template": "city-ca-local-fire",
@@ -4396,6 +4503,37 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-business-permit",
+        "title": "Get Glendale’s Home Occupation Business Permit instead of a Business Registration Certificate",
+        "category": "permit",
+        "authority": "City of Glendale Planning Division",
+        "description": "Apply through GlendalePermits for a Home Occupation Business Permit if you operate from your Glendale residence. The city directs home businesses to this permit instead of the Business Registration Certificate. Check the city’s permit process again if the business activity changes.",
+        "sources": ["glendale-city-home-occupation-business-permit-191"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -4414,6 +4552,27 @@
     "note": "Hayward requires businesses operating in the city to obtain a business license and publishes building-permit and temporary-occupancy processes.",
     "idPrefix": "hayward",
     "items": [
+      {
+        "id": "initial-local-business-registration",
+        "title": "Apply for a new Hayward business license",
+        "category": "license",
+        "authority": "City of Hayward Revenue Division",
+        "description": "Use the city's new business license application for a Hayward location or for a business located outside the city that conducts covered work in Hayward. Submit the appropriate application and follow the city's approval and payment instructions; the renewal portal is for an existing license.",
+        "sources": ["haywardca-04270"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
       {
         "id": "business-license",
         "title": "Renew a Hayward business license",
@@ -11588,6 +11747,27 @@
     "idPrefix": "santa-clara",
     "items": [
       {
+        "id": "initial-local-business-registration",
+        "title": "Submit the initial Santa Clara New Business Tax Affidavit",
+        "category": "license",
+        "authority": "City of Santa Clara Finance Department",
+        "description": "Submit the New Business Tax Affidavit and pay the applicable Business License Tax for covered activity in Santa Clara. The city has separate tax instructions for a business operating from an address outside Santa Clara. The grace period for an existing certificate does not set the date of this first filing.",
+        "sources": ["santaclaraca-62749"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
         "id": "santaclara.business-tax-certificate",
         "title": "Renew Santa Clara business tax certificate",
         "category": "license",
@@ -12463,6 +12643,27 @@
     "idPrefix": "sunnyvale",
     "items": [
       {
+        "id": "initial-local-business-registration",
+        "title": "Obtain a Sunnyvale business license before operating",
+        "category": "license",
+        "authority": "City of Sunnyvale Finance Department",
+        "description": "Apply for the city business license before beginning covered operations in Sunnyvale, including a home-based business. Use the city's license application instead of its two-year renewal process, and check the city's list of exemptions.",
+        "sources": ["sunnyvale-36abe"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
         "id": "business-license",
         "title": "Renew Sunnyvale business license tax",
         "category": "license",
@@ -12843,6 +13044,27 @@
     "sources": ["torranceca-9156f"],
     "idPrefix": "torrance",
     "items": [
+      {
+        "id": "initial-local-business-registration",
+        "title": "Apply for a new Torrance business license",
+        "category": "license",
+        "authority": "City of Torrance Business Licensing",
+        "description": "Start with the city's new business license application. Check the proposed site's zoning before signing a lease or moving in; some types of business require approval from the License Review Board. Changes of ownership or location require a new license application, not a renewal.",
+        "sources": ["torrance-city-initial-local-business-registration-191"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
       {
         "id": "business-license",
         "title": "Renew Torrance business license",
@@ -17067,6 +17289,27 @@
     },
     "idPrefix": "santa-monica",
     "items": [
+      {
+        "id": "initial-local-business-registration",
+        "title": "Apply for a new Santa Monica business license before starting",
+        "category": "license",
+        "authority": "City of Santa Monica Business License Unit",
+        "description": "Before beginning covered activity in Santa Monica, choose the first-time license application that matches your location or activity and obtain applicable approvals. The application is required even if the business is exempt from business license tax. Use the city's instructions for commercial, residential, outside-city, or other specialized operations.",
+        "sources": ["santamonica-27275"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
       {
         "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Santa Monica",
