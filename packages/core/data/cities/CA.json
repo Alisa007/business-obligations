@@ -19837,11 +19837,32 @@
     "idPrefix": "apple-valley",
     "items": [
       {
+        "id": "initial-town-business-license",
+        "title": "Apply for an Apple Valley business license before starting",
+        "category": "license",
+        "authority": "Town of Apple Valley Business Licensing",
+        "description": "Get a Town business license before doing business in Apple Valley. The Town also requires businesses based elsewhere to obtain a license for covered work in Town. Check which Town or county approvals your application needs; renewal is a separate step.",
+        "sources": ["apple-valley-town-business-license"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
         "id": "apple-valley-ca.local-licenses",
         "title": "Renew Apple Valley’s business license on its anniversary",
-        "category": "license",
-        "authority": "Apple Valley local licensing authority",
-        "description": "Obtain the town license before business begins. Renew on the anniversary of its effective date, which the town defines as the date the license was issued, not a townwide year-end date.",
+        "category": "filing",
+        "authority": "Town of Apple Valley Business Licensing",
+        "description": "Renew on the anniversary of the license effective date, which the Town defines as the issue date. This is not a townwide year-end deadline.",
         "sources": ["applevalley-0223e", "applevalley-187fe"],
         "schedule": {
           "rrule": "FREQ=YEARLY",
@@ -19860,15 +19881,47 @@
         "verified": {
           "on": "2026-12-10"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        }
       },
       {
         "template": "city-ca-encroachment-permit",
         "sources": ["applevalley-5b05d"]
       },
       {
-        "template": "city-ca-home-occupation-permit",
-        "sources": ["applevalley-113fc"]
+        "id": "home-occupation-permit",
+        "title": "File Apple Valley’s home occupation form and get owner consent if renting",
+        "category": "permit",
+        "authority": "Town of Apple Valley Planning",
+        "description": "Use the Town home occupation or cottage food form. If you rent the property, get written approval from the property owner before filing. Do not start the home occupation until you have a current Town business license; cottage food operators should also check county health requirements.",
+        "sources": ["apple-valley-town-home-cottage-form"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-sign-permit",
@@ -19910,6 +19963,126 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "commercial-certificate-of-occupancy",
+        "title": "Check the Apple Valley certificate of occupancy for business premises",
+        "category": "permit",
+        "authority": "Town of Apple Valley Building and Safety",
+        "description": "If you will use a commercial or industrial building, obtain the Town certificate of occupancy before opening, including for private use. A change of business name or ownership requires a new certificate. New tenants and relocating businesses pay an inspection fee during the application process.",
+        "sources": ["apple-valley-town-business-license", "apple-valley-town-commercial-occupancy"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "town-sidewalk-vending-permit",
+        "title": "Obtain Apple Valley’s sidewalk vending permit",
+        "category": "permit",
+        "authority": "Town of Apple Valley Business Licensing",
+        "description": "Chapter 5.08 applies to covered sales of food or goods on public sidewalks and pedestrian paths by roaming or stationary nonmotorized vendors. Get the Town sidewalk vending permit. Motor-vehicle vending is a separate process; food vendors should also check county health requirements.",
+        "sources": ["apple-valley-town-sidewalk-code"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending", "sidewalk-vendor"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "town-temporary-special-event",
+        "title": "Check the Town of Apple Valley permit for a temporary special event",
+        "category": "permit",
+        "authority": "Town of Apple Valley Planning",
+        "description": "If you are organizing a covered temporary event, use the Town’s special event application. The form asks for a complete submission at least ten days before the event for timely review. Allow extra time for complex events and check any separate Town Building or Fire District approvals.",
+        "sources": ["apple-valley-town-special-event-form"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["event-organizer", "special-event", "public-event"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "district-special-event-fire-approval",
+        "title": "Check Apple Valley Fire Protection District approval for the event setup",
+        "category": "permit",
+        "authority": "Apple Valley Fire Protection District",
+        "description": "Ask whether the event setup needs a separate Fire District approval, especially for temporary structures, tents or canopies. If required, use the District application and prepare the property owner’s permission, site plan and Town permit number if applicable. Check the District’s current lead time before filing.",
+        "sources": ["apple-valley-fire-district-special-event"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["event-organizer", "special-event", "public-event"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -37425,6 +37598,36 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "startup-site-use-review",
+        "title": "Confirm your proposed Twentynine Palms business location with the city",
+        "category": "permit",
+        "authority": "City of Twentynine Palms Planning and Building and Safety",
+        "description": "For a new storefront or other business premises, the City’s startup checklist directs you to confirm the proposed address and use with both Planning and Building and Safety. Ask what approval, if any, applies to that location before committing to it; this is not an unconditional requirement for a separate permit.",
+        "sources": ["twentynine-palms-new-business-checklist"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": false
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -37759,6 +37962,39 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "temporary-special-event-permit",
+        "title": "Check Yucca Valley Planning’s permit for each temporary special event",
+        "category": "permit",
+        "authority": "Town of Yucca Valley Planning",
+        "description": "For a covered temporary special event, obtain the Town Planning permit before advertising, admitting attendees or operating the event, unless an exception applies. Allow extra review time if the event affects traffic or public safety; the Town code does not establish a universal ten-day filing deadline.",
+        "sources": [
+          "yucca-valley-temporary-special-event-permit",
+          "yucca-valley-temporary-special-event-procedure"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["event-organizer", "special-event", "public-event"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -39382,6 +39618,66 @@
         },
         "schedule": {
           "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "major-special-event-permit",
+        "title": "Check the Big Bear Lake permit for a major special event",
+        "category": "permit",
+        "authority": "City of Big Bear Lake Planning",
+        "description": "If the City classifies your event as major, use the City’s Major Special Event packet for the permit. It is separate from the business license. Review the packet’s organizer and vendor paperwork and check county food and state alcohol approvals if applicable. Ask Planning which procedure covers a minor event.",
+        "sources": ["big-bear-lake-major-event-packet"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["event-organizer", "special-event", "public-event"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "city-sidewalk-vending-permit",
+        "title": "Obtain Big Bear Lake’s sidewalk vending permit before vending",
+        "category": "permit",
+        "authority": "City of Big Bear Lake Business Licensing",
+        "description": "City Code chapter 12.64 requires a permit before covered public sidewalk vending. The code lists exceptions for vendors operating within permitted special events and for private catering on private property. Confirm location rules and any separate food or sales-tax permit; being an event vendor does not by itself prove an exemption.",
+        "sources": ["big-bear-lake-sidewalk-vending-code"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending", "sidewalk-vendor"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
         },
         "verified": {
           "on": "2026-12-13",
