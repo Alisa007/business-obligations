@@ -29,13 +29,13 @@ describe("Louisiana local collectors and permits", () => {
     expect(items.find((x) => x.formId === id)).toMatchObject({ authority, frequency: "ongoing" });
     expect(items.find((x) => x.formId === id)?.nextDue).toBeUndefined();
     expect(rows(p).some((x) => x.formId === id)).toBe(false);
-    expect(rows({ ...direct, activities: ["marketplace_only"] }).some((x) => x.formId === id)).toBe(false);
+    expect(rows({ ...direct, activities: ["marketplace-only"] }).some((x) => x.formId === id)).toBe(false);
     const events = buildCalendar(direct, { from: asOf, to: "2027-12-31" }).events;
     expect(events.some((e) => e.title === items.find((x) => x.formId === id)?.title)).toBe(false);
   });
 
   it("routes Bossier parish tax to the same collector outside Bossier City", () => {
-    const p = { ...bo, city: "Benton", zip: "71006", activities: ["taxable_rentals"] };
+    const p = { ...bo, city: "Benton", zip: "71006", activities: ["taxable-rentals"] };
     expect(title(p, /Bossier Parish sales and use/)).toBeDefined();
     expect(title(p, /Obtain a Bossier City occupational/)).toBeUndefined();
   });
@@ -59,7 +59,7 @@ describe("Louisiana local collectors and permits", () => {
     expect(title({ ...sh, naics: "722330" }, /Shreveport food truck/)?.description).toMatch(
       /\$200.*annual renewal/,
     );
-    expect(title({ ...rural, activities: ["food_truck"] }, /Shreveport food truck/)).toBeUndefined();
+    expect(title({ ...rural, activities: ["food-truck"] }, /Shreveport food truck/)).toBeUndefined();
   });
 
   it("shows Monroe's own inspection portal rather than the generic commercial task", () => {
@@ -82,7 +82,7 @@ describe("Louisiana local collectors and permits", () => {
   it("separates local Bossier approval, employee cards and state alcohol approval", () => {
     const alcohol = /Bossier City local alcohol approval/;
     expect(title(bo, alcohol)).toBeUndefined();
-    expect(title({ ...bo, activities: ["alcohol_sales"] }, alcohol)?.description).toMatch(
+    expect(title({ ...bo, activities: ["alcohol-sales"] }, alcohol)?.description).toMatch(
       /Louisiana ATC.*ABO card/,
     );
     expect(title({ ...bo, city: "Benton", zip: "71006", naics: "722410" }, alcohol)).toBeUndefined();

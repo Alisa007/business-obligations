@@ -15,7 +15,7 @@ describe("backward-compatible local data", () => {
         state: "MT",
         city: "Billings",
         county: "Yellowstone",
-        activities: ["food_service"],
+        activities: ["food-service"],
       },
       { startDate: "2026-12-09" },
     );

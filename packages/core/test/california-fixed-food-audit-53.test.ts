@@ -84,8 +84,8 @@ describe("Verified California fixed food facility routes", () => {
     expect(countyItem({ ...p, naics: undefined, foodService: true }, title)).toBeDefined();
     expect(countyItem({ ...p, naics: "541511" }, title)).toBeUndefined();
     expect(countyItem({ ...p, naics: "722330" }, title)).toBeUndefined();
-    expect(countyItem({ ...p, activities: ["food_truck"], foodService: true }, title)).toBeUndefined();
-    expect(countyItem({ ...p, activities: ["cottage_food"], homeBased: true }, title)).toBeUndefined();
+    expect(countyItem({ ...p, activities: ["food-truck"], foodService: true }, title)).toBeUndefined();
+    expect(countyItem({ ...p, activities: ["cottage-food"], homeBased: true }, title)).toBeUndefined();
     expect(countyItem({ ...p, homeBased: true, foodService: true }, title)).toBeUndefined();
     expect(
       buildCalendar(p, { from: "2027-01-01", to: "2027-12-31" }).events.some((e) => e.title === title),
@@ -109,7 +109,7 @@ describe("Verified California fixed food facility routes", () => {
     expect(countyItem(p, cases[0][2])?.authority).toContain("Public Health");
     expect(find({ ...p, naics: "722330" })).toBeUndefined();
     expect(find({ ...p, naics: "541511" })).toBeUndefined();
-    expect(find({ ...p, homeBased: true, activities: ["cottage_food"] })).toBeUndefined();
+    expect(find({ ...p, homeBased: true, activities: ["cottage-food"] })).toBeUndefined();
     expect(find(profile("Oakland", "Alameda"))).toBeUndefined();
   });
 });

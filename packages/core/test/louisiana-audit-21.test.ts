@@ -66,11 +66,11 @@ describe("Jefferson Parish and Kenner", () => {
 
   it("routes lodging licenses by address and distinguishes zoning, start and annual renewal", () => {
     const title = "Confirm Jefferson Parish lodging zoning and license before operating";
-    const i = has({ ...metairie, activities: ["short_term_rental"] }, title);
+    const i = has({ ...metairie, activities: ["short-term-rental"] }, title);
     expect(i?.kind).toBe("prompt");
     expect(i?.description).toContain("$750");
     expect(i?.description).toContain("November 1");
-    expect(has({ ...kenner, activities: ["short_term_rental"] }, title)).toBeUndefined();
+    expect(has({ ...kenner, activities: ["short-term-rental"] }, title)).toBeUndefined();
     expect(has(metairie, title)).toBeUndefined();
   });
 

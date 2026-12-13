@@ -54,12 +54,12 @@ describe("Louisiana property-parish occupancy reporting", () => {
   });
 
   it("does not impose Lafayette's hotel-only form on a short-term home rental", () => {
-    expect(lodging(profile("Lafayette", "Lafayette", { activities: ["short_term_rental"] }))).toHaveLength(0);
+    expect(lodging(profile("Lafayette", "Lafayette", { activities: ["short-term-rental"] }))).toHaveLength(0);
   });
 
   it("includes covered campground reports when supported and prompts for district applicability", () => {
     expect(lodging(profile("Bossier City", "Bossier", { naics: "721211" }))).toHaveLength(1);
-    expect(lodging(profile("Thibodaux", "Lafourche", { activities: ["rv_park"] }))).toHaveLength(1);
+    expect(lodging(profile("Thibodaux", "Lafourche", { activities: ["rv-park"] }))).toHaveLength(1);
     const ward = lodging(profile("Covington", "St. Tammany", { activities: ["hotel"] }))[0];
     expect(ward).toMatchObject({ kind: "prompt", verificationLevel: "page_only" });
     expect(ward?.description).toContain("Do not apply the ward-specific charge parish-wide");

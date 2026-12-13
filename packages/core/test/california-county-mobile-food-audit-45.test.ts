@@ -69,7 +69,7 @@ const profile = (city: string, county: string): BusinessProfile => ({
   city,
   county,
   entityType: "llc",
-  activities: ["food_truck"],
+  activities: ["food-truck"],
 });
 const plan = (p: BusinessProfile) => evaluate(p, { asOf }).items;
 const local = (p: BusinessProfile, title: string) =>
@@ -89,7 +89,7 @@ describe("California county mobile food plans and inspections", () => {
     expect(local({ ...p, activities: ["cmfo"] }, title)).toBeDefined();
     expect(local({ ...p, activities: [], naics: "722330" }, title)).toBeDefined();
     expect(local({ ...p, activities: [], naics: "722511", foodService: true }, title)).toBeUndefined();
-    expect(local({ ...p, homeBased: true, activities: ["cottage_food"] }, title)).toBeUndefined();
+    expect(local({ ...p, homeBased: true, activities: ["cottage-food"] }, title)).toBeUndefined();
     expect(
       buildCalendar(p, { from: "2027-01-01", to: "2027-12-31" }).events.some((e) => e.title === title),
     ).toBe(false);

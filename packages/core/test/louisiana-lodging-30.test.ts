@@ -44,7 +44,7 @@ describe("Ten additional Louisiana occupancy returns", () => {
   });
 
   it("preserves time and location qualifiers without creating guessed calendar dates", () => {
-    const p = profile("Mansfield", "De Soto", { activities: ["overnight_camping"] });
+    const p = profile("Mansfield", "De Soto", { activities: ["overnight-camping"] });
     const item = lodging(p)[0];
     expect(item?.deadline).toMatch(/1st.*21st/);
     expect(item?.kind).toBe("prompt");
@@ -57,7 +57,7 @@ describe("Ten additional Louisiana occupancy returns", () => {
   });
 
   it("does not assign hotel-only forms to home rentals or overnight camping", () => {
-    expect(lodging(profile("Abbeville", "Vermilion", { activities: ["short_term_rental"] }))).toHaveLength(0);
+    expect(lodging(profile("Abbeville", "Vermilion", { activities: ["short-term-rental"] }))).toHaveLength(0);
     expect(lodging(profile("Abbeville", "Vermilion", { naics: "721211" }))).toHaveLength(0);
     expect(lodging(profile("Colfax", "Grant", { naics: "721211" }))).toHaveLength(1);
   });

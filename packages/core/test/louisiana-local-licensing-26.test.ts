@@ -25,7 +25,7 @@ describe("Louisiana parish sales and city licensing", () => {
     const taxable = { ...place, sellsTaxableGoods: true };
     expect(item(taxable, sales)?.authority).toBe(authority);
     expect(item(taxable, sales)?.nextDue).toBeUndefined();
-    expect(item({ ...taxable, activities: ["marketplace_only"] }, sales)).toBeUndefined();
+    expect(item({ ...taxable, activities: ["marketplace-only"] }, sales)).toBeUndefined();
     expect(item(place, sales)).toBeUndefined();
     expect(
       buildCalendar(taxable, { from: asOf, to: "2027-12-31" }).events.some((e) => sales.test(e.title)),
@@ -72,9 +72,9 @@ describe("Louisiana parish sales and city licensing", () => {
   it("keeps Alexandria local alcohol separate from state ATC and renders Spanish", () => {
     const alcohol = /Alexandria local alcohol permit/;
     expect(item(a, alcohol)).toBeUndefined();
-    const permit = item({ ...a, activities: ["alcohol_sales"] }, alcohol);
+    const permit = item({ ...a, activities: ["alcohol-sales"] }, alcohol);
     expect(permit?.description).toMatch(/Rapides.*Louisiana ATC.*30-day/);
-    const result = localize(evaluate({ ...a, activities: ["alcohol_sales"] }, { asOf }), es);
+    const result = localize(evaluate({ ...a, activities: ["alcohol-sales"] }, { asOf }), es);
     expect(result.items.find((x) => x.id === permit?.id)?.title).toContain("permiso local de alcohol");
   });
 });

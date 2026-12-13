@@ -60,7 +60,7 @@ const profile = (city: string, county: string): BusinessProfile => ({
   county,
   entityType: "llc",
   homeBased: true,
-  activities: ["cottage_food"],
+  activities: ["cottage-food"],
 });
 const plan = (p: BusinessProfile) => evaluate(p, { asOf }).items;
 const local = (p: BusinessProfile, title: string) =>

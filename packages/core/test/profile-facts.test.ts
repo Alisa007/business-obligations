@@ -28,7 +28,7 @@ describe("food service is resolved once", () => {
       "has a restaurant NAICS code but another industry",
       { naics: "722410", industry: "alcohol", alcoholActivity: "retail" },
     ],
-    ["lists the food_service activity", { activities: ["food_service"] }],
+    ["lists the food_service activity", { activities: ["food-service"] }],
   ])("is true when the business %s", (_, over) => {
     expect(resolved(over).foodService).toBe(true);
   });
@@ -44,7 +44,7 @@ describe("food service is resolved once", () => {
       );
     expect(permit({})).toBe(false);
     expect(permit({ foodService: true })).toBe(true);
-    expect(permit({ activities: ["food_service"] })).toBe(true);
+    expect(permit({ activities: ["food-service"] })).toBe(true);
     expect(permit({ industry: "restaurant" })).toBe(false);
   });
 });
