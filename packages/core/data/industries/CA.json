@@ -4327,5 +4327,54 @@
       "on": "2026-12-13",
       "level": "check"
     }
+  },
+  {
+    "id": "architect-initial-eligibility-evaluation",
+    "title": "Check initial California architect examination eligibility",
+    "category": "registration",
+    "authority": "California Architects Board",
+    "description": "An individual seeking a first architect license applies for Eligibility Evaluation through the Board’s Connect portal for test authorization and establishes an NCARB record with California as the testing jurisdiction. The application fee is $100 for an applicant without a license in any jurisdiction. Already licensed architects use the applicable reciprocity process. This is an individual licensing step, not an annual business registration.",
+    "sources": ["cab-eligibility-269", "cab-fees-269"],
+    "appliesWhen": {
+      "field": "naics",
+      "op": "startsWith",
+      "value": ["541310"]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-13",
+      "level": "page_only"
+    }
+  },
+  {
+    "id": "processed-food-labeling",
+    "title": "Check packaged processed food labels before sale",
+    "category": "recordkeeping",
+    "authority": "California Department of Public Health Food and Drug Branch",
+    "description": "California’s Food and Drug Branch publishes the general food labeling guide and federal labeling regulations for food processors. Review the required product identification, ingredient and allergen declarations, net quantity, responsible firm information and nutrition labeling or applicable exemptions before selling packaged products. Different rules may apply to cottage foods, specialized products and unpackaged restaurant meals.",
+    "sources": ["cdph-ab298"],
+    "appliesWhen": {
+      "all": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["311"]
+        },
+        {
+          "field": "homeBased",
+          "op": "!=",
+          "value": true
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-13",
+      "level": "page_only"
+    }
   }
 ]
