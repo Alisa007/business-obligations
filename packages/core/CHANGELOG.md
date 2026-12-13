@@ -7,6 +7,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Breaking changes
 
+- **package:** the minimum Node is now 22.12 (was 20), which also lets CommonJS callers `require()` the ESM build without a flag
 - **data:** the stored city, county, duty, employer and industry JSON has a new shape (`schema/local-item.schema.json`, `cities.schema.json`, `counties.schema.json`). The data is not a public import, but anyone who copied or validated against it must update:
   - one `appliesWhen` condition tree (`all` / `any` / `not` / `{ "group": ... }` / `{ field, op, value }`) replaces `appliesTo`, `naics`, `activities`, `appliesWhenAny` and the id-keyed checks in code; NAICS scope is the new `startsWith` operator; condition `description` text is gone (the UI words conditions itself)
   - `schema/condition.schema.json` (generated from `src/condition-meta.ts`) rejects an unknown field, an operator or value that does not fit the field, and an `activities` value outside `ACTIVITIES`

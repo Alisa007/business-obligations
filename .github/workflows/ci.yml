@@ -12,8 +12,8 @@ permissions:
   contents: read
 
 jobs:
-  # Node policy: the library supports Node 20+ (the compat job runs the built package on 22 and 24); the
-  # repository's tooling supports Node 20.19+ (the node-floor job), and day-to-day development uses the current LTS.
+  # Node policy: the library and the repository's tooling support Node 22.12+ (the compat job runs the built package on 22 and 24; the
+  # node-floor job runs the full check on 22.12.0), and day-to-day development uses the current LTS.
   check:
     runs-on: ubuntu-latest
     steps:
@@ -81,7 +81,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 20.19.0
+          node-version: 22.12.0
           cache: npm
       - run: npm ci
       - run: npm run typecheck
