@@ -83,6 +83,7 @@ import caOccupancy152 from "./strings/california-occupancy-audit-152.json";
 import caSiteApproval153 from "./strings/california-site-approval-audit-153.json";
 import caFireMobile154 from "./strings/california-fire-and-mobile-audit-154.json";
 import caLocalWages159 from "./strings/california-local-wages-audit-159.json";
+import caLocalWages160 from "./strings/california-local-wages-audit-160.json";
 import caContractor158 from "./strings/california-contractor-practices-audit-158.json";
 import caContractor157 from "./strings/california-contractor-audit-157.json";
 import caEventFood156 from "./strings/california-event-and-food-audit-156.json";
@@ -288,6 +289,7 @@ export const es: Catalog = {
     ...caContractor157,
     ...caContractor158,
     ...caLocalWages159,
+    ...caLocalWages160,
     ...caLicenseRenewals65,
     ...caLicenseRenewals66,
     ...caLicenseRenewals67,
