@@ -20,7 +20,7 @@ npm run test:update  # accept intentional snapshot changes, then review the diff
 2. Use an **official** source (the state agency's own page or statute). Add the page to the state's registry, `data/state-sources/<XX>.json` (an id to a URL; a short page keeps a readable id, a long
    one gets the host's first word and a hash), and use its id wherever a page is named (`sources`, `links`, `verified.sources`).
    Set `verified.on` to today's date, and remove the field from `verified.unconfirmed` if you confirmed it.
-3. Every item states its fee and its penalty. Use `{ "basis": "unknown" }` for either one only while it is unresearched; `none` means the government states no fee or penalty. A penalty with an amount is `{ "basis": "flat", "amount": 50 }`.
+3. Every item states its fee and its penalty. Use `{ "basis": "unknown" }` for either one only while it is unresearched; `free` means the government states no fee or penalty (a free fee has no `amount`; write only the numbers its basis names). A penalty with an amount is `{ "basis": "flat", "amount": 50 }`.
    Write the fee once, in `fee`: the numbers (`amount`, `online`/`paper`, `perUnit`, `min`/`max`, `rate`) and, for
    what numbers cannot say, a short `note` such as `annual tax` or `$0 for nonprofit corporations`. There is no separate fee
    text: it is generated ("$30 online ($45 paper)"), and a test fails if a `note` repeats one of the fee's own numbers.
