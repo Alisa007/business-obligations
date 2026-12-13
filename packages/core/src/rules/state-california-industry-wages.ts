@@ -1,10 +1,11 @@
+import { hasStaff } from "../entity";
 import type { ItemDraft, Rule } from "../types";
 
 export const californiaIndustryWageChecks: Rule = {
   id: "state.california-industry-wage-checks",
   description: "California industry-specific wage coverage checks",
   inputs: ["employeeCount", "multistate", "industry", "foodService", "naics", "activities"],
-  when: (p) => p.presence.some((x) => x.state === "CA" && x.employeeCount > 0),
+  when: (p) => p.presence.some((x) => x.state === "CA" && hasStaff(x)),
   items: (p) => {
     // A payroll address or industry code alone cannot establish the chain or facility tests.
     const prompt = {

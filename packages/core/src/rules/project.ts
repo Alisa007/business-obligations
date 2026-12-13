@@ -1,4 +1,5 @@
 import { countyLabel } from "../jurisdiction";
+import { hasEmployees } from "../entity";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
 
 type Work = NonNullable<ResolvedProfile["projectTypes"]>[number];
@@ -104,7 +105,7 @@ export const projectRules: Rule[] = /* @__PURE__ */ (() =>
       id: "project.safety-training",
       description: "Construction safety instruction for employees",
       inputs: inputs("employeeCount"),
-      when: (p) => !!p.projectTypes?.length && p.hasEmployees,
+      when: (p) => !!p.projectTypes?.length && hasEmployees(p),
       items: () =>
         draft({
           title: "Train employees on construction site hazards",

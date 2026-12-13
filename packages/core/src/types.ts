@@ -366,7 +366,6 @@ export interface ResolvedProfile extends BusinessProfile {
   employeeCount: number;
   fullTimeEmployeeCount: number;
   ownerCount: number;
-  hasEmployees: boolean;
   annualPayroll: number;
   businessPropertyValueUsd: number;
   quarterlyPayrollUsd: number;

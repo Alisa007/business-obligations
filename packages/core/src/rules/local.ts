@@ -15,7 +15,7 @@ import {
 } from "../data";
 import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
-import { isCorpLike, isUnincorporated } from "../entity";
+import { hasEmployees, isCorpLike, isUnincorporated, sellsGoods } from "../entity";
 import { californiaIndependentFoodOffice, californiaHomeFood } from "./california-permits";
 import { isCaliforniaFixedFoodSeed, matchesCaliforniaFixedFoodSeed } from "./california-fixed-food";
 import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
@@ -77,9 +77,8 @@ export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] 
       it.appliesTo.some(
         (tag) =>
           tag === "all" ||
-          (tag === "employees" && p.hasEmployees) ||
-          (tag === "sells_goods" &&
-            (p.sellsTaxableGoods || p.industry === "retail" || p.industry === "restaurant")) ||
+          (tag === "employees" && hasEmployees(p)) ||
+          (tag === "sells_goods" && sellsGoods(p)) ||
           (tag === "corporation" &&
             (isCorpLike(p) || p.taxTreatment === "c_corp" || p.taxTreatment === "s_corp")) ||
           (tag === "unincorporated" && isUnincorporated(p)) ||
