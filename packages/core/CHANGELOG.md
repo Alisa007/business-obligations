@@ -19,6 +19,11 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
   - shared text is `{ "ref": ... }` into `data/texts.json`, which replaces `data/local-notes.json` and `reason`
 - **result:** `ComplianceItem.appliesWhen` is one `Condition`, not an array of comparisons, and its comparisons have no `description`; `FeeDetail.tiers[].when` is a `Condition` and `whenAny` is gone. `allHold` and `anyHold` are replaced by `satisfies`; `validateCondition` and `leaves` are new. Fee basis `none` is `free` in `FeeDetail`, `ItemCost` and the result schema
 
+### Fixed
+
+- **data:** San Diego's business tax fee note includes the $2.82 per employee Minimum Wage Enforcement Fee in effect since July 1, 2025
+- **data:** California workplace notices and paid sick leave name the Department of Industrial Relations as the authority, not the EDD, matching the dir.ca.gov page they link to
+
 ### Changed
 
 - **data:** one-time requirements no longer sit under "Recurring, no date set": plan reviews, takeover and new-facility food permits (about 45 California county and city items, e.g. Berkeley, San Diego), Berkeley's short-term rental certification, Oakland's short-stay zoning check, Brawley's hotel zoning check and the Long Beach and San Pablo rental registrations are now `once` or `per_event`
