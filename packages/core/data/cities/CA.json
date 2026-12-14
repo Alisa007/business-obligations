@@ -17393,6 +17393,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Sign Redding’s home occupation affidavit before license issuance",
+        "category": "permit",
+        "authority": "City of Redding Planning Division",
+        "description": "Sign the city’s Home Occupation Affidavit before the City Clerk issues the business license for a covered home activity. Check the enclosed-space and floor-area limits in the affidavit; it is not the commercial occupancy application.",
+        "sources": ["redding-home-occupation-210"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "id": "redding-ca.lodging-tax-guide",
         "title": "File Redding’s monthly city lodging tax return by the 20th",
         "category": "filing",
@@ -31928,6 +31959,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Use Rosemead’s home-based business license checklist",
+        "category": "permit",
+        "authority": "City of Rosemead Business License Division",
+        "description": "For a covered business based at a Rosemead residence, select the Home Based Occupancy checklist in the City’s published license materials. Review the home occupation standards and applicable supporting documents instead of using the commercial zoning review form as the home approval.",
+        "sources": ["rosemead-home-occupation-210", "rosemead-home-occupation-210-reference"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "template": "city-ca-building-permit",
         "sources": ["rosemeadca-2db1d"]
       },
@@ -42715,6 +42777,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Use Tehachapi’s home occupation permit pathway",
+        "category": "permit",
+        "authority": "City of Tehachapi Planning Department",
+        "description": "Use the Home Occupation Permit materials linked from Tehachapi’s Business Support Center for a business at a city residence. The City publishes home occupation permit and license paperwork; check residential zoning separately from the tax certificate’s annual renewal.",
+        "sources": ["tehachapi-20a67", "tehachapi-home-occupation-210-reference"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "id": "building-permit",
         "title": "Get a Tehachapi building permit before construction work",
         "category": "permit",
@@ -48321,6 +48414,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Obtain Dunsmuir’s home occupation permit and business license",
+        "category": "permit",
+        "authority": "City of Dunsmuir",
+        "description": "For a covered home occupation, Dunsmuir’s zoning code requires a home occupation permit and a business license. The City Clerk may approve a conforming application; after a denial, the code provides a Planning Commission route.",
+        "sources": ["dunsmuir-home-occupation-210"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "template": "city-ca-building-permit-2",
         "sources": ["dunsmuirca-6b8d5"]
       },
@@ -51767,6 +51891,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Check Isleton’s home occupation permit before opening",
+        "category": "permit",
+        "authority": "City of Isleton Planning Department",
+        "description": "Isleton lists a Home Occupation Permit in its Planning application fees, separate from its business operation tax application. Check the Planning permit for a covered business at a residence; use the city’s current forms rather than the separate vendor application.",
+        "sources": ["isleton-home-occupation-210", "isleton-home-occupation-210-reference"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "template": "city-ca-building-permit-2",
         "sources": ["cityofisleton-c69ee"]
       },
@@ -53615,6 +53770,37 @@
           "on": "2026-12-11"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Check Marysville’s home occupation review before business registration",
+        "category": "permit",
+        "authority": "City of Marysville Planning Department",
+        "description": "Marysville reviews a residential business against its home occupation criteria before granting a business registration. Use the City’s Planning home occupation materials and check the property owner’s approval when the applicant does not own the premises.",
+        "sources": ["marysville-home-occupation-210", "marysville-home-occupation-210-reference"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "id": "marysville-ca.city-lodging-tax-filing",
@@ -59787,6 +59973,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Apply for Taft’s separate home occupancy permit",
+        "category": "permit",
+        "authority": "City of Taft",
+        "description": "Taft’s business FAQ directs a covered business at a residence to apply for a home occupancy permit in addition to its City business license. The permit charge is described as one-time; confirm the current amount with the City.",
+        "sources": ["taft-home-occupation-210"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "id": "taft-ca.city-lodging-tax-filing",
         "title": "File and remit Taft’s quarterly hotel lodging tax",
         "category": "filing",
@@ -60308,6 +60525,37 @@
           "on": "2026-12-10"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Apply for Wasco’s home occupation permit and business license",
+        "category": "permit",
+        "authority": "City of Wasco Planning Division",
+        "description": "A covered business operating from a Wasco residence uses the City Planning Home Occupation Permit and the separate business license from Finance. Start with the City’s current planning application rather than a county permit.",
+        "sources": ["wasco-home-occupation-210", "wasco-home-occupation-210-reference"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-building-permit",
@@ -61289,6 +61537,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Check Williams’s residential home occupation standards",
+        "category": "permit",
+        "authority": "City of Williams Planning Department",
+        "description": "For a covered business at a Williams residence, review the City’s home occupation zoning standards, including restrictions on visible business identification on vehicles and trailers. Confirm the approval for the address and activity separately from the business license.",
+        "sources": ["williams-home-occupation-210"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "id": "williams-ca.city-lodging-tax-filing",
         "title": "Check and file Williams’s hotel lodging tax return",
         "category": "filing",
@@ -61526,6 +61805,37 @@
           "on": "2026-12-10"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Use Windsor’s home occupation permit application",
+        "category": "permit",
+        "authority": "Town of Windsor Planning Division",
+        "description": "For a covered business at a Windsor home, use the Planning Permit Center’s Home Occupation Permit route and the separate Town business license. Review the town zoning standards for the address and activity rather than using the county application.",
+        "sources": ["windsor-home-occupation-210"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "id": "windsor-ca.city-lodging-tax-filing",
