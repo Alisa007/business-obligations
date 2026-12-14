@@ -1591,6 +1591,29 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "humboldt-ca.home-occupation-check",
+        "title": "Check Humboldt County’s home occupation approval before applying",
+        "description": "For a home-based business at a confirmed unincorporated Humboldt County address, check with County Planning whether to use the Address of Convenience and/or Home Occupation Permit form. The county says a Home Occupation Permit may be required in addition to the home-based business license; do not assume the same approval for every address or activity.",
+        "category": "permit",
+        "authority": "Humboldt County Planning",
+        "sources": ["humboldt-county-home-occupation-202"],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
