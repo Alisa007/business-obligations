@@ -2776,6 +2776,60 @@
         "obligationType": "property_tax_return"
       },
       {
+        "id": "marin-short-term-license",
+        "title": "Check Marin’s short-term rental license",
+        "category": "permit",
+        "authority": "Marin County Planning Division",
+        "description": "Renting a home for under 30 days? Join the waitlist unless invited. Check caps and exemptions. Hotels are exempt.",
+        "sources": ["marin-short-term-license"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "marin-lodging-tax-certificate",
+        "title": "Get Marin’s lodging tax certificate",
+        "category": "registration",
+        "authority": "Marin County Tax Collector",
+        "description": "Get a business license, then post a free tax certificate for each property. Register within 30 days of starting. File monthly returns separately.",
+        "sources": ["marin-lodging-tax-certificate"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "id": "marin-ca.transient-occupancy-tax-return",
         "title": "File the Marin County transient occupancy tax return",
         "category": "filing",
@@ -6447,7 +6501,7 @@
         "title": "Check San Mateo County mobile food permit and prior-plan exception",
         "category": "permit",
         "authority": "San Mateo County Health Environmental Health Services",
-        "description": "Apply for San Mateo County’s mobile food operating permit. If you are taking over the unit from another owner, follow the new application and plan review process even if the seller’s permit is current. Outside a takeover, an eligible current California county operating permit or one that expired less than one year ago may avoid repeat plan review, but does not authorize vending in San Mateo County. For an occupiable unit with plumbing or electricity, obtain California Housing and Community Development clearance before the county can issue the permit.",
+        "description": "Compact carts up to 5 × 5 ft, including stock, may be exempt if selling only packaged shelf-stable food or whole uncooked produce. Otherwise apply. A current CA county permit or one expired less than a year may waive plan review, not the permit. New owners need plan review. Occupiable units with power or plumbing need HCD clearance.",
         "sources": ["smchealth-10b4a"],
         "appliesWhen": {
           "any": [
@@ -7387,6 +7441,33 @@
           "level": "check"
         },
         "obligationType": "property_tax_return"
+      },
+      {
+        "id": "solano-short-term-permit",
+        "title": "Check Solano’s short-term rental permit",
+        "category": "permit",
+        "authority": "Solano County Planning Services",
+        "description": "For stays of 30 days or less, use the resident or nonresident permit route before listing. Get a separate business license and tax certificate.",
+        "sources": ["solano-short-term-permit"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "transient-occupancy-tax-return",
