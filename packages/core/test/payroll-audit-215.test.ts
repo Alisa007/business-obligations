@@ -47,7 +47,10 @@ describe("payroll audit 215", () => {
     expect(get(ca, /Form 940/)?.description).toContain("1.5 percentage-point");
     expect(get(nv, /Form 940/)?.description).not.toContain("1.5 percentage-point");
     const deposit = get(ca, /unemployment tax deposits/);
-    expect(deposit).toMatchObject({ kind: "prompt" });
+    expect(deposit).toMatchObject({
+      kind: "prompt",
+      provenance: { checkedOn: "2026-12-14", sources: ["https://www.irs.gov/instructions/i940"] },
+    });
     expect(deposit?.description).toContain("exceeds $500");
     expect(deposit?.nextDue).toBeUndefined();
   });
@@ -79,6 +82,7 @@ describe("payroll audit 215", () => {
     const item = get({ ...ca, largestContractorPaymentUsd: 1501 }, title);
     expect(item).toMatchObject({ kind: "prompt" });
     expect(item?.description).toContain("Verify residency");
+    expect(item?.provenance?.checkedOn).toBe("2026-12-14");
     expect(item?.nextDue).toBeUndefined();
   });
 });
