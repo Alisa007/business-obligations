@@ -1,7 +1,7 @@
 import { capitalized, ENTITY_NAMES } from "../entity-names";
 import { californiaFictitiousName } from "./state-california-fictitious-name";
 import { californiaIndustryWageChecks } from "./state-california-industry-wages";
-import { employerItems } from "./state-employer";
+import { caNonresidentWithholding, employerItems } from "./state-employer";
 import { formationFeeDetails } from "./state-formation-fees";
 import { louisianaIncomeReturns, louisianaSalesTax } from "./state-louisiana";
 import { describeFee, feeCost, penaltyOf } from "../fee";
@@ -875,6 +875,7 @@ export const extraStateRules: Rule[] = [
   },
 
   californiaIndustryWageChecks,
+  caNonresidentWithholding,
   {
     id: "state.ca-llc-return",
     description: "California Form 568, separate from annual LLC tax and estimated fee",
@@ -893,13 +894,14 @@ export const extraStateRules: Rule[] = [
       kind: "prompt",
       verificationLevel: "page_only",
       description:
-        "An LLC classified as a partnership generally files Form 568 by the 15th day of the third month after its tax year ends. A disregarded single-member LLC generally files by the 15th day of the third month if its owner is a pass-through entity, or the fourth month for other owners, measured after the owner’s tax year ends. A weekend or holiday moves the deadline to the next business day. The return is separate from Form 3522 annual tax and any Form 3536 estimated fee.",
+        "An LLC classified as a partnership generally files Form 568 by the 15th day of the third month after its tax year ends. A disregarded single-member LLC generally files by the 15th day of the third month if its owner is a pass-through entity, or the fourth month for other owners, measured after the owner’s tax year ends. A weekend or holiday moves the deadline to the next business day. The return is separate from Form 3522 annual tax and any Form 3536 estimated fee. An eligible first taxable period of 15 days or less with no business conducted in California may not require a return, tax or fee for that period. Do not infer eligibility from the formation date alone.",
       rrule: "FREQ=YEARLY",
       anchor: "assigned",
       deadline: "Original due date depends on tax classification and the tax year-end",
       reason: "LLC registered or doing business in California",
       url: [
         "https://www.ftb.ca.gov/forms/2025/2025-568-booklet.html",
+        "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/11.html",
         "https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html",
       ],
     }),

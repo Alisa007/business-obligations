@@ -96,7 +96,7 @@ export function nextDueDate(due: Due, ctx: DueContext): string | undefined {
         return undefined;
       }
       const all = due.dates
-        .map((d) => firstOccurrence(ctx.asOf, d.month, d.day, () => true))
+        .map((d) => firstOccurrence(ctx.asOf, d.month, d.day, () => true, due.weekendRollForward))
         .filter((d): d is string => !!d)
         .sort();
       return all[0];
@@ -237,9 +237,9 @@ export function occurrencesBetween(
         }
         break;
       }
-      for (let y = y0; y <= y1; y++) {
+      for (let y = y0 - (due.weekendRollForward ? 1 : 0); y <= y1; y++) {
         for (const d of due.dates) {
-          push(iso(y, d.month, Math.min(d.day, lastDay(y, d.month))));
+          push(fixedDate(y, d.month, d.day, due.weekendRollForward));
         }
       }
       break;

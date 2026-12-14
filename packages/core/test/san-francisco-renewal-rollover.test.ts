@@ -33,7 +33,7 @@ describe("San Francisco annual business registration weekend rollover", () => {
     expect(toICS(events)).toContain("DTSTART;VALUE=DATE:20270301");
     expect(toICS(events)).not.toContain("DTSTART;VALUE=DATE:20270228");
   });
-  it("limits the extension to explicit annual single-date schedules", () => {
+  it("rejects unsupported semiannual or unknown rollover options", () => {
     const rule = "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1;X-WEEKEND=NEXT-MONDAY";
     const patched = parseRRule(rule);
     expect(toRRule(patched.due, patched.frequency)?.rrule).toBe(rule);

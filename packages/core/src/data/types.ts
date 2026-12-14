@@ -28,6 +28,7 @@ export interface MultiDue {
   dates: ReadonlyArray<{ month: number; day: number }>;
   /** Only the date in the calendar quarter that contains the formation month applies. */
   quarterOf?: "formation";
+  weekendRollForward?: true;
 }
 
 /** A single absolute date, e.g. a final-return deadline derived from a dissolution date. */
