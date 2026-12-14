@@ -4306,6 +4306,37 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Check Garden Grove’s ordinary home office limits before licensing",
+        "category": "permit",
+        "description": "For ordinary residential businesses, Garden Grove’s licensing guidance identifies a home office as the permitted activity and does not allow a business presence that is apparent from outside. Check with Planning before proposing visits, on-site activity beyond office work, or a use covered by separate legal rules.",
+        "authority": "City of Garden Grove Finance Department",
+        "sources": ["garden-grove-initial-local-business-registration"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -5043,6 +5074,37 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Check whether Hayward classifies your home business as an expanded home occupation",
+        "category": "permit",
+        "description": "Before starting a covered home business, check which Hayward zoning rules apply to the address. The zoning ordinance distinguishes an ordinary home occupation from an expanded one. Changes to customer visits, hours or on-site sales can trigger the expanded-use review. The city business license is still a separate requirement.",
+        "authority": "City of Hayward Planning Division",
+        "sources": ["hayward-home-occupation-195"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -8606,6 +8668,37 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Check the City of Orange’s limits for a home occupation",
+        "category": "permit",
+        "description": "When planning a covered home business in Orange, check the city’s home occupation standards in the zoning code as well as its business license. The ordinary home-use standards limit on-site services to one client at a time and require any enclosed-garage storage not to interfere with parking.",
+        "authority": "City of Orange Planning Division",
+        "sources": ["orange-home-occupation-195"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -9821,6 +9914,37 @@
           "level": "page_only"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Check Riverside’s home occupation zoning when applying for business tax registration",
+        "category": "permit",
+        "description": "If the business is based in a City of Riverside residence, identify it as a home occupation on the business tax application and verify the proposed use with city Planning. Riverside treats qualifying home occupations as incidental uses under its zoning code; the business tax certificate does not settle zoning eligibility.",
+        "authority": "City of Riverside Planning Division",
+        "sources": ["riverside-home-occupation-195", "riverside-home-occupation-195-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -13013,6 +13137,37 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get Stockton’s home permit number before applying for a business license",
+        "category": "permit",
+        "description": "For a covered business based in a Stockton residence, obtain the Home Occupation Permit from Planning. The city’s application directs you to enter the approved permit number in the detailed business-activity section of the Business License Tax Application.",
+        "authority": "City of Stockton Community Development Department",
+        "sources": ["stockton-home-occupation-195", "stockton-home-occupation-195-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -13149,6 +13304,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Confirm Sunnyvale’s Planning review for a home-based business license",
+        "category": "permit",
+        "description": "For a covered home occupation, Sunnyvale requires a city business license and a Community Development determination that the use meets the city’s home-occupation standards. Review the standards with Planning; the ordinary home work area is inside the dwelling, not the yard or garage, with an exception for detached habitable spaces.",
+        "authority": "City of Sunnyvale Planning Division",
+        "sources": ["sunnyvale-home-occupation-195"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -15237,23 +15423,34 @@
       },
       {
         "id": "home-occupation-permit",
-        "title": "Check the Pasadena home occupation permit",
+        "title": "Get Pasadena’s Home Occupation Permit approved before getting the business license",
         "category": "permit",
-        "authority": "City of Pasadena",
-        "description": "Pasadena's website states when a home occupation permit is required. Confirm that it covers your work, and the fee, before starting.",
-        "sources": ["cityofpasadena-4f659"],
+        "description": "For a covered business in a Pasadena residence, obtain the Home Occupation Permit approval through Code Compliance before obtaining the city business license. The city’s Finance instructions also call for signed permission from the property owner.",
+        "authority": "City of Pasadena Code Compliance",
+        "sources": ["cityofpasadena-4f659", "cityofpasadena-adfd7"],
         "appliesWhen": {
-          "field": "homeBased",
-          "op": "==",
-          "value": true
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
         },
         "schedule": {
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04"
+          "on": "2026-12-13",
+          "level": "page_only"
         },
-        "obligationType": "home_occupation"
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "id": "building-permit",
@@ -16136,6 +16333,37 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Check Tracy’s Home Occupation Permit before running a business from home",
+        "category": "permit",
+        "description": "For a covered business based at a Tracy residence, check the city’s Home Occupation Permit with zoning staff before opening. The city says a home business must fit the permit standards; a business license tax certificate by itself does not authorize a use that violates zoning.",
+        "authority": "City of Tracy Planning Division",
+        "sources": ["cityoftracy-355da", "tracy-home-occupation-195-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -16696,6 +16924,37 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Complete Manteca’s zoning review and home occupation application",
+        "category": "permit",
+        "description": "For a covered home occupation at your primary residence in Manteca, apply for the city’s home occupation review and obtain the city business license. Section 17.78 uses an administrative zoning conformance review before the home use; the general business license alone does not establish zoning compliance.",
+        "authority": "City of Manteca Community Development Department",
+        "sources": ["manteca-home-occupation-195", "manteca-5a842"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -27382,6 +27641,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Check the Planning standards in San Rafael’s home-business license review",
+        "category": "permit",
+        "description": "For an ordinary home occupation in San Rafael, check the home occupation standards in the Municipal Code before applying for the city business license. Planning reviews the home operation against those standards as part of the application. Staying within the ordinary standards is different from seeking special land-use permission.",
+        "authority": "City of San Rafael Planning Division",
+        "sources": ["san-rafael-home-occupation-195", "san-rafael-home-occupation-195-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
