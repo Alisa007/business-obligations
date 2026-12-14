@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import type { Plugin } from "esbuild";
-import { MARK } from "./src/data/hydrate";
+import { MARK, TABLE_INDEX_RADIX } from "./src/data/hydrate";
 
 /** Include recurring references as short as 16 characters; keep the occurrence floor to limit shared-table growth. */
 export const MIN_LENGTH = 16;
@@ -50,13 +50,13 @@ export function buildTable(docs: unknown[]): string[] {
     .map(([s]) => s);
 }
 
-/** A copy of `node` with every string in the table replaced by its marked index. */
+/** Base-36 indices keep most references short. A copy of `node` with every string in the table replaced by its marked index. */
 export function encode<T>(node: T, table: readonly string[]): T {
   const index = new Map(table.map((s, i) => [s, i]));
   const walk = (n: unknown): unknown => {
     if (typeof n === "string") {
       const i = index.get(n);
-      return i === undefined ? n : MARK + String(i);
+      return i === undefined ? n : MARK + i.toString(TABLE_INDEX_RADIX);
     }
     if (Array.isArray(n)) {
       return n.map(walk);

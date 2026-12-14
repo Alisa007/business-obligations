@@ -1,5 +1,6 @@
 /** Marks a string that the build replaced with its index in the shared string table (see `tsup.dedupe.ts`). */
 export const MARK = "\u0000";
+export const TABLE_INDEX_RADIX = 36;
 
 /**
  * Restores the strings the build moved into a shared table: every string value that starts with `MARK` is the index
@@ -8,7 +9,7 @@ export const MARK = "\u0000";
 export function hydrate<T>(data: T, table: readonly string[]): T {
   const walk = (node: unknown): unknown => {
     if (typeof node === "string") {
-      return node.startsWith(MARK) ? table[Number(node.slice(1))] : node;
+      return node.startsWith(MARK) ? table[Number.parseInt(node.slice(1), TABLE_INDEX_RADIX)] : node;
     }
     if (Array.isArray(node)) {
       for (let i = 0; i < node.length; i++) {

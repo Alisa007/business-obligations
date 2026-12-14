@@ -7507,8 +7507,8 @@
         "title": "Obtain the Siskiyou County business license",
         "category": "license",
         "authority": "Siskiyou County Treasurer-Tax Collector",
-        "description": "Get a license for covered business activity in unincorporated Siskiyou County. County licenses renew annually. The county sends renewal notices in the month before the renewal date; confirm the date on your license instead of assuming a single countywide day. If operating only in a city, use its rules.",
-        "sources": ["siskiyoucounty-b8b38"],
+        "description": "Get County Planning approval before applying in unincorporated areas. General license: $76 annually. Check your renewal notice and expiration date. Cities set their own rules.",
+        "sources": ["siskiyoucounty-b8b38", "co-111ab"],
         "schedule": {
           "frequency": "ongoing"
         },
@@ -7517,6 +7517,242 @@
         },
         "obligationType": "business_license",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "siskiyou.str-permit",
+        "title": "Get a Siskiyou vacation rental permit",
+        "category": "permit",
+        "authority": "Siskiyou County Planning Division",
+        "description": "Confirm parcel eligibility with Planning and obtain a VR Activity Permit before operating.",
+        "sources": ["sk-str", "sk-str-packet"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "siskiyou.str-inspection",
+        "title": "Arrange Siskiyou vacation rental inspections",
+        "category": "permit",
+        "authority": "Siskiyou County Planning Division",
+        "description": "Get Building and Environmental Health inspections. Attach proof of compliance.",
+        "sources": ["sk-str-packet"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "siskiyou.str-certificate",
+        "title": "Get a Siskiyou lodging tax certificate",
+        "category": "registration",
+        "authority": "Siskiyou County Treasurer-Tax Collector",
+        "description": "After tentative approval, get a lodging tax certificate and county business license before permit issuance.",
+        "sources": ["sk-str-packet"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "siskiyou.str-renewal",
+        "title": "Renew the Siskiyou vacation rental permit",
+        "category": "permit",
+        "authority": "Siskiyou County Planning Division",
+        "description": "File and pay at least two months before your three-year permit expires. Older conditional use permits follow their own terms.",
+        "sources": ["sk-str-packet"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "siskiyou.lodging-collection",
+        "title": "Collect Siskiyou lodging tax",
+        "category": "recordkeeping",
+        "authority": "Siskiyou County Treasurer-Tax Collector",
+        "description": "Collect 12% as covered rent is paid. Itemize the tax and give a receipt.",
+        "sources": ["sk-tot"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "siskiyou.lodging-return",
+        "title": "File and remit Siskiyou lodging tax",
+        "category": "filing",
+        "authority": "Siskiyou County Treasurer-Tax Collector",
+        "description": "File and remit by month-end after each calendar quarter, sooner if the county assigns a shorter period, or immediately when closing.",
+        "sources": ["sk-tot"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "siskiyou.burn-permit",
+        "title": "Check Siskiyou agricultural burn authorization",
+        "category": "permit",
+        "authority": "Siskiyou County Air Pollution Control District",
+        "description": "Check burn days and get a permit and authorization before burning. CAL FIRE issues permits within its jurisdiction in fire season; the district issues them outside fire season.",
+        "sources": ["sk-burn", "sk-burn-day"],
+        "appliesWhen": {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["111", "112", "113", "115113"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit"
+      },
+      {
+        "id": "siskiyou.mobile-food",
+        "title": "Apply for a Siskiyou mobile food permit",
+        "category": "permit",
+        "authority": "Siskiyou County Environmental Health",
+        "description": "Submit plans and required agreements. Occupiable units need an HCD insignia before approval. Get a county inspection before opening; ask about compact carts.",
+        "sources": ["sk-mobile-food"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["722330"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["mobile-food", "mobile-food-facility", "food-truck", "food-cart"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
+        "id": "siskiyou.temporary-food",
+        "title": "Apply for a Siskiyou temporary food permit",
+        "category": "permit",
+        "authority": "Siskiyou County Environmental Health",
+        "description": "File at least 14 days before event setup. Attach an existing county food permit for a possible fee waiver, not an application waiver.",
+        "sources": ["sk-event-food"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
       },
       {
         "id": "encroachment-permit",
