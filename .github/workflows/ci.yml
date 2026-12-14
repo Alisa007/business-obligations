@@ -55,8 +55,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Type-aware lint rules resolve the library's types from its build output.
+      # Type-aware lint rules resolve the library's and the UI package's types from their build output.
       - run: npm run build
+      - run: npm run build -w business-obligations-ui
       - run: npm run lint
 
   format:

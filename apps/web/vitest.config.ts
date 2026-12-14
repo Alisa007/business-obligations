@@ -1,15 +1,9 @@
-import { fileURLToPath } from "node:url";
+import { defaultClientConditions, defaultServerConditions } from "vite";
 import { defineConfig } from "vitest/config";
 
-// Resolve the workspace packages to their source so the tests do not depend on a prior build.
-const source = (path: string) => fileURLToPath(new URL(path, import.meta.url));
-
+// The workspace packages expose their TypeScript under the "source" export condition, so the tests need no build.
 export default defineConfig({
-  resolve: {
-    alias: {
-      "business-obligations-ui": source("../../packages/ui/src/index.ts"),
-      "business-obligations": source("../../packages/core/src/index.ts"),
-    },
-  },
+  resolve: { conditions: ["source", ...defaultClientConditions] },
+  ssr: { resolve: { conditions: ["source", ...defaultServerConditions] } },
   test: { include: ["src/**/*.test.ts"] },
 });
