@@ -33152,6 +33152,37 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Obtain Hollister’s Planning permit for a business based at home",
+        "description": "If a covered business is based at a residence inside Hollister, apply to the Planning Division for a Home Occupation Permit as well as using the business license process. For a cottage food business, the city asks for a copy of the applicable food authorization with the home permit application.",
+        "category": "permit",
+        "authority": "City of Hollister",
+        "sources": ["files-f0524"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -34996,6 +35027,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Include the Los Gatos home occupation form in your business license filing",
+        "description": "For a covered business based at a Los Gatos residence, include the Town’s Home Occupation Permit application in the business license application. Use the form listed in the Town’s development application directory.",
+        "category": "permit",
+        "authority": "Town of Los Gatos",
+        "sources": ["los-gatos-home-occupation-199"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -35174,12 +35236,12 @@
   {
     "name": "Canyon Country",
     "counties": ["Los Angeles"],
-    "status": "none",
+    "status": "unverified",
     "verified": {
-      "on": "2026-10-21"
+      "on": "2026-12-14"
     },
-    "sources": ["lacounty-gov-government"],
-    "note": "Canyon Country is an unincorporated Los Angeles County place rather than an independent municipality; apply county and applicable service-area requirements."
+    "sources": ["canyon-country-city-address-199", "la-county-city-boundaries-199"],
+    "note": "Canyon Country is not an independent city. Some addresses, including the community center, are in Santa Clarita. Verify the business address in the county District Locator before applying city or unincorporated county rules."
   },
   {
     "name": "City Of Industry",
@@ -37289,7 +37351,8 @@
         },
         "obligationType": "lodging_tax"
       }
-    ]
+    ],
+    "notRequired": ["business_license"]
   },
   {
     "name": "Calexico",
@@ -48615,6 +48678,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Apply to Gonzales Planning for a home occupation permit",
+        "description": "A covered business based at a residence within Gonzales needs a Home Occupation Permit issued by the Planning Department in addition to the city business license.",
+        "category": "permit",
+        "authority": "City of Gonzales",
+        "sources": ["gonzalesca-6fbd3"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -48990,6 +49084,37 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Obtain Gustine’s home occupation permit as well as the business license",
+        "description": "If you run a covered business from a Gustine residence, use the city’s home occupation permit process in addition to the business license process.",
+        "category": "permit",
+        "authority": "City of Gustine",
+        "sources": ["gustine-home-occupation-199"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -51049,6 +51174,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Use Livingston’s home occupation permit application",
+        "description": "For a covered business operated from a Livingston residence, use the city’s Home Occupation Permit application and review the home occupation restrictions on that form. Follow the city business license process as well.",
+        "category": "permit",
+        "authority": "City of Livingston",
+        "sources": ["livingston-home-occupation-199"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -55654,6 +55810,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Use San Juan Bautista’s Planning application for a home occupation",
+        "description": "For a covered business at a city residence, use the City of San Juan Bautista’s Home Occupation Permit application and check the residential operating standards. The city business license is a separate filing.",
+        "category": "permit",
+        "authority": "City of San Juan Bautista",
+        "sources": ["san-juan-bautista-home-occupation-199"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -58940,6 +59127,37 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Get Woodside’s home occupation permit and renew it with the business license",
+        "description": "Apply to Woodside Planning for a covered home occupation before operating. The permit is valid for one year; renew it alongside the Town business license. The town states that initial public notice does not repeat at renewal.",
+        "category": "permit",
+        "authority": "Town of Woodside",
+        "sources": ["woodside-home-occupation-199"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
