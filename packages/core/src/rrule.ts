@@ -6,7 +6,7 @@ import type { Frequency, RecurringFrequency } from "./types";
  * from it, so the frequency, the machine-readable due rule and the display text cannot disagree. Supported:
  *
  * - `FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15`: every May 15 (`BYMONTHDAY=-1` is the last day of the month);
- * - `X-WEEKEND=NEXT-MONDAY`: an annual single-date rule explicitly moves a weekend to Monday;
+ * - `X-WEEKEND=NEXT-MONDAY`: a fixed annual or multi-month rule explicitly moves a weekend to Monday;
  * - `INTERVAL=2` (biennial) and `INTERVAL=5` (every five years), anchored by an `anchor`;
  * - several months with one day, for quarterly and monthly cycles: `BYMONTH=1,4,7,10;BYMONTHDAY=-1`;
  * - no `BYMONTH`: relative to the entity's formation date (`BYMONTHDAY=1` or `-1` for the first or last day of
@@ -131,7 +131,7 @@ export function parseRRule(rrule: string, anchor?: ScheduleAnchor): Schedule {
   if (
     weekend &&
     (p.get("X-WEEKEND") !== "NEXT-MONDAY" ||
-      !/^\d{1,2}$/.test(p.get("BYMONTH") ?? "") ||
+      !/^\d{1,2}(?:,\d{1,2},\d{1,2},\d{1,2})?$/.test(p.get("BYMONTH") ?? "") ||
       !p.has("BYMONTHDAY") ||
       interval !== 1 ||
       anchor !== undefined ||
@@ -259,7 +259,10 @@ export function parseRRule(rrule: string, anchor?: ScheduleAnchor): Schedule {
     if (anchor) {
       throw new Error(`Invalid anchor "${anchor}" for recurrence rule "${rrule}"`);
     }
-    return { due: { type: "multi", dates }, frequency: cycle };
+    return {
+      due: { type: "multi", dates, ...(weekend ? { weekendRollForward: true } : {}) },
+      frequency: cycle,
+    };
   }
   const month = months[0]!;
   const due: Extract<Due, { type: "fixed" }> = {
@@ -358,7 +361,7 @@ export function toRRule(
     return day === undefined
       ? undefined
       : {
-          rrule: `FREQ=YEARLY;BYMONTH=${months.join(",")};BYMONTHDAY=${day}`,
+          rrule: `FREQ=YEARLY;BYMONTH=${months.join(",")};BYMONTHDAY=${day}${due.weekendRollForward ? ";X-WEEKEND=NEXT-MONDAY" : ""}`,
           ...(due.quarterOf ? { anchor: "formation_quarter" as const } : {}),
         };
   }
@@ -494,7 +497,7 @@ export function dueToRRule(due: Due | undefined, frequency: string): string | un
     !out ||
     out.anchor ||
     due?.type === "anniversary" ||
-    (due?.type === "fixed" && due.weekendRollForward) ||
+    ((due?.type === "fixed" || due?.type === "multi") && due.weekendRollForward) ||
     out.rrule.includes("INTERVAL")
   ) {
     return undefined;

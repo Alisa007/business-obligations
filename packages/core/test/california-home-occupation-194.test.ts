@@ -63,7 +63,7 @@ const rows = [
     "Irvine",
     "Orange",
     "Complete Irvine’s residential Home Occupation Permit section",
-    "https://secure.cityofirvine.org/businesslicenseapplication/",
+    "https://cityofirvine.gov/formdirectory/community-development/home-occupation-application",
     "residential Home Occupation Permit section",
   ],
   [

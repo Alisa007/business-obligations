@@ -117,7 +117,7 @@ describe("federal", () => {
     expect(get(undefined).frequency).toBe("monthly");
     expect(get(40_000).frequency).toBe("monthly");
     expect(get(60_000).frequency).toBe("per_event");
-    expect(get(120_000).deadline).toMatch(/Next business day/);
+    expect(get(120_000).deadline).toMatch(/Semiweekly/);
   });
 
   it("1099-NEC depends on the largest contractor payment", () => {

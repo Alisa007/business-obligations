@@ -1,5 +1,5 @@
 import { normalizeCity, normalizeCounty } from "../data";
-import type { ResolvedProfile, Rule } from "../types";
+import type { ItemDraft, ResolvedProfile, Rule } from "../types";
 
 const LA_FOOD_COUNTY = "https://publichealth.lacounty.gov/Eh/business/restaurants-retail-food-stores.htm";
 const COUNTY_MEHKO = "https://publichealth.lacounty.gov/eh/faq/microenterprise-home-kitchen-operation.htm";
@@ -130,7 +130,7 @@ export const californiaHomeFoodRule: Rule = {
     const cottage = californiaHomeFood(p) === "cottage";
     const countyRunsMeals =
       normalizeCounty(p.county) === "los angeles" && !californiaIndependentFoodOffice(p);
-    return {
+    const item: ItemDraft = {
       title: cottage
         ? "Check your cottage food registration or permit"
         : "Check local licensing for a microenterprise home kitchen",
@@ -155,6 +155,14 @@ export const californiaHomeFoodRule: Rule = {
             ...(countyRunsMeals ? [COUNTY_MEHKO] : []),
           ],
     };
+    return !cottage && normalizeCounty(p.county) === "sacramento"
+      ? {
+          ...item,
+          description:
+            "Sacramento County’s home kitchen pilot is in development. Applications are not open; check the county before preparing meals for sale.",
+          url: ["https://emd.saccounty.gov/us/en/microenterprise-home-kitchen-operations--mehko-.html"],
+        }
+      : item;
   },
 };
 

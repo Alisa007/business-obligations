@@ -34,7 +34,7 @@ const rows: readonly Row[] = [
     true,
     "home_occupation",
     "Submit Rocklin’s Home Business Permit for a residential location",
-    "https://www.rocklin.ca.us/sites/main/files/file-attachments/business_license_frequently_asked_questions_0.pdf",
+    "https://www.rocklin.ca.gov/DocumentCenter/View/1549",
   ],
   [
     "Rocklin",
@@ -42,7 +42,7 @@ const rows: readonly Row[] = [
     false,
     "certificate_of_occupancy",
     "Verify the Certificate of Occupancy for a Rocklin commercial building",
-    "https://www.rocklin.ca.us/sites/main/files/file-attachments/business_license_frequently_asked_questions_0.pdf",
+    "https://www.rocklin.ca.gov/DocumentCenter/View/460",
   ],
   [
     "Galt",

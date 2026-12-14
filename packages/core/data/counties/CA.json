@@ -673,9 +673,143 @@
     "idPrefix": "butte",
     "items": [
       {
+        "id": "butte-ca.str-permit",
+        "title": "Check Butte’s short-term rental permit",
+        "category": "permit",
+        "authority": "Butte County",
+        "description": "Get the county administrative permit before operating. Check residential occupancy, owner occupancy and parcel zoning. RVs and tents do not qualify.",
+        "sources": ["butte-str-permit"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "butte-ca.lodging-registration",
+        "title": "Register for Butte lodging tax",
+        "category": "registration",
+        "authority": "Butte County",
+        "description": "Register within 10 days of starting lodging operations and post the certificate. This is separate from the rental permit.",
+        "sources": ["butte-lodging-tax"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "butte-ca.lodging-return",
+        "title": "File Butte’s quarterly lodging tax",
+        "category": "filing",
+        "authority": "Butte County",
+        "description": "File even if no tax is due. The rate is 6%; check county instructions for Airbnb collections. Due April 30, July 31, October 31 and January 31.",
+        "sources": ["butte-lodging-tax"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "butte-ca.tourism-assessment",
+        "title": "File Butte’s separate tourism assessment",
+        "category": "filing",
+        "authority": "Butte County",
+        "description": "File the separate quarterly TBID form even at zero. The proprietor pays 2.5% on covered stays under 31 days; itemize separately if passed to guests.",
+        "sources": ["butte-lodging-tax"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "template": "county-ca-business-personal-property",
         "id": "butte-ca.business-personal-property",
         "sources": ["buttecounty-net-222-assessor", "boe-b2365"]
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Check Butte County’s home occupation permit for an unincorporated address",
+        "category": "permit",
+        "authority": "Butte County Planning Department",
+        "description": "Butte County does not issue general business licenses for unincorporated addresses. Its Planning Department lists a Home Occupation Permit that may apply; review the county form rather than a nearby city’s home business application.",
+        "sources": ["buttecounty-c67b7"],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
       },
       {
         "template": "county-ca-local-zoning-2",
@@ -952,11 +1086,11 @@
       },
       {
         "id": "local-home-occupation",
-        "title": "Check the home occupation permit (Colusa County)",
+        "title": "Check Colusa County’s home occupation permit or registration",
         "category": "permit",
-        "authority": "County of Colusa",
-        "description": "The state's CalGOLD permit database lists a home occupation permit for Colusa County. It covers the unincorporated area; inside a city, ask the city.",
-        "sources": ["countyofcolusa-f03e8"],
+        "authority": "Colusa County Planning Department",
+        "description": "In unincorporated Colusa County, check the administrative permit before opening. A qualifying indoor business using only office equipment or producing items may instead register with Planning if it meets the County’s conditions, including no employees, signs, display or storage. The City of Colusa has different rules.",
+        "sources": ["colusa-county-home-occupation-208", "colusa-county-home-occupation-208-reference"],
         "appliesWhen": {
           "field": "homeBased",
           "op": "==",
@@ -966,10 +1100,12 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-14",
+          "level": "page_only"
         },
-        "obligationType": "home_occupation"
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "local-food-health",
@@ -1793,6 +1929,29 @@
         "sources": ["countyofglenn-c7814", "boe-b2365"]
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Use Glenn County’s home occupation permit packet",
+        "category": "permit",
+        "authority": "Glenn County Planning and Community Development Services Agency",
+        "description": "For a covered business based at an unincorporated Glenn County residence, use the County Planning home occupation application. If growth takes the business outside the standards, ask whether it needs conditional use approval or a location in another zone. Do not use an incorporated city’s form.",
+        "sources": ["glenn-county-home-occupation-208"],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "template": "county-ca-local-zoning-2",
         "sources": ["countyofglenn-4af5f"]
       },
@@ -2060,6 +2219,29 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "humboldt-ca.home-occupation-check",
+        "title": "Check Humboldt County’s home occupation approval before applying",
+        "description": "For a home-based business at a confirmed unincorporated Humboldt County address, check with County Planning whether to use the Address of Convenience and/or Home Occupation Permit form. The county says a Home Occupation Permit may be required in addition to the home-based business license; do not assume the same approval for every address or activity.",
+        "category": "permit",
+        "authority": "Humboldt County Planning",
+        "sources": ["humboldtgov-dd13d"],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -2734,6 +2916,29 @@
         "sources": ["lakecountyca-5f548", "boe-b2365"]
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Check Lake County’s parcel-specific home occupation standards",
+        "category": "permit",
+        "authority": "Lake County Community Development Department",
+        "description": "For a home business in unincorporated Lake County, use the County’s home occupation zoning terms before operating. Rules on detached workspaces and on-site employees differ by zoning district and lot size. Ask Planning which approval applies, especially if the business needs an exception to the published visiting-hour limits.",
+        "sources": ["lake-home-occupation-206", "lake-home-occupation-206-reference"],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "template": "county-ca-local-hazmat-3",
         "id": "lake.local-hazmat",
         "sources": ["lakecountyca-b2895"]
@@ -3304,7 +3509,7 @@
         "title": "Check Los Angeles County’s community-event food permit or exemption",
         "category": "permit",
         "authority": "Los Angeles County Department of Public Health",
-        "description": "For a community event serving or selling food in the county health department’s service area, use the Community Events Program for the organizer and participating vendors. The county distinguishes an event organizer permit, temporary food facility approvals, and exemption certification for qualifying events. Plan to submit the applicable paperwork and fees at least 14 days before the event. Long Beach, Pasadena and Vernon use their own health authorities.",
+        "description": "Use the county Community Events Program for organizer and temporary food facility permits or qualifying exemptions. Submit organizer applications at least 30 days before the event; filings less than 14 calendar days ahead incur a late fee. Check vendor instructions separately. Long Beach, Pasadena and Vernon have their own health authorities.",
         "sources": ["publichealth-1744a", "publichealth-b3f04"],
         "appliesWhen": {
           "all": [
@@ -3593,6 +3798,60 @@
           "level": "check"
         },
         "obligationType": "property_tax_return"
+      },
+      {
+        "id": "marin-short-term-license",
+        "title": "Check Marin’s short-term rental license",
+        "category": "permit",
+        "authority": "Marin County Planning Division",
+        "description": "Renting a home for under 30 days? Join the waitlist unless invited. Check caps and exemptions. Hotels are exempt.",
+        "sources": ["marin-short-term-license"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "marin-lodging-tax-certificate",
+        "title": "Get Marin’s lodging tax certificate",
+        "category": "registration",
+        "authority": "Marin County Tax Collector",
+        "description": "Get a business license, then post a free tax certificate for each property. Register within 30 days of starting. File monthly returns separately.",
+        "sources": ["marin-lodging-tax-certificate"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "marin-ca.transient-occupancy-tax-return",
@@ -3918,6 +4177,29 @@
       {
         "template": "county-ca-business-personal-property",
         "sources": ["mendocinocount-a25ec", "boe-b2365"]
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Use Mendocino County’s home occupation business-license checklist",
+        "category": "permit",
+        "authority": "Mendocino County Planning and Building Services",
+        "description": "For a fixed home business in unincorporated Mendocino County, use the Planning and Building Services checklist with the license application. The checklist calls for the home address rather than a P.O. box and lists a separate one-time home occupation processing fee. Check which zoning division covers the parcel; this checklist does not replace the license or any other applicable approval.",
+        "sources": ["mendocino-home-occupation-206", "mendocino-home-occupation-206-reference"],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "unincorporated-business-license",
@@ -5019,6 +5301,33 @@
     "idPrefix": "nevada-ca",
     "items": [
       {
+        "id": "nevada-ca.str-zoning",
+        "title": "Check Nevada County’s short-term rental eligibility",
+        "category": "permit",
+        "authority": "Nevada County",
+        "description": "Allowed rooms and primary residences need no Planning permit; structures still need residential approval. Check deed restrictions and ADU exceptions before listing.",
+        "sources": ["nevada-rental-zoning"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "template": "county-ca-business-personal-property",
         "sources": ["mynevadacounty-4ad0f", "boe-b2365"]
       },
@@ -5691,6 +6000,62 @@
     "notRequired": ["business_license"],
     "idPrefix": "plumas",
     "items": [
+      {
+        "id": "plumas-ca.lodging-registration",
+        "title": "Register for Plumas lodging tax",
+        "category": "registration",
+        "authority": "Plumas County",
+        "description": "Register within 10 days of starting lodging operations and post the certificate. Report ownership or address changes.",
+        "sources": ["plumas-lodging-tax"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "plumas-ca.lodging-return",
+        "title": "File Plumas’s quarterly lodging tax",
+        "category": "filing",
+        "authority": "Plumas County",
+        "description": "File even at zero. The tax is 9%; use the county form with the extra 3% tourism assessment only if applicable. Check your period and due date; weekends and county holidays roll forward.",
+        "sources": ["plumas-lodging-tax"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["plumascounty-us-75-assessor", "boe-b2365"]
@@ -7546,6 +7911,29 @@
         "sources": ["sanjoaquin-96753", "boe-b2365"]
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Use San Joaquin County’s home occupation license category",
+        "category": "license",
+        "authority": "San Joaquin County Planning Division",
+        "description": "For a covered home business at an unincorporated address, choose the Home Occupation Business License rather than the general storefront application. Initial applications start with County Planning; renewals go to the Treasurer-Tax Collector. This is a license category, not a second county business license.",
+        "sources": ["san-joaquin-home-occupation-207"],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "id": "transient-occupancy-tax-return",
         "title": "File the San Joaquin County transient occupancy tax return",
         "category": "filing",
@@ -7584,13 +7972,13 @@
         "title": "Obtain the San Joaquin County business license",
         "category": "license",
         "authority": "San Joaquin County Treasurer-Tax Collector",
-        "description": "Use the county license application for a covered business based in or conducting business in unincorporated San Joaquin County. Renew annually by the expiration shown on the license. The county requires a new application if the license has not been renewed within 90 days after expiration; do not treat that as an extension of the license.",
-        "sources": ["sjgov-57bef", "permits-e3406"],
+        "description": "Use the county license application for a covered business based in or conducting business in unincorporated San Joaquin County. Renew annually by the expiration shown on the license. The county requires a new application if the license has not been renewed within 90 days after expiration; do not treat that as an extension of the license. For a home-based location, select the county's Home Occupation Business License category for the initial filing.",
+        "sources": ["sjgov-57bef", "permits-e3406", "san-joaquin-home-occupation-207"],
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-10"
+          "on": "2026-12-14"
         },
         "obligationType": "business_license",
         "requiresUnincorporatedLocation": true
@@ -8151,7 +8539,7 @@
         "title": "Check San Mateo County mobile food permit and prior-plan exception",
         "category": "permit",
         "authority": "San Mateo County Health Environmental Health Services",
-        "description": "Apply for San Mateo County’s mobile food operating permit. If you are taking over the unit from another owner, follow the new application and plan review process even if the seller’s permit is current. Outside a takeover, an eligible current California county operating permit or one that expired less than one year ago may avoid repeat plan review, but does not authorize vending in San Mateo County. For an occupiable unit with plumbing or electricity, obtain California Housing and Community Development clearance before the county can issue the permit.",
+        "description": "Compact carts up to 5 × 5 ft (stock included) may be exempt if selling only packaged shelf-stable food or whole uncooked produce. Otherwise apply. On takeover, follow the new application and plan review process even if the seller’s permit is current. Outside a takeover, a CA county permit current or expired less than one year ago may waive plan review but does not authorize vending in San Mateo County. Occupiable units with plumbing or electricity need HCD clearance.",
         "sources": ["smchealth-10b4a"],
         "appliesWhen": {
           "any": [
@@ -8254,7 +8642,7 @@
         "category": "permit",
         "authority": "San Mateo County Environmental Health Services",
         "description": "For a covered public event with temporary food vendors, have the coordinator submit one packet with the coordinator application and all vendor applications to Environmental Health at least 14 calendar days before the event. Follow the event program’s current submission instructions; annual mobile food renewal is a separate process.",
-        "sources": ["smchealth-15023", "smchealth-1c9a8"],
+        "sources": ["smchealth-15023"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
@@ -9243,8 +9631,8 @@
         "title": "Obtain the Siskiyou County business license",
         "category": "license",
         "authority": "Siskiyou County Treasurer-Tax Collector",
-        "description": "Get a license for covered business activity in unincorporated Siskiyou County. County licenses renew annually. The county sends renewal notices in the month before the renewal date; confirm the date on your license instead of assuming a single countywide day. If operating only in a city, use its rules.",
-        "sources": ["siskiyoucounty-635e2", "siskiyoucounty-b8b38"],
+        "description": "Get County Planning approval before applying in unincorporated areas. General license: $76 annually. The county mails notices the month before the renewal date. Check your license for the date; cities set their own rules.",
+        "sources": ["siskiyoucounty-b8b38"],
         "schedule": {
           "frequency": "ongoing"
         },
@@ -9253,6 +9641,242 @@
         },
         "obligationType": "business_license",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "siskiyou.str-permit",
+        "title": "Get a Siskiyou vacation rental permit",
+        "category": "permit",
+        "authority": "Siskiyou County Planning Division",
+        "description": "Confirm parcel eligibility with Planning and obtain a VR Activity Permit before operating.",
+        "sources": ["sk-str", "sk-str-packet"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "siskiyou.str-inspection",
+        "title": "Arrange Siskiyou vacation rental inspections",
+        "category": "permit",
+        "authority": "Siskiyou County Planning Division",
+        "description": "Get Building and Environmental Health inspections. Attach proof of compliance.",
+        "sources": ["sk-str-packet"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "siskiyou.str-certificate",
+        "title": "Get a Siskiyou lodging tax certificate",
+        "category": "registration",
+        "authority": "Siskiyou County Treasurer-Tax Collector",
+        "description": "After tentative approval, get a lodging tax certificate and county business license before permit issuance.",
+        "sources": ["sk-str-packet"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "siskiyou.str-renewal",
+        "title": "Renew the Siskiyou vacation rental permit",
+        "category": "permit",
+        "authority": "Siskiyou County Planning Division",
+        "description": "File and pay at least two months before your three-year permit expires. Older conditional use permits follow their own terms.",
+        "sources": ["sk-str-packet"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "siskiyou.lodging-collection",
+        "title": "Collect Siskiyou lodging tax",
+        "category": "recordkeeping",
+        "authority": "Siskiyou County Treasurer-Tax Collector",
+        "description": "Collect 12% as covered rent is paid. Itemize the tax and give a receipt.",
+        "sources": ["sk-tot"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "siskiyou.lodging-return",
+        "title": "File and remit Siskiyou lodging tax",
+        "category": "filing",
+        "authority": "Siskiyou County Treasurer-Tax Collector",
+        "description": "File and remit by month-end after each calendar quarter, sooner if the county assigns a shorter period, or immediately when closing.",
+        "sources": ["sk-tot"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "siskiyou.burn-permit",
+        "title": "Check Siskiyou agricultural burn authorization",
+        "category": "permit",
+        "authority": "Siskiyou County Air Pollution Control District",
+        "description": "Check burn days and get a permit and authorization before burning. CAL FIRE issues permits within its jurisdiction in fire season; the district issues them outside fire season.",
+        "sources": ["sk-burn", "sk-burn-day"],
+        "appliesWhen": {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["111", "112", "113", "115113"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "air_permit"
+      },
+      {
+        "id": "siskiyou.mobile-food",
+        "title": "Apply for a Siskiyou mobile food permit",
+        "category": "permit",
+        "authority": "Siskiyou County Environmental Health",
+        "description": "Submit plans and required agreements. Occupiable units need an HCD insignia before approval. Get a county inspection before opening; ask about compact carts.",
+        "sources": ["sk-mobile-food"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["722330"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["mobile-food", "mobile-food-facility", "food-truck", "food-cart"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
+        "id": "siskiyou.temporary-food",
+        "title": "Apply for a Siskiyou temporary food permit",
+        "category": "permit",
+        "authority": "Siskiyou County Environmental Health",
+        "description": "File at least 14 days before event setup. Attach an existing county food permit for a possible fee waiver, not an application waiver.",
+        "sources": ["sk-event-food"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
       },
       {
         "id": "encroachment-permit",
@@ -9403,6 +10027,33 @@
         "obligationType": "property_tax_return"
       },
       {
+        "id": "solano-short-term-permit",
+        "title": "Check Solano’s short-term rental permit",
+        "category": "permit",
+        "authority": "Solano County Planning Services",
+        "description": "For stays of 30 days or less, use the resident or nonresident permit route before listing. Get a separate business license and tax certificate.",
+        "sources": ["solano-short-term-permit"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "id": "transient-occupancy-tax-return",
         "title": "File the Solano County transient occupancy tax return",
         "category": "filing",
@@ -9531,8 +10182,8 @@
         "title": "Check whether to obtain and renew a Solano County business license",
         "category": "license",
         "authority": "Solano County Department of Resource Management",
-        "description": "For a covered unincorporated location, obtain Planning’s Business License Zoning Clearance before submitting the application. Exemptions include some agricultural businesses and certain service providers that have no fixed unincorporated location and hold a valid California city or county license. Renew before the annual expiration on your license, with the completed renewal notice, owner questionnaire, declaration and fee. If relevant ownership or operating details changed, check whether a new application is required. A lapse of more than 60 days requires a new application.",
-        "sources": ["solanocounty-e045b", "ecode360-com-51330916"],
+        "description": "For a covered unincorporated location, obtain Planning’s Business License Zoning Clearance before submitting the application. Exemptions include some agricultural businesses and certain service providers that have no fixed unincorporated location and hold a valid California city or county license. Renew before the annual expiration on your license, with the completed renewal notice, owner questionnaire, declaration and fee. If relevant ownership or operating details changed, check whether a new application is required. A lapse of more than 60 days requires a new application. A qualifying home occupation does not require a zoning use permit, but it still requires a county business license before starting and Planning checks the applicable operating standards.",
+        "sources": ["solanocounty-e045b", "ecode360-com-51330916", "solano-home-license-213"],
         "schedule": {
           "frequency": "ongoing"
         },
@@ -9646,6 +10297,29 @@
       {
         "template": "county-ca-business-personal-property",
         "sources": ["sonomacounty-d9e52", "boe-b2365"]
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Check Permit Sonoma’s home occupation zoning pathway",
+        "category": "permit",
+        "authority": "Permit Sonoma",
+        "description": "For a home business outside incorporated cities, check the applicable inland or coastal zoning standards with Permit Sonoma. The coastal rules call for an application describing the nature and scope of the home occupation. Inland zoning distinguishes the home occupation standards and applicable parcel review. Do not use a City of Sonoma application for an unincorporated address.",
+        "sources": ["sonoma-home-occupation-206", "sonoma-home-occupation-206-reference"],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "transient-occupancy-tax-return",
@@ -10557,6 +11231,88 @@
     "notRequired": ["business_license"],
     "idPrefix": "tuolumne",
     "items": [
+      {
+        "id": "tuolumne-ca.str-fire-inspection",
+        "title": "Arrange Tuolumne’s short-term rental fire inspection",
+        "category": "permit",
+        "authority": "Tuolumne County",
+        "description": "Submit the county application and pass the fire and life safety inspection. Renew the inspection every two years; it is not a tax certificate renewal.",
+        "sources": ["tuolumne-str-inspection"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "fire_permit",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "tuolumne-ca.lodging-registration",
+        "title": "Get a Tuolumne lodging tax certificate",
+        "category": "registration",
+        "authority": "Tuolumne County",
+        "description": "Obtain the tax certificate before using a property as a short-term rental. Update changes; the certificate does not renew.",
+        "sources": ["tuolumne-lodging-tax"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "tuolumne-ca.lodging-return",
+        "title": "File Tuolumne’s quarterly lodging tax",
+        "category": "filing",
+        "authority": "Tuolumne County",
+        "description": "Remit 12% for covered lodging. File quarterly by April 30, July 31, October 31 and January 31; do not tax Airbnb-collected rents again.",
+        "sources": ["tuolumne-lodging-tax"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["tuolumnecounty-812fb", "boe-b2365"]

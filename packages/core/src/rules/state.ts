@@ -1,7 +1,9 @@
+import { californiaNonprofit } from "./state-california-nonprofit";
+import { CA_FTB_NEXUS, caEntityTaxReason, californiaEntityTax } from "./state-california-entity-tax";
 import { capitalized, ENTITY_NAMES } from "../entity-names";
 import { californiaFictitiousName } from "./state-california-fictitious-name";
 import { californiaIndustryWageChecks } from "./state-california-industry-wages";
-import { employerItems } from "./state-employer";
+import { caNonresidentWithholding, employerItems } from "./state-employer";
 import { formationFeeDetails } from "./state-formation-fees";
 import { louisianaIncomeReturns, louisianaSalesTax } from "./state-louisiana";
 import { describeFee, feeCost, penaltyOf } from "../fee";
@@ -27,7 +29,6 @@ import {
   isSoleProprietorship,
   isUnincorporated,
   sellsGoods,
-  taxedAsCorporation,
 } from "../entity";
 
 // The workplace notices and sick-leave pages are the Department of Industrial Relations', not the EDD's.
@@ -71,26 +72,11 @@ const FREE = (note: string) => ({ basis: "free" as const, amount: 0, currency: "
 const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
 
 const CONDITIONAL = { kind: "prompt", verificationLevel: "page_only" } as const;
-const CA_FTB = "California Franchise Tax Board";
-const CA_LLC = "https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html";
-const CA_FTB_NEXUS = "https://www.ftb.ca.gov/file/business/doing-business-in-california.html";
-const CA_CORPORATIONS = "https://www.ftb.ca.gov/forms/misc/1060.html";
-const CA_SB122 = "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/index.html";
 const CA_MARKETPLACE = "https://cdtfa.ca.gov/formspubs/pub51/getting-started-and-filing-your-return.htm";
 const CA_SOS_STATEMENT = "https://www.sos.ca.gov/business-programs/business-entities/statements";
 
 const caRegistration = (p: ResolvedProfile) =>
   p.californiaRegistrationDate ?? (p.formationState === "CA" ? p.formationDate : undefined);
-const caEntityTaxReason = (p: ResolvedProfile): string | undefined =>
-  p.formationState === "CA" || p.californiaRegistrationDate
-    ? "Entity formed or registered in California"
-    : operating(p).some((x) => x.state === "CA") || p.californiaDoingBusiness
-      ? "Entity does business in California"
-      : undefined;
-
-const californiaLLCFee = (income: number) =>
-  income >= 5_000_000 ? 11_790 : income >= 1_000_000 ? 6_000 : income >= 500_000 ? 2_500 : 900;
-
 const registeredAgent = (state: string, reason: string): ItemDraft => {
   const s = info(state);
   return {
@@ -124,6 +110,7 @@ function entityTaxStatus(p: ResolvedProfile, d: EntityTaxDetail): string {
 }
 
 export const stateRules: Rule[] = [
+  californiaNonprofit,
   {
     id: "state.formation",
     description: "Formation filing for entities not yet formed",
@@ -332,105 +319,7 @@ export const stateRules: Rule[] = [
       });
     },
   },
-  {
-    id: "state.ca-franchise-tax",
-    description: "California minimum franchise tax, annual tax and LLC fee",
-    inputs: [
-      "entityType",
-      "state",
-      "isFormed",
-      "formationState",
-      "multistate",
-      "llcTaxClassification",
-      "sCorpElection",
-      "californiaRegistrationDate",
-      "californiaDoingBusiness",
-      "firstTaxYearStartDate",
-      "californiaLlcTotalIncomeUsd",
-    ],
-    when: (p) => p.isFormed && !!caEntityTaxReason(p) && (isLlcLike(p) || (isCorpLike(p) && !isNonprofit(p))),
-    items: (p) => {
-      const corp = taxedAsCorporation(p);
-      const llc = isLlcSubtype(p);
-      const first = p.firstTaxYearStartDate;
-      const year = first ? Number(first.slice(0, 4)) : undefined;
-      const sb122 = !corp && year !== undefined && year >= 2027 && year <= 2029;
-      const reason = caEntityTaxReason(p)!;
-      const out: ItemDraft[] = [
-        {
-          title: corp ? "Review California minimum franchise tax" : "Pay California annual entity tax",
-          category: "payment",
-          jurisdiction: "state",
-          state: "CA",
-          authority: CA_FTB,
-          description: corp
-            ? "The minimum is generally $800. A newly incorporated or qualified corporation generally does not owe the minimum in its first taxable year, but still owes any applicable income tax. LLCs taxed as corporations should verify their treatment with FTB."
-            : "The annual tax is generally $800. Under SB 122, qualifying newly formed LLCs not taxed as corporations, LPs and LLPs pay $400 for the first taxable year if it begins in 2027, 2028 or 2029, then $800 in later years. Verify short-year exceptions with FTB.",
-          ...(!corp && llc
-            ? {
-                rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=3",
-                anchor: "fiscal_year_start" as const,
-                deadline:
-                  "Generally the 15th day of the 4th month of the tax year; verify the initial short-year deadline",
-              }
-            : {
-                frequency: "ongoing" as const,
-                deadline: "Check the FTB instructions for your California entity type and tax year",
-              }),
-          cost: corp
-            ? VARIES("The first-year minimum may not apply; applicable income tax is separate.")
-            : sb122
-              ? VARIES(
-                  "The first taxable year provided is in the SB 122 window: $400 if the new entity qualifies, then $800 in later years.",
-                )
-              : VARIES(
-                  first === undefined
-                    ? "Generally $800; $400 for an eligible first taxable year beginning in 2027–2029."
-                    : "Generally $800; the first taxable year provided is outside the SB 122 reduction window.",
-                ),
-          reason,
-          url: corp
-            ? [CA_CORPORATIONS, CA_FTB_NEXUS]
-            : [
-                llc
-                  ? CA_LLC
-                  : p.entityType === "lp"
-                    ? "https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html"
-                    : "https://www.ftb.ca.gov/file/business/types/limited-liability-company/limited-liability-partnership.html",
-                CA_SB122,
-                CA_FTB_NEXUS,
-              ],
-        },
-      ];
-      const income = p.californiaLlcTotalIncomeUsd;
-      if (llc && !corp && (income === undefined || income >= 250_000)) {
-        out.push({
-          key: "llc-fee",
-          title:
-            income === undefined
-              ? "Check whether the California LLC fee applies (Form 3536)"
-              : "Pay California LLC fee (Form 3536)",
-          category: "payment",
-          jurisdiction: "state",
-          state: "CA",
-          authority: CA_FTB,
-          description:
-            "The tiered fee uses total income from or attributable to California, including applicable cost of goods sold, not total worldwide revenue. It applies at $250,000 or more.",
-          ...(income === undefined
-            ? { ...CONDITIONAL, frequency: "ongoing" as const }
-            : { rrule: "FREQ=YEARLY;BYMONTHDAY=15;X-MONTHS=5", anchor: "fiscal_year_start" as const }),
-          deadline: "Estimated fee due the 15th day of the 6th month of the tax year",
-          cost:
-            income === undefined
-              ? VARIES("Calculate California-source total income before choosing a fee tier.")
-              : { basis: "flat", amount: californiaLLCFee(income), currency: "USD" },
-          reason: income === undefined ? reason : `California-source total income is ${usd(income)}`,
-          url: [CA_LLC, "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2024/06.html"],
-        });
-      }
-      return out;
-    },
-  },
+  californiaEntityTax,
   {
     id: "state.business-license",
     description: "General state business license",
@@ -525,11 +414,21 @@ export const stateRules: Rule[] = [
             jurisdiction: "state" as const,
             state: x.state,
             authority: agency.name,
-            description: "Required before making taxable sales; register with the state tax agency.",
+            description:
+              x.state === "CA"
+                ? "Register with CDTFA before making taxable sales. A permit is generally required for each California site where you customarily negotiate sales with customers. If buying a business, obtain your own permit and request tax and fee clearance before closing; the old permit does not transfer."
+                : "Required before making taxable sales; register with the state tax agency.",
             frequency: "once" as const,
             ...feeCost({ feeDetail: s.salesTax.permitFee }),
             reason,
-            url: s.links.salesTax,
+            url:
+              x.state === "CA"
+                ? [
+                    ...s.links.salesTax,
+                    "https://cdtfa.ca.gov/lawguides/vol1/sutr/1699.html",
+                    "https://cdtfa.ca.gov/services/permits-licenses.htm",
+                  ]
+                : s.links.salesTax,
           },
           {
             title: `File sales tax returns and remit tax (${s.name})`,
@@ -875,6 +774,7 @@ export const extraStateRules: Rule[] = [
   },
 
   californiaIndustryWageChecks,
+  caNonresidentWithholding,
   {
     id: "state.ca-llc-return",
     description: "California Form 568, separate from annual LLC tax and estimated fee",
@@ -893,13 +793,14 @@ export const extraStateRules: Rule[] = [
       kind: "prompt",
       verificationLevel: "page_only",
       description:
-        "An LLC classified as a partnership generally files Form 568 by the 15th day of the third month after its tax year ends. A disregarded single-member LLC generally files by the 15th day of the third month if its owner is a pass-through entity, or the fourth month for other owners, measured after the owner’s tax year ends. A weekend or holiday moves the deadline to the next business day. The return is separate from Form 3522 annual tax and any Form 3536 estimated fee.",
+        "An LLC classified as a partnership generally files Form 568 by the 15th day of the third month after its tax year ends. A disregarded single-member LLC generally files by the 15th day of the third month if its owner is a pass-through entity, or the fourth month for other owners, measured after the owner’s tax year ends. A weekend or holiday moves the deadline to the next business day. The return is separate from Form 3522 annual tax and any Form 3536 estimated fee. An eligible first taxable period of 15 days or less with no business conducted in California may not require a return, tax or fee for that period. Do not infer eligibility from the formation date alone.",
       rrule: "FREQ=YEARLY",
       anchor: "assigned",
       deadline: "Original due date depends on tax classification and the tax year-end",
       reason: "LLC registered or doing business in California",
       url: [
         "https://www.ftb.ca.gov/forms/2025/2025-568-booklet.html",
+        "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/11.html",
         "https://www.ftb.ca.gov/file/when-to-file/due-dates-business.html",
       ],
     }),

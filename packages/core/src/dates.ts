@@ -96,16 +96,17 @@ export function nextDueDate(due: Due, ctx: DueContext): string | undefined {
         return undefined;
       }
       const all = due.dates
-        .map((d) => firstOccurrence(ctx.asOf, d.month, d.day, () => true))
+        .map((d) => firstOccurrence(ctx.asOf, d.month, d.day, () => true, due.weekendRollForward))
         .filter((d): d is string => !!d)
         .sort();
       return all[0];
     }
     case "relative": {
-      const year = Number(ctx.asOf.slice(0, 4));
+      const floor = due.notBefore && due.notBefore > ctx.asOf ? due.notBefore : ctx.asOf;
+      const year = Number(floor.slice(0, 4));
       const reach = (ctx.intervalYears ?? (ctx.biennial ? 2 : 1)) + 3;
       return relativeDates(due, ctx, year, year + reach)
-        .filter((d) => d >= ctx.asOf)
+        .filter((d) => d >= floor)
         .sort()[0];
     }
     case "anniversary": {
@@ -156,7 +157,10 @@ function relativeDates(due: RelativeDue, ctx: Partial<DueContext>, from: number,
     const m = (total % 12) + 1;
     const day = due.day === -1 ? lastDay(y, m) : Math.min(due.day ?? dayOfReference, lastDay(y, m));
     const date = iso(y, m, day);
-    out.push(due.daysAfter ? addDays(date, due.daysAfter) : date);
+    const adjusted = due.daysAfter ? addDays(date, due.daysAfter) : date;
+    if (!due.notBefore || adjusted >= due.notBefore) {
+      out.push(adjusted);
+    }
   };
   if (due.from === "fiscal_year_start" || due.from === "fiscal_year_end") {
     if (ctx.biennial || (ctx.intervalYears ?? 0) > 2) {
@@ -237,9 +241,9 @@ export function occurrencesBetween(
         }
         break;
       }
-      for (let y = y0; y <= y1; y++) {
+      for (let y = y0 - (due.weekendRollForward ? 1 : 0); y <= y1; y++) {
         for (const d of due.dates) {
-          push(iso(y, d.month, Math.min(d.day, lastDay(y, d.month))));
+          push(fixedDate(y, d.month, d.day, due.weekendRollForward));
         }
       }
       break;

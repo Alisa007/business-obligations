@@ -7,6 +7,7 @@ import {
   findCity,
   findCounty,
   normalizeCounty,
+  normalizeCity,
   stateInfo,
   type CityLookup,
   type CountyLookup,
@@ -363,6 +364,32 @@ export const localRules: Rule[] = [
       const s = stateInfo(p.state);
       if (p.state === "CA") {
         const outsideCity = unincorporatedLocation(p);
+        const businessCity = normalizeCity(p.city);
+        const countyLicenseCities = ["malibu", "santa clarita", "westlake village"];
+        if (
+          normalizeCounty(p.county) === "los angeles" &&
+          (outsideCity === true || countyLicenseCities.includes(businessCity))
+        ) {
+          const sources = [
+            "https://ttc.lacounty.gov/business-license-requirements-2/",
+            "https://ttc.lacounty.gov/business-license-general-information/",
+          ];
+          return {
+            title: "Check Los Angeles County’s list of licensed business activities",
+            description:
+              "Los Angeles County licenses listed activities, not every business, at addresses in unincorporated Los Angeles County and in Malibu, Santa Clarita and Westlake Village. Use the County’s address and activity checks before applying. A county health permit, city zoning approval or another activity-specific permit is separate.",
+            category: "license",
+            jurisdiction: "county",
+            authority: "Los Angeles County Treasurer and Tax Collector",
+            state: p.state,
+            frequency: "once",
+            kind: "prompt",
+            verificationLevel: "page_only",
+            reason: "Check the business address and activity with Los Angeles County",
+            url: sources,
+            provenance: { confidence: "checked", checkedOn: "2026-12-14", sources },
+          };
+        }
         const hasCityRequirement =
           outsideCity !== true &&
           applicable(findCity(p.state, p.city, p.county)?.items ?? [], p).some(

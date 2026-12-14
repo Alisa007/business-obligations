@@ -37,6 +37,14 @@ describe("shared string table for local data", () => {
     expect(hydrate(structuredClone(encoded), table)).toEqual(doc);
   });
 
+  it("keeps base-36 references unambiguous across digit boundaries", () => {
+    const table = Array.from({ length: 37 }, (_, i) => `entry-${i}`);
+    const doc = [table[9], table[10], table[35], table[36], "10", "z"];
+    const encoded = encode(doc, table);
+    expect(encoded).toEqual([`${MARK}9`, `${MARK}a`, `${MARK}z`, `${MARK}10`, "10", "z"]);
+    expect(hydrate(structuredClone(encoded), table)).toEqual(doc);
+  });
+
   it("round-trips every city and county file unchanged", () => {
     const docs = ["cities", "counties"].flatMap((dir) =>
       fs

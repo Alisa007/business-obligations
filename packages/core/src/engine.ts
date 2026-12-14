@@ -418,9 +418,15 @@ function settle(draft: DraftBody): SettledDraft {
     }
     return draft;
   }
-  const { rrule, anchor, ...rest } = draft;
+  const { rrule, anchor, dueNotBefore, ...rest } = draft;
   const { frequency, due } = parseRRule(rrule, anchor);
-  return { ...rest, frequency, ...(due ? { due } : {}) };
+  return {
+    ...rest,
+    frequency,
+    ...(due
+      ? { due: due.type === "relative" && dueNotBefore ? { ...due, notBefore: dueNotBefore } : due }
+      : {}),
+  };
 }
 
 /** Evaluates a profile and returns items together with the resolved profile and disclaimer. */

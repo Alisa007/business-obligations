@@ -28,7 +28,7 @@ const cases = [
     "Paradise",
     "Butte",
     "Check whether to obtain and renew a Paradise business license",
-    "serves Paradise residents or businesses",
+    "Delivery-only businesses based outside the town are exempt",
     null,
   ],
   [
