@@ -26,7 +26,7 @@ describe("California source and short-term lodging pathways", () => {
       activities: ["cmfo"],
     }).find((item) => item.title.includes("prior-plan exception"));
     expect(i?.description).toMatch(
-      /5 × 5 ft.*whole uncooked produce.*New owners need plan review.*HCD clearance/,
+      /5 × 5 ft.*whole uncooked produce.*On takeover, follow the new application and plan review.*HCD clearance/,
     );
     expect(localizeText(i?.description ?? "", es)).toContain("5 × 5 pies");
   });
