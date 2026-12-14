@@ -1,3 +1,4 @@
+import { californiaNonprofit } from "./state-california-nonprofit";
 import { CA_FTB_NEXUS, caEntityTaxReason, californiaEntityTax } from "./state-california-entity-tax";
 import { capitalized, ENTITY_NAMES } from "../entity-names";
 import { californiaFictitiousName } from "./state-california-fictitious-name";
@@ -109,6 +110,7 @@ function entityTaxStatus(p: ResolvedProfile, d: EntityTaxDetail): string {
 }
 
 export const stateRules: Rule[] = [
+  californiaNonprofit,
   {
     id: "state.formation",
     description: "Formation filing for entities not yet formed",
