@@ -19549,7 +19549,27 @@
       },
       {
         "template": "city-ca-home-occupation-permit",
-        "sources": ["sanramon-4e433"]
+        "sources": ["san-ramon-home-213"],
+        "description": "Submit San Ramon’s Home Occupation Permit and business license applications together, with a written description of the work. The home permit remains valid while you meet its conditions at that address; if you move within the city, reapply for both.",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "supersedes": ["local.home-occupation"]
       },
       {
         "id": "san-ramon-ca.city-lodging-tax-filing",
@@ -28050,6 +28070,33 @@
         "obligationType": "business_license"
       },
       {
+        "id": "minimum-wage",
+        "title": "Pay at least the Petaluma minimum wage",
+        "category": "payment",
+        "authority": "City of Petaluma",
+        "description": "For covered work in Petaluma, the general minimum is $18.31 per hour in 2026 and $18.93 starting January 1, 2027. It applies at two or more hours of work in the city in a workweek. The City lists $16.10 for qualifying 2027 learners aged 14 to 17 during their first 160 hours in work without similar prior experience; check all applicable wage rules before using that rate.",
+        "sources": ["petaluma-minimum-wage-213"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14"
+        },
+        "obligationType": "minimum_wage"
+      },
+      {
         "id": "petaluma-ca.city-lodging-tax-filing",
         "title": "File Petaluma’s monthly city lodging tax return",
         "category": "filing",
@@ -28887,6 +28934,37 @@
           "level": "link_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Submit National City’s Home Occupation Permit application",
+        "category": "permit",
+        "authority": "National City Planning Division",
+        "description": "Submit National City’s Home Occupation Permit application to Planning and describe the activity and what will be kept or used at the home. This Planning approval does not replace the City business license.",
+        "sources": ["national-city-home-213"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-building-permit",
@@ -36543,7 +36621,7 @@
     },
     "sources": ["moraga-86b83"],
     "notRequired": ["business_license"],
-    "note": "Moraga states that the town does not require or issue business licenses; planning, zoning, and activity-specific requirements may still apply."
+    "note": "Moraga does not issue general business licenses. A home occupation may operate under the Town’s residential standards, which prohibit customer visits and signs at the home. Check any activity-specific zoning requirements separately."
   },
   {
     "name": "San Gabriel",
@@ -48082,8 +48160,8 @@
         "title": "Obtain a Del Mar business license or tax certificate",
         "category": "license",
         "authority": "City of Del Mar Business License Division",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Del Mar for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
-        "sources": ["delmar-8b5e1"],
+        "description": "Obtain a Del Mar business license before conducting covered commercial activity in the City. Del Mar’s guidance includes home-based, mobile and out-of-city businesses that work in the City. Use the City’s licensing pathway; renewal is handled separately.",
+        "sources": ["delmar-8b5e1", "del-mar-business-license-213"],
         "schedule": {
           "frequency": "once"
         },
@@ -53963,7 +54041,7 @@
         "category": "permit",
         "authority": "City of Marysville Planning Department",
         "description": "Marysville reviews a residential business against its home occupation criteria before granting a business registration. Use the City’s Planning home occupation materials and check the property owner’s approval when the applicant does not own the premises.",
-        "sources": ["marysville-home-occupation-210", "marysville-home-occupation-210-reference"],
+        "sources": ["marysville-home-occupation-210", "marysville-business-license-213"],
         "appliesWhen": {
           "all": [
             {
@@ -55816,6 +55894,37 @@
           "on": "2026-12-11"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Apply to Palos Verdes Estates Finance for home occupation approval",
+        "category": "permit",
+        "authority": "City of Palos Verdes Estates Finance",
+        "description": "For a covered home occupation, sign the application confirming you meet the residential standards and submit it to the Finance Director. The City requires approval and the applicable home occupation license tax before starting.",
+        "sources": ["palos-verdes-estates-home-213"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -61254,8 +61363,8 @@
         "title": "Pay at least the West Hollywood minimum wage",
         "category": "payment",
         "authority": "City of West Hollywood",
-        "description": "West Hollywood's non-hotel minimum wage is $20.25 per hour from January 1 through December 31, 2026; use the city's next notice for work in 2027. The rate for covered hotel employees is $20.87 per hour from July 1, 2026 through June 30, 2027. Check the applicable worker category and post the corresponding notice.",
-        "sources": ["weho-6e0e4", "weho-374f8"],
+        "description": "West Hollywood’s general non-hotel wage is $20.25 per hour through December 31, 2026 and $20.94 from January 1 through December 31, 2027. Covered hotel employees have a separate $20.87 rate from July 1, 2026 through June 30, 2027. Post the notice for the applicable category and check the next hotel notice for work after June 30.",
+        "sources": ["weho-6e0e4", "weho-374f8", "weho-minimum-wage-213"],
         "appliesWhen": {
           "all": [
             {
@@ -61278,7 +61387,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-13"
+          "on": "2026-12-14"
         },
         "obligationType": "minimum_wage"
       },
@@ -62273,6 +62382,37 @@
           "level": "listing"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Apply through Woodlake Planning for a home occupation",
+        "category": "permit",
+        "authority": "City of Woodlake Planning",
+        "description": "Apply through Planning for Woodlake’s business license and home occupation permit process for a covered residential activity. Check the City’s home occupation standards before starting.",
+        "sources": ["woodlake-home-213"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },

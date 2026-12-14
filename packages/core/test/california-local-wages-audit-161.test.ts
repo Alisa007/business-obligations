@@ -32,7 +32,9 @@ describe("California municipal and agricultural wages (batch 161)", () => {
     expect(w).toMatchObject({
       jurisdiction: "city",
       category: "payment",
-      provenance: { checkedOn: ["Oakland", "Sunnyvale"].includes(city) ? "2026-12-14" : date },
+      provenance: {
+        checkedOn: ["Oakland", "Sunnyvale", "West Hollywood"].includes(city) ? "2026-12-14" : date,
+      },
     });
     const d = w?.description ?? "";
     expect(d).toContain(rate);
