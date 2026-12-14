@@ -2036,6 +2036,29 @@
         "sources": ["lakecountyca-5f548", "boe-b2365"]
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Check Lake County’s parcel-specific home occupation standards",
+        "category": "permit",
+        "authority": "Lake County Community Development Department",
+        "description": "For a home business in unincorporated Lake County, use the County’s home occupation zoning terms before operating. Rules on detached workspaces and on-site employees differ by zoning district and lot size. Ask Planning which approval applies, especially if the business needs an exception to the published visiting-hour limits.",
+        "sources": ["lake-home-occupation-206", "lake-home-occupation-206-reference"],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "template": "county-ca-local-hazmat-3",
         "id": "lake.local-hazmat",
         "sources": ["lakecountyca-b2895"]
@@ -2932,6 +2955,29 @@
       {
         "template": "county-ca-business-personal-property",
         "sources": ["mendocinocount-a25ec", "boe-b2365"]
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Use Mendocino County’s home occupation business-license checklist",
+        "category": "permit",
+        "authority": "Mendocino County Planning and Building Services",
+        "description": "For a fixed home business in unincorporated Mendocino County, use the Planning and Building Services checklist with the license application. The checklist calls for the home address rather than a P.O. box and lists a separate one-time home occupation processing fee. Check which zoning division covers the parcel; this checklist does not replace the license or any other applicable approval.",
+        "sources": ["mendocino-home-occupation-206", "mendocino-home-occupation-206-reference"],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "unincorporated-business-license",
@@ -7450,6 +7496,29 @@
       {
         "template": "county-ca-business-personal-property",
         "sources": ["sonomacounty-d9e52", "boe-b2365"]
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Check Permit Sonoma’s home occupation zoning pathway",
+        "category": "permit",
+        "authority": "Permit Sonoma",
+        "description": "For a home business outside incorporated cities, check the applicable inland or coastal zoning standards with Permit Sonoma. The coastal rules call for an application describing the nature and scope of the home occupation. Inland zoning distinguishes the home occupation standards and applicable parcel review. Do not use a City of Sonoma application for an unincorporated address.",
+        "sources": ["sonoma-home-occupation-206", "sonoma-home-occupation-206-reference"],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "transient-occupancy-tax-return",
