@@ -59,17 +59,7 @@ jobs:
       - run: npm run build
       - run: npm run build -w business-obligations-ui
       - run: npm run lint
-
-  format:
-    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
+      # ESLint enforces Prettier on code (eslint-plugin-prettier); this covers the files ESLint does not parse (md, yml, json, css).
       - run: npm run format:check
 
   test:
@@ -103,7 +93,7 @@ jobs:
           path: packages/core/dist
 
   check:
-    needs: [pr-title, typecheck, lint, format, test, build]
+    needs: [pr-title, typecheck, lint, test, build]
     # Runs even when a check failed or was skipped, so the required "check" status is always reported.
     if: ${{ always() && vars.ACTIONS_DISABLED != 'true' }}
     runs-on: ubuntu-latest
