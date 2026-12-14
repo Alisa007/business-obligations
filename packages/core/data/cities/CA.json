@@ -38504,6 +38504,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Submit Corte Madera’s Home Occupation Form for the proposed business and address",
+        "category": "permit",
+        "authority": "Town of Corte Madera Planning Department",
+        "description": "Use the Town’s Home Occupation Form for a covered business at a residence. If you do not own the property, check the owner authorization on the form. The permit is tied to the business and address and does not replace the town business license.",
+        "sources": ["corte-madera-home-occupation-211"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "template": "city-ca-building-permit-2",
         "sources": ["cortemadera-e67f0"]
       },
@@ -38980,8 +39011,8 @@
         "title": "Obtain and renew a Fairfax business license",
         "category": "license",
         "authority": "Town of Fairfax, California",
-        "description": "Obtain the town business license. Unless a special rule applies, ordinary annual license tax is payable in advance on January 1 and becomes delinquent February 1. This is the Town of Fairfax schedule, not the unincorporated Marin County schedule.",
-        "sources": ["codelibrary-b086b", "storage-77c76"],
+        "description": "Obtain the town business license. Unless a special rule applies, ordinary annual license tax is payable in advance on January 1 and becomes delinquent February 1. This is the Town of Fairfax schedule, not the unincorporated Marin County schedule. For a qualifying home occupation, the Town sets a specific license fee by resolution; verify the classification, including restrictions on on-site sales and outdoor storage.",
+        "sources": ["codelibrary-b086b", "storage-77c76", "fairfax-home-license-211"],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
         },
@@ -39756,6 +39787,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Submit Larkspur’s Home Occupation Form with the license application",
+        "category": "permit",
+        "authority": "City of Larkspur Planning",
+        "description": "Complete the City’s Home Occupation Form and pay the home occupation review fee. Upload the completed form with the separate city business license application, including a description of how the business operates from the home.",
+        "sources": ["larkspur-home-occupation-211"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "template": "city-ca-building-permit",
         "sources": ["larkspur-a8111"]
       },
@@ -40409,6 +40471,37 @@
           "on": "2026-12-11"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Apply for Mill Valley’s home occupation permit through Business Licenses",
+        "category": "permit",
+        "authority": "City of Mill Valley Planning and Building",
+        "description": "For a covered business run from a Mill Valley residence, obtain the Home Occupation Permit. The City processes it through Business Licenses, not the application for a commercial location.",
+        "sources": ["mill-valley-home-occupation-211"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-encroachment-permit",
@@ -41478,6 +41571,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Include San Anselmo’s home occupation application with your license paperwork",
+        "category": "permit",
+        "authority": "Town of San Anselmo Planning Department",
+        "description": "Use the Planning Department’s Home Occupation Application as a business-license supplement. Identify where the work takes place in the main residence and attest to the use standards on the form.",
+        "sources": ["san-anselmo-home-occupation-211"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "template": "city-ca-building-permit-3",
         "sources": ["sananselmo-fa493"]
       },
@@ -42084,6 +42208,37 @@
           "on": "2026-12-11"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Select Sausalito’s Home Occupation permit type for a residential business",
+        "category": "permit",
+        "authority": "City of Sausalito Community Development",
+        "description": "For a covered business in a Sausalito dwelling, select Home Occupation on the Occupational Use Permit. Secure approval before the City issues the business license; submitting the form does not count as approval.",
+        "sources": ["sausalito-home-occupation-211"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-building-permit-2",
@@ -51553,6 +51708,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Obtain Huron’s home occupation permit before the business license",
+        "category": "permit",
+        "authority": "City of Huron Planning and Building",
+        "description": "Huron’s residential zoning standards require a home occupation permit before issuance of the city business license. Check the proposed activity with Planning and Building before submitting the license application.",
+        "sources": ["huron-home-occupation-211", "huron-planning-211"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "id": "huron-ca.city-lodging-tax-filing",
         "title": "Check Huron’s city hotel tax filing and delinquency dates",
         "category": "filing",
@@ -56485,6 +56671,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "File Portola’s dedicated home occupation permit application",
+        "category": "permit",
+        "authority": "City of Portola Planning",
+        "description": "Use the City’s separate Home Occupation Permit application for a covered home-based business. Do not begin before approval. The form asks for operational details including floor space and storage; a city business license does not substitute for this approval.",
+        "sources": ["portola-home-occupation-211"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "template": "city-ca-building-permit-2",
         "sources": ["cityofportola-b8600"]
       },
@@ -57562,6 +57779,37 @@
           "on": "2026-12-11"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Get Ross’s home occupation permit before the annual business license",
+        "category": "permit",
+        "authority": "Town of Ross Planning and Building",
+        "description": "Ross Planning says a covered home business needs a home occupation permit. Obtain that approval before seeking the annual business license; the Town treats them as separate steps.",
+        "sources": ["ross-home-occupation-211"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-encroachment-permit-4",
@@ -60199,6 +60447,37 @@
           "on": "2026-12-10"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Obtain Tiburon’s home occupation permit and business license before opening",
+        "category": "permit",
+        "authority": "Town of Tiburon Planning Division",
+        "description": "Submit the Town’s Home Occupation Permit application for Planning review. Wait for both the permit and business license before starting. The permit also has its own annual renewal fee; follow the Town’s current instructions.",
+        "sources": ["tiburon-home-occupation-211"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-building-permit-4",
