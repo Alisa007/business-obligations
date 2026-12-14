@@ -1816,6 +1816,37 @@
           "level": "check"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Complete Clovis’s Home Occupation Application before business registration",
+        "description": "For a covered business based at a Clovis residence, complete the Home Occupation Application first. The city licensing portal identifies this form as required for a home-based license and tells businesses to complete it before submitting the business registration application.",
+        "category": "permit",
+        "authority": "City of Clovis",
+        "sources": ["clovis-home-occupation-196"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -16615,6 +16646,37 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Check Merced’s minor home occupation certificate or activity-specific review",
+        "description": "For a covered minor home occupation in the City of Merced, use the city’s Minor Home Occupation application and obtain the certificate and business license. Check the separate requirements for a cottage food operation, which can include an approved county health permit and a city minor use permit review.",
+        "category": "permit",
+        "authority": "City of Merced",
+        "sources": ["cityofmerced-41ae7", "merced-home-occupation-196-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -23473,6 +23535,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get Tulare’s home permit approved before business license issuance",
+        "description": "For a covered home occupation based in the City of Tulare, submit the residential application for Planning and Building review. Approval of the city Home Occupation Permit allows you to obtain the separate business license for the approved use.",
+        "category": "permit",
+        "authority": "City of Tulare",
+        "sources": ["tulare-home-occupation-196", "tulare-home-occupation-196-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -24482,6 +24575,37 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Use Lodi’s home occupation permit application for a business based in a city residence",
+        "description": "Apply for Lodi’s Home Occupation Permit if you conduct a covered business from a residence within city limits. Do not use the city home permit solely because you serve customers in Lodi from a home elsewhere. If you operate a cottage food business, the form calls for the approved county application as an attachment.",
+        "category": "permit",
+        "authority": "City of Lodi",
+        "sources": ["lodi-home-occupation-196"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -24564,6 +24688,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get Madera’s home permit approved before applying for the business license",
+        "description": "For a covered business based at a Madera residence, apply to Planning for the Home Occupation Permit. After Planning approves it, file the business license application with Finance.",
+        "category": "permit",
+        "authority": "City of Madera",
+        "sources": ["madera-000c6"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -26134,6 +26289,37 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Submit Porterville’s address-specific home permit with the business license application",
+        "description": "For a covered business at a Porterville residence, complete the city’s Home Occupation Permit application along with its business license paperwork. The home permit remains valid while the business stays at the same location; check the permitting process again if you move.",
+        "category": "permit",
+        "authority": "City of Porterville",
+        "sources": ["porterville-home-occupation-196"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -26467,6 +26653,37 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get Hanford’s Home Occupation Permit approved before applying for the business license",
+        "description": "For a covered business at a Hanford residence, apply for the Home Occupation Permit through the city’s permitting portal. The city directs applicants to get the home permit approved before applying for the business license.",
+        "category": "permit",
+        "authority": "City of Hanford",
+        "sources": ["cityofhanfordc-bc8e7"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -31252,6 +31469,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Use the Los Banos Home Occupation Business License application",
+        "description": "If your covered business is based at a home inside Los Banos, use the city’s Home Occupation Business License application before operating. Use the form that matches the business premises; the city provides different instructions for commercial sites and businesses based outside the city.",
+        "category": "permit",
+        "authority": "City of Los Banos",
+        "sources": ["losbanos-786cd"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -42999,6 +43247,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "File Atwater’s Home Occupation Permit materials with Planning",
+        "description": "For a covered business run from an Atwater residence, use the home occupation portion of the city’s business license packet and file the home permit material with Planning. The city’s ordinary home occupation rules allow one home occupation permit per resident.",
+        "category": "permit",
+        "authority": "City of Atwater",
+        "sources": ["atwater-home-occupation-196"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -44840,6 +45119,37 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Include the Home Occupation Permit in Chowchilla’s in-city home business filing",
+        "description": "For a covered business at a Chowchilla home address, include the Home Occupation Permit application with the city’s in-town business license materials. The home occupation may not start until the current city business license has been obtained.",
+        "category": "permit",
+        "authority": "City of Chowchilla",
+        "sources": ["chowchilla-home-occupation-196", "chowchilla-home-occupation-196-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
