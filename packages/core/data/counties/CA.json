@@ -758,11 +758,11 @@
       },
       {
         "id": "local-home-occupation",
-        "title": "Check the home occupation permit (Colusa County)",
+        "title": "Check Colusa County’s home occupation permit or registration",
         "category": "permit",
-        "authority": "County of Colusa",
-        "description": "The state's CalGOLD permit database lists a home occupation permit for Colusa County. It covers the unincorporated area; inside a city, ask the city.",
-        "sources": ["countyofcolusa-f03e8"],
+        "authority": "Colusa County Planning Department",
+        "description": "In unincorporated Colusa County, check the administrative permit before opening. A qualifying indoor business using only office equipment or producing items may instead register with Planning if it meets the County’s conditions, including no employees, signs, display or storage. The City of Colusa has different rules.",
+        "sources": ["colusa-county-home-occupation-208", "colusa-county-home-occupation-208-reference"],
         "appliesWhen": {
           "field": "homeBased",
           "op": "==",
@@ -772,10 +772,12 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-14",
+          "level": "page_only"
         },
-        "obligationType": "home_occupation"
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "local-food-health",
@@ -1410,6 +1412,29 @@
       {
         "template": "county-ca-business-personal-property",
         "sources": ["countyofglenn-c7814", "boe-b2365"]
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Use Glenn County’s home occupation permit packet",
+        "category": "permit",
+        "authority": "Glenn County Planning and Community Development Services Agency",
+        "description": "For a covered business based at an unincorporated Glenn County residence, use the County Planning home occupation application. If growth takes the business outside the standards, ask whether it needs conditional use approval or a location in another zone. Do not use an incorporated city’s form.",
+        "sources": ["glenn-county-home-occupation-208"],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
       },
       {
         "template": "county-ca-local-zoning-2",
