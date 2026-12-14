@@ -53231,6 +53231,36 @@
     "idPrefix": "lindsay",
     "items": [
       {
+        "id": "mobile-food-vending-city-permit",
+        "title": "Obtain Lindsay’s Mobile Vending Permit for a food truck",
+        "category": "permit",
+        "authority": "City of Lindsay",
+        "description": "For covered food trucks in city public spaces, check Lindsay’s mobile vending application and get the city business license. Food vendors also need the applicable Tulare County Environmental Health approval.",
+        "sources": ["lindsay-mobile-225"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "other"
+      },
+      {
         "id": "business-license",
         "title": "Obtain a Lindsay business license for covered activities",
         "category": "license",
