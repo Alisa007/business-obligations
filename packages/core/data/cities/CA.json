@@ -21216,6 +21216,13 @@
               "field": "homeBased",
               "op": "==",
               "value": true
+            },
+            {
+              "not": {
+                "field": "activities",
+                "op": "in",
+                "value": ["mehko", "home-kitchen"]
+              }
             }
           ]
         },
@@ -21231,6 +21238,42 @@
         },
         "verified": {
           "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "home-occupation-mehko-guidance",
+        "title": "Use the county health permit path for an Alhambra microenterprise home kitchen",
+        "description": "An explicitly identified microenterprise home kitchen does not need a city operating permit under Alhambra’s home occupation code. Obtain the Los Angeles County public health permit before operating; this is not an exemption from any applicable city business license.",
+        "category": "permit",
+        "authority": "City of Alhambra",
+        "sources": ["alhambra-home-occupation-198", "lacounty-mehko-198"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["mehko", "home-kitchen"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
           "level": "page_only"
         },
         "obligationType": "home_occupation",
@@ -33698,6 +33741,37 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Attach El Centro’s Planning supplement to the home-business license application",
+        "description": "For an El Centro home business, sign the Planning Department’s Home Occupation supplemental form in the business license packet and attach it to your license application. Use the city’s current zoning rules for the operating standards.",
+        "category": "permit",
+        "authority": "City of El Centro",
+        "sources": ["el-centro-home-occupation-198"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -37298,6 +37372,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Obtain Calexico’s Planning permit before operating a home business",
+        "description": "Submit Calexico’s Home Occupation application for a covered business operated from a city residence. The Planning Director must issue the permit before that use starts; the business license is separate.",
+        "category": "permit",
+        "authority": "City of Calexico",
+        "sources": ["calexico-home-occupation-198"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -43439,6 +43544,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Check Avenal’s home occupation permit before starting",
+        "description": "For a home business in Avenal, review the city’s home occupation permit rules before starting and apply through Planning if required. The code distinguishes qualifying in-home educational activities from other business operations.",
+        "category": "permit",
+        "authority": "City of Avenal",
+        "sources": ["avenal-home-occupation-198"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -44464,6 +44600,37 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Apply to Brawley Planning for the home occupation permit",
+        "description": "For a covered business at a Brawley residence, file the home occupation application prescribed by the Planning Director and confirm the current application fee. This is separate from the city business license.",
+        "category": "permit",
+        "authority": "City of Brawley",
+        "sources": ["brawley-home-occupation-198"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -45615,6 +45782,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "File Coalinga’s home occupation permit and business license applications",
+        "description": "For a covered operation at a Coalinga residence, get the city business license and file the Home Occupation Permit application. Check the activity with Planning before applying if you are unsure whether the city allows it at home.",
+        "category": "permit",
+        "authority": "City of Coalinga",
+        "sources": ["coalinga-f2293"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -46739,6 +46937,37 @@
           "level": "listing"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Apply for the Dos Palos home occupation permit with your business license",
+        "description": "If the residence where you operate is inside Dos Palos, use the city’s online home occupation application along with your business license application. The city says its home occupation fee does not apply to a home business based outside Dos Palos.",
+        "category": "permit",
+        "authority": "City of Dos Palos",
+        "sources": ["dospalos-85393"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -47751,6 +47980,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Use Firebaugh’s Finance filing for a home business",
+        "description": "For a covered business based in a Firebaugh residence, apply for the business license and home occupation permit through the Finance Department. Check the requirements for your activity under the city’s home occupation section.",
+        "category": "permit",
+        "authority": "City of Firebaugh",
+        "sources": ["firebaugh-home-occupation-198"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -49463,6 +49723,37 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Check Imperial’s home occupancy fee on the initial business license",
+        "description": "For a covered business operated from a City of Imperial residence, follow the home occupancy instructions on the initial business license application. Finance lists a one-time home occupancy fee payable when you first receive the business license.",
+        "category": "permit",
+        "authority": "City of Imperial",
+        "sources": ["imperial-fb7d4"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -52778,6 +53069,37 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Apply for Pacifica’s home occupation permit with your business license",
+        "description": "For a covered business in a Pacifica residence, request the Home Occupation Permit during the city business license application. Review Planning’s home occupation requirements beforehand and get the owner’s written permission if you rent.",
+        "category": "permit",
+        "authority": "City of Pacifica",
+        "sources": ["pacifica-home-occupation-198"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
