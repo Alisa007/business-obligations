@@ -25,7 +25,7 @@ const rows = [
     "Danville",
     "Contra Costa",
     "Apply to Danville Planning for a home occupation permit",
-    "https://www.danville.ca.gov/DocumentCenter/View/1586/Home-Occupation-Application",
+    "https://www.danville.ca.gov/DocumentCenter/View/4916/Home-Business-Requirements-PDF",
   ],
   [
     "Martinez",

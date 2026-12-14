@@ -19,7 +19,7 @@ const rows = [
     "Half Moon Bay",
     "San Mateo",
     "Submit Half Moon Bay’s home occupation information before license issuance",
-    "https://www.halfmoonbay.gov/163/Residential-Based-Business",
+    "https://ecode360.com/47033410",
   ],
   [
     "Millbrae",

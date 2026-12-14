@@ -7,7 +7,7 @@ const rows = [
     "Gridley",
     "Butte",
     "Submit Gridley’s signed home occupation permit application",
-    "https://gridley.ca.us/public/uploads/pdfs/Home_Occupation_Permit.pdf#page=2",
+    "https://codelibrary.amlegal.com/codes/gridley/latest/gridley_ca/0-0-0-18975",
     "city",
     "",
   ],
