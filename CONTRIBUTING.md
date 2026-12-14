@@ -10,7 +10,7 @@ official source**.
 
 ```sh
 npm install
-npm run check      # typecheck, lint, format check, tests
+npm run check      # typecheck, lint (includes the formatting check), tests
 npm run test:update  # accept intentional snapshot changes, then review the diff
 ```
 
