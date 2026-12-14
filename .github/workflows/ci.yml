@@ -58,9 +58,8 @@ jobs:
       # Type-aware lint rules resolve the library's and the UI package's types from their build output.
       - run: npm run build
       - run: npm run build -w business-obligations-ui
+      # ESLint also enforces Prettier formatting, in code, JSON, Markdown, CSS and YAML files.
       - run: npm run lint
-      # ESLint enforces Prettier on code (eslint-plugin-prettier); this covers the files ESLint does not parse (md, yml, json, css).
-      - run: npm run format:check
 
   test:
     if: ${{ vars.ACTIONS_DISABLED != 'true' }}
