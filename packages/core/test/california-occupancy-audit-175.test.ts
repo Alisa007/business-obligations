@@ -52,14 +52,14 @@ const rows: readonly Row[] = [
     false,
     "certificate_of_occupancy",
     "Check Hemet’s certificate of occupancy for commercial premises",
-    "Home-Based-Service-Retail-or-Industrial",
+    "https://www.hemetca.gov/DocumentCenter/View/10359/CERTIFICATE-OF-OCCUPANCY-PACKET-UPDATED-90624-1",
   ],
   [
     "Hemet",
     true,
     "home_occupation",
     "Get Hemet’s home occupation approval for a city residence",
-    "Home-Based-Service-Retail-or-Industrial",
+    "https://hemetca.gov/DocumentCenter/View/685/Home-Occupation-Permit",
   ],
   [
     "San Jacinto",

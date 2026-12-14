@@ -7,7 +7,7 @@ const rows = [
     "Foster City",
     "San Mateo",
     "Review Foster City’s home occupation standards with your license application",
-    "https://www.fostercity.org/sites/default/files/fileattachments/financial_services/page/3551/business_license_application_2018.pdf#page=3",
+    "https://www.fostercity.org/m/faq#question-207-answer",
   ],
   [
     "South San Francisco",
