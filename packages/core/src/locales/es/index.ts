@@ -169,6 +169,7 @@ import californiaWageAndLocalAudit from "./strings/california-wage-and-local-aud
 import authority from "./strings/authority.json";
 import californiaAudit from "./strings/california-audit.json";
 import californiaHomeOccupation194 from "./strings/california-home-occupation-194.json";
+import californiaHomeOccupation200 from "./strings/california-home-occupation-200.json";
 import californiaHomeOccupation199 from "./strings/california-home-occupation-199.json";
 import californiaHomeOccupation198 from "./strings/california-home-occupation-198.json";
 import californiaHomeOccupation197 from "./strings/california-home-occupation-197.json";
@@ -438,6 +439,7 @@ export const es: Catalog = {
     ...californiaHomeOccupation197,
     ...californiaHomeOccupation198,
     ...californiaHomeOccupation199,
+    ...californiaHomeOccupation200,
     ...penaltyNotes,
     ...costNotes,
   },
