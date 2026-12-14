@@ -330,6 +330,11 @@ const federalRuleDefinitions: Rule[] = [
           kind: "prompt",
           verificationLevel: "page_only",
           reason: "Quarterly FUTA liability is not known",
+          provenance: {
+            confidence: "checked",
+            checkedOn: "2026-12-14",
+            sources: ["https://www.irs.gov/instructions/i940"],
+          },
           url: ["https://www.irs.gov/instructions/i940"],
         },
       ];
