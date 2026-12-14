@@ -7304,7 +7304,7 @@
         "title": "Choose the right Menifee home business permit",
         "category": "permit",
         "authority": "City of Menifee Planning Division",
-        "description": "Use Menifee’s home occupation application to check which permit applies. An activity entirely inside the dwelling without visits from nonresident employees generally uses the Home Occupation Permit. Work outside or in a partly enclosed structure, or visits by nonresident employees, generally use the Home-Based Business Permit, subject to the city’s exceptions.",
+        "description": "Use Menifee’s business license portal for an eligible administrative-only home occupation. The Planning FAQ directs home-based businesses to the separate permit portal and limits them to Rural Residential zones. Review the city’s ordinance before applying.",
         "sources": ["menifee-home-occupation-application"],
         "appliesWhen": {
           "all": [
@@ -40100,7 +40100,7 @@
         "id": "business-license",
         "title": "Obtain and renew a Lemoore business license",
         "category": "license",
-        "authority": "City of Lemoore Finance Division",
+        "authority": "City of Lemoore Community Development Department",
         "description": "Obtain the city certificate before conducting covered business. The annual certificate expires December 31, but the annual license tax is payable January 1. Use the city’s current renewal route and check the account notice for late charges. A home business also needs a home occupation permit.",
         "sources": ["lemoore-gov-200-finance", "lemoore-ba004", "codelibrary-67d9c", "lemoore-3716b"],
         "schedule": {
@@ -53244,6 +53244,67 @@
           "on": "2026-12-10"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation",
+        "title": "Obtain Lindsay’s Home Occupation Permit",
+        "category": "permit",
+        "authority": "City of Lindsay",
+        "description": "Use Lindsay’s home occupation application for a home-based business. The permit conditions include maintaining a current city business license.",
+        "sources": ["lindsay-home-224"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "sidewalk-vending",
+        "title": "Obtain Lindsay’s Sidewalk Vending Permit",
+        "category": "permit",
+        "authority": "City of Lindsay",
+        "description": "Apply through City Services for a sidewalk vending permit and business license. Food vendors must also obtain a Tulare County health permit.",
+        "sources": ["lindsay-sidewalk-224"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["sidewalk-vending", "sidewalk-vendor"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "other"
       },
       {
         "id": "lindsay-ca.city-lodging-tax-filing",
