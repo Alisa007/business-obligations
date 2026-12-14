@@ -521,6 +521,29 @@
         "sources": ["buttecounty-net-222-assessor", "boe-b2365"]
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Check Butte County’s home occupation permit for an unincorporated address",
+        "category": "permit",
+        "authority": "Butte County Planning Department",
+        "description": "Butte County does not issue general business licenses for unincorporated addresses. Its Planning Department lists a Home Occupation Permit that may apply; review the county form rather than a nearby city’s home business application.",
+        "sources": ["butte-home-occupation-207"],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "template": "county-ca-local-zoning-2",
         "sources": ["buttecounty-44c3c"]
       },
@@ -5902,6 +5925,29 @@
         "sources": ["sanjoaquin-96753", "boe-b2365"]
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Use San Joaquin County’s home occupation license category",
+        "category": "license",
+        "authority": "San Joaquin County Planning Division",
+        "description": "For a covered home business at an unincorporated address, choose the Home Occupation Business License rather than the general storefront application. Initial applications start with County Planning; renewals go to the Treasurer-Tax Collector. This is a license category, not a second county business license.",
+        "sources": ["san-joaquin-home-occupation-207"],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"],
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "id": "transient-occupancy-tax-return",
         "title": "File the San Joaquin County transient occupancy tax return",
         "category": "filing",
@@ -5940,13 +5986,13 @@
         "title": "Obtain the San Joaquin County business license",
         "category": "license",
         "authority": "San Joaquin County Treasurer-Tax Collector",
-        "description": "Use the county license application for a covered business based in or conducting business in unincorporated San Joaquin County. Renew annually by the expiration shown on the license. The county requires a new application if the license has not been renewed within 90 days after expiration; do not treat that as an extension of the license.",
-        "sources": ["sjgov-57bef", "permits-e3406"],
+        "description": "Use the county license application for a covered business based in or conducting business in unincorporated San Joaquin County. Renew annually by the expiration shown on the license. The county requires a new application if the license has not been renewed within 90 days after expiration; do not treat that as an extension of the license. For a home-based location, select the county's Home Occupation Business License category for the initial filing.",
+        "sources": ["sjgov-57bef", "permits-e3406", "san-joaquin-home-occupation-207"],
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-10"
+          "on": "2026-12-14"
         },
         "obligationType": "business_license",
         "requiresUnincorporatedLocation": true

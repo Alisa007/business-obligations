@@ -36598,6 +36598,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Submit Shasta Lake’s home occupation application and affidavit",
+        "category": "permit",
+        "authority": "City of Shasta Lake Development Services",
+        "description": "For a business based at a residence within Shasta Lake, submit the Home Occupation Application and sign the separate Home Occupation Affidavit in addition to the City business license paperwork.",
+        "sources": ["shasta-lake-home-occupation-207"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "template": "city-ca-building-permit",
         "sources": ["cityofshastala-72f4f"]
       },
@@ -40712,7 +40743,29 @@
       },
       {
         "template": "city-ca-home-occupation-permit-2",
-        "sources": ["orovilleca-66bc2"]
+        "title": "Submit Oroville’s home occupation and occupancy documents together",
+        "authority": "City of Oroville Planning Division",
+        "description": "Use the City’s home occupation application with its Certificate of Occupancy and Business License packet for a business based at an Oroville residence. These are City forms, not the county permit for an unincorporated address.",
+        "sources": ["oroville-home-occupation-207"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "supersedes": ["local.home-occupation"]
       },
       {
         "template": "city-ca-local-fire",
@@ -45169,6 +45222,37 @@
           "on": "2026-12-10"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Check the separate Biggs permit for a home business",
+        "category": "permit",
+        "authority": "City of Biggs Planning Department",
+        "description": "Biggs lists a City Home Occupation Permit in addition to its business license for a covered home-based business. Confirm the residential approval with City Planning before starting.",
+        "sources": ["biggs-home-occupation-207"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       }
     ]
   },
@@ -48674,6 +48758,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Check Etna’s City Clerk route for a home occupation permit",
+        "category": "permit",
+        "authority": "City of Etna City Clerk",
+        "description": "For a covered home occupation in Etna, apply for the home occupation permit as well as the City business license. The City Clerk can approve conforming applications; the code provides a City Council route after a clerk denial.",
+        "sources": ["etna-home-occupation-207"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "id": "etna-ca.city-lodging-tax-filing",
         "title": "Use Etna’s city lodging tax filing for hotels and short-term rentals",
         "category": "filing",
@@ -51769,7 +51884,29 @@
       },
       {
         "template": "city-ca-home-occupation-permit",
-        "sources": ["cityofkingsbur-b6914"]
+        "title": "Apply first for Kingsburg’s home occupation permit",
+        "authority": "City of Kingsburg Community Development",
+        "description": "Submit the City’s home occupation application for a covered residential business before obtaining the business license. A permit holder must also maintain a valid City business license; the home occupation approval does not replace it.",
+        "sources": ["kingsburg-home-occupation-207", "kingsburg-home-occupation-207-reference"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "supersedes": ["local.home-occupation"]
       },
       {
         "id": "kingsburg-ca.city-lodging-tax-filing",
@@ -54678,6 +54815,37 @@
       {
         "template": "city-ca-building-permit",
         "sources": ["cityoforland-25826"]
+      },
+      {
+        "id": "home-occupation-pathway",
+        "title": "Use Orland’s Home Occupation Use Permit application",
+        "category": "permit",
+        "authority": "City of Orland Planning Department",
+        "description": "For a covered home business within Orland, use the Planning Department’s Home Occupation Use Permit application and review its residential-use conditions. The City lists this separately from the ordinary business license.",
+        "sources": ["orland-home-occupation-207", "orland-home-occupation-207-reference"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
       },
       {
         "id": "business-license",
@@ -60857,6 +61025,37 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home-occupation-pathway",
+        "title": "Check the Willows use permit before starting a home occupation",
+        "category": "permit",
+        "authority": "City of Willows Planning Division",
+        "description": "Use the City’s Planning Division and use-permit materials to check the home occupation before operating. The City zoning code addresses the use permit separately from the business license that Finance issues.",
+        "sources": ["willows-home-occupation-207", "willows-home-occupation-207-reference"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": ["local.home-occupation"]
+      },
+      {
         "template": "city-ca-building-permit-3",
         "sources": ["cityofwillows-28fc0"]
       },
@@ -61305,7 +61504,29 @@
       },
       {
         "template": "city-ca-home-occupation-permit",
-        "sources": ["yrekaca-85a04"]
+        "title": "Meet with Yreka Planning before submitting a home occupation permit",
+        "authority": "City of Yreka Planning Department",
+        "description": "The City directs applicants to a pre-application meeting before submitting the Home Occupation Permit application. Apply for the City business license as well. Do not substitute the county permit for an address within Yreka.",
+        "sources": ["yreka-home-occupation-207"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "supersedes": ["local.home-occupation"]
       },
       {
         "id": "yreka-ca.city-lodging-tax-filing",
