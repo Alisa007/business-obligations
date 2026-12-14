@@ -4,8 +4,8 @@ import path from "node:path";
 import type { Plugin } from "esbuild";
 import { MARK } from "./src/data/hydrate";
 
-/** Strings shorter than this are not worth a table entry. */
-export const MIN_LENGTH = 24;
+/** Include recurring references as short as 16 characters; keep the occurrence floor to limit shared-table growth. */
+export const MIN_LENGTH = 16;
 /**
  * Strings that occur fewer times than this stay where they are. gzip already squeezes repeats within one file, so a
  * table entry only pays off for strings that recur across many places, and a small table keeps the files for a single

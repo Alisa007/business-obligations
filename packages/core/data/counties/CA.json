@@ -516,6 +516,117 @@
     "idPrefix": "butte",
     "items": [
       {
+        "id": "butte-ca.str-permit",
+        "title": "Check Butte’s short-term rental permit",
+        "category": "permit",
+        "authority": "Butte County",
+        "description": "Get the county administrative permit before operating. Check residential occupancy, owner occupancy and parcel zoning. RVs and tents do not qualify.",
+        "sources": ["butte-str-permit"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "butte-ca.lodging-registration",
+        "title": "Register for Butte lodging tax",
+        "category": "registration",
+        "authority": "Butte County",
+        "description": "Register within 10 days of starting lodging operations and post the certificate. This is separate from the rental permit.",
+        "sources": ["butte-lodging-tax"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "butte-ca.lodging-return",
+        "title": "File Butte’s quarterly lodging tax",
+        "category": "filing",
+        "authority": "Butte County",
+        "description": "File even if no tax is due. The rate is 6%; check county instructions for Airbnb collections. Due April 30, July 31, October 31 and January 31.",
+        "sources": ["butte-lodging-tax"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "butte-ca.tourism-assessment",
+        "title": "File Butte’s separate tourism assessment",
+        "category": "filing",
+        "authority": "Butte County",
+        "description": "File the separate quarterly TBID form even at zero. The proprietor pays 2.5% on covered stays under 31 days; itemize separately if passed to guests.",
+        "sources": ["butte-lodging-tax"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "template": "county-ca-business-personal-property",
         "id": "butte-ca.business-personal-property",
         "sources": ["buttecounty-net-222-assessor", "boe-b2365"]
@@ -526,7 +637,7 @@
         "category": "permit",
         "authority": "Butte County Planning Department",
         "description": "Butte County does not issue general business licenses for unincorporated addresses. Its Planning Department lists a Home Occupation Permit that may apply; review the county form rather than a nearby city’s home business application.",
-        "sources": ["butte-home-occupation-207"],
+        "sources": ["buttecounty-c67b7"],
         "appliesWhen": {
           "field": "homeBased",
           "op": "==",
@@ -1646,7 +1757,7 @@
         "description": "For a home-based business at a confirmed unincorporated Humboldt County address, check with County Planning whether to use the Address of Convenience and/or Home Occupation Permit form. The county says a Home Occupation Permit may be required in addition to the home-based business license; do not assume the same approval for every address or activity.",
         "category": "permit",
         "authority": "Humboldt County Planning",
-        "sources": ["humboldt-county-home-occupation-202"],
+        "sources": ["humboldtgov-dd13d"],
         "appliesWhen": {
           "field": "homeBased",
           "op": "==",
@@ -3847,6 +3958,33 @@
     "idPrefix": "nevada-ca",
     "items": [
       {
+        "id": "nevada-ca.str-zoning",
+        "title": "Check Nevada County’s short-term rental eligibility",
+        "category": "permit",
+        "authority": "Nevada County",
+        "description": "Allowed rooms and primary residences need no Planning permit; structures still need residential approval. Check deed restrictions and ADU exceptions before listing.",
+        "sources": ["nevada-rental-zoning"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "template": "county-ca-business-personal-property",
         "sources": ["mynevadacounty-4ad0f", "boe-b2365"]
       },
@@ -4419,6 +4557,62 @@
     "notRequired": ["business_license"],
     "idPrefix": "plumas",
     "items": [
+      {
+        "id": "plumas-ca.lodging-registration",
+        "title": "Register for Plumas lodging tax",
+        "category": "registration",
+        "authority": "Plumas County",
+        "description": "Register within 10 days of starting lodging operations and post the certificate. Report ownership or address changes.",
+        "sources": ["plumas-lodging-tax"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "plumas-ca.lodging-return",
+        "title": "File Plumas’s quarterly lodging tax",
+        "category": "filing",
+        "authority": "Plumas County",
+        "description": "File even at zero. The tax is 9%; use the county form with the extra 3% tourism assessment only if applicable. Check your period and due date; weekends and county holidays roll forward.",
+        "sources": ["plumas-lodging-tax"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["plumascounty-us-75-assessor", "boe-b2365"]
@@ -8295,6 +8489,88 @@
     "notRequired": ["business_license"],
     "idPrefix": "tuolumne",
     "items": [
+      {
+        "id": "tuolumne-ca.str-fire-inspection",
+        "title": "Arrange Tuolumne’s short-term rental fire inspection",
+        "category": "permit",
+        "authority": "Tuolumne County",
+        "description": "Submit the county application and pass the fire and life safety inspection. Renew the inspection every two years; it is not a tax certificate renewal.",
+        "sources": ["tuolumne-str-inspection"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "fire_permit",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "tuolumne-ca.lodging-registration",
+        "title": "Get a Tuolumne lodging tax certificate",
+        "category": "registration",
+        "authority": "Tuolumne County",
+        "description": "Obtain the tax certificate before using a property as a short-term rental. Update changes; the certificate does not renew.",
+        "sources": ["tuolumne-lodging-tax"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "tuolumne-ca.lodging-return",
+        "title": "File Tuolumne’s quarterly lodging tax",
+        "category": "filing",
+        "authority": "Tuolumne County",
+        "description": "Remit 12% for covered lodging. File quarterly by April 30, July 31, October 31 and January 31; do not tax Airbnb-collected rents again.",
+        "sources": ["tuolumne-lodging-tax"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["tuolumnecounty-812fb", "boe-b2365"]

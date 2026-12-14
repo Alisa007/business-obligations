@@ -174,6 +174,7 @@ import californiaHomeOccupation206 from "./strings/california-home-occupation-20
 import californiaHomeOccupation207 from "./strings/california-home-occupation-207.json";
 import californiaHomeOccupation208 from "./strings/california-home-occupation-208.json";
 import californiaMunicipalWages209 from "./strings/california-municipal-wages-209.json";
+import caCountyLodging219 from "./strings/california-county-lodging-219.json";
 import californiaPermitSourceRefresh217 from "./strings/california-permit-source-refresh-217.json";
 import californiaNonprofit216 from "./strings/california-nonprofit-audit-216.json";
 import californiaEntityCloseout215 from "./strings/california-entity-closeout-215.json";
@@ -472,6 +473,7 @@ export const es: Catalog = {
     ...californiaEntityCloseout215,
     ...californiaNonprofit216,
     ...californiaPermitSourceRefresh217,
+    ...caCountyLodging219,
     ...penaltyNotes,
     ...costNotes,
   },
