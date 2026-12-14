@@ -1,7 +1,7 @@
 import { stateInfo as info } from "../data";
 import { penaltyOf } from "../fee";
 import { addDays } from "../iso";
-import type { ItemDraft, Presence, ResolvedProfile } from "../types";
+import type { ItemDraft, Presence, ResolvedProfile, Rule } from "../types";
 
 const FREE = (note: string) => ({ basis: "free" as const, amount: 0, currency: "USD" as const, note });
 const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
@@ -37,7 +37,8 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
           ? "new employers pay the industry average rate"
           : `new employers pay ${String(s.unemployment.newEmployerRate)}%`
       }, and experience-rated rates range from ${String(s.unemployment.minRate)}% to ${String(s.unemployment.maxRate)}%.${s.unemployment.note ? ` ${s.unemployment.note}` : ""}`,
-      rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+      rrule:
+        "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1" + (x.state === "CA" ? ";X-WEEKEND=NEXT-MONDAY" : ""),
       ...(s.unemployment.newEmployerRate !== null
         ? {
             cost: {
@@ -105,6 +106,14 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
     }
     // Continuing returns remain due for registered employers even in a low-wage quarter.
     const report = items.find((item) => item.category === "payment")!;
+    report.description +=
+      " File DE 9 and DE 9C even in quarters without payroll while the account remains open. File and pay electronically unless EDD has approved a DE 1245W waiver. For covered employers, pay California Employment Training Tax with UI: 0.1% on the first $7,000 per employee in 2026 and 2027. Check your EDD rate notice for exceptions.";
+    report.deadline = "Quarter-end reporting: next month-end; weekends and legal holidays roll forward";
+    report.url = [
+      "https://edd.ca.gov/en/payroll_taxes/due_dates_calendar/",
+      "https://edd.ca.gov/en/payroll_taxes/tax-rated-employers",
+      "https://edd.ca.gov/en/payroll_taxes/e-file_and_e-pay_mandate_for_employers/",
+    ];
     if (!p.californiaPayrollRegistered && !crossed && !(wages !== undefined && wages > 100)) {
       const index = items.indexOf(report);
       items[index] = {
@@ -172,7 +181,7 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       cost: VARIES("The premium depends on payroll, job classifications and the insurer's rates."),
       ...penaltyOf({ penalty: s.penalties.workersComp }),
       reason: `${reason} meets the ${s.name} threshold (${s.workersComp.threshold})`,
-      url: s.links.laborPosters,
+      url: x.state === "CA" ? ["https://www.dir.ca.gov/dwc/faqs.html"] : s.links.laborPosters,
     });
   }
 
@@ -194,9 +203,39 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       reason: `${s.name} has a mandatory paid leave/disability program; ${reason}`,
       url:
         x.state === "CA"
-          ? ["https://edd.ca.gov/en/payroll_taxes/timely_payroll_tax_deposits"]
+          ? [
+              "https://edd.ca.gov/en/payroll_taxes/timely_payroll_tax_deposits",
+              "https://edd.ca.gov/en/payroll_taxes/tax-rated-employers",
+            ]
           : s.links.laborPosters,
     });
   }
   return items;
 }
+
+export const caNonresidentWithholding: Rule = {
+  id: "state.ca-nonresident-withholding",
+  description: "Potential California withholding on nonresident nonwage payments",
+  inputs: ["state", "multistate", "largestContractorPaymentUsd"],
+  when: (p) =>
+    p.largestContractorPaymentUsd > 1500 &&
+    (p.state === "CA" || p.presence.some((x) => x.state === "CA" && (x.hasProperty || x.employeeCount > 0))),
+  items: () => ({
+    title: "Check withholding on covered California payments to nonresidents",
+    category: "payment",
+    jurisdiction: "state",
+    state: "CA",
+    authority: "California Franchise Tax Board",
+    description:
+      "California generally requires 7% withholding on covered nonwage California-source payments to a nonresident payee once calendar-year payments exceed $1,500. Verify residency, where the services were performed and any exemption, reduction or waiver. This is separate from EDD contractor reporting.",
+    kind: "prompt",
+    verificationLevel: "page_only",
+    frequency: "ongoing",
+    reason: "Contractor amount alone does not establish California withholding",
+    formId: "592",
+    url: [
+      "https://www.ftb.ca.gov/pay/withholding/withholding-on-nonresidents.html",
+      "https://www.ftb.ca.gov/forms/misc/1017.html",
+    ],
+  }),
+};

@@ -250,16 +250,14 @@ const federalRuleDefinitions: Rule[] = [
           category: "payment",
           jurisdiction: "federal",
           authority: "IRS",
-          description: "Withheld income tax, Social Security and Medicare, plus employer share, via EFTPS.",
+          description:
+            "Withheld income tax, Social Security and Medicare, plus employer share, via EFTPS. The next-business-day exception depends on reaching $100,000 during the current deposit period, not on the lookback total.",
           ...(semiweekly
             ? { frequency: "per_event" as const }
             : { rrule: "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=15" }),
-          deadline:
-            lookback !== undefined && lookback > 100_000
-              ? "Next business day once accumulated liability reaches $100,000"
-              : semiweekly
-                ? "Semiweekly: Wednesday or Friday depending on payday"
-                : "15th day of the following month",
+          deadline: semiweekly
+            ? "Semiweekly: Wednesday or Friday depending on payday"
+            : "15th day of the following month",
           reason:
             lookback === undefined
               ? "New employers deposit monthly"
@@ -274,10 +272,10 @@ const federalRuleDefinitions: Rule[] = [
           jurisdiction: "federal",
           authority: "IRS",
           description: "Quarterly reconciliation of wages and payroll taxes.",
-          rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
+          rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1;X-WEEKEND=NEXT-MONDAY",
           formId: "941",
           filingMethod: ["online", "mail"],
-          deadline: "April 30, July 31, October 31, January 31",
+          deadline: "Quarter-end filing: next month-end; use the next business day when applicable",
           reason: "Business has employees",
           url: ["https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates"],
         },
@@ -286,13 +284,17 @@ const federalRuleDefinitions: Rule[] = [
           category: "filing",
           jurisdiction: "federal",
           authority: "IRS",
-          description: "Annual FUTA return and payment.",
-          rrule: "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31",
+          description:
+            "For ordinary employers, check whether wages reached $1,500 in a calendar quarter or employees worked in 20 different weeks in the current or prior year. Household and farm rules differ." +
+            (p.presence.some((x) => x.state === "CA" && x.employeeCount > 0)
+              ? " For 2026, apply the 1.5 percentage-point Schedule A credit reduction to California FUTA-taxable wages subject to California unemployment law, if any."
+              : ""),
+          rrule: "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31;X-WEEKEND=NEXT-MONDAY",
           formId: "940",
           filingMethod: ["online", "mail"],
-          deadline: "January 31",
+          deadline: "January 31, or next business day; February 10 only if all deposits were timely",
           reason: "Business has employees",
-          url: ["https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates"],
+          url: ["https://www.irs.gov/instructions/i940"],
         },
         {
           title: "Issue Forms W-2 and file W-3",
@@ -300,8 +302,8 @@ const federalRuleDefinitions: Rule[] = [
           jurisdiction: "federal",
           authority: "IRS / SSA",
           description: "Wage statements to employees and transmittal to the SSA.",
-          rrule: "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31",
-          deadline: "January 31",
+          rrule: "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31;X-WEEKEND=NEXT-MONDAY",
+          deadline: "January 31, or next business day",
           reason: "Business has employees",
           url: ["https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-due-dates"],
         },
@@ -315,6 +317,25 @@ const federalRuleDefinitions: Rule[] = [
           frequency: "per_event",
           reason: "Business has employees",
           url: ["https://www.uscis.gov/i-9"],
+        },
+        {
+          key: "futa-deposits",
+          title: "Check federal unemployment tax deposits (FUTA)",
+          category: "payment",
+          jurisdiction: "federal",
+          authority: "IRS",
+          description:
+            "Track undeposited FUTA liability by quarter. If it exceeds $500, make the deposit by the last day of the following month, adjusted for weekends and legal holidays. Carry forward $500 or less; at year-end that amount can generally be paid with Form 940.",
+          frequency: "ongoing",
+          kind: "prompt",
+          verificationLevel: "page_only",
+          reason: "Quarterly FUTA liability is not known",
+          provenance: {
+            confidence: "checked",
+            checkedOn: "2026-12-14",
+            sources: ["https://www.irs.gov/instructions/i940"],
+          },
+          url: ["https://www.irs.gov/instructions/i940"],
         },
       ];
     },

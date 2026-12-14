@@ -33,7 +33,7 @@ const rows = [
     true,
     "home_occupation",
     "Get Chino Planning's home occupation permit before license issuance",
-    "https://chinopd.org/DocumentCenter/View/1973/Business-License-Information-PDF",
+    "https://cityofchino.org/DocumentCenter/View/1973/Business-License-Information-PDF",
   ],
   [
     "Azusa",

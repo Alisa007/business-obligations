@@ -34,7 +34,6 @@ const KNOWN: string[] = [
   "https://tax.ohio.gov/business/ohio-business-taxes/commercial-activity-tax/business/ohio-business-taxes/commercial-activity-tax",
   "https://tax.utah.gov/business/corporate-income-tax/c-corp-tax//business/sales-tax/sales/",
   "https://tax.utah.gov/business/corporate-income-tax/c-corp-tax//business/withholding-overview/withholding/",
-  "https://tuolumnecounty.ca.gov/1555/Hazardous-Mhttps://www.tuolumnecounty.ca.gov/DocumentCenter/View/13098/EnviroHealth-Fees-2019-20-REVISEDaterials",
   "https://workforce.alabama.gov/employers/posters//uc/employer.aspx",
   "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration//office/taxes/excise-tax-administration/sales-use-tax/sales-and-use-tax-faqs/",
   "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration//office/taxes/income-tax-administration/withholding-tax-branch/",

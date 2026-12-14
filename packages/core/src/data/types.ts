@@ -28,6 +28,7 @@ export interface MultiDue {
   dates: ReadonlyArray<{ month: number; day: number }>;
   /** Only the date in the calendar quarter that contains the formation month applies. */
   quarterOf?: "formation";
+  weekendRollForward?: true;
 }
 
 /** A single absolute date, e.g. a final-return deadline derived from a dissolution date. */
@@ -58,6 +59,8 @@ export interface RelativeDue {
   day?: number;
   /** Days after the day that results, for "within 30 days of expiry". */
   daysAfter?: number;
+  /** First permissible occurrence date for a profile-specific schedule. */
+  notBefore?: string;
 }
 
 export type Due = FixedDue | AnniversaryDue | MultiDue | DateDue | RelativeDue;

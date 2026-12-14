@@ -36,7 +36,7 @@ const rows = [
     "Orange",
     "Apply for an Irvine business license before operating",
     "Renew Irvine business license",
-    "https://cityofirvine.gov/index.php/node/4416",
+    "https://prism.cityofirvine.gov/s/",
   ],
   [
     "Riverside",

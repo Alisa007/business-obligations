@@ -169,6 +169,30 @@ import californiaWageAndLocalAudit from "./strings/california-wage-and-local-aud
 import authority from "./strings/authority.json";
 import californiaAudit from "./strings/california-audit.json";
 import californiaHomeOccupation194 from "./strings/california-home-occupation-194.json";
+import californiaHomeOccupation205 from "./strings/california-home-occupation-205.json";
+import californiaHomeOccupation206 from "./strings/california-home-occupation-206.json";
+import californiaHomeOccupation207 from "./strings/california-home-occupation-207.json";
+import californiaHomeOccupation208 from "./strings/california-home-occupation-208.json";
+import californiaMunicipalWages209 from "./strings/california-municipal-wages-209.json";
+import caSiskiyou220 from "./strings/california-siskiyou-audit-220.json";
+import caCountyLodging219 from "./strings/california-county-lodging-219.json";
+import californiaPermitSourceRefresh217 from "./strings/california-permit-source-refresh-217.json";
+import californiaNonprofit216 from "./strings/california-nonprofit-audit-216.json";
+import californiaEntityCloseout215 from "./strings/california-entity-closeout-215.json";
+import payrollAudit215 from "./strings/payroll-audit-215.json";
+import californiaReview213 from "./strings/california-review-213.json";
+import californiaHomeOccupation211 from "./strings/california-home-occupation-211.json";
+import californiaHomeOccupation210 from "./strings/california-home-occupation-210.json";
+import californiaHomeOccupation204 from "./strings/california-home-occupation-204.json";
+import californiaHomeOccupation203 from "./strings/california-home-occupation-203.json";
+import californiaHomeOccupation202 from "./strings/california-home-occupation-202.json";
+import californiaHomeOccupation201 from "./strings/california-home-occupation-201.json";
+import californiaHomeOccupation200 from "./strings/california-home-occupation-200.json";
+import californiaHomeOccupation199 from "./strings/california-home-occupation-199.json";
+import californiaHomeOccupation198 from "./strings/california-home-occupation-198.json";
+import californiaHomeOccupation197 from "./strings/california-home-occupation-197.json";
+import californiaHomeOccupation196 from "./strings/california-home-occupation-196.json";
+import californiaHomeOccupation195 from "./strings/california-home-occupation-195.json";
 import californiaHomeOccupation193 from "./strings/california-home-occupation-193.json";
 import californiaLicensing192 from "./strings/california-licensing-192.json";
 import californiaLicensing191 from "./strings/california-licensing-191.json";
@@ -428,6 +452,30 @@ export const es: Catalog = {
     ...californiaHomeOccupation193,
     ...californiaHomeOccupation194,
     ...californiaConstructionAudit,
+    ...californiaHomeOccupation195,
+    ...californiaHomeOccupation196,
+    ...californiaHomeOccupation197,
+    ...californiaHomeOccupation198,
+    ...californiaHomeOccupation199,
+    ...californiaHomeOccupation200,
+    ...californiaHomeOccupation201,
+    ...californiaHomeOccupation202,
+    ...californiaHomeOccupation203,
+    ...californiaHomeOccupation204,
+    ...californiaHomeOccupation205,
+    ...californiaHomeOccupation206,
+    ...californiaHomeOccupation207,
+    ...californiaHomeOccupation208,
+    ...californiaMunicipalWages209,
+    ...californiaHomeOccupation210,
+    ...californiaHomeOccupation211,
+    ...californiaReview213,
+    ...payrollAudit215,
+    ...californiaEntityCloseout215,
+    ...californiaNonprofit216,
+    ...californiaPermitSourceRefresh217,
+    ...caCountyLodging219,
+    ...caSiskiyou220,
     ...penaltyNotes,
     ...costNotes,
   },

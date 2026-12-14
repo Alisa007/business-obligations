@@ -56,7 +56,7 @@ const cases = [
     "Los Angeles",
     "Los Angeles",
     "Check Los Angeles County’s community-event food permit or exemption",
-    "at least 14 days",
+    "at least 30 days",
     "food",
     "county",
   ],
