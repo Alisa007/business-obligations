@@ -55,6 +55,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Type-aware lint rules resolve the library's types from its build output.
+      - run: npm run build
       - run: npm run lint
 
   format:
