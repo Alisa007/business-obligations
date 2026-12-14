@@ -4,26 +4,26 @@ Snapshot of the PR data on December 13, 2026. Directory-backed prompts are not v
 
 ## Summary
 
-| Geography | Topic | No item | Prompt only |
-| --- | --- | ---: | ---: |
-| City | general_business_license | 31 | 133 |
-| City | building_permit | 200 | 272 |
-| City | encroachment_permit | 406 | 81 |
-| City | fire_permit | 387 | 130 |
-| City | sign_permit | 494 | 24 |
-| City | grading_permit | 495 | 23 |
-| City | trade_permit | 512 | 8 |
-| City | demolition_permit | 513 | 7 |
-| City | home_occupation | 376 | 141 |
-| County | general_business_license | 22 | 12 |
-| County | home_occupation | 36 | 16 |
-| County | cottage_food | 0 | 38 |
-| County | fire_permit | 40 | 18 |
-| County | building_permit | 31 | 27 |
-| County | zoning | 19 | 33 |
-| County | weights_measures | 0 | 58 |
-| County | air_permit | 0 | 58 |
-| County | hazardous_materials | 0 | 58 |
+| Geography | Topic                    | No item | Prompt only |
+| --------- | ------------------------ | ------: | ----------: |
+| City      | general_business_license |      31 |         133 |
+| City      | building_permit          |     200 |         272 |
+| City      | encroachment_permit      |     406 |          81 |
+| City      | fire_permit              |     387 |         130 |
+| City      | sign_permit              |     494 |          24 |
+| City      | grading_permit           |     495 |          23 |
+| City      | trade_permit             |     512 |           8 |
+| City      | demolition_permit        |     513 |           7 |
+| City      | home_occupation          |     376 |         141 |
+| County    | general_business_license |      22 |          12 |
+| County    | home_occupation          |      36 |          16 |
+| County    | cottage_food             |       0 |          38 |
+| County    | fire_permit              |      40 |          18 |
+| County    | building_permit          |      31 |          27 |
+| County    | zoning                   |      19 |          33 |
+| County    | weights_measures         |       0 |          58 |
+| County    | air_permit               |       0 |          58 |
+| County    | hazardous_materials      |       0 |          58 |
 
 Across 2868 expanded city and county records, 2397 have no fee field and 1671 have no penalty field. These include event-triggered, nonmonetary and exemption-related records; they are not counts of missing legally required fees or penalties.
 
