@@ -7905,8 +7905,8 @@
         "title": "Pay at least the Oakland minimum wage",
         "category": "payment",
         "authority": "City of Oakland",
-        "description": "Oakland's general minimum wage for 2026 is $17.34 per hour, effective January 1, 2026. It applies to covered employees working at least two hours per week in the city. Check Oakland's official 2027 notice and any higher state or applicable Oakland hotel-worker rate before running payroll.",
-        "sources": ["oaklandca-03372"],
+        "description": "Oakland’s general minimum wage is $17.34 per hour for covered work in 2026, effective January 1, 2026. Beginning January 1, 2027, California’s $17.40 statewide floor is higher than that 2026 city rate. Do not carry forward $17.34; use the higher applicable rate and check the latest Oakland notice and separate hotel wage.",
+        "sources": ["oaklandca-03372", "dir-f9df9"],
         "appliesWhen": {
           "all": [
             {
@@ -7929,7 +7929,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-13"
+          "on": "2026-12-14"
         },
         "obligationType": "minimum_wage"
       },
@@ -12401,10 +12401,19 @@
         "title": "Pay at least the Santa Clara minimum wage",
         "category": "payment",
         "authority": "City of Santa Clara",
-        "description": "Santa Clara has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
-        "sources": ["santaclaraca-4f091"],
+        "description": "The Santa Clara minimum wage for covered city work is $18.70 per hour in 2026 and $19.25 beginning January 1, 2027. It applies at two or more hours per week to workers of covered employers subject to city business license tax or with a city facility. Post the applicable city notice.",
+        "sources": ["santaclaraca-4f091", "santa-clara-wage-notice-209"],
         "appliesWhen": {
-          "group": "employees"
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
         },
         "schedule": {
           "frequency": "ongoing"
@@ -12416,7 +12425,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-04"
+          "on": "2026-12-14"
         },
         "obligationType": "minimum_wage"
       },
@@ -13297,8 +13306,8 @@
         "title": "Pay at least the Sunnyvale minimum wage",
         "category": "payment",
         "authority": "City of Sunnyvale",
-        "description": "Sunnyvale's minimum wage for work covered by the city ordinance was set at $19.50 per hour on January 1, 2026. It generally covers employees working at least two hours per week in Sunnyvale. Check the official city notice for work in 2027 because the city adjusts its rate each January.",
-        "sources": ["sunnyvale-7b10f", "sunnyvale-e5c17"],
+        "description": "For covered work in Sunnyvale, the city minimum wage is $19.50 per hour in 2026, effective January 1, 2026, and $20.05 beginning January 1, 2027. This generally covers employees who work two or more hours per week in the city. Post the applicable city notice.",
+        "sources": ["sunnyvale-7b10f", "sunnyvale-e5c17", "sunnyvale-wage-notice-209"],
         "appliesWhen": {
           "all": [
             {
@@ -13321,7 +13330,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-13"
+          "on": "2026-12-14"
         },
         "obligationType": "minimum_wage"
       },
@@ -20639,10 +20648,19 @@
         "title": "Pay at least the Redwood City minimum wage",
         "category": "payment",
         "authority": "City of Redwood City",
-        "description": "Redwood City has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
-        "sources": ["redwoodcity-079b9"],
+        "description": "Redwood City’s minimum wage is $18.65 per hour in 2026 and $19.30 starting January 1, 2027. Use the city’s notice for covered employees working two or more hours per week within the city, and check for a higher applicable industry wage.",
+        "sources": ["redwoodcity-079b9", "redwood-city-wage-notice-209"],
         "appliesWhen": {
-          "group": "employees"
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
         },
         "schedule": {
           "frequency": "ongoing"
@@ -20654,7 +20672,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-04"
+          "on": "2026-12-14"
         },
         "obligationType": "minimum_wage"
       },
@@ -30918,10 +30936,19 @@
         "title": "Pay at least the Novato minimum wage",
         "category": "payment",
         "authority": "City of Novato",
-        "description": "Novato has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
-        "sources": ["novato-1e190"],
+        "description": "For covered Novato work starting January 1, 2027, the minimum wage is $18.25 per hour for employers with 100 or more employees, $17.97 for 26 to 99, and $17.40 for 1 to 25 (the state minimum). The city ordinance uses more than two hours of work within city limits in a particular week. Post the applicable notice.",
+        "sources": ["novato-1e190", "novato-wage-notice-209"],
         "appliesWhen": {
-          "group": "employees"
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
         },
         "schedule": {
           "frequency": "ongoing"
@@ -30933,7 +30960,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-04"
+          "on": "2026-12-14"
         },
         "obligationType": "minimum_wage"
       },
@@ -36290,6 +36317,36 @@
           }
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "minimum-wage",
+        "title": "Pay at least the Los Altos minimum wage",
+        "category": "payment",
+        "authority": "City of Los Altos",
+        "description": "Starting January 1, 2027, the Los Altos minimum wage for covered work is $19.25 per hour. The ordinance applies to qualifying adults and minors who work two or more hours per week in the city; tips do not count. Post the applicable city notice.",
+        "sources": ["los-altos-wage-notice-209"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free"
+        },
+        "verified": {
+          "on": "2026-12-14"
+        },
+        "obligationType": "minimum_wage"
       },
       {
         "id": "los-altos-ca.city-lodging-tax-filing",
@@ -48340,6 +48397,36 @@
         "supersedes": ["local.business-license"]
       },
       {
+        "id": "minimum-wage",
+        "title": "Pay at least the East Palo Alto minimum wage",
+        "category": "payment",
+        "authority": "City of East Palo Alto Office of Economic Development",
+        "description": "For covered work in East Palo Alto, the local minimum wage is $17.90 per hour in 2026 and $18.50 beginning January 1, 2027. Covered employers include those subject to the city business license tax or maintaining a city facility. The rule applies at two or more hours of work per week in the city; post the official notice.",
+        "sources": ["east-palo-alto-wage-notice-209"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free"
+        },
+        "verified": {
+          "on": "2026-12-14"
+        },
+        "obligationType": "minimum_wage"
+      },
+      {
         "id": "east-palo-alto-ca.city-lodging-tax-filing",
         "title": "Check East Palo Alto’s receipts-based city hotel tax schedule",
         "category": "filing",
@@ -49647,10 +49734,19 @@
         "title": "Pay at least the Foster City minimum wage",
         "category": "payment",
         "authority": "City of Foster City",
-        "description": "Foster City has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "Foster City’s minimum is $17.85 per hour in 2026 and $18.36 beginning January 1, 2027. Covered employers are subject to the city business license tax or maintain a city facility; covered employees work at least two hours per week within city limits. Use the city notice, not the unincorporated county rate.",
         "sources": ["fostercity-01643"],
         "appliesWhen": {
-          "group": "employees"
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
         },
         "schedule": {
           "frequency": "ongoing"
@@ -49662,7 +49758,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-04"
+          "on": "2026-12-14"
         },
         "obligationType": "minimum_wage"
       },
@@ -57455,10 +57551,19 @@
         "title": "Pay at least the San Carlos minimum wage",
         "category": "payment",
         "authority": "City of San Carlos",
-        "description": "San Carlos has its own local minimum wage, which it adjusts periodically. Pay employees working in the city at least the current city rate.",
+        "description": "The San Carlos minimum wage for covered hours worked in the city is $17.75 per hour in 2026 and $18.35 starting January 1, 2027. Use the applicable official city notice; this is not the unincorporated county rate.",
         "sources": ["cityofsancarlo-6c770"],
         "appliesWhen": {
-          "group": "employees"
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
         },
         "schedule": {
           "frequency": "ongoing"
@@ -57470,7 +57575,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-04"
+          "on": "2026-12-14"
         },
         "obligationType": "minimum_wage"
       },
@@ -58937,6 +59042,36 @@
           "on": "2026-12-11"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "minimum-wage",
+        "title": "Pay at least the Sonoma minimum wage",
+        "category": "payment",
+        "authority": "City of Sonoma",
+        "description": "Starting January 1, 2027, the City of Sonoma minimum wage is $19.10 per hour for employers with 26 or more employees and $17.97 for employers with 25 or fewer. Use the city posting for covered work within city limits; these are not countywide rates.",
+        "sources": ["sonoma-wage-notice-209"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free"
+        },
+        "verified": {
+          "on": "2026-12-14"
+        },
+        "obligationType": "minimum_wage"
       },
       {
         "id": "sonoma-ca.lodging-tax-guide",

@@ -29,7 +29,11 @@ describe("California municipal and agricultural wages (batch 161)", () => {
     const title = `Pay at least the ${city} minimum wage`;
     const p = profile(city, county);
     const w = get(p, title);
-    expect(w).toMatchObject({ jurisdiction: "city", category: "payment", provenance: { checkedOn: date } });
+    expect(w).toMatchObject({
+      jurisdiction: "city",
+      category: "payment",
+      provenance: { checkedOn: ["Oakland", "Sunnyvale"].includes(city) ? "2026-12-14" : date },
+    });
     const d = w?.description ?? "";
     expect(d).toContain(rate);
     expect(d).toContain(effective);
