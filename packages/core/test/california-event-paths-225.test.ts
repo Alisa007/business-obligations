@@ -77,7 +77,9 @@ describe("California temporary food application paths (batch 225)", () => {
     const field = item(profile);
     expect(field?.url).toContain(source);
     expect(field?.jurisdiction).toBe(cityRule ? "city" : "county");
-    if (!cityRule) expect(field?.obligationType).toBe("food_permit");
+    if (!cityRule) {
+      expect(field?.obligationType).toBe("food_permit");
+    }
     expect(item(base)).toBeUndefined();
     if (cityRule) {
       expect(item({ ...profile, inUnincorporatedArea: true })).toBeUndefined();
