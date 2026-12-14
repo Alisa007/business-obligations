@@ -107,11 +107,12 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
     // Continuing returns remain due for registered employers even in a low-wage quarter.
     const report = items.find((item) => item.category === "payment")!;
     report.description +=
-      " For covered employers, pay California Employment Training Tax with UI: 0.1% on the first $7,000 per employee in 2026 and 2027. Check your EDD rate notice for exceptions.";
+      " File DE 9 and DE 9C even in quarters without payroll while the account remains open. File and pay electronically unless EDD has approved a DE 1245W waiver. For covered employers, pay California Employment Training Tax with UI: 0.1% on the first $7,000 per employee in 2026 and 2027. Check your EDD rate notice for exceptions.";
     report.deadline = "Quarter-end reporting: next month-end; weekends and legal holidays roll forward";
     report.url = [
       "https://edd.ca.gov/en/payroll_taxes/due_dates_calendar/",
       "https://edd.ca.gov/en/payroll_taxes/tax-rated-employers",
+      "https://edd.ca.gov/en/payroll_taxes/e-file_and_e-pay_mandate_for_employers/",
     ];
     if (!p.californiaPayrollRegistered && !crossed && !(wages !== undefined && wages > 100)) {
       const index = items.indexOf(report);
@@ -180,7 +181,7 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       cost: VARIES("The premium depends on payroll, job classifications and the insurer's rates."),
       ...penaltyOf({ penalty: s.penalties.workersComp }),
       reason: `${reason} meets the ${s.name} threshold (${s.workersComp.threshold})`,
-      url: s.links.laborPosters,
+      url: x.state === "CA" ? ["https://www.dir.ca.gov/dwc/faqs.html"] : s.links.laborPosters,
     });
   }
 

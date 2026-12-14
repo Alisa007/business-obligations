@@ -585,6 +585,8 @@ export type ItemDraft = Omit<
         /** The recurrence, as an iCalendar rule (see `parseRRule`); the engine derives `frequency` and `due`. */
         rrule: string;
         anchor?: ScheduleAnchor;
+        /** Earliest occurrence of a profile-specific relative schedule. */
+        dueNotBefore?: string;
       }
   );
 

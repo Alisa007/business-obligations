@@ -6,6 +6,7 @@ import {
   hasStaff,
   isSeparateEntity,
   isCorpLike,
+  isLlcSubtype,
   isPhysical,
   taxedAsCorporation,
 } from "../entity";
@@ -76,16 +77,19 @@ export const dissolutionRules: Rule[] = [
             : isCorpLike(p)
               ? "articles of dissolution (after board and shareholder approval)"
               : "certificate or articles of dissolution (or cancellation) of the entity";
+      const caLlc = p.formationState === "CA" && isLlcSubtype(p);
       return {
         title: `File ${what} in ${s.name}`,
         category: "filing",
         jurisdiction: "state",
         state: p.formationState,
         authority: s.filing.name,
-        description: `Ends the entity's existence in ${s.name}. Settle debts and distribute remaining assets in the order the statute requires; some states require tax clearance or final reports first.`,
+        description: caLlc
+          ? "A California LLC that never operated may qualify for short-form cancellation (LLC-4/8) within 12 months of formation. Check the vote, assets, investor refunds, liabilities and final-return requirements. An eligible filing can avoid the first annual tax but does not refund amounts already paid."
+          : `Ends the entity's existence in ${s.name}. Settle debts and distribute remaining assets in the order the statute requires; some states require tax clearance or final reports first.`,
         frequency: "once",
         reason: `Business is being dissolved (${dissolving(p)})`,
-        url: s.filing.url,
+        url: caLlc ? [...s.filing.url, "https://www.ftb.ca.gov/forms/misc/3556.html"] : s.filing.url,
       };
     },
   },
@@ -113,7 +117,13 @@ export const dissolutionRules: Rule[] = [
   {
     id: "dissolution.state-tax-closeout",
     description: "Final state returns and closing state tax accounts in each operating state",
-    inputs: ["dissolutionDate", "employeeCount", "sellsTaxableGoods", "multistate"],
+    inputs: [
+      "dissolutionDate",
+      "employeeCount",
+      "sellsTaxableGoods",
+      "multistate",
+      "californiaPayrollRegistered",
+    ],
     when: when,
     items: (p) => {
       const salesIn = new Set(salesStates(p).map(({ x }) => x.state));
@@ -124,7 +134,12 @@ export const dissolutionRules: Rule[] = [
         if (salesIn.has(x.state)) {
           parts.push("file a final sales tax return and cancel the sales tax permit");
         }
-        if (hasStaff(x) || (x.home && hasEmployees(p))) {
+        const caPayroll = x.state === "CA" && (p.californiaPayrollRegistered === true || hasStaff(x));
+        if (caPayroll) {
+          parts.push(
+            "if closing an EDD payroll account, file final DE 9 and DE 9C, pay any balance and close the account within 10 days of closing the business",
+          );
+        } else if (hasStaff(x) || (x.home && hasEmployees(p))) {
           parts.push(`file the final unemployment wage report with ${s.labor.name} and close the account`);
           if (s.wageWithholding) {
             parts.push("file the final withholding return and annual reconciliation");
@@ -136,10 +151,12 @@ export const dissolutionRules: Rule[] = [
           jurisdiction: "state",
           state: x.state,
           authority: s.revenue.name,
-          description: `With ${s.revenue.name}: ${parts.join("; ")}. Closing an account before final returns are filed can leave the owners liable for later notices.`,
+          description: `${caPayroll ? "State closeout:" : `With ${s.revenue.name}:`} ${parts.join("; ")}. Closing an account before final returns are filed can leave the owners liable for later notices.`,
           frequency: "once",
           reason: `Business is being dissolved (${dissolving(p)}) and has ${x.home ? "its principal place of business" : "employees or property"} in ${x.state}`,
-          url: s.revenue.url,
+          url: caPayroll
+            ? [...s.revenue.url, "https://edd.ca.gov/en/payroll_taxes/Changes_to_Your_Business/"]
+            : s.revenue.url,
         };
       });
     },

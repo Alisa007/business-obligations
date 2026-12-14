@@ -59,6 +59,8 @@ export interface RelativeDue {
   day?: number;
   /** Days after the day that results, for "within 30 days of expiry". */
   daysAfter?: number;
+  /** First permissible occurrence date for a profile-specific schedule. */
+  notBefore?: string;
 }
 
 export type Due = FixedDue | AnniversaryDue | MultiDue | DateDue | RelativeDue;
