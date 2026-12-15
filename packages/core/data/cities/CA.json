@@ -720,7 +720,23 @@
       },
       {
         "template": "city-ca-local-fire",
-        "sources": ["berkeleyca-32df5"]
+        "sources": ["berkeleyca-32df5"],
+        "appliesWhen": {
+          "not": {
+            "all": [
+              {
+                "field": "activities",
+                "op": "in",
+                "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+              },
+              {
+                "field": "inUnincorporatedArea",
+                "op": "!=",
+                "value": true
+              }
+            ]
+          }
+        }
       },
       {
         "template": "city-ca-building-permit",
@@ -1159,6 +1175,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "berkeley-fire-operations-245",
+        "title": "Check Berkeley Fire’s permit for an assembly occupancy",
+        "category": "permit",
+        "authority": "City of Berkeley Fire Department",
+        "description": "Berkeley lists assembly among its fire permit types. For a covered venue, confirm the approved occupancy and submit the city fire permit application and any applicable site or floor plans to Berkeley Fire. An operational fire permit is separate from construction and fire-system permits.",
+        "sources": ["berkeley-fire-operations-245-guide", "berkeley-fire-operations-245-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -1471,7 +1517,23 @@
       {
         "template": "city-ca-local-fire",
         "id": "carlsbad.local-fire",
-        "sources": ["carlsbadca-d1929"]
+        "sources": ["carlsbadca-d1929"],
+        "appliesWhen": {
+          "not": {
+            "all": [
+              {
+                "field": "activities",
+                "op": "in",
+                "value": ["temporary-event-tent"]
+              },
+              {
+                "field": "inUnincorporatedArea",
+                "op": "!=",
+                "value": true
+              }
+            ]
+          }
+        }
       },
       {
         "id": "city-tot-filing-guide",
@@ -1538,6 +1600,36 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "carlsbad-fire-operations-245",
+        "title": "Check Carlsbad’s fire permit for temporary event tents",
+        "category": "permit",
+        "authority": "Carlsbad Fire and Life Safety",
+        "description": "For a tent or canopy at a Carlsbad event, check total covered area and sidewalls against the city’s thresholds. The private-property event guidance lists 400 square feet or more of total tent coverage with at least one sidewall. Check the separate open-sided threshold and submit the Fire Department tent permit if required; a private-property event approval is not the tent permit.",
+        "sources": ["carlsbad-fire-operations-245-guide", "carlsbad-fire-operations-245-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["temporary-event-tent"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -6689,7 +6781,23 @@
       },
       {
         "template": "city-ca-local-fire",
-        "sources": ["finance-4e86e"]
+        "sources": ["finance-4e86e"],
+        "appliesWhen": {
+          "not": {
+            "all": [
+              {
+                "field": "activities",
+                "op": "in",
+                "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+              },
+              {
+                "field": "inUnincorporatedArea",
+                "op": "!=",
+                "value": true
+              }
+            ]
+          }
+        }
       },
       {
         "id": "commercial-tenant-listing",
@@ -7395,6 +7503,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "los-angeles-fire-operations-245",
+        "title": "Check Los Angeles’s fire permit for a public assembly venue",
+        "category": "permit",
+        "authority": "Los Angeles Fire Department",
+        "description": "For a covered Los Angeles assembly venue, confirm the use and approved occupant load with LAFD’s Public Assemblage Unit. The city’s operational permit process asks for a valid Business Tax Registration Certificate before applying. Check the Office of Finance renewal instructions; its general fire permit renewal payment date is December 31.",
+        "sources": ["los-angeles-fire-operations-245-guide", "los-angeles-fire-operations-245-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -10475,7 +10613,23 @@
       },
       {
         "template": "city-ca-local-fire",
-        "sources": ["cityofsacramen-034bc"]
+        "sources": ["cityofsacramen-034bc"],
+        "appliesWhen": {
+          "not": {
+            "all": [
+              {
+                "field": "activities",
+                "op": "in",
+                "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+              },
+              {
+                "field": "inUnincorporatedArea",
+                "op": "!=",
+                "value": true
+              }
+            ]
+          }
+        }
       },
       {
         "id": "sacramento-ca.city-tot-return",
@@ -10881,6 +11035,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "sacramento-fire-operations-245",
+        "title": "Check Sacramento Fire’s operational permit for an assembly venue",
+        "category": "permit",
+        "authority": "Sacramento Fire Department",
+        "description": "Sacramento Fire lists places of assembly among its operational permit types. For a covered venue, confirm the use classification, review the assembly inspection guide, and request the applicable permit inspection. Do not treat a special-event permit or a building permit as a substitute for the operating permit.",
+        "sources": ["sacramento-fire-operations-245-guide", "sacramento-fire-operations-245-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -11088,7 +11272,23 @@
         "verified": {
           "on": "2026-12-04"
         },
-        "obligationType": "fire_permit"
+        "obligationType": "fire_permit",
+        "appliesWhen": {
+          "not": {
+            "all": [
+              {
+                "field": "activities",
+                "op": "in",
+                "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+              },
+              {
+                "field": "inUnincorporatedArea",
+                "op": "!=",
+                "value": true
+              }
+            ]
+          }
+        }
       },
       {
         "template": "city-ca-grading-permit",
@@ -11375,6 +11575,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "san-diego-fire-operations-245",
+        "title": "Check San Diego’s public assembly permit and annual inspections",
+        "category": "permit",
+        "authority": "San Diego Fire-Rescue Department",
+        "description": "The City of San Diego identifies public assembly permit locations as places where 50 or more people gather. Confirm the approved occupant load and consult Fire-Rescue’s inspection services for the permit process. Covered public assemblies are on the city’s annual inspection schedule.",
+        "sources": ["san-diego-fire-operations-245-guide", "san-diego-fire-operations-245-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -11498,7 +11728,23 @@
       {
         "template": "city-ca-local-fire",
         "id": "san-francisco.local-fire",
-        "sources": ["sf-161e5"]
+        "sources": ["sf-161e5"],
+        "appliesWhen": {
+          "not": {
+            "all": [
+              {
+                "field": "activities",
+                "op": "in",
+                "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+              },
+              {
+                "field": "inUnincorporatedArea",
+                "op": "!=",
+                "value": true
+              }
+            ]
+          }
+        }
       },
       {
         "template": "city-ca-trade-permit",
@@ -11927,6 +12173,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "san-francisco-fire-operations-245",
+        "title": "Check San Francisco’s Place of Assembly permit",
+        "category": "permit",
+        "authority": "San Francisco Fire Department",
+        "description": "For an entertainment venue with an approved occupancy of 50 or more, San Francisco’s Place of Entertainment application calls for a Fire Department Place of Assembly Permit. Confirm the occupancy and submit the required fire permit materials before operating; the fire permit is separate from the entertainment permit.",
+        "sources": ["san-francisco-fire-operations-245-guide", "san-francisco-fire-operations-245-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -11972,7 +12248,23 @@
       },
       {
         "template": "city-ca-local-fire",
-        "sources": ["sanjoseca-fc22c"]
+        "sources": ["sanjoseca-fc22c"],
+        "appliesWhen": {
+          "not": {
+            "all": [
+              {
+                "field": "activities",
+                "op": "in",
+                "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+              },
+              {
+                "field": "inUnincorporatedArea",
+                "op": "!=",
+                "value": true
+              }
+            ]
+          }
+        }
       },
       {
         "template": "city-ca-encroachment-permit",
@@ -12209,6 +12501,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "san-jose-fire-operations-245",
+        "title": "Check San José Fire’s annual permit for public assembly buildings",
+        "category": "permit",
+        "authority": "San José Fire Department",
+        "description": "San José lists buildings used for public assembly under annual operational fire permits. Confirm the approved occupancy and request the operational permit through Fire Prevention. A fire construction permit or a separate special-event application is not the annual operating permit.",
+        "sources": ["san-jose-fire-operations-245-guide", "san-jose-fire-operations-245-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -15127,6 +15449,36 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "visalia-fire-operations-245",
+        "title": "Check Visalia’s annual operational fire permit for an assembly venue",
+        "category": "permit",
+        "authority": "Visalia Fire Department",
+        "description": "Visalia identifies places of assembly with 50 or more occupants as requiring an operational permit inspection. Confirm the approved occupant load and arrange inspection with the Fire Department. The city’s schedule for inspections after May 1, 2026 lists $82 per operational permit, capped at three operational permit fees per facility per year.",
+        "sources": ["visalia-fire-operations-245-guide", "visalia-fire-operations-245-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -18658,7 +19010,23 @@
       },
       {
         "template": "city-ca-local-fire",
-        "sources": ["santamonica-bf9ed"]
+        "sources": ["santamonica-bf9ed"],
+        "appliesWhen": {
+          "not": {
+            "all": [
+              {
+                "field": "activities",
+                "op": "in",
+                "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+              },
+              {
+                "field": "inUnincorporatedArea",
+                "op": "!=",
+                "value": true
+              }
+            ]
+          }
+        }
       },
       {
         "id": "transient-occupancy-tax",
@@ -19191,6 +19559,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "santa-monica-fire-operations-245",
+        "title": "Check Santa Monica’s annual fire permit for a public assembly venue",
+        "category": "permit",
+        "authority": "Santa Monica Fire Department",
+        "description": "Santa Monica’s annual fire permit form lists places of public assembly. For covered venues, request the applicable operating permit, renew it if the activity continues, and prepare for the annual Fire Prevention inspection. Use the current invoice and department instructions rather than an older fee table or a special-event permit.",
+        "sources": ["santa-monica-fire-operations-245-guide", "santa-monica-fire-operations-245-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },

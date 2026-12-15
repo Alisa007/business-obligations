@@ -189,6 +189,7 @@ export const ACTIVITIES = [
   "sidewalk-vendor",
   "solicitor",
   "special-event",
+  "temporary-event-tent",
   "state-agency-food-service-contract",
   "state-facility-food-service",
   "state-property-food-concession",
