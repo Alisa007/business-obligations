@@ -20,25 +20,17 @@ const runTogether = (url: string) => {
 
 // No working replacement was found for these yet; remove each from the list as it is fixed.
 const KNOWN: string[] = [
-  "https://doli.virginia.gov/resources/required-posters//employers",
-  "https://dws.wyo.gov/dws-division/labor-standards/forms-and-resources/labor-law-poster//dws-division/unemployment-insurance/",
-  "https://labor.delaware.gov/divisions/industrial-affairs-old/labor-law//divisions/unemployment-insurance/",
   "https://labor.nv.gov/Employer/Employer_Posters//Page/UI_Information_for_Employers",
-  "https://revenue.delaware.gov/frequently-asked-questions/corporate-income-tax-faqs//business-tax-forms/",
-  "https://revenue.delaware.gov/frequently-asked-questions/corporate-income-tax-faqs//frequently-asked-questions/gross-receipts-tax-faqs/",
   "https://revenue.delaware.gov/frequently-asked-questions/corporate-income-tax-faqs//trade-names-faqs",
   "https://revenue.delaware.gov/frequently-asked-questions/corporate-income-tax-faqs//trade-names-faqs/",
   "https://stax.latax.la.gov/API//v1/UploadDocuments/853",
   "https://tax.nv.gov/tax-types/commerce-tax//commerce-tax/",
   "https://tax.nv.gov/tax-types/commerce-tax//tax-types/sales-tax-use-tax/",
   "https://tax.ohio.gov/business/ohio-business-taxes/commercial-activity-tax/business/ohio-business-taxes/commercial-activity-tax",
-  "https://tax.utah.gov/business/corporate-income-tax/c-corp-tax//business/sales-tax/sales/",
   "https://tax.utah.gov/business/corporate-income-tax/c-corp-tax//business/withholding-overview/withholding/",
   "https://workforce.alabama.gov/employers/posters//uc/employer.aspx",
   "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration//office/taxes/excise-tax-administration/sales-use-tax/sales-and-use-tax-faqs/",
   "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration//office/taxes/income-tax-administration/withholding-tax-branch/",
-  "https://www.labor.idaho.gov/businesses/labor-laws/required-posters//businesses/",
-  "https://www.pacareerlink.pa.gov/jponline//Common/LandingPage/ReportNewHires",
   "https://www.tax.newmexico.gov/businesses/gross-receipts-overview//businesses/",
   "https://www.tax.newmexico.gov/businesses/gross-receipts-overview//businesses/withholding-tax-and-workers-compensation/",
 ];
@@ -53,11 +45,13 @@ test("no source address is two addresses run together", () => {
   ).toEqual([]);
 });
 
-// Addresses that answered 404 when checked (2026-12-14) and were replaced; one must not come back.
+// Replaced addresses that returned an error or a not-found page (even with HTTP 200).
 const DEAD = [
   "https://tax.vermont.gov/business/corporate-income-tax/business/sales-and-use-tax",
   "https://tax.vermont.gov/business/corporate-income-tax/business/withholding",
   "https://tpp.scpafl.org/tangible-personal-property",
+  "https://www.scpafl.org/tangible-personal-property",
+  "https://jobs.utah.gov/employer/business/empposter.pdf/ui/employer.html",
   "2025_D-20_Book_Final_wLinks_02272026.pdf/sites/default/files",
 ];
 

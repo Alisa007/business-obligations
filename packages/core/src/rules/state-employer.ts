@@ -6,6 +6,7 @@ import type { ItemDraft, Presence, ResolvedProfile, Rule } from "../types";
 const FREE = (note: string) => ({ basis: "free" as const, amount: 0, currency: "USD" as const, note });
 const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
 const CONDITIONAL = { kind: "prompt", verificationLevel: "page_only" } as const;
+const PA_NEW_HIRES = "https://business.pa.gov/operate/hiring-workers/new-hire-reporting-requirements/";
 const CA_EDD_REG = "https://edd.ca.gov/en/payroll_taxes/step-1-register-as-an-employer/";
 
 export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
@@ -79,7 +80,9 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       url:
         x.state === "CA"
           ? ["https://edd.ca.gov/new_hire_reporting"]
-          : ["https://www.acf.hhs.gov/css/employers"],
+          : x.state === "PA"
+            ? [PA_NEW_HIRES]
+            : ["https://www.acf.hhs.gov/css/employers"],
     },
   ];
   if (x.state === "CA") {
