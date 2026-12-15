@@ -24168,6 +24168,36 @@
           "level": "page_only"
         },
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "pleasanton-construction-debris-243",
+        "title": "Get Pleasanton’s Green Halo plan approved before inspections",
+        "category": "filing",
+        "authority": "City of Pleasanton Building Division",
+        "description": "For projects covered by Pleasanton’s ordinance, submit the Waste Management Plan in Green Halo for approval before scheduling inspections. The city specifies 90% reuse or recycling of Portland cement concrete and asphalt concrete, and at least 75% of the remaining debris unless an exemption sets a different rate. Upload tickets and get final plan approval before scheduling final inspection.",
+        "sources": ["pleasanton-construction-debris-243-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
