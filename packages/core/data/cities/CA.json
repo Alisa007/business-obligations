@@ -728,7 +728,7 @@
         "title": "Renew Berkeley business license tax",
         "category": "filing",
         "authority": "City of Berkeley Finance Department",
-        "description": "The annual renewal is due January 1 after the prior license expires December 31. Pay in full before March 1 to avoid penalties and interest.",
+        "description": "The annual renewal is due January 1 after the prior license expires December 31. Pay in full before March 1 to avoid penalties and interest. If you close the business, submit a Closing Business Declaration within 90 days of closure. Use the applicable city form or the closing section of the renewal form, and report receipts from January 1 through the end of operations in that year as applicable.",
         "sources": ["berkeleyca-14224", "berkeleyca-de0f8"],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
@@ -1962,8 +1962,8 @@
         "title": "Renew Chula Vista business license",
         "category": "license",
         "authority": "City of Chula Vista Finance Department",
-        "description": "Business licenses expire on December 31 each year and the owner is responsible for renewing; the city's recent notices set a January 31 penalty-free grace date.",
-        "sources": ["chulavistaca-45b9b"],
+        "description": "Business licenses expire on December 31 each year and the owner is responsible for renewing; the city's recent notices set a January 31 penalty-free grace date. If you stop conducting business in Chula Vista, use the city’s Close business license option instead of renewing the account.",
+        "sources": ["chulavistaca-45b9b", "business-account-change-chula-vista-274-source"],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
         },
@@ -4595,7 +4595,7 @@
         "title": "Renew Fresno business tax certificate",
         "category": "filing",
         "authority": "City of Fresno Finance Department, Business Tax Division",
-        "description": "The city assigns the renewal period. Most certificates renew every six months; some renew annually. Use the expiration shown on your certificate or the city-assigned schedule. The general payment rule is within 30 days after the renewal period ends, with some exceptions.",
+        "description": "The city assigns the renewal period. Most certificates renew every six months; some renew annually. Use the expiration shown on your certificate or the city-assigned schedule. The general payment rule is within 30 days after the renewal period ends, with some exceptions. If ownership changes, the Business Tax Certificate generally does not transfer to the buyer. The city directs the new owner to submit a new application and pay the processing fees rather than renewing under the seller’s certificate.",
         "sources": ["fresno-f5cc6"],
         "schedule": {
           "frequency": "ongoing",
@@ -6939,8 +6939,8 @@
         "title": "Renew Long Beach business license",
         "category": "license",
         "authority": "City of Long Beach Financial Management, Business License Division",
-        "description": "Check whether a Long Beach business license is required for your activity; residential rental operators have separate property-specific tax rules. For an existing general license, the city mails an annual bill. Pay by the delinquent date printed on the bill to renew without a separate renewal application.",
-        "sources": ["longbeach-18d36", "longbeach-245aa"],
+        "description": "Check whether a Long Beach business license is required for your activity; residential rental operators have separate property-specific tax rules. For an existing general license, the city mails an annual bill. Pay by the delinquent date printed on the bill to renew without a separate renewal application. If you close the business or withdraw a pending license application, submit the Out of Business Notification Form. Check any balance first; closure does not erase taxes or fees owed. A change of ownership follows the city’s separate rules for that license type.",
+        "sources": ["longbeach-18d36", "longbeach-245aa", "business-account-change-long-beach-274-source"],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued",
@@ -7582,8 +7582,15 @@
         "title": "File the Los Angeles annual business tax renewal",
         "category": "filing",
         "authority": "Los Angeles Office of Finance",
-        "description": "File an annual Los Angeles business tax renewal even if no tax is due. The tax is due January 1; confirm the penalty-free filing cutoff with the Office of Finance, normally the last day of February. A registered small business may qualify for an exemption if prior-year worldwide gross receipts were $100,000 or less and it files the renewal on time. Check the separate residential rental thresholds if you are a landlord.",
-        "sources": ["finance-cdeaf", "finance-fbe6f", "finance-8d198", "finance-d84ed", "finance-08765"],
+        "description": "File an annual Los Angeles business tax renewal even if no tax is due. The tax is due January 1; confirm the penalty-free filing cutoff with the Office of Finance, normally the last day of February. A registered small business may qualify for an exemption if prior-year worldwide gross receipts were $100,000 or less and it files the renewal on time. Check the separate residential rental thresholds if you are a landlord. If you sell the business or stop operating in Los Angeles, use the Office of Finance’s Taxpayer Information Update form to cancel the city registration. Moving the office outside the city does not end local tax duties if covered business continues in Los Angeles.",
+        "sources": [
+          "finance-cdeaf",
+          "finance-fbe6f",
+          "finance-8d198",
+          "finance-d84ed",
+          "finance-08765",
+          "business-account-change-los-angeles-274-source"
+        ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
           "note": "confirm the current February filing cutoff"
@@ -8957,7 +8964,7 @@
         "title": "Renew Oakland Business Tax Certificate",
         "category": "filing",
         "authority": "City of Oakland Finance Department, Business Tax Office",
-        "description": "For an existing Oakland business or rental activity, file the annual renewal declaration and pay the applicable business tax on or before March 1, even if the renewal notice did not arrive. This is separate from first-time registration. Rates vary by classification, and some exemptions require renewal certification.",
+        "description": "For an existing Oakland business or rental activity, file the annual renewal declaration and pay the applicable business tax on or before March 1, even if the renewal notice did not arrive. This is separate from first-time registration. Rates vary by classification, and some exemptions require renewal certification. If the business is discontinued or sold, use Oakland’s online Business Tax account closure process or provide written notice to close the account. Skipping a renewal does not notify the city of closure.",
         "sources": ["oaklandca-5373f", "oaklandca-8a3e6", "library-68de2"],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
@@ -13140,8 +13147,13 @@
         "title": "Renew San Francisco Business Registration Certificate",
         "category": "filing",
         "authority": "San Francisco Office of the Treasurer & Tax Collector",
-        "description": "Renew each year through San Francisco’s unified Annual Business Registration and Tax Form. The ordinary deadline is the last day of February; if it falls on a weekend or legal holiday, filing the next business day is timely. Check the Treasurer’s notice for the filing year.",
-        "sources": ["sftreasurer-079c2", "san-francisco-business-tax-weekend-rule", "sftreasurer-0ac8b"],
+        "description": "Renew each year through San Francisco’s unified Annual Business Registration and Tax Form. The ordinary deadline is the last day of February; if it falls on a weekend or legal holiday, filing the next business day is timely. Check the Treasurer’s notice for the filing year. If a business or location closes, update the Treasurer’s account online and notify each relevant licensing agency separately. A final Annual Business Tax Return may also be required if the applicable thresholds were met.",
+        "sources": [
+          "sftreasurer-079c2",
+          "san-francisco-business-tax-weekend-rule",
+          "sftreasurer-0ac8b",
+          "business-account-change-san-francisco-274-source"
+        ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1;X-WEEKEND=NEXT-MONDAY",
           "text": "Last day of February; next business day if applicable"
@@ -13864,8 +13876,14 @@
         "title": "Register for and renew San José Business Tax Certificate",
         "category": "license",
         "authority": "City of San José Finance Department, Business Tax Registration",
-        "description": "Register for the San José Business Tax Certificate within 90 days of starting. The first business tax is legally due when business begins; full payment within 90 days of that due date generally waives the first-payment penalty and interest. Most annual renewals are due the 15th of the calendar month in which the business first operated, but some accounts have an assigned quarter-based schedule. Confirm the date on your account.",
-        "sources": ["sanjoseca-426f0", "sanjoseca-de2b7", "library-c804d", "sanjoseca-2cb28"],
+        "description": "Register for the San José Business Tax Certificate within 90 days of starting. The first business tax is legally due when business begins; full payment within 90 days of that due date generally waives the first-payment penalty and interest. Most annual renewals are due the 15th of the calendar month in which the business first operated, but some accounts have an assigned quarter-based schedule. Confirm the date on your account. If the business ceases operating in San José or moves, use Finance’s Business Closure/Move form to report the change rather than leaving the business tax account unaddressed.",
+        "sources": [
+          "sanjoseca-426f0",
+          "sanjoseca-de2b7",
+          "library-c804d",
+          "sanjoseca-2cb28",
+          "business-account-change-san-jose-274-source"
+        ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "assigned",
@@ -15253,8 +15271,8 @@
         "title": "Obtain and renew a Santa Rosa business tax certificate",
         "category": "license",
         "authority": "City of Santa Rosa Finance Department",
-        "description": "Obtain a city business tax certificate. The city portal shows ordinary annual certificates expire December 31. The code sets January 1 as the annual tax due date and the end of February as the delinquency cutoff, unless another rule applies.",
-        "sources": ["srcity-71ccb", "ecode360-com-45923578"],
+        "description": "Obtain a city business tax certificate. The city portal shows ordinary annual certificates expire December 31. The code sets January 1 as the annual tax due date and the end of February as the delinquency cutoff, unless another rule applies. If the business closes, use the city-linked portal’s Close a Business Tax Certificate option. The certificate does not close automatically; have the closure date, receipts through that date and any applicable new-owner information ready.",
+        "sources": ["srcity-71ccb", "ecode360-com-45923578", "business-account-change-santa-rosa-274-source"],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
         },
@@ -21339,8 +21357,13 @@
         "title": "Review applicable local licenses and permits in Santa Monica",
         "category": "license",
         "authority": "Santa Monica local licensing authority",
-        "description": "Santa Monica requires an applicable city business license and tax for new businesses. Annual renewal is due July 1. August 31 is the last day to renew before the account is delinquent on September 1.",
-        "sources": ["santamonica-27275", "businesslicens-84d9b", "ecode360-com-46037709"],
+        "description": "Santa Monica requires an applicable city business license and tax for new businesses. Annual renewal is due July 1. August 31 is the last day to renew before the account is delinquent on September 1. If the business is sold, closes or moves out of Santa Monica, notify the Business License Office using its account closure process. Check for any remaining tax, fees or penalties based on the license expiration and the date city operations ended.",
+        "sources": [
+          "santamonica-27275",
+          "businesslicens-84d9b",
+          "ecode360-com-46037709",
+          "business-account-change-santa-monica-274-source"
+        ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
           "note": "renew by August 31 to avoid delinquency"
