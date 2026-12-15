@@ -23,7 +23,7 @@ const cases = [
     "all",
     "separate from the rental permit",
   ],
-  ["Anderson", "Shasta", "File Anderson’s city hotel lodging tax return", "hotel", "gross and exempt rents"],
+  ["Anderson", "Shasta", "File Anderson’s city lodging tax return", "hotel", "gross and exempt rents"],
   [
     "Gridley",
     "Butte",

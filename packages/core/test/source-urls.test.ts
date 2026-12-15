@@ -22,8 +22,6 @@ const runTogether = (url: string) => {
 const KNOWN: string[] = [
   "https://labor.nv.gov/Employer/Employer_Posters//Page/UI_Information_for_Employers",
   "https://stax.latax.la.gov/API//v1/UploadDocuments/853",
-  "https://tax.nv.gov/tax-types/commerce-tax//commerce-tax/",
-  "https://tax.nv.gov/tax-types/commerce-tax//tax-types/sales-tax-use-tax/",
   "https://tax.utah.gov/business/corporate-income-tax/c-corp-tax//business/withholding-overview/withholding/",
   "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration//office/taxes/excise-tax-administration/sales-use-tax/sales-and-use-tax-faqs/",
   "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration//office/taxes/income-tax-administration/withholding-tax-branch/",
@@ -42,6 +40,12 @@ test("no source address is two addresses run together", () => {
 
 // Replaced addresses that returned errors or the wrong program page (even with HTTP 200).
 const DEAD = [
+  "https://tax.nv.gov/tax-types/commerce-tax//tax-types/sales-tax-use-tax/",
+  "https://www.sos.ok.gov/business/default.aspx/business/fees.aspx",
+  "https://www.sos.ok.gov/business/default.aspx/corp/tradeName.aspx?Ety=3",
+  "https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/FileOnline.aspx/Pages/BusinessServices/BusinessEntities/Fees.aspx",
+  "https://ocfa.org/about-us/member-cities/",
+  "https://tax.nv.gov/tax-types/commerce-tax//commerce-tax/",
   "https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/FileOnline.aspx/Pages/BusinessServices/Trademarks/GeneralInformation.aspx",
   "https://dfi.wi.gov/Pages/BusinessServices/BusinessEntities/FileOnline.aspx/Documents/BusinessServices/BusinessEntities/Forms/CORP5i.pdf",
   "https://www.revenue.wi.gov/Pages/FAQS/ise-crpginfo.aspx/Pages/Businesses/home.aspx",

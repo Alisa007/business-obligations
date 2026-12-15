@@ -45460,22 +45460,22 @@
       },
       {
         "id": "anderson-ca.city-lodging-tax-filing",
-        "title": "File Anderson’s city hotel lodging tax return",
+        "title": "File Anderson’s city lodging tax return",
         "category": "filing",
         "authority": "City of Anderson",
-        "description": "Report gross and exempt rents on Anderson’s city return and pay the tax at filing. The city code gives month-end after each calendar quarter unless the City Clerk assigns a shorter period; use the city form rather than Shasta County’s.",
-        "sources": ["cms3-4688d", "library-f7d17"],
+        "description": "Report gross and exempt rents and pay the tax at filing. Taxable stays include hotels, covered campgrounds and RV parks. Certain campgrounds, including those owned and operated by California, are excluded. The ordinary deadline is month-end after each calendar quarter unless the City Clerk assigns a shorter period; use Anderson’s city form, not Shasta County’s.",
+        "sources": ["cms3-4688d", "library-f7d17", "anderson-ordinance-843"],
         "appliesWhen": {
           "any": [
             {
               "field": "naics",
               "op": "startsWith",
-              "value": ["721110", "721191"]
+              "value": ["721110", "721191", "721211"]
             },
             {
               "field": "activities",
               "op": "in",
-              "value": ["hotel", "motel", "bed-and-breakfast"]
+              "value": ["hotel", "motel", "bed-and-breakfast", "campground", "rv-park"]
             }
           ]
         },

@@ -1,7 +1,7 @@
 import { findCity, normalizeCity, normalizeCounty } from "../data";
 import type { ResolvedProfile } from "../types";
 
-// OCFA member list: https://ocfa.org/about-us/member-cities/
+// Orange County fire authorities by city: https://ocsheriff.gov/AHJ-by-city
 const ocfaCities = new Set([
   "aliso viejo",
   "buena park",

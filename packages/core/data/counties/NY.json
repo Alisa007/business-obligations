@@ -681,7 +681,7 @@
           "value": ["lodging", "short-term-rental"]
         },
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=20"
+          "rrule": "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=20;X-WEEKEND=NEXT-MONDAY"
         },
         "fee": {
           "basis": "free",
@@ -690,10 +690,10 @@
           }
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-county-s-published-pages-for-this-return"
-          }
+          "basis": "percent",
+          "rate": 10,
+          "percentPerMonth": 1.5,
+          "note": "A late return or payment incurs a 10% penalty on the tax due plus 1.5% interest for each month after the due date."
         },
         "exemptions": ["Permanent residents (stays of at least 30 consecutive days)"]
       }

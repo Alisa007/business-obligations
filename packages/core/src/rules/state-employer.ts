@@ -39,7 +39,11 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
           : `new employers pay ${String(s.unemployment.newEmployerRate)}%`
       }, and experience-rated rates range from ${String(s.unemployment.minRate)}% to ${String(s.unemployment.maxRate)}%.${s.unemployment.note ? ` ${s.unemployment.note}` : ""}`,
       rrule:
-        "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1" + (x.state === "CA" ? ";X-WEEKEND=NEXT-MONDAY" : ""),
+        "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1" +
+        (x.state === "CA" || x.state === "FL" ? ";X-WEEKEND=NEXT-MONDAY" : ""),
+      ...(x.state === "FL"
+        ? { deadline: "Quarter-end reporting: next month-end; weekends and legal holidays roll forward" }
+        : {}),
       ...(s.unemployment.newEmployerRate !== null
         ? {
             cost: {
