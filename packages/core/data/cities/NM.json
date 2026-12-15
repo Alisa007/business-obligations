@@ -30,6 +30,36 @@
           "amount": 10,
           "note": "The license ordinance allows a late fee of $10 for each calendar day on a delinquent license fee."
         }
+      },
+      {
+        "id": "nm-albuquerque-minimum-wage-264",
+        "title": "Pay the applicable Albuquerque minimum wage",
+        "category": "payment",
+        "authority": "City of Albuquerque",
+        "description": "For covered city work from January 1 through December 31, 2027, Albuquerque’s general minimum wage is $13.00 per hour. The city lists $12.00 if qualifying employer-paid health or childcare benefits reach an annualized $2,500, and a separate $7.215 minimum for tipped employees. Apply any higher applicable wage.",
+        "sources": ["nm-albuquerque-minimum-wage-264-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free"
+        },
+        "verified": {
+          "on": "2026-12-15"
+        },
+        "obligationType": "minimum_wage"
       }
     ]
   },
@@ -61,6 +91,36 @@
             "ref": "the-city-s-published-pages-for-this-item"
           }
         }
+      },
+      {
+        "id": "nm-las-cruces-minimum-wage-264",
+        "title": "Pay the applicable Las Cruces minimum wage",
+        "category": "payment",
+        "authority": "City of Las Cruces",
+        "description": "For covered hours worked within Las Cruces beginning January 1, 2027, the general minimum wage is $13.47 per hour and the tipped cash wage is $5.39. If cash pay plus eligible tips falls below the applicable minimum, pay the difference.",
+        "sources": ["nm-las-cruces-minimum-wage-264-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free"
+        },
+        "verified": {
+          "on": "2026-12-15"
+        },
+        "obligationType": "minimum_wage"
       }
     ]
   },
@@ -113,6 +173,36 @@
       {
         "template": "city-local-licenses",
         "sources": ["sos-nm-gov-business-services"]
+      },
+      {
+        "id": "nm-santa-fe-minimum-wage-264",
+        "title": "Pay at least the City of Santa Fe living wage",
+        "category": "payment",
+        "authority": "City of Santa Fe",
+        "description": "The City of Santa Fe’s general living wage for covered work increases to $17.50 per hour on January 1, 2027, under Ordinance 2025-21. This is the city schedule; unincorporated Santa Fe County has different effective dates.",
+        "sources": ["nm-santa-fe-minimum-wage-264-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free"
+        },
+        "verified": {
+          "on": "2026-12-15"
+        },
+        "obligationType": "minimum_wage"
       }
     ]
   },
