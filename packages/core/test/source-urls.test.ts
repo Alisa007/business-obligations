@@ -52,3 +52,15 @@ test("no source address is two addresses run together", () => {
     ].sort(),
   ).toEqual([]);
 });
+
+// Addresses that answered 404 when checked (2026-12-14) and were replaced; one must not come back.
+const DEAD = [
+  "https://tax.vermont.gov/business/corporate-income-tax/business/sales-and-use-tax",
+  "https://tax.vermont.gov/business/corporate-income-tax/business/withholding",
+  "https://tpp.scpafl.org/tangible-personal-property",
+  "2025_D-20_Book_Final_wLinks_02272026.pdf/sites/default/files",
+];
+
+test("no source address is one that is known to be dead", () => {
+  expect(urls.filter((url) => DEAD.some((dead) => url.includes(dead)))).toEqual([]);
+});
