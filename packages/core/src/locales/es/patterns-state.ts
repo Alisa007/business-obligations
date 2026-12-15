@@ -49,6 +49,14 @@ export const statePatterns: NonNullable<Catalog["patterns"]> = [
 
   // ── Unemployment insurance and other employer programs
   [
+    "{1!} Confirm legal holidays with the filing agency; calendar dates adjust weekends only.",
+    "{1} Confirme los feriados legales con la agencia receptora; las fechas del calendario solo se ajustan por fines de semana.",
+  ],
+  [
+    "Quarterly wage report and contribution payment. {1:p} taxes the first {2} of each employee's wages ({3}); new employers pay the industry average rate, and experience-rated rates range from {4} to {5}. {6!}",
+    "Informe salarial trimestral y pago de contribuciones. {1} grava los primeros {2} del salario de cada empleado ({3}); los empleadores nuevos pagan la tasa promedio de su sector y las tasas según el historial van de {4} a {5}. {6}",
+  ],
+  [
     "Quarterly wage report and contribution payment. California taxes the first {1} of each employee's wages ({2}); new employers pay {3}, and experience-rated rates range from {4} to {5}. File DE 9 and DE 9C even in quarters without payroll while the account remains open. File and pay electronically unless EDD has approved a DE 1245W waiver. For covered employers, pay California Employment Training Tax with UI: 0.1% on the first $7,000 per employee in 2026 and 2027. Check your EDD rate notice for exceptions.",
     "Informe trimestral de salarios y pago de contribuciones. California grava los primeros {1} de cada empleado ({2}); los empleadores nuevos pagan {3} y las tasas según experiencia van del {4} al {5}. Presente DE 9 y DE 9C aunque no haya pagado salarios mientras la cuenta siga abierta. Presente y pague por vía electrónica salvo que el EDD haya aprobado una dispensa DE 1245W. Para empleadores cubiertos, pague el impuesto de capacitación laboral con el seguro de desempleo: 0.1% sobre los primeros $7,000 por empleado en 2026 y 2027. Consulte su aviso de tasas del EDD para conocer las excepciones.",
   ],
