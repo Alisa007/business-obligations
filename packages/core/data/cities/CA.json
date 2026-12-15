@@ -314,6 +314,36 @@
           "level": "check"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "anaheim-construction-debris-242",
+        "title": "Submit Anaheim’s waste diversion application before permit issuance",
+        "category": "filing",
+        "authority": "City of Anaheim Sanitation Services",
+        "description": "For permit work generating covered debris, submit Anaheim’s construction and demolition diversion application before the city issues the permit. Identify the receiving facilities and how the project will meet the 65% diversion requirement.",
+        "sources": ["anaheim-construction-debris-242-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -4074,6 +4104,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "fresno-construction-debris-242",
+        "title": "Use Fresno’s construction debris recycling route",
+        "category": "filing",
+        "authority": "City of Fresno Solid Waste Management Division",
+        "description": "Fresno’s local rule covers city building, relocation and demolition permits generating at least eight cubic yards of debris. Use an authorized collector or qualifying uncompensated self-haul to a city-approved facility. Below eight cubic yards, the city describes a written exemption request at least 14 days before applying for the building permit; check separate CALGreen requirements.",
+        "sources": ["fresno-construction-debris-242-source-1", "fresno-construction-debris-242-source-2"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -5232,6 +5292,36 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "hayward-construction-debris-242",
+        "title": "File Hayward’s construction debris plan",
+        "category": "filing",
+        "authority": "City of Hayward Public Works & Utilities",
+        "description": "For covered projects, create a plan in Green Halo or use Hayward’s recycling statement to obtain the permit. Divert at least 65%. For projects valued over $75,000, provide weight tickets through Green Halo or with the completed statement before requesting final inspection.",
+        "sources": ["hayward-construction-debris-242-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -20419,6 +20509,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "mountain-view-construction-debris-242",
+        "title": "Submit Mountain View’s construction waste plan in Green Halo",
+        "category": "filing",
+        "authority": "City of Mountain View Recycling & Zero Waste",
+        "description": "For CALGreen-covered work, submit a Construction and Demolition Waste Management Plan in the city’s Green Halo tracking system before permit approval. Plan to divert at least 65% of nonhazardous debris and keep the records for the city’s review.",
+        "sources": ["mountain-view-construction-debris-242-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -20588,6 +20708,39 @@
           "level": "check"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "san-leandro-construction-debris-242",
+        "title": "Document San Leandro construction debris diversion before permit closeout",
+        "category": "filing",
+        "authority": "City of San Leandro Building and Safety",
+        "description": "For covered projects, submit the diversion form before permit issuance and plan to divert at least 65% of nonhazardous debris. Projects valued at $100,000 or more must use Green Halo. Where the manual route is allowed, recycle all asphalt and concrete and give the receipts to the inspector by final inspection.",
+        "sources": [
+          "san-leandro-construction-debris-242-source-1",
+          "san-leandro-construction-debris-242-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -22195,6 +22348,36 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "milpitas-construction-debris-242",
+        "title": "Submit Milpitas’s Part I recycling report before permit release",
+        "category": "filing",
+        "authority": "City of Milpitas Public Works",
+        "description": "For a covered project, submit Part I for approval before the permit is released and plan to divert at least 65%. Milpitas lists limited commercial exceptions, including equipment-only installation and certain express permits. Use the city’s franchise hauler unless you qualify for the owner or occupant self-haul exception.",
+        "sources": ["milpitas-construction-debris-242-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -24622,6 +24805,36 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "dublin-construction-debris-242",
+        "title": "Follow Dublin’s construction waste diversion plan",
+        "category": "filing",
+        "authority": "City of Dublin Building & Safety",
+        "description": "Dublin lists 65% diversion for remodels and tenant improvements, 75% for new construction and 100% recycling of asphalt and concrete. Use the city’s Waste Management Plan materials for covered permits. The city names Amador Valley Industries as its franchise hauler; confirm eligibility before self-hauling.",
+        "sources": ["dublin-construction-debris-242-source-1", "dublin-construction-debris-242-source-2"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -39511,6 +39724,36 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "emeryville-construction-debris-242",
+        "title": "Submit Emeryville’s Waste Management Plan",
+        "category": "filing",
+        "authority": "City of Emeryville Building Division",
+        "description": "For covered permits, including demolition-only work, Emeryville requires 65% diversion without counting alternative daily landfill cover. Submit the plan through Green Halo or request a paper submission and keep the weight tickets for the final plan. Check the city’s exemptions and current fee schedule.",
+        "sources": ["emeryville-construction-debris-242-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
