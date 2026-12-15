@@ -7,6 +7,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Changed
 
+- **data:** the county weights-and-measures prompts that point at a county page (`county-ca-local-weights-2`) or at the state's CalGOLD listing (`-3`) were a permit in 15 counties and a registration in the other 43. CDFA's device program, the CalGOLD listing and the titles all call it a registration, so all 15 are now registrations and the duplicate `-2` template is gone. San Francisco stays a permit: its own source is a "Weights and Measures Permit Application".
 - **i18n:** the Spanish catalog is keyed by message id instead of by the English sentence. The English is in `src/locales/en/messages/*.json` (`{ id: text }`) and the Spanish in `src/locales/es/messages/*.json` (`{ id: { text, of } }`), eight topic files each instead of 229; `of` is a hash of the English a translation was written for, so a reworded English text is reported until the translation is reviewed and stamped (`npm run i18n:stamp`). English labels moved to `src/locales/en.json` and Spanish ones to `es/labels.json`, and `stringsOf` is exported for locale packages. The exported `es` and `en` catalogs are unchanged except for two wording fixes ("recopile" in the Louisiana E-Verify text, "ante el IDFPR"); 69 English texts that had two different translations in different files now have one.
 
 ## [0.23.0] - 2026-12-14
