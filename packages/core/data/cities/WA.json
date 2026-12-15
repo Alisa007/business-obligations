@@ -170,6 +170,40 @@
         "verified": {
           "on": "2026-10-19"
         }
+      },
+      {
+        "id": "wa-renton-minimum-wage-263",
+        "title": "Check whether the Renton minimum wage applies",
+        "category": "payment",
+        "authority": "City of Renton",
+        "description": "Starting January 1, 2027, Renton’s local minimum wage is $22.28 per hour for covered large and midsize employers, ending the midsize phase-in. Check the city’s coverage table for worldwide employee counts, applicable franchise rules and the threshold of over $2 million in annual gross revenue in Renton. Do not apply the city rate to exempt small employers.",
+        "sources": ["wa-renton-minimum-wage-263-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-this-is"
+          }
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "minimum_wage"
       }
     ]
   },
@@ -210,6 +244,39 @@
         "verified": {
           "on": "2026-10-19"
         }
+      },
+      {
+        "id": "wa-seattle-minimum-wage-263",
+        "title": "Pay at least the Seattle minimum wage",
+        "category": "payment",
+        "authority": "Seattle Office of Labor Standards",
+        "description": "Seattle’s minimum wage for covered work within city limits is $21.30 per hour in 2026 and $22.14 per hour starting January 1, 2027. The citywide rate does not vary by employer size.",
+        "sources": ["wa-seattle-minimum-wage-263-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-this-is"
+          }
+        },
+        "verified": {
+          "on": "2026-12-15"
+        },
+        "obligationType": "minimum_wage"
       }
     ]
   },

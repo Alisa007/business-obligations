@@ -284,6 +284,39 @@
             "ref": "late-penalties-and-enforcement-fines-vary-by"
           }
         }
+      },
+      {
+        "id": "wa-king-county-minimum-wage-263",
+        "title": "Pay at least the King County minimum wage",
+        "category": "payment",
+        "authority": "King County Department of Local Services",
+        "description": "Starting January 1, 2027, the minimum wage for covered work in unincorporated King County is $21.57 per hour. The only 2027 reduced rate is $19.57 for employers with 15 or fewer employees and less than $2 million in annual gross revenue. The county’s separate 2026 tiers do not carry forward, and incorporated cities may have their own rules.",
+        "sources": ["wa-king-county-minimum-wage-263-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-this-is"
+          }
+        },
+        "verified": {
+          "on": "2026-12-15"
+        },
+        "obligationType": "minimum_wage"
       }
     ]
   },
