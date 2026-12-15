@@ -573,6 +573,14 @@ const californiaMarketDutyIds = new Set([
   "ca.packaging-producer-responsibility",
   "ca.expanded-polystyrene-foodware-sales",
   "ca.food-packaging-pfas-cookware-disclosure",
+  "ca.digital-software-tax",
+  "ca.battery-embedded-fee",
+  "ca.textile-producer-stewardship",
+  "ca.lead-acid-battery-fee",
+  "ca.mattress-retailer-stewardship",
+  "ca.paint-retailer-stewardship",
+  "ca.carpet-retailer-stewardship",
+  "ca.new-tire-retail-fee",
 ]);
 
 const stateDutyPresence = (p: ResolvedProfile) =>
