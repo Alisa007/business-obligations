@@ -9,6 +9,9 @@ if (!input) {
 }
 const places = [];
 const counties = [];
+// GeoNames cuts one county name short ("Colonial Heights (city"); close the parenthesis so it matches the local data.
+const closeParen = (name) =>
+  (name.match(/\(/g) ?? []).length > (name.match(/\)/g) ?? []).length ? `${name})` : name;
 const states = [];
 const idx = (arr, map, v) => {
   let i = map.get(v);
@@ -32,7 +35,7 @@ for (const line of fs.readFileSync(input, "utf8").split("\n")) {
   if (!state) {
     continue;
   }
-  zips[f[1]] = [idx(places, pm, f[2]), idx(counties, cm, f[5] || ""), idx(states, sm, state)];
+  zips[f[1]] = [idx(places, pm, f[2]), idx(counties, cm, closeParen(f[5] || "")), idx(states, sm, state)];
 }
 const out = { source: "GeoNames postal codes (CC BY 4.0)", places, counties, states, zips };
 fs.writeFileSync(new URL("../data/zips.json", import.meta.url), JSON.stringify(out) + "\n");
