@@ -18153,6 +18153,41 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "tracy-occupancy-266",
+        "title": "Wait for Tracy’s issued temporary occupancy certificate, not an inspection signature",
+        "category": "permit",
+        "authority": "Tracy Building Safety",
+        "description": "For eligible unfinished permitted work, request a written Temporary Certificate of Occupancy. Obtain the applicable departmental approvals and submit the owner- and contractor-signed request for each permit. A shell permit is ineligible, and an on-site inspector’s signature does not authorize occupancy; wait for issuance and schedule follow-up before expiration.",
+        "sources": ["tracy-occupancy-266-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -24242,6 +24277,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "chino-hills-occupancy-266",
+        "title": "Finish Chino Hills tenant-improvement inspections before occupancy",
+        "category": "permit",
+        "authority": "Chino Hills Building and Safety",
+        "description": "For covered work at a commercial site, take the city’s approved land use clearance into the tenant-improvement permitting process. Complete inspections for all applicable permits, including separate agency permits where required. Building and Safety issues the Certificate of Occupancy; a business license application is not a substitute.",
+        "sources": ["chino-hills-occupancy-266-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -27168,6 +27238,36 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "madera-occupancy-266",
+        "title": "Schedule Madera’s furnished-site fire review before code-enforcement inspection",
+        "category": "permit",
+        "authority": "Madera Building Division",
+        "description": "For covered local commercial premises, Madera’s application instructions call for an appointment with the site furnished and ready for business, including shared offices. Schedule the code-enforcement inspection after the fire inspection. Applicable Planning and Building reviews are separate; paying the application fee does not issue the license.",
+        "sources": ["madera-occupancy-266-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -29644,6 +29744,36 @@
         },
         "schedule": {
           "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-habra-occupancy-266",
+        "title": "Check La Habra’s annual fire inspection for business premises",
+        "category": "permit",
+        "authority": "La Habra Fire Inspection and Permit Program",
+        "description": "La Habra’s fire program describes an annual inspection as part of business licensing, performed by Los Angeles County Fire on behalf of the city. Check the applicable inspection and separate activity-specific permit or fee. Do not treat the business license renewal as completing the fire inspection.",
+        "sources": ["la-habra-occupancy-266-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
         },
         "verified": {
           "on": "2026-12-15",
@@ -35923,8 +36053,8 @@
         "title": "Review applicable local licenses and permits in Rancho Santa Margarita",
         "category": "license",
         "authority": "Rancho Santa Margarita local licensing authority",
-        "description": "Rancho Santa Margarita does not issue a general business license, but businesses in non-residential zoning districts must obtain a Certificate of Use and Occupancy before opening; the certificate confirms compliance with building, fire, health, and zoning requirements, and additional approvals may apply by business type.",
-        "sources": ["cityofrsm-14957"],
+        "description": "Rancho Santa Margarita uses a Certificate of Use and Occupancy for businesses in nonresidential zoning districts, not a general business license. Apply for a new certificate if the business address, name or ownership changes, even if the approved use is unchanged and no tenant improvements are planned. Follow the current application packet for Planning approval and the inspection.",
+        "sources": ["cityofrsm-14957", "rancho-santa-margarita-occupancy-266-source"],
         "schedule": {
           "frequency": "once"
         },
@@ -35941,7 +36071,8 @@
           }
         },
         "verified": {
-          "level": "link_only"
+          "level": "link_only",
+          "on": "2026-12-15"
         },
         "obligationType": "business_license"
       },
@@ -43614,6 +43745,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "moorpark-occupancy-266",
+        "title": "Obtain Moorpark’s occupancy zoning clearance before business registration",
+        "category": "permit",
+        "authority": "Moorpark Planning Division",
+        "description": "A new business or new business location in Moorpark needs a zoning clearance for occupancy. For commercial tenant improvements, the city allows one zoning clearance to include both the occupancy and the improvements. Obtain the applicable approvals before issuance of the separate business registration.",
+        "sources": ["moorpark-occupancy-266-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -48405,6 +48566,41 @@
               "field": "buildingUse",
               "op": "in",
               "value": ["commercial", "industrial", "child_care"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "benicia-occupancy-266",
+        "title": "Get final occupancy before opening a Benicia project to the public",
+        "category": "permit",
+        "authority": "Benicia Building Safety",
+        "description": "For commercial or industrial construction, Benicia considers temporary occupancy case by case, typically only for stocking and staff training. No life safety or accessibility corrections may remain. Final occupancy is required for public use. The city advises planning final inspections at least ten working days before opening.",
+        "sources": ["benicia-occupancy-266-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
             }
           ]
         },
@@ -55720,6 +55916,36 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "kerman-occupancy-266",
+        "title": "Complete Kerman’s commercial-site fire clearance and walkthrough",
+        "category": "permit",
+        "authority": "Kerman Business Licensing and Building Division",
+        "description": "For an in-city commercial location, submit Kerman’s planning operational statement, floor plan and business license application. Follow the application’s next steps for North Central Fire clearance and the city Building Division walkthrough permit. Obtain any applicable county health clearance separately.",
+        "sources": ["kerman-occupancy-266-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -56439,6 +56665,36 @@
         },
         "schedule": {
           "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-palma-occupancy-266",
+        "title": "Attach La Palma’s commercial site layout and operating plan",
+        "category": "filing",
+        "authority": "La Palma Business Licenses",
+        "description": "When the business has a commercial or industrial office inside La Palma, use the city’s commercial/industrial application in OpenGov. Upload the premises layout, operating plan and applicable licenses. The city uses a separate route without the local layout and operating plan for out-of-town professional service offices.",
+        "sources": ["la-palma-occupancy-266-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
         },
         "verified": {
           "on": "2026-12-15",
@@ -62703,6 +62959,36 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "selma-occupancy-266",
+        "title": "Complete Selma’s new commercial business clearances",
+        "category": "filing",
+        "authority": "Selma Community Development",
+        "description": "For a new business at a commercial Selma site, use the city’s business licensing process. Before license issuance, satisfy applicable zoning, building and fire requirements and any required Selma Police or Fresno County health and environmental clearance. Submitting the application is not authorization to open.",
+        "sources": ["selma-occupancy-266-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
