@@ -727,7 +727,13 @@
               {
                 "field": "activities",
                 "op": "in",
-                "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+                "value": [
+                  "place-of-assembly",
+                  "assembly-venue",
+                  "event-venue",
+                  "food-truck",
+                  "mobile-food-facility"
+                ]
               },
               {
                 "field": "inUnincorporatedArea",
@@ -1189,6 +1195,40 @@
               "field": "activities",
               "op": "in",
               "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
+      },
+      {
+        "id": "berkeley-mobile-food-fire",
+        "title": "Check Berkeley’s operational fire permit for food preparation vehicles",
+        "category": "permit",
+        "authority": "Berkeley Fire Department",
+        "description": "A Berkeley food preparation vehicle needs an operational fire permit if its appliances produce smoke or grease-laden vapors. Use Berkeley Fire’s permit process to check application and inspection requirements; the city’s mobile food health permit is separate.",
+        "sources": [
+          "berkeley-mobile-food-fire-257-source-1",
+          "berkeley-mobile-food-fire-257-source-2",
+          "berkeley-fire-operations-245-guide"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-truck", "mobile-food-facility"]
             },
             {
               "field": "inUnincorporatedArea",
@@ -6283,7 +6323,23 @@
       },
       {
         "template": "city-ca-local-fire",
-        "sources": ["longbeach-64df9"]
+        "sources": ["longbeach-64df9"],
+        "appliesWhen": {
+          "not": {
+            "all": [
+              {
+                "field": "activities",
+                "op": "in",
+                "value": ["temporary-event-tent"]
+              },
+              {
+                "field": "inUnincorporatedArea",
+                "op": "!=",
+                "value": true
+              }
+            ]
+          }
+        }
       },
       {
         "id": "long-beach-ca.city-tot-filing-guide",
@@ -6703,6 +6759,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "long-beach-event-tent-fire",
+        "title": "Check Long Beach Fire’s permit for temporary event tents",
+        "category": "permit",
+        "authority": "Long Beach Fire Department",
+        "description": "Long Beach Fire lists a permit for temporary tents or membrane structures over 400 square feet. Fully open-sided tents may qualify for an exception based on individual size, grouped area and clearances; review the Fire Department’s tent requirements rather than using the 700-square-foot limit alone. For an occupant load of 50 or more, include a detailed site and floor plan.",
+        "sources": ["long-beach-event-tent-fire-257-source-1", "long-beach-event-tent-fire-257-source-2"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["temporary-event-tent"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -6788,7 +6874,15 @@
               {
                 "field": "activities",
                 "op": "in",
-                "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+                "value": [
+                  "place-of-assembly",
+                  "assembly-venue",
+                  "event-venue",
+                  "community-event-food",
+                  "food-booth",
+                  "temporary-food-facility",
+                  "temporary-food-vendor"
+                ]
               },
               {
                 "field": "inUnincorporatedArea",
@@ -7517,6 +7611,45 @@
               "field": "activities",
               "op": "in",
               "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
+      },
+      {
+        "id": "los-angeles-temporary-cooking-fire",
+        "title": "Check LAFD’s special permit for temporary cooking",
+        "category": "permit",
+        "authority": "Los Angeles Fire Department, Public Assemblage Unit",
+        "description": "If you will cook with heat-producing appliances or open flames at a Los Angeles event, use the LAFD temporary cooking permit application. The food stall, booth, cart or temporary kitchen permit is separate from food safety approval and is not the annual assembly permit.",
+        "sources": [
+          "los-angeles-fire-operations-245-permit",
+          "los-angeles-temporary-cooking-fire-257-source-2",
+          "los-angeles-temporary-cooking-fire-257-source-3"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "temporary-food-facility",
+                "temporary-food-vendor",
+                "community-event-food",
+                "food-booth"
+              ]
             },
             {
               "field": "inUnincorporatedArea",
@@ -10620,7 +10753,16 @@
               {
                 "field": "activities",
                 "op": "in",
-                "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+                "value": [
+                  "place-of-assembly",
+                  "assembly-venue",
+                  "event-venue",
+                  "community-event-food",
+                  "food-booth",
+                  "temporary-event-tent",
+                  "temporary-food-facility",
+                  "temporary-food-vendor"
+                ]
               },
               {
                 "field": "inUnincorporatedArea",
@@ -11065,6 +11207,74 @@
           "level": "check"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "sacramento-event-tent-fire",
+        "title": "Check Sacramento Fire’s permit for event tents and canopies",
+        "category": "permit",
+        "authority": "Sacramento Fire Department",
+        "description": "Sacramento Fire’s event guide identifies tents larger than 400 square feet and canopies larger than 700 square feet for tent permit review. Check which definition and exceptions fit the setup, and submit the city tent application with a site plan and the required fabric documentation. This is separate from the event approval.",
+        "sources": ["sacramento-event-tent-fire-257-source-1", "sacramento-fire-operations-245-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["temporary-event-tent"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
+      },
+      {
+        "id": "sacramento-temporary-cooking-fire-inspection",
+        "title": "Prepare for Sacramento Fire’s inspection of event food vendors",
+        "category": "permit",
+        "authority": "Sacramento Fire Department",
+        "description": "For cooking at a covered Sacramento event, give the organizer your food and cooking method for the site plan and prepare for Fire Department inspection before the event. The city guide covers freestanding booths and food trucks at events; tents containing seating can have additional requirements. Sacramento County health approval is separate.",
+        "sources": [
+          "sacramento-temporary-cooking-fire-inspection-257-source-1",
+          "sacramento-fire-operations-245-guide"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "temporary-food-facility",
+                "temporary-food-vendor",
+                "community-event-food",
+                "food-booth"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -11279,7 +11489,7 @@
               {
                 "field": "activities",
                 "op": "in",
-                "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+                "value": ["place-of-assembly", "assembly-venue", "event-venue", "commercial-cooking"]
               },
               {
                 "field": "inUnincorporatedArea",
@@ -11605,6 +11815,36 @@
           "level": "check"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "san-diego-kitchen-suppression-fire",
+        "title": "Check San Diego’s construction fire permit for kitchen suppression",
+        "category": "permit",
+        "authority": "City of San Diego Development Services Department",
+        "description": "Get the applicable fire permit before installing or making construction changes to a commercial kitchen hood fire suppression system in San Diego. Development Services offers kitchen hood suppression as a Rapid Review category; follow its plan submittal and inspection steps. This is for installation or construction changes, not an annual operating permit.",
+        "sources": ["sandiego-95d43", "san-diego-kitchen-suppression-fire-257-source-2"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["commercial-cooking"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -11735,7 +11975,17 @@
               {
                 "field": "activities",
                 "op": "in",
-                "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+                "value": [
+                  "place-of-assembly",
+                  "assembly-venue",
+                  "event-venue",
+                  "community-event-food",
+                  "compact-mobile-food",
+                  "food-booth",
+                  "food-cart",
+                  "temporary-food-facility",
+                  "temporary-food-vendor"
+                ]
               },
               {
                 "field": "inUnincorporatedArea",
@@ -12187,6 +12437,77 @@
               "field": "activities",
               "op": "in",
               "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
+      },
+      {
+        "id": "san-francisco-mobile-food-cart-fire",
+        "title": "Check San Francisco’s fire permit for an equipped mobile food cart",
+        "category": "permit",
+        "authority": "San Francisco Fire Department",
+        "description": "San Francisco Fire Code section 105.5.61 calls for an operational permit when a mobile food vendor cart uses appliances powered by flammable gas, flammable liquid, compressed gas, open flame or another energy source. Confirm the cart and its equipment with SFFD; a health or street vending approval does not replace this permit.",
+        "sources": [
+          "san-francisco-mobile-food-cart-fire-257-source-1",
+          "san-francisco-mobile-food-cart-fire-257-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-cart", "compact-mobile-food"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
+      },
+      {
+        "id": "san-francisco-outdoor-cooking-fire",
+        "title": "Check San Francisco Fire’s event permit for outdoor cooking",
+        "category": "permit",
+        "authority": "San Francisco Fire Department, Bureau of Fire Prevention",
+        "description": "For covered outdoor food events and street fairs, check the Fire Department’s rules for portable cooking appliances and food booths. Submit the application for a regulated activity to the SFFD Permit Center at least five business days before the event. This is separate from health approval.",
+        "sources": [
+          "san-francisco-outdoor-cooking-fire-257-source-1",
+          "san-francisco-mobile-food-cart-fire-257-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "temporary-food-facility",
+                "temporary-food-vendor",
+                "community-event-food",
+                "food-booth"
+              ]
             },
             {
               "field": "inUnincorporatedArea",
@@ -15479,6 +15800,41 @@
           "level": "check"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "visalia-event-cooking-fire-inspection",
+        "title": "Check whether Visalia Fire must inspect on-site food preparation",
+        "category": "permit",
+        "authority": "Visalia Fire Department, Prevention Division",
+        "description": "If you will prepare food on site at a Visalia special event, ask the Fire Prevention Division whether it must inspect before the event. The city directs event organizers to check this separately from Tulare County’s health permit. The guide does not say every temporary food booth needs a fire permit.",
+        "sources": ["visalia-event-cooking-fire-inspection-257-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "temporary-food-facility",
+                "temporary-food-vendor",
+                "community-event-food",
+                "food-booth"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -19573,6 +19929,36 @@
               "field": "activities",
               "op": "in",
               "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
+      },
+      {
+        "id": "santa-monica-event-fire-safety-officer",
+        "title": "Check Santa Monica’s Fire Safety Officer and event permit process",
+        "category": "permit",
+        "authority": "Santa Monica Fire Department, Fire Prevention",
+        "description": "If Santa Monica Fire Prevention requires fire safety staffing for your event, send both the Fire Safety Officer request and the event permit application with applicable fees at least seven business days in advance. For a multi-day event, submit a separate officer request for each day. Fire Prevention determines staffing; not every event needs an officer.",
+        "sources": ["santa-monica-event-fire-safety-officer-257-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["special-event", "event-organizer"]
             },
             {
               "field": "inUnincorporatedArea",
