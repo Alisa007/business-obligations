@@ -81,7 +81,7 @@ describe("California local lodging tax reporting and scope", () => {
     expect(item).toMatchObject({
       jurisdiction: "city",
       obligationType: "lodging_tax",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: city === "Orange" ? "2026-12-15" : asOf },
     });
     expect(item?.description).toContain(detail);
     expect(find(apartment, title)).toBeUndefined();

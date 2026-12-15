@@ -85,7 +85,7 @@ describe("Northern California city and town filings lodging tax filing coverage"
       expect(item).toMatchObject({
         jurisdiction: "city",
         obligationType: "lodging_tax",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: city === "Point Arena" ? "2026-12-15" : asOf },
       });
       expect(item?.description).toContain(detail);
       expect(localizeText(title, es)).not.toBe(title);

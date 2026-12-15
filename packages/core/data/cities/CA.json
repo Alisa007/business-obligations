@@ -8662,8 +8662,13 @@
         "title": "File the City of Orange’s monthly lodging tax return",
         "category": "filing",
         "authority": "City of Orange",
-        "description": "File and remit tax by the last day of the following month. Hotel operators use the city’s hotel return; short-term rental permit holders use the owners portal. Outstanding short-term rental tax reports or payments can block permit or business-license renewal.",
-        "sources": ["cityoforange-4fb53", "cityoforange-39027"],
+        "description": "File and remit tax by the last day of the following month. Hotel operators use the city’s hotel return; short-term rental permit holders use the owners portal. Outstanding short-term rental tax reports or payments can block permit or business-license renewal. Voter-approved Measure J raises the rate from 10% to 14% for hotels with 11 or more accommodations; do not apply that increase to smaller properties. The ordinance also expands the taxable amounts and specifies duties for travel intermediaries. It takes effect 10 days after City Council certification; check the city instructions for the reporting period covering the transition.",
+        "sources": [
+          "cityoforange-4fb53",
+          "cityoforange-39027",
+          "orange-measure-j-237",
+          "orange-county-certified-237"
+        ],
         "appliesWhen": {
           "any": [
             {
@@ -8694,7 +8699,7 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-10"
+          "on": "2026-12-15"
         },
         "obligationType": "lodging_tax"
       },
@@ -13065,6 +13070,44 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "simi-valley-ca.city-tot-return-237",
+        "title": "File Simi Valley’s city lodging tax return",
+        "category": "filing",
+        "authority": "City of Simi Valley",
+        "description": "Use the city’s HdL lodging tax portal to file and remit the ordinary return by the last day of the month following each calendar quarter. The short-term rental permit report due by the 15th is a separate requirement; submitting one does not file the other.",
+        "sources": ["simi-lodging-hdl-237", "simi-finance-237"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "hotel",
+                "motel",
+                "bed-and-breakfast",
+                "lodging",
+                "short-term-rental",
+                "vacation-rental",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["721110", "721191"]
+            }
+          ]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax"
       }
     ]
   },
@@ -18939,8 +18982,13 @@
         "title": "Check Westminster’s hotel lodging tax reporting period",
         "category": "filing",
         "authority": "City of Westminster",
-        "description": "The city code ordinarily calls for the prior month’s return by the 15th. The city’s filing portal also provides a quarterly filing path. Verify whether quarterly reporting applies to your account and file and pay through the city’s lodging tax process.",
-        "sources": ["ecode360-com-43508343", "westminster-52e93"],
+        "description": "The city code ordinarily calls for the prior month’s return by the 15th. The city’s filing portal also provides a quarterly filing path. Verify whether quarterly reporting applies to your account and file and pay through the city’s lodging tax process. Measure O increases the city tax from 8% to 12% on January 1, 2027.",
+        "sources": [
+          "ecode360-com-43508343",
+          "westminster-52e93",
+          "westminster-measure-237",
+          "orange-county-certified-237"
+        ],
         "appliesWhen": {
           "any": [
             {
@@ -18962,7 +19010,7 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-11",
+          "on": "2026-12-15",
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
@@ -21306,8 +21354,8 @@
         "title": "Check and file Alhambra’s hotel lodging tax return",
         "category": "filing",
         "authority": "City of Alhambra",
-        "description": "File the city return and remit the tax by the last day of the month after each calendar quarter, unless a shorter period is assigned. File with the city Finance Director and remit the tax collected when you file.",
-        "sources": ["codelibrary-01afe"],
+        "description": "File the city return and remit the tax by the last day of the month after each calendar quarter, unless a shorter period is assigned. File with the city Finance Director and remit the tax collected when you file. Voter-approved Measure HT keeps the 12% rate and covers short-term lodging stays of 30 days or less. Paying the tax does not authorize an otherwise prohibited rental.",
+        "sources": ["codelibrary-01afe", "alhambra-measure-237", "la-certified-results-233"],
         "appliesWhen": {
           "any": [
             {
@@ -21318,7 +21366,15 @@
             {
               "field": "activities",
               "op": "in",
-              "value": ["hotel", "motel", "bed-and-breakfast"]
+              "value": [
+                "hotel",
+                "motel",
+                "bed-and-breakfast",
+                "short-term-rental",
+                "vacation-rental",
+                "home-sharing",
+                "lodging"
+              ]
             }
           ]
         },
@@ -21329,7 +21385,7 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-11",
+          "on": "2026-12-15",
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
@@ -34883,8 +34939,13 @@
         "title": "Get and renew a San Bruno business tax certificate",
         "category": "license",
         "authority": "San Bruno local licensing authority",
-        "description": "For covered business activity in San Bruno, obtain the business tax certificate before starting. Pay the initial tax with the application and renew by July 1 each year. This also covers qualifying home businesses, out-of-town contractors working in the city, commercial lessors and owners of apartment properties with three or more units. Businesses based in the city should obtain zoning approval first.",
-        "sources": ["sanbruno-07118", "sanbruno-05236"],
+        "description": "For covered business activity in San Bruno, obtain the business tax certificate before starting. Pay the initial tax with the application and renew by July 1 each year. This also covers qualifying home businesses, out-of-town contractors working in the city, commercial lessors and owners of apartment properties with three or more units. Businesses based in the city should obtain zoning approval first. Measure EE updates the tax schedule starting January 1, 2027. Existing businesses transition at their normal 2027 renewal; use the new city schedule for the applicable category.",
+        "sources": [
+          "sanbruno-07118",
+          "sanbruno-05236",
+          "san-bruno-measure-237",
+          "san-mateo-certified-results-233"
+        ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
         },
@@ -34893,7 +34954,7 @@
           "note": "Use the city master fee schedule for the business tax classification."
         },
         "verified": {
-          "on": "2026-12-09"
+          "on": "2026-12-15"
         },
         "obligationType": "business_license"
       },
@@ -40285,8 +40346,8 @@
         "title": "Check and file Los Alamitos’s hotel lodging tax return",
         "category": "filing",
         "authority": "City of Los Alamitos",
-        "description": "File the city return and remit the tax by the last day of the month after each calendar quarter, unless the city assigns a shorter period. Pay the tax collected when you file the return.",
-        "sources": ["ecode360-com-42851325"],
+        "description": "File the city return and remit the tax by the last day of the month after each calendar quarter, unless the city assigns a shorter period. Pay the tax collected when you file the return. Measure G increases the city tax from 8% to 12% on April 1, 2027.",
+        "sources": ["ecode360-com-42851325", "los-alamitos-measure-237", "orange-county-certified-237"],
         "appliesWhen": {
           "any": [
             {
@@ -40308,7 +40369,7 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-11",
+          "on": "2026-12-15",
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
@@ -43947,13 +44008,18 @@
         "title": "Obtain and renew an Albany business license",
         "category": "license",
         "authority": "City of Albany",
-        "description": "Use Albany's HdL portal for a city license. Pay an ordinary calendar-year renewal by January 31 even if the bill does not arrive. A temporary or occasional business operating from outside Albany may instead have a license term that starts when it first conducts business in the city; use the term assigned to that license.",
-        "sources": ["albanyca-5e081", "ecode360-com-34832679"],
+        "description": "Use Albany's HdL portal for a city license. Pay an ordinary calendar-year renewal by January 31 even if the bill does not arrive. A temporary or occasional business operating from outside Albany may instead have a license term that starts when it first conducts business in the city; use the term assigned to that license. Voter-approved Measure R replaces the employee-based tax with a gross-receipts schedule. The ordinance takes effect 10 days after the city declares the result; confirm which schedule applies to your renewal before calculating tax.",
+        "sources": [
+          "albanyca-5e081",
+          "ecode360-com-34832679",
+          "albany-measure-r-237",
+          "alameda-certified-results-233"
+        ],
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-11"
+          "on": "2026-12-15"
         },
         "obligationType": "business_license"
       },
@@ -57184,8 +57250,13 @@
         "title": "Check Point Arena’s city lodging cycle by operator type",
         "category": "filing",
         "authority": "City of Point Arena",
-        "description": "The city’s general hotel code describes quarterly returns unless a shorter period is assigned. For vacation home rentals where the booking platform does not collect payment, the rental ordinance directs the host to remit monthly. Check the applicable city form for your lodging and bookings.",
-        "sources": ["ecode360-com-42537878", "ecode360-com-42538620"],
+        "description": "The city’s general hotel code describes quarterly returns unless a shorter period is assigned. For vacation home rentals where the booking platform does not collect payment, the rental ordinance directs the host to remit monthly. Check the applicable city form for your lodging and bookings. Voter-approved Measure C increases the city tax from 12% to 14% on April 1, 2027.",
+        "sources": [
+          "ecode360-com-42537878",
+          "ecode360-com-42538620",
+          "point-arena-measure-237",
+          "point-arena-election-237"
+        ],
         "appliesWhen": {
           "any": [
             {
@@ -57207,7 +57278,7 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-12",
+          "on": "2026-12-15",
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
