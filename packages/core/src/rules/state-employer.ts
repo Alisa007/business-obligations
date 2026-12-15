@@ -1,6 +1,7 @@
 import { stateInfo as info } from "../data";
 import { penaltyOf } from "../fee";
 import { addDays } from "../iso";
+import { stateNewHire } from "./state-new-hire";
 import type { ItemDraft, Presence, ResolvedProfile, Rule } from "../types";
 
 const FREE = (note: string) => ({ basis: "free" as const, amount: 0, currency: "USD" as const, note });
@@ -12,6 +13,7 @@ const CA_EDD_REG = "https://edd.ca.gov/en/payroll_taxes/step-1-register-as-an-em
 export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
   const s = info(x.state);
   const n = x.employeeCount;
+  const newHire = stateNewHire[x.state];
   const reason = `${String(n)} employee${n === 1 ? "" : "s"} in ${s.name}`;
   const items: ItemDraft[] = [
     {
@@ -75,7 +77,8 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       description:
         x.state === "CA"
           ? "Report each new employee who works in California to EDD within 20 calendar days of their first day performing services for pay. Also report rehires after at least 60 consecutive days of separation within 20 calendar days of their return to paid work. File Form DE 34 through e-Services for Business or use the other EDD filing options."
-          : "Federal law requires reporting each new hire within 20 days of hire (some states require sooner).",
+          : (newHire?.description ??
+            "Federal law requires reporting each new hire within 20 days of hire (some states require sooner)."),
       frequency: "per_event",
       cost: FREE("There is no fee to report a new hire."),
       ...penaltyOf({ penalty: s.penalties.newHire }),
@@ -86,7 +89,7 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
           ? ["https://edd.ca.gov/new_hire_reporting"]
           : x.state === "PA"
             ? [PA_NEW_HIRES]
-            : ["https://www.acf.hhs.gov/css/employers"],
+            : [newHire?.url ?? "https://www.acf.hhs.gov/css/employers"],
     },
   ];
   if (x.state === "CA") {
