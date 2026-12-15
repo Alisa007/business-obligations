@@ -53,6 +53,15 @@ function Calendar({
       <XStack alignItems="center" justifyContent="space-between">
         <Button
           size="sm"
+          aria-label={m.profileForm.previousYear}
+          onPress={() => {
+            shift(-12);
+          }}
+        >
+          «
+        </Button>
+        <Button
+          size="sm"
           aria-label={m.profileForm.previousMonth}
           onPress={() => {
             shift(-1);
@@ -69,6 +78,15 @@ function Calendar({
           }}
         >
           ›
+        </Button>
+        <Button
+          size="sm"
+          aria-label={m.profileForm.nextYear}
+          onPress={() => {
+            shift(12);
+          }}
+        >
+          »
         </Button>
       </XStack>
       <XStack>

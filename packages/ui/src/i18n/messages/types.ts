@@ -217,6 +217,8 @@ export interface Messages {
     clearDate: string;
     previousMonth: string;
     nextMonth: string;
+    previousYear: string;
+    nextYear: string;
   };
   // Business details (TypeField, IndustryField, EmployeesField, DetailsField)
   profile: {

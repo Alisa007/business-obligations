@@ -17,6 +17,7 @@ import {
   setProfileQuery,
   writeProfileQuery,
 } from "../index";
+import { tidyNumberText } from "./fields/NumberField";
 
 const tamaguiConfig = createTamagui(defaultConfig);
 const render = (element: ReactElement) =>
@@ -292,5 +293,25 @@ describe("the inputs", () => {
   it("has Spanish text for every business-details label", () => {
     expect(Object.keys(messages.es.profile.entityTypes).sort()).toEqual([...ENTITY_TYPES].sort());
     expect(Object.keys(messages.es.profile.detailLabels).sort()).toEqual([...DETAIL_FIELDS].sort());
+  });
+});
+
+describe("number boxes", () => {
+  it("keep the formatting of a number but not characters that would change what it means", () => {
+    expect(tidyNumberText("1,000")).toBe("1000");
+    expect(tidyNumberText("$ 250 000")).toBe("250000");
+    // Left in the box, where validation flags them, instead of turning 2.5 into 25 or -5 into 5.
+    expect(tidyNumberText("2.5")).toBe("2.5");
+    expect(tidyNumberText("-5")).toBe("-5");
+    expect(tidyNumberText("1e9")).toBe("1e9");
+  });
+});
+
+describe("the formation date in the address", () => {
+  it("is ignored when it is in the future or before 1900", () => {
+    expect(readProfileQuery("?formedOn=2099-01-01").formationDate).toBe("");
+    expect(readProfileQuery("?formedOn=1800-01-01").formationDate).toBe("");
+    expect(readProfileQuery("?formedOn=0001-01-01").formationDate).toBe("");
+    expect(readProfileQuery("?formedOn=2020-02-29").formationDate).toBe("2020-02-29");
   });
 });
