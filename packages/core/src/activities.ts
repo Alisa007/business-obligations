@@ -212,6 +212,12 @@ export const ACTIVITIES = [
   "vrbo",
   "warehouse-distribution",
   "wholesale-food-processing",
+  "artificial-stone-high-exposure-fabrication",
+  "asbestos-work-below-registration-threshold",
+  "cal-osha-annual-construction-permit",
+  "construction-lead-trigger-task",
+  "public-works-ready-mix-delivery",
+  "residential-type-framing",
 ] as const;
 
 export type Activity = (typeof ACTIVITIES)[number];

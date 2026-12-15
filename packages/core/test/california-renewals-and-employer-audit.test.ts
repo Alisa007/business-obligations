@@ -84,7 +84,8 @@ describe("California tax renewal and incident checklists", () => {
     const spanish = localize(result, es);
     const ics = toICS(buildCalendar(p, window).events);
     for (const [id, description] of Object.entries({
-      "ca.cal-osha-serious-incident-reporting": /immediately, no more than eight hours.*24 hours/,
+      "ca.cal-osha-serious-incident-reporting":
+        /immediately, within eight hours.*silicosis.*Public Health within 24 hours/,
       "ca.workers-comp-claim-form": /DWC 1 claim form within one working day/,
       "ca.workplace-detention-emergency-contact": /opt in.*March 30, 2026.*actual knowledge/,
       "ca.nonexempt-overtime-hours": /after eight hours.*40 in a workweek.*after 12 hours/,
