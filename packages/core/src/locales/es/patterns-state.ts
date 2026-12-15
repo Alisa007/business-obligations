@@ -14,6 +14,10 @@ export const statePatterns: NonNullable<Catalog["patterns"]> = [
     "Fee: {1}. General state license required to operate in {2}.",
     "Tarifa: {1}. Licencia estatal general necesaria para operar en {2}.",
   ],
+  [
+    "{1!} To file a California Statement of Information online, first establish User Access for the entity in bizfile Online. Since August 1, 2026, the filing option is visible only after access is set up.",
+    "{1} Para presentar en línea una Declaración de Información de California, primero establece el acceso de usuario de la entidad en bizfile Online. Desde el 1 de agosto de 2026, la opción para presentar el trámite solo aparece tras configurar el acceso.",
+  ],
   ["Fee: {1}. {2!}", "Tarifa: {1}. {2}"],
   ["Free ({1})", "Gratis ({1})"],
   ["From {1:w} ({2})", "Desde {1} ({2})"],

@@ -74,6 +74,8 @@ const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as
 const CONDITIONAL = { kind: "prompt", verificationLevel: "page_only" } as const;
 const CA_MARKETPLACE = "https://cdtfa.ca.gov/formspubs/pub51/getting-started-and-filing-your-return.htm";
 const CA_SOS_STATEMENT = "https://www.sos.ca.gov/business-programs/business-entities/statements";
+const CA_SOS_STATEMENT_ACCESS =
+  "To file a California Statement of Information online, first establish User Access for the entity in bizfile Online. Since August 1, 2026, the filing option is visible only after access is set up.";
 
 const caRegistration = (p: ResolvedProfile) =>
   p.californiaRegistrationDate ?? (p.formationState === "CA" ? p.formationDate : undefined);
@@ -226,7 +228,8 @@ export const stateRules: Rule[] = [
         state: "CA",
         authority: "California Secretary of State",
         description:
-          "The initial filing is separate from the recurring Statement of Information. For a business formed elsewhere, count from its first California registration, not its formation elsewhere.",
+          "The initial filing is separate from the recurring Statement of Information. For a business formed elsewhere, count from its first California registration, not its formation elsewhere. " +
+          CA_SOS_STATEMENT_ACCESS,
         frequency: "once",
         deadline: "Within 90 days of initial California formation or registration",
         ...(date ? { due: { type: "date", date: addDays(date, 90) } } : {}),
@@ -258,14 +261,21 @@ export const stateRules: Rule[] = [
             jurisdiction: "state" as const,
             state: code,
             authority: s.filing.name,
-            description: `Fee: ${describeFee(r.feeDetail)}. Required to keep the entity in good standing.`,
+            description:
+              `Fee: ${describeFee(r.feeDetail)}. Required to keep the entity in good standing.` +
+              (code === "CA" && r.title === "File Statement of Information"
+                ? ` ${CA_SOS_STATEMENT_ACCESS}`
+                : ""),
             ...draftSchedule(r),
             ...feeCost(r),
             ...penaltyOf(r),
             reason: foreign
               ? `Registered as a foreign ${ENTITY_NAMES[p.entityType]} in ${code}`
               : `${capitalized(ENTITY_NAMES[p.entityType])} formed in ${code}`,
-            url: s.links.annualReport,
+            url:
+              code === "CA" && r.title === "File Statement of Information"
+                ? [...new Set([...s.links.annualReport, CA_SOS_STATEMENT])]
+                : s.links.annualReport,
           };
         }),
   },
