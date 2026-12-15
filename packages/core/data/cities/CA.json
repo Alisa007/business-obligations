@@ -1411,9 +1411,9 @@
     "counties": ["San Diego"],
     "status": "rules",
     "verified": {
-      "on": "2026-10-13"
+      "on": "2026-12-15"
     },
-    "sources": ["gocodebook-40064"],
+    "sources": ["carlsbadca-5e365", "carlsbad-licensing-code"],
     "idPrefix": "carlsbad-ca",
     "items": [
       {
@@ -1443,7 +1443,7 @@
         "category": "filing",
         "authority": "City of Carlsbad Finance Department, Business License Office",
         "description": "Under the municipal code the license tax is due annually in advance on the first day of the month the business was established; a 25% penalty applies 60 days after the due date and 50% after 90 days.",
-        "sources": ["gocodebook-40064"],
+        "sources": ["carlsbad-renewal-244-qa", "carlsbad-licensing-code"],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued",
@@ -1458,7 +1458,10 @@
           "rate": 50,
           "note": "25% 60 days after the due date and 50% after 90 days."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2026-12-15"
+        }
       },
       {
         "template": "city-ca-building-permit-4",
@@ -14988,8 +14991,8 @@
         "title": "Renew a Visalia business tax certificate",
         "category": "filing",
         "authority": "City of Visalia Business Tax Division",
-        "description": "Renew twice a year. Payment is due January 1 for the January–June period and July 1 for July–December. The city treats payment as delinquent if it has not been received by January 31 or July 31, respectively. Check your renewal notice for the applicable penalty and interest.",
-        "sources": ["visalia-2026-business-tax-brochure"],
+        "description": "Renew twice a year. Payment is due January 1 and July 1. The city treats payment as delinquent if not received by January 31 or July 31, respectively. Delinquent balances can incur a one-time 25% penalty and 1% interest per month. If required gross receipts are not reported by the delinquency date, the city also assesses a $50 administrative fee and the maximum tax for the business type.",
+        "sources": ["visalia-2026-business-tax-brochure", "visalia-renewal-244-official"],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1,7;BYMONTHDAY=1",
           "note": "January 31 and July 31 are delinquency cutoffs, not the due dates"
@@ -15001,11 +15004,11 @@
         "penalty": {
           "basis": "percent",
           "rate": 25,
-          "note": "25% penalty plus 1% interest for each month past the delinquent date on the renewal notice."
+          "note": "25% late-payment penalty plus 1% monthly interest. The separate $50 administrative fee applies when required gross receipts are not reported by the delinquency date."
         },
         "obligationType": "other",
         "verified": {
-          "on": "2026-12-13"
+          "on": "2026-12-15"
         }
       },
       {
