@@ -7,7 +7,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ### Changed
 
-- **i18n:** the Spanish catalog is keyed by message id instead of by the English sentence. `src/locales/es/messages/*.json` (eight files, replacing 229) hold `{ "<id>": { "en": …, "es": … } }`, the English labels moved to `src/locales/en.json` and the Spanish ones to `es/labels.json`, and a test fails when a shared text in `data/texts.json` is reworded without its message. The exported `es` and `en` catalogs are unchanged except for two wording fixes ("recopile" in the Louisiana E-Verify text, "ante el IDFPR"); 69 English texts that had two different translations in different files now have one.
+- **i18n:** the Spanish catalog is keyed by message id instead of by the English sentence. The English is in `src/locales/en/messages/*.json` (`{ id: text }`) and the Spanish in `src/locales/es/messages/*.json` (`{ id: { text, of } }`), eight topic files each instead of 229; `of` is a hash of the English a translation was written for, so a reworded English text is reported until the translation is reviewed and stamped (`npm run i18n:stamp`). English labels moved to `src/locales/en.json` and Spanish ones to `es/labels.json`, and `stringsOf` is exported for locale packages. The exported `es` and `en` catalogs are unchanged except for two wording fixes ("recopile" in the Louisiana E-Verify text, "ante el IDFPR"); 69 English texts that had two different translations in different files now have one.
 
 ## [0.23.0] - 2026-12-14
 

@@ -17,9 +17,9 @@ const sourceFiles = (dir: string): string[] =>
 
 describe("locale folders", () => {
   // A locale is meant to become its own package that depends only on core's public API (`Catalog`, `stringsOf`), so
-  // its files may import nothing else from core.
+  // its files may import nothing else from core, except the English message files it is paired with.
   it("import nothing from core except the Catalog type and stringsOf", () => {
-    const allowed = [/\/i18n$/, /\/messages$/];
+    const allowed = [/\/i18n$/, /\/messages$/, /^\.\.\/en\/messages\//];
     const bad: string[] = [];
     for (const dir of fs
       .readdirSync(locales, { withFileTypes: true })

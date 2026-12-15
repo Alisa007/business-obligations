@@ -25,7 +25,7 @@ function nearestMessage(text: string, messages: [string, string][]): string {
     const shared = [...mine].filter((w) => theirs.has(w)).length;
     const score = shared / (mine.size + theirs.size - shared || 1);
     if (score > bestScore) {
-      best = ` (reworded from message "${id}"? update its en and es)`;
+      best = ` (reworded from message "${id}"? update its English and review the Spanish)`;
       bestScore = score;
     }
   }
@@ -147,9 +147,7 @@ describe("es catalog", () => {
     const missing = [...corpus].filter(
       ([text, meta]) => meta.field !== "authority" && localizeText(text, es) === text,
     );
-    const known: [string, string][] = loadMessages("es").flatMap(({ messages }) =>
-      Object.entries(messages).map(([id, m]): [string, string] => [id, m.en]),
-    );
+    const known: [string, string][] = loadMessages("es").flatMap(({ english }) => Object.entries(english));
     const untranslated = missing.map(
       ([text, meta]) => `[${meta.ruleId}] ${meta.field}: ${text}${nearestMessage(text, known)}`,
     );
