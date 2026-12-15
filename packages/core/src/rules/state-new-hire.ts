@@ -103,4 +103,54 @@ export const stateNewHire: Partial<Record<string, { url: string; description: st
     description:
       "Report new hires and rehires working in Washington to the Division of Child Support within 20 days of their start date. If an out-of-state employer transfers an existing employee into Washington, report the transfer as a new hire only when the employee will work under a different federal employer identification number.",
   },
+  AK: {
+    url: "https://dor.alaska.gov/docs/childsupportserviceslibraries/brochures/04-6610-employer-guide-to-reporting-09-2025.pdf",
+    description:
+      "Report newly hired or rehired employees to the Alaska Child Support Enforcement Division within 20 days. Its employer guide also calls for reporting an employee again if they must complete a new W-4. Do not report independent contractors as new hires in Alaska.",
+  },
+  CT: {
+    url: "https://business.ct.gov/knowledge-base/articles/new-hire-reporting",
+    description:
+      "Report new hires and qualifying rehires to the Connecticut Department of Labor within 20 days of their first paid workday. Connecticut’s guidance for the approved secure FTP method calls for filing within 14 days of hiring and requires permission to use that method. Review the state’s separate rules for covered independent contractors.",
+  },
+  DE: {
+    url: "https://newhire-reporting.com/de-newhire/faq.aspx",
+    description:
+      "Report newly hired and rehired employees to the Delaware State Directory of New Hires within 20 days of their start date. Use the current reporting website for individual submissions or file uploads. Its first-time filer instructions ask you to include new employees hired in the past 180 days; that is not an extension of the regular deadline.",
+  },
+  ID: {
+    url: "https://www.labor.idaho.gov/Businesses/Report-New-Hires/",
+    description:
+      "Report new employees and those rehired after at least 60 days of separation to the Idaho Department of Labor within 20 days. Include your state unemployment insurance account number unless you are an exempt or non-covered employer.",
+  },
+  IL: {
+    url: "https://ides.illinois.gov/employer-resources/taxes-reporting/new-hires",
+    description:
+      "Report new hires, qualifying rehires, and covered individuals under independent contractor arrangements to the Illinois New Hire Directory within 20 days of their start. Illinois counts a rehire after at least 60 consecutive days of separation under 820 ILCS 405/1801.1.",
+  },
+  MI: {
+    url: "https://www.michigan.gov/mdhhs/adult-child-serv/child-sup/resources/employers/new-hire-reporting",
+    description:
+      "Report new hires and qualifying rehires to the Michigan New Hires Operation Center within 20 days of the first paid workday. Michigan’s Form 3281 instructions direct employers to use Form MI-W4 when reporting new hires with special exemptions.",
+  },
+  MS: {
+    url: "https://www.mdhs.ms.gov/childsupport/employers/",
+    description:
+      "Report newly hired, rehired, and covered returning employees to the Mississippi State Directory of New Hires within 15 days. Report an employee who works only one day even if they leave before you send the report.",
+  },
+  NE: {
+    url: "https://dhhs.ne.gov/Pages/Child-Support-Employer-New-Hire.aspx",
+    description:
+      "Report new hires and rehires to Nebraska DHHS within 20 days, or follow the authorized electronic or magnetic batch schedule. Nebraska’s New Hire Reporting Act includes independent contractors without a minimum compensation threshold. A temporary layoff of less than 60 days is not a termination for the rehire rule.",
+  },
+  TX: {
+    url: "https://www.texasattorneygeneral.gov/child-support/employers/new-hire-reporting",
+    description:
+      "Report new hires and rehires to the Texas Attorney General’s reporting portal within 20 calendar days of the first day they earn wages. The state asks first-time filers to report hires from the previous 90 days. Filing a quarterly wage report does not replace this report.",
+  },
+  VT: {
+    url: "https://legislature.vermont.gov/statutes/section/33/041/04110",
+    description:
+      "Report new hires to the Vermont Department of Labor within 10 calendar days of their first day performing paid work. Report rehires after at least 60 consecutive days of separation. Use Employer e-Services where practicable or an approved Department of Labor form.",
+  },
 };
