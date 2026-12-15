@@ -115,9 +115,9 @@ export function compactLocalData(root: string): Plugin {
 }
 
 /**
- * Bundles each `src/locales/<locale>/messages/*.json` as a list of its messages. The ids are for the people who edit
- * the files (`stringsOf` only reads the messages), so leaving them out keeps the catalog as small as it was when the
- * English text was the key.
+ * Bundles each `src/locales/<locale>/messages/*.json` as a list of texts in the order of the English file's ids. The ids
+ * and the review hashes are for the people who edit the files (`stringsOf` reads the lists the same way as the files), so
+ * leaving them out keeps the catalog as small as it was when the English text was the key.
  */
 export function compactMessages(): Plugin {
   return {
@@ -125,10 +125,21 @@ export function compactMessages(): Plugin {
     setup(build) {
       build.onLoad(
         { filter: /[\\/]locales[\\/][a-z]+[\\/]messages[\\/][\w-]+\.json$/ },
-        async ({ path: file }) => ({
-          contents: `export default JSON.parse(${JSON.stringify(JSON.stringify(Object.values(JSON.parse(await readFile(file, "utf8")) as object)))});`,
-          loader: "js",
-        }),
+        async ({ path: file }) => {
+          const read = async (f: string) => JSON.parse(await readFile(f, "utf8")) as Record<string, unknown>;
+          const english = await read(file.replace(/([\\/]locales[\\/])[a-z]+([\\/]messages)/, "$1en$2"));
+          const ids = Object.keys(english).sort();
+          const isEnglish = /[\\/]locales[\\/]en[\\/]/.test(file);
+          const own = isEnglish ? english : await read(file);
+          const texts = ids.map((id) => {
+            const value = own[id];
+            return isEnglish ? value : value ? (value as { text: string }).text : null;
+          });
+          return {
+            contents: `export default JSON.parse(${JSON.stringify(JSON.stringify(texts))});`,
+            loader: "js",
+          };
+        },
       );
     },
   };
