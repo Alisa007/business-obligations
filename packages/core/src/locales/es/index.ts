@@ -17,6 +17,7 @@ import caMobileVending186 from "./strings/california-mobile-vending-186.json";
 import caLocalLicensing185 from "./strings/california-local-licensing-185.json";
 import caStanislaus184 from "./strings/california-stanislaus-premises-184.json";
 import caRiverside178 from "./strings/california-riverside-premises-178.json";
+import caEventPaths227 from "./strings/california-event-paths-227.json";
 import caEventPaths225 from "./strings/california-event-paths-225.json";
 import caSources224 from "./strings/california-source-refresh-224.json";
 import caRiverside177 from "./strings/california-riverside-premises-177.json";
@@ -371,6 +372,7 @@ export const es: Catalog = {
     ...caRiverside177,
     ...caSources224,
     ...caEventPaths225,
+    ...caEventPaths227,
     ...caRiverside178,
     ...caRiverside179,
     ...caCapital180,
