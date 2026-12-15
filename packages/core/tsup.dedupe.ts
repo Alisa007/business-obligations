@@ -113,3 +113,23 @@ export function compactLocalData(root: string): Plugin {
     },
   };
 }
+
+/**
+ * Bundles each `src/locales/<locale>/messages/*.json` as a list of its messages. The ids are for the people who edit
+ * the files (`stringsOf` only reads the messages), so leaving them out keeps the catalog as small as it was when the
+ * English text was the key.
+ */
+export function compactMessages(): Plugin {
+  return {
+    name: "compact-messages",
+    setup(build) {
+      build.onLoad(
+        { filter: /[\\/]locales[\\/][a-z]+[\\/]messages[\\/][\w-]+\.json$/ },
+        async ({ path: file }) => ({
+          contents: `export default JSON.parse(${JSON.stringify(JSON.stringify(Object.values(JSON.parse(await readFile(file, "utf8")) as object)))});`,
+          loader: "js",
+        }),
+      );
+    },
+  };
+}
