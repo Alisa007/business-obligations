@@ -80,6 +80,7 @@ export function Collapse({
 }: CollapseProps) {
   const [open, setOpen] = useState(defaultOpen);
   const bodyId = useId();
+  const toggleId = useId();
   const left = icon === "left";
   const centered = align === "center";
   const gutter = card ? "3" : left ? "0" : "4";
@@ -116,6 +117,7 @@ export function Collapse({
           >
             <button
               type="button"
+              id={toggleId}
               aria-expanded={open}
               aria-controls={bodyId}
               aria-label={toggleLabel}
@@ -133,6 +135,7 @@ export function Collapse({
             render="button"
             // not a submit button when inside a form
             {...({ type: "button" } as object)}
+            id={toggleId}
             aria-expanded={open}
             aria-controls={bodyId}
             onPress={toggle}
@@ -169,6 +172,8 @@ export function Collapse({
       <div
         id={bodyId}
         role="region"
+        // named by its button: a region with no name is a landmark nobody can tell from the next one
+        aria-labelledby={toggleId}
         style={{
           display: "grid",
           gridTemplateRows: open ? "1fr" : "0fr",

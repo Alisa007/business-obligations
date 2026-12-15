@@ -46,7 +46,7 @@ Old links keep working: `entity=`, `goods=`, `dba=` and `industry=restaurant` ar
 
 ### How the package is laid out
 
-```
+```text
 src/index.ts            the public API: everything is exported by name from here
 src/i18n/               messages (en, es), the one set of formatters (money, dates, relative days), the locale context
 src/shared/             styles of the controls, the small pieces the lists are made of, URL checks

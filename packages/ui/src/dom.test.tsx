@@ -72,6 +72,18 @@ describe("Collapse", () => {
     expect(header.getAttribute("aria-expanded")).toBe("false");
   });
 
+  it("names its body after the button that opens it, so two panels are not two identical landmarks", async () => {
+    await mount(
+      <Collapse level={3} summary="Title">
+        <p>Body</p>
+      </Collapse>,
+    );
+    const header = host.querySelector("button[aria-expanded]")!;
+    const body = host.querySelector('[role="region"]')!;
+    expect(body.getAttribute("aria-labelledby")).toBe(header.id);
+    expect(header.id).not.toBe("");
+  });
+
   it("with its own links in the summary: only the chevron is a button, and nothing nests", async () => {
     await mount(
       <Collapse

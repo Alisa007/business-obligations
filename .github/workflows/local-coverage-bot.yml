@@ -39,6 +39,7 @@ permissions:
 
 jobs:
   research:
+    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:

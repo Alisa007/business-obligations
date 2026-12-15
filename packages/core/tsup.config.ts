@@ -1,6 +1,6 @@
 import { readdirSync } from "node:fs";
 import { defineConfig } from "tsup";
-import { compactLocalData } from "./tsup.dedupe";
+import { compactLocalData, compactMessages } from "./tsup.dedupe";
 
 export default defineConfig([
   {
@@ -22,7 +22,7 @@ export default defineConfig([
     dts: true,
     clean: true,
     sourcemap: true,
-    esbuildPlugins: [compactLocalData(import.meta.dirname)],
+    esbuildPlugins: [compactLocalData(import.meta.dirname), compactMessages()],
     target: "es2022",
   },
   {
@@ -34,6 +34,6 @@ export default defineConfig([
     sourcemap: false,
     // Self-contained executable: the ZIP data is bundled so `--zip` works without extra files.
     noExternal: [/.*/],
-    esbuildPlugins: [compactLocalData(import.meta.dirname)],
+    esbuildPlugins: [compactLocalData(import.meta.dirname), compactMessages()],
   },
 ]);

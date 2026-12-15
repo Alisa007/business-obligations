@@ -46,6 +46,7 @@ concurrency:
 
 jobs:
   plan:
+    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:

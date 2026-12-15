@@ -20,12 +20,19 @@ export type NumberKind = "employees" | "owners" | "whole" | "amount";
 // A function, not a table: a table made when the module loads would keep the zod schemas in every bundle.
 const kindSpec = (kind: NumberKind) =>
   kind === "employees"
-    ? { schema: employeesTextSchema, strip: /\D/g, length: String(MAX_EMPLOYEES).length }
+    ? { schema: employeesTextSchema, length: String(MAX_EMPLOYEES).length }
     : kind === "owners"
-      ? { schema: ownersTextSchema, strip: /\D/g, length: 9 }
+      ? { schema: ownersTextSchema, length: 9 }
       : kind === "whole"
-        ? { schema: wholeTextSchema, strip: /\D/g, length: 9 }
-        : { schema: amountTextSchema, strip: /[^\d.]/g, length: 15 };
+        ? { schema: wholeTextSchema, length: 9 }
+        : { schema: amountTextSchema, length: 15 };
+
+/**
+ * What is kept of typed or pasted text: only the formatting people put in numbers (spaces, thousands commas and a
+ * dollar sign). Anything else stays in the box, where the schema flags it: dropping it would turn "2.5" into 25 and
+ * "-1000" into 1000 without a word.
+ */
+export const tidyNumberText = (text: string) => text.replace(/[\s,$]/g, "");
 
 /**
  * A box for one number of the profile (`field`). The text is kept apart from the number, so that clearing the box to
@@ -54,7 +61,7 @@ export function NumberControl({
   const { m } = useI18n();
   const [choices, set] = useProfileChoices();
   const controlProps = useControlProps();
-  const { schema, strip, length } = kindSpec(kind);
+  const { schema, length } = kindSpec(kind);
   const value = choices[field];
   const shown = value === undefined ? "" : String(value);
   const [draft, setDraft] = useState(shown);
@@ -92,7 +99,7 @@ export function NumberControl({
           placeholder={placeholder}
           value={draft}
           onChangeText={(text) => {
-            const typed = text.replace(strip, "");
+            const typed = tidyNumberText(text);
             setDraft(typed);
             if (firstError(schema, typed)) {
               return;

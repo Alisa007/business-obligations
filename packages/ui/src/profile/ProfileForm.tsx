@@ -318,6 +318,7 @@ function ProfileFormBody({
                   set({ formationDate: value });
                 }}
                 max={now}
+                clearable
               />
             </div>
           )}

@@ -35,6 +35,7 @@ const naicsLicences: Rule = {
     "usesTradeName",
     "sellsTaxableGoods",
     "activities",
+    "homeBased",
   ],
   when: (p) => !!p.naics && applicable(INDUSTRY_ITEMS[p.state] ?? [], p).length > 0,
   items: (p) =>

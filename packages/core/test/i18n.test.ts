@@ -12,6 +12,25 @@ import {
 import { en } from "../src/locales/en";
 import { es } from "../src/locales/es";
 import { collectCorpus } from "./helpers/i18n-corpus";
+import { loadMessages } from "./helpers/messages";
+
+/** The message whose English is closest to `text`, to show what a reworded text used to say. */
+function nearestMessage(text: string, messages: [string, string][]): string {
+  const words = (s: string) => new Set(s.toLowerCase().match(/[\p{L}\p{N}$%]+/gu) ?? []);
+  const mine = words(text);
+  let best = "";
+  let bestScore = 0.6;
+  for (const [id, en] of messages) {
+    const theirs = words(en);
+    const shared = [...mine].filter((w) => theirs.has(w)).length;
+    const score = shared / (mine.size + theirs.size - shared || 1);
+    if (score > bestScore) {
+      best = ` (reworded from message "${id}"? update its English and review the Spanish)`;
+      bestScore = score;
+    }
+  }
+  return best;
+}
 
 const base: BusinessProfile = {
   entityType: "llc",
@@ -125,10 +144,14 @@ describe("es catalog", () => {
   it("translates every text the engine can show", { timeout: 120_000 }, () => {
     // Official agency names (the `authority` field) stay as the agency writes them.
     const { corpus } = collectCorpus();
-    const untranslated = [...corpus]
-      .filter(([text, meta]) => meta.field !== "authority" && localizeText(text, es) === text)
-      .map(([text, meta]) => `[${meta.ruleId}] ${meta.field}: ${text}`);
-    expect(untranslated, "add the Spanish to src/locales/es/strings").toEqual([]);
+    const missing = [...corpus].filter(
+      ([text, meta]) => meta.field !== "authority" && localizeText(text, es) === text,
+    );
+    const known: [string, string][] = loadMessages("es").flatMap(({ english }) => Object.entries(english));
+    const untranslated = missing.map(
+      ([text, meta]) => `[${meta.ruleId}] ${meta.field}: ${text}${nearestMessage(text, known)}`,
+    );
+    expect(untranslated, "add the Spanish to src/locales/es/messages").toEqual([]);
   });
 
   it("translates whole sentences, not only the dates or names inside them", { timeout: 120_000 }, () => {

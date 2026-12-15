@@ -5,10 +5,34 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.23.1] - 2026-12-15
+
+### Changed
+
+- **i18n:** the Spanish catalog is keyed by message id instead of by the English sentence. The English is in `src/locales/en/messages/*.json` (`{ id: text }`) and the Spanish in `src/locales/es/messages/*.json` (`{ id: { text, of } }`), eight topic files each instead of 229; `of` is a hash of the English a translation was written for, so a reworded English text is reported until the translation is reviewed and stamped (`npm run i18n:stamp`). English labels moved to `src/locales/en.json` and Spanish ones to `es/labels.json`, and `stringsOf` is exported for locale packages. The exported `es` and `en` catalogs are unchanged except for two wording fixes ("recopile" in the Louisiana E-Verify text, "ante el IDFPR"); 69 English texts that had two different translations in different files now have one.
+
+### Fixed
+
+- **data:** replace four source addresses that answered 404
+
+## [0.23.0] - 2026-12-14
+
 ### Changed
 
 - **data:** the five construction-project obligations that do not depend on the address (lead-safe renovation, asbestos notice, safety training, California dig notice and Cal/OSHA permit) are now data (`data/projects.json`, `schema/projects.schema.json`) with their conditions written as conditions; the rule ids (`project.<id>`) and the results are unchanged. The building permit prompt stays in code because its text names the city or county.
 - **core:** activities have one spelling, with hyphens. `food_service`, `short_term_rental` and the other underscored values are now `food-service`, `short-term-rental` and so on, in `ACTIVITIES`, the data and the schema. A profile may still pass the underscored spelling: `canonicalActivity` converts it when the profile is resolved and when a condition is compared
+
+### Added
+
+- **core:** project obligations as data (draft)
+
+### Fixed
+
+- **data:** expand California licensing and county permit coverage (#269)
+- correct 290 California data and deadline gaps
+- **data:** verify 260 California licensing, premises and event rules
+- **data:** California LLC formation fee and EDD source
+- **data:** correct California startup licensing and Visalia renewal dates
 
 ## [0.22.0] - 2026-12-13
 

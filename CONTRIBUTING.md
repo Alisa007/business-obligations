@@ -10,7 +10,7 @@ official source**.
 
 ```sh
 npm install
-npm run check      # typecheck, lint, format check, tests
+npm run check      # typecheck, lint (includes the formatting check), tests
 npm run test:update  # accept intentional snapshot changes, then review the diff
 ```
 
@@ -63,6 +63,25 @@ City, county, duty, employer and industry files share one stored format (`schema
 - **One `verified` block.** `{ "on": "2026-10-19", "level": "check" }`: the date, and how far it was confirmed (leave `level`
   out for a confirmed requirement; `check` is confirmed but still something to look at; `page_only`, `listing`,
   `link_only`, `search_excerpt` are less than confirmed).
+
+## Translations
+
+Messages live in per-locale folders, so a locale can become its own package: the English in
+`packages/core/src/locales/en/messages/*.json` (`{ "<id>": "English text" }`, the one source of the English) and each
+locale's translations in `src/locales/<locale>/messages/*.json` (`{ "<id>": { "text": "…", "of": "<hash>" } }`), with the
+same topic files and ids in both. Labels, months and the disclaimer are `en.json` and `<locale>/labels.json`; the pattern
+templates are `<locale>/patterns*.ts`.
+
+- **Files group messages by topic** and can be as large as they need; add a message to the file of its topic, in both
+  folders. An id and an English text each appear once (a test checks it).
+- **Rewording English keeps the message.** Change the English in `en/messages`; `of` is a hash of the English a
+  translation was written for, so the tests list every translation whose English changed, with both texts. Review it, then
+  `npm run i18n:stamp -- es <id>`. A shared text in `data/texts.json` has the same id as its message, and a test fails when
+  the two English texts differ. Other data and rule text is matched by its English wording, so reworded text is also
+  reported by the "translates every text the engine can show" test, with the message it was probably reworded from.
+- **A locale folder stands alone.** It imports only the `Catalog` type, `stringsOf` (both exported from
+  `business-obligations`) and the English message files, so it can become its own package; a test checks it.
+- **A new locale** is a folder with `messages/<topic>.json` files for the ids it translates.
 
 ## Conditions
 

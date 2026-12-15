@@ -45039,6 +45039,26 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "initial-business-license",
+        "title": "Obtain a Bell business tax certificate before starting",
+        "category": "license",
+        "authority": "City of Bell",
+        "description": "Pay the applicable city business tax and obtain the license before conducting business in Bell. Each separate branch or business location needs its own license; employees and direct representatives of a license holder are exempt for work performed for that license holder. Start with the Planning Division for preliminary clearance.",
+        "sources": ["bell-license-code-504160", "cityofbell-2a883"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -45208,6 +45228,26 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "initial-business-license",
+        "title": "Obtain a Bell Gardens business license before operating",
+        "category": "license",
+        "authority": "City of Bell Gardens",
+        "description": "Unless exempt, obtain a city business license before conducting business in Bell Gardens, even if your principal office is elsewhere. The city also requires a valid license throughout operations; confirm zoning and activity-specific permits separately.",
+        "sources": ["bell-gardens-license-code-502030", "bellgardens-c1c80"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -46176,6 +46216,63 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "business-license-scope-check",
+        "title": "Confirm Buellton business licensing and zoning with Planning",
+        "category": "license",
+        "authority": "City of Buellton Planning Department",
+        "description": "The city publishes planning and zoning application instructions. Chapter 5.22 regulates solicitors and peddlers, not all businesses. Confirm whether your operation needs a zoning permit, a home occupation approval or a specialty license; a general business license requirement has not been verified.",
+        "sources": ["buellton-planning-269", "buellton-solicitors-code-269"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "solicitor-peddler-license",
+        "title": "Check Buellton solicitor or itinerant merchant licensing",
+        "category": "license",
+        "authority": "City of Buellton Finance Director",
+        "description": "Chapter 5.22 regulates transient merchants, itinerant merchants and vendors, canvassers and door-to-door sales. Determine which definition and exemptions apply before starting and obtain any required license for the authorized activity and location. This is distinct from ordinary site zoning and sidewalk vending rules.",
+        "sources": ["buellton-solicitors-code-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "door-to-door-sales",
+                "solicitor",
+                "peddler",
+                "itinerant-merchant",
+                "transient-merchant"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -46338,12 +46435,36 @@
   {
     "name": "Calipatria",
     "counties": ["Imperial"],
-    "status": "unverified",
+    "status": "rules",
     "verified": {
-      "on": "2026-12-04"
+      "on": "2026-12-13"
     },
-    "sources": ["calgold-ca-gov-home-index"],
-    "note": "The business license link CalGOLD lists did not open; the city's own requirement has not been confirmed."
+    "sources": ["calgold-ca-gov-home-index", "calipatria-general-license-269"],
+    "note": "The business license link CalGOLD lists did not open; the city's own requirement has not been confirmed.",
+    "items": [
+      {
+        "id": "general-license-verification",
+        "title": "Contact Calipatria Finance about business licensing",
+        "category": "license",
+        "authority": "City of Calipatria Finance Department",
+        "description": "Ask the city Finance Department for the current business license application, covered activities, exemptions, fee and renewal term. The linked city page could not be read during this review, so a general requirement and its terms remain unverified.",
+        "sources": ["calipatria-general-license-269"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "link_only"
+        },
+        "obligationType": "business_license"
+      }
+    ],
+    "idPrefix": "calipatria"
   },
   {
     "name": "Calistoga",
@@ -46968,6 +47089,26 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "initial-business-license",
+        "title": "Apply for the initial Claremont business tax certificate",
+        "category": "license",
+        "authority": "City of Claremont",
+        "description": "After obtaining applicable site approval and permits, submit the initial business license application and pay the city business tax. The tax certificate is separate from the commercial Business Permit or home occupation permit; it does not authorize a prohibited use.",
+        "sources": ["claremont-license-code-269", "claremont-start-business-269"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -49158,6 +49299,27 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "initial-business-license",
+        "title": "Apply for El Segundo business tax registration before operating",
+        "category": "license",
+        "authority": "City of El Segundo",
+        "description": "Use the city's business tax registration process before starting business activity. Obtain any applicable zoning or regulatory approvals separately; follow the renewal instructions for an existing certificate.",
+        "sources": ["elsegundo-2ba66"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -49422,6 +49584,26 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "initial-business-license",
+        "title": "Pay the Etna business license tax before operating",
+        "category": "license",
+        "authority": "City of Etna City Clerk",
+        "description": "Apply through the city for the license class that covers your trade or business and pay the applicable tax before operating, unless an exemption in Chapter 5.04 applies. Different license classes have different fees and periods; confirm the class rather than using one universal renewal date.",
+        "sources": ["ecode360-com-47999274", "etnaca-com-forms-documents"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -51477,6 +51659,54 @@
       {
         "template": "city-ca-building-permit",
         "sources": ["hiddenhills-b2ce0"]
+      },
+      {
+        "id": "initial-business-license",
+        "title": "Apply for a Hidden Hills business license",
+        "category": "license",
+        "authority": "City of Hidden Hills City Manager",
+        "description": "The published text of municipal code sections 2-7-2 through 2-7-4 requires a written application before doing business in the city. Include the premises or service area and estimated city gross receipts. A fee exemption is not necessarily a license exemption. Confirm the latest code and any uncodified amendments with the City Manager.",
+        "sources": ["hidden-hills-license-code-269", "hidden-hills-official-code-269"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "quarterly-business-license-tax",
+        "title": "Check Hidden Hills quarterly business license tax payments",
+        "category": "payment",
+        "authority": "City of Hidden Hills City Manager",
+        "description": "Sections 2-7-4 through 2-7-6 state a 1% gross-receipts tax, with a fee exemption for businesses below $15,000 in annual gross receipts and other specified exemptions. Licensees report and pay on January 10, April 10, July 10 and October 10. Late fees are 5% per month or fraction, capped at 100% of the unpaid fee. Confirm taxable city receipts and exemptions with the City Manager. The license renews automatically for the July–June fiscal year subject to payment.",
+        "sources": ["hidden-hills-license-code-269", "hidden-hills-official-code-269"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "percent",
+          "rate": 100,
+          "percentPerMonth": 5,
+          "note": "5% for each month or fraction, up to 100% of the unpaid license fee."
+        }
       }
     ]
   },
@@ -52837,16 +53067,33 @@
         "title": "Check fixed-location business registration in Laguna Woods",
         "category": "license",
         "authority": "City of Laguna Woods",
-        "description": "If you own or lease a fixed location in a commercial zone and do business there, register within 30 calendar days of starting or acquiring the business. Renew within 30 calendar days of each subsequent September 1. A mailbox alone is not a fixed location, and registration does not replace any separate license or permit.",
-        "sources": ["mcclibraryfunc-cfeb4"],
+        "description": "Businesses operating from a fixed commercial location must register within 30 calendar days of starting or transferring ownership and annually each September. Registration is free. Home-based businesses and organizations exempt under Internal Revenue Code section 501(c)(3) are not required to register. This registration does not replace activity-specific permits.",
+        "sources": ["mcclibraryfunc-cfeb4", "laguna-woods-registration-269"],
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-10",
+          "on": "2026-12-13",
           "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "free"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        }
       },
       {
         "id": "city-lodging-tax-filing",
@@ -54434,12 +54681,58 @@
   {
     "name": "Montague",
     "counties": ["Siskiyou"],
-    "status": "unverified",
+    "status": "rules",
     "verified": {
-      "on": "2026-12-04"
+      "on": "2026-12-13"
     },
-    "sources": ["calgold-ca-gov-home-index"],
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "sources": ["calgold-ca-gov-home-index", "montague-license-required-269", "montague-license-chapter-269"],
+    "items": [
+      {
+        "id": "business-license",
+        "title": "Obtain a Montague business license before operating",
+        "category": "license",
+        "authority": "City of Montague City Clerk",
+        "description": "Obtain a city license before conducting business, unless a Chapter 5.04 exemption applies. Ask the City Clerk about the applicable fee and any fire, health or state licensing prerequisites. The online code is current through August 2021; confirm subsequent amendments with the clerk.",
+        "sources": ["montague-license-required-269", "montague-license-chapter-269"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "business-license-renewal",
+        "title": "Renew a Montague business license on its issuance anniversary",
+        "category": "payment",
+        "authority": "City of Montague City Clerk",
+        "description": "The fee is due on the anniversary of issuance. Renewal becomes delinquent at 4 p.m. on the fifteenth day after that anniversary, and the code adds 20% of the overdue fee. Use the actual issuance date rather than the formation date; confirm current fees and amendments with the City Clerk.",
+        "sources": ["montague-license-term-269", "montague-license-delinquency-269"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 20
+        },
+        "verified": {
+          "on": "2026-12-13"
+        },
+        "obligationType": "business_license"
+      }
+    ],
+    "idPrefix": "montague"
   },
   {
     "name": "Montclair",
@@ -57897,15 +58190,39 @@
   {
     "name": "Rolling Hills",
     "counties": ["Los Angeles"],
-    "status": "unverified",
+    "status": "rules",
     "facts": {
       "incorporated": true
     },
     "verified": {
-      "on": "2026-12-04"
+      "on": "2026-12-13"
     },
-    "sources": ["calgold-ca-gov-home-index"],
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed."
+    "sources": ["calgold-ca-gov-home-index", "rolling-hills-general-license-269"],
+    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed.",
+    "items": [
+      {
+        "id": "general-license-verification",
+        "title": "Confirm Rolling Hills business licensing with City Hall",
+        "category": "license",
+        "authority": "City of Rolling Hills",
+        "description": "Check Title 5 of the Rolling Hills municipal code with City Hall. Its licensing chapter was not accessible during this review; confirm whether your business is covered and the current fees or exemptions. Do not use the separate City of Rolling Hills Estates application.",
+        "sources": ["rolling-hills-general-license-269"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "link_only"
+        },
+        "obligationType": "business_license"
+      }
+    ],
+    "idPrefix": "rolling-hills"
   },
   {
     "name": "Rolling Hills Estates",
@@ -60508,6 +60825,56 @@
       {
         "template": "city-ca-building-permit",
         "sources": ["tehama-77c48"]
+      },
+      {
+        "id": "contractor-business-license",
+        "title": "Obtain a City of Tehama business license for contracting work",
+        "category": "license",
+        "authority": "City of Tehama",
+        "description": "The city's flood and property repair guidance requires contractors to have a City of Tehama business license as well as the applicable county or trade credentials. Confirm the license procedure with City Hall; this source does not establish a general license requirement for unrelated businesses.",
+        "sources": ["tehama-city-contractor-license-269"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["236", "237", "238"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "general-license-verification",
+        "title": "Confirm the City of Tehama general business license requirement",
+        "category": "license",
+        "authority": "City of Tehama City Clerk",
+        "description": "Ask the City Clerk whether your business needs a city license and obtain the current application, exemptions and fee schedule. The separate contractor-specific licensing source does not establish a general license requirement.",
+        "sources": ["tehama-general-license-269"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-13",
+          "level": "page_only"
+        },
+        "obligationType": "business_license"
       }
     ]
   },

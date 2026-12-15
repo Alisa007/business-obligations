@@ -66,6 +66,8 @@ export type {
   LocalizedPhase,
   LocalizedStep,
 } from "./i18n";
+export { stringsOf } from "./locales/messages";
+export type { EnglishMessages, Translation, Translations } from "./locales/messages";
 export { planLaunch } from "./launch";
 export type { LaunchPlan, LaunchPhase, LaunchStep, LaunchOptions, LaunchPhaseId } from "./launch";
 export { validateProfile, PROFILE_FIELDS, PROFILE_ENUMS } from "./validate";

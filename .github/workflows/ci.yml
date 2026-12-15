@@ -14,7 +14,9 @@ permissions:
 jobs:
   # Node policy: the library and the repository's tooling support Node 22.12+ (the compat job runs the built package on 24; the
   # node-floor job runs the full check on 22.12.0), and day-to-day development uses the current LTS.
-  check:
+  # The checks run as parallel jobs. `check` is the required status check: it gathers them into one result.
+  pr-title:
+    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
     runs-on: ubuntu-latest
     steps:
       # Squash merges make the PR title the commit subject, and releases are versioned from it.
@@ -30,6 +32,11 @@ jobs:
             echo "Got: $TITLE" >&2
             exit 1
           fi
+
+  typecheck:
+    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
+    runs-on: ubuntu-latest
+    steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
@@ -37,20 +44,67 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+
+  lint:
+    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Type-aware lint rules resolve the library's and the UI package's types from their build output.
+      - run: npm run build
+      - run: npm run build -w business-obligations-ui
+      # ESLint also enforces Prettier formatting, in code, JSON, Markdown, CSS and YAML files.
       - run: npm run lint
-      - run: npm run format:check
+
+  test:
+    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - run: npm test
+
+  build:
+    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - run: npm run build
       - run: npm run size
-      # The playground is a static Next.js export of the built library; building it here catches breakage early.
       - run: npm run build:web
       - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: packages/core/dist
 
+  check:
+    needs: [pr-title, typecheck, lint, test, build]
+    # Runs even when a check failed or was skipped, so the required "check" status is always reported.
+    if: ${{ always() && vars.ACTIONS_DISABLED != 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: All checks passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for r in $RESULTS; do [ "$r" = success ] || { echo "A check did not succeed: $RESULTS" >&2; exit 1; }; done
+
   compat:
-    needs: check
+    needs: build
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -76,6 +130,7 @@ jobs:
 
   # The oldest Node the repository claims to support: type-check, lint, test and build the playground on it.
   node-floor:
+    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

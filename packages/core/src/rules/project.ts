@@ -73,6 +73,13 @@ const buildingPermit: Rule[] = /* @__PURE__ */ (() =>
           frequency: "per_event",
           kind: "prompt",
           reason: "A construction project is planned",
+          ...(p.state === "CA"
+            ? {
+                url: [
+                  "https://www.cslb.ca.gov/Consumers/Hire_a_Contractor/Building_Permit_Requirements.aspx",
+                ],
+              }
+            : {}),
         };
       },
     },

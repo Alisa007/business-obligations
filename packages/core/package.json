@@ -1,6 +1,6 @@
 {
   "name": "business-obligations",
-  "version": "0.22.0",
+  "version": "0.23.1",
   "description": "Open-source TypeScript rules engine: describe a US business, get the licenses, permits, filings and deadlines it needs, ordered and sourced. Zero dependencies.",
   "license": "MIT AND CC-BY-4.0",
   "type": "module",
@@ -29,6 +29,7 @@
     "size": "node scripts/size.mjs",
     "check:links": "node scripts/check-urls.mjs --data",
     "check:json-keys": "node scripts/check-json-keys.mjs",
+    "i18n:stamp": "node scripts/i18n-stamp.mjs",
     "report:stale": "node scripts/stale-report.mjs"
   },
   "devDependencies": {
@@ -88,34 +89,42 @@
   },
   "exports": {
     ".": {
+      "source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
     "./zip": {
+      "source": "./src/zip-entry.ts",
       "types": "./dist/zip.d.ts",
       "default": "./dist/zip.js"
     },
     "./naics": {
+      "source": "./src/naics-entry.ts",
       "types": "./dist/naics.d.ts",
       "default": "./dist/naics.js"
     },
     "./locales": {
+      "source": "./src/locales/index.ts",
       "types": "./dist/locales/index.d.ts",
       "default": "./dist/locales/index.js"
     },
     "./locales/en": {
+      "source": "./src/locales/en.ts",
       "types": "./dist/locales/en.d.ts",
       "default": "./dist/locales/en.js"
     },
     "./locales/es": {
+      "source": "./src/locales/es/index.ts",
       "types": "./dist/locales/es.d.ts",
       "default": "./dist/locales/es.js"
     },
     "./local": {
+      "source": "./src/local/index.ts",
       "types": "./dist/local/index.d.ts",
       "default": "./dist/local/index.js"
     },
     "./local/*": {
+      "source": "./src/local/*.ts",
       "types": "./dist/local/*.d.ts",
       "default": "./dist/local/*.js"
     },

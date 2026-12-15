@@ -39,8 +39,8 @@ describe("California city licensing boundaries and renewal windows", () => {
   it("marks Laguna Woods fixed-commercial-site registration as conditional, not universal", () => {
     const profile = p("Laguna Woods", "Orange");
     expect(seeded(profile)).toMatchObject({ kind: "prompt" });
-    expect(seeded(profile)?.description).toContain("fixed location in a commercial zone");
-    expect(seeded(profile)?.description).toContain("within 30 calendar days of each subsequent September 1");
+    expect(seeded(profile)?.description).toContain("fixed commercial location");
+    expect(seeded(profile)?.description).toContain("annually each September");
     expect(generic(profile)).toBeDefined();
     expect(
       buildCalendar(profile, { from: "2027-01-01", to: "2027-12-31" }).events.some(

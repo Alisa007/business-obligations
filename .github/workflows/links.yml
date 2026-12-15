@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   links:
+    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
