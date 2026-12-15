@@ -1218,8 +1218,8 @@
         "title": "File Burbank’s monthly hotel lodging tax return",
         "category": "filing",
         "authority": "City of Burbank",
-        "description": "File and remit lodging tax for each month by the last day of the next month. If a hotel closes immediately or otherwise ceases business, the final return and payment are due when operations stop.",
-        "sources": ["ecode360-com-50602944"],
+        "description": "For taxable stays, Burbank Measure C raises the city lodging tax from 10% to 12% effective January 1, 2027. File and remit each month by the last day of the next month. The final return and payment are due when lodging operations cease.",
+        "sources": ["ecode360-com-50602944", "burbank-2026-financial-report-233", "la-certified-results-233"],
         "appliesWhen": {
           "any": [
             {
@@ -4949,15 +4949,15 @@
         "title": "Renew a Hayward business license",
         "category": "license",
         "authority": "City of Hayward Revenue Division",
-        "description": "Hayward requires every person, firm, corporation, partnership or other business organization conducting business in the city to obtain a business license and provides renewal services.",
-        "sources": ["haywardca-04270"],
+        "description": "Renew a current Hayward business license using the city portal. On January 1, 2027, the voter-approved Measure CC rate schedule applies. The city lists a $60 minimum tax and category- and tier-dependent rates from $0.30 to $3.75 per $1,000 of gross receipts; use the applicable city schedule, not the old rate.",
+        "sources": ["haywardca-04270", "hayward-measure-cc-233", "alameda-certified-results-233"],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued"
         },
         "fee": {
           "basis": "varies",
-          "note": "The city's page does not publish fee amounts: the amount due is sent after the application is approved."
+          "note": "The amount varies by business type and gross receipts. Use the current city schedule for the license year."
         },
         "penalty": {
           "basis": "not_stated",
@@ -15529,6 +15529,41 @@
     "idPrefix": "pasadena",
     "items": [
       {
+        "id": "temporary-food-vendor-233",
+        "title": "Use Pasadena’s city permit for a temporary food booth",
+        "category": "permit",
+        "authority": "Pasadena Public Health, Environmental Health Division",
+        "description": "For a covered food booth at a Pasadena community event, use the city’s Temporary Food Facility application and coordinate with the organizer. The city’s vendor application is separate from the organizer’s paperwork and from the Los Angeles County process.",
+        "sources": ["pasadena-event-food-233"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "temporary-food-facility",
+                "temporary-food-vendor",
+                "community-event-food",
+                "food-booth"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
         "id": "business-license",
         "title": "Obtain and renew the Pasadena business license tax",
         "category": "license",
@@ -23463,8 +23498,8 @@
         "title": "Check Pleasanton’s quarterly city hotel tax filing",
         "category": "filing",
         "authority": "City of Pleasanton",
-        "description": "The city code calls for the hotel return and remittance by the last day of the month after each calendar quarter unless the Tax Administrator sets a shorter reporting period. Use the city instructions for the rate applicable to the stay.",
-        "sources": ["ecode360-com-43019600"],
+        "description": "File and pay by the last day of the month after each calendar quarter unless the city assigns a shorter period. Measure HH raises Pleasanton’s hotel tax from 8% to 10% on July 1, 2027, and to 12% on July 1, 2028.",
+        "sources": ["ecode360-com-43019600", "pleasanton-measure-hh-233", "alameda-certified-results-233"],
         "appliesWhen": {
           "any": [
             {
@@ -35178,8 +35213,13 @@
         "title": "Check Culver City’s hotel lodging tax filing period",
         "category": "filing",
         "authority": "City of Culver City",
-        "description": "Use the city’s Self-Service site to file and pay. The usual deadline is the last day of the month after each calendar quarter; follow an assigned shorter reporting period if the city sets one.",
-        "sources": ["culvercity-e58eb", "codelibrary-50936"],
+        "description": "Use the city’s Self-Service site to file and pay by the last day of the month after each calendar quarter unless assigned a shorter period. Measure T raises the city lodging tax from 14% to 15% on March 1, 2027, and to 16% on March 1, 2028.",
+        "sources": [
+          "culvercity-e58eb",
+          "codelibrary-50936",
+          "culver-city-measure-t-233",
+          "la-certified-results-233"
+        ],
         "appliesWhen": {
           "any": [
             {
@@ -39001,15 +39041,20 @@
         "title": "Obtain and renew an Emeryville business license",
         "category": "license",
         "authority": "City of Emeryville Finance Department",
-        "description": "Businesses operating in Emeryville must obtain a separate city business license for each business location and renew it before expiration; the minimum business tax is $25 plus the renewal fee.",
-        "sources": ["emeryville-d8984", "emeryville-cc027"],
+        "description": "Obtain a city business license for each business location and renew it before expiration. Starting January 1, 2027, use the voter-approved Measure BB rates for the applicable category; the city calculates tax for calendar year 2027 using gross receipts from 2026, subject to its rules on operating costs and exemptions.",
+        "sources": [
+          "emeryville-d8984",
+          "emeryville-cc027",
+          "emeryville-measure-bb-233",
+          "alameda-certified-results-233"
+        ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued"
         },
         "fee": {
           "basis": "varies",
-          "note": "The city tax depends on business activity and gross receipts; a $25 minimum business tax plus renewal fee applies in the cited FAQ."
+          "note": "Check the current category and gross-receipts rules; operating costs can affect the tax base."
         },
         "penalty": {
           "basis": "not_stated",
@@ -46084,8 +46129,14 @@
         "title": "Obtain a Brisbane business license or tax certificate",
         "category": "license",
         "authority": "City of Brisbane",
-        "description": "Brisbane business licenses run from January 1 to December 31. Submit the renewal form and pay the tax by January 31.",
-        "sources": ["brisbaneca-gov-m-faq", "brisbane-2c54b", "brisbaneca-d1eb9"],
+        "description": "Apply for a Brisbane business license through the city’s designated provider. Voters approved Measure X: under the new schedule most businesses pay $50 plus $1 per $1,000 of taxable base above $25,000. Operating costs can be the minimum tax base. Use the city’s current schedule and confirm the transition date for your filing.",
+        "sources": [
+          "brisbaneca-gov-m-faq",
+          "brisbane-2c54b",
+          "brisbaneca-d1eb9",
+          "brisbane-ordinance-233",
+          "san-mateo-certified-results-233"
+        ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
         },
@@ -57455,8 +57506,8 @@
         "title": "Obtain a Rancho Palos Verdes business license or tax certificate",
         "category": "license",
         "authority": "City of Rancho Palos Verdes Community Development - Business License",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Rancho Palos Verdes for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
-        "sources": ["rpvca-1dd86"],
+        "description": "Apply for a Rancho Palos Verdes business license and check the city schedule for your business category. The council approved a 3.7% increase to business license tax rates effective January 1, 2027.",
+        "sources": ["rpvca-1dd86", "rpv-2027-business-tax-233"],
         "schedule": {
           "frequency": "once"
         },
@@ -57511,8 +57562,8 @@
         "title": "Submit the Rancho Palos Verdes business license renewal application",
         "category": "filing",
         "authority": "City of Rancho Palos Verdes Community Development - Business License",
-        "description": "Rancho Palos Verdes business licenses expire December 31. For the next term, submit the renewal application in eTRAKiT and use the city's current renewal notice for the payment deadline. Paying already assessed fees alone does not submit the renewal application.",
-        "sources": ["rpvca-00ce3", "rpvca-90a36", "rpvca-7c01e"],
+        "description": "Rancho Palos Verdes licenses expire December 31. Submit the renewal application in eTRAKiT and check your notice for the payment deadline; paying a fee alone does not submit the application. The council approved a 3.7% increase to business license tax rates effective January 1, 2027.",
+        "sources": ["rpvca-00ce3", "rpvca-90a36", "rpvca-7c01e", "rpv-2027-business-tax-233"],
         "schedule": {
           "frequency": "ongoing"
         },
@@ -59157,8 +59208,8 @@
         "title": "Obtain and renew a San Pablo business license",
         "category": "license",
         "authority": "City of San Pablo",
-        "description": "Apply before operating if based in San Pablo or conducting business there, including from home or online. Refer to the city's separate rules for rental properties. Submit both the completed renewal form and payment by the expiration on your license; not receiving a courtesy notice does not prevent penalties.",
-        "sources": ["sanpabloca-a021c"],
+        "description": "Apply before starting covered activity and renew by the expiration on your license. San Pablo increases its basic annual minimum from $137.80 to $154.34 on January 1, 2027. The adjustment applies to new applications, 2027 renewals and overdue 2026 renewals, with exceptions for some separately taxed categories.",
+        "sources": ["sanpabloca-a021c", "san-pablo-2027-business-license-233"],
         "schedule": {
           "frequency": "ongoing"
         },

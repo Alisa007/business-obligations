@@ -12685,6 +12685,28 @@
     "idPrefix": "yolo",
     "items": [
       {
+        "id": "transient-occupancy-tax-return",
+        "title": "File the Yolo County lodging tax return for an unincorporated location",
+        "category": "filing",
+        "authority": "Yolo County Treasurer-Tax Collector",
+        "description": "For taxable hotel and short-term rental stays in unincorporated Yolo County, the county tax increases from 8% to 12% on January 1, 2027 under Measure X. File and remit by the last day of the month after each calendar quarter; your final return and payment are due when operations cease. Incorporated cities use their own rules.",
+        "sources": ["yolo-measure-x-233", "yolo-certified-results-233"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["lodging", "hotel", "motel", "bed-and-breakfast", "short-term-rental"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
+      {
         "template": "county-ca-business-personal-property",
         "sources": ["boe-5c420", "boe-b2365"]
       },
