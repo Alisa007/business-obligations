@@ -4,6 +4,12 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-15
+
+### Fixed
+
+- **ui:** number boxes, formation date, unnamed region
+
 ## [0.14.0] - 2026-12-13
 
 ### Changed
