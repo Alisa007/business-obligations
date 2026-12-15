@@ -49,6 +49,18 @@ export const statePatterns: NonNullable<Catalog["patterns"]> = [
 
   // ── Unemployment insurance and other employer programs
   [
+    "The {1:n} {2:p} unemployment insurance taxable wage base is {3} per employee ({4:n}: {5}).",
+    "El límite salarial sujeto al seguro de desempleo en {2} es de {3} por empleado en {1} ({4}: {5}).",
+  ],
+  [
+    "Quarterly wage report and contribution payment. {1:p} taxes the first {2} of each employee's wages ({3}); use the contribution rate assigned to your employer account. {4!}",
+    "Informe salarial trimestral y pago de contribuciones. {1} grava los primeros {2} del salario de cada empleado ({3}); use la tasa de contribución asignada a su cuenta de empleador. {4}",
+  ],
+  [
+    "Quarterly wage report and contribution payment. {1:p} taxes the first {2} of each employee's wages ({3}); use the contribution rate assigned to your employer account.",
+    "Informe salarial trimestral y pago de contribuciones. {1} grava los primeros {2} del salario de cada empleado ({3}); use la tasa de contribución asignada a su cuenta de empleador.",
+  ],
+  [
     "{1!} Confirm legal holidays with the filing agency; calendar dates adjust weekends only.",
     "{1} Confirme los feriados legales con la agencia receptora; las fechas del calendario solo se ajustan por fines de semana.",
   ],

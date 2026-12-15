@@ -25,6 +25,13 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
   const rollWeekend = x.state === "CA" || x.state === "FL" || quarterlyReport?.weekendRollForward;
   const quarterRRule = QUARTER_END + (rollWeekend ? NEXT_MONDAY : "");
   const quarterlyDeadline = quarterlyReport?.deadline ?? (rollWeekend ? BUSINESS_DAY_DEADLINE : undefined);
+  const ui = s.unemployment;
+  const uiParameters = ui.parametersSource;
+  const reportSources = quarterlyReport?.url ?? s.links.uiRegistration;
+  const uiSources = uiParameters ? [...new Set([...reportSources, uiParameters.url])] : reportSources;
+  const rateDescription = ui.assignedRateOnly
+    ? "use the contribution rate assigned to your employer account."
+    : `${ui.newEmployerRate === null ? "new employers pay the industry average rate" : `new employers pay ${String(ui.newEmployerRate)}%`}, and experience-rated rates range from ${String(ui.minRate)}% to ${String(ui.maxRate)}%.`;
   const reason = `${String(n)} employee${n === 1 ? "" : "s"} in ${s.name}`;
   const items: ItemDraft[] = [
     {
@@ -47,22 +54,18 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       state: x.state,
       authority: s.labor.name,
       description:
-        `Quarterly wage report and contribution payment. ${s.name} taxes the first $${s.unemployment.wageBase.toLocaleString("en-US")} of each employee's wages (${String(s.unemployment.year)}); ${
-          s.unemployment.newEmployerRate === null
-            ? "new employers pay the industry average rate"
-            : `new employers pay ${String(s.unemployment.newEmployerRate)}%`
-        }, and experience-rated rates range from ${String(s.unemployment.minRate)}% to ${String(s.unemployment.maxRate)}%.${s.unemployment.note ? ` ${s.unemployment.note}` : ""}` +
+        `Quarterly wage report and contribution payment. ${s.name} taxes the first $${ui.wageBase.toLocaleString("en-US")} of each employee's wages (${String(ui.year)}); ${rateDescription}${ui.note ? ` ${ui.note}` : ""}` +
         (quarterlyReport ? ` ${quarterlyReport.description}` : "") +
         (quarterlyReport?.weekendRollForward ? ` ${CONFIRM_HOLIDAYS}` : ""),
       rrule: quarterRRule,
       ...(quarterlyDeadline ? { deadline: quarterlyDeadline } : {}),
       ...(quarterlyReport?.formId ? { formId: quarterlyReport.formId } : {}),
-      ...(s.unemployment.newEmployerRate !== null
+      ...(!ui.assignedRateOnly && ui.newEmployerRate !== null
         ? {
             cost: {
               basis: "percent" as const,
-              rate: s.unemployment.newEmployerRate,
-              base: s.unemployment.wageBase,
+              rate: ui.newEmployerRate,
+              base: ui.wageBase,
               estimate: true,
               note: "New-employer rate on wages up to the wage base, per employee; experience rating changes it after the first years.",
               currency: "USD" as const,
@@ -71,7 +74,12 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
         : {}),
       ...penaltyOf({ penalty: s.penalties.unemployment }),
       reason,
-      url: quarterlyReport?.url ?? s.links.uiRegistration,
+      url: uiSources,
+      ...(uiParameters
+        ? {
+            provenance: { confidence: "checked", checkedOn: uiParameters.checkedOn, sources: uiSources },
+          }
+        : {}),
     },
     {
       title:
