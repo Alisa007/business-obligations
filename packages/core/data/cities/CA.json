@@ -344,6 +344,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "anaheim-project-pathway-269",
+        "title": "Check whether Anaheim needs a new occupancy certificate",
+        "category": "permit",
+        "authority": "Anaheim Building Division",
+        "description": "An existing Anaheim certificate stays in effect when a new business takes over the same space with the same use and no changes requiring a building permit. If permitted work changes the use or the area, the city issues a new certificate after final inspections. For eligible early use, work with the inspector and obtain a separately approved temporary certificate before occupying.",
+        "sources": ["anaheim-project-pathway-269-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -1245,6 +1275,41 @@
           "level": "check"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "berkeley-project-pathway-269",
+        "title": "Check Berkeley HARD HATS standards for large private projects",
+        "category": "payment",
+        "authority": "City of Berkeley Labor Standards Enforcement",
+        "description": "For covered Berkeley private construction, alteration or demolition of at least 50,000 square feet, check HARD HATS apprenticeship and health spending rules. Check the contractor or subcontractor threshold of more than 0.5% of project cost and any applicable agreement exception. For covered hours, the city lists $5.07 for an eligible plan or HSA or $7.61 in cash in 2026, changing to $5.60 or $8.40 on January 1, 2027. This is not the general minimum wage.",
+        "sources": [
+          "berkeley-project-pathway-269-source",
+          "berkeley-project-pathway-269-source-2",
+          "berkeley-project-pathway-269-source-3",
+          "berkeley-project-pathway-269-source-4"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -1340,8 +1405,8 @@
         "title": "Obtain a Burbank certificate of occupancy when required",
         "category": "permit",
         "authority": "City of Burbank Building & Safety Division",
-        "description": "Burbank issues certificates of occupancy and temporary certificates of occupancy after the required inspection and permit conditions are met.",
-        "sources": ["burbankca-2cd47"],
+        "description": "Burbank issues occupancy certificates after applicable inspection and permit conditions are met. If you need an early temporary certificate, identify the use, such as stocking or training, and describe any partial area in the city application. Wait for the issued approval and follow its stated use and expiration; renew before expiration if continued temporary use is approved.",
+        "sources": ["burbankca-2cd47", "burbank-project-pathway-269-source"],
         "schedule": {
           "frequency": "once"
         },
@@ -1670,6 +1735,41 @@
           "level": "check"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "carlsbad-project-pathway-269",
+        "title": "Keep the public out under Carlsbad temporary occupancy approval",
+        "category": "permit",
+        "authority": "Carlsbad Building Division",
+        "description": "Carlsbad’s temporary certificate is for eligible owner or tenant use, not public access. Submit city form B-17 and include the phasing plan if only part of the building will be used. Follow the expiration on the issued certificate, which cannot exceed 180 days, and obtain final occupancy approval before opening to the public.",
+        "sources": ["carlsbad-project-pathway-269-source", "carlsbad-project-pathway-269-source-2"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -2407,6 +2507,41 @@
               "field": "inUnincorporatedArea",
               "op": "!=",
               "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "concord-project-pathway-269",
+        "title": "Get Concord’s permit card signed before occupying early",
+        "category": "permit",
+        "authority": "Concord Building Division",
+        "description": "Concord does not issue a separate temporary certificate of occupancy. For eligible early use, obtain applicable written agency clearances and complete required safety and access work. The assigned building inspector decides whether to grant early occupancy and records approval in the designated field on the permit card.",
+        "sources": ["concord-project-pathway-269-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
             }
           ]
         },
@@ -4201,6 +4336,41 @@
           "level": "check"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "fremont-project-pathway-269",
+        "title": "Track Fremont’s final inspection after temporary occupancy approval",
+        "category": "permit",
+        "authority": "Fremont Building Division",
+        "description": "Fremont’s current BSD-145 temporary occupancy form requires the Building Official’s approval. It conditions approval on getting the final inspection approved within 30 days. If no final certificate is granted within that period, vacate the space and disconnect utilities that were only temporarily cleared. Use the date on the actual approval, not the application date.",
+        "sources": ["fremont-project-pathway-269-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -4660,6 +4830,41 @@
         },
         "verified": {
           "on": "2026-12-12",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "fullerton-project-pathway-269",
+        "title": "Get Fullerton’s written clearances for temporary occupancy",
+        "category": "permit",
+        "authority": "Fullerton Building Division",
+        "description": "For early use of a permitted project, arrange the city temporary occupancy inspection. Obtain written approvals from applicable agencies that have not yet granted their final approvals, including Orange County Health when required, then submit the formal request through EasyDev or in person. Use the space only as the Building Official authorizes.",
+        "sources": ["fullerton-project-pathway-269-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
           "level": "check"
         },
         "obligationType": "other"
@@ -9060,6 +9265,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "oakland-project-pathway-269",
+        "title": "Check Oakland’s limited eligibility for temporary occupancy",
+        "category": "permit",
+        "authority": "Oakland Building Division",
+        "description": "Oakland offers temporary occupancy for ground-up construction, new units or an eligible change of occupancy, not for an ordinary addition, remodel, alteration or tenant improvement. For an eligible project, submit the temporary occupancy and utility disconnect sections, obtain applicable department signatures, and wait for approval. Paying the fee does not authorize occupancy.",
+        "sources": ["oakland-project-pathway-269-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -12981,6 +13221,41 @@
           "level": "check"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "san-francisco-project-pathway-269",
+        "title": "Get written inspection approval for San Francisco temporary occupancy",
+        "category": "permit",
+        "authority": "San Francisco Building Division",
+        "description": "If only eligible incidental work remains and you need early occupancy, get written approval from your San Francisco building inspector. Submit the city’s forms and a letter explaining the planned use, remaining work and requested duration. Your building permit must remain valid throughout the period requested.",
+        "sources": ["san-francisco-project-pathway-269-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -18818,6 +19093,41 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "vista-project-pathway-269",
+        "title": "Do not treat Vista’s utility testing release as occupancy approval",
+        "category": "permit",
+        "authority": "Vista Building Division",
+        "description": "If you request early use of part of a Vista commercial or industrial project, choose the temporary occupancy route on the city’s Utility Services Release application and identify the area to be occupied. A release just to test equipment or systems does not authorize occupation, stocking or furnishing.",
+        "sources": ["vista-project-pathway-269-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
