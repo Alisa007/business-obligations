@@ -80,7 +80,7 @@ const item = (p: BusinessProfile, title: string) =>
 describe("Commercial occupancy and zoning approvals (batch 152)", () => {
   it.each(rows)(
     "uses the correct approval and trigger for %s",
-    (city, county, title, detail, _obligationType, checkedOn = asOf) => {
+    (city, county, title, detail, _obligationType, checkedOn: string = asOf) => {
       const p: BusinessProfile = {
         state: "CA",
         city,
