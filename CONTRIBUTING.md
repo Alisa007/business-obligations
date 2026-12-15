@@ -64,6 +64,21 @@ City, county, duty, employer and industry files share one stored format (`schema
   out for a confirmed requirement; `check` is confirmed but still something to look at; `page_only`, `listing`,
   `link_only`, `search_excerpt` are less than confirmed).
 
+## Translations
+
+A locale lives in `packages/core/src/locales/<locale>/`: `labels.json` (enum labels, months, the disclaimer),
+`messages/*.json` and the pattern templates in `patterns*.ts`. English labels are `src/locales/en.json`.
+
+- **A message is an id with its English and its translation:** `"the-fee-depends-on-the-type-of": { "en": "The fee depends…", "es": "La tarifa depende…" }`.
+  The files group messages by topic and can grow as large as they need; add a message to the file of its topic. An id and
+  an English text each appear once across the locale's files (a test checks it).
+- **Rewording English keeps the message.** Change `en` and `es` together in the message. A shared text in
+  `data/texts.json` has the same id as its message, and a test fails when the two English texts differ. Other data and
+  rule text is matched by its English wording, so reworded text is reported by the "translates every text the engine can
+  show" test, with the message it was probably reworded from.
+- **A new locale** adds a field to each message (`"fr": "…"`) or its own `src/locales/fr/messages/` folder, and passes the
+  locale code to `stringsOf`.
+
 ## Conditions
 
 `appliesWhen` is one tree. A comparison is `{ "field": "annualRevenue", "op": ">=", "value": 50000 }`; `all`, `any` and `not`
