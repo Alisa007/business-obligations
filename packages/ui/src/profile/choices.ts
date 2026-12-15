@@ -1,4 +1,5 @@
 import { ENTITY_TYPES, LLC_TAX_CLASSIFICATIONS, PROFESSIONS } from "business-obligations";
+import { todayIso } from "../i18n/format";
 
 export const MAX_EMPLOYEES = 10_000;
 
@@ -105,8 +106,15 @@ const isRealDate = (raw: string) => {
   return ISO_DATE.test(raw) && !Number.isNaN(date.getTime()) && date.toISOString().startsWith(raw);
 };
 
+/** No business was formed before this, and none is formed after today. */
+const EARLIEST_FORMATION = "1900-01-01";
+
 const isoDate = (param: string): Spec<string, "text"> =>
-  text(param, (raw) => (isRealDate(raw) ? raw : undefined), true);
+  text(
+    param,
+    (raw) => (isRealDate(raw) && raw >= EARLIEST_FORMATION && raw <= todayIso() ? raw : undefined),
+    true,
+  );
 
 /** Only the first five digits of what is given: a ZIP code that is being typed is still a ZIP code. */
 const zipCode = (param: string): Spec<string, "text"> =>

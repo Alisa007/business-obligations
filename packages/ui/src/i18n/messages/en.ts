@@ -298,6 +298,8 @@ export const en: Messages = {
     clearDate: "Clear date",
     previousMonth: "Previous month",
     nextMonth: "Next month",
+    previousYear: "Previous year",
+    nextYear: "Next year",
   },
   profile: {
     entityType: "Business type",

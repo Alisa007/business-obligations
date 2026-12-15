@@ -305,6 +305,8 @@ export const es: Messages = {
     clearDate: "Borrar la fecha",
     previousMonth: "Mes anterior",
     nextMonth: "Mes siguiente",
+    previousYear: "Año anterior",
+    nextYear: "Año siguiente",
   },
   profile: {
     entityType: "Tipo de negocio",
