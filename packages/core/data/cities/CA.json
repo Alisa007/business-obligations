@@ -605,6 +605,41 @@
     "idPrefix": "berkeley",
     "items": [
       {
+        "id": "temporary-food-booth-230",
+        "title": "Use Berkeley’s city permit for a temporary food booth",
+        "category": "permit",
+        "authority": "City of Berkeley Environmental Health",
+        "description": "For a food booth at a covered Berkeley event, use the city Environmental Health process rather than the Alameda County application. Coordinate with the organizer about the food booth permit and related event approvals.",
+        "sources": ["berkeley-event-food-230"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "temporary-food-facility",
+                "temporary-food-vendor",
+                "community-event-food",
+                "food-booth"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
         "id": "business-license-application",
         "title": "Apply for a new Berkeley business license",
         "category": "license",
