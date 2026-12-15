@@ -6,6 +6,7 @@ interface QuarterlyPayrollReport {
   formId?: string;
   weekendRollForward?: true;
   deadline?: string;
+  dueDay?: number;
 }
 
 export const quarterlyPayrollReports: Partial<Record<Presence["state"], QuarterlyPayrollReport>> = {
@@ -25,6 +26,24 @@ export const quarterlyPayrollReports: Partial<Record<Presence["state"], Quarterl
     url: ["https://www.coloradosos.gov/CCR/GenerateRulePdf.do?ruleVersionId=11805#page=27"],
     weekendRollForward: true,
   },
+  ID: {
+    description:
+      "File the quarterly unemployment tax report and pay any tax due through Idaho’s Employer Portal unless approved to file on paper. Covered employers must file a report even for a quarter with no wages.",
+    url: [
+      "https://www.labor.idaho.gov/wp-content/uploads/publications/UI_Tax_information.pdf#page=18",
+      "https://www.labor.idaho.gov/wp-content/uploads/2024/07/UI-Tax_Rules_IDAPA_09.01.35.pdf#page=4",
+    ],
+    weekendRollForward: true,
+  },
+  IL: {
+    description:
+      "File the quarterly UI-3/40 and pay any contributions due. If you reported a cumulative total of 25 or more employees in the prior calendar year, file the quarterly report electronically and submit a separate wage-only report through MyTax Illinois for the first two months of each quarter. Those monthly reports do not include contribution payments.",
+    url: [
+      "https://ides.illinois.gov/employer-resources/taxes-reporting/monthly-wages.html",
+      "https://ides.illinois.gov/employer-resources/taxes-reporting/quarterly-filing-requirements.html",
+    ],
+    formId: "UI-3/40",
+  },
   KY: {
     description:
       "File the Kentucky quarterly unemployment wage and tax report and pay any contribution due when you file. If the due date falls on a weekend or legal holiday, file and pay by the next business day.",
@@ -40,6 +59,78 @@ export const quarterlyPayrollReports: Partial<Record<Presence["state"], Quarterl
     ],
     weekendRollForward: true,
     deadline: "Quarterly: file by 3 p.m. and pay by 5 p.m. on the applicable due date",
+  },
+  MD: {
+    description:
+      "File the quarterly contribution report through BEACON, including a report for a quarter without wages. A report due on Saturday or Sunday moves to the next business day; confirm the payment date separately. Reimbursable employers file reports but reimburse benefits instead of paying quarterly unemployment contributions.",
+    url: [
+      "https://labor.maryland.gov/employment/empguide/empguide.pdf#page=17",
+      "https://labor.maryland.gov/unemployment-insurance/technical-support/employers.shtml",
+      "https://regs.maryland.gov/us/md/exec/comar/09.32.01.09",
+    ],
+  },
+  MI: {
+    description:
+      "Use MiUI to submit the Employer’s Quarterly Wage/Tax Report electronically and pay any unemployment tax due. File even if you have no payroll or cannot make a payment. If the 25th is a weekend or legal holiday, file and pay by the next business day.",
+    url: [
+      "https://www.michigan.gov/leo/bureaus-agencies/uia/tools/employer-help-center/submit-reports-and-payments",
+      "https://www.michigan.gov/leo/bureaus-agencies/uia/employers/michigan-employer-advisor/2026/11/20/november",
+    ],
+    weekendRollForward: true,
+    dueDay: 25,
+    deadline: "Quarterly: January, April, July and October 25; weekends and legal holidays roll forward",
+  },
+  MN: {
+    description:
+      "Submit one electronic quarterly wage detail report used for both Minnesota Unemployment Insurance and Paid Leave. File even without covered wages while your employer account is active. Pay standard UI contributions and any applicable Paid Leave premium separately by the same due date. UI reimbursing employers instead follow the due date on their reimbursement bill.",
+    url: [
+      "https://ui.mn.gov/employers/wages-taxes/reports-payments/due-dates.jsp",
+      "https://ui.mn.gov/uimn/employers/employer-account/reports-payments/quarterly-wage-detail-report.jsp",
+    ],
+    weekendRollForward: true,
+  },
+  MO: {
+    description:
+      "Use Missouri UInteract to file the quarterly Contribution and Wage Report and pay any contribution due. File even when you had no wages while your employer account is active, unless the Division has granted a reporting exemption.",
+    url: [
+      "https://labor.mo.gov/des/employers/quarterly-reports",
+      "https://labor.mo.gov/faqs/knowledge-base/i-didnt-pay-wages-quarter-do-i-have-file-quarterly-cw-report-anyway",
+      "https://labor.mo.gov/media/21246/download#page=19",
+    ],
+    weekendRollForward: true,
+  },
+  MT: {
+    description:
+      "File the quarterly unemployment wage report and pay any contributions due. Use UI eServices for Employers to file and pay electronically. If the due date is on a weekend or holiday, both are due the next business day.",
+    url: [
+      "https://uid.dli.mt.gov/_docs/contributions-bureau/employer-handbook.pdf#page=21",
+      "https://uid.dli.mt.gov/employers/",
+    ],
+    weekendRollForward: true,
+  },
+  ND: {
+    description:
+      "File the quarterly Contribution and Wage Report and pay electronically using UI EASY or another approved electronic method. If Job Service has inactivated your account, still report and pay on any covered wages paid and notify the agency if you resume paying wages.",
+    url: [
+      "https://www.jobsnd.com/unemployment-business-tax/file-reports",
+      "https://www.jobsnd.com/sites/www/files/documents/jsnd-documents/uiemployershandbookjsnd40362024.pdf#page=24",
+    ],
+    weekendRollForward: true,
+  },
+  NE: {
+    description:
+      "Use NEworks to submit Nebraska’s quarterly Combined Tax Report and wage details and pay any combined tax due. Submit a no-payroll report for a quarter in which your account remains liable but you paid no wages.",
+    url: [
+      "https://dol.nebraska.gov/UIBenefits/EmployerResources/NEworksEmployerResources",
+      "https://dol.nebraska.gov/webdocs/Resources/Items/1_UI%20Tax%20Account%20Instruction%20guide.pdf#page=23",
+      "https://dol.nebraska.gov/webdocs/getfile/a636a3c9-043c-4b0b-917d-d5d7b0be9564#page=5",
+    ],
+  },
+  NV: {
+    description:
+      "Use Nevada’s Employer Self Service in NUI to submit your quarterly Contribution and Wage Report and pay unemployment tax due. Submit the online report even if you had no wages and owe no tax.",
+    url: ["https://detr.nv.gov/Page/NUI_View_Quarterly_Reporting_Info"],
+    weekendRollForward: true,
   },
   NY: {
     description:

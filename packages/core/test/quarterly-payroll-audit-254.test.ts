@@ -133,7 +133,7 @@ it("shows the same combined Oregon filing date on both related cards", () => {
 });
 
 it("does not alter generic dates in unaudited states or add employer records for a never-employer", () => {
-  expect(get("NV")?.nextDue).toBe("2027-01-31");
+  expect(get("HI")?.nextDue).toBe("2027-01-31");
   const result = evaluate({ ...profile("NY"), employeeCount: 0 }, { asOf });
   expect(result.items.some((item) => item.formId === "NYS-45")).toBe(false);
 });

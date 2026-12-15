@@ -9,7 +9,8 @@ const FREE = (note: string) => ({ basis: "free" as const, amount: 0, currency: "
 const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
 const CONDITIONAL = { kind: "prompt", verificationLevel: "page_only" } as const;
 const PA_NEW_HIRES = "https://business.pa.gov/operate/hiring-workers/new-hire-reporting-requirements/";
-const QUARTER_END = "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1";
+const QUARTERLY_MONTHS = "FREQ=YEARLY;BYMONTH=1,4,7,10";
+const QUARTER_END = `${QUARTERLY_MONTHS};BYMONTHDAY=-1`;
 const NEXT_MONDAY = ";X-WEEKEND=NEXT-MONDAY";
 const BUSINESS_DAY_DEADLINE =
   "Quarter-end reporting: next month-end; weekends and legal holidays roll forward";
@@ -23,7 +24,8 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
   const newHire = stateNewHire[x.state];
   const quarterlyReport = quarterlyPayrollReports[x.state];
   const rollWeekend = x.state === "CA" || x.state === "FL" || quarterlyReport?.weekendRollForward;
-  const quarterRRule = QUARTER_END + (rollWeekend ? NEXT_MONDAY : "");
+  const dueDay = quarterlyReport?.dueDay ?? -1;
+  const quarterRRule = `${QUARTERLY_MONTHS};BYMONTHDAY=${String(dueDay)}${rollWeekend ? NEXT_MONDAY : ""}`;
   const quarterlyDeadline = quarterlyReport?.deadline ?? (rollWeekend ? BUSINESS_DAY_DEADLINE : undefined);
   const ui = s.unemployment;
   const uiParameters = ui.parametersSource;
@@ -226,13 +228,15 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       description:
         x.state === "OR"
           ? "Report and remit applicable Paid Leave Oregon contributions as part of the same combined quarterly payroll filing (Form OQ), not a separate return."
-          : s.paidLeave.description,
+          : x.state === "MN"
+            ? "Use the same quarterly wage detail report for Minnesota Paid Leave and unemployment insurance. Pay any applicable Paid Leave premium separately by the same due date. Confirm legal holidays with the filing agency; calendar dates adjust weekends only."
+            : s.paidLeave.description,
       ...(x.state === "CA"
         ? {
             frequency: "ongoing" as const,
             deadline: "Deposit on the EDD schedule assigned from federal timing and California withholding",
           }
-        : x.state === "OR"
+        : x.state === "OR" || x.state === "MN"
           ? { rrule: quarterRRule, deadline: BUSINESS_DAY_DEADLINE }
           : { rrule: QUARTER_END }),
       cost: VARIES("Contributions are a share of payroll at the program's rate."),
@@ -245,7 +249,9 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
             ]
           : x.state === "OR"
             ? ["https://paidleave.oregon.gov/resources/common-questions.html"]
-            : s.links.laborPosters,
+            : x.state === "MN"
+              ? ["https://ui.mn.gov/employers/wages-taxes/reports-payments/due-dates.jsp"]
+              : s.links.laborPosters,
     });
   }
   return items;
