@@ -45,8 +45,18 @@ test("no source address is two addresses run together", () => {
   ).toEqual([]);
 });
 
-// Replaced addresses that returned an error or a not-found page (even with HTTP 200).
+// Replaced addresses that returned errors or the wrong program page (even with HTTP 200).
 const DEAD = [
+  "https://revenue.ky.gov/Business/Pages/default.aspx/Business/Sales-Use-Tax/Pages/default.aspx",
+  "https://revenue.ky.gov/Business/Pages/default.aspx/Business/Pages/Employer-Payroll-Withholding.aspx",
+  "https://tax.wv.gov/Business/CorporateIncomeTax/Pages/CorporateIncomeTaxPriorYears.aspx/Business/SalesAndUseTax/Pages/SalesAndUseTax.aspx",
+  "https://tax.wv.gov/Business/CorporateIncomeTax/Pages/CorporateIncomeTaxPriorYears.aspx/Business/BusinessRegistration/Pages/BusinessRegistrationQuestionsAndAnswers.aspx",
+  "https://labor.illinois.gov/employers/posters.html/employer-resources/taxes-reporting/are-you-a-new-employer-register.html",
+  "https://www.ksrevenue.gov/bustaxtypescorp.html/bustaxtypeswh.html",
+  "https://www.ksrevenue.gov/bustaxtypescorp.html/bustaxtypessales.html",
+  "https://dlr.sd.gov/employment_laws/posting_requirements.aspx/ra/businesses/registration.aspx",
+  "https://floridarevenue.com/taxes/taxesfees/Pages/corporate.aspx/taxes/taxesfees/Pages/sales_tax.aspx",
+  "https://floridarevenue.com/taxes/taxesfees/Pages/corporate.aspx/taxes/taxesfees/Pages/reemployment.aspx",
   "https://tax.vermont.gov/business/corporate-income-tax/business/sales-and-use-tax",
   "https://tax.vermont.gov/business/corporate-income-tax/business/withholding",
   "https://tpp.scpafl.org/tangible-personal-property",
