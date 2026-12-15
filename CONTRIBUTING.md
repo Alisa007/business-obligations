@@ -76,6 +76,7 @@ A locale lives in `packages/core/src/locales/<locale>/`: `labels.json` (enum lab
   `data/texts.json` has the same id as its message, and a test fails when the two English texts differ. Other data and
   rule text is matched by its English wording, so reworded text is reported by the "translates every text the engine can
   show" test, with the message it was probably reworded from.
+- **A locale folder stands alone.** It imports only the `Catalog` type and `stringsOf` (both exported from `business-obligations`), so it can become its own package later; a test checks it.
 - **A new locale** adds a field to each message (`"fr": "…"`) or its own `src/locales/fr/messages/` folder, and passes the
   locale code to `stringsOf`.
 
