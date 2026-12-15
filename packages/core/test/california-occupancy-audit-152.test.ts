@@ -70,41 +70,45 @@ const rows = [
     "Sacramento",
     "Sacramento",
     "Get Sacramento’s commercial occupancy certificate after final inspections",
-    "related permits pass all required final inspections",
+    "applicable permits pass final inspections and fees are paid",
     "certificate_of_occupancy",
+    "2026-12-15",
   ],
 ] as const;
 const item = (p: BusinessProfile, title: string) =>
   evaluate(p, { asOf }).items.find((i) => i.title === title);
 describe("Commercial occupancy and zoning approvals (batch 152)", () => {
-  it.each(rows)("uses the correct approval and trigger for %s", (city, county, title, detail) => {
-    const p: BusinessProfile = {
-      state: "CA",
-      city,
-      county,
-      entityType: "llc",
-      naics: "445110",
-      homeBased: false,
-    };
-    const i = item(p, title);
-    expect(i).toMatchObject({
-      jurisdiction: "city",
-      category: "permit",
-      kind: "prompt",
-      provenance: { checkedOn: asOf },
-    });
-    expect(i?.description).toContain(detail);
-    expect(i?.due).toBeUndefined();
-    expect(localizeText(title, es)).not.toBe(title);
-    expect(localizeText(i?.description ?? "", es)).not.toBe(i?.description);
-    expect(item({ ...p, homeBased: undefined }, title)).toBeDefined();
-    expect(item({ ...p, homeBased: true }, title)).toBeUndefined();
-    expect(item({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
-    expect(item({ ...p, city: "Redding", county: "Shasta" }, title)).toBeUndefined();
-    expect(
-      buildCalendar(p, { from: "2027-01-01", to: "2027-12-31" }).events.some((e) => e.title === title),
-    ).toBe(false);
-  });
+  it.each(rows)(
+    "uses the correct approval and trigger for %s",
+    (city, county, title, detail, _obligationType, checkedOn = asOf) => {
+      const p: BusinessProfile = {
+        state: "CA",
+        city,
+        county,
+        entityType: "llc",
+        naics: "445110",
+        homeBased: false,
+      };
+      const i = item(p, title);
+      expect(i).toMatchObject({
+        jurisdiction: "city",
+        category: "permit",
+        kind: "prompt",
+        provenance: { checkedOn },
+      });
+      expect(i?.description).toContain(detail);
+      expect(i?.due).toBeUndefined();
+      expect(localizeText(title, es)).not.toBe(title);
+      expect(localizeText(i?.description ?? "", es)).not.toBe(i?.description);
+      expect(item({ ...p, homeBased: undefined }, title)).toBeDefined();
+      expect(item({ ...p, homeBased: true }, title)).toBeUndefined();
+      expect(item({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
+      expect(item({ ...p, city: "Redding", county: "Shasta" }, title)).toBeUndefined();
+      expect(
+        buildCalendar(p, { from: "2027-01-01", to: "2027-12-31" }).events.some((e) => e.title === title),
+      ).toBe(false);
+    },
+  );
   it("keeps Sacramento’s tax certificate distinct from the building approval", () => {
     const p: BusinessProfile = {
       state: "CA",

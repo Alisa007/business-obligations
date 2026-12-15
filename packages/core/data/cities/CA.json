@@ -3609,6 +3609,41 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "elkgrove-early-occupancy-267",
+        "title": "Get Elk Grove’s agency approvals before requesting temporary occupancy",
+        "category": "permit",
+        "authority": "Elk Grove Building Division",
+        "description": "For early occupancy of part or all of a permitted project, obtain applicable agency and division approvals before submitting Elk Grove’s request. The city asks applicants to allow up to five business days for processing and typically grants 30 business days; follow the issued certificate’s actual expiration.",
+        "sources": ["elkgrove-early-occupancy-267-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -5371,8 +5406,8 @@
         "title": "Obtain a Hayward temporary certificate of occupancy when applicable",
         "category": "permit",
         "authority": "City of Hayward Building Division",
-        "description": "Hayward provides a temporary certificate-of-occupancy process for buildings that may be safely occupied before all project work is complete.",
-        "sources": ["haywardca-49f3a"],
+        "description": "If you need to use a site before permitted work is finished, obtain Hayward Fire Department approval before the city will consider temporary occupancy. Submit the city request and satisfy applicable planning, safety, access and agency conditions. The current request form states that an issued temporary approval is valid for 30 days from approval.",
+        "sources": ["hayward-early-occupancy-267-source", "haywardca-49f3a"],
         "schedule": {
           "frequency": "once"
         },
@@ -5388,7 +5423,11 @@
             "ref": "no-penalty-amount-for-occupying-without-a"
           }
         },
-        "obligationType": "certificate_of_occupancy"
+        "obligationType": "certificate_of_occupancy",
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        }
       },
       {
         "template": "city-ca-encroachment-permit",
@@ -6076,6 +6115,41 @@
               "field": "inUnincorporatedArea",
               "op": "!=",
               "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "irvine-early-occupancy-267",
+        "title": "Start Irvine’s temporary occupancy request with the assigned inspector",
+        "category": "permit",
+        "authority": "Irvine Building Division",
+        "description": "For a permitted project seeking early occupancy, arrange an on-site meeting with the assigned building inspector. After the inspector assesses the site and starts the request, submit the provided forms through IrvineReady, including the declaration and agreement for a new request.",
+        "sources": ["irvine-early-occupancy-267-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
             }
           ]
         },
@@ -11216,8 +11290,8 @@
         "title": "Get Sacramento’s commercial occupancy certificate after final inspections",
         "category": "permit",
         "authority": "City of Sacramento Building Division",
-        "description": "For covered new commercial buildings, additions, remodels or changes in use, request Sacramento’s certificate of occupancy after the main permit and related permits pass all required final inspections and all fees are paid. If only part of a project is ready, the city has a separate temporary certificate process that requires approvals for the phase you intend to occupy.",
-        "sources": ["cityofsacramen-25aa4"],
+        "description": "For covered new commercial buildings, additions, remodels or changes in use, get Sacramento’s final certificate after the applicable permits pass final inspections and fees are paid. For early use, the separate city request asks for the exact rooms or floors; if renewing or extending it, explain the delay and give an estimated completion date. Get approval before using that phase.",
+        "sources": ["cityofsacramen-25aa4", "sacramento-early-occupancy-267-source"],
         "appliesWhen": {
           "all": [
             {
@@ -11236,7 +11310,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-12",
+          "on": "2026-12-15",
           "level": "check"
         },
         "obligationType": "certificate_of_occupancy"
@@ -12162,6 +12236,41 @@
           "level": "check"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "sandiego-early-occupancy-267",
+        "title": "Use San Diego’s temporary occupancy form before early use",
+        "category": "permit",
+        "authority": "San Diego Building Division",
+        "description": "For eligible early use of a permitted building or part of it, submit Form DS-6004 and wait for Building Official approval. San Diego also treats bringing in combustible contents such as furniture as use; before the applicable certificate is issued, that requires specific authorization from the structural inspector.",
+        "sources": ["sandiego-early-occupancy-267-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -13577,6 +13686,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "sanmateo-early-occupancy-267",
+        "title": "Submit a project timetable for San Mateo temporary occupancy",
+        "category": "permit",
+        "authority": "San Mateo Building Division",
+        "description": "For early occupancy, submit San Mateo’s request with a separate project completion timetable and anticipated final inspection date. The city’s form limits a temporary certificate to 30 calendar days and directs applicants to post the completed form near the front entrance.",
+        "sources": ["sanmateo-early-occupancy-267-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -14014,6 +14158,41 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "santaclarita-early-occupancy-267",
+        "title": "Coordinate Santa Clarita’s temporary occupancy review before opening",
+        "category": "permit",
+        "authority": "Santa Clarita Building Division",
+        "description": "If you need early occupancy of a permitted project, coordinate the request with the building inspector and get the Building Official’s approval. The city reviews the effect and duration of remaining work and how the site will stay safe and accessible. A separate fee applies; approval is not automatic.",
+        "sources": ["santaclarita-early-occupancy-267-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -14296,6 +14475,41 @@
           "on": "2026-12-13"
         },
         "obligationType": "minimum_wage"
+      },
+      {
+        "id": "santarosa-early-occupancy-267",
+        "title": "Pass Santa Rosa’s temporary occupancy inspection after agency approvals",
+        "category": "permit",
+        "authority": "Santa Rosa Building Division",
+        "description": "For eligible early use of a permitted project, list the relevant permit numbers and obtain applicable agency approvals and fee clearance. Under Santa Rosa’s September 2026 policy, the temporary approval is not valid until Building passes inspection 193 and verifies the approved occupancy plan is in place.",
+        "sources": ["santarosa-early-occupancy-267-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -14676,6 +14890,41 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "stockton-early-occupancy-267",
+        "title": "Separate active construction for Stockton temporary occupancy",
+        "category": "permit",
+        "authority": "Stockton Building Division",
+        "description": "For eligible partial occupancy, complete the Building and Fire walkthroughs and any applicable Public Works and county health inspections. Provide a plan with an approved physical barrier separating active construction, accessible access and exits that do not cross construction. Submit the city request and wait for approval.",
+        "sources": ["stockton-early-occupancy-267-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -26435,6 +26684,41 @@
               "field": "inUnincorporatedArea",
               "op": "!=",
               "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "dublin-early-occupancy-267",
+        "title": "Request Dublin’s written temporary certificate before early occupancy",
+        "category": "permit",
+        "authority": "Dublin Building Division",
+        "description": "If you need to occupy part of a permitted project before completion, submit Dublin’s written request and pay the required fees. Get departmental inspections and approvals and a temporary occupancy agreement signed by the owner’s representative, contractor’s representative and building official or designee. Wait for the issued certificate.",
+        "sources": ["dublin-early-occupancy-267-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "buildingUse",
+              "op": "in",
+              "value": ["commercial", "industrial"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
             }
           ]
         },
