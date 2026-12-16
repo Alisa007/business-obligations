@@ -20,6 +20,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - **data:** re-checked California county lodging tax and business property records against return forms, and repaired the San Joaquin, Marin and Ventura form links.
 - **data:** added California state cottage food rules (CDPH) and a federal incidental take permit prompt (U.S. Fish and Wildlife Service).
 - **data:** corrected Hemet, El Cajon, Fontana, Fountain Valley and Richmond fees, penalties and dates against official documents; removed figures no official source states.
+- **data:** CSLB locksmith and C-61 specialty classifications now show for their own NAICS trade codes, not only 238990.
 
 ## [0.23.3] - 2026-12-16
 
