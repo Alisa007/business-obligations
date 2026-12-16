@@ -66,6 +66,7 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     "wilkes-barre": "Wilkes-Barre City",
   },
   lycoming: { williamsport: "Williamsport City" },
+  mckean: { bradford: "Bradford City", kane: "Kane Borough" },
   mercer: {
     farrell: "Farrell City",
     hermitage: "Hermitage City",
@@ -83,6 +84,18 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     "north catasauqua": "North Catasauqua Borough",
     northampton: "Northampton Borough",
     "west easton": "West Easton Borough",
+  },
+  northumberland: {
+    northumberland: "Northumberland Borough",
+    shamokin: "Shamokin City",
+    sunbury: "Sunbury City",
+  },
+  schuylkill: {
+    frackville: "Frackville Borough",
+    minersville: "Minersville Borough",
+    pottsville: "Pottsville City",
+    "schuylkill haven": "Schuylkill Haven Borough",
+    shenandoah: "Shenandoah Borough",
   },
   venango: { franklin: "Franklin City" },
   warren: { warren: "Warren City" },
