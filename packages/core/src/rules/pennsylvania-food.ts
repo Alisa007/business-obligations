@@ -53,6 +53,7 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
   },
   lehigh: {
     allentown: "Allentown City",
+    bethlehem: "Bethlehem City",
     catasauqua: "Catasauqua Borough",
     coopersburg: "Coopersburg Borough",
     coplay: "Coplay Borough",
@@ -85,6 +86,7 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
   montour: { danville: "Danville Borough" },
   northampton: {
     bath: "Bath Borough",
+    bethlehem: "Bethlehem City",
     easton: "Easton City",
     "north catasauqua": "North Catasauqua Borough",
     northampton: "Northampton Borough",
@@ -121,6 +123,7 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
 };
 
 const municipalFoodSources: Readonly<Record<string, string>> = {
+  "Bethlehem City": "https://www.bethlehem-pa.gov/online-services/forms-and-permits/",
   "Easton City": "https://www.easton-pa.com/193/Health-Department",
   "State College Borough": "https://www.statecollegepa.us/food-tattoo-and-massage-establishment-licenses",
   "Scranton City": "https://scrantonpa.gov/code/",
@@ -168,7 +171,7 @@ export const pennsylvaniaMunicipalFoodRule: Rule = {
             category: "permit",
             jurisdiction: "city",
             state: "PA",
-            authority,
+            authority: authority === "Bethlehem City" ? "Bethlehem Health Bureau" : authority,
             description: "Plan review, inspection and operating permit for food service.",
             frequency: "ongoing",
             cost: { basis: "varies", currency: "USD" },

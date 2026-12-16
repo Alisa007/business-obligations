@@ -19,6 +19,7 @@ import {
 import { californiaChildCareChecklist, isCaliforniaFamilyChildCareHome } from "./california-local-audit";
 
 import { pennsylvaniaMunicipalFoodOffice, pennsylvaniaMunicipalFoodRule } from "./pennsylvania-food";
+import { restaurantPermitOffice } from "./restaurant-permit-office";
 
 const auth = industryAuthorities;
 
@@ -65,10 +66,21 @@ export const industryRules: Rule[] = [
   {
     id: "industry.food-service",
     description: "Food service permits",
-    inputs: californiaFoodInputs,
+    inputs: [
+      "state",
+      "city",
+      "county",
+      "industry",
+      "naics",
+      "foodService",
+      "homeBased",
+      "activities",
+      "inUnincorporatedArea",
+    ],
     when: (p) => p.industry === "restaurant" && !californiaHomeFood(p),
-    items: (p) =>
-      p.state === "LA"
+    items: (p) => {
+      const permitOffice = restaurantPermitOffice(p);
+      return p.state === "LA"
         ? [
             {
               title: "Obtain the Louisiana retail food permit before opening",
@@ -111,9 +123,11 @@ export const industryRules: Rule[] = [
                   {
                     title: "Obtain food service establishment / health permit",
                     category: "permit",
-                    jurisdiction: "county",
+                    jurisdiction: permitOffice?.jurisdiction ?? "county",
                     state: p.state,
-                    authority: `${countyLabel(p.county, p.state)} health department (${stateName(p.state)})`,
+                    authority:
+                      permitOffice?.authority ??
+                      `${countyLabel(p.county, p.state)} health department (${stateName(p.state)})`,
                     description: "Plan review, inspection and operating permit for food service.",
                     cost: {
                       basis: "varies",
@@ -122,7 +136,7 @@ export const industryRules: Rule[] = [
                     },
                     rrule: "FREQ=YEARLY",
                     anchor: "license_issued",
-                    url: statePermitLinks(p.state),
+                    url: permitOffice?.url ?? statePermitLinks(p.state),
                     reason: "Industry is restaurant / food service",
                   } as const,
                 ]),
@@ -143,7 +157,8 @@ export const industryRules: Rule[] = [
               url: statePermitLinks(p.state),
               reason: "Industry is restaurant / food service",
             },
-          ],
+          ];
+    },
   },
   {
     id: "industry.construction",
