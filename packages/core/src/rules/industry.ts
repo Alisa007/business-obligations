@@ -24,6 +24,7 @@ import { pennsylvaniaMunicipalFoodOffice, pennsylvaniaMunicipalFoodRule } from "
 import {
   fixedMichiganRestaurantOffice,
   isMichiganCountyFoodLicense,
+  michiganFixedExpiry,
   michiganFixedRestaurantCost,
   michiganFixedRestaurantPenalty,
   restaurantPermitOffice,
@@ -159,7 +160,9 @@ export const industryRules: Rule[] = [
                     penalty: michiganFixedRestaurantPenalty(fixedMichiganOffice, p),
                     ...(permitOffice?.renewalRrule
                       ? { rrule: permitOffice.renewalRrule }
-                      : { rrule: "FREQ=YEARLY", anchor: "license_issued" as const }),
+                      : fixedMichiganOffice
+                        ? michiganFixedExpiry
+                        : { rrule: "FREQ=YEARLY", anchor: "license_issued" as const }),
                     url: permitOffice?.url ?? statePermitLinks(p.state),
                     reason: "Industry is restaurant / food service",
                   } as const,

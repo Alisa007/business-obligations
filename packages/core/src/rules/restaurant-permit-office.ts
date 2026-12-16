@@ -9,8 +9,16 @@ interface PermitOffice {
   renewalRrule?: string;
   standardFee?: readonly [number, number] | readonly [];
   feeThrough?: string;
+  feeNote?: string;
   renewalPenalty?: string;
 }
+
+// MCL 289.4109: expiry is not a license-issuance anniversary. A fixed expiry
+// does not establish that a user has a license or should receive a calendar event.
+export const michiganFixedExpiry = {
+  frequency: "ongoing",
+  deadline: "Annual licenses expire April 30.",
+} as const;
 
 const paCountyOffices: Readonly<Record<string, PermitOffice>> = {
   allegheny: {
@@ -427,17 +435,38 @@ const centralMichigan: PermitOffice = {
 const northwestMichigan: PermitOffice = {
   authority: "Health Department of Northwest Michigan",
   jurisdiction: "county",
-  url: ["https://nwhealth.org/food-safety/"],
+  url: [
+    "https://nwhealth.org/food-safety/",
+    "https://nwhealth.org/wp-content/uploads/2026/09/EH-74-2026-Fee-Schedule-Antrim-Charlevoix-and-Emmet.pdf",
+  ],
+  standardFee: [675, 675],
+};
+const otsegoOffice: PermitOffice = {
+  ...northwestMichigan,
+  url: [
+    northwestMichigan.url[0]!,
+    "https://nwhealth.org/wp-content/uploads/2026/09/EH-74-2026-Fee-Schedule-Otsego-2.pdf",
+  ],
+  standardFee: [720, 720],
 };
 const benzieLeelanau: PermitOffice = {
   authority: "Benzie-Leelanau District Health Department",
   jurisdiction: "county",
-  url: ["https://www.bldhd.org/food-service/"],
+  url: [
+    "https://www.bldhd.org/food-service/",
+    "https://bldhd.org/media/uploads/Environmental%20Health%20Form/bldhd_fy_2027_eh_fee_schedule_1.pdf",
+  ],
+  standardFee: [385, 730],
+  renewalPenalty: "The schedule lists a 50% annual late fee.",
 };
 const vanBurenCass: PermitOffice = {
   authority: "Van Buren/Cass District Health Department",
   jurisdiction: "county",
-  url: ["https://vbcassdhd.org/environmental-health/food-service-licensing/"],
+  url: [
+    "https://vbcassdhd.org/environmental-health/food-service-licensing/",
+    "https://vbcassdhd.org/environmental-health/",
+  ],
+  standardFee: [460, 460],
 };
 const districtTen: PermitOffice = {
   authority: "District Health Department #10",
@@ -536,7 +565,64 @@ const detroit: PermitOffice = {
   standardFee: [498, 663],
 };
 
+const deltaMenominee: PermitOffice = {
+  authority: "Public Health, Delta & Menominee Counties",
+  jurisdiction: "county",
+  url: [
+    "https://phdm.org/departments/environmental_health/food_service_sanitation/index.php",
+    "https://phdm.org/departments/environmental_health/fees.php",
+  ],
+  standardFee: [287, 727],
+  renewalPenalty: "The schedule lists a 50% annual late fee.",
+};
+const districtTwo: PermitOffice = {
+  authority: "District Health Department No. 2",
+  jurisdiction: "county",
+  url: ["https://www.dhd2.org/food-establishments-and-stfus/"],
+  standardFee: [],
+};
+const districtFour: PermitOffice = {
+  authority: "District Health Department No. 4",
+  jurisdiction: "county",
+  url: [
+    "https://www.dhd4.org/food-establishments-and-tfus",
+    "https://www.dhd4.org/permit-application-forms-and-fees",
+  ],
+  standardFee: [600, 600],
+};
+const lmas: PermitOffice = {
+  authority: "Luce-Mackinac-Alger-Schoolcraft District Health Department",
+  jurisdiction: "county",
+  url: ["https://www.lmasdhd.org/environmental-health/food-service/"],
+  standardFee: [],
+};
+const sanilac: PermitOffice = {
+  authority: "Sanilac County Health Department",
+  jurisdiction: "county",
+  url: ["https://cms2.revize.com/revize/sanilac/2026%20EH%20Fees.pdf"],
+  standardFee: [],
+  feeNote: "Full service: $773 new license; $654 renewal. Other risk classes have separate fees.",
+};
 const fixedMichiganOffices: Readonly<Record<string, PermitOffice>> = {
+  alcona: districtTwo,
+  iosco: districtTwo,
+  ogemaw: districtTwo,
+  oscoda: districtTwo,
+  alpena: districtFour,
+  cheboygan: districtFour,
+  montmorency: districtFour,
+  "presque isle": districtFour,
+  alger: lmas,
+  luce: lmas,
+  mackinac: lmas,
+  schoolcraft: lmas,
+  delta: deltaMenominee,
+  menominee: deltaMenominee,
+  sanilac,
+  baraga: westDistrict,
+  gogebic: westDistrict,
+  houghton: westDistrict,
+  keweenaw: westDistrict,
   berrien: {
     authority: "Berrien County Health Department",
     jurisdiction: "county",
@@ -661,7 +747,7 @@ const fixedMichiganOffices: Readonly<Record<string, PermitOffice>> = {
   newaygo: districtTen,
   oceana: districtTen,
   osceola: centralMichigan,
-  otsego: northwestMichigan,
+  otsego: otsegoOffice,
   ottawa: ottawa,
   roscommon: centralMichigan,
   "st joseph": branchHillsdaleStJoseph,
@@ -713,6 +799,7 @@ export function michiganFixedRestaurantCost(
     return { basis: "varies", currency: "USD", note: "See the county's nonprofit fee schedule." };
   }
   const note =
+    office.feeNote ??
     "Standard year-round for-profit license. See the county schedule for separate fees and other rates.";
   if (
     min === undefined ||

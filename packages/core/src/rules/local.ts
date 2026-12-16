@@ -19,6 +19,7 @@ import { isBerkeleyCityFoodLocation } from "./california-permits";
 import {
   fixedMichiganRestaurantOffice,
   isMichiganCountyFoodLicense,
+  michiganFixedExpiry,
   michiganFixedRestaurantCost,
   michiganFixedRestaurantPenalty,
 } from "./restaurant-permit-office";
@@ -368,7 +369,9 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
                   }
                 : reviewedRenewal
                   ? draftSchedule({ rrule: reviewedRenewal })
-                  : countyItemSchedule(it, p)),
+                  : miFood && it.anchor === "license_issued"
+                    ? michiganFixedExpiry
+                    : countyItemSchedule(it, p)),
             },
           ];
         });

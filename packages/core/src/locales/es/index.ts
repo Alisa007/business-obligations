@@ -45,6 +45,11 @@ export const es: Catalog = {
   ...labels,
   strings: {
     [ENGLISH_DISCLAIMER]: labels.disclaimer,
+    "Annual licenses expire April 30.": "Las licencias anuales vencen el 30 de abril.",
+    "The schedule lists a 50% annual late fee.":
+      "La tabla indica un recargo del 50 % por renovar la licencia anual fuera de plazo.",
+    "Full service: $773 new license; $654 renewal. Other risk classes have separate fees.":
+      "Servicio completo: licencia nueva de $773; renovación de $654. Las demás clases de riesgo tienen tarifas distintas.",
     "See the county's nonprofit fee schedule.":
       "Consulte la tabla de tarifas del condado para organizaciones sin fines de lucro.",
     "Standard year-round for-profit license. See the county schedule for separate fees and other rates.":
