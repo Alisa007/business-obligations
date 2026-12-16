@@ -1,12 +1,14 @@
 import { evaluationDate } from "../changes";
 import { normalizeCity, normalizeCounty } from "../names";
-import type { ResolvedProfile } from "../types";
+import type { ComplianceItem, ResolvedProfile } from "../types";
 
 interface PermitOffice {
   authority: string;
   jurisdiction: "county" | "city" | "state";
   url: string[];
   renewalRrule?: string;
+  standardFee?: readonly [number, number];
+  renewalPenalty?: string;
 }
 
 const paCountyOffices: Readonly<Record<string, PermitOffice>> = {
@@ -445,7 +447,107 @@ const jackson: PermitOffice = {
   renewalRrule: "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
 };
 
+const oakland: PermitOffice = {
+  authority: "Oakland County Health Division",
+  jurisdiction: "county",
+  url: [
+    "https://www.oaklandcountymi.gov/community/health/public-health-services/environmental-health/food-safety",
+  ],
+  standardFee: [371, 504],
+};
+
 const fixedMichiganOffices: Readonly<Record<string, PermitOffice>> = {
+  berrien: {
+    authority: "Berrien County Health Department",
+    jurisdiction: "county",
+    url: [
+      "https://www.berriencountymi.gov/768/Restaurants",
+      "https://www.berriencountymi.gov/DocumentCenter/View/23485/2026-Environmental-Health-Fee-Schedule-PDF",
+    ],
+    standardFee: [510, 610],
+    renewalPenalty: "The 2026 schedule lists a $20 weekly late application fee.",
+  },
+  "grand traverse": {
+    authority: "Grand Traverse County Health Department",
+    jurisdiction: "county",
+    url: [
+      "https://www.gtcountymi.gov/1627/Food-Safety",
+      "https://www.gtcountymi.gov/DocumentCenter/View/24533/2026-Food-Service-Fee-Schedule",
+    ],
+    standardFee: [450, 650],
+    renewalPenalty: "The 2026 schedule lists $100 per month after the two-week grace period.",
+  },
+  lenawee: {
+    authority: "Lenawee County Health Department",
+    jurisdiction: "county",
+    url: [
+      "https://www.lenawee.mi.us/192/Food-Service",
+      "https://www.lenawee.mi.us/DocumentCenter/View/1371/Environmental-Health-Fee-Schedule",
+    ],
+    standardFee: [423, 533],
+    renewalPenalty: "Apply the renewal late fees in the county’s applicable schedule.",
+  },
+  midland: {
+    authority: "Midland County Environmental Health",
+    jurisdiction: "county",
+    url: [
+      "https://midlandcountymi.gov/index.php?section=EH-Restaurants",
+      "https://midlandcountymi.gov/corecode/uploads/document6/uploaded_pdfs/corecode/2026%20EH%20Fee%20Schedule%20%281%29_1219.pdf",
+    ],
+    standardFee: [355, 580],
+    renewalPenalty: "The 2026 schedule lists $5 per calendar day after expiration.",
+  },
+  monroe: {
+    authority: "Monroe County Health Department",
+    jurisdiction: "county",
+    url: [
+      "https://www.co.monroe.mi.us/456/Restaurant-Owners",
+      "https://www.co.monroe.mi.us/DocumentCenter/View/6256/Food-service-Fee-Chart-2025-w-codes",
+    ],
+    standardFee: [383, 518],
+    renewalPenalty:
+      "The linked food fee chart doubles the local fee for late renewal; state and education charges are not doubled.",
+  },
+  muskegon: {
+    authority: "Muskegon County Public Health",
+    jurisdiction: "county",
+    url: [
+      "https://co.muskegon.mi.us/996/Food-Service-Licensing",
+      "https://co.muskegon.mi.us/DocumentCenter/View/3601/Food-Service-Sanitation-Program-Fees-PDF",
+    ],
+    standardFee: [605, 605],
+  },
+  oakland,
+  saginaw: {
+    authority: "Saginaw County Public Health",
+    jurisdiction: "county",
+    url: [
+      "https://saginawcountypublichealth.gov/programs-services/environmental-health/food-service-sanitation/inspection-licensing-and-or-permits/",
+      "https://saginawcountypublichealth.gov/programs-services/environmental-health/fee-schedule",
+    ],
+    standardFee: [575, 1085],
+    renewalPenalty: "20% of the local base after April 30 through May 31, then an additional 10% per month.",
+  },
+  "st clair": {
+    authority: "St. Clair County Health Department",
+    jurisdiction: "county",
+    url: [
+      "https://stclaircounty.org/PageBuilder/scchd/Offices/760?pageparent=552",
+      "https://stclaircounty.org/PageBuilder/scchd/Uploads/005%20EH%20Fee%20Schedule%20.pdf",
+    ],
+    standardFee: [400, 555],
+    renewalPenalty: "The county lists $10 per day for late renewals received after April 30.",
+  },
+  washtenaw: {
+    authority: "Washtenaw County Environmental Health Division",
+    jurisdiction: "county",
+    url: [
+      "https://www.washtenaw.org/applications-forms-fees",
+      "https://content.civicplus.com/api/assets/mi-washtenawcounty/3eeef8cc-6f60-4909-bd94-d75849c75535?cache=1800",
+    ],
+    standardFee: [504, 1333],
+    renewalPenalty: "The 2026 schedule lists a cumulative $100 per week from the first Monday in May.",
+  },
   antrim: northwestMichigan,
   arenac: centralMichigan,
   barry: barryEaton,
@@ -505,7 +607,34 @@ export function fixedMichiganRestaurantOffice(p: ResolvedProfile): PermitOffice 
 // Match only the reviewed built-in county licence entries, never a similarly titled custom item.
 export function isMichiganCountyFoodLicense(id: string, county: string): boolean {
   const slug = normalizeCounty(county).replaceAll(" ", "-");
-  return id === `${slug}-mi.food-license` || (slug === "ottawa" && id === "ottawa-mi.food-service-license");
+  return id === `${slug}-mi.food-license` || id === `${slug}-mi.food-service-license`;
+}
+
+export function michiganFixedRestaurantCost(
+  office: PermitOffice | undefined,
+  profile: ResolvedProfile,
+): ComplianceItem["cost"] | undefined {
+  if (!office?.standardFee) {
+    return undefined;
+  }
+  const [min, max] = office.standardFee;
+  if (profile.entityType === "nonprofit") {
+    return { basis: "varies", currency: "USD", note: "See the county's nonprofit fee schedule." };
+  }
+  const note =
+    "Standard year-round for-profit license. See the county schedule for separate fees and other rates.";
+  return min === max
+    ? { basis: "flat", currency: "USD", amount: min, note }
+    : { basis: "varies", currency: "USD", min, max, note };
+}
+
+export function michiganFixedRestaurantPenalty(
+  office: PermitOffice | undefined,
+  profile: ResolvedProfile,
+): ComplianceItem["penalty"] {
+  return office?.renewalPenalty && profile.entityType !== "nonprofit"
+    ? { basis: "schedule", currency: "USD", note: office.renewalPenalty }
+    : undefined;
 }
 
 const miCountyOffices: Readonly<Record<string, PermitOffice>> = {
@@ -526,13 +655,7 @@ const miCountyOffices: Readonly<Record<string, PermitOffice>> = {
       "https://www.macombgov.org/departments/health-department/environmental-health-services/food-safety-program/food-0",
     ],
   },
-  oakland: {
-    authority: "Oakland County Health Division",
-    jurisdiction: "county",
-    url: [
-      "https://www.oaklandcountymi.gov/community/health/public-health-services/environmental-health/food-safety",
-    ],
-  },
+  oakland,
   wayne: {
     authority: "Wayne County Environmental Health Section",
     jurisdiction: "county",

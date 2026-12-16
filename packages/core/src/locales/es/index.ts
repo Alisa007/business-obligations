@@ -45,6 +45,26 @@ export const es: Catalog = {
   ...labels,
   strings: {
     [ENGLISH_DISCLAIMER]: labels.disclaimer,
+    "See the county's nonprofit fee schedule.":
+      "Consulte la tabla de tarifas del condado para organizaciones sin fines de lucro.",
+    "Standard year-round for-profit license. See the county schedule for separate fees and other rates.":
+      "Licencia normal para negocios con fines de lucro que operan todo el año. Consulte la tabla del condado para ver cargos separados y otras tarifas.",
+    "The 2026 schedule lists a $20 weekly late application fee.":
+      "La tabla de 2026 indica un recargo de $20 por semana por presentar la solicitud después del plazo.",
+    "The 2026 schedule lists $100 per month after the two-week grace period.":
+      "La tabla de 2026 indica un recargo de $100 por mes después del período de gracia de dos semanas.",
+    "Apply the renewal late fees in the county’s applicable schedule.":
+      "Consulte los recargos por renovación tardía en la tabla correspondiente del condado.",
+    "The 2026 schedule lists $5 per calendar day after expiration.":
+      "La tabla de 2026 indica un recargo de $5 por día natural después del vencimiento.",
+    "The linked food fee chart doubles the local fee for late renewal; state and education charges are not doubled.":
+      "La tabla de tarifas enlazada duplica el cargo local por renovación tardía, pero no los cargos estatales ni los de educación.",
+    "20% of the local base after April 30 through May 31, then an additional 10% per month.":
+      "20% de la tarifa local base después del 30 de abril y hasta el 31 de mayo, más un 10% por cada mes posterior.",
+    "The county lists $10 per day for late renewals received after April 30.":
+      "El condado indica un recargo de $10 por día para las renovaciones recibidas después del 30 de abril.",
+    "The 2026 schedule lists a cumulative $100 per week from the first Monday in May.":
+      "La tabla de 2026 indica un recargo acumulativo de $100 por semana a partir del primer lunes de mayo.",
     ...stringsOf(
       [enCommon, common],
       [enLocal, local],

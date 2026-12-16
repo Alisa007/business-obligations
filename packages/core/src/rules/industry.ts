@@ -24,6 +24,8 @@ import { pennsylvaniaMunicipalFoodOffice, pennsylvaniaMunicipalFoodRule } from "
 import {
   fixedMichiganRestaurantOffice,
   isMichiganCountyFoodLicense,
+  michiganFixedRestaurantCost,
+  michiganFixedRestaurantPenalty,
   restaurantPermitOffice,
 } from "./restaurant-permit-office";
 
@@ -80,6 +82,7 @@ export const industryRules: Rule[] = [
       "naics",
       "foodService",
       "homeBased",
+      "entityType",
       "activities",
       "inUnincorporatedArea",
     ],
@@ -148,11 +151,12 @@ export const industryRules: Rule[] = [
                       permitOffice?.authority ??
                       `${countyLabel(p.county, p.state)} health department (${stateName(p.state)})`,
                     description: "Plan review, inspection and operating permit for food service.",
-                    cost: {
+                    cost: michiganFixedRestaurantCost(fixedMichiganOffice, p) ?? {
                       basis: "varies",
                       currency: "USD",
                       note: "The health department sets plan-review and permit fees by facility type and size.",
                     },
+                    penalty: michiganFixedRestaurantPenalty(fixedMichiganOffice, p),
                     ...(permitOffice?.renewalRrule
                       ? { rrule: permitOffice.renewalRrule }
                       : { rrule: "FREQ=YEARLY", anchor: "license_issued" as const }),

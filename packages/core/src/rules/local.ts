@@ -16,7 +16,12 @@ import {
 import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
 import { isBerkeleyCityFoodLocation } from "./california-permits";
-import { fixedMichiganRestaurantOffice, isMichiganCountyFoodLicense } from "./restaurant-permit-office";
+import {
+  fixedMichiganRestaurantOffice,
+  isMichiganCountyFoodLicense,
+  michiganFixedRestaurantCost,
+  michiganFixedRestaurantPenalty,
+} from "./restaurant-permit-office";
 import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
 import { isIncorporatedAlamedaCity, stableWorksiteItemKey } from "./california-worksite";
 
@@ -296,11 +301,12 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
           const wrongStateFee =
             miFood && ["eaton-mi.food-license", "isabella-mi.food-license"].includes(it.id);
           const reviewedRenewal = miFood ? fixedMichiganOffice.renewalRrule : undefined;
+          const reviewedCost = michiganFixedRestaurantCost(miFood ? fixedMichiganOffice : undefined, p);
           const original = extras(it, j.checkedOn);
           const sources = miFood
             ? [
                 ...fixedMichiganOffice.url,
-                ...(wrongStateFee || reviewedRenewal
+                ...(wrongStateFee || reviewedRenewal || reviewedCost
                   ? []
                   : (it.url ?? []).filter((url) => !fixedMichiganOffice.url.includes(url))),
               ]
@@ -314,11 +320,15 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
                   ? { cost: { basis: "varies" as const, currency: "USD" as const } }
                   : {}),
                 ...(reviewedRenewal ? { penalty: undefined } : {}),
+                ...(reviewedCost
+                  ? { cost: reviewedCost, penalty: michiganFixedRestaurantPenalty(fixedMichiganOffice, p) }
+                  : {}),
                 provenance: {
                   confidence: "checked" as const,
                   checkedOn:
-                    (wrongStateFee || reviewedRenewal ? undefined : original.provenance?.checkedOn) ??
-                    "2026-12-16",
+                    (wrongStateFee || reviewedRenewal || reviewedCost
+                      ? undefined
+                      : original.provenance?.checkedOn) ?? "2026-12-16",
                   sources: sources ?? [],
                 },
               }
