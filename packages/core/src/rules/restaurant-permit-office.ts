@@ -1,3 +1,4 @@
+import { evaluationDate } from "../changes";
 import { normalizeCity, normalizeCounty } from "../names";
 import type { ResolvedProfile } from "../types";
 
@@ -47,6 +48,93 @@ const paCountyOffices: Readonly<Record<string, PermitOffice>> = {
   },
 };
 
+// Delaware County's environmental-health exclusions include food licensing. Never infer a
+// county issuer from the county name alone: https://www.delcopa.gov/open-records
+const delawareLocalOffices: Readonly<Record<string, { authority: string; url: string }>> = {
+  "aston township": {
+    authority: "Aston Township Board of Health",
+    url: "https://astontownship.net/government/committees-boards-commissions/board-of-health/",
+  },
+  "clifton heights borough": {
+    authority: "Clifton Heights Borough",
+    url: "https://ecode360.com/16238421",
+  },
+  "lower chichester township": {
+    authority: "Lower Chichester Township",
+    url: "https://lowerchitwp.com/ordinances/business-code/",
+  },
+  "marple township": {
+    authority: "Marple Township",
+    url: "https://marpletwp.com/158/Code-Enforcement",
+  },
+  "ridley township": {
+    authority: "Ridley Township Health Officer",
+    url: "https://www.ridleytwp.org/forms",
+  },
+  "springfield township": {
+    authority: "Springfield Township Board of Health",
+    url: "https://www.springfielddelco.org/license-applications/",
+  },
+  "thornbury township": {
+    authority: "Thornbury Township Board of Health",
+    url: "https://ecode360.com/41020127",
+  },
+  "upper chichester township": {
+    authority: "Upper Chichester Township Health Officer",
+    url: "https://www.upperchi.org/departments/license-and-inspection/",
+  },
+};
+
+const eddystoneTransfer =
+  "https://eddystoneborough.org/2026/09/22/delaware-county-to-begin-providing-enhanced-public-health-services-for-eddystone-borough/";
+const middletownTransfer =
+  "https://middletownpa.govoffice.com/uploads/dm/94394/DCHDMiddletown_Joint_Notice_December_2026_for_posting.pdf";
+const countyFoodFacilities =
+  "https://www.delcopa.gov/health/license-permits-inspections/food-protection/food-facilities";
+
+function delawareCountyOffice(p: ResolvedProfile): PermitOffice | undefined {
+  if (!p.city || p.inUnincorporatedArea === true) {
+    return undefined;
+  }
+  const city = normalizeCity(p.city)
+    .replace(/ twp$/, " township")
+    .replace(/ boro$/, " borough");
+  if (
+    city === "eddystone" ||
+    city === "eddystone borough" ||
+    city === "middletown" ||
+    city === "middletown township"
+  ) {
+    const eddystone = city.startsWith("eddystone");
+    const transfer = eddystone ? eddystoneTransfer : middletownTransfer;
+    const date = evaluationDate();
+    const effective = eddystone ? "2026-10-01" : "2027-01-01";
+    return date && date < effective
+      ? {
+          authority: eddystone
+            ? "Eddystone Borough Board of Health"
+            : "Middletown Township Health Department",
+          jurisdiction: "city",
+          url: [
+            eddystone
+              ? "https://ecode360.com/12350241"
+              : "https://middletowndelcopa.gov/index.asp?SEC=E0DE40F3-B73D-425E-9E0F-9428682D4A95",
+            transfer,
+          ],
+        }
+      : {
+          authority: "Delaware County Health Department",
+          jurisdiction: "county",
+          url: [countyFoodFacilities, transfer],
+        };
+  }
+  const key = [city, `${city} township`, `${city} borough`].find((name) =>
+    Object.hasOwn(delawareLocalOffices, name),
+  );
+  const office = key ? delawareLocalOffices[key] : undefined;
+  return office ? { authority: office.authority, jurisdiction: "city", url: [office.url] } : undefined;
+}
+
 const iowaDial = "Iowa Department of Inspections, Appeals, and Licensing";
 const iowaDirectory =
   "https://dial.iowa.gov/licenses/food-establishments-hotels/food-inspection-jurisdictions";
@@ -57,6 +145,9 @@ export function restaurantPermitOffice(p: ResolvedProfile): PermitOffice | undef
     return undefined;
   }
   if (p.state === "PA") {
+    if (county === "delaware") {
+      return delawareCountyOffice(p);
+    }
     return Object.hasOwn(paCountyOffices, county) ? paCountyOffices[county] : undefined;
   }
   if (p.state !== "IA") {
