@@ -471,6 +471,8 @@ export interface LocalItem {
   formId?: string;
   filingMethod?: FilingMethod[];
   processingTime?: string;
+  /** The agency's published time to issue, in calendar days, and who it applies to. Needs an official source. */
+  processing?: { days: number; appliesWhen?: Condition };
   /** How the item is renewed, when that is more specific than `frequency`. */
   renewal?: string;
   /** The government fee, when the item has one with a known basis; it becomes the item's `cost` (see `FeeDetail`). */

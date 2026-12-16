@@ -31,6 +31,7 @@
     "verified": {
       "on": "2026-12-13"
     },
+    "processingTime": "CSLB reviewed exam applications received about two weeks earlier (queue on December 14, 2026). The exam, bond, final fees and issuance come after that",
     "renewal": "Use the active license expiration shown by CSLB. Inactive licenses have a separate four-year renewal cycle."
   },
   {
@@ -65,7 +66,17 @@
     "category": "license",
     "authority": "California Department of Alcoholic Beverage Control",
     "description": "Businesses manufacturing, distributing or selling alcoholic beverages need the applicable ABC license. Application and annual fees depend on license type; 2026 examples include $1,135 for many non-priority general or non-general applications, plus an annual fee, and renewal is due by the expiration date. A 50% penalty applies through 60 days after expiration and a 100% penalty applies during the following 30-day reactivation period.",
-    "sources": ["abc-6d09f"],
+    "sources": ["abc-6d09f", "abc-ca-gov-wp-content-uploads-forms-abc-520-pdf"],
+    "processingTime": "Often over 90 days, and longer if the application is protested or incomplete (ABC form ABC-520)",
+    "processing": {
+      "days": 90,
+      "appliesWhen": {
+        "any": [
+          { "field": "naics", "op": "startsWith", "value": ["3121", "4248", "4453"] },
+          { "field": "activities", "op": "in", "value": ["alcohol", "alcohol-sales", "sell-alcohol", "serve-alcohol"] }
+        ]
+      }
+    },
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",

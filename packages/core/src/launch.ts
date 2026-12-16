@@ -239,8 +239,7 @@ export function planLaunch(input: BusinessProfile, options: LaunchOptions = {}):
       cursor = end;
     }
   }
-  const readyDate = cursor;
-  windows.set("operate", { start: readyDate });
+  let readyDate = cursor;
   const formationDate = windows.get("form")!.start;
 
   const evalOptions: EvaluateOptions = {
@@ -259,6 +258,22 @@ export function planLaunch(input: BusinessProfile, options: LaunchOptions = {}):
   );
   const seen = new Set(unformed.items.map((i) => i.id));
   const items = [...unformed.items, ...formed.items.filter((i) => !seen.has(i.id))];
+
+  // A published issuing time longer than the allowance moves its phase, and the opening date, with it.
+  for (const item of items) {
+    const phase = phaseOf(item);
+    const window = windows.get(phase)!;
+    const parallel = phase === "register" || phase === "license" || phase === "employ";
+    // A caller's own allowance for the phase wins over the published time.
+    if (item.processingDays && parallel && options.allowanceDays?.[phase] === undefined) {
+      const end = addDays(afterEin, item.processingDays);
+      if (end > window.end!) {
+        window.end = end;
+        readyDate = end > readyDate ? end : readyDate;
+      }
+    }
+  }
+  windows.set("operate", { start: readyDate });
 
   const byPhase = new Map<LaunchPhaseId, ComplianceItem[]>();
   for (const item of items) {

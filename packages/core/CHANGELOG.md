@@ -5,6 +5,11 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Added
+
+- **launch:** `processingDays` on an item stretches its phase, so a published issuing time longer than the planning allowance moves the opening date. California alcohol licenses carry ABC's 90 days.
+- **data:** processing times for the California Secretary of State formation filing, CSLB contractor applications and ABC licenses.
+
 ## [0.23.3] - 2026-12-16
 
 ### Fixed

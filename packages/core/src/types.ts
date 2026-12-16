@@ -510,6 +510,11 @@ export interface ComplianceItem {
   filingMethod?: FilingMethod[];
   /** Typical processing time, e.g. "Immediate online; about 4 weeks by mail". */
   processingTime?: string;
+  /**
+   * Calendar days an agency publishes for issuing this, when that can be longer than a planning allowance.
+   * `planLaunch` stretches the step's phase to fit it. An estimate, not a deadline or a promise.
+   */
+  processingDays?: number;
   /** How and when the item is renewed, e.g. "Every two years before the license expiry date". */
   renewal?: string;
   /** Link that opens a pre-filled data-correction issue for this item. */
