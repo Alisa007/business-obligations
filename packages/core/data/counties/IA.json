@@ -460,9 +460,15 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-31e75"],
-    "note": "The Iowa Department of Revenue's workbook effective July 1, 2026 confirms a 7% local hotel/motel tax for the Cherokee County jurisdiction; other county-level obligations were not checked.",
+    "note": "The Iowa Department of Revenue's workbook effective July 1, 2026 confirms a 7% local hotel/motel tax for the Cherokee County jurisdiction.",
     "idPrefix": "cherokee-ia",
     "items": [
+      {
+        "template": "county-ia-food-license-2",
+        "authority": "Siouxland District Health Department",
+        "sources": ["siouxlanddistr-9c91d", "dial-7efe6", "dial-46c19"],
+        "verified": { "on": "2026-12-16" }
+      },
       {
         "template": "county-ia-hotel-motel-tax-return-2",
         "sources": ["revenue-cf9a8"]
@@ -501,7 +507,7 @@
     "name": "Clay",
     "status": "rules",
     "verified": {
-      "on": "2026-10-19"
+      "on": "2026-12-16"
     },
     "idPrefix": "clay-ia",
     "items": [
@@ -509,9 +515,9 @@
         "id": "food-license",
         "title": "Obtain and renew a Clay County food establishment license",
         "category": "license",
-        "authority": "Clay County Food Program",
-        "description": "Food establishments operating in Clay County must obtain the applicable food permit before operating and comply with local plan-review, inspection, and renewal requirements.",
-        "sources": ["healthdept-9c48f", "dial-c8f71"],
+        "authority": "Siouxland District Health Department",
+        "description": "Food establishments operating in Clay County must obtain the applicable Iowa food establishment license before operating and renew it annually.",
+        "sources": ["siouxlanddistr-9c91d", "dial-7efe6", "dial-46c19"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
@@ -523,17 +529,12 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "Published Clay County schedule lists $50-$175 annual permits, $35 temporary permits, and $75 plan review/pre-opening inspection.",
-          "min": 35,
-          "max": 175
-        },
-        "penalty": {
-          "basis": "flat",
-          "amount": 20,
-          "note": "Published schedule lists a $20 late fee after December 17 and a $15 temporary-event late penalty."
+          "note": { "ref": "iowa-annual-food-service-license-fees-are-based" },
+          "min": 150,
+          "max": 400
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-16"
         }
       }
     ]
@@ -721,9 +722,15 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-4cb37"],
-    "note": "The Iowa Department of Revenue's current local hotel/motel tax list confirms a 5% local tax in the Dickinson County unincorporated area; other county-level obligations were not checked.",
+    "note": "The Iowa Department of Revenue's current local hotel/motel tax list confirms a 5% local tax in the Dickinson County unincorporated area.",
     "idPrefix": "dickinson-ia",
     "items": [
+      {
+        "template": "county-ia-food-license-2",
+        "authority": "Siouxland District Health Department",
+        "sources": ["siouxlanddistr-9c91d", "dial-7efe6", "dial-46c19"],
+        "verified": { "on": "2026-12-16" }
+      },
       {
         "id": "hotel-motel-tax-return",
         "title": "Report the Dickinson County local hotel/motel tax",
@@ -784,7 +791,8 @@
     "items": [
       {
         "template": "county-ia-food-license",
-        "sources": ["bentoncountyia-84e5b", "dial-c8f71", "dial-5255e"]
+        "authority": "Siouxland District Health Department",
+        "sources": ["siouxlanddistr-9c91d", "dial-7efe6", "dial-46c19"]
       }
     ]
   },
@@ -1488,9 +1496,15 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-4cb37"],
-    "note": "The Iowa Department of Revenue's current local hotel/motel tax list confirms a 7% local tax in the Lyon County unincorporated area; other county-level obligations were not checked.",
+    "note": "The Iowa Department of Revenue's current local hotel/motel tax list confirms a 7% local tax in the Lyon County unincorporated area.",
     "idPrefix": "lyon-ia",
     "items": [
+      {
+        "template": "county-ia-food-license-2",
+        "authority": "Siouxland District Health Department",
+        "sources": ["siouxlanddistr-9c91d", "dial-7efe6", "dial-46c19"],
+        "verified": { "on": "2026-12-16" }
+      },
       {
         "template": "county-ia-hotel-motel-tax-return",
         "sources": ["revenue-cf9a8"]
@@ -1698,9 +1712,9 @@
         "id": "food-license",
         "title": "Obtain and renew an O'Brien County food establishment license",
         "category": "license",
-        "authority": "Iowa Department of Inspections, Appeals, & Licensing",
-        "description": "Food establishments operating in O'Brien County must obtain the applicable Iowa food license before operating and renew it annually under the state food inspection program.",
-        "sources": ["dial-7efe6", "dial-46c19"],
+        "authority": "Siouxland District Health Department",
+        "description": "Food establishments operating in O'Brien County must obtain the applicable Iowa food establishment license before operating and renew it annually.",
+        "sources": ["siouxlanddistr-9c91d", "dial-7efe6", "dial-46c19"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
@@ -1739,9 +1753,15 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-4cb37"],
-    "note": "The Iowa Department of Revenue's current local hotel/motel tax list confirms a 5% local tax in the Osceola County unincorporated area; other county-level obligations were not checked.",
+    "note": "The Iowa Department of Revenue's current local hotel/motel tax list confirms a 5% local tax in the Osceola County unincorporated area.",
     "idPrefix": "osceola-ia",
     "items": [
+      {
+        "template": "county-ia-food-license-2",
+        "authority": "Siouxland District Health Department",
+        "sources": ["siouxlanddistr-9c91d", "dial-7efe6", "dial-46c19"],
+        "verified": { "on": "2026-12-16" }
+      },
       {
         "id": "hotel-motel-tax-return",
         "title": "Report the Osceola County local hotel/motel tax",
@@ -1800,7 +1820,9 @@
     "items": [
       {
         "template": "county-ia-food-license-3",
-        "sources": ["dial-7efe6", "dial-46c19"]
+        "authority": "Siouxland District Health Department",
+        "description": "Food establishments operating in Palo Alto County must obtain the applicable Iowa food establishment license before operating and renew it annually.",
+        "sources": ["siouxlanddistr-9c91d", "dial-7efe6", "dial-46c19"]
       }
     ]
   },
@@ -1816,9 +1838,9 @@
         "id": "food-license",
         "title": "Obtain and renew a Plymouth County food establishment license",
         "category": "license",
-        "authority": "Iowa Department of Inspections, Appeals, & Licensing / Plymouth County Health Department",
-        "description": "Food establishments operating in Plymouth County must obtain the applicable Iowa food license before operating and renew it annually under the state food inspection program.",
-        "sources": ["plymouthcounty-a6e19", "dial-46c19"],
+        "authority": "Siouxland District Health Department",
+        "description": "Food establishments operating in Plymouth County must obtain the applicable Iowa food establishment license before operating and renew it annually.",
+        "sources": ["siouxlanddistr-9c91d", "dial-7efe6", "dial-46c19"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
@@ -2068,7 +2090,8 @@
     "items": [
       {
         "template": "county-ia-food-license-2",
-        "sources": ["dial-46c19", "siouxlanddistr-9c91d"]
+        "authority": "Siouxland District Health Department",
+        "sources": ["siouxlanddistr-9c91d", "dial-7efe6", "dial-46c19"]
       }
     ]
   },
