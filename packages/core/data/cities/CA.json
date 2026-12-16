@@ -814,8 +814,12 @@
         "obligationType": "other"
       },
       {
-        "template": "city-ca-local-fire",
-        "sources": ["berkeleyca-32df5"],
+        "id": "local-fire",
+        "title": "Check whether your activities need a Berkeley fire permit",
+        "category": "permit",
+        "authority": "Berkeley Fire Department",
+        "description": "Not every business needs one. Berkeley Fire lists permits for activities such as assembly, hazardous materials, flammable or combustible liquid storage, spraying, carbon dioxide dispensing, open burning, tents, fireworks and energy storage. Email the fire permit application to FireSubmittals@berkeleyca.gov.",
+        "sources": ["berkeley-fire-operations-245-guide", "berkeleyca-32df5"],
         "appliesWhen": {
           "not": {
             "all": [
@@ -837,7 +841,15 @@
               }
             ]
           }
-        }
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       },
       {
         "template": "city-ca-building-permit",
@@ -1719,8 +1731,11 @@
         "sources": ["carlsbadca-3b4a3"]
       },
       {
-        "template": "city-ca-local-fire",
         "id": "carlsbad.local-fire",
+        "title": "Check whether your premises or project needs a Carlsbad fire permit",
+        "category": "permit",
+        "authority": "Carlsbad Fire Department",
+        "description": "Not every business needs one. Carlsbad Fire reviews permits for work such as sprinklers, fire alarms, fixed extinguishing systems, high-piled storage, chemical storage tanks, fireworks and large tents. Ask the Fire and Life Safety Division about your activity before you install or start it.",
         "sources": ["carlsbadca-d1929"],
         "appliesWhen": {
           "not": {
@@ -1737,7 +1752,15 @@
               }
             ]
           }
-        }
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       },
       {
         "id": "city-tot-filing-guide",
@@ -8136,8 +8159,16 @@
         "supersedes": ["local.business-license"]
       },
       {
-        "template": "city-ca-local-fire",
-        "sources": ["finance-4e86e"],
+        "id": "local-fire",
+        "title": "Check whether LAFD requires a fire permit for your business",
+        "category": "permit",
+        "authority": "Los Angeles Fire Department",
+        "description": "Not every business needs one. If yours does, the Office of Finance prepares a referral slip, Building and Safety checks zoning, you pay the fee and LAFD inspects. You need a Business Tax Registration Certificate first, and renewal payments are due December 31.",
+        "sources": [
+          "los-angeles-fire-operations-245-guide",
+          "finance-4e86e",
+          "finance-lacity-fire-permit-fees"
+        ],
         "appliesWhen": {
           "not": {
             "all": [
@@ -8162,7 +8193,15 @@
               }
             ]
           }
-        }
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       },
       {
         "id": "commercial-tenant-listing",
@@ -12699,8 +12738,12 @@
         "sources": ["acaprod-892a4"]
       },
       {
-        "template": "city-ca-local-fire",
-        "sources": ["cityofsacramen-034bc"],
+        "id": "local-fire",
+        "title": "Check whether your business needs a Sacramento operational fire permit",
+        "category": "permit",
+        "authority": "Sacramento Fire Department",
+        "description": "Not every business needs one. Sacramento requires an operational permit for the operations listed in section 105 of the California Fire Code, and inspects the premises. Ask the Fire Prevention Division which occupancy type and permit fit your business.",
+        "sources": ["sacramento-fire-operations-245-guide", "cityofsacramen-034bc"],
         "appliesWhen": {
           "not": {
             "all": [
@@ -12725,7 +12768,15 @@
               }
             ]
           }
-        }
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       },
       {
         "id": "sacramento-ca.city-tot-return",
@@ -14066,9 +14117,12 @@
         "sources": ["sf-3a19e"]
       },
       {
-        "template": "city-ca-local-fire",
         "id": "san-francisco.local-fire",
-        "sources": ["sf-161e5"],
+        "title": "Check whether your activities need a San Francisco fire permit",
+        "category": "permit",
+        "authority": "San Francisco Fire Department",
+        "description": "Not every business needs one. The San Francisco Fire Code names the activities that need an operational permit, and each activity has its own application and fee. Apply at least five business days before you start; the Fire Department inspects before it approves.",
+        "sources": ["sffire-5bb09", "codelibrary-9e40f"],
         "appliesWhen": {
           "not": {
             "all": [
@@ -14095,7 +14149,15 @@
               }
             ]
           }
-        }
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       },
       {
         "template": "city-ca-trade-permit",
@@ -18500,11 +18562,15 @@
         "title": "Renew a Visalia business tax certificate",
         "category": "filing",
         "authority": "City of Visalia Business Tax Division",
-        "description": "Renew twice a year. Payment is due January 1 and July 1. The city treats payment as delinquent if not received by January 31 or July 31, respectively. Delinquent balances can incur a one-time 25% penalty and 1% interest per month. If required gross receipts are not reported by the delinquency date, the city also assesses a $50 administrative fee and the maximum tax for the business type.",
-        "sources": ["visalia-2026-business-tax-brochure", "visalia-renewal-244-official"],
+        "description": "Renew twice a year. Payment is due January 1 and July 1. Payment is delinquent if unpaid at close of business on the last business day of January or July. Delinquent balances can incur a one-time 25% penalty and 1% interest per month. If required gross receipts are not reported by the delinquency date, the city also assesses a $50 administrative fee and the maximum tax for the business type.",
+        "sources": [
+          "visalia-2026-business-tax-brochure",
+          "visalia-renewal-244-official",
+          "visalia-municipal-code-5-04-230"
+        ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1,7;BYMONTHDAY=1",
-          "note": "January 31 and July 31 are delinquency cutoffs, not the due dates"
+          "note": "Delinquent after the last business day of January and of July, which are not the due dates"
         },
         "fee": {
           "basis": "varies",
@@ -18517,7 +18583,8 @@
         },
         "obligationType": "other",
         "verified": {
-          "on": "2026-12-15"
+          "on": "2026-12-16",
+          "level": "check"
         }
       },
       {
@@ -18701,6 +18768,38 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "local-fire",
+        "title": "Check whether your business needs a Visalia operational fire permit",
+        "category": "permit",
+        "authority": "Visalia Fire Department",
+        "description": "Not every business needs one. Visalia charges $82 a year for each operational permit listed in the California Fire Code, for no more than three permits per facility. Ask the Fire Prevention Division at 559-713-4026 whether your activity is listed.",
+        "sources": ["visalia-fire-operations-245-guide"],
+        "appliesWhen": {
+          "not": {
+            "all": [
+              {
+                "field": "activities",
+                "op": "in",
+                "value": ["place-of-assembly", "assembly-venue", "event-venue"]
+              },
+              {
+                "field": "inUnincorporatedArea",
+                "op": "!=",
+                "value": true
+              }
+            ]
+          }
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },

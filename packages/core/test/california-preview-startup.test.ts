@@ -71,7 +71,7 @@ describe("preview audit city startup and deadline corrections", () => {
       "2027-07-01",
     ]);
     const renewal = cal.result.items.find((item) => item.title === title);
-    expect(renewal?.description).toContain("January 31 or July 31, respectively");
-    expect(localizeText(renewal?.description ?? "", es)).toContain("31 de enero");
+    expect(renewal?.description).toContain("last business day of January or July");
+    expect(localizeText(renewal?.description ?? "", es)).toContain("último día hábil de enero o de julio");
   });
 });

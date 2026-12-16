@@ -5,7 +5,14 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Changed
+
+- **data:** Los Angeles, Berkeley, San Francisco, Sacramento and Carlsbad replace the generic "fire prevention rules" prompt with what each fire department permits and how to apply, and Visalia gains one with its $82 operational permit fee. None says every business needs a permit.
+
 ### Fixed
+
+- **data:** Visalia business tax is delinquent after the last business day of January or July (Municipal Code 5.04.230), not strictly after the 31st.
+- **data:** the California entity tax item links the FTB page that describes SB 122.
 
 - **i18n:** the home occupation permit for a home-based business, and its fee note, were shown in English in Spanish plans.
 - **data:** the source link check now reads every data file, including the source registries where most addresses are kept.
