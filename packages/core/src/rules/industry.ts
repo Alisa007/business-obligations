@@ -18,6 +18,8 @@ import {
 } from "./california-permits";
 import { californiaChildCareChecklist, isCaliforniaFamilyChildCareHome } from "./california-local-audit";
 
+import { pennsylvaniaMunicipalFoodOffice, pennsylvaniaMunicipalFoodRule } from "./pennsylvania-food";
+
 const auth = industryAuthorities;
 
 const statePermitLinks = (state: string) => stateInfo(state).local.url;
@@ -55,6 +57,7 @@ const naicsLicences: Rule = {
 
 export const industryRules: Rule[] = [
   naicsLicences,
+  pennsylvaniaMunicipalFoodRule,
   californiaLocalFoodRule,
   californiaHomeFoodRule,
   californiaCottageFoodSafetyRule,
@@ -102,7 +105,7 @@ export const industryRules: Rule[] = [
             },
           ]
         : [
-            ...(californiaIndependentFoodOffice(p)
+            ...(californiaIndependentFoodOffice(p) || pennsylvaniaMunicipalFoodOffice(p)
               ? []
               : [
                   {
