@@ -129,8 +129,29 @@ export function compactLocalData(root: string): Plugin {
   };
 }
 
+/** Keep similar translated texts near each other in both bundle arrays, retaining ID order for duplicate English. */
+export function orderMessageIds(
+  english: Readonly<Record<string, string>>,
+  reference: Readonly<Record<string, { text: string }>>,
+): string[] {
+  const entries = Object.entries(english).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  const groups = new Map<string, string>();
+  for (const [id, text] of entries) {
+    if (!groups.has(text)) {
+      groups.set(text, reference[id]?.text ?? text);
+    }
+  }
+  return entries
+    .sort(([, left], [, right]) => {
+      const a = groups.get(left)!;
+      const b = groups.get(right)!;
+      return a < b ? -1 : a > b ? 1 : 0;
+    })
+    .map(([id]) => id);
+}
+
 /**
- * Bundles each `src/locales/<locale>/messages/*.json` as a list of texts in the order of the English file's ids. The ids
+ * Bundles each `src/locales/<locale>/messages/*.json` as a list of texts in the same deterministic order. The ids
  * and the review hashes are for the people who edit the files (`stringsOf` reads the lists the same way as the files), so
  * leaving them out keeps the catalog as small as it was when the English text was the key.
  */
@@ -141,15 +162,27 @@ export function compactMessages(): Plugin {
       build.onLoad(
         { filter: /[\\/]locales[\\/][a-z]+[\\/]messages[\\/][\w-]+\.json$/ },
         async ({ path: file }) => {
-          const read = async (f: string) => JSON.parse(await readFile(f, "utf8")) as Record<string, unknown>;
-          const english = await read(file.replace(/([\\/]locales[\\/])[a-z]+([\\/]messages)/, "$1en$2"));
-          const ids = Object.keys(english).sort();
-          const isEnglish = /[\\/]locales[\\/]en[\\/]/.test(file);
-          const own = isEnglish ? english : await read(file);
-          const texts = ids.map((id) => {
-            const value = own[id];
-            return isEnglish ? value : value ? (value as { text: string }).text : null;
+          const read = async <T>(f: string) => JSON.parse(await readFile(f, "utf8")) as T;
+          const englishFile = file.replace(/([\\/]locales[\\/])[a-z]+([\\/]messages)/, "$1en$2");
+          const referenceFile = englishFile.replace(/([\\/]locales[\\/])en([\\/]messages)/, "$1es$2");
+          // Spanish is currently the large shipped translation. Use the same order for every locale.
+          const reference: Record<string, { text: string }> = await read<Record<string, { text: string }>>(
+            referenceFile,
+          ).catch((error: unknown) => {
+            if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+              return {};
+            }
+            throw error;
           });
+          const english = await read<Record<string, string>>(englishFile);
+          const ids = orderMessageIds(english, reference);
+          const isEnglish = /[\\/]locales[\\/]en[\\/]/.test(file);
+          const own = isEnglish
+            ? undefined
+            : file === referenceFile
+              ? reference
+              : await read<typeof reference>(file);
+          const texts = ids.map((id) => (own === undefined ? english[id]! : (own[id]?.text ?? null)));
           return {
             contents: `export default JSON.parse(${JSON.stringify(JSON.stringify(texts))});`,
             loader: "js",

@@ -15,10 +15,10 @@ export interface Translation {
   of: string;
 }
 
-/** The English file of a topic, or (in the built bundles, which drop the ids) its texts in id order. */
+/** The English file of a topic, or (in the built bundles, which drop the ids) its texts in the shared bundle order. */
 export type EnglishMessages = Readonly<Record<string, string>> | readonly string[];
 
-/** A locale's file of a topic, or (in the built bundles) its texts in the English file's id order; `null` where missing. */
+/** A locale's file of a topic, or (in the built bundles) its texts in the same bundle order as English; `null` where missing. */
 export type Translations = Readonly<Record<string, Translation>> | readonly (string | null)[];
 
 /**

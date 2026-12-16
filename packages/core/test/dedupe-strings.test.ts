@@ -2,7 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { hydrate, MARK } from "../src/data/hydrate";
-import { buildTable, encode, MIN_COUNT, MIN_LENGTH, orderSourceRegistry } from "../tsup.dedupe";
+import { stringsOf, type Translation } from "../src/locales/messages";
+import {
+  buildTable,
+  encode,
+  MIN_COUNT,
+  MIN_LENGTH,
+  orderMessageIds,
+  orderSourceRegistry,
+} from "../tsup.dedupe";
 
 const root = path.resolve(__dirname, "..");
 const long = (c: string) => c.repeat(MIN_LENGTH + 1);
@@ -70,6 +78,38 @@ describe("shared string table for local data", () => {
     for (const { dir, data } of docs) {
       const ordered = dir === "sources" ? orderSourceRegistry(data as Record<string, string>) : data;
       expect(hydrate(structuredClone(encode(ordered, table)), table)).toEqual(data);
+    }
+  });
+});
+
+describe("shared locale bundle order", () => {
+  it("preserves duplicate English precedence and missing translations", () => {
+    const en = { a: "Same", b: "Prior", c: "Same", d: "Untranslated" };
+    const es = { a: { text: "Zeta", of: "" }, b: { text: "Beta", of: "" }, c: { text: "Alfa", of: "" } };
+    const byId: Record<string, Translation> = es;
+    const ids = orderMessageIds(en, byId);
+    expect(ids).toEqual(["b", "d", "a", "c"]);
+    expect(
+      stringsOf([ids.map((id) => en[id as keyof typeof en]), ids.map((id) => byId[id]?.text ?? null)]),
+    ).toEqual(stringsOf([en, byId]));
+  });
+
+  it("preserves every packaged Spanish text lookup", () => {
+    const base = path.join(root, "src", "locales");
+    for (const f of fs.readdirSync(path.join(base, "en", "messages"))) {
+      const en = JSON.parse(fs.readFileSync(path.join(base, "en", "messages", f), "utf8")) as Record<
+        string,
+        string
+      >;
+      const es = JSON.parse(fs.readFileSync(path.join(base, "es", "messages", f), "utf8")) as Record<
+        string,
+        Translation
+      >;
+      const ids = orderMessageIds(en, es);
+      const previous = Object.keys(en).sort();
+      expect(stringsOf([ids.map((id) => en[id]!), ids.map((id) => es[id]?.text ?? null)])).toEqual(
+        stringsOf([previous.map((id) => en[id]!), previous.map((id) => es[id]?.text ?? null)]),
+      );
     }
   });
 });
