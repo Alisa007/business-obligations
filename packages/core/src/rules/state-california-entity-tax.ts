@@ -17,7 +17,7 @@ const caNextFiscalStart = (date: string, endMonth: number) =>
 const CA_LLC = "https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html";
 export const CA_FTB_NEXUS = "https://www.ftb.ca.gov/file/business/doing-business-in-california.html";
 const CA_CORPORATIONS = "https://www.ftb.ca.gov/forms/misc/1060.html";
-const CA_SB122 = "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/index.html";
+const CA_SB122 = "https://www.ftb.ca.gov/forms/whats-new.html";
 
 export const caEntityTaxReason = (p: ResolvedProfile): string | undefined =>
   p.formationState === "CA" || p.californiaRegistrationDate

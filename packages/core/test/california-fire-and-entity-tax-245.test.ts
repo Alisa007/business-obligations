@@ -55,7 +55,7 @@ const venues = [
     "Check Visalia’s annual operational fire permit for an assembly venue",
     "$82 per operational permit",
     "https://www.visalia.gov/327/Inspection-Services-and-State-Mandates",
-    false,
+    true,
   ],
   [
     "San Diego",
@@ -86,6 +86,15 @@ const venues = [
   ],
 ] as const;
 const range = { from: "2027-01-01", to: "2027-12-31" };
+/** The cities whose general prompt names what their fire department permits. */
+const cityPrompts: Record<string, string> = {
+  "Los Angeles": "Check whether LAFD requires a fire permit for your business",
+  Berkeley: "Check whether your activities need a Berkeley fire permit",
+  "San Francisco": "Check whether your activities need a San Francisco fire permit",
+  Sacramento: "Check whether your business needs a Sacramento operational fire permit",
+  Carlsbad: "Check whether your premises or project needs a Carlsbad fire permit",
+  Visalia: "Check whether your business needs a Visalia operational fire permit",
+};
 
 describe("California city fire permit and tax guidance", () => {
   it.each(venues)(
@@ -95,7 +104,9 @@ describe("California city fire permit and tax guidance", () => {
       const p: BusinessProfile = { ...base, activities: [activity] };
       const find = (profile: BusinessProfile) => evaluate(profile).items.find((i) => i.title === title);
       const fallback = (profile: BusinessProfile) =>
-        evaluate(profile).items.find((i) => i.title === "Check the " + city + " fire prevention rules");
+        evaluate(profile).items.find(
+          (i) => i.title === (cityPrompts[city] ?? "Check the " + city + " fire prevention rules"),
+        );
       const x = find(p);
       expect(x).toMatchObject({
         jurisdiction: "city",
@@ -112,6 +123,18 @@ describe("California city fire permit and tax guidance", () => {
         expect(fallback(base)).toBeDefined();
         expect(fallback(p)).toBeUndefined();
       }
+    },
+  );
+
+  it.each(Object.entries(cityPrompts))(
+    "tells a %s business what its fire department permits, without saying every business needs one",
+    (city, title) => {
+      const county = venues.find(([name]) => name === city)![1];
+      const prompt = evaluate({ state: "CA", city, county, entityType: "llc" }).items.find(
+        (i) => i.title === title,
+      );
+      expect(prompt?.description).toContain("Not every business needs one.");
+      expect(localizeText(prompt!.description, es)).toContain("No todos los negocios lo necesitan.");
     },
   );
 
