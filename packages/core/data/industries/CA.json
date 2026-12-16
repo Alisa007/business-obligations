@@ -4399,5 +4399,54 @@
       "on": "2026-12-13",
       "level": "page_only"
     }
+  },
+  {
+    "id": "cottage-food-state-rules",
+    "title": "Check California’s cottage food rules before selling food made at home",
+    "category": "permit",
+    "authority": "California Department of Public Health and your local environmental health department",
+    "description": "A cottage food business registers or gets a permit from the local environmental health department. Class A sells directly to customers, with a gross annual sales limit of $75,000; Class B may also sell indirectly, with a limit of $150,000. Only approved foods are allowed, labels must meet state and federal rules, and operator training is due within three months of registration or permit. Check the current limits and food list before you start.",
+    "sources": ["cdph-cottage-food-operations"],
+    "appliesWhen": {
+      "all": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["311"]
+        },
+        {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-16",
+      "level": "page_only"
+    }
+  },
+  {
+    "id": "federal-incidental-take-permit",
+    "title": "Check whether your project needs a federal endangered species permit",
+    "category": "permit",
+    "authority": "U.S. Fish and Wildlife Service",
+    "description": "If otherwise lawful work on your land or project may harm an endangered or threatened species, check whether you need an incidental take permit. The application must include a habitat conservation plan. California has separate state rules for protected species.",
+    "sources": ["fws-incidental-take-permits"],
+    "appliesWhen": {
+      "field": "naics",
+      "op": "startsWith",
+      "value": ["111", "112", "113", "212", "236", "237"]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-16",
+      "level": "page_only"
+    }
   }
 ]
