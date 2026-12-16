@@ -6,6 +6,14 @@ import type { Catalog } from "../../i18n";
  */
 export const localPatterns: NonNullable<Catalog["patterns"]> = [
   [
+    "Obtain and renew a {1} County food establishment license",
+    "Obtener y renovar una licencia de establecimiento de alimentos del condado de {1}",
+  ],
+  [
+    "Food establishments operating in {1} County must obtain the applicable Iowa food establishment license before operating and renew it annually.",
+    "Los establecimientos de alimentos que operen en el condado de {1} deben obtener la licencia correspondiente de establecimientos de alimentos de Iowa antes de operar y renovarla anualmente.",
+  ],
+  [
     "Obtain home occupation permit from {1} planning/zoning",
     "Obtener el permiso de actividad en el hogar de planificación y zonificación de {1}",
   ],
