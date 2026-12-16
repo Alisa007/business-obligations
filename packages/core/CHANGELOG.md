@@ -5,6 +5,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.23.2] - 2026-12-16
+
 ### Changed
 
 - **data:** Los Angeles, Berkeley, San Francisco, Sacramento and Carlsbad replace the generic "fire prevention rules" prompt with what each fire department permits and how to apply, and Visalia gains one with its $82 operational permit fee. None says every business needs a permit.
@@ -16,6 +18,17 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 - **i18n:** the home occupation permit for a home-based business, and its fee note, were shown in English in Spanish plans.
 - **data:** the source link check now reads every data file, including the source registries where most addresses are kept.
+
+### Fixed
+
+- **data:** California fire permit prompts and Visalia's delinquency date
+- verify ten recurring California entertainment pathways
+- bugs reported from the site (All count, Spanish gaps, operating-date label, link check)
+- verify ten California live entertainment permit pathways
+- **core:** name counties with their kind everywhere (county, parish, borough, city, region)
+- verify ten California dance and entertainment permits
+- correct 510 permit, filing and source pathways
+- **data:** CA weights-and-measures category, food-license and Texas appraisal district authorities
 
 ## [0.23.1] - 2026-12-15
 
