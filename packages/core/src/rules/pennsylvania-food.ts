@@ -29,6 +29,12 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     paxtang: "Paxtang Borough",
     susquehanna: "Susquehanna Township",
   },
+  elk: { johnsonburg: "Johnsonburg Borough", ridgway: "Ridgway Borough" },
+  jefferson: {
+    brockway: "Brockway Borough",
+    brookville: "Brookville Borough",
+    snyder: "Snyder Township",
+  },
   lawrence: { "new castle": "New Castle City" },
   lebanon: {
     cornwall: "Cornwall Borough",
@@ -46,6 +52,13 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     stroudsburg: "Stroudsburg Borough",
   },
   montour: { danville: "Danville Borough" },
+  northampton: {
+    bath: "Bath Borough",
+    easton: "Easton City",
+    "north catasauqua": "North Catasauqua Borough",
+    northampton: "Northampton Borough",
+    "west easton": "West Easton Borough",
+  },
   venango: { franklin: "Franklin City" },
   warren: { warren: "Warren City" },
   washington: { monongahela: "Monongahela City" },
@@ -73,9 +86,11 @@ export function pennsylvaniaMunicipalFoodOffice(p: ResolvedProfile): string | un
   if (!offices) {
     return undefined;
   }
-  const name = city.replace(/ (?:borough|city|township|twp)$/, "");
+  const name = city.replace(/ (?:boro|borough|city|township|twp)$/, "");
   const office = Object.hasOwn(offices, name) ? offices[name] : undefined;
-  return office && (city === name || city.replace(/ twp$/, " township") === normalizeCity(office))
+  return office &&
+    (city === name ||
+      city.replace(/ twp$/, " township").replace(/ boro$/, " borough") === normalizeCity(office))
     ? office
     : undefined;
 }
@@ -100,7 +115,10 @@ export const pennsylvaniaMunicipalFoodRule: Rule = {
             description: "Plan review, inspection and operating permit for food service.",
             frequency: "ongoing",
             cost: { basis: "varies", currency: "USD" },
-            url: [directory],
+            url:
+              authority === "Easton City"
+                ? ["https://www.easton-pa.com/193/Health-Department", directory]
+                : [directory],
             reason: "Industry is restaurant / food service",
           },
         ]
