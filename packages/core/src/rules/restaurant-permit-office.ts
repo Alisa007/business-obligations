@@ -141,6 +141,26 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
     jurisdiction: "county",
     url: ["https://www.albanycountyny.gov/environmental-health-forms"],
   },
+  cayuga: {
+    authority: "Cayuga County Environmental Health Division",
+    jurisdiction: "county",
+    url: ["https://www.cayugacounty.gov/439/Food-Program"],
+  },
+  chautauqua: {
+    authority: "Chautauqua County Health Department",
+    jurisdiction: "county",
+    url: ["https://chautauquacountyny.gov/environmental-health/permitting"],
+  },
+  chemung: {
+    authority: "Chemung County Environmental Health Services",
+    jurisdiction: "county",
+    url: ["https://www.chemungcountyny.gov/937/New-or-Prospective-Food-Service-Operator"],
+  },
+  clinton: {
+    authority: "Clinton County Health Department",
+    jurisdiction: "county",
+    url: ["https://clintoncountyny.gov/index.php/health/businesses/food-service-establishments"],
+  },
   dutchess: {
     authority: "Dutchess County Department of Health",
     jurisdiction: "county",
@@ -161,6 +181,18 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
     jurisdiction: "county",
     url: ["https://www.nassaucountyny.gov/3029/Food-Protection"],
   },
+  niagara: {
+    authority: "Niagara County Department of Health",
+    jurisdiction: "county",
+    url: [
+      "https://downloads.niagaracounty.gov/departments/a-f/environmental_health/food_protection_information/index.php",
+    ],
+  },
+  oneida: {
+    authority: "Oneida County Health Department",
+    jurisdiction: "county",
+    url: ["https://oneidacountyny.gov/business/"],
+  },
   onondaga: {
     authority: "Onondaga County Health Department",
     jurisdiction: "county",
@@ -176,10 +208,30 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
     jurisdiction: "county",
     url: ["https://putnamcountyny.gov/health/environmental"],
   },
+  rensselaer: {
+    authority: "Rensselaer County Department of Health",
+    jurisdiction: "county",
+    url: ["https://www.renscony.gov/253/Food-Service-Sanitation"],
+  },
+  saratoga: {
+    authority: "Saratoga County Department of Health",
+    jurisdiction: "county",
+    url: ["https://www.saratogacountyny.gov/departments/health/environmental/food-service-establishments/"],
+  },
+  schenectady: {
+    authority: "Schenectady County Environmental Health Division",
+    jurisdiction: "county",
+    url: ["https://www.schenectadycountyny.gov/envi-health/permits"],
+  },
   suffolk: {
     authority: "Suffolk County Department of Health Services",
     jurisdiction: "county",
     url: ["https://suffolkcountyny.gov/Departments/Health-Services/Public-Health-Protection/Food-Protection"],
+  },
+  tompkins: {
+    authority: "Tompkins County Whole Health",
+    jurisdiction: "county",
+    url: ["https://www.tompkinscountyny.gov/All-Departments/Whole-Health/EH/Food-Program"],
   },
   ulster: {
     authority: "Ulster County Department of Health",
