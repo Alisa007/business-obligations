@@ -96,12 +96,13 @@ it.each(cases)(
     const result = evaluate(formed, { asOf });
     const items = result.items.filter(genericPermit);
     expect(items).toHaveLength(1);
-    expect(items[0]).toMatchObject({ authority, jurisdiction, url: [url] });
+    expect(items[0]).toMatchObject({ authority, jurisdiction });
+    expect(items[0]?.url?.[0]).toBe(url);
     const i = items[0]!;
     const start = planLaunch(p, { startDate: asOf });
-    expect(start.steps.find((s) => s.item.id === i.id)?.item.url).toEqual([url]);
-    expect(localize(result, es).items.find((x) => x.id === i.id)?.url).toEqual([url]);
-    expect(localizePlan(start, es).steps.find((s) => s.item.id === i.id)?.item.url).toEqual([url]);
+    expect(start.steps.find((s) => s.item.id === i.id)?.item.url?.[0]).toBe(url);
+    expect(localize(result, es).items.find((x) => x.id === i.id)?.url?.[0]).toBe(url);
+    expect(localizePlan(start, es).steps.find((s) => s.item.id === i.id)?.item.url?.[0]).toBe(url);
     expect(
       buildCalendar(formed, { from: asOf, to: "2028-01-01" }).events.some((e) => e.itemId === i.id),
     ).toBe(false);

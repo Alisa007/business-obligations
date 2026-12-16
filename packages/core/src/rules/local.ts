@@ -297,7 +297,8 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
           if (unincorporated === false) {
             return [];
           }
-          const miFood = fixedMichiganOffice && isMichiganCountyFoodLicense(it.id, p.county);
+          const miFood =
+            fixedMichiganOffice?.jurisdiction === "county" && isMichiganCountyFoodLicense(it.id, p.county);
           const wrongStateFee =
             miFood && ["eaton-mi.food-license", "isabella-mi.food-license"].includes(it.id);
           const reviewedRenewal = miFood ? fixedMichiganOffice.renewalRrule : undefined;

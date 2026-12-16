@@ -91,7 +91,7 @@ export const industryRules: Rule[] = [
       const fixedMichiganOffice = fixedMichiganRestaurantOffice(p);
       const permitOffice = fixedMichiganOffice ?? restaurantPermitOffice(p);
       const hasMichiganCountyLicense =
-        fixedMichiganOffice &&
+        fixedMichiganOffice?.jurisdiction === "county" &&
         applicable(findCounty(p.state, p.county)?.items ?? [], p).some(
           (it) =>
             !it.requiresUnincorporatedLocation &&

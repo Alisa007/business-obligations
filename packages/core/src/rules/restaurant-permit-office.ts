@@ -7,7 +7,8 @@ interface PermitOffice {
   jurisdiction: "county" | "city" | "state";
   url: string[];
   renewalRrule?: string;
-  standardFee?: readonly [number, number];
+  standardFee?: readonly [number, number] | readonly [];
+  feeThrough?: string;
   renewalPenalty?: string;
 }
 
@@ -403,7 +404,11 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
 const barryEaton: PermitOffice = {
   authority: "Barry-Eaton District Health Department",
   jurisdiction: "county",
-  url: ["https://barryeatonhealth.org/restaurants-and-other-food-establishments/"],
+  url: [
+    "https://barryeatonhealth.org/restaurants-and-other-food-establishments/",
+    "https://barryeatonhealth.org/wp-content/uploads/2026/10/FY27-EH-Fee-Schedule-1.pdf",
+  ],
+  standardFee: [795, 1328],
 };
 const branchHillsdaleStJoseph: PermitOffice = {
   authority: "Branch-Hillsdale-St. Joseph Community Health Agency",
@@ -413,7 +418,11 @@ const branchHillsdaleStJoseph: PermitOffice = {
 const centralMichigan: PermitOffice = {
   authority: "Central Michigan District Health Department",
   jurisdiction: "county",
-  url: ["https://www.cmdhd.org/planreview"],
+  url: [
+    "https://www.cmdhd.org/planreview",
+    "https://www.cmdhd.org/_files/ugd/03d0c9_c42199261e83490aae535ab36c9917d0.pdf",
+  ],
+  standardFee: [410, 725],
 };
 const northwestMichigan: PermitOffice = {
   authority: "Health Department of Northwest Michigan",
@@ -433,7 +442,11 @@ const vanBurenCass: PermitOffice = {
 const districtTen: PermitOffice = {
   authority: "District Health Department #10",
   jurisdiction: "county",
-  url: ["https://www.dhd10.org/environmental-health/food-service/establishment-licenses/"],
+  url: [
+    "https://www.dhd10.org/environmental-health/food-service/establishment-licenses/",
+    "https://www.dhd10.org/environmental-health/fee-schedule/",
+  ],
+  standardFee: [600, 600],
 };
 const ottawa: PermitOffice = {
   authority: "Ottawa County Department of Public Health",
@@ -454,6 +467,73 @@ const oakland: PermitOffice = {
     "https://www.oaklandcountymi.gov/community/health/public-health-services/environmental-health/food-safety",
   ],
   standardFee: [371, 504],
+};
+
+const midDistrict: PermitOffice = {
+  authority: "Mid-Michigan District Health Department",
+  jurisdiction: "county",
+  url: [
+    "https://www.mmdhd.org/food-program-licensing/",
+    "https://www.mmdhd.org/wp-content/uploads/2026/10/26-27-fee-schedule-basic-for-website.pdf",
+    "https://www.michigan.gov/mdard/licensing/food/service",
+  ],
+  standardFee: [],
+};
+const westDistrict: PermitOffice = {
+  authority: "Western Upper Peninsula Health Department",
+  jurisdiction: "county",
+  url: [
+    "https://www.wupdhd.org/fixed-food-establishments/",
+    "https://www.wupdhd.org/food-service-establishment-fee-schedule/",
+  ],
+  standardFee: [380, 680],
+};
+const shiawassee: PermitOffice = {
+  authority: "Shiawassee County Health Department",
+  jurisdiction: "county",
+  url: [
+    "https://shiawasseechd.net/environmental-health-fees/",
+    "https://shiawasseechd.net/wp-content/uploads/Fee-Schedule.pdf",
+  ],
+  standardFee: [401, 932],
+  feeThrough: "2026-12-31",
+};
+const tuscola: PermitOffice = {
+  authority: "Tuscola County Health Department",
+  jurisdiction: "county",
+  url: [
+    "https://www.tchd.us/food-service",
+    "https://www.tchd.us/_files/ugd/be6960_c7a9ec773c6f4f3b9f6912704599716e.pdf",
+  ],
+  standardFee: [569, 653],
+};
+const kalamazoo: PermitOffice = {
+  authority: "Kalamazoo County Health and Community Services",
+  jurisdiction: "county",
+  url: [
+    "https://www.kalcounty.gov/280/Plan-Review",
+    "https://www.kalcounty.gov/DocumentCenter/View/5787/EH-UPDATED-Fee-Schedule-2026-PDF",
+  ],
+  standardFee: [640, 640],
+};
+const macomb: PermitOffice = {
+  authority: "Macomb County Health Department",
+  jurisdiction: "county",
+  url: [
+    "https://www.macombgov.org/departments/health-department/environmental-health-services/food-safety-program/food-0",
+    "https://www.macombgov.org/departments/health-department/environmental-health-services/fee-schedule",
+  ],
+  standardFee: [437, 763],
+  feeThrough: "2026-12-31",
+};
+const detroit: PermitOffice = {
+  authority: "Detroit Health Department",
+  jurisdiction: "city",
+  url: [
+    "https://detroitmi.gov/departments/detroit-health-department/programs-and-services/food-safety/opening-or-purchasing-new-restaurant",
+    "https://detroitmi.gov/document/2026-2027-fee-schedule",
+  ],
+  standardFee: [498, 663],
 };
 
 const fixedMichiganOffices: Readonly<Record<string, PermitOffice>> = {
@@ -548,6 +628,14 @@ const fixedMichiganOffices: Readonly<Record<string, PermitOffice>> = {
     standardFee: [504, 1333],
     renewalPenalty: "The 2026 schedule lists a cumulative $100 per week from the first Monday in May.",
   },
+  clinton: midDistrict,
+  gratiot: midDistrict,
+  montcalm: midDistrict,
+  ontonagon: westDistrict,
+  shiawassee,
+  tuscola,
+  kalamazoo,
+  macomb,
   antrim: northwestMichigan,
   arenac: centralMichigan,
   barry: barryEaton,
@@ -601,6 +689,9 @@ export function fixedMichiganRestaurantOffice(p: ResolvedProfile): PermitOffice 
     return undefined;
   }
   const county = normalizeCounty(p.county);
+  if (county === "wayne" && p.inUnincorporatedArea !== true && normalizeCity(p.city) === "detroit") {
+    return detroit;
+  }
   return Object.hasOwn(fixedMichiganOffices, county) ? fixedMichiganOffices[county] : undefined;
 }
 
@@ -623,6 +714,13 @@ export function michiganFixedRestaurantCost(
   }
   const note =
     "Standard year-round for-profit license. See the county schedule for separate fees and other rates.";
+  if (
+    min === undefined ||
+    max === undefined ||
+    (office.feeThrough && (evaluationDate() ?? "9999") > office.feeThrough)
+  ) {
+    return { basis: "varies", currency: "USD", note };
+  }
   return min === max
     ? { basis: "flat", currency: "USD", amount: min, note }
     : { basis: "varies", currency: "USD", min, max, note };

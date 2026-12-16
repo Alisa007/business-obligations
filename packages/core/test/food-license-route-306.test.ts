@@ -149,13 +149,9 @@ it("retains the Ottawa risk-based fee and removes unrelated state charges from f
       localLicense,
     );
   expect(food("Ottawa", "Holland")?.cost).toMatchObject({ min: 724, max: 1001, currency: "USD" });
-  for (const [county, city] of [
-    ["Eaton", "Charlotte"],
-    ["Isabella", "Mount Pleasant"],
-    ["Jackson", "Jackson"],
-  ] as const) {
-    expect(food(county, city)?.cost).toEqual({ basis: "varies", currency: "USD" });
-  }
+  expect(food("Eaton", "Charlotte")?.cost).toMatchObject({ min: 795, max: 1328 });
+  expect(food("Isabella", "Mount Pleasant")?.cost).toMatchObject({ min: 410, max: 725 });
+  expect(food("Jackson", "Jackson")?.cost).toEqual({ basis: "varies", currency: "USD" });
 });
 
 it("does not rewrite a retail, mobile, home, caterer or temporary pathway", () => {
