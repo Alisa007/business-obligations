@@ -18,5 +18,42 @@
     "verified": {
       "on": "2026-10-16"
     }
+  },
+  {
+    "id": "transient-lodging-return-237",
+    "title": "File Oregon’s state transient lodging tax return",
+    "category": "filing",
+    "authority": "Oregon Department of Revenue",
+    "description": "If you are the responsible lodging provider or intermediary for a taxable stay, collect and report the state tax through Oregon Revenue Online. The rate is 1.5% for nights beginning in 2026 and 2.75% for nights beginning January 1, 2027, including a 1.25% nature conservation fee shown separately on lodging receipts. File and pay by the last day of the month after each calendar quarter, including zero-tax periods for registered filers. Check collection responsibility for platform bookings, exemptions and separate local taxes.",
+    "sources": ["oregon-dor-lodging-237"],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "hotel",
+            "motel",
+            "bed-and-breakfast",
+            "lodging",
+            "short-term-rental",
+            "vacation-rental",
+            "home-sharing"
+          ]
+        },
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["721110", "721191"]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-15",
+      "level": "page_only"
+    }
   }
 ]

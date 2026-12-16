@@ -115,8 +115,8 @@
     "title": "Notify the 811 center at least two working days before digging",
     "category": "filing",
     "authority": "California Division of Occupational Safety and Health",
-    "description": "Before excavating, advise the regional notification center at least 2 working days ahead (title 8, section 1541).",
-    "sources": ["dir-title8-1541"],
+    "description": "If work involves excavation, delineate the work area and notify the regional 811 center at least two working days and no more than 14 calendar days ahead, not counting the notification date in the two working days. Check the operator responses before you start. Government Code sections 4216.2 and 4216.3 have separate emergency and agreement procedures.",
+    "sources": ["ca-gov-4216-2", "ca-gov-4216-3", "dir-title8-1541"],
     "appliesWhen": {
       "all": [
         {
@@ -135,11 +135,12 @@
       "frequency": "per_event"
     },
     "verified": {
-      "on": "2026-12-04"
+      "on": "2026-12-15",
+      "level": "check"
     },
     "jurisdiction": "state",
     "state": "CA",
-    "reason": "The project involves digging"
+    "reason": "The project may involve digging"
   },
   {
     "id": "ca-dosh-permit",
@@ -194,5 +195,85 @@
     },
     "jurisdiction": "federal",
     "reason": "Business reports potential impacts on federally listed species"
+  },
+  {
+    "id": "ca-residential-framing-fall-protection",
+    "title": "Check California fall protection for residential-type framing",
+    "category": "recordkeeping",
+    "authority": "Cal/OSHA",
+    "description": "For covered wood or light-gauge steel framing, California section 1716.2 sets fall protection requirements for specified framing tasks at six feet or more. Use the rule for the task and surface; alternative plans are allowed only under the conditions in the standard. Roof-deck framing is not the same as installing roofing materials.",
+    "sources": ["ca-title8-1716-2-259"],
+    "appliesWhen": {
+      "all": [
+        {
+          "field": "state",
+          "op": "==",
+          "value": "CA"
+        },
+        {
+          "group": "employees"
+        },
+        {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration"]
+        },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": ["residential-type-framing"]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-15",
+      "level": "check"
+    },
+    "jurisdiction": "state",
+    "state": "CA",
+    "reason": "Employees perform covered residential-type framing"
+  },
+  {
+    "id": "ca-residential-roofing-fall-protection",
+    "title": "Check California fall protection for residential-type roofing",
+    "category": "recordkeeping",
+    "authority": "Cal/OSHA",
+    "description": "Use California section 1731 for covered residential roof installation, removal or replacement. It specifies protection at a fall distance of six feet or more on slopes through 7:12 and protection regardless of height on steeper slopes. Roof-deck construction is excluded from this roofing rule; check the framing standard for that work.",
+    "sources": ["ca-title8-1731-259"],
+    "appliesWhen": {
+      "all": [
+        {
+          "field": "state",
+          "op": "==",
+          "value": "CA"
+        },
+        {
+          "group": "employees"
+        },
+        {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["roofing"]
+        },
+        {
+          "field": "buildingUse",
+          "op": "==",
+          "value": "residential"
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-15",
+      "level": "check"
+    },
+    "jurisdiction": "state",
+    "state": "CA",
+    "reason": "Employees perform covered residential-type roofing"
   }
 ]

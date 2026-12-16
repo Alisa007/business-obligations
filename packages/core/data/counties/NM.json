@@ -374,6 +374,36 @@
       {
         "template": "county-nm-business-personal-property",
         "sources": ["abqjournal-71874"]
+      },
+      {
+        "id": "nm-santa-fe-county-minimum-wage-264",
+        "title": "Use the phased Santa Fe County living wage dates",
+        "category": "payment",
+        "authority": "Santa Fe County",
+        "description": "For covered businesses in unincorporated Santa Fe County, the county lists $15.40 per hour until the applicable change to $17.50. Its implementation schedule applies $17.50 on January 2, 2027 for employers with 26 or more employees and March 1, 2027 for employers with 25 or fewer. Do not use the City of Santa Fe’s January 1 start date for the county.",
+        "sources": ["nm-santa-fe-county-minimum-wage-264-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free"
+        },
+        "verified": {
+          "on": "2026-12-15"
+        },
+        "obligationType": "minimum_wage"
       }
     ]
   },

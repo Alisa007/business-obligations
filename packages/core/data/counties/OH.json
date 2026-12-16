@@ -371,16 +371,15 @@
         "title": "Obtain a Butler County vendor license",
         "category": "license",
         "authority": "Butler County Auditor",
-        "description": "Businesses selling taxable goods or services in Butler County must obtain an Ohio vendor license; the current one-time application fee is $50.",
-        "sources": ["cms3-4cc50", "tax-a9fac"],
+        "description": "For taxable sales from a fixed Butler County location, apply for the county vendor license. The application fee is $50 per location, with no annual renewal fee. Vendors without a fixed location should check Ohio’s separate transient vendor license.",
+        "sources": ["cms3-4cc50", "ohio-vendor-license-statute-231"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
           "value": ["retail"]
         },
         "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
+          "frequency": "once"
         },
         "fee": {
           "basis": "flat",

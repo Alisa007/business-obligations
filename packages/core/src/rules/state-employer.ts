@@ -1,16 +1,39 @@
 import { stateInfo as info } from "../data";
 import { penaltyOf } from "../fee";
 import { addDays } from "../iso";
+import { stateNewHire } from "./state-new-hire";
+import { quarterlyPayrollReports } from "./state-quarterly-payroll";
 import type { ItemDraft, Presence, ResolvedProfile, Rule } from "../types";
 
 const FREE = (note: string) => ({ basis: "free" as const, amount: 0, currency: "USD" as const, note });
 const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
 const CONDITIONAL = { kind: "prompt", verificationLevel: "page_only" } as const;
+const PA_NEW_HIRES = "https://business.pa.gov/operate/hiring-workers/new-hire-reporting-requirements/";
+const QUARTERLY_MONTHS = "FREQ=YEARLY;BYMONTH=1,4,7,10";
+const QUARTER_END = `${QUARTERLY_MONTHS};BYMONTHDAY=-1`;
+const NEXT_MONDAY = ";X-WEEKEND=NEXT-MONDAY";
+const BUSINESS_DAY_DEADLINE =
+  "Quarter-end reporting: next month-end; weekends and legal holidays roll forward";
+const CONFIRM_HOLIDAYS =
+  "Confirm legal holidays with the filing agency; calendar dates adjust weekends only.";
 const CA_EDD_REG = "https://edd.ca.gov/en/payroll_taxes/step-1-register-as-an-employer/";
 
 export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
   const s = info(x.state);
   const n = x.employeeCount;
+  const newHire = stateNewHire[x.state];
+  const quarterlyReport = quarterlyPayrollReports[x.state];
+  const rollWeekend = x.state === "CA" || x.state === "FL" || quarterlyReport?.weekendRollForward;
+  const dueDay = quarterlyReport?.dueDay ?? -1;
+  const quarterRRule = `${QUARTERLY_MONTHS};BYMONTHDAY=${String(dueDay)}${rollWeekend ? NEXT_MONDAY : ""}`;
+  const quarterlyDeadline = quarterlyReport?.deadline ?? (rollWeekend ? BUSINESS_DAY_DEADLINE : undefined);
+  const ui = s.unemployment;
+  const uiParameters = ui.parametersSource;
+  const reportSources = quarterlyReport?.url ?? s.links.uiRegistration;
+  const uiSources = uiParameters ? [...new Set([...reportSources, uiParameters.url])] : reportSources;
+  const rateDescription = ui.assignedRateOnly
+    ? "use the contribution rate assigned to your employer account."
+    : `${ui.newEmployerRate === null ? "new employers pay the industry average rate" : `new employers pay ${String(ui.newEmployerRate)}%`}, and experience-rated rates range from ${String(ui.minRate)}% to ${String(ui.maxRate)}%.`;
   const reason = `${String(n)} employee${n === 1 ? "" : "s"} in ${s.name}`;
   const items: ItemDraft[] = [
     {
@@ -32,19 +55,19 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       jurisdiction: "state",
       state: x.state,
       authority: s.labor.name,
-      description: `Quarterly wage report and contribution payment. ${s.name} taxes the first $${s.unemployment.wageBase.toLocaleString("en-US")} of each employee's wages (${String(s.unemployment.year)}); ${
-        s.unemployment.newEmployerRate === null
-          ? "new employers pay the industry average rate"
-          : `new employers pay ${String(s.unemployment.newEmployerRate)}%`
-      }, and experience-rated rates range from ${String(s.unemployment.minRate)}% to ${String(s.unemployment.maxRate)}%.${s.unemployment.note ? ` ${s.unemployment.note}` : ""}`,
-      rrule:
-        "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1" + (x.state === "CA" ? ";X-WEEKEND=NEXT-MONDAY" : ""),
-      ...(s.unemployment.newEmployerRate !== null
+      description:
+        `Quarterly wage report and contribution payment. ${s.name} taxes the first $${ui.wageBase.toLocaleString("en-US")} of each employee's wages (${String(ui.year)}); ${rateDescription}${ui.note ? ` ${ui.note}` : ""}` +
+        (quarterlyReport ? ` ${quarterlyReport.description}` : "") +
+        (quarterlyReport?.weekendRollForward ? ` ${CONFIRM_HOLIDAYS}` : ""),
+      rrule: quarterRRule,
+      ...(quarterlyDeadline ? { deadline: quarterlyDeadline } : {}),
+      ...(quarterlyReport?.formId ? { formId: quarterlyReport.formId } : {}),
+      ...(!ui.assignedRateOnly && ui.newEmployerRate !== null
         ? {
             cost: {
               basis: "percent" as const,
-              rate: s.unemployment.newEmployerRate,
-              base: s.unemployment.wageBase,
+              rate: ui.newEmployerRate,
+              base: ui.wageBase,
               estimate: true,
               note: "New-employer rate on wages up to the wage base, per employee; experience rating changes it after the first years.",
               currency: "USD" as const,
@@ -53,7 +76,12 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
         : {}),
       ...penaltyOf({ penalty: s.penalties.unemployment }),
       reason,
-      url: s.links.uiRegistration,
+      url: uiSources,
+      ...(uiParameters
+        ? {
+            provenance: { confidence: "checked", checkedOn: uiParameters.checkedOn, sources: uiSources },
+          }
+        : {}),
     },
     {
       title:
@@ -70,7 +98,8 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       description:
         x.state === "CA"
           ? "Report each new employee who works in California to EDD within 20 calendar days of their first day performing services for pay. Also report rehires after at least 60 consecutive days of separation within 20 calendar days of their return to paid work. File Form DE 34 through e-Services for Business or use the other EDD filing options."
-          : "Federal law requires reporting each new hire within 20 days of hire (some states require sooner).",
+          : (newHire?.description ??
+            "Federal law requires reporting each new hire within 20 days of hire (some states require sooner)."),
       frequency: "per_event",
       cost: FREE("There is no fee to report a new hire."),
       ...penaltyOf({ penalty: s.penalties.newHire }),
@@ -79,7 +108,9 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       url:
         x.state === "CA"
           ? ["https://edd.ca.gov/new_hire_reporting"]
-          : ["https://www.acf.hhs.gov/css/employers"],
+          : x.state === "PA"
+            ? [PA_NEW_HIRES]
+            : [newHire?.url ?? "https://www.acf.hhs.gov/css/employers"],
     },
   ];
   if (x.state === "CA") {
@@ -108,7 +139,7 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
     const report = items.find((item) => item.category === "payment")!;
     report.description +=
       " File DE 9 and DE 9C even in quarters without payroll while the account remains open. File and pay electronically unless EDD has approved a DE 1245W waiver. For covered employers, pay California Employment Training Tax with UI: 0.1% on the first $7,000 per employee in 2026 and 2027. Check your EDD rate notice for exceptions.";
-    report.deadline = "Quarter-end reporting: next month-end; weekends and legal holidays roll forward";
+    report.deadline = BUSINESS_DAY_DEADLINE;
     report.url = [
       "https://edd.ca.gov/en/payroll_taxes/due_dates_calendar/",
       "https://edd.ca.gov/en/payroll_taxes/tax-rated-employers",
@@ -142,7 +173,9 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       state: x.state,
       authority: s.revenue.name,
       description:
-        "Withhold state income tax from wages and remit on the assigned deposit schedule; file annual reconciliation and W-2s.",
+        x.state === "NY"
+          ? "Withhold applicable New York, New York City and Yonkers tax. Report it on the quarterly NYS-45 and use the New York withholding deposit instructions for remittance between returns."
+          : "Withhold state income tax from wages and remit on the assigned deposit schedule; file annual reconciliation and W-2s.",
       frequency: "once",
       cost: FREE("There is no fee to register; the tax withheld is remitted on the deposit schedule."),
       reason: `${s.name} levies income tax on wages; ${reason}`,
@@ -192,13 +225,20 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       jurisdiction: "state",
       state: x.state,
       authority: s.paidLeave.agency,
-      description: s.paidLeave.description,
+      description:
+        x.state === "OR"
+          ? "Report and remit applicable Paid Leave Oregon contributions as part of the same combined quarterly payroll filing (Form OQ), not a separate return."
+          : x.state === "MN"
+            ? "Use the same quarterly wage detail report for Minnesota Paid Leave and unemployment insurance. Pay any applicable Paid Leave premium separately by the same due date. Confirm legal holidays with the filing agency; calendar dates adjust weekends only."
+            : s.paidLeave.description,
       ...(x.state === "CA"
         ? {
             frequency: "ongoing" as const,
             deadline: "Deposit on the EDD schedule assigned from federal timing and California withholding",
           }
-        : { rrule: "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1" }),
+        : x.state === "OR" || x.state === "MN"
+          ? { rrule: quarterRRule, deadline: BUSINESS_DAY_DEADLINE }
+          : { rrule: QUARTER_END }),
       cost: VARIES("Contributions are a share of payroll at the program's rate."),
       reason: `${s.name} has a mandatory paid leave/disability program; ${reason}`,
       url:
@@ -207,7 +247,11 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
               "https://edd.ca.gov/en/payroll_taxes/timely_payroll_tax_deposits",
               "https://edd.ca.gov/en/payroll_taxes/tax-rated-employers",
             ]
-          : s.links.laborPosters,
+          : x.state === "OR"
+            ? ["https://paidleave.oregon.gov/resources/common-questions.html"]
+            : x.state === "MN"
+              ? ["https://ui.mn.gov/employers/wages-taxes/reports-payments/due-dates.jsp"]
+              : s.links.laborPosters,
     });
   }
   return items;
