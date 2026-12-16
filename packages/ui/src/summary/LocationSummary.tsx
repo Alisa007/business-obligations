@@ -14,6 +14,11 @@ export interface LocationSummaryProps {
   city?: string;
   /** Use a compact summary when detailed local requirements are shown elsewhere. */
   compact?: boolean;
+  /**
+   * Translates text from the data (the titles of local items), which is in English: usually
+   * `(text) => localizeText(text, es)`, with `es` from `business-obligations/locales/es`.
+   */
+  translate?: (text: string) => string;
   /** With `compact`: no frame of its own, for use inside another card. */
   bare?: boolean;
   /** See `LaunchListProps.locale`. */
@@ -38,7 +43,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 /**
  * What is specific to the smallest place given: the city when there is one, otherwise the county, otherwise the
  * state. Everything comes from the engine's data for that one place; the state and federal rules the plan shares
- * are not repeated. Text from the data (titles, agency names) is shown as it is, in English.
+ * are not repeated. Text from the data is in English: pass `translate` for item titles; agency names stay as written.
  */
 export function LocationSummary(props: LocationSummaryProps) {
   return (
@@ -48,7 +53,14 @@ export function LocationSummary(props: LocationSummaryProps) {
   );
 }
 
-function LocationSummaryBody({ state, county, city, compact = false, bare = false }: LocationSummaryProps) {
+function LocationSummaryBody({
+  state,
+  county,
+  city,
+  compact = false,
+  bare = false,
+  translate = (text) => text,
+}: LocationSummaryProps) {
   const { m, date } = useI18n();
   const stateData = (STATES as Partial<typeof STATES>)[state];
   const local = city ? findCity(state, city, county) : county ? findCounty(state, county) : undefined;
@@ -89,7 +101,7 @@ function LocationSummaryBody({ state, county, city, compact = false, bare = fals
               {items.map((item) => (
                 <li key={item.id}>
                   <Text fontSize="sm">
-                    <ExternalLink url={item.url}>{item.title}</ExternalLink>
+                    <ExternalLink url={item.url}>{translate(item.title)}</ExternalLink>
                   </Text>
                 </li>
               ))}
@@ -135,7 +147,7 @@ function LocationSummaryBody({ state, county, city, compact = false, bare = fals
               <ul style={{ margin: 0, paddingLeft: 20 }}>
                 {local.items.map((item) => (
                   <li key={item.id}>
-                    <ExternalLink url={item.url}>{item.title}</ExternalLink>{" "}
+                    <ExternalLink url={item.url}>{translate(item.title)}</ExternalLink>{" "}
                     <Text color="placeholder-color">· {item.authority}</Text>
                   </li>
                 ))}

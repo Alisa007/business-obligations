@@ -5,6 +5,11 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Fixed
+
+- **i18n:** the home occupation permit for a home-based business, and its fee note, were shown in English in Spanish plans.
+- **data:** the source link check now reads every data file, including the source registries where most addresses are kept.
+
 ## [0.23.1] - 2026-12-15
 
 ### Changed

@@ -6,6 +6,10 @@ import type { Catalog } from "../../i18n";
  */
 export const localPatterns: NonNullable<Catalog["patterns"]> = [
   [
+    "Obtain home occupation permit from {1} planning/zoning",
+    "Obtener el permiso de actividad en el hogar de planificación y zonificación de {1}",
+  ],
+  [
     "Review applicable local licenses and permits in {1}",
     "Revisar las licencias y permisos locales aplicables en {1}",
   ],

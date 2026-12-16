@@ -2,7 +2,7 @@ import type { Messages } from "./types";
 
 export const en: Messages = {
   fileFormation: "File formation",
-  readyToOperate: "Ready to operate",
+  readyToOperate: "Ready to operate (estimate)",
   progress: "Progress",
   savedInBrowser: "Saved in this browser",
   knownFees: "Known fees",

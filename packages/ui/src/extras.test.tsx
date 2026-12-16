@@ -272,3 +272,19 @@ describe("applyTheme", () => {
     }
   });
 });
+
+describe("LocationSummary translation", () => {
+  it("passes item titles through the host's translation", () => {
+    const html = render(
+      <LocationSummary
+        state="AK"
+        county="Anchorage"
+        city="Anchorage"
+        compact
+        bare
+        translate={() => "Revisar"}
+      />,
+    );
+    expect(html).toContain(">Revisar<");
+  });
+});
