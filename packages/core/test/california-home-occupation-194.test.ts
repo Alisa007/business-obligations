@@ -42,7 +42,7 @@ const rows = [
     "Fairfield",
     "Solano",
     "File Fairfield’s Home Occupation Permit as a Fairfield resident business",
-    "https://www.fairfield.ca.gov/government/city-departments/community-development/building-safety/business-license",
+    "https://www.fairfield.ca.gov/government/city-departments/community-development/economic-development/business-licensing",
     "fee does not apply",
   ],
   [

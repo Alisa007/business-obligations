@@ -83,7 +83,10 @@ describe("California business-license renewals and the Sacramento rental registe
     const general: BusinessProfile = { state: "CA", city, county, entityType: "llc", naics: "531110" };
     const p = scope === "str" ? { ...general, activities: ["short-term-rental"] } : general;
     const item = find(p, title);
-    expect(item).toMatchObject({ jurisdiction: "city", provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) } });
+    expect(item).toMatchObject({
+      jurisdiction: "city",
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
+    });
     expect(item?.description).toContain(detail);
     if (scope === "license") {
       expect(item?.obligationType).toBe("business_license");

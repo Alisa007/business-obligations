@@ -79,7 +79,7 @@ const rows = [
     "Mendocino",
     "Mendocino",
     "Use Mendocino County’s home occupation business-license checklist",
-    "https://www.mendocinocounty.gov/home/showpublisheddocument/75595/639034640735200000#page=1",
+    "https://www.mendocinocounty.gov/All-Departments/Planning-And-Building-Services/Planning",
     "county",
     "Ukiah",
   ],

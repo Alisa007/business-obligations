@@ -15,6 +15,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - **data:** Hidden Hills' license and fee are confirmed from its municipal code; Calipatria, Laguna Woods, Buellton and Rolling Hills say what their official pages show now.
 - **data:** corrected business license fees or late fees for Carmel, Dublin, Eastvale, Glendale, Highland, Irvine, Inglewood and Yuba City against each city's own page.
 - **data:** ABC license fees name the 3.31% increase from January 1, 2027; county business property statements cite Revenue and Taxation Code section 463; Roseville says its code and web page disagree on the late penalty.
+- **data:** repaired or removed dead California source links (Fairfield, Manhattan Beach, Alameda, Eastvale, Mendocino and the state cottage food page).
 
 ## [0.23.3] - 2026-12-16
 
