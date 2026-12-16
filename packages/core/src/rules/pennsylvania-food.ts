@@ -8,6 +8,7 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     conway: "Conway Borough",
     monaca: "Monaca Borough",
   },
+  butler: { butler: "Butler City" },
   carbon: {
     bowmanstown: "Bowmanstown Borough",
     "jim thorpe": "Jim Thorpe Borough",
@@ -16,6 +17,19 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     palmerton: "Palmerton Borough",
     weatherly: "Weatherly Borough",
   },
+  crawford: { titusville: "Titusville City" },
+  lebanon: {
+    cornwall: "Cornwall Borough",
+    lebanon: "Lebanon City",
+    "west lebanon": "West Lebanon Township",
+  },
+  mercer: {
+    farrell: "Farrell City",
+    hermitage: "Hermitage City",
+    sharon: "Sharon City",
+    sharpsville: "Sharpsville Borough",
+  },
+  warren: { warren: "Warren City" },
 };
 
 const directory =
@@ -26,9 +40,16 @@ export function pennsylvaniaMunicipalFoodOffice(p: ResolvedProfile): string | un
     return undefined;
   }
   const county = normalizeCounty(p.county);
-  const city = normalizeCity(p.city).replace(/ borough$/, "");
+  const city = normalizeCity(p.city);
   const offices = Object.hasOwn(municipalFoodOffices, county) ? municipalFoodOffices[county] : undefined;
-  return offices && Object.hasOwn(offices, city) ? offices[city] : undefined;
+  if (!offices) {
+    return undefined;
+  }
+  const name = city.replace(/ (?:borough|city|township|twp)$/, "");
+  const office = Object.hasOwn(offices, name) ? offices[name] : undefined;
+  return office && (city === name || city.replace(/ twp$/, " township") === normalizeCity(office))
+    ? office
+    : undefined;
 }
 
 export const pennsylvaniaMunicipalFoodRule: Rule = {

@@ -264,7 +264,13 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
       const j = lookup(p.state, p.county)!;
       return applicable(j.items, p)
         .filter((it) => countyItemAtPlace(it, p))
-        .filter((it) => !(it.id.endsWith(".food-license") && pennsylvaniaMunicipalFoodOffice(p)))
+        .filter(
+          (it) =>
+            !(
+              (it.id.endsWith(".food-license") || it.id === "butler-pa.retail-food-license") &&
+              pennsylvaniaMunicipalFoodOffice(p)
+            ),
+        )
         .filter((it) => matchesCaliforniaCountyServiceArea(it.id, p))
         .flatMap((it): ItemDraft[] => {
           const alamedaLicense = p.state === "CA" && it.id === "alameda-ca.business-license";
