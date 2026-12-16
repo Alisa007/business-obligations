@@ -13305,6 +13305,36 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "ventura-county-dance-283",
+        "title": "Check Ventura County’s regulatory license for dance halls",
+        "category": "permit",
+        "authority": "Ventura County Sheriff’s Office",
+        "description": "For a covered dance hall in unincorporated Ventura County, confirm the regulatory business license with the Sheriff’s Office. It is distinct from the county business tax certificate and from permits issued by an incorporated city.",
+        "sources": ["ventura-county-dance-283-source-1", "ventura-county-dance-283-source-2"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["public-entertainment", "event-venue"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
