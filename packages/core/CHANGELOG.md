@@ -16,6 +16,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - **data:** corrected business license fees or late fees for Carmel, Dublin, Eastvale, Glendale, Highland, Irvine, Inglewood and Yuba City against each city's own page.
 - **data:** ABC license fees name the 3.31% increase from January 1, 2027; county business property statements cite Revenue and Taxation Code section 463; Roseville says its code and web page disagree on the late penalty.
 - **data:** repaired or removed dead California source links (Fairfield, Manhattan Beach, Alameda, Eastvale, Mendocino and the state cottage food page).
+- **data:** re-checked 50 California city records last compared in October, and cited Lake Forest's own page for its no-business-license statement.
 
 ## [0.23.3] - 2026-12-16
 

@@ -43,7 +43,7 @@ const rows = [
     "Lake Forest",
     "Orange",
     "local-licenses",
-    "https://cms2.revize.com/revize/lakeforest/Documents/Departments/Community%20Development/Planning/Plans%20and%20Standard%20Guidelines/Other%20General%20Plan%20Documents/General%20Plan%20Annual%20Progress%20Report%202025.pdf#page=18",
+    "https://www.lakeforestca.gov/departments/economic_development/resources/regulations_permits.php",
   ],
   ["Paradise", "Butte", "business-license", "https://www.paradiseca.gov/1417/Business-License-Information"],
 ] as const;
