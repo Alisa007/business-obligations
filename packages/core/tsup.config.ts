@@ -25,6 +25,8 @@ export default defineConfig([
     esbuildOptions(options) {
       // Shorten local bindings while preserving purity annotations for downstream tree shaking.
       options.minifyIdentifiers = true;
+      // Emit the same localized text without redundant ASCII escape sequences.
+      options.charset = "utf8";
     },
     esbuildPlugins: [compactLocalData(import.meta.dirname), compactMessages()],
     target: "es2022",
