@@ -82,9 +82,15 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-4cb37"],
-    "note": "The Iowa Department of Revenue's current local hotel/motel tax list confirms a 7% local tax in the Appanoose County unincorporated area; other county-level obligations were not checked.",
+    "note": "The Iowa Department of Revenue's current local hotel/motel tax list confirms a 7% local tax in the Appanoose County unincorporated area.",
     "idPrefix": "appanoose-ia",
     "items": [
+      {
+        "template": "county-ia-food-license-2",
+        "authority": "ADLM Counties Environmental Public Health",
+        "sources": ["adlmenv-food", "dial-7efe6"],
+        "verified": { "on": "2026-12-16" }
+      },
       {
         "template": "county-ia-hotel-motel-tax-return",
         "sources": ["revenue-cf9a8"]
@@ -301,7 +307,7 @@
     "items": [
       {
         "template": "county-ia-food-license-2",
-        "sources": ["dial-46c19", "butlercountyio-42311"]
+        "sources": ["dial-46c19", "dial-7efe6"]
       }
     ]
   },
@@ -432,9 +438,15 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-4cb37"],
-    "note": "The Iowa Department of Revenue's current local hotel/motel tax list confirms a 7% local tax in the Cerro Gordo County unincorporated area; other county-level obligations were not checked.",
+    "note": "The Iowa Department of Revenue's current local hotel/motel tax list confirms a 7% local tax in the Cerro Gordo County unincorporated area.",
     "idPrefix": "cerro-gordo-ia",
     "items": [
+      {
+        "template": "county-ia-food-license-2",
+        "authority": "Cerro Gordo County Department of Public Health",
+        "sources": ["cghealth-food-license", "dial-7efe6"],
+        "verified": { "on": "2026-12-16" }
+      },
       {
         "template": "county-ia-hotel-motel-tax-return",
         "sources": ["revenue-cf9a8"]
@@ -625,7 +637,8 @@
     "items": [
       {
         "template": "county-ia-food-license",
-        "sources": ["bentoncountyia-84e5b", "dial-c8f71", "dial-5255e"]
+        "authority": "ADLM Counties Environmental Public Health",
+        "sources": ["adlmenv-food", "dial-7efe6"]
       }
     ]
   },
@@ -696,7 +709,8 @@
     "items": [
       {
         "template": "county-ia-food-license",
-        "sources": ["bentoncountyia-84e5b", "dial-c8f71", "dial-5255e"]
+        "authority": "Lee County Health Department",
+        "sources": ["lee-ia-food-inspections", "dial-7efe6"]
       }
     ]
   },
@@ -1072,9 +1086,9 @@
         "id": "food-license",
         "title": "Obtain and renew a Henry County food establishment license",
         "category": "license",
-        "authority": "Iowa Department of Inspections, Appeals, & Licensing",
-        "description": "Food establishments operating in Henry County must obtain the applicable Iowa food license before operating and renew it annually under the state food inspection program.",
-        "sources": ["henrycounty-7b61e", "dial-c8f71"],
+        "authority": "Lee County Health Department",
+        "description": "Food establishments operating in Henry County must obtain the applicable Iowa food establishment license before operating and renew it annually.",
+        "sources": ["lee-ia-food-inspections", "dial-7efe6"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
@@ -1384,9 +1398,15 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-4cb37"],
-    "note": "The Iowa Department of Revenue's current local hotel/motel tax list confirms a 7% local tax in the Lee County unincorporated area; other county-level obligations were not checked.",
+    "note": "The Iowa Department of Revenue's current local hotel/motel tax list confirms a 7% local tax in the Lee County unincorporated area.",
     "idPrefix": "lee-ia",
     "items": [
+      {
+        "template": "county-ia-food-license-2",
+        "authority": "Lee County Health Department",
+        "sources": ["lee-ia-food-inspections", "dial-7efe6"],
+        "verified": { "on": "2026-12-16" }
+      },
       {
         "template": "county-ia-hotel-motel-tax-return",
         "sources": ["revenue-cf9a8"]
@@ -1456,7 +1476,8 @@
     "items": [
       {
         "template": "county-ia-food-license",
-        "sources": ["bentoncountyia-84e5b", "dial-c8f71", "dial-5255e"]
+        "authority": "ADLM Counties Environmental Public Health",
+        "sources": ["adlmenv-food", "dial-7efe6"]
       }
     ]
   },
@@ -1630,7 +1651,8 @@
     "items": [
       {
         "template": "county-ia-food-license",
-        "sources": ["bentoncountyia-84e5b", "dial-c8f71", "dial-5255e"]
+        "authority": "ADLM Counties Environmental Public Health",
+        "sources": ["adlmenv-food", "dial-7efe6"]
       }
     ]
   },
@@ -2149,9 +2171,9 @@
         "id": "food-license",
         "title": "Obtain and renew a Van Buren County food establishment license",
         "category": "license",
-        "authority": "Iowa Department of Inspections, Appeals, & Licensing",
-        "description": "Food establishments operating in Van Buren County must obtain the applicable Iowa food license before operating and renew it annually under the state food inspection program.",
-        "sources": ["dial-c8f71", "dial-7efe6"],
+        "authority": "Lee County Health Department",
+        "description": "Food establishments operating in Van Buren County must obtain the applicable Iowa food establishment license before operating and renew it annually.",
+        "sources": ["lee-ia-food-inspections", "dial-7efe6"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
