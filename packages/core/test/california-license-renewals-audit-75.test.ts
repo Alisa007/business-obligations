@@ -37,7 +37,10 @@ describe("California annual local license schedules", () => {
   it.each(cases)("uses the separate city rule for %s", (city, county, title, detail, schedule) => {
     const profile: BusinessProfile = { state: "CA", city, county, entityType: "llc", naics: "541511" };
     const item = getItem(profile, title);
-    expect(item).toMatchObject({ jurisdiction: "city", provenance: { checkedOn: asOf } });
+    expect(item).toMatchObject({
+      jurisdiction: "city",
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
+    });
     expect(item?.description).toContain(detail);
     expect(getItem({ ...profile, inUnincorporatedArea: true }, title)).toBeUndefined();
     const dates = buildCalendar(profile, { from: "2026-12-20", to: "2027-08-31" })

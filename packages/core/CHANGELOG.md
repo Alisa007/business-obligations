@@ -22,6 +22,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - **data:** corrected Hemet, El Cajon, Fontana, Fountain Valley and Richmond fees, penalties and dates against official documents; removed figures no official source states.
 - **data:** CSLB locksmith and C-61 specialty classifications now show for their own NAICS trade codes, not only 238990.
 - **data:** seven California CalGOLD permit prompts now show only for the trades their own agency pages cover (for example, medical device registration no longer shows to restaurants).
+- **data:** confirmed city license figures in Los Angeles, Orange, San Diego and Riverside counties against city codes and documents, and replaced Chula Vista's dead source.
 
 ## [0.23.3] - 2026-12-16
 
