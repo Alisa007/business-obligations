@@ -5715,8 +5715,9 @@
           "text": "Before the certificate expires"
         },
         "fee": {
-          "basis": "varies",
-          "note": "A registration fee set by the city, not a business license tax; a 2023 city audit and a local chamber article put the first-time amount at about $262."
+          "basis": "flat",
+          "amount": 363,
+          "note": "First registration; the annual renewal is $121."
         },
         "penalty": {
           "basis": "not_stated",
@@ -5725,7 +5726,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-10"
+          "on": "2026-12-16"
         },
         "obligationType": "business_license",
         "appliesWhen": {
@@ -6682,13 +6683,13 @@
           "note": "The city's page does not publish fee amounts: application fees vary by business category; a $15 move fee applies to a change of location."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
+          "basis": "percent",
+          "rate": 50,
+          "percentPerMonth": 10,
+          "note": "10% of the business tax due for each month late, up to 50%."
         },
         "verified": {
-          "on": "2026-12-09"
+          "on": "2026-12-16"
         },
         "obligationType": "business_license"
       },
@@ -6853,16 +6854,15 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "About $76 for a small team and $152 for a larger team on a new license, with renewals at about $76 and $102, each including the $4 state ADA fee."
+          "note": "$78.37 for a new license or renewal with fewer than 10 employees. With 10 or more, $156.88 new and $105.23 to renew. Each includes the $4 state ADA fee."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
+          "basis": "flat",
+          "amount": 70.45,
+          "note": "For a renewal, assessed 60 days after expiration; it accrues again each year. Late new applications start at $111."
         },
         "verified": {
-          "on": "2026-12-09"
+          "on": "2026-12-16"
         },
         "obligationType": "business_license"
       },
@@ -29735,17 +29735,17 @@
         "category": "license",
         "authority": "City of Dublin Business Licensing",
         "description": "Submit the city’s new application for a business based in Dublin or a business based elsewhere that conducts covered activity within Dublin. If your business is based at a Dublin residence, attach the Home Occupation Supplemental Questionnaire. Use the separate renewal process for an existing registration.",
-        "sources": ["dublin-city-license-application-192"],
+        "sources": ["dublin-city-license-application-192", "dublin-ca-gov-bl"],
         "schedule": {
           "frequency": "once"
         },
         "fee": {
           "basis": "flat",
-          "note": "New license; renewals are $29, plus the $4 CASp fee.",
-          "amount": 108
+          "amount": 111,
+          "note": "New license from July 1, 2026; renewals are $30, plus the $4 CASp fee."
         },
         "verified": {
-          "on": "2026-12-13",
+          "on": "2026-12-16",
           "level": "page_only"
         },
         "obligationType": "business_license",
@@ -29991,16 +29991,16 @@
         },
         "fee": {
           "basis": "flat",
-          "note": "New application fee including the $4 state CASp fee.",
+          "note": "New application fee including the $4 state CASp fee; a renewal is $44.",
           "amount": 114
         },
         "penalty": {
           "basis": "flat",
-          "amount": 60,
-          "note": "Late fee after 30 days for a renewal (third-party listing; confirm with the city)."
+          "amount": 40,
+          "note": "Late fee for a renewal received 30 days after expiration."
         },
         "verified": {
-          "on": "2026-12-10",
+          "on": "2026-12-16",
           "level": "page_only"
         },
         "obligationType": "business_license"
@@ -30320,8 +30320,8 @@
         },
         "fee": {
           "basis": "flat",
-          "note": "Standard base fee per year plus the $4 state disability-access fee; gross-receipts rates apply to some classes.",
-          "amount": 58
+          "note": "Standard base service fee for 2026, plus the $4 state disability-access fee; gross-receipts rates apply to some classes.",
+          "amount": 61
         },
         "penalty": {
           "basis": "not_stated",
@@ -30330,7 +30330,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-04",
+          "on": "2026-12-16",
           "level": "page_only"
         },
         "obligationType": "business_license"
@@ -35450,7 +35450,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "The city lists a $629 commercial application total and a $704 home-occupation application total, plus separate fees for some activities."
+          "note": "The city lists a $704 application total for a commercial location and $123 for a home occupation, each including the $4 state fee. Other license types have their own fees."
         },
         "penalty": {
           "basis": "not_stated",
@@ -35459,7 +35459,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-10"
+          "on": "2026-12-16"
         },
         "obligationType": "business_license"
       },
@@ -45217,7 +45217,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "New fixed-location licenses have a $352 application fee, home occupations $150, and in-and-about licenses $28; annual tax also varies."
+          "note": "New fixed-location licenses have a $352 application fee and new home occupations $150. An in-and-about license has a $44 application fee. Renewal is $44 plus a tax on gross revenue."
         },
         "penalty": {
           "basis": "not_stated",
@@ -45225,7 +45225,10 @@
             "ref": "the-city-page-does-not-state-one"
           }
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2026-12-16"
+        }
       },
       {
         "id": "carmel-ca.city-lodging-tax-filing",

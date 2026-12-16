@@ -13,6 +13,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 ### Changed
 
 - **data:** Hidden Hills' license and fee are confirmed from its municipal code; Calipatria, Laguna Woods, Buellton and Rolling Hills say what their official pages show now.
+- **data:** corrected business license fees or late fees for Carmel, Dublin, Eastvale, Glendale, Highland, Irvine, Inglewood and Yuba City against each city's own page.
 
 ## [0.23.3] - 2026-12-16
 

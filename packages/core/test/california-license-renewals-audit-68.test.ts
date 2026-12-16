@@ -82,7 +82,7 @@ describe("California city licensing process and timing", () => {
     expect(item).toMatchObject({
       jurisdiction: "city",
       obligationType: "business_license",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(item?.description).toContain(detail);
     expect(find({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
