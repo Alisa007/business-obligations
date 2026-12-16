@@ -4,6 +4,8 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+## [0.14.2] - 2026-12-16
+
 ### Added
 
 - **ui:** `translate` on `LocationSummary` and `ObligationsSummary`, so a host can show local item titles in its language
@@ -12,6 +14,10 @@ All notable changes to `business-obligations-ui` are documented here.
 
 - **ui:** the "All" filter showed the count of the selected level instead of every obligation
 - **ui:** the operating date in the plan summary is labelled an estimate
+
+### Fixed
+
+- bugs reported from the site (All count, Spanish gaps, operating-date label, link check)
 
 ## [0.14.1] - 2026-12-15
 
