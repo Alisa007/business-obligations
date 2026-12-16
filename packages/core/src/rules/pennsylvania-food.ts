@@ -8,6 +8,7 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     conway: "Conway Borough",
     monaca: "Monaca Borough",
   },
+  berks: { reading: "Reading City" },
   butler: { butler: "Butler City" },
   carbon: {
     bowmanstown: "Bowmanstown Borough",
@@ -17,6 +18,7 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     palmerton: "Palmerton Borough",
     weatherly: "Weatherly Borough",
   },
+  centre: { "state college": "State College Borough" },
   crawford: { titusville: "Titusville City" },
   cumberland: {
     "camp hill": "Camp Hill Borough",
@@ -30,6 +32,7 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     susquehanna: "Susquehanna Township",
   },
   elk: { johnsonburg: "Johnsonburg Borough", ridgway: "Ridgway Borough" },
+  fayette: { ohiopyle: "Ohiopyle Borough", uniontown: "Uniontown City" },
   jefferson: {
     brockway: "Brockway Borough",
     brookville: "Brookville Borough",
@@ -54,6 +57,8 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     coopersburg: "Coopersburg Borough",
     coplay: "Coplay Borough",
     emmaus: "Emmaus Borough",
+    "fountain hill": "Fountain Hill Borough",
+    slatington: "Slatington Borough",
   },
   luzerne: {
     dupont: "Dupont Borough",
@@ -91,11 +96,15 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     sunbury: "Sunbury City",
   },
   schuylkill: {
+    coaldale: "Coaldale Borough",
     frackville: "Frackville Borough",
+    "mahanoy city": "Mahanoy City Borough",
     minersville: "Minersville Borough",
     pottsville: "Pottsville City",
     "schuylkill haven": "Schuylkill Haven Borough",
     shenandoah: "Shenandoah Borough",
+    tamaqua: "Tamaqua Borough",
+    tremont: "Tremont Borough",
   },
   venango: { franklin: "Franklin City" },
   warren: { warren: "Warren City" },
@@ -113,6 +122,7 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
 
 const municipalFoodSources: Readonly<Record<string, string>> = {
   "Easton City": "https://www.easton-pa.com/193/Health-Department",
+  "State College Borough": "https://www.statecollegepa.us/food-tattoo-and-massage-establishment-licenses",
   "Scranton City": "https://scrantonpa.gov/code/",
   "Wilkes-Barre City": "https://www.wilkes-barre.city/238/Health-Department",
 };
@@ -132,7 +142,7 @@ export function pennsylvaniaMunicipalFoodOffice(p: ResolvedProfile): string | un
   if (!offices) {
     return undefined;
   }
-  const name = city.replace(/ (?:boro|borough|city|township|twp)$/, "");
+  const name = Object.hasOwn(offices, city) ? city : city.replace(/ (?:boro|borough|city|township|twp)$/, "");
   const office = Object.hasOwn(offices, name) ? offices[name] : undefined;
   return office &&
     (city === name ||
