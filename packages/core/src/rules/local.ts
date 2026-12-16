@@ -267,7 +267,9 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
         .filter(
           (it) =>
             !(
-              (it.id.endsWith(".food-license") || it.id === "butler-pa.retail-food-license") &&
+              (it.id.endsWith(".food-license") ||
+                (it.id.endsWith(".retail-food-license") &&
+                  it.authority === "Pennsylvania Department of Agriculture")) &&
               pennsylvaniaMunicipalFoodOffice(p)
             ),
         )

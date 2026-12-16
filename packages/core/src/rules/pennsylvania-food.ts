@@ -41,9 +41,23 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     sharon: "Sharon City",
     sharpsville: "Sharpsville Borough",
   },
+  monroe: {
+    "east stroudsburg": "East Stroudsburg Borough",
+    stroudsburg: "Stroudsburg Borough",
+  },
+  montour: { danville: "Danville Borough" },
+  venango: { franklin: "Franklin City" },
   warren: { warren: "Warren City" },
   washington: { monongahela: "Monongahela City" },
-  westmoreland: { arnold: "Arnold City" },
+  westmoreland: {
+    arnold: "Arnold City",
+    greensburg: "Greensburg City",
+    "lower burrell": "Lower Burrell City",
+    monessen: "Monessen City",
+    "new alexandria": "New Alexandria Borough",
+    "new kensington": "New Kensington City",
+    "west leechburg": "West Leechburg Borough",
+  },
 };
 
 const directory =
