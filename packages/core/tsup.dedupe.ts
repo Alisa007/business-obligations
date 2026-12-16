@@ -71,6 +71,15 @@ export function encode<T>(node: T, table: readonly string[]): T {
 
 const TABLE_MODULE = "business-obligations:local-strings";
 
+/** Keep similar URLs near one another for gzip. Registries are looked up by ID; item source order is untouched. */
+export function orderSourceRegistry(sources: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(sources).sort(([ka, a], [kb, b]) =>
+      a < b ? -1 : a > b ? 1 : ka < kb ? -1 : ka > kb ? 1 : 0,
+    ),
+  );
+}
+
 /**
  * Bundles each `data/{cities,counties,sources}/XX.json` as `hydrate(JSON.parse("..."), table)`, where the table holds the long
  * strings that repeat across those files (fee sentences, filing notes, source links). Each string is then stored once
@@ -98,7 +107,13 @@ export function compactLocalData(root: string): Plugin {
       build.onLoad(
         { filter: /[\\/]data[\\/](cities|counties|sources)[\\/][A-Z]{2}\.json$/ },
         async ({ path: file }) => {
-          const data = encode(JSON.parse(await readFile(file, "utf8")) as unknown, await load());
+          const doc = JSON.parse(await readFile(file, "utf8")) as unknown;
+          const data = encode(
+            path.basename(path.dirname(file)) === "sources"
+              ? orderSourceRegistry(doc as Record<string, string>)
+              : doc,
+            await load(),
+          );
           const payload = JSON.stringify(JSON.stringify(data));
           return {
             contents: [

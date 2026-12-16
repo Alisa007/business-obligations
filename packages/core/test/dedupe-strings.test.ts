@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { hydrate, MARK } from "../src/data/hydrate";
-import { buildTable, encode, MIN_COUNT, MIN_LENGTH } from "../tsup.dedupe";
+import { buildTable, encode, MIN_COUNT, MIN_LENGTH, orderSourceRegistry } from "../tsup.dedupe";
 
 const root = path.resolve(__dirname, "..");
 const long = (c: string) => c.repeat(MIN_LENGTH + 1);
@@ -45,16 +45,31 @@ describe("shared string table for local data", () => {
     expect(hydrate(structuredClone(encoded), table)).toEqual(doc);
   });
 
+  it("groups registry URLs with deterministic ties without changing any lookup", () => {
+    const sources = {
+      east: "https://z.example.gov/license",
+      second: "https://a.example.gov/license",
+      coast: "https://a.example.gov/zoning",
+      first: "https://a.example.gov/license",
+    };
+    const sorted = orderSourceRegistry(sources);
+    expect(Object.keys(sorted)).toEqual(["first", "second", "coast", "east"]);
+    expect(sorted).toEqual(sources);
+    expect(Object.keys(sources)).toEqual(["east", "second", "coast", "first"]);
+  });
+
   it("round-trips every city, county and source file unchanged", () => {
     const docs = ["cities", "counties", "sources"].flatMap((dir) =>
-      fs
-        .readdirSync(path.join(root, "data", dir))
-        .map((f) => JSON.parse(fs.readFileSync(path.join(root, "data", dir, f), "utf8")) as unknown),
+      fs.readdirSync(path.join(root, "data", dir)).map((f) => ({
+        dir,
+        data: JSON.parse(fs.readFileSync(path.join(root, "data", dir, f), "utf8")) as unknown,
+      })),
     );
-    const table = buildTable(docs);
+    const table = buildTable(docs.map(({ data }) => data));
     expect(table.length).toBeGreaterThan(0);
-    for (const doc of docs) {
-      expect(hydrate(structuredClone(encode(doc, table)), table)).toEqual(doc);
+    for (const { dir, data } of docs) {
+      const ordered = dir === "sources" ? orderSourceRegistry(data as Record<string, string>) : data;
+      expect(hydrate(structuredClone(encode(ordered, table)), table)).toEqual(data);
     }
   });
 });

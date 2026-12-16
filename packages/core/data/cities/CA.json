@@ -4918,6 +4918,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "fremont-construction-waste",
+        "title": "Submit Fremont’s construction waste plan and final report",
+        "category": "filing",
+        "authority": "City of Fremont Environmental Services",
+        "description": "Use Fremont Waste Tracking for qualifying projects: file the Waste Handling Plan before permit issuance and the diversion report with receipts before requesting final inspection. The city lists new residential or commercial buildings, residential additions, commercial improvements over $200,000, commercial additions over 1,000 square feet and all demolition.",
+        "sources": ["fremont-construction-waste"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -10355,7 +10385,7 @@
         "title": "File Oakland’s construction recycling plan and final report",
         "category": "filing",
         "authority": "City of Oakland Construction and Demolition Recycling",
-        "description": "Use Green Halo to submit the recycling plan before permit issuance and the summary report before scheduling final inspection. Oakland requires recovery of 100% of inert debris and at least 65% of other material under its construction recycling requirements. Use Oakland-authorized facilities and verify who is permitted to haul the project’s debris.",
+        "description": "Use Green Halo for the plan before issuance and the summary before final inspection. Send debris to approved facilities for recovery of 100% of inert debris and 65% of other materials. Use an authorized hauler or confirm the owner or construction contractor qualifies to self-haul; a demolition-only contractor cannot haul the debris.",
         "sources": ["oakland-construction-debris-240-source-1", "oakland-construction-debris-240-source-2"],
         "appliesWhen": {
           "all": [
@@ -10375,7 +10405,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-15",
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -11041,6 +11071,36 @@
         },
         "schedule": {
           "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "orange-construction-waste",
+        "title": "Report construction and demolition debris to the City of Orange",
+        "category": "filing",
+        "authority": "City of Orange Public Works",
+        "description": "For covered city permit work, identify where debris will go and what share will be diverted. Check the city’s 65% diversion standard; CR&R offers recycling and reporting for this program.",
+        "sources": ["orange-construction-waste"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
         },
         "verified": {
           "on": "2026-12-16",
@@ -13290,7 +13350,7 @@
         "title": "Submit Sacramento’s building or wrecking waste plan",
         "category": "filing",
         "authority": "City of Sacramento Recycling and Solid Waste",
-        "description": "For a covered city building or wrecking permit, submit the waste management plan and recycle 65% of project debris. For applications submitted January 15, 2026 or later, use Green Halo for the plan and waste log and upload recycling receipts. Earlier applications use the city’s PDF forms. A wrecking permit has an additional city review step; follow the wrecking instructions.",
+        "description": "For covered building or wrecking work, recycle 65% and submit the plan and log via Green Halo for applications from January 15, 2026, or use paper forms for earlier applications. Before issuance, budget the city’s separate debris administration fee: 0.04% of job value, with a $40 minimum and $800 maximum. Follow the separate wrecking review if applicable.",
         "sources": [
           "sacramento-construction-debris-240-source-1",
           "sacramento-construction-debris-240-source-2"
@@ -13313,7 +13373,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-15",
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -14697,8 +14757,12 @@
         "title": "Check San Francisco’s construction debris recovery plan",
         "category": "filing",
         "authority": "San Francisco Environment Department",
-        "description": "For permitted work subject to the city’s green building rules, prepare the Material Reduction and Recovery Plan and document the recovery rate specified in the city form for your project. Mixed debris has a separate permitted-transporter and registered-facility route; consult the city’s rules for owner hauling and full demolition before work begins.",
-        "sources": ["sf-construction-debris-240-source-1", "sf-construction-debris-240-source-2"],
+        "description": "For covered work, submit the Material Reduction and Recovery Plan and weight tickets in Green Halo. Divert at least 65%; DBI Form 6 full building demolition requires 75%. Mixed debris needs a permitted transporter and registered facility; verify the city’s owner-hauling rules.",
+        "sources": [
+          "sf-debris-recovery-law",
+          "sf-construction-debris-240-source-1",
+          "sf-construction-debris-240-source-2"
+        ],
         "appliesWhen": {
           "all": [
             {
@@ -14717,7 +14781,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-15",
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -15197,7 +15261,7 @@
         "title": "Check San José’s construction diversion deposit and refund",
         "category": "filing",
         "authority": "City of San José Environmental Services",
-        "description": "Determine whether your city building or demolition permit requires a refundable Construction and Demolition Diversion Deposit. Use approved collection or processing routes and keep weight tickets that identify the project address or permit number. Follow the city’s documentation and review process to claim any refund.",
+        "description": "San José’s deposit covers residential alterations of $2,000 or more, nonresidential alterations of $5,000 or more, and all demolition. For the refund, divert 50% without counting alternative daily cover, keep approved facility weight tickets showing the project address or permit number, and submit through Waste Tracking within 365 days of final inspection. Check separate CALGreen requirements.",
         "sources": ["san-jose-construction-debris-240-source-1", "san-jose-construction-debris-240-source-2"],
         "appliesWhen": {
           "all": [
@@ -15217,7 +15281,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-15",
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -17315,6 +17379,36 @@
         },
         "verified": {
           "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "sunnyvale-construction-waste",
+        "title": "File Sunnyvale’s construction waste plan before permit approval",
+        "category": "filing",
+        "authority": "City of Sunnyvale Environmental Services",
+        "description": "For qualifying work, use the Green Halo project created after permit intake and submit the Waste Management Plan before permit approval. Divert 65% of nonhazardous debris for commercial demolition and residential work removing at least 50% of an exterior wall.",
+        "sources": ["sunnyvale-construction-waste"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -20174,7 +20268,7 @@
         "title": "File Pasadena’s construction waste plan and compliance report",
         "category": "filing",
         "authority": "Pasadena Department of Public Works",
-        "description": "For projects covered by Pasadena’s construction and demolition waste ordinance, get the Green Halo plan approved before permit issuance, retain and upload weight tickets, and divert at least 75% through recycling, salvage or deconstruction. Submit the final compliance report for approval before final inspection and to support any deposit refund.",
+        "description": "For covered work, get the Green Halo plan approved before permitting, upload weight tickets, and divert at least 75%. Get the compliance report approved before final inspection. File the separate city refund request after approval; approval alone does not return your deposit.",
         "sources": ["pasadena-construction-debris-240-source-1", "pasadena-construction-debris-240-source-2"],
         "appliesWhen": {
           "all": [
@@ -20194,7 +20288,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-15",
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -23359,8 +23453,8 @@
         "title": "Submit Santa Monica’s construction waste plan in Waste Tracker",
         "category": "filing",
         "authority": "City of Santa Monica Resource Recovery and Recycling",
-        "description": "For work covered by Santa Monica’s construction and demolition ordinance, submit the Waste Management Plan through the city’s Waste Tracker (Green Halo) before permit issuance. Follow the city’s diversion and approved-hauler instructions, keep weight tickets and for electronically submitted plans, upload supporting documents in Waste Tracker before calling for final inspection.",
-        "sources": ["santa-monica-construction-debris-240-source-1"],
+        "description": "For covered work, submit the Waste Tracker plan before permit issuance. Santa Monica requires at least 70% overall diversion, plus 100% of inert and organic materials and all universal waste unless exempted. Use approved haulers and facilities to protect the deposit; keep weight tickets and upload them for electronic plans before calling for final inspection.",
+        "sources": ["santa-monica-construction-debris-240-source-1", "sm-debris-code"],
         "appliesWhen": {
           "all": [
             {
@@ -23379,7 +23473,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-15",
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -31464,6 +31558,36 @@
         },
         "verified": {
           "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "palo-alto-construction-waste",
+        "title": "Check Palo Alto’s enhanced construction waste reduction standard",
+        "category": "filing",
+        "authority": "City of Palo Alto Development Services",
+        "description": "Palo Alto’s green building amendments generally require 80% reduction for covered residential and nonresidential projects valued at $25,000 or more. Check the applicable code section and exceptions; projects below the threshold still need to meet applicable CALGreen rules. Track diversion in Green Halo.",
+        "sources": ["palo-alto-construction-waste", "palo-alto-cd-res", "palo-alto-cd-nonres"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
