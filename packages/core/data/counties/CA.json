@@ -4011,6 +4011,39 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "los-angeles-county-entertainment-278",
+        "title": "Check Los Angeles County’s entertainment business license",
+        "category": "permit",
+        "authority": "Los Angeles County Treasurer and Tax Collector",
+        "description": "For a business in unincorporated Los Angeles County, check whether the planned entertainment is among the activities licensed by the county Treasurer and Tax Collector. This entry does not apply City of Los Angeles rules; Malibu, Santa Clarita and Westlake Village are separately identified as county contract cities in the county guidance.",
+        "sources": [
+          "los-angeles-county-entertainment-278-source-1",
+          "los-angeles-county-entertainment-278-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["public-entertainment", "event-venue"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
