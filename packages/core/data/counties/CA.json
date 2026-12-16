@@ -8707,6 +8707,39 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "san-diego-county-entertainment-280",
+        "title": "Check the San Diego County Sheriff’s public dance license",
+        "category": "permit",
+        "authority": "San Diego County Sheriff",
+        "description": "For a covered public dance in unincorporated San Diego County, check the Sheriff’s public dance license application. This activity-specific license is separate from the county’s general business licensing policy and from city permits at incorporated addresses.",
+        "sources": [
+          "san-diego-county-entertainment-280-source-1",
+          "san-diego-county-entertainment-280-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["public-entertainment", "event-venue"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
