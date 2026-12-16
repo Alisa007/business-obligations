@@ -16,6 +16,7 @@ import {
 import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
 import { isBerkeleyCityFoodLocation } from "./california-permits";
+import { fixedMichiganRestaurantOffice, isMichiganCountyFoodLicense } from "./restaurant-permit-office";
 import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
 import { isIncorporatedAlamedaCity, stableWorksiteItemKey } from "./california-worksite";
 
@@ -267,6 +268,7 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
     when: (p) => (lookup(p.state, p.county)?.items.length ?? 0) > 0,
     items: (p) => {
       const j = lookup(p.state, p.county)!;
+      const fixedMichiganOffice = lookup === findCounty ? fixedMichiganRestaurantOffice(p) : undefined;
       return applicable(j.items, p)
         .filter((it) => countyItemAtPlace(it, p))
         .filter(
@@ -290,7 +292,37 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
           if (unincorporated === false) {
             return [];
           }
-          const detail = extras(it, j.checkedOn);
+          const miFood = fixedMichiganOffice && isMichiganCountyFoodLicense(it.id, p.county);
+          const wrongStateFee =
+            miFood && ["eaton-mi.food-license", "isabella-mi.food-license"].includes(it.id);
+          const reviewedRenewal = miFood ? fixedMichiganOffice.renewalRrule : undefined;
+          const original = extras(it, j.checkedOn);
+          const sources = miFood
+            ? [
+                ...fixedMichiganOffice.url,
+                ...(wrongStateFee || reviewedRenewal
+                  ? []
+                  : (it.url ?? []).filter((url) => !fixedMichiganOffice.url.includes(url))),
+              ]
+            : it.url
+              ? [...it.url]
+              : undefined;
+          const detail = miFood
+            ? {
+                ...original,
+                ...(wrongStateFee || reviewedRenewal
+                  ? { cost: { basis: "varies" as const, currency: "USD" as const } }
+                  : {}),
+                ...(reviewedRenewal ? { penalty: undefined } : {}),
+                provenance: {
+                  confidence: "checked" as const,
+                  checkedOn:
+                    (wrongStateFee || reviewedRenewal ? undefined : original.provenance?.checkedOn) ??
+                    "2026-12-16",
+                  sources: sources ?? [],
+                },
+              }
+            : original;
           return [
             {
               title:
@@ -302,9 +334,13 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
               category: it.category,
               jurisdiction: "county",
               state: p.state,
-              authority: it.authority,
-              description: it.description,
-              url: it.url ? [...it.url] : undefined,
+              authority: miFood ? fixedMichiganOffice.authority : it.authority,
+              description: reviewedRenewal
+                ? "Apply to Jackson County for plan review and a food service license before opening. Annual licenses expire April 30. Use the county’s current renewal and fee information."
+                : wrongStateFee
+                  ? "Apply to the local health district for plan review and a food service license before opening. Use the district’s renewal instructions and fee schedule for your facility."
+                  : it.description,
+              url: sources,
               reason: alamedaWorksite
                 ? "Business conducts work at an unincorporated site in Alameda County, CA"
                 : `Business is located in ${countyLabel(j.county, j.state)}, ${j.state}`,
@@ -319,7 +355,9 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
                       ? { ...detail.provenance, confidence: "unconfirmed" as const }
                       : undefined,
                   }
-                : countyItemSchedule(it, p)),
+                : reviewedRenewal
+                  ? draftSchedule({ rrule: reviewedRenewal })
+                  : countyItemSchedule(it, p)),
             },
           ];
         });

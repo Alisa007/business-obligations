@@ -2,7 +2,7 @@ import { evaluationDate } from "../changes";
 import { countyLabel } from "../jurisdiction";
 import type { Rule } from "../types";
 import { stateName } from "../states";
-import { industryAuthorities, stateInfo } from "../data";
+import { findCounty, industryAuthorities, stateInfo } from "../data";
 import { INDUSTRY_ITEMS } from "../data/industries";
 import { draftSchedule } from "../rrule";
 import { matchedNaicsPrefix } from "../applicability";
@@ -21,7 +21,11 @@ import {
 import { californiaChildCareChecklist, isCaliforniaFamilyChildCareHome } from "./california-local-audit";
 
 import { pennsylvaniaMunicipalFoodOffice, pennsylvaniaMunicipalFoodRule } from "./pennsylvania-food";
-import { restaurantPermitOffice } from "./restaurant-permit-office";
+import {
+  fixedMichiganRestaurantOffice,
+  isMichiganCountyFoodLicense,
+  restaurantPermitOffice,
+} from "./restaurant-permit-office";
 
 const auth = industryAuthorities;
 
@@ -81,7 +85,17 @@ export const industryRules: Rule[] = [
     ],
     when: (p) => p.industry === "restaurant" && !californiaHomeFood(p),
     items: (p) => {
-      const permitOffice = restaurantPermitOffice(p);
+      const fixedMichiganOffice = fixedMichiganRestaurantOffice(p);
+      const permitOffice = fixedMichiganOffice ?? restaurantPermitOffice(p);
+      const hasMichiganCountyLicense =
+        fixedMichiganOffice &&
+        applicable(findCounty(p.state, p.county)?.items ?? [], p).some(
+          (it) =>
+            !it.requiresUnincorporatedLocation &&
+            it.kind !== "prompt" &&
+            (it.verificationLevel ?? "requirement") === "requirement" &&
+            isMichiganCountyFoodLicense(it.id, p.county),
+        );
       return p.state === "LA"
         ? [
             {
@@ -121,7 +135,8 @@ export const industryRules: Rule[] = [
         : [
             ...(californiaIndependentFoodOffice(p) ||
             (isBerkeleyCityFoodLocation(p) && matchesCaliforniaFixedFoodProfile(p)) ||
-            pennsylvaniaMunicipalFoodOffice(p)
+            pennsylvaniaMunicipalFoodOffice(p) ||
+            hasMichiganCountyLicense
               ? []
               : [
                   {
@@ -138,8 +153,9 @@ export const industryRules: Rule[] = [
                       currency: "USD",
                       note: "The health department sets plan-review and permit fees by facility type and size.",
                     },
-                    rrule: "FREQ=YEARLY",
-                    anchor: "license_issued",
+                    ...(permitOffice?.renewalRrule
+                      ? { rrule: permitOffice.renewalRrule }
+                      : { rrule: "FREQ=YEARLY", anchor: "license_issued" as const }),
                     url: permitOffice?.url ?? statePermitLinks(p.state),
                     reason: "Industry is restaurant / food service",
                   } as const,

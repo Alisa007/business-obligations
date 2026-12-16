@@ -6,6 +6,7 @@ interface PermitOffice {
   authority: string;
   jurisdiction: "county" | "city" | "state";
   url: string[];
+  renewalRrule?: string;
 }
 
 const paCountyOffices: Readonly<Record<string, PermitOffice>> = {
@@ -396,6 +397,116 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
   },
   yates: genevaFoodPermitOffice,
 };
+
+const barryEaton: PermitOffice = {
+  authority: "Barry-Eaton District Health Department",
+  jurisdiction: "county",
+  url: ["https://barryeatonhealth.org/restaurants-and-other-food-establishments/"],
+};
+const branchHillsdaleStJoseph: PermitOffice = {
+  authority: "Branch-Hillsdale-St. Joseph Community Health Agency",
+  jurisdiction: "county",
+  url: ["https://bhsj.org/food-service/"],
+};
+const centralMichigan: PermitOffice = {
+  authority: "Central Michigan District Health Department",
+  jurisdiction: "county",
+  url: ["https://www.cmdhd.org/planreview"],
+};
+const northwestMichigan: PermitOffice = {
+  authority: "Health Department of Northwest Michigan",
+  jurisdiction: "county",
+  url: ["https://nwhealth.org/food-safety/"],
+};
+const benzieLeelanau: PermitOffice = {
+  authority: "Benzie-Leelanau District Health Department",
+  jurisdiction: "county",
+  url: ["https://www.bldhd.org/food-service/"],
+};
+const vanBurenCass: PermitOffice = {
+  authority: "Van Buren/Cass District Health Department",
+  jurisdiction: "county",
+  url: ["https://vbcassdhd.org/environmental-health/food-service-licensing/"],
+};
+const districtTen: PermitOffice = {
+  authority: "District Health Department #10",
+  jurisdiction: "county",
+  url: ["https://www.dhd10.org/environmental-health/food-service/establishment-licenses/"],
+};
+const ottawa: PermitOffice = {
+  authority: "Ottawa County Department of Public Health",
+  jurisdiction: "county",
+  url: ["https://miottawa.org/health/environmental/food-services/food-service-licenses/"],
+};
+const jackson: PermitOffice = {
+  authority: "Jackson County Health Department",
+  jurisdiction: "county",
+  url: ["https://mijackson.org/1150/Plan-ReviewLicensing-for-Restaurants"],
+  renewalRrule: "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
+};
+
+const fixedMichiganOffices: Readonly<Record<string, PermitOffice>> = {
+  antrim: northwestMichigan,
+  arenac: centralMichigan,
+  barry: barryEaton,
+  benzie: benzieLeelanau,
+  branch: branchHillsdaleStJoseph,
+  cass: vanBurenCass,
+  charlevoix: northwestMichigan,
+  clare: centralMichigan,
+  crawford: districtTen,
+  eaton: barryEaton,
+  emmet: northwestMichigan,
+  gladwin: centralMichigan,
+  hillsdale: branchHillsdaleStJoseph,
+  isabella: centralMichigan,
+  jackson: jackson,
+  kalkaska: districtTen,
+  lake: districtTen,
+  leelanau: benzieLeelanau,
+  manistee: districtTen,
+  mason: districtTen,
+  mecosta: districtTen,
+  missaukee: districtTen,
+  newaygo: districtTen,
+  oceana: districtTen,
+  osceola: centralMichigan,
+  otsego: northwestMichigan,
+  ottawa: ottawa,
+  roscommon: centralMichigan,
+  "st joseph": branchHillsdaleStJoseph,
+  "van buren": vanBurenCass,
+  wexford: districtTen,
+};
+
+export function fixedMichiganRestaurantOffice(p: ResolvedProfile): PermitOffice | undefined {
+  if (
+    p.state !== "MI" ||
+    p.industry !== "restaurant" ||
+    p.homeBased ||
+    /^(7223|445)/.test(p.naics ?? "") ||
+    p.activities?.some(
+      (a) =>
+        a.startsWith("mobile-food") ||
+        a.startsWith("temporary-food") ||
+        a === "community-event-food" ||
+        a === "catering" ||
+        ["food-truck", "food-cart", "compact-mobile-food", "cmfo", "cottage-food", "home-kitchen"].includes(
+          a,
+        ),
+    )
+  ) {
+    return undefined;
+  }
+  const county = normalizeCounty(p.county);
+  return Object.hasOwn(fixedMichiganOffices, county) ? fixedMichiganOffices[county] : undefined;
+}
+
+// Match only the reviewed built-in county licence entries, never a similarly titled custom item.
+export function isMichiganCountyFoodLicense(id: string, county: string): boolean {
+  const slug = normalizeCounty(county).replaceAll(" ", "-");
+  return id === `${slug}-mi.food-license` || (slug === "ottawa" && id === "ottawa-mi.food-service-license");
+}
 
 const miCountyOffices: Readonly<Record<string, PermitOffice>> = {
   kalamazoo: {
