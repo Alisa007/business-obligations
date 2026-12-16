@@ -1952,6 +1952,43 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "carlsbad-ca-coastal-rental-approval",
+        "title": "Check Carlsbad’s short-term vacation rental permit",
+        "category": "permit",
+        "authority": "City of Carlsbad",
+        "description": "For a residential rental under 30 days, check zoning in the Coastal Zone or La Costa Resort and Spa Master Plan area. Obtain the city rental permit and a separate business license before operating.",
+        "sources": ["carlsbadca-b92f7"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -6740,6 +6777,43 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "huntington-beach-ca-coastal-rental-approval",
+        "title": "Check Huntington Beach’s hosted rental rules",
+        "category": "permit",
+        "authority": "City of Huntington Beach",
+        "description": "Obtain a city short-term rental permit. New unhosted rentals are prohibited outside Sunset Beach (Zone 2); check the city’s separate eligibility rules for Zone 2 before listing.",
+        "sources": ["huntington-beach-ca-coastal-rental-approval-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -10744,6 +10818,43 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "oceanside-coastal-rental-approval",
+        "title": "Check Oceanside’s vacation rental location restrictions",
+        "category": "permit",
+        "authority": "City of Oceanside",
+        "description": "New non-hosted rentals are prohibited outside the Coastal Zone. Within the Coastal Zone, check the city’s separate zoning limits and permit availability. Do not assume a permit for an inland property will renew after a transfer.",
+        "sources": ["oceanside-coastal-rental-approval-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -14083,7 +14194,15 @@
         "appliesWhen": {
           "field": "activities",
           "op": "in",
-          "value": ["short-term-rental", "home-sharing", "short-term-residential-rental"]
+          "value": [
+            "short-term-rental",
+            "home-sharing",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental",
+            "airbnb",
+            "vrbo"
+          ]
         },
         "schedule": {
           "frequency": "ongoing"
@@ -26836,6 +26955,43 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "newport-beach-coastal-rental-approval",
+        "title": "Check Newport Beach’s short-term lodging permit availability",
+        "category": "permit",
+        "authority": "City of Newport Beach",
+        "description": "A qualifying residential rental of 30 days or less needs both a city lodging permit and a business license. Check the city’s current application status; the published forms page reports that new lodging permits are not being issued.",
+        "sources": ["newportbeachca-f37ce"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -33772,6 +33928,43 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "san-clemente-coastal-rental-approval",
+        "title": "Choose San Clemente’s short-term lodging approval",
+        "category": "permit",
+        "authority": "City of San Clemente",
+        "description": "Use the zoning permit for an eligible Short-Term Lodging Unit or the separate STAR permit for an eligible primary-residence apartment rental. Both paths require a city operating license renewed annually.",
+        "sources": ["sanclemente-201dc"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -34666,6 +34859,43 @@
               "field": "projectTypes",
               "op": "in",
               "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "encinitas-coastal-rental-approval",
+        "title": "Obtain Encinitas’ short-term rental permit",
+        "category": "permit",
+        "authority": "City of Encinitas",
+        "description": "Check the city permit for renting a covered home or duplex for 30 days or less. Use the city’s property-specific application; a lodging-tax filing does not replace the permit.",
+        "sources": ["encinitas-coastal-rental-approval-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
             },
             {
               "field": "inUnincorporatedArea",
@@ -47777,6 +48007,43 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "laguna-beach-coastal-rental-approval",
+        "title": "Check Laguna Beach’s short-term lodging zoning",
+        "category": "permit",
+        "authority": "City of Laguna Beach",
+        "description": "Check the city’s eligible commercial and mixed-use zones. The city uses an Administrative Use Permit in listed districts and a Conditional Use Permit in SLV. Existing permitted residential units may continue as legal nonconforming uses.",
+        "sources": ["laguna-beach-coastal-rental-approval-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -56806,6 +57073,43 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "dana-point-coastal-rental-approval",
+        "title": "Check Dana Point’s short-term rental permit category",
+        "category": "permit",
+        "authority": "City of Dana Point",
+        "description": "Apply for the city permit for the property’s location and rental category. Coastal and inland limits differ, and some applications go to a waitlist when the applicable cap is reached.",
+        "sources": ["dana-point-coastal-rental-approval-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -68954,6 +69258,43 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "solana-beach-coastal-rental-approval",
+        "title": "Check Solana Beach’s vacation rental permit and stay length",
+        "category": "permit",
+        "authority": "City of Solana Beach",
+        "description": "Use the city’s annual permit process for a covered residential rental of 7 to 30 consecutive days. The permit program includes multifamily buildings, duplexes and single-family homes.",
+        "sources": ["cityofsolanabe-cbf33"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
