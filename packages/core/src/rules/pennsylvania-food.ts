@@ -35,11 +35,25 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     brookville: "Brookville Borough",
     snyder: "Snyder Township",
   },
+  lackawanna: {
+    dunmore: "Dunmore Borough",
+    moosic: "Moosic Borough",
+    scranton: "Scranton City",
+    vandling: "Vandling Borough",
+  },
   lawrence: { "new castle": "New Castle City" },
   lebanon: {
     cornwall: "Cornwall Borough",
     lebanon: "Lebanon City",
     "west lebanon": "West Lebanon Township",
+  },
+  luzerne: {
+    dupont: "Dupont Borough",
+    "forty ft": "Forty Fort Borough",
+    larksville: "Larksville Borough",
+    nanticoke: "Nanticoke City",
+    plymouth: "Plymouth Borough",
+    "wilkes-barre": "Wilkes-Barre City",
   },
   mercer: {
     farrell: "Farrell City",
@@ -73,6 +87,12 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
   },
 };
 
+const municipalFoodSources: Readonly<Record<string, string>> = {
+  "Easton City": "https://www.easton-pa.com/193/Health-Department",
+  "Scranton City": "https://scrantonpa.gov/code/",
+  "Wilkes-Barre City": "https://www.wilkes-barre.city/238/Health-Department",
+};
+
 const directory =
   "https://www.pa.gov/content/dam/copapwp-pagov/en/pda/documents/consumer_protection/foodsafety/retail-food/retail-food/documents/Local%20Health%20Departments.pdf";
 
@@ -81,7 +101,9 @@ export function pennsylvaniaMunicipalFoodOffice(p: ResolvedProfile): string | un
     return undefined;
   }
   const county = normalizeCounty(p.county);
-  const city = normalizeCity(p.city);
+  const normalizedCity = normalizeCity(p.city);
+  const city =
+    county === "luzerne" ? normalizedCity.replace(/^wilkes barre(?= |$)/, "wilkes-barre") : normalizedCity;
   const offices = Object.hasOwn(municipalFoodOffices, county) ? municipalFoodOffices[county] : undefined;
   if (!offices) {
     return undefined;
@@ -104,6 +126,7 @@ export const pennsylvaniaMunicipalFoodRule: Rule = {
     pennsylvaniaMunicipalFoodOffice(p) !== undefined,
   items: (p) => {
     const authority = pennsylvaniaMunicipalFoodOffice(p);
+    const direct = authority ? municipalFoodSources[authority] : undefined;
     return authority
       ? [
           {
@@ -115,10 +138,7 @@ export const pennsylvaniaMunicipalFoodRule: Rule = {
             description: "Plan review, inspection and operating permit for food service.",
             frequency: "ongoing",
             cost: { basis: "varies", currency: "USD" },
-            url:
-              authority === "Easton City"
-                ? ["https://www.easton-pa.com/193/Health-Department", directory]
-                : [directory],
+            url: direct ? [direct, directory] : [directory],
             reason: "Industry is restaurant / food service",
           },
         ]
