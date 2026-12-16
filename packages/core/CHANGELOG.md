@@ -9,6 +9,9 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 - **i18n:** the home occupation permit for a home-based business, and its fee note, were shown in English in Spanish plans.
 - **data:** the source link check now reads every data file, including the source registries where most addresses are kept.
+- **data:** replaced dead official source links with pages that were read and compared, and removed dead links where another live source remains and no figure depends on them.
+- **data:** unemployment insurance registration for Colorado, Georgia, Iowa, Minnesota, North Dakota, Nebraska and Washington pointed at dead or poster-page addresses; each now points at registration guidance.
+- **data:** Columbiana County, Ohio food license fees updated to the schedule effective February 1, 2026 ($236 to $1,239).
 
 ## [0.23.1] - 2026-12-15
 
