@@ -5199,7 +5199,7 @@
         "category": "license",
         "authority": "City of Fullerton Business Registration Division",
         "description": "The certificate is issued for 12 months from the time you start business in Fullerton; renewal notices are mailed within 30 days before expiration.",
-        "sources": ["cityoffullerto-7f129"],
+        "sources": ["cityoffullerto-7f129", "fullerton-business-tax-schedules"],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued",
@@ -11827,22 +11827,25 @@
         "title": "Obtain and renew a Richmond business license",
         "category": "license",
         "authority": "City of Richmond Business Licenses Division",
-        "description": "Richmond requires businesses to maintain a current business tax certificate, also called a business license; the city provides business-license application and renewal services but the official page reviewed does not state one universal renewal date.",
-        "sources": ["ci-498ed"],
+        "description": "Richmond requires businesses to keep a current business license. The city moved the business tax due date for businesses other than rentals to April 1, with a 30-day grace period before late fees. Rental businesses should confirm their own date with the city.",
+        "sources": ["ci-498ed", "richmond-measure-u"],
         "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=1"
         },
         "fee": {
           "basis": "varies",
           "note": "The city's page does not publish fee amounts: a business tax rates PDF is linked."
         },
         "penalty": {
-          "basis": "percent",
-          "rate": 75,
-          "note": "For new businesses: 30% at 60 days after the start date, 50% at 90 days and 75% at 120 days."
+          "basis": "not_stated",
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2026-12-16"
+        }
       },
       {
         "id": "building-permit",
@@ -16855,7 +16858,10 @@
           "percentPerMonth": 15,
           "note": "15% per month of the tax due after 30 days, up to 60%, plus 25% for engaging in business without a license."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2026-12-16"
+        }
       },
       {
         "template": "city-ca-local-fire",
@@ -19060,17 +19066,16 @@
         "title": "Obtain and renew the Fontana business license",
         "category": "license",
         "authority": "City of Fontana Business License Division",
-        "description": "Fontana requires businesses operating in the city to obtain a business license; licenses renew annually and expire one year from issuance, with a $36 application fee and $4 state CASp fee listed on the city application.",
-        "sources": ["bl-0fff6"],
+        "description": "Fontana requires businesses operating in the city to obtain a business license. Licenses renew annually and expire one year from issuance.",
+        "sources": ["bl-0fff6", "fontana-license-fees"],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued",
           "text": "One year from the issue date"
         },
         "fee": {
-          "basis": "flat",
-          "note": "Application fee, plus the $4 state CASp fee.",
-          "amount": 36
+          "basis": "varies",
+          "note": "City pages and forms list a $35 initial application fee and a $15 renewal fee, plus the $4 state fee and the annual business tax. Confirm the current amounts in the city's portal."
         },
         "penalty": {
           "basis": "not_stated",
@@ -20867,8 +20872,8 @@
         "title": "Obtain and renew the El Cajon business license",
         "category": "license",
         "authority": "City of El Cajon Business License Division",
-        "description": "El Cajon requires all businesses within city limits, including home businesses and outside businesses serving local customers, to obtain a business license and pay the tax; licenses expire December 31 and renewal notices are mailed mid-November.",
-        "sources": ["elcajon-8d773"],
+        "description": "El Cajon requires all businesses within city limits, including home businesses and outside businesses serving local customers, to obtain a business license and pay the tax. Licenses expire December 31, renewal notices are mailed in mid-November, and penalties start if a renewal is unpaid on February 1.",
+        "sources": ["elcajon-8d773", "el-cajon-renewal-faq"],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
         },
@@ -20878,11 +20883,14 @@
         },
         "penalty": {
           "basis": "percent",
-          "rate": 10,
+          "rate": 110,
           "percentPerMonth": 10,
-          "note": "10% of the business tax due for each month or fraction beginning February 1 (city FAQ; later escalation not shown)."
+          "note": "10% of the business tax for each month or part of a month from February 1, up to 110% (city renewal FAQ)."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2026-12-16"
+        }
       },
       {
         "template": "city-ca-building-permit",
@@ -21756,7 +21764,7 @@
         "category": "license",
         "authority": "City of Indio Finance Department",
         "description": "Indio requires every person or entity transacting business in the city to obtain a business license; fixed locations undergo city inspections, licenses are valid one year from issue, and renewal remains the owner’s responsibility. The business-license tax is based on gross receipts.",
-        "sources": ["indio-84e48"],
+        "sources": ["indio-84e48", "indio-fee-exhibit-2022"],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued"
@@ -21920,7 +21928,7 @@
         "category": "license",
         "authority": "City of Redding City Clerk",
         "description": "Redding requires a business license application and payment; home-based businesses also submit a Home Occupation Affidavit. The city application lists an annual base rate of $50 for retail/wholesale/miscellaneous businesses plus employee-based charges, with category-specific fees.",
-        "sources": ["files-c81f0"],
+        "sources": ["files-c81f0", "redding-license-application"],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued"
@@ -21936,7 +21944,10 @@
             "ref": "the-city-s-page-gives-no-penalty-amount"
           }
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2026-12-16"
+        }
       },
       {
         "id": "home-occupation-pathway",
@@ -22059,20 +22070,23 @@
         "category": "license",
         "authority": "City of Hemet Business License Department",
         "description": "Hemet requires businesses operating in the city, including home businesses, to maintain a business license; licenses expire December 31 and renewal payment is due January 31, with penalties beginning February 1 at 10% and increasing for later months.",
-        "sources": ["hemetca-c3035"],
+        "sources": ["hemetca-c3035", "hemet-master-fee-schedule"],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
         },
         "fee": {
           "basis": "varies",
-          "note": "Fees depend on business type, number of employees and location: from $10 for 1-2 employees up to $200 for 51 or more plus $5 per employee over 51 on an older quick-reference sheet, and $84 for contractors in classes A and B, plus a $4 state fee."
+          "note": "The city's fee schedule combines an activity fee with an employee fee: $10 for 1-2 full-time equivalents up to $200 for 41 or more, plus $5 for each over 50. Contractors pay $80 (class A or B) or $60 (class C) a year and no employee fee. A $4 state fee is added."
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
           "note": "10% beginning February 1, increasing for later months."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2026-12-16"
+        }
       },
       {
         "template": "city-ca-building-permit-2",
@@ -36348,15 +36362,14 @@
         "title": "Review applicable local licenses and permits in Fountain Valley",
         "category": "license",
         "authority": "Fountain Valley local licensing authority",
-        "description": "Fountain Valley requires businesses operating in or conducting activity within the city to obtain a business license and pay the annual business tax; new applications have a $35 processing fee, license taxes become delinquent the last day of the month after the due date, and penalties accrue at 10% per month up to 100%.",
-        "sources": ["fountainvalley-5e6c6"],
+        "description": "Fountain Valley requires businesses operating in or conducting activity within the city to obtain a business license and pay the annual business tax. License taxes become delinquent on the last day of the month after the due date, and penalties accrue at 10% per month up to 100%.",
+        "sources": ["fountainvalley-5e6c6", "fountain-valley-fee-schedule-2025-26"],
         "schedule": {
           "frequency": "once"
         },
         "fee": {
-          "basis": "flat",
-          "note": "New-application processing fee, plus the annual business tax.",
-          "amount": 35
+          "basis": "varies",
+          "note": "The business license tax depends on category, employee count and vehicles in the city's fee schedule."
         },
         "penalty": {
           "basis": "percent",
@@ -36365,7 +36378,8 @@
           "note": "10% per month up to 100%."
         },
         "verified": {
-          "level": "link_only"
+          "level": "link_only",
+          "on": "2026-12-16"
         },
         "obligationType": "business_license"
       },
@@ -41797,7 +41811,7 @@
         "category": "registration",
         "authority": "City of Beverly Hills Business Tax",
         "description": "Businesses operating in or conducting business within Beverly Hills must obtain a Business Tax Registration Certificate before or within 30 days of starting; registrations expire annually on December 31.",
-        "sources": ["beverlyhills-76eec"],
+        "sources": ["beverlyhills-76eec", "beverly-hills-business-tax-code"],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
         },
@@ -43737,7 +43751,7 @@
         "category": "license",
         "authority": "City of Shasta Lake Development Services",
         "description": "Businesses operating in Shasta Lake must obtain a city business license; licenses renew January 1 and home businesses also need a home-occupation approval.",
-        "sources": ["cityofshastala-49968"],
+        "sources": ["cityofshastala-49968", "shasta-lake-opening-handout"],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
         },
@@ -43752,7 +43766,10 @@
             "ref": "the-city-page-does-not-state-one"
           }
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2026-12-16"
+        }
       },
       {
         "id": "home-occupation-pathway",
