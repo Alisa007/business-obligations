@@ -45,6 +45,37 @@ export const es: Catalog = {
   ...labels,
   strings: {
     [ENGLISH_DISCLAIMER]: labels.disclaimer,
+    "For covered Long Beach hotel workers, the hourly minimum is $26.50 from July 1, 2026, $28 from July 1, 2027, and $29.50 from July 1, 2028. Check coverage at hotels with at least 100 guest rooms or suites, including certain contractors. The city-venue rule is separate.":
+      "Para el personal hotelero cubierto de Long Beach, el mínimo por hora es $26.50 desde el 1 de julio de 2026, $28 desde el 1 de julio de 2027 y $29.50 desde el 1 de julio de 2028. Verifique la cobertura de hoteles con al menos 100 habitaciones o suites, incluidos ciertos contratistas. La norma de recintos municipales es distinta.",
+    "The covered concessionaire wage is $26.50 per hour from July 1, 2026. Notify each covered worker in writing of rate changes and update payroll by July 1. Check the concession contract for Long Beach Airport, the Convention Center or the Temporary Amphitheater; nearby work alone is not covered.":
+      "El salario por hora para concesionarios cubiertos es de $26.50 desde el 1 de julio de 2026. Notifique por escrito a cada trabajador cubierto los cambios de tarifa y ajuste la nómina para el 1 de julio. Consulte el contrato de concesión del aeropuerto de Long Beach, el centro de convenciones o el anfiteatro temporal; trabajar cerca no basta.",
+    "Check Long Beach hotel sick pay": "Verifique el pago de licencia por enfermedad hotelera en Long Beach",
+    "For covered hotels with at least 100 guest rooms or suites, accrue five-twelfths of a paid sick day per full month, usable as earned. Pay unused local sick time at year end. Check state protections and any express collective-bargaining waiver.":
+      "En hoteles cubiertos con al menos 100 habitaciones o suites, acumule 5/12 de un día de licencia pagada por cada mes completo, utilizable al acumularse. Pague al cierre del año el saldo local no utilizado. Consulte las protecciones estatales y cualquier exención expresa del convenio colectivo.",
+    "Distribute Long Beach hotel service charges":
+      "Distribuya los cargos por servicio hotelero en Long Beach",
+    "Covered hotels with at least 100 guest rooms or suites must distribute service charges to the workers who provided the service in the next payroll. Do not pay these charges to supervisors or managers, retain them or credit them against minimum wages. Voluntary tips are separate.":
+      "Los hoteles cubiertos con al menos 100 habitaciones o suites deben distribuir los cargos por servicio al personal que lo prestó en la siguiente nómina. No los pague a supervisores o gerentes, no los retenga ni los use para compensar el salario mínimo. Las propinas voluntarias son distintas.",
+    "Check Oakland paid sick leave": "Verifique la licencia pagada por enfermedad en Oakland",
+    "Employees working at least two hours in Oakland in a week accrue one hour of paid sick leave per 30 hours worked. Apply Measure FF and any more protective state rule.":
+      "Los empleados que trabajan al menos dos horas semanales en Oakland acumulan una hora de licencia pagada por enfermedad por cada 30 trabajadas. Aplique la Medida FF y cualquier norma estatal más protectora.",
+    "Distribute Oakland hospitality service charges":
+      "Distribuya los cargos por servicio de hostelería en Oakland",
+    "If a covered hospitality employer collects service charges, pay them to the employees who provided the service.":
+      "Si un empleador de hostelería cubierto cobra cargos por servicio, páguelos a los empleados que prestaron el servicio.",
+    "Check Emeryville paid sick leave": "Verifique la licencia pagada por enfermedad en Emeryville",
+    "For employees working at least two hours in Emeryville in a week, the city lists 48 annual hours for businesses with 55 or fewer employees in the city and 72 for 56 or more. Apply more protective state rules where required.":
+      "Para empleados que trabajan al menos dos horas semanales en Emeryville, la ciudad indica 48 horas anuales si la empresa tiene hasta 55 empleados en la ciudad y 72 si tiene 56 o más. Aplique normas estatales más protectoras cuando corresponda.",
+    "Distribute Emeryville hospitality service charges":
+      "Distribuya los cargos por servicio de hostelería en Emeryville",
+    "If a covered hospitality employer collects service charges, pay the full amount to the workers who provided the service.":
+      "Si un empleador cubierto de hostelería cobra cargos por servicio, pague el importe íntegro al personal que prestó el servicio.",
+    "Distribute Santa Monica service charges": "Distribuya los cargos por servicio en Santa Mónica",
+    "If your business collects covered service charges, pay the workers who provided the service by the next payroll. Distribute cash charges by close of business that day; check separate rules for benefit surcharges.":
+      "Si su empresa cobra cargos por servicio cubiertos, páguelos al personal que prestó el servicio a más tardar en la siguiente nómina. Distribuya los cargos cobrados en efectivo al cierre de ese día; consulte las reglas especiales sobre recargos para prestaciones.",
+    "Check West Hollywood employee leave": "Verifique la licencia laboral en West Hollywood",
+    "For covered city work, full-time employees receive at least 96 paid hours annually for illness, vacation or personal needs and 80 additional unpaid sick hours after paid leave is exhausted. Check part-time accrual and approved waivers.":
+      "Para trabajo cubierto en la ciudad, el personal de tiempo completo recibe como mínimo 96 horas pagadas al año por enfermedad, vacaciones o necesidades personales y 80 horas adicionales sin goce de sueldo por enfermedad al agotar el saldo pagado. Consulte la acumulación de tiempo parcial y las exenciones aprobadas.",
     "Annual licenses expire April 30.": "Las licencias anuales vencen el 30 de abril.",
     "The schedule lists a 50% annual late fee.":
       "La tabla indica un recargo del 50 % por renovar la licencia anual fuera de plazo.",

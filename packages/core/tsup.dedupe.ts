@@ -72,12 +72,12 @@ export function encode<T>(node: T, table: readonly string[]): T {
 const TABLE_MODULE = "business-obligations:local-strings";
 
 /**
- * Bundles each `data/{cities,counties}/XX.json` as `hydrate(JSON.parse("..."), table)`, where the table holds the long
+ * Bundles each `data/{cities,counties,sources}/XX.json` as `hydrate(JSON.parse("..."), table)`, where the table holds the long
  * strings that repeat across those files (fee sentences, filing notes, source links). Each string is then stored once
  * instead of once per place, which shrinks the bundles and the files a consumer downloads.
  */
 export function compactLocalData(root: string): Plugin {
-  const dirs = ["cities", "counties"].map((d) => path.join(root, "data", d));
+  const dirs = ["cities", "counties", "sources"].map((d) => path.join(root, "data", d));
   const files = dirs.flatMap((d) => readdirSync(d).map((f) => path.join(d, f)));
   let table: Promise<string[]> | undefined;
   const load = (): Promise<string[]> =>
@@ -96,7 +96,7 @@ export function compactLocalData(root: string): Plugin {
         loader: "js",
       }));
       build.onLoad(
-        { filter: /[\\/]data[\\/](cities|counties)[\\/][A-Z]{2}\.json$/ },
+        { filter: /[\\/]data[\\/](cities|counties|sources)[\\/][A-Z]{2}\.json$/ },
         async ({ path: file }) => {
           const data = encode(JSON.parse(await readFile(file, "utf8")) as unknown, await load());
           const payload = JSON.stringify(JSON.stringify(data));

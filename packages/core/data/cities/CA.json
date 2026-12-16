@@ -7452,6 +7452,96 @@
     "idPrefix": "long-beach",
     "items": [
       {
+        "id": "hotel-service-charges",
+        "title": "Distribute Long Beach hotel service charges",
+        "category": "payment",
+        "authority": "City of Long Beach",
+        "description": "Covered hotels with at least 100 guest rooms or suites must distribute service charges to the workers who provided the service in the next payroll. Do not pay these charges to supervisors or managers, retain them or credit them against minimum wages. Voluntary tips are separate.",
+        "sources": ["lb-hotel-rw"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["721110", "721120"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "covered-hospitality-worksite",
+                    "hotel-property-services",
+                    "hotel-housekeeping-contractor"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
+      {
+        "id": "hotel-sick-pay",
+        "title": "Check Long Beach hotel sick pay",
+        "category": "payment",
+        "authority": "City of Long Beach",
+        "description": "For covered hotels with at least 100 guest rooms or suites, accrue five-twelfths of a paid sick day per full month, usable as earned. Pay unused local sick time at year end. Check state protections and any express collective-bargaining waiver.",
+        "sources": ["lb-hotel-rw"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["721110", "721120"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "covered-hospitality-worksite",
+                    "hotel-property-services",
+                    "hotel-housekeeping-contractor"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
+      {
         "id": "longbeach.business-license",
         "title": "Renew Long Beach business license",
         "category": "license",
@@ -7697,8 +7787,8 @@
         "title": "Check the Long Beach hotel worker minimum wage",
         "category": "payment",
         "authority": "City of Long Beach",
-        "description": "Beginning July 1, 2026, the Long Beach hotel worker minimum wage is $26.50 per hour under Chapter 5.48 and Measure RW. Check coverage for hotels with at least 100 guest rooms or suites, including qualifying contracted businesses or service providers at those properties. This is not the general statewide rate or the separate civic-venue concessionaire rule.",
-        "sources": ["longbeach-44c5a", "longbeach-8ca2c", "mcclibraryfunc-3c6e6"],
+        "description": "For covered Long Beach hotel workers, the hourly minimum is $26.50 from July 1, 2026, $28 from July 1, 2027, and $29.50 from July 1, 2028. Check coverage at hotels with at least 100 guest rooms or suites, including certain contractors. The city-venue rule is separate.",
+        "sources": ["longbeach-44c5a", "longbeach-8ca2c", "mcclibraryfunc-3c6e6", "lb-hotel-rw"],
         "appliesWhen": {
           "all": [
             {
@@ -7749,7 +7839,7 @@
         "title": "Check Long Beach’s city-venue concessionaire wage",
         "category": "payment",
         "authority": "City of Long Beach",
-        "description": "Starting July 1, 2026, the Chapter 16.60 floor is $26.50 per hour for workers covered by Long Beach's concessionaire ordinance. Check whether the concession contract covers operations at Long Beach Airport, the Convention Center or the Temporary Amphitheater. Work near one of these venues does not by itself qualify. This is separate from the hotel worker rule.",
+        "description": "The covered concessionaire wage is $26.50 per hour from July 1, 2026. Notify each covered worker in writing of rate changes and update payroll by July 1. Check the concession contract for Long Beach Airport, the Convention Center or the Temporary Amphitheater; nearby work alone is not covered.",
         "sources": ["longbeach-44c5a", "longbeach-8bbbf"],
         "appliesWhen": {
           "all": [
@@ -9586,6 +9676,51 @@
     "sources": ["oaklandca-f37bc"],
     "idPrefix": "oakland",
     "items": [
+      {
+        "id": "hospitality-service-charges",
+        "title": "Distribute Oakland hospitality service charges",
+        "category": "payment",
+        "authority": "City of Oakland",
+        "description": "If a covered hospitality employer collects service charges, pay them to the employees who provided the service.",
+        "sources": ["oaklandca-03372"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["72"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
+      {
+        "id": "paid-sick-leave-check",
+        "title": "Check Oakland paid sick leave",
+        "category": "payment",
+        "authority": "City of Oakland",
+        "description": "Employees working at least two hours in Oakland in a week accrue one hour of paid sick leave per 30 hours worked. Apply Measure FF and any more protective state rule.",
+        "sources": ["oaklandca-03372"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
       {
         "id": "business-tax-certificate",
         "title": "Renew Oakland Business Tax Certificate",
@@ -22626,6 +22761,24 @@
     },
     "idPrefix": "santa-monica",
     "items": [
+      {
+        "id": "service-charge-distribution",
+        "title": "Distribute Santa Monica service charges",
+        "category": "payment",
+        "authority": "City of Santa Monica",
+        "description": "If your business collects covered service charges, pay the workers who provided the service by the next payroll. Distribute cash charges by close of business that day; check separate rules for benefit surcharges.",
+        "sources": ["sm-service-charges"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
       {
         "id": "initial-local-business-registration",
         "title": "Apply for a new Santa Monica business license before starting",
@@ -45902,6 +46055,51 @@
     "sources": ["emeryville-d8984", "emeryville-cc027"],
     "idPrefix": "emeryville",
     "items": [
+      {
+        "id": "hospitality-service-charges",
+        "title": "Distribute Emeryville hospitality service charges",
+        "category": "payment",
+        "authority": "City of Emeryville",
+        "description": "If a covered hospitality employer collects service charges, pay the full amount to the workers who provided the service.",
+        "sources": ["emeryville-40165"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["72"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
+      {
+        "id": "paid-sick-leave-check",
+        "title": "Check Emeryville paid sick leave",
+        "category": "payment",
+        "authority": "City of Emeryville",
+        "description": "For employees working at least two hours in Emeryville in a week, the city lists 48 annual hours for businesses with 55 or fewer employees in the city and 72 for 56 or more. Apply more protective state rules where required.",
+        "sources": ["emeryville-40165"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
       {
         "id": "business-license",
         "title": "Obtain and renew an Emeryville business license",
@@ -69697,6 +69895,24 @@
     "sources": ["weho-65610"],
     "idPrefix": "west-hollywood",
     "items": [
+      {
+        "id": "compensated-and-uncompensated-leave",
+        "title": "Check West Hollywood employee leave",
+        "category": "payment",
+        "authority": "City of West Hollywood",
+        "description": "For covered city work, full-time employees receive at least 96 paid hours annually for illness, vacation or personal needs and 80 additional unpaid sick hours after paid leave is exhausted. Check part-time accrual and approved waivers.",
+        "sources": ["weho-leave"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
       {
         "template": "city-ca-business-license",
         "sources": ["weho-65610"],

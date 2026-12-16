@@ -45,8 +45,8 @@ describe("shared string table for local data", () => {
     expect(hydrate(structuredClone(encoded), table)).toEqual(doc);
   });
 
-  it("round-trips every city and county file unchanged", () => {
-    const docs = ["cities", "counties"].flatMap((dir) =>
+  it("round-trips every city, county and source file unchanged", () => {
+    const docs = ["cities", "counties", "sources"].flatMap((dir) =>
       fs
         .readdirSync(path.join(root, "data", dir))
         .map((f) => JSON.parse(fs.readFileSync(path.join(root, "data", dir, f), "utf8")) as unknown),
