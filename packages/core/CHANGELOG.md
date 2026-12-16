@@ -10,6 +10,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - **launch:** `processingDays` on an item stretches its phase, so a published issuing time longer than the planning allowance moves the opening date. California alcohol licenses carry ABC's 90 days.
 - **data:** processing times for the California Secretary of State formation filing, CSLB contractor applications and ABC licenses.
 
+### Changed
+
+- **data:** Hidden Hills' license and fee are confirmed from its municipal code; Calipatria, Laguna Woods, Buellton and Rolling Hills say what their official pages show now.
+
 ## [0.23.3] - 2026-12-16
 
 ### Fixed

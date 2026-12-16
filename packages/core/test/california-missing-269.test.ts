@@ -89,7 +89,7 @@ describe("California directory-backed gap coverage", () => {
     expect(item).toMatchObject({ authority: "Great Basin Unified APCD", kind: "prompt" });
   });
 
-  it("does not assert a city-specific license from an inaccessible code", () => {
+  it("leaves the coverage of a city license open when its page does not state it", () => {
     const p: BusinessProfile = {
       state: "CA",
       city: "Calipatria",
@@ -99,7 +99,7 @@ describe("California directory-backed gap coverage", () => {
     const item = evaluate(p, { asOf }).items.find(
       (i) => i.title === "Contact Calipatria Finance about business licensing",
     );
-    expect(item).toMatchObject({ kind: "prompt", verificationLevel: "link_only" });
+    expect(item).toMatchObject({ kind: "prompt", verificationLevel: "page_only" });
     expect(item?.nextDue).toBeUndefined();
   });
 });

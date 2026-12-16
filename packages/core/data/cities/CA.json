@@ -53689,8 +53689,8 @@
         "title": "Confirm Buellton business licensing and zoning with Planning",
         "category": "license",
         "authority": "City of Buellton Planning Department",
-        "description": "The city publishes planning and zoning application instructions. Chapter 5.22 regulates solicitors and peddlers, not all businesses. Confirm whether your operation needs a zoning permit, a home occupation approval or a specialty license; a general business license requirement has not been verified.",
-        "sources": ["buellton-planning-269", "buellton-solicitors-code-269"],
+        "description": "No general business license was found in Title 5 of the city code when checked. Its business license chapter (5.18) covers handbill distribution and bingo games, and Chapter 5.22 covers solicitors and peddlers. Confirm whether your operation needs a zoning permit, a home occupation approval or one of these licenses.",
+        "sources": ["buellton-planning-269", "buellton-solicitors-code-269", "ecode360-buellton-5-18"],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
           "op": "!=",
@@ -53700,7 +53700,7 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-13",
+          "on": "2026-12-16",
           "level": "page_only"
         },
         "obligationType": "business_license"
@@ -53904,17 +53904,16 @@
     "counties": ["Imperial"],
     "status": "rules",
     "verified": {
-      "on": "2026-12-13"
+      "on": "2026-12-16"
     },
     "sources": ["calgold-ca-gov-home-index", "calipatria-general-license-269"],
-    "note": "The business license link CalGOLD lists did not open; the city's own requirement has not been confirmed.",
     "items": [
       {
         "id": "general-license-verification",
         "title": "Contact Calipatria Finance about business licensing",
         "category": "license",
         "authority": "City of Calipatria Finance Department",
-        "description": "Ask the city Finance Department for the current business license application, covered activities, exemptions, fee and renewal term. The linked city page could not be read during this review, so a general requirement and its terms remain unverified.",
+        "description": "The city's Finance Department handles business licenses. Ask at City Hall, 760-348-4141, whether your business needs one, and for the application, fee and renewal date. The page does not state them.",
         "sources": ["calipatria-general-license-269"],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
@@ -53925,8 +53924,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-13",
-          "level": "link_only"
+          "on": "2026-12-16",
+          "level": "page_only"
         },
         "obligationType": "business_license"
       }
@@ -59284,7 +59283,7 @@
       "incorporated": true
     },
     "verified": {
-      "on": "2026-12-04"
+      "on": "2026-12-16"
     },
     "sources": ["calgold-ca-gov-home-index"],
     "idPrefix": "hidden-hills",
@@ -59298,8 +59297,8 @@
         "title": "Apply for a Hidden Hills business license",
         "category": "license",
         "authority": "City of Hidden Hills City Manager",
-        "description": "The published text of municipal code sections 2-7-2 through 2-7-4 requires a written application before doing business in the city. Include the premises or service area and estimated city gross receipts. A fee exemption is not necessarily a license exemption. Confirm the latest code and any uncodified amendments with the City Manager.",
-        "sources": ["hidden-hills-license-code-269", "hidden-hills-official-code-269"],
+        "description": "Municipal Code section 2-7-2 requires a license before doing business in the city. Apply in writing to the City Manager with the premises or service area, the kind of business and the expected gross receipts in the city. A fee exemption is not a license exemption.",
+        "sources": ["municode-hidden-hills-business-license"],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
           "op": "!=",
@@ -59309,29 +59308,31 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-13",
-          "level": "page_only"
+          "on": "2026-12-16"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "not_stated",
+          "note": "Sections 2-7-2 to 2-7-4 set no separate penalty for applying late."
+        }
       },
       {
         "id": "quarterly-business-license-tax",
-        "title": "Check Hidden Hills quarterly business license tax payments",
+        "title": "Pay the Hidden Hills quarterly business license fee",
         "category": "payment",
         "authority": "City of Hidden Hills City Manager",
-        "description": "Sections 2-7-4 through 2-7-6 state a 1% gross-receipts tax, with a fee exemption for businesses below $15,000 in annual gross receipts and other specified exemptions. Licensees report and pay on January 10, April 10, July 10 and October 10. Late fees are 5% per month or fraction, capped at 100% of the unpaid fee. Confirm taxable city receipts and exemptions with the City Manager. The license renews automatically for the July–June fiscal year subject to payment.",
-        "sources": ["hidden-hills-license-code-269", "hidden-hills-official-code-269"],
+        "description": "The license fee is 1% of gross receipts. Businesses with annual gross receipts under $15,000 and some others are exempt from the fee. Report and pay on January 10, April 10, July 10 and October 10 for the quarter before. The license runs to June 30 and renews automatically while the fee is paid.",
+        "sources": ["municode-hidden-hills-business-license"],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
           "op": "!=",
           "value": true
         },
         "schedule": {
-          "frequency": "ongoing"
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=10"
         },
         "verified": {
-          "on": "2026-12-13",
-          "level": "page_only"
+          "on": "2026-12-16"
         },
         "obligationType": "business_license",
         "penalty": {
@@ -59339,6 +59340,11 @@
           "rate": 100,
           "percentPerMonth": 5,
           "note": "5% for each month or fraction, up to 100% of the unpaid license fee."
+        },
+        "fee": {
+          "basis": "percent",
+          "rate": 1,
+          "note": "of gross receipts"
         }
       }
     ]
@@ -60720,7 +60726,7 @@
     "counties": ["Orange"],
     "status": "rules",
     "verified": {
-      "on": "2026-12-10"
+      "on": "2026-12-16"
     },
     "sources": ["mcclibraryfunc-cfeb4", "calgold-ca-gov-home-index"],
     "idPrefix": "laguna-woods-ca",
@@ -60736,7 +60742,7 @@
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-13",
+          "on": "2026-12-16",
           "level": "page_only"
         },
         "obligationType": "business_license",
@@ -66013,18 +66019,17 @@
       "incorporated": true
     },
     "verified": {
-      "on": "2026-12-13"
+      "on": "2026-12-16"
     },
-    "sources": ["calgold-ca-gov-home-index", "rolling-hills-general-license-269"],
-    "note": "CalGOLD lists no city business license; the city's own requirement has not been confirmed.",
+    "sources": ["calgold-ca-gov-home-index", "municode-rolling-hills-title-5"],
     "items": [
       {
         "id": "general-license-verification",
         "title": "Confirm Rolling Hills business licensing with City Hall",
         "category": "license",
         "authority": "City of Rolling Hills",
-        "description": "Check Title 5 of the Rolling Hills municipal code with City Hall. Its licensing chapter was not accessible during this review; confirm whether your business is covered and the current fees or exemptions. Do not use the separate City of Rolling Hills Estates application.",
-        "sources": ["rolling-hills-general-license-269"],
+        "description": "No general business license was found in Titles 3 and 5 of the city code when checked. Title 5 covers door-to-door sales and cable franchises: door-to-door selling at homes that did not ask for it is prohibited. Confirm with City Hall before you start, and do not use the Rolling Hills Estates application, which is another city's.",
+        "sources": ["municode-rolling-hills-title-5"],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
           "op": "!=",
@@ -66034,8 +66039,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-13",
-          "level": "link_only"
+          "on": "2026-12-16",
+          "level": "page_only"
         },
         "obligationType": "business_license"
       }
