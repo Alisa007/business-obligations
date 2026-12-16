@@ -22,6 +22,10 @@ export default defineConfig([
     dts: true,
     clean: true,
     sourcemap: true,
+    esbuildOptions(options) {
+      // Shorten local bindings while preserving purity annotations for downstream tree shaking.
+      options.minifyIdentifiers = true;
+    },
     esbuildPlugins: [compactLocalData(import.meta.dirname), compactMessages()],
     target: "es2022",
   },

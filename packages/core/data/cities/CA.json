@@ -9607,6 +9607,43 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "murrieta-str-permit",
+        "title": "Check Murrieta’s vacation rental permit eligibility",
+        "category": "permit",
+        "authority": "City of Murrieta",
+        "description": "Apply for a city permit. Hosted rentals may qualify in residential areas; whole-home rentals without an on-site host are restricted to ER-1, ER-2 and RR zones. Check parcel eligibility and permit availability.",
+        "sources": ["murrieta-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -17761,6 +17798,43 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "temecula-str-restriction",
+        "title": "Check Temecula’s short-term rental prohibition",
+        "category": "filing",
+        "authority": "City of Temecula",
+        "description": "Temecula prohibits renting all or part of a dwelling for up to 30 consecutive days. This applies inside the city; a Temecula mailing address does not establish city jurisdiction.",
+        "sources": ["temecula-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -22202,6 +22276,80 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "indio-str-permit",
+        "title": "Obtain Indio’s short-term rental approvals",
+        "category": "permit",
+        "authority": "City of Indio",
+        "description": "Before listing a short-term rental, obtain the city’s rental permit and business license and register for lodging tax. A former owner’s permit does not authorize a buyer to operate.",
+        "sources": ["indio-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "indio-str-renewal",
+        "title": "Renew Indio’s short-term rental permit",
+        "category": "filing",
+        "authority": "City of Indio",
+        "description": "File the renewal and fee at least 60 days before the rental permit expires. Late filing before expiration is discretionary. The code provides a separate 30-day late-renewal process for permits in good standing.",
+        "sources": ["indio-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -29259,6 +29407,43 @@
           "level": "page_only"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "lake-elsinore-str-permit",
+        "title": "Obtain Lake Elsinore’s short-term rental permit",
+        "category": "permit",
+        "authority": "City of Lake Elsinore",
+        "description": "Register for the city’s lodging tax and obtain short-term rental approval before advertising. The city application requires proof of tax registration; a general business license alone is not enough.",
+        "sources": ["lake-elsinore-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -41189,6 +41374,43 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "coachella-str-permit",
+        "title": "Obtain Coachella’s vacation rental permit",
+        "category": "permit",
+        "authority": "City of Coachella",
+        "description": "Get an annual or seasonal permit before renting or advertising. The application requires a city business license, lodging-tax registration, insurance and a nuisance response plan.",
+        "sources": ["coachella-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -46591,6 +46813,43 @@
           "level": "page_only"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "desert-hot-springs-str-permit",
+        "title": "Obtain Desert Hot Springs’ vacation rental permit",
+        "category": "permit",
+        "authority": "City of Desert Hot Springs",
+        "description": "Obtain a city business license before applying for the vacation rental permit. Confirm the property qualifies under the city’s current limits before advertising.",
+        "sources": ["desert-hot-springs-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -51770,6 +52029,43 @@
         "verified": {
           "on": "2026-12-13",
           "level": "page_only"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "yucca-valley-str-permit",
+        "title": "Obtain Yucca Valley’s vacation rental permit",
+        "category": "permit",
+        "authority": "Town of Yucca Valley",
+        "description": "Apply through the town’s temporary short-term vacation rental program for a qualifying single-family dwelling. The lodging tax filing is separate from the rental permit.",
+        "sources": ["yuccavalley-10254"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
         },
         "obligationType": "other"
       }
@@ -60684,6 +60980,43 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "indian-wells-str-permit",
+        "title": "Check Indian Wells’ minimum rental stay",
+        "category": "permit",
+        "authority": "City of Indian Wells",
+        "description": "New permits generally require 29 nights, with a seven-night minimum during the city’s tennis-tournament window. An approved HOA opt-out affects the stay minimum only; the city license and permit still apply.",
+        "sources": ["indianwellsca-ed736"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -66031,6 +66364,43 @@
           "level": "page_only"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "rancho-mirage-str-restriction",
+        "title": "Check Rancho Mirage’s short-term rental prohibition",
+        "category": "filing",
+        "authority": "City of Rancho Mirage",
+        "description": "The city prohibits covered short-term rentals in every zone. Units in city-approved hotels, motels, timeshares and bed-and-breakfasts are outside this definition.",
+        "sources": ["rancho-mirage-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
