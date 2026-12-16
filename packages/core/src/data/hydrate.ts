@@ -1,5 +1,6 @@
 /** Marks a string that the build replaced with its index in the shared string table (see `tsup.dedupe.ts`). */
-export const MARK = "\u0000";
+// A printable prefix avoids an escaped control character in every encoded reference.
+export const MARK = "^";
 export const TABLE_INDEX_RADIX = 36;
 
 /**

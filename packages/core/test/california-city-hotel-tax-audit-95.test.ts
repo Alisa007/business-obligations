@@ -35,7 +35,7 @@ const cases = [
     "Alhambra",
     "Los Angeles",
     "Check and file Alhambra’s hotel lodging tax return",
-    "hotel",
+    "all",
     "Finance Director",
   ],
   [
@@ -84,7 +84,7 @@ describe("Bay Area and inland California municipal lodging tax coverage", () => 
       expect(item).toMatchObject({
         jurisdiction: "city",
         obligationType: "lodging_tax",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: city === "Alhambra" ? "2026-12-15" : asOf },
       });
       expect(item?.description).toContain(detail);
       expect(localizeText(title, es)).not.toBe(title);

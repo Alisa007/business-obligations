@@ -90,8 +90,10 @@ describe("California contractor filing and renewal corrections (batch 157)", () 
       licenseClass: "C-39",
     };
     const item = of(sole, title);
-    expect(item?.description).toContain("C-61/D-49 also need proof even without employees");
-    expect(item?.description).toContain("file the exemption certification");
+    expect(item?.description).toContain("C-61/D-49 generally need proof even without employees");
+    expect(item?.description).toContain("home-state proof of coverage");
+    expect(item?.description).toContain("employees do not reside in California");
+    expect(item?.description).toContain("file an exemption certification");
     expect(localizeText(item?.description ?? "", es)).toContain("certificación de exención");
     expect(of({ ...sole, activities: ["cslb-inactive-license"] }, title)).toBeUndefined();
     expect(of({ ...sole, naics: "541611", industry: undefined }, title)).toBeUndefined();

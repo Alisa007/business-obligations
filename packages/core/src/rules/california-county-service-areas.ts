@@ -1,7 +1,7 @@
 import { findCity, normalizeCity, normalizeCounty } from "../data";
 import type { ResolvedProfile } from "../types";
 
-// OCFA member list: https://ocfa.org/about-us/member-cities/
+// Orange County fire authorities by city: https://ocsheriff.gov/AHJ-by-city
 const ocfaCities = new Set([
   "aliso viejo",
   "buena park",
@@ -106,6 +106,14 @@ export function matchesCaliforniaCountyServiceArea(id: string, p: ResolvedProfil
       "",
     );
     return p.inUnincorporatedArea === true || !marinMunicipalities.has(city);
+  }
+  // Berkeley Environmental Health handles its own temporary food facilities.
+  if (id === "alameda-ca.event-food-vendor-230") {
+    const city = normalizeCity(findCity(p.state, p.city, p.county)?.city ?? p.city).replace(
+      /^(?:town|city) of /,
+      "",
+    );
+    return p.inUnincorporatedArea === true || city !== "berkeley";
   }
   const orangeLand = id === "orange.local-zoning" || id === "orange.local-building";
   const orangeFire = id === "orange.local-fire";

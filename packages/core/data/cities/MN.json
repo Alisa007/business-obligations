@@ -22,6 +22,39 @@
         "schedule": {
           "frequency": "ongoing"
         }
+      },
+      {
+        "id": "mn-minneapolis-minimum-wage-263",
+        "title": "Pay at least the Minneapolis minimum wage",
+        "category": "payment",
+        "authority": "Minneapolis Labor Standards Division",
+        "description": "For covered work in Minneapolis, the local minimum wage is $16.37 per hour in 2026 and $17.02 per hour starting January 1, 2027. The same general rate applies across employer sizes and tips do not count toward it.",
+        "sources": ["mn-minneapolis-minimum-wage-263-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-this-is"
+          }
+        },
+        "verified": {
+          "on": "2026-12-15"
+        },
+        "obligationType": "minimum_wage"
       }
     ]
   },
@@ -50,6 +83,39 @@
       {
         "template": "city-local-licenses-2",
         "sources": ["stpaul-4d5f0"]
+      },
+      {
+        "id": "mn-saint-paul-minimum-wage-263",
+        "title": "Pay at least the Saint Paul minimum wage",
+        "category": "payment",
+        "authority": "Saint Paul Labor Standards",
+        "description": "Starting January 1, 2027, Saint Paul’s hourly minimums are $17.02 for employers with 101 or more employees, $16.37 for 6 to 100, and $14.25 for 5 or fewer. On July 1, 2027, the 6-to-100 tier rises to $17.02 and the 5-or-fewer tier rises to $15.00; the 101-or-more tier stays at $17.02. Use the city’s employee-counting rules.",
+        "sources": ["mn-saint-paul-minimum-wage-263-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "free",
+          "note": {
+            "ref": "there-is-no-filing-fee-this-is"
+          }
+        },
+        "verified": {
+          "on": "2026-12-15"
+        },
+        "obligationType": "minimum_wage"
       }
     ]
   },

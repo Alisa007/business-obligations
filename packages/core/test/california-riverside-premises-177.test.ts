@@ -45,7 +45,7 @@ const rows: readonly Row[] = [
     true,
     "home_occupation",
     "Choose the right Menifee home business permit",
-    "https://www.cityofmenifee.us/DocumentCenter/View/13660/Home-Occupation",
+    "https://menifee.ca.gov/m/faq?cat=28",
   ],
   [
     "Perris",

@@ -8,6 +8,27 @@
     "idPrefix": "alameda-ca",
     "items": [
       {
+        "id": "alameda-ca.event-food-vendor-230",
+        "title": "Use Alameda County’s temporary food vendor process",
+        "category": "permit",
+        "authority": "Alameda County Environmental Health",
+        "description": "Use Alameda County’s Temporary Food Facility application for a covered food booth at an approved community event. Coordinate with the event sponsor. Berkeley uses its own city Environmental Health process.",
+        "sources": ["alameda-event-food-230"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
         "template": "county-ca-business-personal-property",
         "sources": ["acgov-bf9e5", "boe-b2365"]
       },
@@ -92,7 +113,7 @@
         "obligationType": "zoning"
       },
       {
-        "template": "county-ca-local-weights-2",
+        "template": "county-ca-local-weights",
         "id": "alameda.local-weights",
         "sources": ["acgov-org-cda-awm"]
       },
@@ -352,6 +373,31 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "alameda-ca-county-construction-debris-241",
+        "title": "Check Alameda County’s construction and demolition debris plan",
+        "category": "filing",
+        "authority": "Alameda County Public Works Agency",
+        "description": "For covered construction or demolition in unincorporated Alameda County, use the county Construction and Demolition Debris Management Plan. The county ordinance distinguishes inert debris from other construction waste, with a 65% diversion target for the latter. Follow the county’s rules for each waste category and keep proof of recycling or reuse for permit closeout.",
+        "sources": [
+          "alameda-ca-county-construction-debris-241-source-1",
+          "alameda-ca-county-construction-debris-241-source-2"
+        ],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -363,6 +409,27 @@
     },
     "idPrefix": "alpine",
     "items": [
+      {
+        "id": "event-food-vendor-227",
+        "title": "Check Alpine County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Alpine County Environmental Health",
+        "description": "Use Alpine County’s Temporary Food Permit Application for a covered event booth. Submit the application and any applicable fee at least two weeks before the event.",
+        "sources": ["alpine-event-food-227"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["alpinecountyca-b7a22", "boe-b2365"]
@@ -633,7 +700,7 @@
         "issuer": "district"
       },
       {
-        "template": "county-ca-local-weights-2",
+        "template": "county-ca-local-weights",
         "sources": ["amadorcounty-88e47"]
       },
       {
@@ -682,6 +749,27 @@
     "notRequired": ["business_license"],
     "idPrefix": "butte",
     "items": [
+      {
+        "id": "event-food-vendor-231",
+        "title": "Check Butte County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Butte County Environmental Health",
+        "description": "Submit the county vendor packet and applicable fee at least two weeks before your first event. Use the organizer’s event details on the application.",
+        "sources": ["butte-event-food-231"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "id": "butte-ca.str-permit",
         "title": "Check Butte’s short-term rental permit",
@@ -972,6 +1060,27 @@
     "idPrefix": "calaveras",
     "items": [
       {
+        "id": "event-food-vendor-231",
+        "title": "Check Calaveras County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Calaveras County Environmental Health",
+        "description": "For a covered temporary food booth, ask Environmental Health for its Temporary Food Facility permit rather than using the permanent food facility plan review. The county lists a separate annual permit category.",
+        "sources": ["calaveras-event-food-231"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
         "template": "county-ca-business-personal-property",
         "sources": ["boe-5c420", "boe-b2365"]
       },
@@ -1069,6 +1178,27 @@
     },
     "idPrefix": "colusa",
     "items": [
+      {
+        "id": "temporary-food-booth-permit",
+        "title": "Check Colusa County’s temporary food booth permit",
+        "category": "permit",
+        "authority": "Colusa County Environmental Health",
+        "description": "Start with the event coordinator, then use the county’s temporary food facility application for a covered booth. The county’s fee page calls for a complete temporary food event application 14 days before the event.",
+        "sources": ["colusa-event-food-225", "colusa-event-food-fees-225"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["countyofcolusa-c5c95", "boe-b2365"]
@@ -1512,6 +1642,31 @@
           "level": "page_only"
         },
         "obligationType": "hazardous_materials"
+      },
+      {
+        "id": "contra-costa-ca-county-construction-debris-241",
+        "title": "Check Contra Costa County’s Green Halo debris plan",
+        "category": "filing",
+        "authority": "Contra Costa County Building Inspection",
+        "description": "For covered county-permitted work in unincorporated Contra Costa County, submit the Waste Management Plan and final Report in Green Halo. The county’s amended CALGreen rules require at least 65% by weight for most covered project types; document diversion with the project records. This check is for unincorporated sites, not a determination about a city served by the county.",
+        "sources": [
+          "contra-costa-ca-county-construction-debris-241-source-1",
+          "contra-costa-ca-county-construction-debris-241-source-2"
+        ],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -1523,6 +1678,27 @@
     },
     "idPrefix": "del-norte",
     "items": [
+      {
+        "id": "temporary-food-booth-permit",
+        "title": "Check Del Norte County’s temporary food booth permit",
+        "category": "permit",
+        "authority": "Del Norte County Environmental Health",
+        "description": "Get a county Environmental Health permit for each covered food booth. Use the county checklist to prepare the booth and meet local operating requirements.",
+        "sources": ["del-norte-event-food-225"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["co-0431d", "boe-b2365"]
@@ -1624,6 +1800,27 @@
     "idPrefix": "el-dorado",
     "items": [
       {
+        "id": "event-food-vendor-229",
+        "title": "Check El Dorado County’s temporary event food permit",
+        "category": "permit",
+        "authority": "El Dorado County Environmental Health",
+        "description": "Use the county’s temporary event food vendor application for a covered booth. Coordinate with the organizer, who must submit the vendor applications and payment together at least 14 days before the event.",
+        "sources": ["el-dorado-event-food-229"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
         "template": "county-ca-business-personal-property",
         "sources": ["edcgov-us-assessor", "boe-b2365"]
       },
@@ -1721,7 +1918,7 @@
         "sources": ["edcgov-8af53"]
       },
       {
-        "template": "county-ca-local-weights-2",
+        "template": "county-ca-local-weights",
         "sources": ["eldoradocounty-b9643"]
       },
       {
@@ -1767,6 +1964,27 @@
     "note": "Fresno County had no transient occupancy tax in its unincorporated areas as of early 2026; the Board of Supervisors voted to put a 12% tax on the November 2026 ballot, and the outcome was not confirmed.",
     "idPrefix": "fresno-ca",
     "items": [
+      {
+        "id": "event-food-vendor-230",
+        "title": "Use Fresno County’s temporary food vendor process",
+        "category": "permit",
+        "authority": "Fresno County Environmental Health",
+        "description": "Complete Fresno County’s community event food vendor application for a covered booth and give it to the organizer. The organizer submits the vendor forms with the organizer’s separate application.",
+        "sources": ["fresno-event-food-230"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["fresnocountyca-dd0df", "boe-b2365"]
@@ -1933,6 +2151,28 @@
         },
         "obligationType": "air_permit",
         "issuer": "district"
+      },
+      {
+        "id": "fresno-ca-county-construction-debris-243",
+        "title": "Use Fresno County’s waste plan and waste logs",
+        "category": "filing",
+        "authority": "Fresno County Resources Division",
+        "description": "For a covered building permit in unincorporated Fresno County, use the county Waste Management Plan and document the 65% recycling or salvage target. Keep receipts and file the waste logs and supporting documents with the county Resources Division. The City of Fresno has a separate local process.",
+        "sources": ["fresno-ca-county-construction-debris-243-source-1"],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -2081,6 +2321,27 @@
     "idPrefix": "humboldt",
     "items": [
       {
+        "id": "temporary-food-booth-permit",
+        "title": "Check Humboldt County’s temporary food booth permit",
+        "category": "permit",
+        "authority": "Humboldt County Environmental Health",
+        "description": "For a covered booth at an approved community event, submit the county application by 5 p.m. at least 14 days before the event. Each booth operating at the same time needs its own permit.",
+        "sources": ["humboldt-event-food-225"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
         "template": "county-ca-business-personal-property",
         "id": "humboldt-ca.business-personal-property",
         "sources": ["humboldtgov-org-220-assessor", "boe-b2365"]
@@ -2182,7 +2443,7 @@
         "issuer": "district"
       },
       {
-        "template": "county-ca-local-weights-2",
+        "template": "county-ca-local-weights",
         "sources": ["humboldtgov-9d4e9"]
       },
       {
@@ -2273,6 +2534,27 @@
     },
     "idPrefix": "imperial",
     "items": [
+      {
+        "id": "event-food-vendor-230",
+        "title": "Use Imperial County’s temporary food vendor process",
+        "category": "permit",
+        "authority": "Imperial County Environmental Health",
+        "description": "Get Imperial County’s temporary food facility application from the event organizer for a covered booth. After approval, obtain the permit from the organizer and post it visibly at the booth before serving the public.",
+        "sources": ["imperial-event-food-230"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["boe-5c420", "boe-b2365"]
@@ -2458,6 +2740,27 @@
     },
     "idPrefix": "inyo",
     "items": [
+      {
+        "id": "event-food-vendor-227",
+        "title": "Check Inyo County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Inyo County Environmental Health",
+        "description": "Use the county’s Temporary Food Application link for a covered event booth. The vendor packet asks for a complete application 30 days ahead and warns of late fees for filing less than 14 calendar days ahead.",
+        "sources": ["inyo-event-food-227", "inyo-event-food-vendor-packet-227"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["inyocounty-us-assessor", "boe-b2365"]
@@ -2942,6 +3245,27 @@
     "idPrefix": "lake-ca",
     "items": [
       {
+        "id": "temporary-food-booth-permit",
+        "title": "Check Lake County’s temporary food booth permit",
+        "category": "permit",
+        "authority": "Lake County Environmental Health",
+        "description": "Use the county’s current vendor form and plan to submit it 14 business days before the event to allow processing. The county warns that submissions within three business days may not be approved in time.",
+        "sources": ["lake-event-food-225"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
         "template": "county-ca-business-personal-property",
         "sources": ["lakecountyca-5f548", "boe-b2365"]
       },
@@ -3071,6 +3395,27 @@
     },
     "idPrefix": "lassen",
     "items": [
+      {
+        "id": "event-food-vendor-231",
+        "title": "Check Lassen County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Lassen County Environmental Health",
+        "description": "Use the vendor’s Temporary Food Facility permit application, not the event coordinator’s form. Lassen County requires the vendor application no later than five days before the event.",
+        "sources": ["lassen-event-food-231"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["lassencounty-13d3e", "boe-b2365"]
@@ -3641,6 +3986,64 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "los-angeles-ca-county-construction-debris-241",
+        "title": "Check Los Angeles County’s construction debris clearance",
+        "category": "filing",
+        "authority": "Los Angeles County Public Works",
+        "description": "For covered projects in unincorporated Los Angeles County, use the county’s EPIC-LA Recycling and Reuse Plan sub-record for construction and demolition clearance when referred during plan check. Follow the minimum diversion stated in the approved plan; county guidance identifies a 65% CALGreen requirement, and a refundable deposit can apply to certain permits. This is not the City of Los Angeles hauler program.",
+        "sources": [
+          "los-angeles-ca-county-construction-debris-241-source-1",
+          "los-angeles-ca-county-construction-debris-241-source-2"
+        ],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "los-angeles-county-entertainment-278",
+        "title": "Check Los Angeles County’s entertainment business license",
+        "category": "permit",
+        "authority": "Los Angeles County Treasurer and Tax Collector",
+        "description": "For a business in unincorporated Los Angeles County, check whether the planned entertainment is among the activities licensed by the county Treasurer and Tax Collector. This entry does not apply City of Los Angeles rules; Malibu, Santa Clarita and Westlake Village are separately identified as county contract cities in the county guidance.",
+        "sources": [
+          "los-angeles-county-entertainment-278-source-1",
+          "los-angeles-county-entertainment-278-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["public-entertainment", "event-venue"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -3798,6 +4201,36 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "madera-county-transient-return-237",
+        "title": "File Madera County lodging tax for an unincorporated location",
+        "category": "filing",
+        "authority": "Madera County Treasurer-Tax Collector",
+        "description": "For covered stays in unincorporated Madera County, register for a county transient occupancy tax certificate, collect the tax and file by the last day of the month after each calendar quarter unless assigned a shorter period. Voters approved Measure U to increase the rate from 9% to 11%; confirm the rate and transition with the county’s instructions for the period you file. The city of Madera has a separate filing process.",
+        "sources": ["madera-county-operators-237", "madera-election-final-237", "madera-county-counsel-237"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "hotel",
+            "motel",
+            "bed-and-breakfast",
+            "lodging",
+            "short-term-rental",
+            "vacation-rental",
+            "home-sharing"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -3809,6 +4242,27 @@
     },
     "idPrefix": "marin",
     "items": [
+      {
+        "id": "temporary-food-booth-permit",
+        "title": "Check Marin County’s temporary food booth permit",
+        "category": "permit",
+        "authority": "Marin County Environmental Health",
+        "description": "Apply for a permit for each covered event and submit the application at least 10 working days beforehand to avoid late fees. For a community event, give it to the event organizer to submit to Environmental Health.",
+        "sources": ["marin-event-food-225"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "id": "marin-ca.business-personal-property",
         "title": "Check whether to file the Marin County business personal property return",
@@ -4124,6 +4578,31 @@
         },
         "obligationType": "air_permit",
         "issuer": "district"
+      },
+      {
+        "id": "marin-ca-county-construction-debris-242",
+        "title": "File Marin County’s construction recycling plan and weight tickets",
+        "category": "filing",
+        "authority": "Marin County Community Development Agency",
+        "description": "For CALGreen-covered work in unincorporated Marin, submit the applicable Zero Waste Marin recycling plan before starting work. Use the simplified form with a certified diversion facility or the advanced form where needed. Send the completed plan and weight tickets to the County Community Development Agency; verify separate requirements for demolition-only work.",
+        "sources": [
+          "marin-ca-county-construction-debris-242-source-1",
+          "marin-ca-county-construction-debris-242-source-2"
+        ],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -4137,6 +4616,27 @@
     "notRequired": ["business_license"],
     "idPrefix": "mariposa",
     "items": [
+      {
+        "id": "event-food-vendor-227",
+        "title": "Check Mariposa County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Mariposa County Environmental Health",
+        "description": "Food vendors at covered public events need a temporary food facility permit. Use the vendor form and submit it at least two weeks before the event; the organizer uses a separate form.",
+        "sources": ["mariposa-event-food-227"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["mariposacounty-3a0d7", "boe-b2365"]
@@ -4220,6 +4720,27 @@
     "idPrefix": "mendocino",
     "items": [
       {
+        "id": "temporary-food-booth-permit",
+        "title": "Check Mendocino County’s temporary food booth permit",
+        "category": "permit",
+        "authority": "Mendocino County Environmental Health",
+        "description": "Submit each booth’s application to Environmental Health at least five business days before the event. The organizer submits a different packet at least 30 days before the event, or at least 60 days before if the event requires a use permit and Tax Collector approval.",
+        "sources": ["mendocino-event-food-225"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
         "template": "county-ca-business-personal-property",
         "sources": ["mendocinocount-a25ec", "boe-b2365"]
       },
@@ -4274,7 +4795,7 @@
         "sources": ["mendocinocount-3c76a"]
       },
       {
-        "template": "county-ca-local-weights-2",
+        "template": "county-ca-local-weights",
         "sources": ["mendocinocount-c1f55"]
       },
       {
@@ -4618,6 +5139,27 @@
     "idPrefix": "modoc",
     "items": [
       {
+        "id": "event-food-vendor-227",
+        "title": "Check Modoc County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Modoc County Environmental Health",
+        "description": "Submit Modoc County’s Temporary Food Facility Permit Application for a covered booth no later than five days before the event. The organizer permit is separate.",
+        "sources": ["modoc-event-food-227"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
         "template": "county-ca-business-personal-property",
         "sources": ["countyofmodoc-215ea", "boe-b2365"]
       },
@@ -4735,6 +5277,27 @@
     },
     "idPrefix": "mono",
     "items": [
+      {
+        "id": "event-food-vendor-227",
+        "title": "Check Mono County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Mono County Environmental Health",
+        "description": "Use the county vendor permit application for each covered vendor. File at least 14 days before the event to avoid late fees. Vendor applications are not accepted less than 48 hours before the event.",
+        "sources": ["mono-event-food-227"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["monocounty-ea76c", "boe-b2365"]
@@ -5036,7 +5599,7 @@
         "issuer": "district"
       },
       {
-        "template": "county-ca-local-weights-2",
+        "template": "county-ca-local-weights",
         "id": "monterey.local-weights",
         "sources": ["countyofmonter-7c06a"]
       },
@@ -5172,6 +5735,28 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "monterey-ca-county-construction-debris-243",
+        "title": "Check Monterey County’s debris diversion and hauler district",
+        "category": "filing",
+        "authority": "Monterey County Environmental Health",
+        "description": "For covered county-permitted work, submit the recycling plan with the permit application. Monterey County requires at least 65% debris diversion and 100% diversion of inert materials. Check the franchise hauler for the service district or use the allowed self-haul route. File the final report with receipts before scheduling the building final.",
+        "sources": ["monterey-ca-county-construction-debris-243-source-1"],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -5183,6 +5768,27 @@
     },
     "idPrefix": "napa",
     "items": [
+      {
+        "id": "temporary-food-booth-permit",
+        "title": "Check Napa County’s temporary food booth permit",
+        "category": "permit",
+        "authority": "Napa County Environmental Health",
+        "description": "Use the county’s food vendor application for the event. Submitting it and paying the fee does not authorize food service; wait for written approval. Ask the organizer about any separate event or planning deadlines.",
+        "sources": ["napa-event-food-225"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["countyofnapa-6c7d1", "boe-b2365"]
@@ -5371,6 +5977,27 @@
     "idPrefix": "nevada-ca",
     "items": [
       {
+        "id": "temporary-food-booth-permit",
+        "title": "Check Nevada County’s temporary food booth permit",
+        "category": "permit",
+        "authority": "Nevada County Environmental Health",
+        "description": "Identify the booth’s risk category and submit Nevada County’s temporary food permit application with its Agreement to Pay. Check the county’s late-filing and rejection cutoffs separately.",
+        "sources": ["nevada-event-food-225"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
         "id": "nevada-ca.str-zoning",
         "title": "Check Nevada County’s short-term rental eligibility",
         "category": "permit",
@@ -5455,7 +6082,7 @@
         "issuer": "district"
       },
       {
-        "template": "county-ca-local-weights-2",
+        "template": "county-ca-local-weights",
         "id": "nevada.local-weights",
         "sources": ["nevadacountyca-e7108"]
       },
@@ -5566,6 +6193,27 @@
     },
     "idPrefix": "orange-ca",
     "items": [
+      {
+        "id": "event-food-vendor-230",
+        "title": "Use Orange County’s temporary food vendor process",
+        "category": "permit",
+        "authority": "Orange County Environmental Health",
+        "description": "Use Orange County’s temporary food facility application for a covered event booth. The county warns that applications filed less than 14 calendar days before the event, or changes made during that period, can incur a late processing fee.",
+        "sources": ["orange-event-food-230"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["ocassessor-4b4ed", "boe-b2365"]
@@ -5852,6 +6500,28 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "orange-ca-county-construction-debris-242",
+        "title": "Complete Orange County’s construction waste diversion packet",
+        "category": "filing",
+        "authority": "OC Waste & Recycling",
+        "description": "For covered permits in unincorporated Orange County, follow the county diversion packet. It lists a $25 administrative fee, 65% diversion of nonhazardous debris and 100% diversion of land-clearing material. Keep facility receipts and submit the final compliance report to OC Waste & Recycling.",
+        "sources": ["orange-ca-county-construction-debris-242-source-1"],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -5863,6 +6533,27 @@
     },
     "idPrefix": "placer-ca",
     "items": [
+      {
+        "id": "event-food-vendor-229",
+        "title": "Check Placer County’s temporary event food permit",
+        "category": "permit",
+        "authority": "Placer County Environmental Health",
+        "description": "Choose the county’s temporary food facility permit for your food and number of events. Placer County asks vendors to submit a complete application at least two weeks before the event for processing.",
+        "sources": ["placer-event-food-229"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["placer-172e9", "boe-b2365"]
@@ -6057,6 +6748,61 @@
           "level": "page_only"
         },
         "obligationType": "weights_measures"
+      },
+      {
+        "id": "placer-ca-county-construction-debris-241",
+        "title": "Check the Placer County construction waste plan",
+        "category": "filing",
+        "authority": "Placer County Building Services",
+        "description": "For covered residential or nonresidential projects in unincorporated Placer County, file the Construction Waste Management Plan with Building Services before permit issuance. The county applies the 65% CALGreen target and provides a plan form explaining qualifying diversion methods. Keep facility documentation and use the county conditions for the specific project.",
+        "sources": [
+          "placer-ca-county-construction-debris-241-source-1",
+          "placer-ca-county-construction-debris-241-source-2"
+        ],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "placer-county-entertainment-282",
+        "title": "Check Placer County’s public dance special business license",
+        "category": "permit",
+        "authority": "Placer County Business Licensing",
+        "description": "For a covered public dance outside incorporated cities in Placer County, check the county’s Special Business License. This is an activity-specific approval, separate from the county’s general business license or a city entertainment permit.",
+        "sources": ["placer-county-entertainment-282-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["public-entertainment", "event-venue"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -6070,6 +6816,27 @@
     "notRequired": ["business_license"],
     "idPrefix": "plumas",
     "items": [
+      {
+        "id": "event-food-vendor-227",
+        "title": "Check Plumas County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Plumas County Environmental Health",
+        "description": "Start with the event coordinator and use the county’s current temporary food permit application for covered booths. The form lists an expedited fee for filings within two weeks of the event; don’t treat that window as a blanket prohibition.",
+        "sources": ["plumas-event-food-227"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "id": "plumas-ca.lodging-registration",
         "title": "Register for Plumas lodging tax",
@@ -6532,6 +7299,28 @@
           "level": "page_only"
         },
         "obligationType": "hazardous_materials"
+      },
+      {
+        "id": "riverside-ca-county-construction-debris-243",
+        "title": "Complete Riverside County’s debris clearance and Form C",
+        "category": "filing",
+        "authority": "Riverside County Department of Waste Resources",
+        "description": "For covered building or demolition permits in unincorporated Riverside County, follow Waste Resources’ debris clearance and plan for at least 65% diversion of nonhazardous debris. Submit Waste Reporting Form C at project completion, before final inspection, with records showing actual diversion.",
+        "sources": ["riverside-ca-county-construction-debris-243-source-1"],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -6543,6 +7332,27 @@
     },
     "idPrefix": "sacramento-ca",
     "items": [
+      {
+        "id": "event-food-vendor-229",
+        "title": "Check Sacramento County’s temporary event food permit",
+        "category": "permit",
+        "authority": "Sacramento County Environmental Health",
+        "description": "Use the county’s Temporary Food Facility operator packet for a covered community-event booth. Check whether the separate multi-event permit is appropriate if you plan to operate at several events during the year.",
+        "sources": ["sacramento-event-food-229"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "id": "unincorporated-business-license",
         "title": "Check Sacramento County’s general business license",
@@ -6915,6 +7725,64 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "sacramento-ca-county-construction-debris-241",
+        "title": "Check Sacramento County’s construction debris reporting process",
+        "category": "filing",
+        "authority": "Sacramento County Waste Management and Recycling",
+        "description": "For CALGreen-covered projects at an unincorporated Sacramento County site, recycle or salvage at least 65% of nonhazardous debris and keep project weight receipts. The county uses Green Halo for covered projects created after September 14, 2026; older records follow the county’s earlier waste plan process. This is a separate transition from the City of Sacramento’s.",
+        "sources": [
+          "sacramento-ca-county-construction-debris-241-source-1",
+          "sacramento-ca-county-construction-debris-241-source-2"
+        ],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "sacramento-county-entertainment-282",
+        "title": "Check Sacramento County’s special business license for dancing",
+        "category": "permit",
+        "authority": "Sacramento County Business Licensing",
+        "description": "For a covered public or club dance, dancing club or public dance hall in unincorporated Sacramento County, check the county Special Business License. Some qualifying organizational or school dances are exempt from that license but may remain subject to operating rules. This is distinct from the City of Sacramento’s entertainment permit.",
+        "sources": [
+          "sacramento-county-entertainment-282-source-1",
+          "sacramento-county-entertainment-282-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["public-entertainment", "event-venue"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -6926,6 +7794,27 @@
     },
     "idPrefix": "san-benito",
     "items": [
+      {
+        "id": "event-food-vendor-227",
+        "title": "Check San Benito County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "San Benito County Environmental Health",
+        "description": "Use the county’s temporary food permit application for a covered event booth. Submit it at least two weeks before the event; the county application warns about a late fee.",
+        "sources": ["san-benito-event-food-227"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["cosb-us-departments-assessor", "boe-b2365"]
@@ -7123,6 +8012,27 @@
     "note": "The county’s transient occupancy tax applies in unincorporated areas. City lodging returns are separate.",
     "idPrefix": "san-bernardino-ca",
     "items": [
+      {
+        "id": "event-food-vendor-229",
+        "title": "Check San Bernardino County’s temporary event food permit",
+        "category": "permit",
+        "authority": "San Bernardino County Environmental Health",
+        "description": "Use the county’s vendor health permit application for a covered booth at an approved community event. The application asks for the paperwork and fees at least two weeks before the event; late filings can incur a charge.",
+        "sources": ["san-bernardino-event-food-229"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "id": "business-personal-property",
         "title": "Check whether to file the San Bernardino County business personal property return",
@@ -7513,6 +8423,31 @@
           "level": "page_only"
         },
         "obligationType": "hazardous_materials"
+      },
+      {
+        "id": "san-bernardino-ca-county-construction-debris-241",
+        "title": "Check San Bernardino County’s construction waste plan in EZOP",
+        "category": "filing",
+        "authority": "San Bernardino County Solid Waste Management Division",
+        "description": "For a covered county building permit in unincorporated San Bernardino County, apply for Construction Waste Management Plan Part I through EZOP before permit issuance. The county program calls for at least 65% diversion by recycling or reuse. Track disposal and recovery tickets and follow your permit’s final reporting conditions.",
+        "sources": [
+          "san-bernardino-ca-county-construction-debris-241-source-1",
+          "san-bernardino-ca-county-construction-debris-241-source-2"
+        ],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -7524,6 +8459,27 @@
     },
     "idPrefix": "san-diego",
     "items": [
+      {
+        "id": "event-food-vendor-229",
+        "title": "Check San Diego County’s temporary event food permit",
+        "category": "permit",
+        "authority": "San Diego County Environmental Health",
+        "description": "Check the applicable single-event or annual temporary food permit, and submit an application 30 days before the event when required. The county warns that filings less than 14 days before the event may incur a late fee.",
+        "sources": ["san-diego-event-food-229"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "id": "san-diego-ca.business-personal-property",
         "title": "Check whether to file the San Diego County business personal property return",
@@ -7668,7 +8624,7 @@
         "sources": ["sandiegocounty-c7e6b"]
       },
       {
-        "template": "county-ca-local-weights-2",
+        "template": "county-ca-local-weights",
         "sources": ["sandiegocounty-3f8b6"]
       },
       {
@@ -7789,6 +8745,64 @@
         },
         "obligationType": "air_permit",
         "issuer": "district"
+      },
+      {
+        "id": "san-diego-county-construction-debris-241",
+        "title": "Check the San Diego County debris management permit",
+        "category": "filing",
+        "authority": "San Diego County Department of Public Works",
+        "description": "For a covered project in unincorporated San Diego County, follow the county debris management process, which differs from the City of San Diego deposit program. The county requires a debris management permit for construction, demolition or renovation projects of 1,000 square feet or more. Submit the Debris Management Plan when required and document 65% overall diversion, including at least 90% of inert material.",
+        "sources": [
+          "san-diego-county-construction-debris-241-source-1",
+          "san-diego-county-construction-debris-241-source-2"
+        ],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "san-diego-county-entertainment-280",
+        "title": "Check the San Diego County Sheriff’s public dance license",
+        "category": "permit",
+        "authority": "San Diego County Sheriff",
+        "description": "For a covered public dance in unincorporated San Diego County, check the Sheriff’s public dance license application. This activity-specific license is separate from the county’s general business licensing policy and from city permits at incorporated addresses.",
+        "sources": [
+          "san-diego-county-entertainment-280-source-1",
+          "san-diego-county-entertainment-280-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["public-entertainment", "event-venue"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -7801,6 +8815,27 @@
     },
     "idPrefix": "san-francisco",
     "items": [
+      {
+        "id": "event-food-vendor-230",
+        "title": "Use San Francisco’s temporary event food vendor process",
+        "category": "permit",
+        "authority": "San Francisco Department of Public Health",
+        "description": "Choose the applicable temporary food vendor permit and give the vendor application to the event sponsor. The sponsor submits the packet to San Francisco Public Health at least 14 calendar days before the event.",
+        "sources": ["san-francisco-event-food-230"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "id": "san-francisco-ca.business-personal-property",
         "title": "Check whether to file the San Francisco County business personal property return",
@@ -7998,6 +9033,27 @@
     },
     "idPrefix": "san-joaquin-ca",
     "items": [
+      {
+        "id": "event-food-vendor-227",
+        "title": "Check San Joaquin County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "San Joaquin County Environmental Health",
+        "description": "Give San Joaquin County’s vendor form to the event coordinator three weeks before the event. The coordinator submits it with the organizer packet no later than two weeks before the event. Wait for county approval before operating.",
+        "sources": ["san-joaquin-event-food-227", "san-joaquin-event-vendor-packet-227"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["sanjoaquin-96753", "boe-b2365"]
@@ -8237,6 +9293,28 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "san-joaquin-ca-county-construction-debris-243",
+        "title": "File San Joaquin County’s diversion plan and final report",
+        "category": "filing",
+        "authority": "San Joaquin County Solid Waste Division",
+        "description": "For covered county-permitted work, submit the Diversion Plan and send the final Diversion Report with receipts within 30 days of final inspection. The county lists at least 65% diversion for construction debris and at least 90% for landscape debris.",
+        "sources": ["san-joaquin-ca-county-construction-debris-243-source-1"],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -8248,6 +9326,27 @@
     },
     "idPrefix": "san-luis-obispo-ca",
     "items": [
+      {
+        "id": "event-food-vendor-229",
+        "title": "Check San Luis Obispo County’s temporary event food permit",
+        "category": "permit",
+        "authority": "San Luis Obispo County Environmental Health",
+        "description": "Select the appropriate single-event, multiple-event, or fair application. Submit it at least 14 days before the scheduled community event. Obtain separate approval for an alternate site used to prepare food in advance.",
+        "sources": ["san-luis-obispo-event-food-229"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "id": "county-business-license",
         "title": "Check and renew a San Luis Obispo County business license",
@@ -8410,6 +9509,28 @@
           "level": "page_only"
         },
         "obligationType": "weights_measures"
+      },
+      {
+        "id": "san-luis-obispo-ca-county-construction-debris-243",
+        "title": "Save receipts for San Luis Obispo County’s 75% diversion check",
+        "category": "filing",
+        "authority": "San Luis Obispo County Planning & Building",
+        "description": "For covered building work in unincorporated San Luis Obispo County, follow the county’s recycling plan instructions and check any project-specific exemption. The county cites a 75% local diversion requirement and requires facility receipts before final building approval.",
+        "sources": ["san-luis-obispo-ca-county-construction-debris-243-source-1"],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -8859,6 +9980,31 @@
           "level": "page_only"
         },
         "obligationType": "hazardous_materials"
+      },
+      {
+        "id": "san-mateo-ca-county-construction-debris-241",
+        "title": "Check San Mateo County’s construction waste management plan",
+        "category": "filing",
+        "authority": "San Mateo County Planning and Building",
+        "description": "For covered work in unincorporated San Mateo County, include a Waste Management Plan in the county permit process. Salvage, reuse or recycle all inert solids and at least 65% of the construction and demolition debris under the county’s instructions. Keep the facility tickets needed to document the project’s recovery; an incorporated city may have separate rules.",
+        "sources": [
+          "san-mateo-ca-county-construction-debris-241-source-1",
+          "san-mateo-ca-county-construction-debris-241-source-2"
+        ],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -8871,6 +10017,27 @@
     "note": "Use Santa Barbara County’s separate lodging tax instructions for covered unincorporated addresses.",
     "idPrefix": "santa-barbara-ca",
     "items": [
+      {
+        "id": "event-food-vendor-230",
+        "title": "Use Santa Barbara County’s temporary food vendor process",
+        "category": "permit",
+        "authority": "Santa Barbara County Environmental Health",
+        "description": "Complete Santa Barbara County’s temporary food booth application for a covered event. The organizer uses a separate application. Coordinate submission with the organizer and check the current instructions for both forms.",
+        "sources": ["santa-barbara-event-food-230"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "id": "county-tot-report",
         "title": "Check and file Santa Barbara County’s lodging tax return",
@@ -9064,6 +10231,27 @@
     "idPrefix": "santa-clara-ca",
     "items": [
       {
+        "id": "event-food-vendor-230",
+        "title": "Use Santa Clara County’s temporary food vendor process",
+        "category": "permit",
+        "authority": "Santa Clara County Environmental Health",
+        "description": "Each covered booth needs its own Temporary Food Facility permit. Give the forms to the event coordinator or market manager, who submits the applications, documents and applicable fees to the county at least two weeks before the event or the vendor’s start at the market.",
+        "sources": ["santa-clara-event-food-230"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
         "template": "county-ca-business-personal-property",
         "sources": ["sccassessor-2a8a9", "boe-b2365"]
       },
@@ -9252,6 +10440,27 @@
     },
     "idPrefix": "santa-cruz-ca",
     "items": [
+      {
+        "id": "event-food-vendor-231",
+        "title": "Check Santa Cruz County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Santa Cruz County Environmental Health",
+        "description": "Submit the temporary food booth application and fee at least two weeks before the community event. Vendors serving from a mobile unit with a current Santa Cruz County mobile food permit do not need a separate temporary food permit for that unit.",
+        "sources": ["santa-cruz-event-food-231"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["santacruzcount-29376", "boe-b2365"]
@@ -9470,6 +10679,27 @@
     "idPrefix": "shasta",
     "items": [
       {
+        "id": "event-food-vendor-231",
+        "title": "Check Shasta County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Shasta County Environmental Health",
+        "description": "For a covered community-event booth, check the county’s Temporary Food Facility permit with Environmental Health. The county distinguishes single-event and annual permits and charges different fees for full and limited food preparation.",
+        "sources": ["shasta-event-food-231"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
         "template": "county-ca-business-personal-property",
         "sources": ["shastacounty-gov-assessor", "boe-b2365"]
       },
@@ -9606,6 +10836,27 @@
     },
     "idPrefix": "sierra",
     "items": [
+      {
+        "id": "event-food-vendor-231",
+        "title": "Check Sierra County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Sierra County Environmental Health",
+        "description": "Use the Sierra County facility application and identify your operation as a Temporary Food Facility. The form lists a separate community event organizer category, which is not the vendor’s permit.",
+        "sources": ["sierra-food-facility-application-269"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "id": "sierra-ca.business-personal-property",
@@ -10109,6 +11360,27 @@
     "idPrefix": "solano-ca",
     "items": [
       {
+        "id": "event-food-vendor-227",
+        "title": "Check Solano County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Solano County Environmental Health",
+        "description": "Use the county’s vendor application for food sold or sampled at a covered community event. Check separate organizer rules and which event permit applies rather than relying on an ordinary restaurant permit.",
+        "sources": ["solano-event-food-227"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
         "id": "business-personal-property",
         "title": "Check whether to file the Solano County business personal property return",
         "category": "filing",
@@ -10395,6 +11667,28 @@
           "level": "page_only"
         },
         "obligationType": "hazardous_materials"
+      },
+      {
+        "id": "solano-ca-county-construction-debris-243",
+        "title": "Check Solano County’s recycling plan and ticket requirements",
+        "category": "filing",
+        "authority": "Solano County Resource Management",
+        "description": "For covered building permits in unincorporated Solano County, check whether the county requires its Construction & Demolition Recycling Plan. Track the 65% diversion target using facility tickets or receipts from the hauler, as directed by the county.",
+        "sources": ["solano-ca-county-construction-debris-243-source-1"],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -10406,6 +11700,27 @@
     },
     "idPrefix": "sonoma-ca",
     "items": [
+      {
+        "id": "event-food-vendor-231",
+        "title": "Check Sonoma County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Sonoma County Environmental Health",
+        "description": "Use the county’s Temporary Food Facility application. The current vendor permit page says to apply 30 days before the event and warns that applications submitted less than seven days before the event may not be processed in time.",
+        "sources": ["sonoma-event-food-231"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["sonomacounty-d9e52", "boe-b2365"]
@@ -10490,7 +11805,7 @@
         "sources": ["sonomacounty-45b37"]
       },
       {
-        "template": "county-ca-local-weights-2",
+        "template": "county-ca-local-weights",
         "id": "sonoma.local-weights",
         "sources": ["sonomacounty-16f2f"]
       },
@@ -10569,6 +11884,31 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "sonoma-ca-county-construction-debris-241",
+        "title": "Track Sonoma County construction debris in Green Halo",
+        "category": "filing",
+        "authority": "Permit Sonoma",
+        "description": "For building or demolition projects permitted by Sonoma County in the unincorporated area, use Permit Sonoma’s Green Halo workflow. Document recycling of all inert material and at least 65% of other material under the county guidance. Keep facility records and follow the county permit’s reporting instructions rather than a neighboring city’s.",
+        "sources": [
+          "sonoma-ca-county-construction-debris-241-source-1",
+          "sonoma-ca-county-construction-debris-241-source-2"
+        ],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -10580,6 +11920,27 @@
     },
     "idPrefix": "stanislaus-ca",
     "items": [
+      {
+        "id": "event-food-vendor-230",
+        "title": "Use Stanislaus County’s temporary food vendor process",
+        "category": "permit",
+        "authority": "Stanislaus County Environmental Health",
+        "description": "Use Stanislaus County’s Temporary Food Facility (Booth) Vendor Application for a covered booth. Submit the application to the event organizer; the organizer has a separate application.",
+        "sources": ["stanislaus-event-food-230"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["boe-c67a0", "boe-b2365"]
@@ -10796,6 +12157,28 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "stanislaus-ca-county-construction-debris-243",
+        "title": "Document Stanislaus County’s construction waste diversion",
+        "category": "filing",
+        "authority": "Stanislaus County Planning and Community Development",
+        "description": "For covered work in unincorporated Stanislaus County, use the county Waste Management Plan or a qualifying waste management company that can document 65% diversion of nonhazardous debris. If using the plan, keep it available during construction and use weight or volume consistently, not both.",
+        "sources": ["stanislaus-ca-county-construction-debris-243-source-1"],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -10994,6 +12377,27 @@
     "idPrefix": "trinity-ca",
     "items": [
       {
+        "id": "temporary-food-booth-permit",
+        "title": "Check Trinity County’s temporary food booth permit",
+        "category": "permit",
+        "authority": "Trinity County Environmental Health",
+        "description": "File the county’s temporary food facility application with a booth equipment and site plan. The county lists separate forms for cottage food operators and event organizers.",
+        "sources": ["trinity-event-food-225", "trinity-event-food-forms-225"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-14",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
+      {
         "template": "county-ca-business-personal-property",
         "sources": ["trinitycounty-org-assessor", "boe-b2365"]
       },
@@ -11137,6 +12541,27 @@
     },
     "idPrefix": "tulare-ca",
     "items": [
+      {
+        "id": "event-food-vendor-230",
+        "title": "Use Tulare County’s temporary food vendor process",
+        "category": "permit",
+        "authority": "Tulare County Environmental Health",
+        "description": "Give the temporary food event vendor application to the organizer. Tulare County’s guidance says even qualifying existing annual permit holders still submit the vendor application; check whether an additional fee applies to your permit and event.",
+        "sources": ["tulare-event-food-230"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["tularecounty-44ed4", "boe-b2365"]
@@ -11340,6 +12765,31 @@
         },
         "obligationType": "air_permit",
         "issuer": "district"
+      },
+      {
+        "id": "tulare-ca-county-construction-debris-243",
+        "title": "File Tulare County’s debris reuse plan and closeout report",
+        "category": "filing",
+        "authority": "Tulare County Resource Management Agency",
+        "description": "For covered work in unincorporated Tulare County, submit the county recycling and reuse plan. Divert all inert solids and at least 65% by weight of the remaining debris under section 4-03-1505. Submit the final report with facility receipts within 30 days after project completion.",
+        "sources": [
+          "tulare-ca-county-construction-debris-243-source-1",
+          "tulare-ca-county-construction-debris-243-source-2"
+        ],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -11353,6 +12803,27 @@
     "notRequired": ["business_license"],
     "idPrefix": "tuolumne",
     "items": [
+      {
+        "id": "event-food-vendor-227",
+        "title": "Check Tuolumne County’s temporary food vendor permit",
+        "category": "permit",
+        "authority": "Tuolumne County Environmental Health",
+        "description": "Use Environmental Health’s Temporary Food Facility application for a covered event booth. The county lists a separate Community Event Coordinator application.",
+        "sources": ["tuolumne-event-food-227"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["temporary-food-facility", "temporary-food-vendor", "community-event-food", "food-booth"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "food_permit"
+      },
       {
         "id": "tuolumne-ca.str-fire-inspection",
         "title": "Arrange Tuolumne’s short-term rental fire inspection",
@@ -11812,6 +13283,58 @@
         },
         "obligationType": "air_permit",
         "issuer": "district"
+      },
+      {
+        "id": "ventura-ca-county-construction-debris-241",
+        "title": "Check Ventura County’s construction recycling plan and report",
+        "category": "filing",
+        "authority": "Ventura County Resource Management Agency",
+        "description": "For qualifying work in unincorporated Ventura County, submit a Recycling Plan through the county Citizen Access portal and follow with the Recycling Report. The county program generally calls for at least 65% diversion by weight through reuse or recycling. Check project coverage and exceptions, including work limited to certain individual trade permits.",
+        "sources": ["ventura-ca-county-construction-debris-241-source-1"],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "ventura-county-dance-283",
+        "title": "Check Ventura County’s regulatory license for dance halls",
+        "category": "permit",
+        "authority": "Ventura County Sheriff’s Office",
+        "description": "For a covered dance hall in unincorporated Ventura County, confirm the regulatory business license with the Sheriff’s Office. It is distinct from the county business tax certificate and from permits issued by an incorporated city.",
+        "sources": ["ventura-county-dance-283-source-1", "ventura-county-dance-283-source-2"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["public-entertainment", "event-venue"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -11823,6 +13346,28 @@
     },
     "idPrefix": "yolo",
     "items": [
+      {
+        "id": "transient-occupancy-tax-return",
+        "title": "File the Yolo County lodging tax return for an unincorporated location",
+        "category": "filing",
+        "authority": "Yolo County Treasurer-Tax Collector",
+        "description": "For taxable hotel and short-term rental stays in unincorporated Yolo County, the county tax increases from 8% to 12% on January 1, 2027 under Measure X. File and remit by the last day of the month after each calendar quarter; your final return and payment are due when operations cease. Incorporated cities use their own rules.",
+        "sources": ["yolo-measure-x-233", "yolo-certified-results-233"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["lodging", "hotel", "motel", "bed-and-breakfast", "short-term-rental"]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true
+      },
       {
         "template": "county-ca-business-personal-property",
         "sources": ["boe-5c420", "boe-b2365"]
@@ -11995,6 +13540,31 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "yolo-ca-county-construction-debris-243",
+        "title": "Check Yolo County’s diversion plan before the permit",
+        "category": "filing",
+        "authority": "Yolo County Integrated Waste Management",
+        "description": "For covered work in unincorporated Yolo County, obtain approval of the Diversion Plan before the building or demolition permit is issued. The county identifies the Central Landfill’s mixed debris recycling facility as an approved route. Meet the current 65% CALGreen minimum when applicable and keep the facility tickets.",
+        "sources": [
+          "yolo-ca-county-construction-debris-243-source-1",
+          "yolo-ca-county-construction-debris-243-source-2"
+        ],
+        "appliesWhen": {
+          "field": "projectTypes",
+          "op": "in",
+          "value": ["new_construction", "addition", "alteration", "demolition"]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },

@@ -30,7 +30,8 @@ describe("payroll audit 215", () => {
     expect(events.every((e) => e.date === "2027-02-01")).toBe(true);
     expect(toICS(events)).not.toContain("DTSTART;VALUE=DATE:20270131");
     expect(toICS(events)).toContain("DTSTART;VALUE=DATE:20270201");
-    expect(get(nv, /wage reports/)?.nextDue).toBe("2027-01-31");
+    const hi: BusinessProfile = { ...nv, state: "HI", county: "Honolulu", city: "Honolulu" };
+    expect(get(hi, /wage reports/)?.nextDue).toBe("2027-01-31");
   });
 
   it("preserves the opt-in adjustment through parsing and excludes unsupported ICS recurrence", () => {

@@ -107,8 +107,12 @@ export interface UnemploymentInfo {
   /** Rate for new employers, percent; null when it depends on the employer's industry average. */
   newEmployerRate: number | null;
   note?: string;
-  /** Calendar year the figures apply to; the same for every state (`data/ui-source.json`), added on load. */
+  /** Calendar year of the wage base. The federal dataset supplies the default; a dated state change can override it. */
   year: number;
+  /** Primary state source for an effective-dated update, rather than the default federal table. */
+  parametersSource?: { url: string; checkedOn: string };
+  /** Use the assigned rate when the update does not establish a single current rate estimate. */
+  assignedRateOnly?: boolean;
 }
 
 interface FeeNote {

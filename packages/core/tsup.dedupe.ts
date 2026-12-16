@@ -12,7 +12,7 @@ export const MIN_LENGTH = 16;
  * state small (each one imports the table).
  */
 export const MIN_COUNT = 10;
-/** Bytes a reference costs in the bundle (`"\u0000123"` plus the comma). */
+/** Conservative reference cost for the eligibility heuristic, including quoting and separators. */
 const REFERENCE_COST = 12;
 
 const visit = (node: unknown, onString: (s: string) => void): void => {

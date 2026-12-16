@@ -54,7 +54,7 @@ describe("California city license payment deadlines and renewal applicability", 
       const item = lookup(profile, title);
       expect(item).toMatchObject({
         jurisdiction: "city",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: city === "Albany" ? "2026-12-15" : asOf },
       });
       expect(item?.kind).not.toBe("prompt");
       expect(item?.description).toContain(detail);

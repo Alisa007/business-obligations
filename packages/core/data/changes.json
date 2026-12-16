@@ -1,5 +1,5 @@
 {
-  "rulesetVersion": "2026-10-13.2",
+  "rulesetVersion": "2026-12-15.1",
   "changes": [
     {
       "id": "pa-annual-report-full-enforcement-2027",
@@ -132,6 +132,376 @@
         {
           "path": "unemployment.year",
           "value": 2027
+        }
+      ]
+    },
+    {
+      "id": "ia-ui-wage-base-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 Iowa unemployment insurance taxable wage base is $21,100 per employee (2026: $20,400).",
+      "scope": {
+        "state": "IA",
+        "rules": ["state.employer:IA#2"]
+      },
+      "source": "https://workforce.iowa.gov/announcement/2026-06-30/iowans-unemployment-benefits-increase-starting-july-5",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 21100
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://workforce.iowa.gov/announcement/2026-06-30/iowans-unemployment-benefits-increase-starting-july-5",
+            "checkedOn": "2026-12-15"
+          }
+        },
+        {
+          "path": "unemployment.assignedRateOnly",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "il-ui-wage-base-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 Illinois unemployment insurance taxable wage base is $14,592 per employee (2026: $14,250).",
+      "scope": {
+        "state": "IL",
+        "rules": ["state.employer:IL#2"]
+      },
+      "source": "https://ides.illinois.gov/content/dam/soi/en/web/ides/ides_forms_and_publications/ui-tax-rates-2027.pdf",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 14592
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://ides.illinois.gov/content/dam/soi/en/web/ides/ides_forms_and_publications/ui-tax-rates-2027.pdf",
+            "checkedOn": "2026-12-15"
+          }
+        },
+        {
+          "path": "unemployment.minRate",
+          "value": 0.75
+        },
+        {
+          "path": "unemployment.maxRate",
+          "value": 8.15
+        },
+        {
+          "path": "unemployment.newEmployerRate",
+          "value": 3.75
+        }
+      ]
+    },
+    {
+      "id": "nc-ui-wage-base-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 North Carolina unemployment insurance taxable wage base is $35,600 per employee (2026: $34,200).",
+      "scope": {
+        "state": "NC",
+        "rules": ["state.employer:NC#2"]
+      },
+      "source": "https://www.des.nc.gov/employers/tax-rate-information",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 35600
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://www.des.nc.gov/employers/tax-rate-information",
+            "checkedOn": "2026-12-15"
+          }
+        },
+        {
+          "path": "unemployment.minRate",
+          "value": 0.06
+        },
+        {
+          "path": "unemployment.maxRate",
+          "value": 5.76
+        },
+        {
+          "path": "unemployment.newEmployerRate",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "nj-ui-wage-base-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 New Jersey unemployment insurance taxable wage base is $46,400 per employee (2026: $44,800).",
+      "scope": {
+        "state": "NJ",
+        "rules": ["state.employer:NJ#2"]
+      },
+      "source": "https://nj.gov/labor/ea/employer-services/rate-info/",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 46400
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://nj.gov/labor/ea/employer-services/rate-info/",
+            "checkedOn": "2026-12-15"
+          }
+        },
+        {
+          "path": "unemployment.assignedRateOnly",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "nv-ui-wage-base-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 Nevada unemployment insurance taxable wage base is $45,400 per employee (2026: $43,700).",
+      "scope": {
+        "state": "NV",
+        "rules": ["state.employer:NV#1"]
+      },
+      "source": "https://detr.nv.gov/Page/UI_Information_for_Employers",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 45400
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://detr.nv.gov/Page/UI_Information_for_Employers",
+            "checkedOn": "2026-12-15"
+          }
+        },
+        {
+          "path": "unemployment.minRate",
+          "value": 0.25
+        },
+        {
+          "path": "unemployment.maxRate",
+          "value": 5.4
+        },
+        {
+          "path": "unemployment.newEmployerRate",
+          "value": 2.95
+        }
+      ]
+    },
+    {
+      "id": "ok-ui-wage-base-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 Oklahoma unemployment insurance taxable wage base is $24,400 per employee (2026: $25,000).",
+      "scope": {
+        "state": "OK",
+        "rules": ["state.employer:OK#2"]
+      },
+      "source": "https://oklahoma.gov/content/dam/ok/en/oesc/images/misc/Employer-Improtant-Numbers-2027.pdf",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 24400
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://oklahoma.gov/content/dam/ok/en/oesc/images/misc/Employer-Improtant-Numbers-2027.pdf",
+            "checkedOn": "2026-12-15"
+          }
+        },
+        {
+          "path": "unemployment.minRate",
+          "value": 0.1
+        },
+        {
+          "path": "unemployment.maxRate",
+          "value": 5.5
+        },
+        {
+          "path": "unemployment.newEmployerRate",
+          "value": 1.5
+        }
+      ]
+    },
+    {
+      "id": "or-ui-wage-base-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 Oregon unemployment insurance taxable wage base is $58,600 per employee (2026: $56,700).",
+      "scope": {
+        "state": "OR",
+        "rules": ["state.employer:OR#2"]
+      },
+      "source": "https://www.oregon.gov/employ/businesses/pages/current-tax-rate.aspx",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 58600
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://www.oregon.gov/employ/businesses/pages/current-tax-rate.aspx",
+            "checkedOn": "2026-12-15"
+          }
+        },
+        {
+          "path": "unemployment.minRate",
+          "value": 0.7
+        },
+        {
+          "path": "unemployment.maxRate",
+          "value": 5.4
+        },
+        {
+          "path": "unemployment.newEmployerRate",
+          "value": 2.1
+        }
+      ]
+    },
+    {
+      "id": "ut-ui-wage-base-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 Utah unemployment insurance taxable wage base is $52,700 per employee (2026: $50,700).",
+      "scope": {
+        "state": "UT",
+        "rules": ["state.employer:UT#2"]
+      },
+      "source": "https://jobs.utah.gov/UI/Employer/Public/Questions/TaxRates.aspx",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 52700
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://jobs.utah.gov/UI/Employer/Public/Questions/TaxRates.aspx",
+            "checkedOn": "2026-12-15"
+          }
+        },
+        {
+          "path": "unemployment.assignedRateOnly",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "wa-ui-wage-base-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 Washington unemployment insurance taxable wage base is $82,000 per employee (2026: $78,200).",
+      "scope": {
+        "state": "WA",
+        "rules": ["state.employer:WA#1"]
+      },
+      "source": "https://esd.wa.gov/about-us/news-release/2026/new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-benefits",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 82000
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://esd.wa.gov/about-us/news-release/2026/new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-benefits",
+            "checkedOn": "2026-12-15"
+          }
+        },
+        {
+          "path": "unemployment.assignedRateOnly",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "wy-ui-wage-base-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 Wyoming unemployment insurance taxable wage base is $34,900 per employee (2026: $33,800).",
+      "scope": {
+        "state": "WY",
+        "rules": ["state.employer:WY#1"]
+      },
+      "source": "https://dws.wyo.gov/dws-division/unemployment-insurance/wyui/unemployment-taxable-wage-base/",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 34900
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://dws.wyo.gov/dws-division/unemployment-insurance/wyui/unemployment-taxable-wage-base/",
+            "checkedOn": "2026-12-15"
+          }
+        },
+        {
+          "path": "unemployment.assignedRateOnly",
+          "value": true
         }
       ]
     }

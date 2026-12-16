@@ -10,7 +10,7 @@ const rows = [
     true,
     "home_occupation",
     "Submit Riverbank’s Home Occupation Permit request",
-    "https://www.riverbank.org/DocumentCenter/View/4864/Business-License-Application-Packet-06092025",
+    "https://www.riverbank.org/DocumentCenter/View/5082/Business-License-Application-Packet",
   ],
   [
     "Riverbank",
@@ -18,7 +18,7 @@ const rows = [
     false,
     "zoning",
     "Check Riverbank’s commercial site approvals before signing a lease",
-    "https://www.riverbank.org/DocumentCenter/View/4864/Business-License-Application-Packet-06092025",
+    "https://www.riverbank.org/DocumentCenter/View/5082/Business-License-Application-Packet",
   ],
   [
     "Waterford",

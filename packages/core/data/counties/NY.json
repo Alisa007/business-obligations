@@ -639,7 +639,7 @@
     "verified": {
       "on": "2026-10-18"
     },
-    "sources": ["cortlandcounty-8f198", "cortlandcounty-250af"],
+    "sources": ["cortland-county-str-registration-231", "cortlandcounty-250af"],
     "note": "Cortland County lodging occupancy tax was confirmed; other county-level business duties were not checked.",
     "idPrefix": "cortland-ny",
     "items": [
@@ -648,21 +648,18 @@
         "title": "Register for the Cortland County occupancy tax",
         "category": "registration",
         "authority": "Cortland County Office of Budget and Finance",
-        "description": "Lodging operators register with Cortland County, obtain and display a Certificate of Authority, and collect the 5% hotel and motel room occupancy tax. The county materials cover hotels, motels, bed-and-breakfasts and other lodging facilities.",
-        "sources": ["cortlandcounty-8f198"],
+        "description": "Hotels, motels and other covered lodging operators register with Cortland County and collect the 5% occupancy tax. Hotel and motel operators must display their Certificate of Authority. Short-term rental hosts are also covered and should use the county’s GovOS registration instructions. Registration fees may apply to short-term rentals.",
+        "sources": ["cortland-county-str-registration-231", "cortlandcounty-250af"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
-          "value": ["lodging"]
+          "value": ["lodging", "short-term-rental"]
         },
         "schedule": {
           "frequency": "once"
         },
         "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
+          "basis": "varies"
         },
         "penalty": {
           "basis": "not_stated",
@@ -676,15 +673,15 @@
         "title": "File the Cortland County occupancy tax return",
         "category": "filing",
         "authority": "Cortland County Office of Budget and Finance",
-        "description": "File and pay the 5% occupancy tax quarterly for periods ending February 28, May 31, August 31 and November 30; returns and payment are due March 20, June 20, September 20 and December 20. Occupants staying at least 30 consecutive days are permanent residents and exempt.",
-        "sources": ["cortlandcounty-250af"],
+        "description": "File and pay the 5% occupancy tax quarterly, including for covered short-term rentals. Ordinary deadlines are March 20, June 20, September 20 and December 20. The county law allows the next county working day when the 20th is a weekend or legal holiday. Stays of at least 30 consecutive days are exempt.",
+        "sources": ["cortlandcounty-250af", "cortland-county-str-registration-231"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
-          "value": ["lodging"]
+          "value": ["lodging", "short-term-rental"]
         },
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=20"
+          "rrule": "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=20;X-WEEKEND=NEXT-MONDAY"
         },
         "fee": {
           "basis": "free",
@@ -693,10 +690,10 @@
           }
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-county-s-published-pages-for-this-return"
-          }
+          "basis": "percent",
+          "rate": 10,
+          "percentPerMonth": 1.5,
+          "note": "A late return or payment incurs a 10% penalty on the tax due plus 1.5% interest for each month after the due date."
         },
         "exemptions": ["Permanent residents (stays of at least 30 consecutive days)"]
       }
