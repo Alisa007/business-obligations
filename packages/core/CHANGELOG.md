@@ -5,11 +5,18 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.23.3] - 2026-12-16
+
 ### Fixed
 
 - **data:** replaced dead official source links with pages that were read and compared, and removed dead links where another live source remains and no figure depends on them.
 - **data:** unemployment insurance registration for Colorado, Georgia, Iowa, Minnesota, North Dakota, Nebraska and Washington pointed at dead or poster-page addresses; each now points at registration guidance.
 - **data:** Columbiana County, Ohio food license fees updated to the schedule effective February 1, 2026 ($236 to $1,239).
+
+### Fixed
+
+- **data:** repair dead official source links
+- restore official food-license links in ten counties
 
 ## [0.23.2] - 2026-12-16
 
