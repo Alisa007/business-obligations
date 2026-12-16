@@ -156,7 +156,7 @@ function ObligationsListBody({
             }}
             aria-pressed={filters.jurisdiction === key}
           >
-            {key === "all" ? m.all : m.jurisdictions[key]} {key === "all" ? filtered.length : count(key)}
+            {key === "all" ? m.all : m.jurisdictions[key]} {count(key)}
           </Button>
         ))}
         {hasFilters && (

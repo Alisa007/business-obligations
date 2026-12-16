@@ -52,7 +52,7 @@ async function pool(items, worker, size = 8) {
   return out;
 }
 
-function collectDataUrls(root = "data") {
+export function collectDataUrls(root = "data") {
   const found = new Map();
   const walk = (v, where) => {
     if (typeof v === "string" && /^https?:\/\//.test(v)) {
@@ -65,13 +65,10 @@ function collectDataUrls(root = "data") {
       }
     }
   };
-  const files = [
-    ...readdirSync(join(root, "states")).map((f) => join(root, "states", f)),
-    ...readdirSync(join(root, "cities")).map((f) => join(root, "cities", f)),
-    ...readdirSync(join(root, "counties")).map((f) => join(root, "counties", f)),
-    join(root, "professions.json"),
-    join(root, "changes.json"),
-  ];
+  // Every data file: most addresses live in the per-state registries (`sources/`, `state-sources/`), not in the items.
+  const files = readdirSync(root, { recursive: true })
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => join(root, f));
   for (const f of files) {
     walk(JSON.parse(readFileSync(f, "utf8")), f.replace(`${root}/`, ""));
   }

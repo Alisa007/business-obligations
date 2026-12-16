@@ -63,6 +63,18 @@ describe("business-obligations-ui", () => {
     }
   });
 
+  it("counts every obligation under All while another level is selected", () => {
+    const html = render(
+      <ObligationsList
+        items={items}
+        asOf="2026-11-02"
+        filters={filters({ jurisdiction: "federal" })}
+        onFilters={() => undefined}
+      />,
+    );
+    expect(html.replace(/<[^>]+>|<!-- -->/g, "")).toContain(`All ${String(items.length)}`);
+  });
+
   it("shows compact levels in short, keeping every item and linking to the level", () => {
     const html = render(
       <ObligationsList

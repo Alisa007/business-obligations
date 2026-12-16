@@ -19,6 +19,8 @@ export interface ObligationsSummaryProps {
   dueSoon?: number;
   /** How many of the obligations were checked against official pages. */
   checked?: number;
+  /** See `LocationSummaryProps.translate`. */
+  translate?: (text: string) => string;
   /** Known government fees, shown when there are any. */
   costs?: { oneTime: number; annual: number };
   /** See `LaunchListProps.locale`. */
@@ -49,6 +51,7 @@ function ObligationsSummaryBody({
   dueSoon = 0,
   checked,
   costs,
+  translate,
 }: ObligationsSummaryProps) {
   const { m, date, relativeDays, money } = useI18n();
   const s = m.summary.obligations;
@@ -63,7 +66,9 @@ function ObligationsSummaryBody({
       borderColor="border-color"
       borderRadius="lg"
     >
-      {state ? <LocationSummary state={state} county={county} city={city} compact bare /> : null}
+      {state ? (
+        <LocationSummary state={state} county={county} city={city} compact bare translate={translate} />
+      ) : null}
       <XStack columnGap="3" rowGap="1.5" alignItems="center" flexWrap="wrap">
         <Text fontSize="xl" fontWeight="700">
           {s.count(items.length)}
