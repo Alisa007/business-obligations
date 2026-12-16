@@ -135,11 +135,32 @@ function delawareCountyOffice(p: ResolvedProfile): PermitOffice | undefined {
   return office ? { authority: office.authority, jurisdiction: "city", url: [office.url] } : undefined;
 }
 
+const goHealthFoodPermits =
+  "https://www.geneseeny.gov/gohealth/Home/Programs-and-Services/Environmental-Health/Permitted-Facilities";
+
+const genevaFoodPermitOffice: PermitOffice = {
+  authority: "New York State Department of Health, Geneva District Office",
+  jurisdiction: "state",
+  url: ["https://www.ontariocountyny.gov/196/Environmental-Health"],
+};
+
 const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
   albany: {
     authority: "Albany County Department of Health",
     jurisdiction: "county",
     url: ["https://www.albanycountyny.gov/environmental-health-forms"],
+  },
+  allegany: {
+    authority: "Allegany County Department of Health",
+    jurisdiction: "county",
+    url: ["https://www.alleganyco.gov/departments/health/environmental-health/"],
+  },
+  cattaraugus: {
+    authority: "Cattaraugus County Health Department",
+    jurisdiction: "county",
+    url: [
+      "https://www.cattco.gov/health/services/environmental/activities-requiring-permits/public-food-service",
+    ],
   },
   cayuga: {
     authority: "Cayuga County Environmental Health Division",
@@ -156,10 +177,20 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
     jurisdiction: "county",
     url: ["https://www.chemungcountyny.gov/937/New-or-Prospective-Food-Service-Operator"],
   },
+  chenango: {
+    authority: "Chenango County Division of Environmental Health",
+    jurisdiction: "county",
+    url: ["https://www.chenangocountyny.gov/310/Food-Service-Establishments"],
+  },
   clinton: {
     authority: "Clinton County Health Department",
     jurisdiction: "county",
     url: ["https://clintoncountyny.gov/index.php/health/businesses/food-service-establishments"],
+  },
+  cortland: {
+    authority: "Cortland County Environmental Health",
+    jurisdiction: "county",
+    url: ["https://www.cortlandcountyny.gov/527/Forms-Applications"],
   },
   dutchess: {
     authority: "Dutchess County Department of Health",
@@ -170,6 +201,21 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
     authority: "Erie County Department of Health",
     jurisdiction: "county",
     url: ["https://www3.erie.gov/envhealth/how-open-food-service-establishment"],
+  },
+  genesee: {
+    authority: "Genesee County Health Department",
+    jurisdiction: "county",
+    url: [goHealthFoodPermits],
+  },
+  livingston: {
+    authority: "Livingston County Department of Health",
+    jurisdiction: "county",
+    url: ["https://www.livingstoncountyny.gov/1016/Restaurant-Operators"],
+  },
+  madison: {
+    authority: "Madison County Public Health",
+    jurisdiction: "county",
+    url: ["https://www.madisoncounty.ny.gov/454/Permanent-Restaurants"],
   },
   monroe: {
     authority: "Monroe County Department of Public Health",
@@ -198,10 +244,23 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
     jurisdiction: "county",
     url: ["https://onondaga.gov/health-env/food-protection/"],
   },
+  ontario: genevaFoodPermitOffice,
   orange: {
     authority: "Orange County Department of Health",
     jurisdiction: "county",
     url: ["https://www.orangecountyny.gov/539/Applications-Forms-Permits-Documents"],
+  },
+  orleans: {
+    authority: "Orleans County Health Department",
+    jurisdiction: "county",
+    url: [goHealthFoodPermits],
+  },
+  oswego: {
+    authority: "Oswego County Department of Health",
+    jurisdiction: "county",
+    url: [
+      "https://cms3.revize.com/revize/oswegonyhealth/Env/Food/Food%20Service%20Application_Fillable%20Form.pdf",
+    ],
   },
   putnam: {
     authority: "Putnam County Department of Health",
@@ -228,6 +287,11 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
     jurisdiction: "county",
     url: ["https://suffolkcountyny.gov/Departments/Health-Services/Public-Health-Protection/Food-Protection"],
   },
+  tioga: {
+    authority: "Tioga County Public Health",
+    jurisdiction: "county",
+    url: ["https://tiogacountyny.gov/programs-agencies/food-service-establishments/"],
+  },
   tompkins: {
     authority: "Tompkins County Whole Health",
     jurisdiction: "county",
@@ -240,6 +304,8 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
       "https://www.ulstercountyny.gov/Departments/Health/Environmental-Health-Division/Food-Safety/Food-Service-Permits",
     ],
   },
+  wayne: genevaFoodPermitOffice,
+  yates: genevaFoodPermitOffice,
 };
 
 const iowaDial = "Iowa Department of Inspections, Appeals, and Licensing";
