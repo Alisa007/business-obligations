@@ -205,6 +205,11 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
     jurisdiction: "county",
     url: ["https://www.alleganyco.gov/departments/health/environmental-health/"],
   },
+  broome: {
+    authority: "Broome County Health Department",
+    jurisdiction: "county",
+    url: ["https://broomecountyny.gov/eh/food/"],
+  },
   cattaraugus: {
     authority: "Cattaraugus County Health Department",
     jurisdiction: "county",
@@ -352,6 +357,11 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
   },
   schuyler: hornellFoodPermitOffice,
   "st lawrence": cantonFoodPermitOffice,
+  seneca: {
+    authority: "Seneca County Health Department",
+    jurisdiction: "county",
+    url: ["https://senecacountyhealthny.gov/forms/DOH_3915_Appl_for_Permit_to_Operate-ADA.pdf"],
+  },
   steuben: hornellFoodPermitOffice,
   suffolk: {
     authority: "Suffolk County Department of Health Services",
@@ -387,6 +397,40 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
   yates: genevaFoodPermitOffice,
 };
 
+const miCountyOffices: Readonly<Record<string, PermitOffice>> = {
+  kalamazoo: {
+    authority: "Kalamazoo County Health and Community Services",
+    jurisdiction: "county",
+    url: ["https://www.kalcounty.gov/280/Plan-Review"],
+  },
+  kent: {
+    authority: "Kent County Health Department",
+    jurisdiction: "county",
+    url: ["https://www.kentcountymi.gov/618/Food-Safety-Services"],
+  },
+  macomb: {
+    authority: "Macomb County Health Department",
+    jurisdiction: "county",
+    url: [
+      "https://www.macombgov.org/departments/health-department/environmental-health-services/food-safety-program/food-0",
+    ],
+  },
+  oakland: {
+    authority: "Oakland County Health Division",
+    jurisdiction: "county",
+    url: [
+      "https://www.oaklandcountymi.gov/community/health/public-health-services/environmental-health/food-safety",
+    ],
+  },
+  wayne: {
+    authority: "Wayne County Environmental Health Section",
+    jurisdiction: "county",
+    url: [
+      "https://www.waynecountymi.gov/Government/Departments/Health-Human-Veterans-Services/Public-Health/Environmental-Health/Food-Safety/Food-Service-Licensing",
+    ],
+  },
+};
+
 const iowaDial = "Iowa Department of Inspections, Appeals, and Licensing";
 const iowaDirectory =
   "https://dial.iowa.gov/licenses/food-establishments-hotels/food-inspection-jurisdictions";
@@ -395,6 +439,30 @@ export function restaurantPermitOffice(p: ResolvedProfile): PermitOffice | undef
   const county = p.county && normalizeCounty(p.county);
   if (!county) {
     return undefined;
+  }
+  if (
+    p.state === "CA" &&
+    county === "alameda" &&
+    p.inUnincorporatedArea !== true &&
+    normalizeCity(p.city) === "alameda"
+  ) {
+    return {
+      authority: "Alameda County Environmental Health Department",
+      jurisdiction: "county",
+      url: ["https://health.alamedacountyca.gov/unit/food-safety/"],
+    };
+  }
+  if (p.state === "MI") {
+    if (county === "wayne" && p.inUnincorporatedArea !== true && normalizeCity(p.city) === "detroit") {
+      return {
+        authority: "Detroit Health Department",
+        jurisdiction: "city",
+        url: [
+          "https://detroitmi.gov/departments/detroit-health-department/programs-and-services/food-safety/opening-or-purchasing-new-restaurant",
+        ],
+      };
+    }
+    return Object.hasOwn(miCountyOffices, county) ? miCountyOffices[county] : undefined;
   }
   if (p.state === "PA") {
     if (county === "delaware") {

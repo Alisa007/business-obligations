@@ -15,6 +15,7 @@ import {
 } from "../data";
 import type { LocalItem } from "../data/types";
 import type { ResolvedProfile } from "../types";
+import { isBerkeleyCityFoodLocation } from "./california-permits";
 import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
 import { isIncorporatedAlamedaCity, stableWorksiteItemKey } from "./california-worksite";
 
@@ -99,6 +100,8 @@ const INPUTS = [
 ] as const;
 
 // An explicitly unincorporated parcel can still use one of these municipal mailing names.
+const BERKELEY_FIXED_FOOD_PERMIT = "berkeley-ca.fixed-food-permit";
+
 const LA_MUNICIPAL_MAILING_NAMES = new Set(["shreveport", "bossier city", "natchitoches", "houma"]);
 const usesLaCitySeed = (p: ResolvedProfile): boolean =>
   p.state !== "LA" ||
@@ -119,6 +122,7 @@ export function seededCityRule(lookup: CityLookup, id = "local.seeded-city"): Ru
       const j = lookup(p.state, p.city, p.county)!;
       return (
         applicable(j.items, p)
+          .filter((it) => it.id !== BERKELEY_FIXED_FOOD_PERMIT || isBerkeleyCityFoodLocation(p))
           // An address outside city limits must not inherit a business license or lodging-tax filing from its postal city.
           .filter(
             (it) =>
@@ -135,7 +139,8 @@ export function seededCityRule(lookup: CityLookup, id = "local.seeded-city"): Ru
             state: p.state,
             authority: it.authority,
             description: it.description,
-            ...draftSchedule(it),
+            // A permanent health permit remains in force independently of one-off special-event permits.
+            ...(it.id === BERKELEY_FIXED_FOOD_PERMIT ? { frequency: "ongoing" as const } : draftSchedule(it)),
             url: it.url ? [...it.url] : undefined,
             ...extras(it, j.checkedOn),
             reason: `Business is located in ${j.city}, ${j.state}`,

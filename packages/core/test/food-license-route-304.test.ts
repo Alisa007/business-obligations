@@ -177,8 +177,8 @@ it.each(cases)(
 );
 
 it("leaves unmapped and already-correct county offices, NYC and other states unchanged", () => {
-  const broome = evaluate(profile("Broome", "Binghamton"), { asOf }).items.find(permit);
-  expect(broome?.url).toEqual(["https://www.ny.gov/services/start-business-new-york-state"]);
+  const schoharie = evaluate(profile("Schoharie", "Schoharie"), { asOf }).items.find(permit);
+  expect(schoharie?.url).toEqual(["https://www.ny.gov/services/start-business-new-york-state"]);
   const saratoga = evaluate(profile("Saratoga", "Saratoga Springs"), { asOf }).items.find(permit);
   expect(saratoga?.authority).toBe("Saratoga County Department of Health");
   expect(saratoga?.jurisdiction).toBe("county");

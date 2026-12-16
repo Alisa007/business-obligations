@@ -136,8 +136,8 @@ it.each(cases)(
 );
 
 it("leaves nearby counties, NYC-specific permits and out-of-state matches unchanged", () => {
-  const broome = evaluate(profile("Broome", "Binghamton"), { asOf }).items.find(permit);
-  expect(broome?.url).toEqual(["https://www.ny.gov/services/start-business-new-york-state"]);
+  const schoharie = evaluate(profile("Schoharie", "Schoharie"), { asOf }).items.find(permit);
+  expect(schoharie?.url).toEqual(["https://www.ny.gov/services/start-business-new-york-state"]);
   const nyc = evaluate(profile("New York", "Manhattan"), { asOf });
   expect(nyc.items).toContainEqual(
     expect.objectContaining({ title: "Get a NYC food service establishment permit" }),

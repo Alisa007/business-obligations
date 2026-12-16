@@ -11,6 +11,8 @@ import {
   californiaFoodInputs,
   californiaHomeFood,
   californiaIndependentFoodOffice,
+  isBerkeleyCityFoodLocation,
+  matchesCaliforniaFixedFoodProfile,
   californiaLocalFoodRule,
   californiaHomeFoodRule,
   californiaCottageFoodSafetyRule,
@@ -117,7 +119,9 @@ export const industryRules: Rule[] = [
             },
           ]
         : [
-            ...(californiaIndependentFoodOffice(p) || pennsylvaniaMunicipalFoodOffice(p)
+            ...(californiaIndependentFoodOffice(p) ||
+            (isBerkeleyCityFoodLocation(p) && matchesCaliforniaFixedFoodProfile(p)) ||
+            pennsylvaniaMunicipalFoodOffice(p)
               ? []
               : [
                   {
