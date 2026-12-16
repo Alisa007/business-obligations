@@ -6773,6 +6773,36 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "placer-county-entertainment-282",
+        "title": "Check Placer County’s public dance special business license",
+        "category": "permit",
+        "authority": "Placer County Business Licensing",
+        "description": "For a covered public dance outside incorporated cities in Placer County, check the county’s Special Business License. This is an activity-specific approval, separate from the county’s general business license or a city entertainment permit.",
+        "sources": ["placer-county-entertainment-282-source-1"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["public-entertainment", "event-venue"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -7720,6 +7750,39 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "sacramento-county-entertainment-282",
+        "title": "Check Sacramento County’s special business license for dancing",
+        "category": "permit",
+        "authority": "Sacramento County Business Licensing",
+        "description": "For a covered public or club dance, dancing club or public dance hall in unincorporated Sacramento County, check the county Special Business License. Some qualifying organizational or school dances are exempt from that license but may remain subject to operating rules. This is distinct from the City of Sacramento’s entertainment permit.",
+        "sources": [
+          "sacramento-county-entertainment-282-source-1",
+          "sacramento-county-entertainment-282-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["public-entertainment", "event-venue"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
