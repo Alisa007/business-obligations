@@ -135,6 +135,61 @@ function delawareCountyOffice(p: ResolvedProfile): PermitOffice | undefined {
   return office ? { authority: office.authority, jurisdiction: "city", url: [office.url] } : undefined;
 }
 
+const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
+  albany: {
+    authority: "Albany County Department of Health",
+    jurisdiction: "county",
+    url: ["https://www.albanycountyny.gov/environmental-health-forms"],
+  },
+  dutchess: {
+    authority: "Dutchess County Department of Health",
+    jurisdiction: "county",
+    url: ["https://apps.dutchessny.gov/health-permits"],
+  },
+  erie: {
+    authority: "Erie County Department of Health",
+    jurisdiction: "county",
+    url: ["https://www3.erie.gov/envhealth/how-open-food-service-establishment"],
+  },
+  monroe: {
+    authority: "Monroe County Department of Public Health",
+    jurisdiction: "county",
+    url: ["https://www.monroecounty.gov/eh-food"],
+  },
+  nassau: {
+    authority: "Nassau County Department of Health",
+    jurisdiction: "county",
+    url: ["https://www.nassaucountyny.gov/3029/Food-Protection"],
+  },
+  onondaga: {
+    authority: "Onondaga County Health Department",
+    jurisdiction: "county",
+    url: ["https://onondaga.gov/health-env/food-protection/"],
+  },
+  orange: {
+    authority: "Orange County Department of Health",
+    jurisdiction: "county",
+    url: ["https://www.orangecountyny.gov/539/Applications-Forms-Permits-Documents"],
+  },
+  putnam: {
+    authority: "Putnam County Department of Health",
+    jurisdiction: "county",
+    url: ["https://putnamcountyny.gov/health/environmental"],
+  },
+  suffolk: {
+    authority: "Suffolk County Department of Health Services",
+    jurisdiction: "county",
+    url: ["https://suffolkcountyny.gov/Departments/Health-Services/Public-Health-Protection/Food-Protection"],
+  },
+  ulster: {
+    authority: "Ulster County Department of Health",
+    jurisdiction: "county",
+    url: [
+      "https://www.ulstercountyny.gov/Departments/Health/Environmental-Health-Division/Food-Safety/Food-Service-Permits",
+    ],
+  },
+};
+
 const iowaDial = "Iowa Department of Inspections, Appeals, and Licensing";
 const iowaDirectory =
   "https://dial.iowa.gov/licenses/food-establishments-hotels/food-inspection-jurisdictions";
@@ -149,6 +204,9 @@ export function restaurantPermitOffice(p: ResolvedProfile): PermitOffice | undef
       return delawareCountyOffice(p);
     }
     return Object.hasOwn(paCountyOffices, county) ? paCountyOffices[county] : undefined;
+  }
+  if (p.state === "NY") {
+    return Object.hasOwn(nyCountyOffices, county) ? nyCountyOffices[county] : undefined;
   }
   if (p.state !== "IA") {
     return undefined;
