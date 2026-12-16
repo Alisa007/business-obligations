@@ -46,7 +46,9 @@ describe("California city business-license obligations and renewals", () => {
   it("distinguishes ordinary Seaside renewal filing from payment without assuming a specialty date", () => {
     const profile = p("Seaside", "Monterey");
     const item = lic(profile);
-    expect(item?.description).toContain("due July 31 and payment by August 30");
+    expect(item?.description).toContain("Renew by July 31");
+    expect(item?.description).toContain("August 31 or 30 days after the tax statement, whichever is later");
+    expect(item?.description).toContain("The city notice lists August 30");
     expect(
       buildCalendar(profile, { from: "2027-01-01", to: "2027-12-31" }).events.some(
         (event) => event.title === item?.title,
