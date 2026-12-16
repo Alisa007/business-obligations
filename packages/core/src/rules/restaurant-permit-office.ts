@@ -144,6 +144,56 @@ const genevaFoodPermitOffice: PermitOffice = {
   url: ["https://www.ontariocountyny.gov/196/Environmental-Health"],
 };
 
+const nyDistrictDirectory = "https://healthweb-back.health.ny.gov/environmental/water/drinking/distphn.htm";
+
+const cantonFoodPermitOffice: PermitOffice = {
+  authority: "New York State Department of Health, Canton District Office",
+  jurisdiction: "state",
+  url: [nyDistrictDirectory],
+};
+
+const glensFallsFoodPermitOffice: PermitOffice = {
+  authority: "New York State Department of Health, Glens Falls District Office",
+  jurisdiction: "state",
+  url: [nyDistrictDirectory],
+};
+
+const herkimerFoodPermitOffice: PermitOffice = {
+  authority: "New York State Department of Health, Herkimer District Office",
+  jurisdiction: "state",
+  url: [nyDistrictDirectory],
+};
+
+const hornellFoodPermitOffice: PermitOffice = {
+  authority: "New York State Department of Health, Hornell District Office",
+  jurisdiction: "state",
+  url: ["https://www.steubencountyny.gov/296/Environmental-Services"],
+};
+
+const middletownFoodPermitOffice: PermitOffice = {
+  authority: "New York State Department of Health, Middletown District Office",
+  jurisdiction: "state",
+  url: ["https://healthweb-back.health.ny.gov/press/releases/2023/2023-03-13_new_office_location.htm"],
+};
+
+const oneontaFoodPermitOffice: PermitOffice = {
+  authority: "New York State Department of Health, Oneonta District Office",
+  jurisdiction: "state",
+  url: [nyDistrictDirectory],
+};
+
+const saranacLakeFoodPermitOffice: PermitOffice = {
+  authority: "New York State Department of Health, Saranac Lake District Office",
+  jurisdiction: "state",
+  url: ["https://health.essexcountyny.gov/about-us/"],
+};
+
+const watertownFoodPermitOffice: PermitOffice = {
+  authority: "New York State Department of Health, Watertown District Office",
+  jurisdiction: "state",
+  url: [nyDistrictDirectory],
+};
+
 const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
   albany: {
     authority: "Albany County Department of Health",
@@ -187,11 +237,19 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
     jurisdiction: "county",
     url: ["https://clintoncountyny.gov/index.php/health/businesses/food-service-establishments"],
   },
+  columbia: {
+    authority: "Columbia County Department of Health",
+    jurisdiction: "county",
+    url: [
+      "https://www.columbiacountyny.gov/DocumentCenter/View/2795/Application-Packet---Full-Service-Food-9-29-26",
+    ],
+  },
   cortland: {
     authority: "Cortland County Environmental Health",
     jurisdiction: "county",
     url: ["https://www.cortlandcountyny.gov/527/Forms-Applications"],
   },
+  delaware: oneontaFoodPermitOffice,
   dutchess: {
     authority: "Dutchess County Department of Health",
     jurisdiction: "county",
@@ -202,11 +260,19 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
     jurisdiction: "county",
     url: ["https://www3.erie.gov/envhealth/how-open-food-service-establishment"],
   },
+  essex: saranacLakeFoodPermitOffice,
+  franklin: saranacLakeFoodPermitOffice,
+  fulton: herkimerFoodPermitOffice,
   genesee: {
     authority: "Genesee County Health Department",
     jurisdiction: "county",
     url: [goHealthFoodPermits],
   },
+  greene: oneontaFoodPermitOffice,
+  hamilton: saranacLakeFoodPermitOffice,
+  herkimer: herkimerFoodPermitOffice,
+  jefferson: watertownFoodPermitOffice,
+  lewis: watertownFoodPermitOffice,
   livingston: {
     authority: "Livingston County Department of Health",
     jurisdiction: "county",
@@ -222,6 +288,7 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
     jurisdiction: "county",
     url: ["https://www.monroecounty.gov/eh-food"],
   },
+  montgomery: herkimerFoodPermitOffice,
   nassau: {
     authority: "Nassau County Department of Health",
     jurisdiction: "county",
@@ -262,6 +329,7 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
       "https://cms3.revize.com/revize/oswegonyhealth/Env/Food/Food%20Service%20Application_Fillable%20Form.pdf",
     ],
   },
+  otsego: oneontaFoodPermitOffice,
   putnam: {
     authority: "Putnam County Department of Health",
     jurisdiction: "county",
@@ -282,11 +350,15 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
     jurisdiction: "county",
     url: ["https://www.schenectadycountyny.gov/envi-health/permits"],
   },
+  schuyler: hornellFoodPermitOffice,
+  "st lawrence": cantonFoodPermitOffice,
+  steuben: hornellFoodPermitOffice,
   suffolk: {
     authority: "Suffolk County Department of Health Services",
     jurisdiction: "county",
     url: ["https://suffolkcountyny.gov/Departments/Health-Services/Public-Health-Protection/Food-Protection"],
   },
+  sullivan: middletownFoodPermitOffice,
   tioga: {
     authority: "Tioga County Public Health",
     jurisdiction: "county",
@@ -304,7 +376,14 @@ const nyCountyOffices: Readonly<Record<string, PermitOffice>> = {
       "https://www.ulstercountyny.gov/Departments/Health/Environmental-Health-Division/Food-Safety/Food-Service-Permits",
     ],
   },
+  warren: glensFallsFoodPermitOffice,
+  washington: glensFallsFoodPermitOffice,
   wayne: genevaFoodPermitOffice,
+  wyoming: {
+    authority: "Wyoming County Health Department, Environmental Health",
+    jurisdiction: "county",
+    url: ["https://www.wyomingcountyny.gov/239/Food-Service"],
+  },
   yates: genevaFoodPermitOffice,
 };
 
