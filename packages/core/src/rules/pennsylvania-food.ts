@@ -18,6 +18,18 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     weatherly: "Weatherly Borough",
   },
   crawford: { titusville: "Titusville City" },
+  cumberland: {
+    "camp hill": "Camp Hill Borough",
+    "east pennsboro": "East Pennsboro Township",
+  },
+  dauphin: {
+    harrisburg: "Harrisburg City",
+    hummelstown: "Hummelstown Borough",
+    lykens: "Lykens Borough",
+    paxtang: "Paxtang Borough",
+    susquehanna: "Susquehanna Township",
+  },
+  lawrence: { "new castle": "New Castle City" },
   lebanon: {
     cornwall: "Cornwall Borough",
     lebanon: "Lebanon City",
@@ -30,6 +42,8 @@ const municipalFoodOffices: Readonly<Record<string, Readonly<Record<string, stri
     sharpsville: "Sharpsville Borough",
   },
   warren: { warren: "Warren City" },
+  washington: { monongahela: "Monongahela City" },
+  westmoreland: { arnold: "Arnold City" },
 };
 
 const directory =
