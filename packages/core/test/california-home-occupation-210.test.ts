@@ -56,7 +56,7 @@ const rows = [
     "Rosemead",
     "Los Angeles",
     "Use Rosemead’s home-based business license checklist",
-    "https://www.cityofrosemead.org/UserFiles/Servers/Server_10034989/File/Gov/City%20Departments/Community%20Development/Business%20License/Licensing%20Fees/Fees.pdf#page=8",
+    "https://rosemeadca.gov/Documents/Residents/Business/Businesses%20Entrepreneurship/Business%20License%20&%20Registry/BL%20Fees%20.pdf?t=202510201358090",
   ],
 ] as const;
 describe("California home-business approvals (batch 210)", () => {
