@@ -1,4 +1,5 @@
 import places from "./data/places.json";
+import { countyLabel } from "./names";
 import type { ComplianceItem } from "./types";
 
 /** Two-digit FIPS codes of the states and DC. */
@@ -113,10 +114,4 @@ export function placeFacts(
   return undefined;
 }
 
-/** User-facing county-equivalent label; leave canonical lookup keys untouched. */
-export function countyLabel(name: string, state: string): string {
-  if (state === "LA") {
-    return / parish$/i.test(name) ? name : `${name} Parish`;
-  }
-  return `${name} County`;
-}
+export { countyLabel };

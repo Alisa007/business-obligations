@@ -22,10 +22,19 @@ import { authorityPatterns } from "./patterns-authority";
 import { patterns } from "./patterns";
 import { localPatterns } from "./patterns-local";
 import { statePatterns } from "./patterns-state";
+import { withCountyKinds } from "./patterns-kinds";
 
 // The engine's DISCLAIMER, spelled out so that this module does not import the engine.
 const ENGLISH_DISCLAIMER =
   "General compliance information, not legal, tax or accounting advice, and no attorney-client relationship is created. Requirements depend on facts this library cannot see and change often; data is compiled from public sources and may be incomplete or out of date (see each item's provenance and the result's dataVersion). Confirm requirements with the cited authority or a qualified professional before relying on them.";
+
+const ordinaryPatterns = [
+  ...localPatterns,
+  ...patterns,
+  ...statePatterns,
+  ...rulePatterns,
+  ...authorityPatterns,
+];
 
 /**
  * Spanish catalog: labels (`labels.json`), the Spanish messages (`messages/*.json`, by id, paired with the English in
@@ -49,11 +58,8 @@ export const es: Catalog = {
     sole_prop: "empresa individual",
   },
   patterns: [
-    ...localPatterns,
-    ...patterns,
-    ...statePatterns,
-    ...rulePatterns,
-    ...authorityPatterns,
+    ...ordinaryPatterns,
+    ...withCountyKinds(ordinaryPatterns),
     // Last resort for "<text> (<qualifier>)": translates each part on its own.
     ["{1:w} ({2!})", "{1} ({2})"],
   ],

@@ -1,4 +1,5 @@
 import texts from "../../data/texts.json";
+import { countyLabel } from "../names";
 import templateData from "../../data/templates.json";
 import type { Condition } from "../types";
 import type { FeeDetail, FeeTier, LocalItem, LocalJurisdiction, CountyJurisdiction, Penalty } from "./types";
@@ -108,22 +109,29 @@ const textOf = (t: StoredText): string => {
 
 const templates = templateData as unknown as Record<string, StoredTemplate>;
 
-/** The text with the place's name where the template says `{place}`, in every string of a template field. */
-const named = <T>(value: T, place: string): T => {
+/**
+ * The text with the place's name where the template says `{place}`, and, for a county, its name with its kind
+ * (`countyLabel`: "Travis County", "Caddo Parish", "City of Colonial Heights") where it says `{county}`, in every string of
+ * a template field.
+ */
+const named = <T>(value: T, place: string, county?: string): T => {
   if (typeof value === "string") {
-    return value.replaceAll("{place}", place) as T;
+    if (value.includes("{county}") && county === undefined) {
+      throw new Error(`"{county}" is only for the templates of counties: ${value}`);
+    }
+    return value.replaceAll("{county}", county ?? "").replaceAll("{place}", place) as T;
   }
   if (Array.isArray(value)) {
-    return value.map((v) => named(v, place)) as T;
+    return value.map((v) => named(v, place, county)) as T;
   }
   if (value && typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, named(v, place)])) as T;
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, named(v, place, county)])) as T;
   }
   return value;
 };
 
 /** The complete stored item a templated one stands for: the template with the place's name, then what the item sets. */
-function fromTemplate(s: TemplatedItem, place: string | undefined): StoredItem {
+function fromTemplate(s: TemplatedItem, place: string | undefined, county?: string): StoredItem {
   const { template, ...own } = s;
   const base = templates[template];
   if (base === undefined) {
@@ -132,7 +140,7 @@ function fromTemplate(s: TemplatedItem, place: string | undefined): StoredItem {
   if (place === undefined) {
     throw new Error(`Template "${template}" is used where there is no place to name`);
   }
-  return { ...named(base, place), ...own } as StoredItem;
+  return { ...named(base, place, county), ...own } as StoredItem;
 }
 
 function sourceOf(registry: SourceRegistry, id: string, where: string): string {
@@ -176,8 +184,17 @@ export function item(
   registry: SourceRegistry,
   stored: StoredItem | TemplatedItem,
   place?: string,
+  /** Set for the places of a county file: the state, which decides how the county is named. */
+  countyOf?: string,
 ): LocalItem {
-  const s = "template" in stored ? fromTemplate(stored, place) : stored;
+  const s =
+    "template" in stored
+      ? fromTemplate(
+          stored,
+          place,
+          place !== undefined && countyOf ? countyLabel(place, countyOf) : undefined,
+        )
+      : stored;
   const { id, description, sources, schedule, fee, penalty, verified, issuer, ...rest } = s;
   const full = id.includes(".") ? id : `${prefix}.${id}`;
   const { text, note, ...when } = schedule;
@@ -221,7 +238,7 @@ export function places<T extends LocalJurisdiction | CountyJurisdiction>(
       ...(verified ? { checkedOn: verified.on } : {}),
       ...(sources ? { sourceUrl: sources.map((s) => sourceOf(registry, s, `${code} ${name}`)) } : {}),
       ...(note !== undefined ? { note: textOf(note) } : {}),
-      items: (list ?? []).map((s) => item(idPrefix ?? "", registry, s, name)),
+      items: (list ?? []).map((s) => item(idPrefix ?? "", registry, s, name, counties ? undefined : code)),
     } as unknown as T;
   });
 }

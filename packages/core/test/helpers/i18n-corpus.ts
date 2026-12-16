@@ -225,7 +225,7 @@ const templates = JSON.parse(
 
 const named = (v: unknown, place: string): unknown =>
   typeof v === "string"
-    ? v.replaceAll("{place}", place)
+    ? v.replaceAll("{county}", `${place} County`).replaceAll("{place}", place)
     : Array.isArray(v)
       ? v.map((x) => named(x, place))
       : v && typeof v === "object"
