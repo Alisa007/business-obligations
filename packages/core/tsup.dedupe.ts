@@ -71,23 +71,26 @@ export function encode<T>(node: T, table: readonly string[]): T {
 
 const TABLE_MODULE = "business-obligations:local-strings";
 
-/** Keep similar URLs near one another for gzip. Registries are looked up by ID; item source order is untouched. */
-export function orderSourceRegistry(sources: Record<string, string>): Record<string, string> {
+/** Group similar registry values for gzip. Lookups stay keyed by ID, so item and source array order is unchanged. */
+export function orderStringRegistry(values: Record<string, string>): Record<string, string> {
   return Object.fromEntries(
-    Object.entries(sources).sort(([ka, a], [kb, b]) =>
+    Object.entries(values).sort(([ka, a], [kb, b]) =>
       a < b ? -1 : a > b ? 1 : ka < kb ? -1 : ka > kb ? 1 : 0,
     ),
   );
 }
 
 /**
- * Bundles each `data/{cities,counties,sources}/XX.json` as `hydrate(JSON.parse("..."), table)`, where the table holds the long
+ * Bundles the local city, county, source and shared template/text data as `hydrate(JSON.parse("..."), table)`, where the table holds the long
  * strings that repeat across those files (fee sentences, filing notes, source links). Each string is then stored once
  * instead of once per place, which shrinks the bundles and the files a consumer downloads.
  */
 export function compactLocalData(root: string): Plugin {
   const dirs = ["cities", "counties", "sources"].map((d) => path.join(root, "data", d));
-  const files = dirs.flatMap((d) => readdirSync(d).map((f) => path.join(d, f)));
+  const files = [
+    ...dirs.flatMap((d) => readdirSync(d).map((f) => path.join(d, f))),
+    ...["templates.json", "texts.json"].map((f) => path.join(root, "data", f)),
+  ];
   let table: Promise<string[]> | undefined;
   const load = (): Promise<string[]> =>
     (table ??= Promise.all(files.map(async (f) => JSON.parse(await readFile(f, "utf8")) as unknown)).then(
@@ -105,12 +108,12 @@ export function compactLocalData(root: string): Plugin {
         loader: "js",
       }));
       build.onLoad(
-        { filter: /[\\/]data[\\/](cities|counties|sources)[\\/][A-Z]{2}\.json$/ },
+        { filter: /[\\/]data[\\/]((cities|counties|sources)[\\/][A-Z]{2}|templates|texts)\.json$/ },
         async ({ path: file }) => {
           const doc = JSON.parse(await readFile(file, "utf8")) as unknown;
           const data = encode(
-            path.basename(path.dirname(file)) === "sources"
-              ? orderSourceRegistry(doc as Record<string, string>)
+            path.basename(path.dirname(file)) === "sources" || path.basename(file) === "texts.json"
+              ? orderStringRegistry(doc as Record<string, string>)
               : doc,
             await load(),
           );

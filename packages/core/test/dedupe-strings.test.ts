@@ -9,7 +9,7 @@ import {
   MIN_COUNT,
   MIN_LENGTH,
   orderMessageIds,
-  orderSourceRegistry,
+  orderStringRegistry,
 } from "../tsup.dedupe";
 
 const root = path.resolve(__dirname, "..");
@@ -60,23 +60,30 @@ describe("shared string table for local data", () => {
       coast: "https://a.example.gov/zoning",
       first: "https://a.example.gov/license",
     };
-    const sorted = orderSourceRegistry(sources);
+    const sorted = orderStringRegistry(sources);
     expect(Object.keys(sorted)).toEqual(["first", "second", "coast", "east"]);
     expect(sorted).toEqual(sources);
     expect(Object.keys(sources)).toEqual(["east", "second", "coast", "first"]);
   });
 
-  it("round-trips every city, county and source file unchanged", () => {
+  it("round-trips all city, county, source and shared template/text files unchanged", () => {
     const docs = ["cities", "counties", "sources"].flatMap((dir) =>
       fs.readdirSync(path.join(root, "data", dir)).map((f) => ({
         dir,
         data: JSON.parse(fs.readFileSync(path.join(root, "data", dir, f), "utf8")) as unknown,
       })),
     );
+    for (const f of ["templates", "texts"]) {
+      docs.push({
+        dir: f,
+        data: JSON.parse(fs.readFileSync(path.join(root, "data", `${f}.json`), "utf8")) as unknown,
+      });
+    }
     const table = buildTable(docs.map(({ data }) => data));
     expect(table.length).toBeGreaterThan(0);
     for (const { dir, data } of docs) {
-      const ordered = dir === "sources" ? orderSourceRegistry(data as Record<string, string>) : data;
+      const ordered =
+        dir === "sources" || dir === "texts" ? orderStringRegistry(data as Record<string, string>) : data;
       expect(hydrate(structuredClone(encode(ordered, table)), table)).toEqual(data);
     }
   });
