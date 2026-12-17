@@ -72,9 +72,7 @@ const rows = [
     "Burbank issues occupancy certificates after applicable inspection and permit conditions are met. If you need an early temporary certificate, identify the use, such as stocking or training, and describe any partial area in the city application. Wait for the issued approval and follow its stated use and expiration; renew before expiration if continued temporary use is approved.",
     "Obtenga un certificado de ocupación de Burbank cuando corresponda",
     "Burbank emite certificados tras cumplir las inspecciones y condiciones correspondientes. Si necesita un certificado temporal, indique el uso, como surtido o capacitación, y describa el área si solo ocupará una parte. Espere la autorización y respete el uso y la fecha de vencimiento indicados; renueve antes de vencer si la ciudad autoriza continuar.",
-    [
-      "https://www.burbankca.gov/documents/173607/474800/20210107%2BApplication%2BTEMP%2BCOO.pdf/02bd0a57-7de8-847f-5ef2-cddf60544bf1",
-    ],
+    ["https://www.burbankca.gov/documents/d/community-development/application-temp-coo-1"],
   ],
   [
     "fullerton",

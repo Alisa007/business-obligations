@@ -15,7 +15,7 @@ it("routes Bay County tourist tax to the current Collector and registration help
   const registration = items.find((i) => i.title.includes("Register for the Bay County tourist"));
   const filing = items.find((i) => i.title.includes("File the Bay County tourist"));
   expect(registration?.url).toContain("https://baycountyfltax.gov/tdt/register/");
-  expect(filing?.url).toContain("https://baycountyfltax.gov/Tdt/");
+  expect(filing?.url).toContain("https://baycountyfltax.gov/tdt/");
 });
 
 it("uses the agriculture department's food safety page and keeps the county ordinance", () => {
