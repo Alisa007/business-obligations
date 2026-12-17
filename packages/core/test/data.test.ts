@@ -129,13 +129,17 @@ describe("state data files", () => {
   it("lists keys in the schema's order, so diffs stay small", () => {
     const schema = read("schema/state.schema.json") as SchemaNode;
     const common = read("schema/common.schema.json") as SchemaNode;
-    const resolve = (n: SchemaNode): SchemaNode =>
-      n.$ref
-        ? resolve(
-            (n.$ref.startsWith("common.") ? common : schema).$defs![n.$ref.split("/").pop()!] ??
-              common.$defs![n.$ref.split("/").pop()!]!,
-          )
-        : n;
+    const resolve = (n: SchemaNode): SchemaNode => {
+      if (!n.$ref) {
+        return n;
+      }
+      // Conditions are a separate recursive schema validated by AJV above; only order the state and fee fields here.
+      if (n.$ref === "condition.schema.json") {
+        return {};
+      }
+      const key = n.$ref.split("/").pop()!;
+      return resolve((n.$ref.startsWith("common.") ? common : schema).$defs![key] ?? common.$defs![key]!);
+    };
     const pick = (n: SchemaNode, v: unknown): SchemaNode => {
       n = resolve(n);
       const basis = v && typeof v === "object" ? (v as { basis?: string }).basis : undefined;

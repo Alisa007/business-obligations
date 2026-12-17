@@ -70,12 +70,79 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-44d42"],
-    "note": "Brown County sales and use tax is confirmed by the Wisconsin Department of Revenue; other county-level business duties were not checked.",
+    "note": "County sales tax and retail food licensing are covered; De Pere and Oneida Nation have separate health jurisdictions.",
     "idPrefix": "wi-brown",
     "items": [
       {
         "template": "county-wi-county-sales-tax",
         "sources": ["revenue-44d42"]
+      },
+      {
+        "template": "county-wi-retail-food-license",
+        "sources": ["wi-food-brown", "wi-brown-health-area"],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["4451", "4452", "7225"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["food-service"]
+                },
+                {
+                  "field": "foodService",
+                  "op": "==",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "not": {
+                "any": [
+                  {
+                    "field": "activities",
+                    "op": "in",
+                    "value": ["mobile-food", "temporary-food-vendor"]
+                  },
+                  {
+                    "field": "naics",
+                    "op": "startsWith",
+                    "value": ["722330"]
+                  }
+                ]
+              }
+            },
+            {
+              "not": {
+                "field": "city",
+                "op": "in",
+                "value": ["Oneida", "Oneida Nation"]
+              }
+            },
+            {
+              "not": {
+                "all": [
+                  {
+                    "field": "city",
+                    "op": "==",
+                    "value": "De Pere"
+                  },
+                  {
+                    "field": "inUnincorporatedArea",
+                    "op": "!=",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "description": "Apply to Brown County before opening, unless the site is regulated by De Pere or the Oneida Nation. Confirm plan review and inspection."
       }
     ]
   },
@@ -198,12 +265,17 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-44d42"],
-    "note": "Dane County sales and use tax is confirmed by the Wisconsin Department of Revenue; other county-level business duties were not checked.",
+    "note": "Dane County sales and use tax is confirmed by the Wisconsin Department of Revenue.",
     "idPrefix": "wi-dane",
     "items": [
       {
         "template": "county-wi-county-sales-tax",
         "sources": ["revenue-44d42"]
+      },
+      {
+        "template": "county-wi-retail-food-license",
+        "sources": ["wi-food-dane"],
+        "authority": "Public Health Madison & Dane County"
       }
     ]
   },
@@ -470,12 +542,16 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-44d42"],
-    "note": "Kenosha County sales and use tax is confirmed by the Wisconsin Department of Revenue; other county-level business duties were not checked.",
+    "note": "Kenosha County sales and use tax is confirmed by the Wisconsin Department of Revenue.",
     "idPrefix": "wi-kenosha",
     "items": [
       {
         "template": "county-wi-county-sales-tax",
         "sources": ["revenue-44d42"]
+      },
+      {
+        "template": "county-wi-retail-food-license",
+        "sources": ["wi-food-kenosha"]
       }
     ]
   },
@@ -502,12 +578,16 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-44d42"],
-    "note": "La Crosse County sales and use tax is confirmed by the Wisconsin Department of Revenue; other county-level business duties were not checked.",
+    "note": "La Crosse County sales and use tax is confirmed by the Wisconsin Department of Revenue.",
     "idPrefix": "wi-la-crosse",
     "items": [
       {
         "template": "county-wi-county-sales-tax",
         "sources": ["revenue-44d42"]
+      },
+      {
+        "template": "county-wi-retail-food-license",
+        "sources": ["wi-food-la-crosse"]
       }
     ]
   },
@@ -582,12 +662,16 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-44d42"],
-    "note": "Marathon County sales and use tax is confirmed by the Wisconsin Department of Revenue; other county-level business duties were not checked.",
+    "note": "Marathon County sales and use tax is confirmed by the Wisconsin Department of Revenue.",
     "idPrefix": "wi-marathon",
     "items": [
       {
         "template": "county-wi-county-sales-tax",
         "sources": ["revenue-44d42"]
+      },
+      {
+        "template": "county-wi-retail-food-license",
+        "sources": ["wi-food-marathon"]
       }
     ]
   },
@@ -731,12 +815,62 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-44d42"],
-    "note": "Outagamie County sales and use tax is confirmed by the Wisconsin Department of Revenue; other county-level business duties were not checked.",
+    "note": "Outagamie County sales and use tax is confirmed by the Wisconsin Department of Revenue.",
     "idPrefix": "wi-outagamie",
     "items": [
       {
         "template": "county-wi-county-sales-tax",
         "sources": ["revenue-44d42"]
+      },
+      {
+        "template": "county-wi-retail-food-license",
+        "sources": ["wi-food-outagamie", "wi-outagamie-health-area"],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["4451", "4452", "7225"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["food-service"]
+                },
+                {
+                  "field": "foodService",
+                  "op": "==",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "not": {
+                "any": [
+                  {
+                    "field": "activities",
+                    "op": "in",
+                    "value": ["mobile-food", "temporary-food-vendor"]
+                  },
+                  {
+                    "field": "naics",
+                    "op": "startsWith",
+                    "value": ["722330"]
+                  }
+                ]
+              }
+            },
+            {
+              "not": {
+                "field": "city",
+                "op": "in",
+                "value": ["Appleton", "Oneida", "Oneida Nation"]
+              }
+            }
+          ]
+        }
       }
     ]
   },
@@ -843,12 +977,71 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-44d42"],
-    "note": "Racine County sales and use tax is confirmed by the Wisconsin Department of Revenue; other county-level business duties were not checked.",
+    "note": "County sales tax and retail food licensing are covered; the City of Racine licenses its own food establishments.",
     "idPrefix": "wi-racine",
     "items": [
       {
         "template": "county-wi-county-sales-tax",
         "sources": ["revenue-44d42"]
+      },
+      {
+        "template": "county-wi-retail-food-license",
+        "sources": ["wi-food-racine-county", "wi-racine-health-area"],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["4451", "4452", "7225"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["food-service"]
+                },
+                {
+                  "field": "foodService",
+                  "op": "==",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "not": {
+                "any": [
+                  {
+                    "field": "activities",
+                    "op": "in",
+                    "value": ["mobile-food", "temporary-food-vendor"]
+                  },
+                  {
+                    "field": "naics",
+                    "op": "startsWith",
+                    "value": ["722330"]
+                  }
+                ]
+              }
+            },
+            {
+              "not": {
+                "all": [
+                  {
+                    "field": "city",
+                    "op": "==",
+                    "value": "Racine"
+                  },
+                  {
+                    "field": "inUnincorporatedArea",
+                    "op": "!=",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
       }
     ]
   },
@@ -875,12 +1068,16 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-44d42"],
-    "note": "Rock County sales and use tax is confirmed by the Wisconsin Department of Revenue; other county-level business duties were not checked.",
+    "note": "Rock County sales and use tax is confirmed by the Wisconsin Department of Revenue.",
     "idPrefix": "wi-rock",
     "items": [
       {
         "template": "county-wi-county-sales-tax",
         "sources": ["revenue-44d42"]
+      },
+      {
+        "template": "county-wi-retail-food-license",
+        "sources": ["wi-food-rock"]
       }
     ]
   },
@@ -971,12 +1168,16 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-44d42"],
-    "note": "Sheboygan County sales and use tax is confirmed by the Wisconsin Department of Revenue; other county-level business duties were not checked.",
+    "note": "Sheboygan County sales and use tax is confirmed by the Wisconsin Department of Revenue.",
     "idPrefix": "wi-sheboygan",
     "items": [
       {
         "template": "county-wi-county-sales-tax",
         "sources": ["revenue-44d42"]
+      },
+      {
+        "template": "county-wi-retail-food-license",
+        "sources": ["wi-food-sheboygan"]
       }
     ]
   },
@@ -1150,14 +1351,39 @@
         "appliesWhen": {
           "all": [
             {
-              "field": "naics",
-              "op": "startsWith",
-              "value": ["445", "722"]
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["4451", "4452", "7225"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["food-service"]
+                },
+                {
+                  "field": "foodService",
+                  "op": "==",
+                  "value": true
+                }
+              ]
             },
             {
-              "field": "foodService",
-              "op": "==",
-              "value": true
+              "not": {
+                "any": [
+                  {
+                    "field": "activities",
+                    "op": "in",
+                    "value": ["mobile-food", "temporary-food-vendor"]
+                  },
+                  {
+                    "field": "naics",
+                    "op": "startsWith",
+                    "value": ["722330"]
+                  }
+                ]
+              }
             }
           ]
         },
@@ -1177,6 +1403,9 @@
           "note": {
             "ref": "late-penalties-and-enforcement-fines-vary-by"
           }
+        },
+        "verified": {
+          "on": "2026-12-17"
         }
       },
       {
@@ -1256,7 +1485,7 @@
         "title": "Obtain a Winnebago County lodging license",
         "category": "license",
         "authority": "Winnebago County Public Health",
-        "description": "Hotels, motels, tourist rooming houses and bed-and-breakfasts in Winnebago County, except the City of Menasha, need the county lodging license and inspection required by Wisconsin law; the license year runs July 1 through June 30.",
+        "description": "Hotels, motels, tourist rooming houses and bed-and-breakfasts in Winnebago County, except Appleton and Menasha, need the county lodging license and inspection required by Wisconsin law; the license year runs July 1 through June 30.",
         "sources": ["winnebagocount-6140a"],
         "appliesWhen": {
           "all": [
@@ -1269,6 +1498,13 @@
               "field": "activities",
               "op": "in",
               "value": ["lodging"]
+            },
+            {
+              "not": {
+                "field": "city",
+                "op": "in",
+                "value": ["Appleton", "Menasha"]
+              }
             }
           ]
         },
@@ -1288,6 +1524,9 @@
           "note": {
             "ref": "late-penalties-and-enforcement-fines-vary-by"
           }
+        },
+        "verified": {
+          "on": "2026-12-17"
         }
       },
       {
@@ -1300,14 +1539,22 @@
         "appliesWhen": {
           "all": [
             {
-              "field": "naics",
-              "op": "startsWith",
-              "value": ["445", "722"]
+              "any": [
+                { "field": "naics", "op": "startsWith", "value": ["445"] },
+                {
+                  "all": [
+                    { "field": "naics", "op": "startsWith", "value": ["722"] },
+                    { "field": "foodService", "op": "==", "value": true }
+                  ]
+                }
+              ]
             },
             {
-              "field": "foodService",
-              "op": "==",
-              "value": true
+              "not": {
+                "field": "city",
+                "op": "in",
+                "value": ["Appleton", "Menasha"]
+              }
             }
           ]
         },
@@ -1327,6 +1574,9 @@
           "note": {
             "ref": "late-penalties-and-enforcement-fines-vary-by"
           }
+        },
+        "verified": {
+          "on": "2026-12-17"
         }
       },
       {

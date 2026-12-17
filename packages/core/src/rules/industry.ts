@@ -40,6 +40,7 @@ const naicsLicences: Rule = {
   description: "State licenses, permits and registrations that depend on the business's NAICS code",
   inputs: [
     "naics",
+    "industry",
     "state",
     "county",
     "employeeCount",
@@ -49,20 +50,26 @@ const naicsLicences: Rule = {
     "activities",
     "homeBased",
   ],
-  when: (p) => !!p.naics && applicable(INDUSTRY_ITEMS[p.state] ?? [], p).length > 0,
+  when: (p) =>
+    applicable(INDUSTRY_ITEMS[p.state] ?? [], p).some((it) => p.naics || it.id === "ca.alcohol-license"),
   items: (p) =>
-    applicable(INDUSTRY_ITEMS[p.state] ?? [], p).map((it) => ({
-      title: it.title,
-      category: it.category,
-      jurisdiction: it.jurisdiction ?? ("state" as const),
-      state: p.state,
-      authority: it.authority,
-      description: it.description,
-      ...draftSchedule(it),
-      url: it.url ? [...it.url] : undefined,
-      ...extras(it, undefined, p),
-      reason: `The business's NAICS code ${p.naics} falls under ${matchedNaicsPrefix(it.appliesWhen, p.naics!) ?? p.naics!}`,
-    })),
+    applicable(INDUSTRY_ITEMS[p.state] ?? [], p)
+      .filter((it) => p.naics || it.id === "ca.alcohol-license")
+      .map((it) => ({
+        title: it.title,
+        category: it.category,
+        jurisdiction: it.jurisdiction ?? ("state" as const),
+        state: p.state,
+        authority: it.authority,
+        description: it.description,
+        ...draftSchedule(it),
+        url: it.url ? [...it.url] : undefined,
+        ...extras(it, undefined, p),
+        reason:
+          it.id === "ca.alcohol-license"
+            ? `Alcohol activity is ${p.alcoholActivity}`
+            : `The business's NAICS code ${p.naics} falls under ${matchedNaicsPrefix(it.appliesWhen, p.naics!) ?? p.naics!}`,
+      })),
 };
 
 export const industryRules: Rule[] = [
@@ -392,7 +399,7 @@ export const industryRules: Rule[] = [
     id: "industry.alcohol",
     description: "State alcohol licensing",
     inputs: ["industry", "alcoholActivity", "state"],
-    when: (p) => p.industry === "alcohol",
+    when: (p) => p.industry === "alcohol" && p.state !== "CA",
     items: (p) => ({
       title: `Obtain state alcohol ${p.alcoholActivity} license (${stateName(p.state)})`,
       category: "license",

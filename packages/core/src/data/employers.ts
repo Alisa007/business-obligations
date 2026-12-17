@@ -47,6 +47,8 @@ import TN_SOURCES from "../../data/sources/TN.json";
 import UT_SOURCES from "../../data/sources/UT.json";
 import VA_SOURCES from "../../data/sources/VA.json";
 import VT_SOURCES from "../../data/sources/VT.json";
+import WA from "../../data/employers/WA.json";
+import WA_SOURCES from "../../data/sources/WA.json";
 import { items } from "./stored";
 import type { LocalItem } from "./types";
 
@@ -76,4 +78,5 @@ export const EMPLOYER_ITEMS: Record<string, LocalItem[]> = {
   UT: /* @__PURE__ */ items("UT", UT, UT_SOURCES),
   VA: /* @__PURE__ */ items("VA", VA, VA_SOURCES),
   VT: /* @__PURE__ */ items("VT", VT, VT_SOURCES),
+  WA: /* @__PURE__ */ items("WA", WA, WA_SOURCES),
 };

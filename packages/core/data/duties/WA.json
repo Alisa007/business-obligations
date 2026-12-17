@@ -4,8 +4,8 @@
     "title": "File the annual unclaimed property holder report (Washington)",
     "category": "filing",
     "authority": "Washington unclaimed property program",
-    "description": "Businesses holding property that has gone unclaimed — uncashed payroll or vendor checks, customer credits and refunds, unused gift cards, deposits — must report and turn it over to the state each year, after sending the owner a due diligence notice before the deadline. The annual report and payment are due October 31 for general property. Life insurance reports are due April 30. Which state's law applies depends on the owner's last known address, or the business's state of incorporation when there is none, so a business can owe reports to several states.",
-    "sources": ["ucp-15691"],
+    "description": "Report unclaimed property, such as uncashed checks or deposits, by October 31; insurance companies file by April 30. For property of $50 or more, generally notify an owner with a valid address 60–180 days before filing. Check which state is entitled to the property.",
+    "sources": ["ucp-15691", "wa-ucp-63-30"],
     "schedule": {
       "rrule": "FREQ=YEARLY;BYMONTH=10;BYMONTHDAY=31"
     },
@@ -15,7 +15,7 @@
     },
     "penalty": {
       "basis": "percent",
-      "note": "A 10% penalty for failing to file a report or pay or deliver property on time (Department of Revenue rule); the 2023 rewrite of the act was not confirmed.",
+      "note": "10% of the unpaid amount and value of property not delivered.",
       "rate": 10
     },
     "verified": {
@@ -38,6 +38,95 @@
     },
     "verified": {
       "on": "2026-10-16"
+    }
+  },
+  {
+    "id": "rental-car-excise",
+    "title": "Check Washington rental car tax",
+    "description": "Report the state passenger-car rental tax for rentals under 30 days on the excise tax addendum. The state rate is 11.9% in 2026 and 9.9% in 2027, plus applicable local rental and retail sales taxes.",
+    "category": "filing",
+    "authority": "Washington Department of Revenue",
+    "sources": ["wa-car-rental-tax"],
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    },
+    "appliesWhen": {
+      "field": "naics",
+      "op": "startsWith",
+      "value": ["532111"]
+    }
+  },
+  {
+    "id": "lodging-location-reporting",
+    "title": "Check Washington lodging tax location codes",
+    "description": "For January 2027 lodging sales, use DOR’s new lodging-only codes where listed, including Mountlake Terrace 5213 and Bothell in Snohomish County 5220. Keep the separate code for other sales.",
+    "category": "filing",
+    "authority": "Washington Department of Revenue",
+    "sources": ["wa-lodging-location-codes"],
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    },
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["7211"]
+        },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": ["commercial-lodging", "lodging", "short-term-rental", "vacation-rental"]
+        }
+      ]
+    }
+  },
+  {
+    "id": "bo-classification-2027",
+    "title": "Check Washington B&O tax classification",
+    "description": "Report gross receipts under the applicable state B&O line. Beginning January 1, 2027, manufacturing, wholesaling and certain other lines rise from 0.484% to 0.5%. Check the new reporting codes and assigned excise return schedule.",
+    "category": "filing",
+    "authority": "Washington Department of Revenue",
+    "sources": ["wa-bo-2027"],
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    },
+    "appliesWhen": {
+      "field": "naics",
+      "op": "startsWith",
+      "value": ["31", "32", "33", "42", "21", "323", "511", "5242", "624410"]
+    }
+  },
+  {
+    "id": "taxable-services-check",
+    "title": "Check Washington retail sales tax on services",
+    "description": "Some IT, advertising, live training, security and staffing services became taxable in October 2025. Use current DOR guidance for the exact service, including July 2026 exclusions and ongoing litigation.",
+    "category": "filing",
+    "authority": "Washington Department of Revenue",
+    "sources": ["wa-services-sales-tax"],
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    },
+    "appliesWhen": {
+      "field": "naics",
+      "op": "startsWith",
+      "value": ["5415", "5418", "5613", "5616", "611"]
     }
   }
 ]

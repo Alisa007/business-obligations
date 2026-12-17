@@ -55,5 +55,103 @@
       "on": "2026-12-15",
       "level": "page_only"
     }
+  },
+  {
+    "id": "construction-labor-licensing",
+    "title": "Check Oregon construction labor contractor licensing",
+    "description": "Verify the labor supplier’s Oregon license. From January 1, 2027, knowingly using an unlicensed construction labor contractor can trigger criminal penalties. Verify whether the contractor holds the separate Construction Contractors Board license.",
+    "category": "recordkeeping",
+    "authority": "Oregon Bureau of Labor and Industries",
+    "sources": ["or-boli-2027-laws"],
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    },
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["23"]
+        },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": ["construction"]
+        }
+      ]
+    }
+  },
+  {
+    "id": "or-state-contract-tax-certificate",
+    "title": "Check Oregon state contract tax compliance",
+    "description": "From January 1, 2027, selected Oregon state contractors over $250,000 and owners with at least 20% must provide tax compliance certificates. Use Revenue Online.",
+    "category": "registration",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["or-state-contract-tax-cert"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["public-works", "public-works-construction", "public-works-maintenance"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "or-weight-mile-2027",
+    "title": "Check Oregon weight-mile tax reporting",
+    "description": "From July 1, 2027, Oregon uses registered weight for weight-mile reporting. Trucks under 26,001 pounds registered weight are exempt. Check your assigned filing period.",
+    "category": "filing",
+    "authority": "Oregon Department of Transportation",
+    "sources": ["or-weight-mile-2027"],
+    "appliesWhen": {
+      "field": "naics",
+      "op": "startsWith",
+      "value": ["484"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "or-pte-e-election",
+    "title": "Check Oregon’s optional pass-through tax election",
+    "description": "Eligible partnerships and S corporations can elect Oregon PTE-E for tax years beginning before January 1, 2028. Confirm eligibility before filing.",
+    "category": "filing",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["or-pte-e-2027"],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "entityType",
+          "op": "in",
+          "value": ["partnership", "lp", "llp", "s_corp"]
+        },
+        {
+          "field": "llcTaxClassification",
+          "op": "in",
+          "value": ["partnership", "s_corp"]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
   }
 ]

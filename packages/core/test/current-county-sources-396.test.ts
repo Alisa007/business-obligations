@@ -13,10 +13,14 @@ const find = (state: string, county: string, city: string, activity: string, tit
   return evaluate(profile, { asOf: "2026-12-18" }).items.find((i) => i.title.includes(title));
 };
 
-it("asks Essex County lodging operators to file monthly", () => {
-  const item = find("NY", "Essex", "Lake Placid", "lodging", "File the Essex County occupancy tax return");
-  expect(item?.description).toContain("File every month");
-  expect(item?.nextDue).toBe("2026-12-20");
+it("schedules monthly Essex County filings for short-term rentals only", () => {
+  const title = "File the Essex County occupancy tax return";
+  const rental = find("NY", "Essex", "Lake Placid", "short-term-rental", title);
+  expect(rental?.description).toContain("by the 20th after each month");
+  expect(rental?.nextDue).toBe("2026-12-20");
+  const other = find("NY", "Essex", "Lake Placid", "lodging", title);
+  expect(other?.deadline).toContain("state sales-tax quarters");
+  expect(other?.nextDue).toBeUndefined();
 });
 
 it("does not call Essex County registration free or one-time", () => {

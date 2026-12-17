@@ -69,9 +69,9 @@ describe("California licenses and hotel protections (batch 163)", () => {
       title = "Pay at least the San Jose minimum wage";
     const item = get({ ...p, employeeCount: 2, fullTimeEmployeeCount: 0 }, title);
     expect(item?.description).toContain("$18.45");
-    expect(item?.description).toContain("January 1, 2026");
+    expect(item?.description).toContain("$19.00 starting January 1, 2027");
     expect(item?.description).toContain("two hours");
-    expect(localizeText(item?.description ?? "", es)).toContain("$18.45");
+    expect(localizeText(item?.description ?? "", es)).toContain("$19.00 desde el 1 de enero de 2027");
     expect(get({ ...p, employeeCount: 0, fullTimeEmployeeCount: 0 }, title)).toBeUndefined();
     expect(get({ ...p, fullTimeEmployeeCount: 2 }, title)).toBeDefined();
     expect(cal({ ...p, employeeCount: 2, fullTimeEmployeeCount: 0 }).some((e) => e.title === title)).toBe(

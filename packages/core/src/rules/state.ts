@@ -1,3 +1,5 @@
+import { azPartnershipAuthority, azPartnershipFiling, azPartnershipForms } from "./arizona-partnerships";
+import { satisfies } from "../applicability";
 import { californiaNonprofit } from "./state-california-nonprofit";
 import { CA_FTB_NEXUS, caEntityTaxReason, californiaEntityTax } from "./state-california-entity-tax";
 import { capitalized, ENTITY_NAMES } from "../entity-names";
@@ -16,7 +18,7 @@ import { EMPLOYER_ITEMS } from "../data/employers";
 import { applicable, extras } from "./local";
 import { countyLabel } from "../jurisdiction";
 import type { BoardRef } from "../data";
-import type { EntityTaxDetail, ReportRule } from "../data/types";
+import type { EntityTaxDetail, FeeAmount, FeeTier, ReportRule } from "../data/types";
 import {
   hasStaff,
   isCorpLike,
@@ -65,8 +67,23 @@ export const reportKey = (p: ResolvedProfile, state: string): ReportKey => {
   return "corpReport";
 };
 
-const reportFor = (p: ResolvedProfile, state: string): ReportRule | null =>
-  info(state)[reportKey(p, state)] ?? null;
+const reportFor = (p: ResolvedProfile, state: string): ReportRule | null => {
+  const report = info(state)[reportKey(p, state)] ?? null;
+  if (!report) {
+    return null;
+  }
+  const tier =
+    report.feeDetail.basis === "tiered" && report.feeDetail.tiers.find((t) => satisfies(t.when, p));
+  const penalty =
+    state === "AZ" && p.entityType === "nonprofit" ? { basis: "free" as const } : report.penalty;
+  if (!tier) {
+    return { ...report, penalty };
+  }
+  const feeDetail: FeeAmount & Partial<Pick<FeeTier, "label" | "when">> = { ...tier };
+  delete feeDetail.label;
+  delete feeDetail.when;
+  return { ...report, feeDetail, penalty };
+};
 
 const FREE = (note: string) => ({ basis: "free" as const, amount: 0, currency: "USD" as const, note });
 const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
@@ -120,28 +137,33 @@ export const stateRules: Rule[] = [
     when: (p) => !p.isFormed && isSeparateEntity(p),
     items: (p) => {
       const s = info(p.formationState);
+      const az = azPartnershipFiling(p.formationState, p);
+      const authority = az ? azPartnershipAuthority : s.filing.name;
       return {
-        title: `File formation documents with the ${s.filing.name}`,
+        title: `File formation documents with the ${authority}`,
         category: "filing",
         jurisdiction: "state",
         state: p.formationState,
-        authority: s.filing.name,
-        description: isLlcSubtype(p)
-          ? "Articles of Organization (Certificate of Formation/Organization in some states)."
-          : p.entityType === "lp"
-            ? "Certificate of Limited Partnership."
-            : p.entityType === "llp"
-              ? "Statement/Certificate of Limited Liability Partnership registration."
-              : p.entityType === "nonprofit"
-                ? "Articles of Incorporation for a nonprofit corporation."
-                : p.entityType === "benefit_corp"
-                  ? "Articles of Incorporation stating benefit corporation status."
-                  : p.entityType === "pc"
-                    ? "Articles of Incorporation for a professional corporation."
-                    : "Articles of Incorporation (Certificate of Incorporation in some states).",
+        authority,
+        description:
+          az && p.entityType === "llp"
+            ? "Statement of qualification for a limited liability partnership."
+            : isLlcSubtype(p)
+              ? "Articles of Organization (Certificate of Formation/Organization in some states)."
+              : p.entityType === "lp"
+                ? "Certificate of Limited Partnership."
+                : p.entityType === "llp"
+                  ? "Statement/Certificate of Limited Liability Partnership registration."
+                  : p.entityType === "nonprofit"
+                    ? "Articles of Incorporation for a nonprofit corporation."
+                    : p.entityType === "benefit_corp"
+                      ? "Articles of Incorporation stating benefit corporation status."
+                      : p.entityType === "pc"
+                        ? "Articles of Incorporation for a professional corporation."
+                        : "Articles of Incorporation (Certificate of Incorporation in some states).",
         frequency: "once",
         reason: "Entity has not been formed yet",
-        ...formationFeeDetails(p, s.links.formation),
+        ...(az ? { url: [azPartnershipForms] } : formationFeeDetails(p, s.links.formation)),
       };
     },
   },
@@ -151,14 +173,28 @@ export const stateRules: Rule[] = [
     inputs: ["entityType", "formationState", "multistate"],
     when: isSeparateEntity,
     items: (p) =>
-      registeredIn(p).map((code) =>
-        registeredAgent(
+      registeredIn(p).flatMap((code) => {
+        const domestic = code === p.formationState;
+        // A foreign LP may elect a private agent; Arizona's Secretary of State is the statutory fallback.
+        if (code === "AZ" && !domestic && p.entityType === "lp") {
+          return [];
+        }
+        const item = registeredAgent(
           code,
-          code === p.formationState
+          domestic
             ? `${capitalized(ENTITY_NAMES[p.entityType])} formed in ${code}`
             : `Foreign registration in ${code} requires a local registered agent`,
-        ),
-      ),
+        );
+        return azPartnershipFiling(code, p)
+          ? {
+              ...item,
+              authority: azPartnershipAuthority,
+              description:
+                "Maintain the Arizona agent for service of process listed with the Secretary of State.",
+              url: [azPartnershipForms],
+            }
+          : item;
+      }),
   },
   {
     id: "state.foreign-qualification",
@@ -170,17 +206,21 @@ export const stateRules: Rule[] = [
         .filter((c) => c !== p.formationState)
         .map((code) => {
           const s = info(code);
+          const az = azPartnershipFiling(code, p);
           return {
             title: `Register as a foreign ${isLlcLike(p) ? "LLC" : "entity"} in ${s.name}`,
             category: "registration" as const,
             jurisdiction: "state" as const,
             state: code,
-            authority: s.filing.name,
-            description:
-              "Certificate of Authority / Foreign Registration, with a certificate of good standing from the formation state, required to do business here.",
+            authority: az ? azPartnershipAuthority : s.filing.name,
+            description: az
+              ? p.entityType === "lp"
+                ? "File the foreign limited partnership registration. A separate Arizona agent is optional; the Secretary of State is the statutory fallback for service of process."
+                : "File the statement of foreign qualification and list the Arizona agent for service of process."
+              : "Certificate of Authority / Foreign Registration, with a certificate of good standing from the formation state, required to do business here.",
             frequency: "once" as const,
             reason: `Formed in ${p.formationState} with employees or property in ${code}`,
-            url: s.links.formation,
+            url: az ? [azPartnershipForms] : s.links.formation,
           };
         }),
   },
@@ -253,6 +293,7 @@ export const stateRules: Rule[] = [
         .map((code) => {
           const s = info(code);
           const r = reportFor(p, code)!;
+          const azLlp = code === "AZ" && p.entityType === "llp";
           const foreign = code !== p.formationState;
           const schedule = resolveSchedule(r);
           return {
@@ -260,7 +301,7 @@ export const stateRules: Rule[] = [
             category: "filing" as const,
             jurisdiction: "state" as const,
             state: code,
-            authority: s.filing.name,
+            authority: azLlp ? "Arizona Secretary of State" : s.filing.name,
             description:
               `Fee: ${describeFee(r.feeDetail)}. Required to keep the entity in good standing.` +
               (code === "CA" && r.title === "File Statement of Information"
@@ -272,8 +313,9 @@ export const stateRules: Rule[] = [
             reason: foreign
               ? `Registered as a foreign ${ENTITY_NAMES[p.entityType]} in ${code}`
               : `${capitalized(ENTITY_NAMES[p.entityType])} formed in ${code}`,
-            url:
-              code === "CA" && r.title === "File Statement of Information"
+            url: azLlp
+              ? ["https://azsos.gov/business/partnerships/partnership-forms"]
+              : code === "CA" && r.title === "File Statement of Information"
                 ? [...new Set([...s.links.annualReport, CA_SOS_STATEMENT])]
                 : s.links.annualReport,
           };
@@ -711,7 +753,12 @@ export const extraStateRules: Rule[] = [
           state: x.state,
           authority: it.authority,
           description: it.description,
-          ...draftSchedule(it),
+          ...draftSchedule(
+            it.id === "wa.unclaimed-property-report" &&
+              (p.naics?.startsWith("5241") || p.activities?.includes("life-insurance"))
+              ? { ...it, rrule: "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30" }
+              : it,
+          ),
           url: it.url ? [...it.url] : undefined,
           ...extras(it, undefined),
           reason: x.home
@@ -769,25 +816,49 @@ export const extraStateRules: Rule[] = [
           (x) =>
             hasStaff(x) &&
             info(x.state).paidSickLeave &&
-            x.employeeCount >= info(x.state).paidSickLeave!.minEmployees,
+            (x.state === "OR" || x.employeeCount >= info(x.state).paidSickLeave!.minEmployees),
         )
         .map((x) => ({
-          title: `Provide paid sick leave (${info(x.state).name})`,
+          title:
+            x.state === "OR"
+              ? "Provide Oregon protected sick time"
+              : `Provide paid sick leave (${info(x.state).name})`,
           category: "recordkeeping" as const,
           jurisdiction: "state" as const,
           state: x.state,
-          authority: x.state === "CA" ? CA_DIR : info(x.state).labor.name,
+          authority:
+            x.state === "CA"
+              ? CA_DIR
+              : x.state === "OR"
+                ? "Oregon Bureau of Labor and Industries"
+                : info(x.state).labor.name,
           description:
             x.state === "CA"
               ? "Generally, California employees qualify after working for the same employer in California for at least 30 days within a year and may use leave beginning on their 90th day of employment. Allow at least 40 hours or five days of paid sick leave per year, whichever is greater. Follow the accrual or frontloading rules, post the notice, show available leave on wage statements or a separate writing, and check for more protective local rules."
-              : `${info(x.state).name} requires employers with ${info(x.state).paidSickLeave!.minEmployees}+ employees to provide paid sick leave, post notice and keep records.`,
+              : x.state === "WA"
+                ? "Accrue at least one hour of paid sick leave per 40 hours worked, including overtime; carry over unused balances of up to 40 hours. Pay normal hourly compensation and give required notices. Allow leave to prepare for or participate in a judicial or administrative immigration proceeding involving the employee or their family. Only request verification after more than three consecutive scheduled workdays of absence, subject to the state’s safeguards. Accept a written employee statement without immigration-status details."
+                : x.state === "OR"
+                  ? "Provide protected Oregon sick time, paid at 10 or more Oregon employees, or six or more if the employer has a Portland location. Smaller employers provide unpaid protected time. Allow qualifying blood donation and report the balance at least quarterly."
+                  : `${info(x.state).name} requires employers with ${info(x.state).paidSickLeave!.minEmployees}+ employees to provide paid sick leave, post notice and keep records.`,
           frequency: "ongoing" as const,
-          cost: FREE("There is no fee; the cost is the paid leave employees earn."),
-          reason: `${x.employeeCount} employees in ${x.state}, at or above the state's ${info(x.state).paidSickLeave!.minEmployees}-employee threshold`,
+          cost:
+            x.state === "OR"
+              ? undefined
+              : FREE("There is no fee; the cost is the paid leave employees earn."),
+          reason:
+            x.state === "OR"
+              ? "Has employees working in Oregon"
+              : `${x.employeeCount} employees in ${x.state}, at or above the state's ${info(x.state).paidSickLeave!.minEmployees}-employee threshold`,
           url:
             x.state === "CA"
               ? ["https://www.dir.ca.gov/dlse/paid_sick_leave.htm"]
-              : info(x.state).links.laborPosters,
+              : x.state === "WA"
+                ? [
+                    "https://www.lni.wa.gov/workers-rights/leave/paid-sick-leave/paid-sick-leave-minimum-requirements",
+                  ]
+                : x.state === "OR"
+                  ? ["https://www.oregon.gov/boli/workers/pages/sick-time.aspx"]
+                  : info(x.state).links.laborPosters,
         })),
   },
 

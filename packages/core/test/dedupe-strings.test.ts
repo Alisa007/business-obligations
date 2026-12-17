@@ -1,14 +1,19 @@
 import fs from "node:fs";
 import path from "node:path";
+import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { hydrate, MARK } from "../src/data/hydrate";
 import { stringsOf, type Translation } from "../src/locales/messages";
 import {
   buildTable,
+  compactMessagePair,
   encode,
   MIN_COUNT,
   MIN_LENGTH,
   orderMessageIds,
+  packedMessages,
+  packedRegistry,
+  plainRegistry,
   orderStringRegistry,
 } from "../tsup.dedupe";
 
@@ -31,6 +36,20 @@ describe("shared string table for local data", () => {
       [...times(long("b"), MIN_COUNT), ...times(long("a"), MIN_COUNT), ...times(long("c"), MIN_COUNT + 1)],
     ];
     expect(buildTable(docs)).toEqual([long("c"), long("a"), long("b")]);
+  });
+
+  it("keeps the shortest references and groups later entries by prefix without changing values", () => {
+    const frequent = Array.from({ length: 36 }, (_, i) => `frequent-string-${String(i).padStart(2, "0")}`);
+    const later = ["bbb-long-reference", "aaa-long-reference", "ccc-long-reference"];
+    const values = [
+      ...frequent.flatMap((s) => Array.from({ length: MIN_COUNT + 2 }, () => s)),
+      ...Array.from({ length: MIN_COUNT + 1 }, () => later[0]!),
+      ...later.slice(1).flatMap((s) => Array.from({ length: MIN_COUNT }, () => s)),
+    ];
+    const table = buildTable([values]);
+    expect(table.slice(0, 36)).toEqual(frequent);
+    expect(table.slice(36)).toEqual([later[1], later[0], later[2]]);
+    expect(hydrate(encode(values, table), table)).toEqual(values);
   });
 
   it("refuses data that already starts with the marker", () => {
@@ -85,6 +104,13 @@ describe("shared string table for local data", () => {
       const ordered =
         dir === "sources" || dir === "texts" ? orderStringRegistry(data as Record<string, string>) : data;
       expect(hydrate(structuredClone(encode(ordered, table)), table)).toEqual(data);
+      if (dir === "sources") {
+        for (const pack of [packedRegistry, plainRegistry]) {
+          expect(
+            runInNewContext(pack(ordered as Record<string, string>).replace(/^export default/, "")),
+          ).toEqual(data);
+        }
+      }
     }
   });
 });
@@ -101,22 +127,63 @@ describe("shared locale bundle order", () => {
     ).toEqual(stringsOf([en, byId]));
   });
 
-  it("preserves every packaged Spanish text lookup", () => {
-    const base = path.join(root, "src", "locales");
-    for (const f of fs.readdirSync(path.join(base, "en", "messages"))) {
-      const en = JSON.parse(fs.readFileSync(path.join(base, "en", "messages", f), "utf8")) as Record<
-        string,
-        string
-      >;
-      const es = JSON.parse(fs.readFileSync(path.join(base, "es", "messages", f), "utf8")) as Record<
-        string,
-        Translation
-      >;
-      const ids = orderMessageIds(en, es);
-      const previous = Object.keys(en).sort();
-      expect(stringsOf([ids.map((id) => en[id]!), ids.map((id) => es[id]?.text ?? null)])).toEqual(
-        stringsOf([previous.map((id) => en[id]!), previous.map((id) => es[id]?.text ?? null)]),
-      );
-    }
+  it("chooses one compressed ordering for both catalogs and keeps duplicate precedence", () => {
+    const en: Record<string, string> = { a: "Same", b: "Earlier", c: "Same", d: "Untranslated" };
+    const es = {
+      a: { text: "Zeta", of: "" },
+      b: { text: "Antes", of: "" },
+      c: { text: "Alfa", of: "" },
+    };
+    const pair = compactMessagePair(en, es);
+    expect(stringsOf([runInNewContext(pair.en), runInNewContext(pair.es)])).toEqual(stringsOf([en, es]));
+  });
+
+  it("keeps delimiter collisions and missing messages intact", () => {
+    expect(packedMessages(["a~b", null])).toMatch(/^JSON.parse/);
+    expect(packedMessages([])).toMatch(/^JSON.parse/);
+    expect(packedMessages(["a", null, "b"])).toBe('"a~~b".split("~")');
+    expect(stringsOf([["one", "missing", "two"], "a~~b".split("~")])).toEqual({ one: "a", two: "b" });
+    expect(runInNewContext(packedMessages(["^not an index", null, "mañana"]))).toEqual([
+      "^not an index",
+      "",
+      "mañana",
+    ]);
+  });
+
+  it("packs long catalogs with an alternate separator without changing ordered lookups", () => {
+    const entries = Array.from({ length: 30 }, (_, i) => `city.example.gov/renewal/guide/~page-${i}`);
+    entries[3] = "A literal | and ~ in the same value";
+    const packed = packedMessages(entries);
+    expect(packed).toContain(".split(");
+    expect(runInNewContext(packed)).toEqual(entries);
+  });
+
+  it("round-trips packed URL keys and values, including delimiters and Unicode", () => {
+    const registry = orderStringRegistry({
+      formulario: "https://example.gov/formulario?name=muñoz",
+      charter: "https://example.gov/licenses/~forms",
+      "zoning~permit": "https://example.gov/licenses/~forms",
+    });
+    expect(runInNewContext(packedRegistry(registry).replace(/^export default/, ""))).toEqual(registry);
+  });
+
+  const base = path.join(root, "src", "locales");
+  const messageFiles = fs.readdirSync(path.join(base, "en", "messages"));
+  it.each(messageFiles)("preserves every packaged Spanish text lookup in %s after decoding", (f) => {
+    const en = JSON.parse(fs.readFileSync(path.join(base, "en", "messages", f), "utf8")) as Record<
+      string,
+      string
+    >;
+    const es = JSON.parse(fs.readFileSync(path.join(base, "es", "messages", f), "utf8")) as Record<
+      string,
+      Translation
+    >;
+    const ids = orderMessageIds(en, es);
+    const previous = Object.keys(en).sort();
+    const english = packedMessages(ids.map((id) => en[id]!));
+    const spanish = packedMessages(ids.map((id) => es[id]?.text ?? null));
+    expect(stringsOf([runInNewContext(english), runInNewContext(spanish)])).toEqual(
+      stringsOf([previous.map((id) => en[id]!), previous.map((id) => es[id]?.text ?? null)]),
+    );
   });
 });

@@ -247,7 +247,45 @@ const unincorporatedLocation = (p: ResolvedProfile): boolean | undefined => {
     : undefined;
 };
 
+function ohioFoodOperation(it: LocalItem, p: ResolvedProfile) {
+  if (p.state !== "OH" || !it.id.endsWith(".food-license")) {
+    return undefined;
+  }
+  if (p.activities?.some((a) => a === "temporary-food-facility" || a === "temporary-food-vendor")) {
+    return "temporary";
+  }
+  if (
+    p.naics?.startsWith("72233") ||
+    p.activities?.some(
+      (a) =>
+        a === "food-truck" ||
+        a === "mobile-food" ||
+        a === "mobile-food-facility" ||
+        a === "mobile-food-vending" ||
+        a === "compact-mobile-food",
+    )
+  ) {
+    return "mobile";
+  }
+  return undefined;
+}
+
 function countyItemSchedule(it: LocalItem, p: ResolvedProfile) {
+  if (
+    it.id === "essex-ny.occupancy-tax-return" &&
+    p.activities?.some(
+      (a) => a === "short-term-rental" || a === "short-term-vacation-rental" || a === "vacation-rental",
+    )
+  ) {
+    return draftSchedule({ rrule: "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20" });
+  }
+  const foodOperation = ohioFoodOperation(it, p);
+  if (foodOperation === "mobile") {
+    return { frequency: "ongoing" as const, deadline: "Renew before operating in the new licensing period" };
+  }
+  if (foodOperation === "temporary") {
+    return { frequency: "per_event" as const, deadline: "Obtain a temporary license before the event" };
+  }
   if (it.id !== "placer-ca.transient-occupancy-tax-return") {
     return draftSchedule(it);
   }
@@ -307,6 +345,7 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
             miFood && ["eaton-mi.food-license", "isabella-mi.food-license"].includes(it.id);
           const reviewedRenewal = miFood ? fixedMichiganOffice.renewalRrule : undefined;
           const reviewedCost = michiganFixedRestaurantCost(miFood ? fixedMichiganOffice : undefined, p);
+          const foodOperation = ohioFoodOperation(it, p);
           const original = extras(it, j.checkedOn, p);
           const sources = miFood
             ? [
@@ -345,21 +384,29 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
                   ? "Check whether county lodging tax applies to your address"
                   : unincorporated === undefined && it.supersedes?.includes("local.home-occupation")
                     ? "Check whether county home occupation rules apply to your address"
-                    : it.title,
+                    : foodOperation === "temporary"
+                      ? "Obtain an Ohio temporary food license"
+                      : it.title,
               category: it.category,
               jurisdiction: "county",
               state: p.state,
               authority: miFood ? fixedMichiganOffice.authority : it.authority,
-              description: reviewedRenewal
-                ? "Apply to Jackson County for plan review and a food service license before opening. Annual licenses expire April 30. Use the county’s current renewal and fee information."
-                : wrongStateFee
-                  ? "Apply to the local health district for plan review and a food service license before opening. Use the district’s renewal instructions and fee schedule for your facility."
-                  : it.description,
+              description:
+                foodOperation === "temporary"
+                  ? "Temporary Ohio food licenses expire after the licensed period and cannot be renewed."
+                  : foodOperation === "mobile"
+                    ? "Renew before operating in the new licensing period. For a mobile license, apply in your Ohio headquarters district or, if based out of state, where you first operate in Ohio."
+                    : reviewedRenewal
+                      ? "Apply to Jackson County for plan review and a food service license before opening. Annual licenses expire April 30. Use the county’s current renewal and fee information."
+                      : wrongStateFee
+                        ? "Apply to the local health district for plan review and a food service license before opening. Use the district’s renewal instructions and fee schedule for your facility."
+                        : it.description,
               url: sources,
               reason: alamedaWorksite
                 ? "Business conducts work at an unincorporated site in Alameda County, CA"
                 : `Business is located in ${countyLabel(j.county, j.state)}, ${j.state}`,
               ...detail,
+              ...(foodOperation === "temporary" ? { penalty: undefined } : {}),
               ...(unincorporated === undefined
                 ? {
                     kind: "prompt" as const,
@@ -425,7 +472,7 @@ export const localRules: Rule[] = [
         }
       }
       return (
-        !["MT", "LA", "CA"].includes(p.state) ||
+        !["MT", "LA", "CA", "WA"].includes(p.state) ||
         ![
           ...(usesLaCitySeed(p) ? (findCity(p.state, p.city, p.county)?.items ?? []) : []),
           ...(p.state === "LA"
@@ -619,7 +666,15 @@ export const localRules: Rule[] = [
           it.supersedes?.includes("local.certificate-of-occupancy"),
         )),
     items: (p) => {
-      const url = stateInfo(p.state).local.url;
+      const irving =
+        p.state === "TX" && !p.inUnincorporatedArea && findCity("TX", p.city, p.county)?.city === "Irving";
+      const greenBay =
+        p.state === "WI" && !p.inUnincorporatedArea && findCity("WI", p.city, p.county)?.city === "Green Bay";
+      const url = irving
+        ? ["https://irvingtx.gov/Online-Permit-Instructions"]
+        : greenBay
+          ? ["https://www.greenbaywi.gov/315/Permitting-Process"]
+          : stateInfo(p.state).local.url;
       if (p.state === "CA") {
         const city = findCity(p.state, p.city, p.county);
         if (
@@ -654,7 +709,9 @@ export const localRules: Rule[] = [
         jurisdiction: "city",
         state: p.state,
         authority: `${p.city} (${countyLabel(p.county, p.state)}) building department`,
-        description: "The commercial space must be approved for its intended use before operating.",
+        description: irving
+          ? "Get approval before occupying leased commercial space. Use Irving’s permit portal for the certificate of occupancy."
+          : "The commercial space must be approved for its intended use before operating.",
         frequency: "once",
         cost: {
           basis: "varies",
@@ -664,7 +721,7 @@ export const localRules: Rule[] = [
         url,
         provenance: {
           confidence: "checked" as const,
-          checkedOn: "2026-10-19",
+          checkedOn: irving || greenBay ? "2026-12-17" : "2026-10-19",
           sources: url,
         },
         appliesWhen: { field: "homeBased", op: "==", value: false },

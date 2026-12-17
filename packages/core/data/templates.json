@@ -1229,23 +1229,10 @@
       "value": ["food-service"]
     },
     "schedule": {
-      "rrule": "FREQ=YEARLY",
-      "anchor": "license_issued"
+      "frequency": "ongoing"
     },
     "fee": {
-      "basis": "varies",
-      "note": {
-        "ref": "annual-retail-food-licenses-are-185-555-by"
-      },
-      "min": 50,
-      "max": 555
-    },
-    "penalty": {
-      "basis": "flat",
-      "amount": 100,
-      "note": {
-        "ref": "late-annual-renewal-after-june-30-costs"
-      }
+      "basis": "varies"
     },
     "verified": {
       "on": "2026-10-19"
@@ -1758,9 +1745,8 @@
       "max": 855
     },
     "penalty": {
-      "basis": "flat",
-      "amount": 0,
-      "percentPerMonth": 25,
+      "basis": "percent",
+      "rate": 25,
       "note": {
         "ref": "the-county-application-states-a-mandatory-25"
       }
@@ -1803,7 +1789,7 @@
       "ref": "oregon-businesses-file-a-confidential-personal-p"
     },
     "schedule": {
-      "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=15"
+      "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=15;X-WEEKEND=NEXT-MONDAY"
     },
     "fee": {
       "basis": "free",
@@ -2275,6 +2261,84 @@
       "note": {
         "ref": "no-late-listing-penalty-amount-was-found-in"
       }
+    }
+  },
+  "wa-city-business-endorsement": {
+    "id": "city-business-license",
+    "title": "Get or renew your city business license",
+    "category": "license",
+    "authority": "City of {place}",
+    "description": "Use the city endorsement and renew by the listed expiration.",
+    "appliesWhen": {
+      "field": "inUnincorporatedArea",
+      "op": "!=",
+      "value": true
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "assigned"
+    },
+    "obligationType": "business_license",
+    "supersedes": [
+      "local.business-license"
+    ],
+    "fee": {
+      "basis": "varies"
+    }
+  },
+  "county-wi-retail-food-license": {
+    "id": "food-license",
+    "title": "Apply for the local retail food license",
+    "description": "Apply before opening a covered food establishment. Use the local health authority’s application and confirm plan review and pre-opening inspection.",
+    "category": "license",
+    "authority": "{place} County Public Health",
+    "appliesWhen": {
+      "all": [
+        {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["4451", "4452", "7225"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-service"]
+            },
+            {
+              "field": "foodService",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        {
+          "not": {
+            "any": [
+              {
+                "field": "activities",
+                "op": "in",
+                "value": ["mobile-food", "temporary-food-vendor"]
+              },
+              {
+                "field": "naics",
+                "op": "startsWith",
+                "value": ["722330"]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "fee": {
+      "basis": "varies"
+    },
+    "verified": {
+      "on": "2026-12-17"
     }
   }
 }

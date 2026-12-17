@@ -1,0 +1,179 @@
+[
+  {
+    "id": "minimum-wage",
+    "title": "Pay the applicable Washington minimum wage",
+    "category": "payment",
+    "authority": "Washington Department of Labor & Industries",
+    "description": "For most workers, pay at least $17.13 per hour in 2026 and $17.73 from January 1, 2027. Apply a higher local or sector rate when required. Tips do not count toward minimum wage.",
+    "sources": ["wa-mw"],
+    "appliesWhen": {
+      "group": "employees"
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17"
+    }
+  },
+  {
+    "id": "overtime-exemption",
+    "title": "Check Washington overtime exemptions",
+    "category": "recordkeeping",
+    "authority": "Washington Department of Labor & Industries",
+    "description": "Check duties and salary basis before classifying staff as exempt. In 2027, the weekly salary floor for covered exemptions is $1,595.70 with 1–50 employees or $1,773 with 51 or more. Eligible hourly computer professionals need at least $62.06 per hour.",
+    "sources": ["wa-ot"],
+    "appliesWhen": {
+      "group": "employees"
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "paid-leave-job-protection",
+    "title": "Check Washington Paid Leave job protection",
+    "category": "recordkeeping",
+    "authority": "Washington Employment Security Department",
+    "description": "For eligible Paid Leave ending in 2027, employers averaging at least 15 employees generally must restore workers with at least 180 days of service to the same or an equivalent job. The premium threshold is separate.",
+    "sources": ["wa-leave-job"],
+    "appliesWhen": {
+      "group": "employees"
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "job-posting-pay",
+    "title": "Disclose pay in Washington job postings",
+    "category": "recordkeeping",
+    "authority": "Washington Department of Labor & Industries",
+    "description": "For job postings recruiting Washington-based workers, employers with at least 15 employees must disclose the genuine pay range, or the fixed amount if only fixed pay is offered, plus general descriptions of benefits and other compensation.",
+    "sources": ["wa-job-pay"],
+    "appliesWhen": {
+      "group": "employees"
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "personnel-file-request",
+    "category": "recordkeeping",
+    "authority": "Washington Department of Labor & Industries",
+    "sources": ["wa-personnel"],
+    "appliesWhen": {
+      "group": "employees"
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17"
+    },
+    "title": "Respond to Washington personnel file requests",
+    "description": "Provide a free copy within 21 calendar days of a request from an employee, a worker who left within three years, or their designee. For a former employee’s written discharge statement request, provide the signed statement within 21 calendar days."
+  },
+  {
+    "id": "domestic-violence-leave",
+    "category": "recordkeeping",
+    "authority": "Washington Department of Labor & Industries",
+    "sources": ["wa-safety-leave"],
+    "appliesWhen": {
+      "group": "employees"
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17"
+    },
+    "title": "Honor Washington protected safety leave",
+    "description": "Allow reasonable protected leave for eligible workers or to help eligible family members affected by domestic violence, sexual assault, stalking or a hate crime. Keep requests confidential and provide reasonable workplace safety accommodations for eligible victims unless they cause undue hardship."
+  },
+  {
+    "id": "noncompete-2027",
+    "title": "Review Washington noncompetes and notify affected workers",
+    "category": "recordkeeping",
+    "authority": "Washington Attorney General",
+    "description": "Washington noncompetes become void June 30, 2027. By October 1, 2027, make reasonable efforts to notify current and former employees and independent contractors whose covenants are still in their effective period. Check exceptions and distinguish a qualifying nonsolicitation agreement.",
+    "sources": ["wa-noncompete-2027"],
+    "appliesWhen": {
+      "group": "employees"
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "agricultural-overtime",
+    "title": "Pay Washington agricultural overtime",
+    "category": "payment",
+    "authority": "Washington Department of Labor & Industries",
+    "description": "Pay covered agricultural employees, including dairy and piece-rate workers, overtime for hours over 40 in each workweek. Check Washington’s rules for calculating the regular rate.",
+    "sources": ["wa-agriculture-overtime"],
+    "appliesWhen": {
+      "all": [
+        {
+          "group": "employees"
+        },
+        {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["agricultural-employment"]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["111", "112", "1151", "1152"]
+            }
+          ]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "driving-posting",
+    "title": "Limit driver’s-license requirements in Washington hiring",
+    "category": "recordkeeping",
+    "authority": "Washington Department of Labor & Industries",
+    "description": "Do not require a driver's license in a Washington job posting or as a condition of employment unless driving is an essential job function or serves a legitimate business purpose for the position.",
+    "sources": ["wa-driving-posting"],
+    "appliesWhen": {
+      "group": "employees"
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  }
+]

@@ -1,19 +1,20 @@
 import { readdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import type { Plugin } from "esbuild";
 import { MARK, TABLE_INDEX_RADIX } from "./src/data/hydrate";
 
-/** Include recurring references as short as 16 characters; keep the occurrence floor to limit shared-table growth. */
-export const MIN_LENGTH = 16;
+/** Include recurring references as short as nine characters; keep the occurrence floor to limit shared-table growth. */
+export const MIN_LENGTH = 9;
 /**
  * Strings that occur fewer times than this stay where they are. gzip already squeezes repeats within one file, so a
  * table entry only pays off for strings that recur across many places, and a small table keeps the files for a single
  * state small (each one imports the table).
  */
-export const MIN_COUNT = 10;
-/** Conservative reference cost for the eligibility heuristic, including quoting and separators. */
-const REFERENCE_COST = 12;
+export const MIN_COUNT = 4;
+/** Approximate the emitted marker, base-36 index, and JSON quoting in bytes. */
+const REFERENCE_COST = 6;
 
 const visit = (node: unknown, onString: (s: string) => void): void => {
   if (typeof node === "string") {
@@ -29,7 +30,7 @@ const visit = (node: unknown, onString: (s: string) => void): void => {
   }
 };
 
-/** The long strings that occur at least `MIN_COUNT` times across the documents, most frequent first, when moving them pays off. */
+/** Select profitable shared strings; preserve the shortest codes for frequent values. */
 export function buildTable(docs: unknown[]): string[] {
   const counts = new Map<string, number>();
   for (const doc of docs) {
@@ -44,10 +45,20 @@ export function buildTable(docs: unknown[]): string[] {
       }
     });
   }
-  return [...counts]
+  const ranked = [...counts]
     .filter(([s, n]) => n >= MIN_COUNT && s.length * (n - 1) > REFERENCE_COST * n)
     .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
     .map(([s]) => s);
+  // Keep each value's code width while giving the gzip table neighboring common prefixes.
+  const table = ranked.slice(0, TABLE_INDEX_RADIX);
+  for (
+    let start = TABLE_INDEX_RADIX, end = start ** 2;
+    start < ranked.length;
+    start = end, end *= TABLE_INDEX_RADIX
+  ) {
+    table.push(...ranked.slice(start, end).sort());
+  }
+  return table;
 }
 
 /** Base-36 indices keep most references short. A copy of `node` with every string in the table replaced by its marked index. */
@@ -104,32 +115,56 @@ export function compactLocalData(root: string): Plugin {
         namespace: "local-strings",
       }));
       build.onLoad({ filter: /.*/, namespace: "local-strings" }, async () => ({
-        contents: `export default ${JSON.stringify(await load())};`,
+        contents: `export default /* @__PURE__ */ ${packedMessages(await load())};`,
         loader: "js",
       }));
       build.onLoad(
         { filter: /[\\/]data[\\/]((cities|counties|sources)[\\/][A-Z]{2}|templates|texts)\.json$/ },
         async ({ path: file }) => {
           const doc = JSON.parse(await readFile(file, "utf8")) as unknown;
-          const data = encode(
-            path.basename(path.dirname(file)) === "sources" || path.basename(file) === "texts.json"
+          const sourceFile = path.basename(path.dirname(file)) === "sources";
+          const registry =
+            sourceFile || path.basename(file) === "texts.json"
               ? orderStringRegistry(doc as Record<string, string>)
-              : doc,
-            await load(),
-          );
+              : undefined;
+          const data = encode(registry ?? doc, await load());
           const payload = JSON.stringify(JSON.stringify(data));
+          const hydrateImport = `import { hydrate } from ${JSON.stringify(path.join(root, "src/data/hydrate.ts"))};`;
+          const original = [
+            hydrateImport,
+            `import table from ${JSON.stringify(TABLE_MODULE)};`,
+            `export default /* @__PURE__ */ hydrate(JSON.parse(${payload}), table);`,
+          ].join("\n");
+          const candidates = [original];
+          if (sourceFile && registry) {
+            candidates.push(
+              packedRegistry(registry),
+              plainRegistry(registry),
+              plainRegistry(doc as Record<string, string>),
+            );
+          }
           return {
-            contents: [
-              `import { hydrate } from ${JSON.stringify(path.join(root, "src/data/hydrate.ts"))};`,
-              `import table from ${JSON.stringify(TABLE_MODULE)};`,
-              `export default /* @__PURE__ */ hydrate(JSON.parse(${payload}), table);`,
-            ].join("\n"),
+            contents: candidates.reduce((best, current) =>
+              gzipSync(current).length < gzipSync(best).length ? current : best,
+            ),
             loader: "js",
           };
         },
       );
     },
   };
+}
+
+/** A small source map can be cheaper without any shared-table or prefix decoder dependency. */
+export function plainRegistry(registry: Record<string, string>): string {
+  return `export default /* @__PURE__ */ JSON.parse(${JSON.stringify(JSON.stringify(registry))});`;
+}
+
+/** Preserve source lookups while giving adjacent URLs a chance to share host and path prefixes. */
+export function packedRegistry(registry: Record<string, string>): string {
+  const keys = packedMessages(Object.keys(registry));
+  const values = packedMessages(Object.values(registry));
+  return `export default /* @__PURE__ */ ((k,v)=>Object.fromEntries(k.map((id,i)=>[id,v[i]])))(${keys},${values});`;
 }
 
 /** Keep similar translated texts near each other in both bundle arrays, retaining ID order for duplicate English. */
@@ -153,6 +188,83 @@ export function orderMessageIds(
     .map(([id]) => id);
 }
 
+export function packedMessages(texts: readonly (string | null)[]): string {
+  // Empty entries are skipped by stringsOf, like the nulls in the JSON path.
+  const separators = texts.length < 25 ? ["~"] : ["~", "|", "¦", "⁂"];
+  const separator = separators.find((c) => texts.every((text) => !text?.includes(c)));
+  if (texts.length === 0 || separator === undefined) {
+    return `JSON.parse(${JSON.stringify(JSON.stringify(texts))})`;
+  }
+  const plain = `${JSON.stringify(texts.join(separator))}.split(${JSON.stringify(separator)})`;
+  if (texts.some((text) => text?.startsWith("^"))) {
+    return plain;
+  }
+  // The catalog's sorted messages often share long starts. Encode the prefix length relative to the
+  // preceding message. Keep plain strings for small or irregular catalogs where the decoder costs more.
+  const prefixes = texts.map((text, i) => {
+    const value = text ?? "";
+    const prev = texts[i - 1] ?? "";
+    let prefix = 0;
+    while (prefix < value.length && value[prefix] === prev[prefix]) {
+      prefix++;
+    }
+    return prefix;
+  });
+  let smallest = plain;
+  let bytes = gzipSync(plain).length;
+  for (const minimum of [4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48]) {
+    const encoded = texts.map((text, i) => {
+      const value = text ?? "";
+      const prefix = prefixes[i]!;
+      return prefix >= minimum ? `^${prefix.toString(36)}:${value.slice(prefix)}` : value;
+    });
+    const front = `(()=>{let p="";return ${JSON.stringify(encoded.join(separator))}.split(${JSON.stringify(separator)}).map(s=>{
+      if(s[0]==="^"){const i=s.indexOf(":");s=p.slice(0,parseInt(s.slice(1,i),36))+s.slice(i+1);}
+      return p=s;
+    });})()`;
+    const size = gzipSync(front).length;
+    if (size < bytes) {
+      smallest = front;
+      bytes = size;
+    }
+    // Two base-36 digits cover common long prefixes and avoid a delimiter per reference.
+    // Fall back to the variable-width encoding for longer strings.
+    if (prefixes.every((prefix) => prefix < 1296)) {
+      const fixed = texts.map((text, i) => {
+        const value = text ?? "";
+        const prefix = prefixes[i]!;
+        return prefix >= minimum ? `^${prefix.toString(36).padStart(2, "0")}${value.slice(prefix)}` : value;
+      });
+      const fixedFront = `(()=>{let p="";return ${JSON.stringify(fixed.join(separator))}.split(${JSON.stringify(separator)}).map(s=>
+        p=s[0]==="^"?p.slice(0,parseInt(s.slice(1,3),36))+s.slice(3):s);})()`;
+      const fixedSize = gzipSync(fixedFront).length;
+      if (fixedSize < bytes) {
+        smallest = fixedFront;
+        bytes = fixedSize;
+      }
+    }
+  }
+  return smallest;
+}
+
+/** Pair both bundles under a shared ordering, choosing the smaller compressed English + reference pair. */
+export function compactMessagePair(
+  english: Readonly<Record<string, string>>,
+  reference: Readonly<Record<string, { text: string }>>,
+) {
+  const pack = (ids: string[]) => {
+    const en = packedMessages(ids.map((id) => english[id]!));
+    const es = packedMessages(ids.map((id) => reference[id]?.text ?? null));
+    return { ids, en, es, size: gzipSync(en).length + gzipSync(es).length };
+  };
+  const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const folded = Object.fromEntries(
+    Object.keys(english).map((id) => [id, { text: fold(reference[id]?.text ?? english[id]!) }]),
+  );
+  const candidates = [reference, {}, folded].map((ordering) => pack(orderMessageIds(english, ordering)));
+  return candidates.reduce((best, next) => (next.size < best.size ? next : best));
+}
+
 /**
  * Bundles each `src/locales/<locale>/messages/*.json` as a list of texts in the same deterministic order. The ids
  * and the review hashes are for the people who edit the files (`stringsOf` reads the lists the same way as the files), so
@@ -162,34 +274,39 @@ export function compactMessages(): Plugin {
   return {
     name: "compact-messages",
     setup(build) {
+      const pairs = new Map<string, Promise<ReturnType<typeof compactMessagePair>>>();
       build.onLoad(
         { filter: /[\\/]locales[\\/][a-z]+[\\/]messages[\\/][\w-]+\.json$/ },
         async ({ path: file }) => {
           const read = async <T>(f: string) => JSON.parse(await readFile(f, "utf8")) as T;
           const englishFile = file.replace(/([\\/]locales[\\/])[a-z]+([\\/]messages)/, "$1en$2");
           const referenceFile = englishFile.replace(/([\\/]locales[\\/])en([\\/]messages)/, "$1es$2");
-          // Spanish is currently the large shipped translation. Use the same order for every locale.
-          const reference: Record<string, { text: string }> = await read<Record<string, { text: string }>>(
-            referenceFile,
-          ).catch((error: unknown) => {
-            if (error instanceof Error && "code" in error && error.code === "ENOENT") {
-              return {};
-            }
-            throw error;
-          });
-          const english = await read<Record<string, string>>(englishFile);
-          const ids = orderMessageIds(english, reference);
-          const isEnglish = /[\\/]locales[\\/]en[\\/]/.test(file);
-          const own = isEnglish
-            ? undefined
-            : file === referenceFile
-              ? reference
-              : await read<typeof reference>(file);
-          const texts = ids.map((id) => (own === undefined ? english[id]! : (own[id]?.text ?? null)));
-          return {
-            contents: `export default JSON.parse(${JSON.stringify(JSON.stringify(texts))});`,
-            loader: "js",
-          };
+          // Both-language output must use the same order, even when plugins load them concurrently.
+          let pending = pairs.get(englishFile);
+          if (!pending) {
+            pending = Promise.all([
+              read<Record<string, string>>(englishFile),
+              read<Record<string, { text: string }>>(referenceFile).catch((error: unknown) => {
+                if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+                  return {};
+                }
+                throw error;
+              }),
+            ]).then(([english, reference]) => compactMessagePair(english, reference));
+            pairs.set(englishFile, pending);
+          }
+          const pair = await pending;
+          const own =
+            file === englishFile || file === referenceFile
+              ? {}
+              : await read<Record<string, { text: string }>>(file);
+          const contents =
+            file === englishFile
+              ? pair.en
+              : file === referenceFile
+                ? pair.es
+                : packedMessages(pair.ids.map((id) => own[id]?.text ?? null));
+          return { contents: `export default ${contents};`, loader: "js" };
         },
       );
     },

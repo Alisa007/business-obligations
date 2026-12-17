@@ -2,6 +2,7 @@ import { stateInfo as info } from "../data";
 import { penaltyOf } from "../fee";
 import { addDays } from "../iso";
 import { stateNewHire } from "./state-new-hire";
+import { paidLeaveFilings } from "./state-paid-leave";
 import { quarterlyPayrollReports } from "./state-quarterly-payroll";
 import type { ItemDraft, Presence, ResolvedProfile, Rule } from "../types";
 
@@ -218,6 +219,21 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
     });
   }
 
+  const paidLeaveFiling = paidLeaveFilings[x.state];
+  if (x.state === "MD" && paidLeaveFiling && n >= 1) {
+    items.push({
+      key: "md-famli",
+      title: "Register for Maryland Family and Medical Leave Insurance",
+      category: "registration",
+      jurisdiction: "state",
+      state: "MD",
+      authority: "Maryland Department of Labor",
+      description: paidLeaveFiling.description,
+      frequency: "once",
+      reason,
+      url: paidLeaveFiling.url,
+    });
+  }
   if (s.paidLeave && n >= s.paidLeave.minEmployees) {
     items.push({
       title: s.paidLeave.title,
@@ -226,32 +242,49 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       state: x.state,
       authority: s.paidLeave.agency,
       description:
-        x.state === "OR"
-          ? "Report and remit applicable Paid Leave Oregon contributions as part of the same combined quarterly payroll filing (Form OQ), not a separate return."
-          : x.state === "MN"
-            ? "Use the same quarterly wage detail report for Minnesota Paid Leave and unemployment insurance. Pay any applicable Paid Leave premium separately by the same due date. Confirm legal holidays with the filing agency; calendar dates adjust weekends only."
-            : s.paidLeave.description,
+        paidLeaveFiling?.description ??
+        (x.state === "OR"
+          ? "Report Paid Leave on Form OQ, not a separate return. For 2027: 1% up to $192,300 per employee; workers pay 60% and employers averaging 25 or more pay 40%. Check grant and equivalent-plan rules."
+          : x.state === "WA"
+            ? "Submit one quarterly report for Paid Leave and WA Cares; pay each premium separately. In 2027, Paid Leave is 1.20% of wages excluding tips up to $192,300; employers classified under 50 employees need not pay the employer share. WA Cares is generally 0.58% of gross wages. Confirm legal holidays with the filing agency; calendar dates adjust weekends only."
+            : s.paidLeave.description),
       ...(x.state === "CA"
         ? {
             frequency: "ongoing" as const,
             deadline: "Deposit on the EDD schedule assigned from federal timing and California withholding",
           }
-        : x.state === "OR" || x.state === "MN"
+        : x.state === "OR" || x.state === "MN" || x.state === "WA"
           ? { rrule: quarterRRule, deadline: BUSINESS_DAY_DEADLINE }
-          : { rrule: QUARTER_END }),
+          : paidLeaveFiling?.timing === "month"
+            ? { rrule: `${QUARTERLY_MONTHS};BYMONTHDAY=-1` }
+            : paidLeaveFiling?.timing === "day30"
+              ? { rrule: `${QUARTERLY_MONTHS};BYMONTHDAY=30` }
+              : paidLeaveFiling?.timing === "ongoing"
+                ? { frequency: "ongoing" as const }
+                : paidLeaveFiling?.timing === "end"
+                  ? { rrule: "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=-1" }
+                  : { rrule: QUARTER_END }),
       cost: VARIES("Contributions are a share of payroll at the program's rate."),
       reason: `${s.name} has a mandatory paid leave/disability program; ${reason}`,
       url:
-        x.state === "CA"
+        paidLeaveFiling?.url ??
+        (x.state === "CA"
           ? [
               "https://edd.ca.gov/en/payroll_taxes/timely_payroll_tax_deposits",
               "https://edd.ca.gov/en/payroll_taxes/tax-rated-employers",
             ]
           : x.state === "OR"
-            ? ["https://paidleave.oregon.gov/resources/common-questions.html"]
-            : x.state === "MN"
-              ? ["https://ui.mn.gov/employers/wages-taxes/reports-payments/due-dates.jsp"]
-              : s.links.laborPosters,
+            ? [
+                "https://www.oregon.gov/employ/businesses/pages/current-tax-rate.aspx",
+                "https://paidleave.oregon.gov/employers/",
+              ]
+            : x.state === "WA"
+              ? [
+                  "https://paidleave.wa.gov/reporting/",
+                  "https://paidleave.wa.gov/updates/",
+                  "https://wacaresfund.wa.gov/employers",
+                ]
+              : s.links.laborPosters),
     });
   }
   return items;

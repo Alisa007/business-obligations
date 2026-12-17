@@ -1,5 +1,5 @@
 {
-  "rulesetVersion": "2026-12-15.1",
+  "rulesetVersion": "2026-12-17.1",
   "changes": [
     {
       "id": "pa-annual-report-full-enforcement-2027",
@@ -502,6 +502,396 @@
         {
           "path": "unemployment.assignedRateOnly",
           "value": true
+        }
+      ]
+    },
+    {
+      "id": "ak-ui-parameters-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 Alaska unemployment insurance taxable wage base is $56,900 per employee (2026: $54,200).",
+      "scope": {
+        "state": "AK",
+        "rules": [
+          "state.employer:AK#1"
+        ]
+      },
+      "source": "https://www.labor.alaska.gov/estax/faq/w1.htm",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 56900
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://www.labor.alaska.gov/estax/faq/w1.htm",
+            "checkedOn": "2026-12-17"
+          }
+        },
+        {
+          "path": "unemployment.assignedRateOnly",
+          "value": true
+        },
+        {
+          "path": "unemployment.note",
+          "value": "Employees also contribute 0.50%; new employers use their industry rate."
+        }
+      ]
+    },
+    {
+      "id": "ct-ui-parameters-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 Connecticut unemployment insurance taxable wage base is $27,900 per employee (2026: $27,000).",
+      "scope": {
+        "state": "CT",
+        "rules": [
+          "state.employer:CT#2"
+        ]
+      },
+      "source": "https://portal.ct.gov/dol/divisions/unemployment-insurance-tax/important-information-regarding-unemployment-insurance-tax-and-benefits-for-2027",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 27900
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://portal.ct.gov/dol/divisions/unemployment-insurance-tax/important-information-regarding-unemployment-insurance-tax-and-benefits-for-2027",
+            "checkedOn": "2026-12-17"
+          }
+        },
+        {
+          "path": "unemployment.newEmployerRate",
+          "value": 1.9
+        },
+        {
+          "path": "unemployment.minRate",
+          "value": 1.1
+        },
+        {
+          "path": "unemployment.maxRate",
+          "value": 10.5
+        }
+      ]
+    },
+    {
+      "id": "mn-ui-parameters-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 Minnesota unemployment insurance taxable wage base is $46,000 per employee (2026: $44,000).",
+      "scope": {
+        "state": "MN",
+        "rules": [
+          "state.employer:MN#2"
+        ]
+      },
+      "source": "https://uimn.org/employers/employer-account/news-updates/overview-tax-rates.jsp",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 46000
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://uimn.org/employers/employer-account/news-updates/overview-tax-rates.jsp",
+            "checkedOn": "2026-12-17"
+          }
+        },
+        {
+          "path": "unemployment.assignedRateOnly",
+          "value": true
+        },
+        {
+          "path": "unemployment.note",
+          "value": "Minnesota assigns new-employer rates by industry and lists a 14% additional assessment for 2027."
+        }
+      ]
+    },
+    {
+      "id": "ny-ui-parameters-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 New York unemployment insurance taxable wage base is $18,600 per employee (2026: $17,600).",
+      "scope": {
+        "state": "NY",
+        "rules": [
+          "state.employer:NY#2"
+        ]
+      },
+      "source": "https://dol.ny.gov/bizserve/ui/prg/rate/wbarchive",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 18600
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://dol.ny.gov/bizserve/ui/prg/rate/wbarchive",
+            "checkedOn": "2026-12-17"
+          }
+        },
+        {
+          "path": "unemployment.assignedRateOnly",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "vt-ui-parameters-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "The 2027 Vermont unemployment insurance taxable wage base is $16,100 per employee (2026: $15,400).",
+      "scope": {
+        "state": "VT",
+        "rules": [
+          "state.employer:VT#2"
+        ]
+      },
+      "source": "https://labor.vermont.gov/unemployment-insurance/ui-employers/quarterly-reporting-taxable-wage-information",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 16100
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://labor.vermont.gov/unemployment-insurance/ui-employers/quarterly-reporting-taxable-wage-information",
+            "checkedOn": "2026-12-17"
+          }
+        },
+        {
+          "path": "unemployment.assignedRateOnly",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "ky-ui-parameters-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "requirement",
+      "summary": "Kentucky reinstates its SCUF allocation for 2027.",
+      "scope": {
+        "state": "KY",
+        "rules": [
+          "state.employer:KY#2"
+        ]
+      },
+      "source": "https://ui.ky.gov/Redesign/ResourcePages/ScufInformation.aspx",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 12000
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://ui.ky.gov/Redesign/ResourcePages/ScufInformation.aspx",
+            "checkedOn": "2026-12-17"
+          }
+        },
+        {
+          "path": "unemployment.assignedRateOnly",
+          "value": true
+        },
+        {
+          "path": "unemployment.note",
+          "value": "The 2027 SCUF charge is 0.0115% of taxable wages, offset by a contribution-rate reduction. It starts with the first-quarter filing."
+        }
+      ]
+    },
+    {
+      "id": "mi-ui-parameters-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "Michigan keeps the reduced $9,000 wage base for eligible employers in 2027.",
+      "scope": {
+        "state": "MI",
+        "rules": [
+          "state.employer:MI#2"
+        ]
+      },
+      "source": "https://www.michigan.gov/leo/bureaus-agencies/uia/employers/michigan-employer-advisor/2026/11/20/november",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 9500
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://www.michigan.gov/leo/bureaus-agencies/uia/employers/michigan-employer-advisor/2026/11/20/november",
+            "checkedOn": "2026-12-17"
+          }
+        },
+        {
+          "path": "unemployment.assignedRateOnly",
+          "value": true
+        },
+        {
+          "path": "unemployment.note",
+          "value": "Michigan employers in good standing can qualify for the reduced $9,000 wage base. Delinquent employers are not eligible."
+        }
+      ]
+    },
+    {
+      "id": "ne-ui-parameters-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "threshold",
+      "summary": "Nebraska uses $9,000 for most employers and $24,000 for Category 20 in 2027.",
+      "scope": {
+        "state": "NE",
+        "rules": [
+          "state.employer:NE#2"
+        ]
+      },
+      "source": "https://dol.nebraska.gov/UITax/UnemploymentInsuranceTax/CombinedTaxRates",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 9000
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://dol.nebraska.gov/UITax/UnemploymentInsuranceTax/CombinedTaxRates",
+            "checkedOn": "2026-12-17"
+          }
+        },
+        {
+          "path": "unemployment.assignedRateOnly",
+          "value": true
+        },
+        {
+          "path": "unemployment.note",
+          "value": "Nebraska uses a $24,000 wage base for Category 20. Other categories use $9,000. New-employer rates are 1.25% outside construction and 5.40% in construction."
+        }
+      ]
+    },
+    {
+      "id": "sc-ui-parameters-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "fee",
+      "summary": "South Carolina’s 2027 new-employer rate is 1.06%, including the administrative assessment.",
+      "scope": {
+        "state": "SC",
+        "rules": [
+          "state.employer:SC#2"
+        ]
+      },
+      "source": "https://dew.sc.gov/employers/tax-rate-information",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 14000
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://dew.sc.gov/employers/tax-rate-information",
+            "checkedOn": "2026-12-17"
+          }
+        },
+        {
+          "path": "unemployment.newEmployerRate",
+          "value": 1.06
+        },
+        {
+          "path": "unemployment.minRate",
+          "value": 0.06
+        },
+        {
+          "path": "unemployment.maxRate",
+          "value": 5.46
+        }
+      ]
+    },
+    {
+      "id": "wi-ui-parameters-2027",
+      "effective": "2027-01-01",
+      "status": "enacted",
+      "kind": "fee",
+      "summary": "Wisconsin’s 2027 tax schedule distinguishes payroll size and construction.",
+      "scope": {
+        "state": "WI",
+        "rules": [
+          "state.employer:WI#2"
+        ]
+      },
+      "source": "https://dwd.wisconsin.gov/ui/employer/taxrates",
+      "patches": [
+        {
+          "path": "unemployment.wageBase",
+          "value": 14000
+        },
+        {
+          "path": "unemployment.year",
+          "value": 2027
+        },
+        {
+          "path": "unemployment.parametersSource",
+          "value": {
+            "url": "https://dwd.wisconsin.gov/ui/employer/taxrates",
+            "checkedOn": "2026-12-17"
+          }
+        },
+        {
+          "path": "unemployment.assignedRateOnly",
+          "value": true
+        },
+        {
+          "path": "unemployment.note",
+          "value": "New nonconstruction rates are 3.05% below $500,000 in payroll and 3.25% otherwise. New construction rates are 2.50% and 2.70%, respectively."
         }
       ]
     }
