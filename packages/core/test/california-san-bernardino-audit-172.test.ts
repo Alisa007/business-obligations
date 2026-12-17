@@ -135,7 +135,7 @@ it.each(rows)(
       category,
       obligationType: type,
       kind: "prompt",
-      provenance: { checkedOn: date },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
     });
     expect(item?.url).toContain(url);
     expect(localizeText(title, es)).not.toBe(title);

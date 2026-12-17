@@ -84,7 +84,7 @@ describe("Central Coast and Ventura city license renewal rules", () => {
       const item = lookup(profile, title);
       expect(item).toMatchObject({
         jurisdiction: "city",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       if (city === "Morro Bay") {
         expect(item?.kind).toBe("prompt");

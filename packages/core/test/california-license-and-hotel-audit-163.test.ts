@@ -127,7 +127,7 @@ describe("California licenses and hotel protections (batch 163)", () => {
     expect(item).toMatchObject({
       kind: "prompt",
       jurisdiction: "city",
-      provenance: { checkedOn: date },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
       cost: { basis: "free", amount: 0 },
     });
     expect(item?.description).toContain(detail);

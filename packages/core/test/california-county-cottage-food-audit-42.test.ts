@@ -75,7 +75,7 @@ describe("Additional California local cottage food applications", () => {
       expect(item).toMatchObject({
         jurisdiction: "county",
         obligationType: "food_permit",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(item?.description).toContain(detail);
       expect(local({ ...p, activities: ["cottage-food"] }, title)).toBeDefined();

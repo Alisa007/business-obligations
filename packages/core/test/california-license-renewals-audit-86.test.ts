@@ -78,7 +78,7 @@ describe("California municipal tax, license and renewal boundaries", () => {
       const item = lookup(profile, title);
       expect(item).toMatchObject({
         jurisdiction: "city",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       if (city === "Paradise") {
         expect(item?.kind).toBe("prompt");

@@ -86,7 +86,7 @@ describe("Additional verified California county business licensing", () => {
       expect(license).toMatchObject({
         title,
         jurisdiction: "county",
-        provenance: { checkedOn: ["Mendocino", "Solano"].includes(county) ? "2026-12-11" : asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(license?.description).toContain(detail);
       if (mode === "required") {

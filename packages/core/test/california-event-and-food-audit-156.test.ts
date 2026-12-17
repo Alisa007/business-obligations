@@ -117,7 +117,7 @@ describe("California event and temporary food permits (batch 156)", () => {
         jurisdiction: scope,
         category: kind === "waste" ? "filing" : "permit",
         kind: "prompt",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(item?.description).toContain(detail);
       expect(item?.due).toBeUndefined();

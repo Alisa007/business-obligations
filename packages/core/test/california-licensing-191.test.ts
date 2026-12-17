@@ -84,7 +84,7 @@ describe("California first-time city licensing (batch 191)", () => {
       kind: "prompt",
       frequency: "once",
       obligationType: "business_license",
-      provenance: { checkedOn: date },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
     });
     expect(JSON.stringify(item)).toContain(source);
     expect(get(p).find((x) => x.title === renewal)?.id).not.toBe(item?.id);

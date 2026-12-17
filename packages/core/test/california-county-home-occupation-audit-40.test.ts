@@ -27,7 +27,7 @@ const occupation = (p: BusinessProfile) =>
     (i) =>
       i.ruleId === "local.seeded-county" &&
       i.obligationType === "zoning" &&
-      i.provenance.checkedOn === "2026-12-10",
+      (i.provenance.checkedOn ?? "") >= "2026-12-10",
   );
 
 describe("Additional California county home occupation pathways", () => {

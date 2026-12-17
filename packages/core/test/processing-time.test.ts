@@ -34,4 +34,27 @@ describe("published processing times in the launch plan", () => {
     const item = evaluate({ ...base, isFormed: false }).items.find((i) => i.ruleId === "state.formation");
     expect(item?.processingTime).toContain("two weeks by mail");
   });
+
+  it("gives a California brewery the TTB permit wait", () => {
+    const brewery = { ...base, naics: "312120" };
+    const permit = evaluate(brewery).items.find((i) => i.processingDays === 75);
+    expect(permit?.processingTime).toContain("TTB");
+    expect(evaluate(base).items.some((i) => i.processingDays === 75)).toBe(false);
+  });
+});
+
+describe("Antioch's published business license approval time", () => {
+  it("allows 28 days for a new Antioch license", () => {
+    const profile: BusinessProfile = {
+      state: "CA",
+      county: "Contra Costa",
+      city: "Antioch",
+      entityType: "llc",
+    };
+    const item = evaluate(profile).items.find(
+      (i) => i.title === "Apply for an initial Antioch business license",
+    );
+    expect(item?.processingDays).toBe(28);
+    expect(item?.cost?.note).toContain("$34 application fee");
+  });
 });

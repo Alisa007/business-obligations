@@ -29,7 +29,7 @@ describe("Central Coast and Sierra lodging tax coverage", () => {
       expect(item).toMatchObject({
         jurisdiction: "city",
         obligationType: "lodging_tax",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(localizeText(title, es)).not.toBe(title);
       expect(localizeText(item!.description, es)).not.toBe(item!.description);

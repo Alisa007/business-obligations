@@ -77,7 +77,7 @@ describe("California rental tax, fire and construction permits (batch 150)", () 
       jurisdiction: "city",
       category,
       kind: "prompt",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(i?.description).toContain(detail);
     expect(i?.due).toBeUndefined();

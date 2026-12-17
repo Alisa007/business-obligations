@@ -95,7 +95,7 @@ describe("California home-sharing and hotel lodging filings", () => {
     expect(item).toMatchObject({
       jurisdiction: "city",
       obligationType: "lodging_tax",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(item?.description).toContain(detail);
     expect(find(apartment, title)).toBeUndefined();

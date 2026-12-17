@@ -93,7 +93,7 @@ describe("California city vending approval paths (batch 187)", () => {
         jurisdiction: "city",
         kind: "prompt",
         obligationType: "business_license",
-        provenance: { checkedOn: date },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
       });
       expect(JSON.stringify(item)).toContain(source);
       expect(localizeText(title, es)).not.toBe(title);

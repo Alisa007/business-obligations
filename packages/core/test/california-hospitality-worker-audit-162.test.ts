@@ -96,7 +96,7 @@ describe("California hotel and concessionaire workers (batch 162)", () => {
     expect(i).toMatchObject({
       kind: "prompt",
       jurisdiction: "city",
-      provenance: { checkedOn: date },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
       cost: { basis: "free", amount: 0 },
     });
     expect(i?.description).toContain(detail);

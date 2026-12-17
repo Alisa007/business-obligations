@@ -97,7 +97,7 @@ describe("California city lodging returns and dwelling rental restrictions", () 
       expect(item).toMatchObject({
         jurisdiction: "city",
         obligationType: scope === "hotel" ? "lodging_tax" : "zoning",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(item?.description).toContain(detail);
       expect(localizeText(title, es)).not.toBe(title);

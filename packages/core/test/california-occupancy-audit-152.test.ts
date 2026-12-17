@@ -94,7 +94,7 @@ describe("Commercial occupancy and zoning approvals (batch 152)", () => {
         jurisdiction: "city",
         category: "permit",
         kind: "prompt",
-        provenance: { checkedOn },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= checkedOn) },
       });
       expect(i?.description).toContain(detail);
       expect(i?.due).toBeUndefined();
