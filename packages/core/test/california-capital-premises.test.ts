@@ -104,7 +104,7 @@ import { describe, expect, it } from "vitest";
   });
   const get = (p: BusinessProfile, title: string) =>
     evaluate(p, { asOf: date }).items.find((x) => x.title === title);
-  describe("Sacramento-area city premises licensing (batch 180)", () => {
+  describe("Sacramento-area city premises licensing", () => {
     it.each(rows)(
       "limits %s guidance to the correct premises and jurisdiction",
       (city, county, home, kind, title, source) => {
@@ -269,7 +269,7 @@ import { describe, expect, it } from "vitest";
   });
   const get = (p: BusinessProfile, title: string) =>
     evaluate(p, { asOf: date }).items.find((x) => x.title === title);
-  describe("Sacramento and foothills city premises licensing (batch 181)", () => {
+  describe("Sacramento and foothills city premises licensing", () => {
     it.each(rows)(
       "limits %s guidance to the correct premises and jurisdiction",
       (city, county, home, kind, title, source) => {

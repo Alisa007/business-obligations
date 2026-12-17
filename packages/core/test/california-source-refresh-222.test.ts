@@ -17,7 +17,7 @@ const cases = [
   ["Visalia", "https://www.visalia.gov/m/faq"],
 ] as const;
 
-describe("California application source migration (batch 222)", () => {
+describe("California application source migration", () => {
   it.each(cases)("exposes the current application source for %s", (city, url) => {
     const record = findCity("CA", city);
     expect(record).toBeDefined();

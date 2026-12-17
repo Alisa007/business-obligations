@@ -55,7 +55,7 @@ import { describe, expect, it } from "vitest";
       "Obtain Lindsay’s Mobile Vending Permit for a food truck",
     ],
   ] as const;
-  describe("California temporary food application paths (batch 225)", () => {
+  describe("California temporary food application paths", () => {
     it.each(cases)(
       "scopes the current official %s form to the applicable activity",
       (name, source, title) => {
@@ -161,7 +161,7 @@ import { describe, expect, it } from "vitest";
       "Check Tuolumne County’s temporary food vendor permit",
     ],
   ] as const;
-  describe("California county event food permits (batch 227)", () => {
+  describe("California county event food permits", () => {
     it.each(cases)(
       "shows the %s permit only for the relevant event activity",
       (county, city, source, title) => {

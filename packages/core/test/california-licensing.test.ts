@@ -56,7 +56,7 @@ import { describe, expect, it } from "vitest";
       "https://www.costamesaca.gov/government/departments-and-divisions/finance/business-licenses/apply-renew-pay-close-my-business-license-online",
     ],
   ] as const;
-  describe("California licensing and zoning (batch 190)", () => {
+  describe("California licensing and zoning", () => {
     it.each(rows)(
       "separates %s initial registration from renewal",
       (city, county, title, renewal, source) => {
@@ -246,7 +246,7 @@ import { describe, expect, it } from "vitest";
       "https://www.santamonica.gov/topic-explainers/how-to-apply-for-a-business-license",
     ],
   ] as const;
-  describe("California first-time city licensing (batch 191)", () => {
+  describe("California first-time city licensing", () => {
     it.each(rows)(
       "separates %s initial registration from renewal",
       (city, county, title, renewal, source) => {
@@ -366,7 +366,7 @@ import { describe, expect, it } from "vitest";
       "https://www.elcerrito.gov/DocumentCenter/View/23602/FY2026_2027_-Business-License-Application_FILLABLE",
     ],
   ] as const;
-  describe("California first-time licensing (batch 192)", () => {
+  describe("California first-time licensing", () => {
     it.each(rows)(
       "separates %s initial registration from renewal",
       (city, county, title, renewal, source) => {

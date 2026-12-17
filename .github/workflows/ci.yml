@@ -42,8 +42,6 @@ jobs:
       packages: ${{ steps.diff.outputs.packages }}
       # Whether the newer-Node smoke test (compat) should run: see the comment on compat.
       floor: ${{ steps.diff.outputs.floor }}
-      # The test matrix: the same packages, with a whole-repository change expanded to every package.
-      tests: ${{ steps.diff.outputs.tests }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -55,14 +53,9 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           root='[{"id":"root"}]'
-          # The whole repository means every package.
-          packages_for_tests() {
-            jq -c 'if any(.[]; .id == "root") then [{id:"core",name:"business-obligations"},{id:"ui",name:"business-obligations-ui"},{id:"web",name:"@business-obligations/web"}] else . end' <<<"$1"
-          }
           if [ "$EVENT" != pull_request ]; then
             echo "packages=$root" >> "$GITHUB_OUTPUT"
             echo "floor=true" >> "$GITHUB_OUTPUT"
-            echo "tests=$(packages_for_tests "$root")" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           core=false ui=false web=false other=false floor=false
@@ -91,9 +84,11 @@ jobs:
           fi
           echo "packages=$list" >> "$GITHUB_OUTPUT"
           echo "floor=$floor" >> "$GITHUB_OUTPUT"
-          echo "tests=$(packages_for_tests "$list")" >> "$GITHUB_OUTPUT"
 
-  typecheck:
+  # Typecheck, lint and tests for each affected package, one job per package so the checks list stays short and
+  # each package installs and builds once. A change outside the packages runs a single job on the whole repository.
+  package:
+    name: ${{ matrix.pkg.id == 'root' && 'whole repository' || matrix.pkg.id }}
     needs: changes
     if: ${{ vars.ACTIONS_DISABLED != 'true' && needs.changes.outputs.packages != '[]' }}
     runs-on: ubuntu-latest
@@ -101,6 +96,9 @@ jobs:
       fail-fast: false
       matrix:
         pkg: ${{ fromJSON(needs.changes.outputs.packages) }}
+    env:
+      NAME: ${{ matrix.pkg.name }}
+      DIR: ${{ matrix.pkg.id == 'web' && 'apps/web' || format('packages/{0}', matrix.pkg.id) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -108,64 +106,8 @@ jobs:
           node-version: 22.12.0
           cache: npm
       - run: npm ci
-      - name: Whole repository
-        if: matrix.pkg.id == 'root'
-        run: npm run typecheck
-      # ui and web import the built output of the packages below them.
-      - name: Build the packages this one imports
-        if: matrix.pkg.id == 'ui' || matrix.pkg.id == 'web'
-        run: |
-          npm run build
-          [ "${{ matrix.pkg.id }}" = web ] && npm run build -w business-obligations-ui || true
-      - name: Typecheck ${{ matrix.pkg.id }}
-        if: matrix.pkg.id != 'root'
-        run: npm run typecheck -w "${{ matrix.pkg.name }}"
-
-  lint:
-    needs: changes
-    if: ${{ vars.ACTIONS_DISABLED != 'true' && needs.changes.outputs.packages != '[]' }}
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        pkg: ${{ fromJSON(needs.changes.outputs.packages) }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22.12.0
-          cache: npm
-      - run: npm ci
-      # Type-aware lint rules resolve the library's and the UI package's types from their build output.
-      - run: npm run build
-      - run: npm run build -w business-obligations-ui
-      # ESLint also enforces Prettier formatting, in code, JSON, Markdown, CSS and YAML files.
-      - name: Lint the whole repository
-        if: matrix.pkg.id == 'root'
-        run: npm run lint
-      - name: Lint ${{ matrix.pkg.id }}
-        if: matrix.pkg.id != 'root'
-        run: npx eslint "$DIR"
-        env:
-          DIR: ${{ matrix.pkg.id == 'web' && 'apps/web' || format('packages/{0}', matrix.pkg.id) }}
-
-  test:
-    needs: changes
-    if: ${{ vars.ACTIONS_DISABLED != 'true' && needs.changes.outputs.tests != '[]' }}
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        pkg: ${{ fromJSON(needs.changes.outputs.tests) }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22.12.0
-          cache: npm
-      - run: npm ci
-      # The tests use the built core and UI packages. The build is reused from an earlier run while their sources
-      # and the lockfile are unchanged, so re-runs do not rebuild it.
+      # Tests, typecheck and the type-aware lint rules use the built core and UI packages. The build is reused from an
+      # earlier run while their sources and the lockfile are unchanged.
       - id: built
         uses: actions/cache@v6
         with:
@@ -178,10 +120,13 @@ jobs:
         run: |
           npm run build
           npm run build -w business-obligations-ui
-      - name: Test ${{ matrix.pkg.id }}
-        env:
-          NAME: ${{ matrix.pkg.name }}
-        run: npm run test -w "$NAME"
+      - name: Typecheck
+        run: ${{ matrix.pkg.id == 'root' && 'npm run typecheck' || 'npm run typecheck -w "$NAME"' }}
+      # ESLint also enforces Prettier formatting, in code, JSON, Markdown, CSS and YAML files.
+      - name: Lint
+        run: ${{ matrix.pkg.id == 'root' && 'npm run lint' || 'npx eslint "$DIR"' }}
+      - name: Test
+        run: ${{ matrix.pkg.id == 'root' && 'npm test' || 'npm run test -w "$NAME"' }}
 
   build:
     needs: changes
@@ -208,7 +153,7 @@ jobs:
           path: packages/core/dist
 
   check:
-    needs: [pr-title, changes, typecheck, lint, test, build]
+    needs: [pr-title, changes, package, build]
     # Runs even when a check failed or was skipped, so the required "check" status is always reported.
     # A check skipped because no package it covers changed counts as passed; `changes` itself must succeed.
     if: ${{ always() && vars.ACTIONS_DISABLED != 'true' }}

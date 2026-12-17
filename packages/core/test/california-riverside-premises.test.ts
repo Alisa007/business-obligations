@@ -87,7 +87,7 @@ import { describe, expect, it } from "vitest";
   });
   const get = (p: BusinessProfile, title: string) =>
     evaluate(p, { asOf: date }).items.find((x) => x.title === title);
-  describe("Riverside County city premises licensing (batch 177)", () => {
+  describe("Riverside County city premises licensing", () => {
     it.each(rows)(
       "limits %s guidance to the correct premises and jurisdiction",
       (city, home, kind, title, source) => {
@@ -226,7 +226,7 @@ import { describe, expect, it } from "vitest";
   });
   const get = (p: BusinessProfile, title: string) =>
     evaluate(p, { asOf: date }).items.find((x) => x.title === title);
-  describe("Riverside County city premises licensing (batch 178)", () => {
+  describe("Riverside County city premises licensing", () => {
     it.each(rows)(
       "limits %s guidance to the correct premises and jurisdiction",
       (city, home, kind, title, source) => {
@@ -366,7 +366,7 @@ import { describe, expect, it } from "vitest";
   });
   const get = (p: BusinessProfile, title: string) =>
     evaluate(p, { asOf: date }).items.find((x) => x.title === title);
-  describe("Riverside County city premises licensing (batch 179)", () => {
+  describe("Riverside County city premises licensing", () => {
     it.each(rows)(
       "limits %s guidance to the correct premises and jurisdiction",
       (city, home, kind, title, source) => {
