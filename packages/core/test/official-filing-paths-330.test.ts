@@ -61,14 +61,14 @@ it("links Rhode Island unemployment registration to the official combined applic
 });
 
 it("links Washington trade names to the Department of Revenue registration instructions", () => {
-  const p = { ...profile("WA", "Thurston", "Olympia"), usesTradeName: true };
+  const p = { ...profile("WA", "Thurston", "Lacey"), usesTradeName: true };
   expect(
     evaluate(p, { asOf }).items.find((item) => item.title.startsWith("Register assumed name / DBA"))?.url,
   ).toEqual(["https://dor.wa.gov/manage-business/grow-business/register-trade-names"]);
 });
 
-it("links Washington city endorsements to the participating city directory", () => {
-  const p = profile("WA", "Thurston", "Olympia");
+it("links Washington cities without a dedicated endorsement rule to the directory", () => {
+  const p = profile("WA", "Thurston", "Lacey");
   expect(
     evaluate(p, { asOf }).items.find((item) => item.title.startsWith("City business license endorsement"))
       ?.url,
