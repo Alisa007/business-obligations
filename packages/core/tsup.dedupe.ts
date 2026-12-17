@@ -135,15 +135,25 @@ export function compactLocalData(root: string): Plugin {
             `import table from ${JSON.stringify(TABLE_MODULE)};`,
             `export default /* @__PURE__ */ hydrate(JSON.parse(${payload}), table);`,
           ].join("\n");
-          const packed = sourceFile && registry ? packedRegistry(registry) : undefined;
+          const candidates = [original];
+          if (sourceFile && registry) {
+            candidates.push(packedRegistry(registry), plainRegistry(registry));
+          }
           return {
-            contents: packed && gzipSync(packed).length < gzipSync(original).length ? packed : original,
+            contents: candidates.reduce((best, current) =>
+              gzipSync(current).length < gzipSync(best).length ? current : best,
+            ),
             loader: "js",
           };
         },
       );
     },
   };
+}
+
+/** A small source map can be cheaper without any shared-table or prefix decoder dependency. */
+export function plainRegistry(registry: Record<string, string>): string {
+  return `export default /* @__PURE__ */ JSON.parse(${JSON.stringify(JSON.stringify(registry))});`;
 }
 
 /** Preserve source lookups while giving adjacent URLs a chance to share host and path prefixes. */

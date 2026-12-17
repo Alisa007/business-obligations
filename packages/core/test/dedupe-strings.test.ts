@@ -12,6 +12,7 @@ import {
   orderMessageIds,
   packedMessages,
   packedRegistry,
+  plainRegistry,
   orderStringRegistry,
 } from "../tsup.dedupe";
 
@@ -103,9 +104,11 @@ describe("shared string table for local data", () => {
         dir === "sources" || dir === "texts" ? orderStringRegistry(data as Record<string, string>) : data;
       expect(hydrate(structuredClone(encode(ordered, table)), table)).toEqual(data);
       if (dir === "sources") {
-        expect(
-          runInNewContext(packedRegistry(ordered as Record<string, string>).replace(/^export default/, "")),
-        ).toEqual(data);
+        for (const pack of [packedRegistry, plainRegistry]) {
+          expect(
+            runInNewContext(pack(ordered as Record<string, string>).replace(/^export default/, "")),
+          ).toEqual(data);
+        }
       }
     }
   });

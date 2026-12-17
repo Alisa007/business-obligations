@@ -49,6 +49,26 @@ export const statePatterns: NonNullable<Catalog["patterns"]> = [
 
   // ── Unemployment insurance and other employer programs
   [
+    "The 2027 SCUF charge is 0.0115% of taxable wages, offset by a contribution-rate reduction. It starts with the first-quarter filing. {1!}",
+    "El cargo SCUF de 2027 es del 0,0115 % del salario gravable y se compensa con una reducción de la tasa de contribución. Se aplica a partir de la declaración del primer trimestre. {1}",
+  ],
+  [
+    "Michigan employers in good standing can qualify for the reduced $9,000 wage base. Delinquent employers are not eligible. {1!}",
+    "Los empleadores de Michigan al corriente de sus obligaciones pueden acogerse al límite salarial reducido de $9,000. Los empleadores morosos no reúnen los requisitos. {1}",
+  ],
+  [
+    "Minnesota assigns new-employer rates by industry and lists a 14% additional assessment for 2027. {1!}",
+    "Minnesota asigna las tasas a los empleadores nuevos por sector y fija un recargo del 14 % para 2027. {1}",
+  ],
+  [
+    "Nebraska uses a $24,000 wage base for Category 20. Other categories use $9,000. New-employer rates are 1.25% outside construction and 5.40% in construction. {1!}",
+    "Nebraska usa un límite salarial de $24,000 para la categoría 20 y de $9,000 para las demás categorías. Las tasas para empleadores nuevos son del 1,25 % fuera de la construcción y del 5,40 % en la construcción. {1}",
+  ],
+  [
+    "New nonconstruction rates are 3.05% below $500,000 in payroll and 3.25% otherwise. New construction rates are 2.50% and 2.70%, respectively. {1!}",
+    "Las tasas para empleadores nuevos fuera de la construcción son del 3,05 % con nómina inferior a $500,000 y del 3,25 % a partir de esa cifra. En la construcción son del 2,50 % y del 2,70 %, respectivamente. {1}",
+  ],
+  [
     "The {1:n} {2:p} unemployment insurance taxable wage base is {3} per employee ({4:n}: {5}).",
     "El límite salarial sujeto al seguro de desempleo en {2} es de {3} por empleado en {1} ({4}: {5}).",
   ],
