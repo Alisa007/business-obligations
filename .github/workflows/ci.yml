@@ -43,6 +43,8 @@ jobs:
       packages: ${{ steps.diff.outputs.packages }}
       # Whether the Node version checks (node-floor, compat) should run: see the comment on node-floor.
       floor: ${{ steps.diff.outputs.floor }}
+      # The test matrix: the same packages, with core's tests split into three shards that run in parallel.
+      tests: ${{ steps.diff.outputs.tests }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -54,9 +56,15 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           root='[{"id":"root"}]'
+          # The whole repository means every package; core's tests are split into three shards.
+          shards() {
+            jq -c '(if any(.[]; .id == "root") then [{id:"core",name:"business-obligations"},{id:"ui",name:"business-obligations-ui"},{id:"web",name:"@business-obligations/web"}] else . end)
+              | [ .[] | if .id == "core" then (range(1;4) as $i | . + {shard: "\($i)/3"}) else . end ]' <<<"$1"
+          }
           if [ "$EVENT" != pull_request ]; then
             echo "packages=$root" >> "$GITHUB_OUTPUT"
             echo "floor=true" >> "$GITHUB_OUTPUT"
+            echo "tests=$(shards "$root")" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           core=false ui=false web=false other=false floor=false
@@ -85,6 +93,7 @@ jobs:
           fi
           echo "packages=$list" >> "$GITHUB_OUTPUT"
           echo "floor=$floor" >> "$GITHUB_OUTPUT"
+          echo "tests=$(shards "$list")" >> "$GITHUB_OUTPUT"
 
   typecheck:
     needs: changes
@@ -144,12 +153,12 @@ jobs:
 
   test:
     needs: changes
-    if: ${{ vars.ACTIONS_DISABLED != 'true' && needs.changes.outputs.packages != '[]' }}
+    if: ${{ vars.ACTIONS_DISABLED != 'true' && needs.changes.outputs.tests != '[]' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        pkg: ${{ fromJSON(needs.changes.outputs.packages) }}
+        pkg: ${{ fromJSON(needs.changes.outputs.tests) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -157,17 +166,25 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Whole repository
-        if: matrix.pkg.id == 'root'
-        run: npm test
-      - name: Build the packages this one imports
-        if: matrix.pkg.id != 'root'
+      # The tests use the built core and UI packages. The build is reused from an earlier run while their sources
+      # and the lockfile are unchanged, so the shards and re-runs do not each rebuild it.
+      - id: built
+        uses: actions/cache@v6
+        with:
+          path: |
+            packages/core/dist
+            packages/ui/dist
+          key: built-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/core/**', 'packages/ui/**', '!packages/*/dist/**', '!packages/*/node_modules/**') }}
+      - name: Build core and ui
+        if: steps.built.outputs.cache-hit != 'true'
         run: |
           npm run build
-          [ "${{ matrix.pkg.id }}" = web ] && npm run build -w business-obligations-ui || true
-      - name: Test ${{ matrix.pkg.id }}
-        if: matrix.pkg.id != 'root'
-        run: npm test -w "${{ matrix.pkg.name }}"
+          npm run build -w business-obligations-ui
+      - name: Test ${{ matrix.pkg.id }} ${{ matrix.pkg.shard }}
+        env:
+          NAME: ${{ matrix.pkg.name }}
+          SHARD: ${{ matrix.pkg.shard }}
+        run: npm run test -w "$NAME" -- ${SHARD:+--shard="$SHARD"}
 
   build:
     needs: changes
