@@ -247,6 +247,24 @@ export function packedMessages(texts: readonly (string | null)[]): string {
   return smallest;
 }
 
+/** Pair both bundles under a shared ordering, choosing the smaller compressed English + reference pair. */
+export function compactMessagePair(
+  english: Readonly<Record<string, string>>,
+  reference: Readonly<Record<string, { text: string }>>,
+) {
+  const pack = (ids: string[]) => {
+    const en = packedMessages(ids.map((id) => english[id]!));
+    const es = packedMessages(ids.map((id) => reference[id]?.text ?? null));
+    return { ids, en, es, size: gzipSync(en).length + gzipSync(es).length };
+  };
+  const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const folded = Object.fromEntries(
+    Object.keys(english).map((id) => [id, { text: fold(reference[id]?.text ?? english[id]!) }]),
+  );
+  const candidates = [reference, {}, folded].map((ordering) => pack(orderMessageIds(english, ordering)));
+  return candidates.reduce((best, next) => (next.size < best.size ? next : best));
+}
+
 /**
  * Bundles each `src/locales/<locale>/messages/*.json` as a list of texts in the same deterministic order. The ids
  * and the review hashes are for the people who edit the files (`stringsOf` reads the lists the same way as the files), so
@@ -256,31 +274,39 @@ export function compactMessages(): Plugin {
   return {
     name: "compact-messages",
     setup(build) {
+      const pairs = new Map<string, Promise<ReturnType<typeof compactMessagePair>>>();
       build.onLoad(
         { filter: /[\\/]locales[\\/][a-z]+[\\/]messages[\\/][\w-]+\.json$/ },
         async ({ path: file }) => {
           const read = async <T>(f: string) => JSON.parse(await readFile(f, "utf8")) as T;
           const englishFile = file.replace(/([\\/]locales[\\/])[a-z]+([\\/]messages)/, "$1en$2");
           const referenceFile = englishFile.replace(/([\\/]locales[\\/])en([\\/]messages)/, "$1es$2");
-          // Spanish is currently the large shipped translation. Use the same order for every locale.
-          const reference: Record<string, { text: string }> = await read<Record<string, { text: string }>>(
-            referenceFile,
-          ).catch((error: unknown) => {
-            if (error instanceof Error && "code" in error && error.code === "ENOENT") {
-              return {};
-            }
-            throw error;
-          });
-          const english = await read<Record<string, string>>(englishFile);
-          const ids = orderMessageIds(english, reference);
-          const isEnglish = /[\\/]locales[\\/]en[\\/]/.test(file);
-          const own = isEnglish
-            ? undefined
-            : file === referenceFile
-              ? reference
-              : await read<typeof reference>(file);
-          const texts = ids.map((id) => (own === undefined ? english[id]! : (own[id]?.text ?? null)));
-          return { contents: `export default ${packedMessages(texts)};`, loader: "js" };
+          // Both-language output must use the same order, even when plugins load them concurrently.
+          let pending = pairs.get(englishFile);
+          if (!pending) {
+            pending = Promise.all([
+              read<Record<string, string>>(englishFile),
+              read<Record<string, { text: string }>>(referenceFile).catch((error: unknown) => {
+                if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+                  return {};
+                }
+                throw error;
+              }),
+            ]).then(([english, reference]) => compactMessagePair(english, reference));
+            pairs.set(englishFile, pending);
+          }
+          const pair = await pending;
+          const own =
+            file === englishFile || file === referenceFile
+              ? {}
+              : await read<Record<string, { text: string }>>(file);
+          const contents =
+            file === englishFile
+              ? pair.en
+              : file === referenceFile
+                ? pair.es
+                : packedMessages(pair.ids.map((id) => own[id]?.text ?? null));
+          return { contents: `export default ${contents};`, loader: "js" };
         },
       );
     },

@@ -6,6 +6,7 @@ import { hydrate, MARK } from "../src/data/hydrate";
 import { stringsOf, type Translation } from "../src/locales/messages";
 import {
   buildTable,
+  compactMessagePair,
   encode,
   MIN_COUNT,
   MIN_LENGTH,
@@ -124,6 +125,17 @@ describe("shared locale bundle order", () => {
     expect(
       stringsOf([ids.map((id) => en[id as keyof typeof en]), ids.map((id) => byId[id]?.text ?? null)]),
     ).toEqual(stringsOf([en, byId]));
+  });
+
+  it("chooses one compressed ordering for both catalogs and keeps duplicate precedence", () => {
+    const en: Record<string, string> = { a: "Same", b: "Earlier", c: "Same", d: "Untranslated" };
+    const es = {
+      a: { text: "Zeta", of: "" },
+      b: { text: "Antes", of: "" },
+      c: { text: "Alfa", of: "" },
+    };
+    const pair = compactMessagePair(en, es);
+    expect(stringsOf([runInNewContext(pair.en), runInNewContext(pair.es)])).toEqual(stringsOf([en, es]));
   });
 
   it("keeps delimiter collisions and missing messages intact", () => {

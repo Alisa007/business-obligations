@@ -244,7 +244,7 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       description:
         paidLeaveFiling?.description ??
         (x.state === "OR"
-          ? "Report and remit applicable Paid Leave Oregon contributions as part of the same combined quarterly payroll filing (Form OQ), not a separate return."
+          ? "Report Paid Leave on Form OQ, not a separate return. For 2027: 1% up to $192,300 per employee; workers pay 60% and employers averaging 25 or more pay 40%. Check grant and equivalent-plan rules."
           : x.state === "WA"
             ? "Submit one quarterly report for Paid Leave and WA Cares; pay each premium separately. In 2027, Paid Leave is 1.20% of wages excluding tips up to $192,300; employers classified under 50 employees need not pay the employer share. WA Cares is generally 0.58% of gross wages. Confirm legal holidays with the filing agency; calendar dates adjust weekends only."
             : s.paidLeave.description),
@@ -274,7 +274,10 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
               "https://edd.ca.gov/en/payroll_taxes/tax-rated-employers",
             ]
           : x.state === "OR"
-            ? ["https://paidleave.oregon.gov/resources/common-questions.html"]
+            ? [
+                "https://www.oregon.gov/employ/businesses/pages/current-tax-rate.aspx",
+                "https://paidleave.oregon.gov/employers/",
+              ]
             : x.state === "WA"
               ? [
                   "https://paidleave.wa.gov/reporting/",

@@ -135,8 +135,8 @@
         "title": "File Everett business and occupation tax returns",
         "category": "filing",
         "authority": "City of Everett Business Tax Division",
-        "description": "File even if no tax is due. Use Everett’s assigned monthly or quarterly frequency (last day of the following month), or annual filing (April 30). If the date is a weekend or holiday, postmark by the next business day.",
-        "sources": ["everettwa-gov-166"],
+        "description": "File even if no tax is due. File monthly or quarterly by the end of the next month, or annually by April 30; move weekends and holidays to the next business day. From January 1, 2027, the annual B&O exemption threshold is $250,000.",
+        "sources": ["everettwa-gov-166", "wa-everett-forward-tax"],
         "schedule": {
           "frequency": "periodic",
           "text": "Use the filing frequency assigned to your account"
@@ -390,6 +390,26 @@
           "on": "2026-12-15"
         },
         "obligationType": "minimum_wage"
+      },
+      {
+        "id": "commercial-parking-tax",
+        "title": "Check Seattle commercial parking tax",
+        "description": "Commercial parking operators collect 14.5% through 2026 and 17% from January 1, 2027. File and remit to Seattle on your assigned schedule.",
+        "category": "filing",
+        "authority": "Seattle Department of Finance and Administrative Services",
+        "sources": ["wa-seattle-parking-tax"],
+        "appliesWhen": {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["812930"]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "check"
+        }
       }
     ]
   },
@@ -451,14 +471,14 @@
         "category": "license",
         "authority": "City of Tacoma Tax and License Division",
         "description": "The license term ends December 31. Pay or postmark the renewal by January 31, or the next day that is not a weekend or federal or city holiday. A state license does not replace this city license.",
-        "sources": ["cityoftacoma-04a91", "wa-tacoma-code"],
+        "sources": ["cityoftacoma-04a91", "wa-tacoma-code", "wa-tacoma-2027-fees"],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31;X-WEEKEND=NEXT-MONDAY",
           "text": "January 31 or the next business day"
         },
         "fee": {
           "basis": "varies",
-          "note": "The annual fee is tiered by gross receipts, from $37 under $12,000 up to $2,000 over $5,000,000."
+          "note": "Use the revenue-based 2027 fee schedule under Ordinance 29141, including a separate tier above $10 million."
         },
         "penalty": {
           "basis": "percent",

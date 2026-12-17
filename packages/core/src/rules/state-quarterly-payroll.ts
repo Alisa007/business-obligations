@@ -141,8 +141,11 @@ export const quarterlyPayrollReports: Partial<Record<Presence["state"], Quarterl
   },
   OR: {
     description:
-      "File the combined Form OQ in Frances Online. It reports Oregon withholding and unemployment insurance and, where applicable, transit taxes, the Workers’ Benefit Fund and Paid Leave Oregon. The Form OQ filing deadline does not replace an earlier withholding deposit deadline.",
-    url: ["https://www.oregon.gov/dor/programs/businesses/pages/withholding-and-payroll-tax.aspx"],
+      "File the combined Form OQ in Frances Online. In 2027 WBF/BEF is 2.4¢ per hour; employers pay at least 1.2¢. Earlier withholding deposits still apply.",
+    url: [
+      "https://www.oregon.gov/dor/programs/businesses/pages/withholding-and-payroll-tax.aspx",
+      "https://www.oregon.gov/DCBS/wbf/Pages/BOLI-Expenses-Fund-frequently-asked-questions.aspx",
+    ],
     formId: "OQ",
     weekendRollForward: true,
   },
