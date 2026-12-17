@@ -3668,9 +3668,9 @@
         "id": "los-angeles.local-air",
         "title": "Check the air district permit (Los Angeles County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Antelope Valley",
+        "authority": "South Coast AQMD or Antelope Valley AQMD, by location",
         "description": "The state's CalGOLD permit database lists a air district permit for Los Angeles County. Confirm with the agency whether your location and activity are covered.",
-        "sources": ["avaqmd-66c13"],
+        "sources": ["aqmd-south-coast-permits", "avaqmd-66c13"],
         "appliesWhen": {
           "field": "naics",
           "op": "startsWith",
@@ -3723,8 +3723,8 @@
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-09",
-          "level": "page_only"
+          "level": "page_only",
+          "on": "2026-12-16"
         }
       },
       {
@@ -3780,8 +3780,8 @@
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-09",
-          "level": "page_only"
+          "level": "page_only",
+          "on": "2026-12-16"
         }
       },
       {
@@ -3890,11 +3890,21 @@
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-12",
-          "level": "check"
+          "level": "check",
+          "on": "2026-12-16"
         },
         "obligationType": "other",
-        "requiresUnincorporatedLocation": true
+        "requiresUnincorporatedLocation": true,
+        "fee": {
+          "basis": "flat",
+          "amount": 90,
+          "note": "$90 a year for each fully covered unit or space, or $30 if partly covered (county page)."
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 10,
+          "note": "A 10% late fee may be added after September 30."
+        }
       },
       {
         "id": "residential-rental-habitability-inspections",
@@ -3926,8 +3936,8 @@
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-12",
-          "level": "check"
+          "level": "check",
+          "on": "2026-12-16"
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
@@ -3965,10 +3975,15 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-12",
-          "level": "check"
+          "level": "check",
+          "on": "2026-12-16"
         },
-        "obligationType": "food_permit"
+        "obligationType": "food_permit",
+        "penalty": {
+          "basis": "flat",
+          "amount": 50,
+          "note": "$50 or 25% of the permit fee, whichever is greater, for applications filed less than 14 days before the event."
+        }
       },
       {
         "id": "local-weights-device-registration",

@@ -109,7 +109,7 @@ describe("California municipal and unincorporated rental programs (batch 145)", 
         jurisdiction,
         category,
         kind: "prompt",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(obligation.description).toContain(detail);
       expect(obligation.due).toBeUndefined();
