@@ -20,7 +20,6 @@ const runTogether = (url: string) => {
 
 // No working replacement was found for these yet; remove each from the list as it is fixed.
 const KNOWN: string[] = [
-  "https://labor.nv.gov/Employer/Employer_Posters//Page/UI_Information_for_Employers",
   "https://stax.latax.la.gov/API//v1/UploadDocuments/853",
   "https://tax.utah.gov/business/corporate-income-tax/c-corp-tax//business/withholding-overview/withholding/",
   "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration//office/taxes/excise-tax-administration/sales-use-tax/sales-and-use-tax-faqs/",
@@ -40,6 +39,7 @@ test("no source address is two addresses run together", () => {
 
 // Replaced addresses that returned errors or the wrong program page (even with HTTP 200).
 const DEAD = [
+  "https://labor.nv.gov/Employer/Employer_Posters/",
   "https://tax.nv.gov/tax-types/commerce-tax//tax-types/sales-tax-use-tax/",
   "https://www.sos.ok.gov/business/default.aspx/business/fees.aspx",
   "https://www.sos.ok.gov/business/default.aspx/corp/tradeName.aspx?Ety=3",
