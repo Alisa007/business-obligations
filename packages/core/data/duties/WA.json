@@ -27,8 +27,8 @@
     "title": "Notify residents and regulators of a data breach within 30 days (Washington)",
     "category": "filing",
     "authority": "Washington Attorney General",
-    "description": "If personal information of residents of the state is acquired without authorization, notify affected residents within 30 days of discovering the breach and the Attorney General if more than 500 residents are affected (RCW 19.255.010). This is an event-driven duty, so it has no calendar date. Sources in the PR describe the state's rule in different words; check the statute for the exact trigger and content of the notice.",
-    "sources": ["atg-8d9b1"],
+    "description": "For a breach reasonably likely to harm consumers, notify affected Washington residents promptly and normally within 30 calendar days of discovery if unsecured personal data or the means to decipher secured data were or are reasonably believed to have been acquired. Notify the Attorney General if notice is required for more than 500 residents. If you hold someone else’s affected data, alert its owner or licensee immediately.",
+    "sources": ["atg-8d9b1", "wa-breach-rcw"],
     "schedule": {
       "frequency": "per_event"
     },
@@ -92,10 +92,10 @@
   {
     "id": "bo-classification-2027",
     "title": "Check Washington B&O tax classification",
-    "description": "Report gross receipts under the applicable state B&O line. Beginning January 1, 2027, manufacturing, wholesaling and certain other lines rise from 0.484% to 0.5%. Check the new reporting codes and assigned excise return schedule.",
+    "description": "On January 1, 2027, standard Washington retailing B&O rises from 0.471% to 0.5%; standard manufacturing, wholesaling and extracting rise from 0.484% to 0.5%. Verify your activity’s reporting code and any special rate.",
     "category": "filing",
     "authority": "Washington Department of Revenue",
-    "sources": ["wa-bo-2027"],
+    "sources": ["wa-bo-2027", "wa-bo-retail-rcw"],
     "schedule": {
       "frequency": "ongoing"
     },
@@ -106,7 +106,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["31", "32", "33", "42", "21", "323", "511", "5242", "624410"]
+      "value": ["31", "32", "33", "42", "44", "45", "21", "323", "511", "5242", "624410"]
     }
   },
   {
@@ -127,6 +127,95 @@
       "field": "naics",
       "op": "startsWith",
       "value": ["5415", "5418", "5613", "5616", "611"]
+    }
+  },
+  {
+    "id": "critical-access-pharmacy",
+    "title": "Check Washington critical access pharmacy B&O",
+    "description": "From January 1, 2027, qualifying independent critical access pharmacies report retail receipts at 0.138% on the dedicated B&O line. Verify eligibility with DOR; collect retail sales tax where required.",
+    "category": "filing",
+    "authority": "Washington Department of Revenue",
+    "sources": ["wa-critical-access-pharmacy"],
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    },
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "activities",
+          "op": "in",
+          "value": ["retail-pharmacy"]
+        },
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["456110"]
+        }
+      ]
+    }
+  },
+  {
+    "id": "prescription-drug-warehousing",
+    "title": "Check Washington prescription drug warehousing B&O",
+    "description": "Washington’s B&O rate for warehousing and reselling prescription drugs increases from 0.138% to 0.5% on January 1, 2027. Use the appropriate excise return line; ordinary warehousing uses its own classification.",
+    "category": "filing",
+    "authority": "Washington Department of Revenue",
+    "sources": ["wa-bo-2027"],
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    },
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["prescription-drug-warehousing-resale"]
+    }
+  },
+  {
+    "id": "peer-car-sharing-tax",
+    "title": "Check Washington peer-to-peer car-sharing tax",
+    "description": "From January 1, 2027, platforms collect 9.9% in addition to retail sales tax when the vehicle was bought using a reseller permit or approved exemption certificate. Keep owner declarations for five years and report on the separate excise return line.",
+    "category": "filing",
+    "authority": "Washington Department of Revenue",
+    "sources": ["wa-peer-car-sharing"],
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    },
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["peer-to-peer-car-sharing-platform"]
+    }
+  },
+  {
+    "id": "portable-battery-stewardship",
+    "title": "Check Washington battery stewardship participation",
+    "description": "Covered producers join an approved plan for portable batteries sold in or into Washington from January 1, 2027, and medium-format batteries from July 1, 2029. Retailer restrictions start July 2027 for portable batteries; confirm coverage and plan status with Ecology.",
+    "category": "registration",
+    "authority": "Washington Department of Ecology",
+    "sources": ["wa-portable-battery-ecology", "wa-portable-battery-wac"],
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    },
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["battery-stewardship-producer"]
     }
   }
 ]

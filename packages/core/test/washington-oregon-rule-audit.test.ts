@@ -18,7 +18,9 @@ const get = (p: BusinessProfile, title: RegExp) =>
 it.each([
   ["WA", "532111", /rental car tax/, "9.9%"],
   ["WA", "721110", /lodging tax location codes/, "5220"],
-  ["WA", "311111", /B&O tax classification/, "0.5%"],
+  ["WA", "311111", /B&O tax classification/, "0.484% to 0.5%"],
+  ["WA", "445110", /B&O tax classification/, "retailing B&O rises from 0.471% to 0.5%"],
+  ["WA", "459110", /B&O tax classification/, "retailing B&O rises from 0.471% to 0.5%"],
   ["WA", "541511", /retail sales tax on services/, "July 2026"],
   ["WA", undefined, /unclaimed property holder/, "60–180"],
   ["OR", "236220", /construction labor contractor licensing/, "January 1, 2027"],
