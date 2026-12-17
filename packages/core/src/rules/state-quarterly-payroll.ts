@@ -12,10 +12,10 @@ interface QuarterlyPayrollReport {
 export const quarterlyPayrollReports: Partial<Record<Presence["state"], QuarterlyPayrollReport>> = {
   AZ: {
     description:
-      "File Arizona’s UC-018 quarterly through the Tax and Wage System or another approved method. File a zero-wage report if no wages were paid in the quarter. The report and tax payment have the same due date.",
+      "File Arizona’s UC-018 quarterly through the Tax and Wage System or another approved method. File a zero-wage report if no wages were paid in the quarter. The report and tax payment have the same due date. For 2027 quarters, experience-rated employers allocate 3.15% of UI liability to the operating fund, not an extra charge; exclude that share from Form 940 credit.",
     url: [
       "https://des.az.gov/content/reporting-wages-and-paying-taxes-schedule",
-      "https://des.az.gov/content/arizona-unemployment-tax-and-wage-system-filing-tax-and-wage-reports",
+      "https://des.az.gov/services/employment/unemployment-employer/unemployment-insurance-operating-fund",
     ],
     formId: "UC-018",
     weekendRollForward: true,
