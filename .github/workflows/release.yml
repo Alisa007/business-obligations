@@ -277,3 +277,12 @@ jobs:
             console.log(log.slice(log.indexOf("\n", start) + 1, end < 0 ? undefined : end).trim());
           ' "$VERSION" > "$RUNNER_TEMP/notes.md"
           gh release create "v$VERSION" --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA"
+
+  # Use the exact published npm package, with no access to the npm publishing credentials.
+  publish-dataset:
+    needs: [plan, publish, tag]
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.publish.result == 'success' || needs.tag.result == 'success') }}
+    uses: ./.github/workflows/publish-dataset.yml
+    with:
+      version: ${{ needs.plan.outputs.version }}
+      execute: true
