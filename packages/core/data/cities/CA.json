@@ -78605,17 +78605,23 @@
         "title": "Obtain a Pacific Grove business license or tax certificate",
         "category": "license",
         "authority": "City of Pacific Grove Business License Division",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Pacific Grove for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
+        "description": "Pacific Grove requires every business, trade, profession or occupation operating in the city to get a business license and pay an annual business license tax. The tax is due by July 31 each year. A business improvement district assessment, 35% of the annual tax, is normally paid at the same time. The process differs for businesses inside and outside the city.",
         "sources": [
-          "pacificgrove-0118d"
+          "pacificgrove-0118d",
+          "pacificgrove-bl"
         ],
         "schedule": {
-          "frequency": "once"
+          "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=31"
         },
         "verified": {
-          "level": "listing"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "schedule",
+          "note": "Delinquent tax gets incremental penalties of up to 50% of the tax owed."
+        }
       },
       {
         "template": "city-ca-building-permit-2",
