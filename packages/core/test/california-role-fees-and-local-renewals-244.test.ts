@@ -30,7 +30,7 @@ const cases = [
   [
     "prepaid-mobile-telephony-retail",
     "Register and check surcharges for California prepaid wireless sales",
-    "911 and 988",
+    "$0.59 for 911",
     "https://cdtfa.ca.gov/industry/sellers-of-prepaid-mobile-telephony-services-and-telecommunication-service-suppliers/sellers.htm",
   ],
   [

@@ -221,6 +221,11 @@ export const ACTIVITIES = [
   "battery-stewardship-producer",
   "peer-to-peer-car-sharing-platform",
   "prescription-drug-warehousing-resale",
+  "alcohol-wholesale-supply",
+  "pharmacy-benefit-manager",
+  "disposable-vapor-device-supply",
+  "untaxed-digital-product-purchase",
+  "lithium-extraction",
 ] as const;
 
 export type Activity = (typeof ACTIVITIES)[number];
