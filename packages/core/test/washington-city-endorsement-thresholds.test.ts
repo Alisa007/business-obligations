@@ -24,6 +24,16 @@ const cases = [
   ["Chehalis", "Lewis", "chehalis", /\$50.*\$20.*\$4,000.*no city fee/],
   ["Airway Heights", "Spokane", "airway-heights", /\$50.*nine.*\$100.*ten.*\$4,000.*no general endorsement/],
   ["Anacortes", "Skagit", "anacortes", /\$40.*\$4,000.*no general endorsement.*registered with the state/],
+  ["Tumwater", "Thurston", "tumwater", "$20"],
+  ["Sequim", "Clallam", "sequim", "$56"],
+  ["Snohomish", "Snohomish", "snohomish", "$425"],
+  ["Aberdeen", "Grays Harbor", "aberdeen", "$100"],
+  ["Ellensburg", "Kittitas", "ellensburg", "$200"],
+  ["Ferndale", "Whatcom", "ferndale", "$136"],
+  ["Washougal", "Clark", "washougal", "$50"],
+  ["Battle Ground", "Clark", "battle-ground", "$121"],
+  ["Arlington", "Snohomish", "arlington", "$60"],
+  ["Oak Harbor", "Island", "oak-harbor", "$250"],
 ] as const;
 const profile = (city: string, county: string): BusinessProfile => ({
   state: "WA",
@@ -44,7 +54,8 @@ describe("Washington local endorsement thresholds and routes", () => {
         authority: `City of ${city}`,
         frequency: "annual",
         url: [`https://dor.wa.gov/manage-business/city-endorsements/${slug}`],
-        description: expect.stringMatching(details),
+        description:
+          typeof details === "string" ? expect.stringContaining(details) : expect.stringMatching(details),
       });
       expect(rows[0]?.nextDue).toBeUndefined();
       expect(result.items.some((i) => i.ruleId === "local.business-license")).toBe(false);
@@ -57,6 +68,9 @@ describe("Washington local endorsement thresholds and routes", () => {
       );
       expect(translated?.description).toContain("Use My DOR y renueve antes del vencimiento indicado.");
       expect(translated?.description).not.toContain("listed expiration");
+      if (typeof details === "string") {
+        expect(translated?.description).toContain(details);
+      }
       expect(
         evaluate({ ...p, inUnincorporatedArea: true }, { asOf }).items.some((i) => i.title === title),
       ).toBe(false);
