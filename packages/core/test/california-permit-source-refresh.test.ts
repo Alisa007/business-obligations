@@ -77,6 +77,6 @@ describe("California permit source refresh", () => {
       profiles("Los Angeles", "Los Angeles", { homeBased: true, activities: ["mehko"] }),
     ).items.find((x) => x.ruleId === "industry.california-home-food");
     expect(la?.description).not.toContain("Sacramento");
-    expect(la?.url.some((u) => u.includes("publichealth.lacounty.gov"))).toBe(true);
+    expect(la?.url.some((u) => new URL(u).hostname === "publichealth.lacounty.gov")).toBe(true);
   });
 });

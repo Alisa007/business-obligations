@@ -92,7 +92,7 @@ describe("Montana retail food licenses", () => {
     for (const c of COUNTY_JURISDICTIONS.filter((x) => x.state === "MT" && x.county !== "Beaverhead")) {
       for (const item of c.items.filter((x) => x.id.endsWith(".food-license"))) {
         expect(item.authority).not.toContain("Beaverhead");
-        expect(item.url?.every((u) => !u.includes("beaverheadcountymt.gov"))).toBe(true);
+        expect(item.url?.every((u) => !new URL(u).hostname.endsWith("beaverheadcountymt.gov"))).toBe(true);
       }
     }
     expect(
