@@ -5,6 +5,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Changed
+
+- **data:** Concord's rent registry and apartment business tax records carry the city's published per-unit fees.
+
 ## [0.24.0] - 2026-12-17
 
 ### Added
