@@ -1,3 +1,4 @@
+import { azPartnershipAuthority, azPartnershipFiling, azPartnershipForms } from "./arizona-partnerships";
 import { satisfies } from "../applicability";
 import { californiaNonprofit } from "./state-california-nonprofit";
 import { CA_FTB_NEXUS, caEntityTaxReason, californiaEntityTax } from "./state-california-entity-tax";
@@ -136,28 +137,33 @@ export const stateRules: Rule[] = [
     when: (p) => !p.isFormed && isSeparateEntity(p),
     items: (p) => {
       const s = info(p.formationState);
+      const az = azPartnershipFiling(p.formationState, p);
+      const authority = az ? azPartnershipAuthority : s.filing.name;
       return {
-        title: `File formation documents with the ${s.filing.name}`,
+        title: `File formation documents with the ${authority}`,
         category: "filing",
         jurisdiction: "state",
         state: p.formationState,
-        authority: s.filing.name,
-        description: isLlcSubtype(p)
-          ? "Articles of Organization (Certificate of Formation/Organization in some states)."
-          : p.entityType === "lp"
-            ? "Certificate of Limited Partnership."
-            : p.entityType === "llp"
-              ? "Statement/Certificate of Limited Liability Partnership registration."
-              : p.entityType === "nonprofit"
-                ? "Articles of Incorporation for a nonprofit corporation."
-                : p.entityType === "benefit_corp"
-                  ? "Articles of Incorporation stating benefit corporation status."
-                  : p.entityType === "pc"
-                    ? "Articles of Incorporation for a professional corporation."
-                    : "Articles of Incorporation (Certificate of Incorporation in some states).",
+        authority,
+        description:
+          az && p.entityType === "llp"
+            ? "Statement of qualification for a limited liability partnership."
+            : isLlcSubtype(p)
+              ? "Articles of Organization (Certificate of Formation/Organization in some states)."
+              : p.entityType === "lp"
+                ? "Certificate of Limited Partnership."
+                : p.entityType === "llp"
+                  ? "Statement/Certificate of Limited Liability Partnership registration."
+                  : p.entityType === "nonprofit"
+                    ? "Articles of Incorporation for a nonprofit corporation."
+                    : p.entityType === "benefit_corp"
+                      ? "Articles of Incorporation stating benefit corporation status."
+                      : p.entityType === "pc"
+                        ? "Articles of Incorporation for a professional corporation."
+                        : "Articles of Incorporation (Certificate of Incorporation in some states).",
         frequency: "once",
         reason: "Entity has not been formed yet",
-        ...formationFeeDetails(p, s.links.formation),
+        ...(az ? { url: [azPartnershipForms] } : formationFeeDetails(p, s.links.formation)),
       };
     },
   },
@@ -167,14 +173,28 @@ export const stateRules: Rule[] = [
     inputs: ["entityType", "formationState", "multistate"],
     when: isSeparateEntity,
     items: (p) =>
-      registeredIn(p).map((code) =>
-        registeredAgent(
+      registeredIn(p).flatMap((code) => {
+        const domestic = code === p.formationState;
+        // A foreign LP may elect a private agent; Arizona's Secretary of State is the statutory fallback.
+        if (code === "AZ" && !domestic && p.entityType === "lp") {
+          return [];
+        }
+        const item = registeredAgent(
           code,
-          code === p.formationState
+          domestic
             ? `${capitalized(ENTITY_NAMES[p.entityType])} formed in ${code}`
             : `Foreign registration in ${code} requires a local registered agent`,
-        ),
-      ),
+        );
+        return azPartnershipFiling(code, p)
+          ? {
+              ...item,
+              authority: azPartnershipAuthority,
+              description:
+                "Maintain the Arizona agent for service of process listed with the Secretary of State.",
+              url: [azPartnershipForms],
+            }
+          : item;
+      }),
   },
   {
     id: "state.foreign-qualification",
@@ -186,17 +206,21 @@ export const stateRules: Rule[] = [
         .filter((c) => c !== p.formationState)
         .map((code) => {
           const s = info(code);
+          const az = azPartnershipFiling(code, p);
           return {
             title: `Register as a foreign ${isLlcLike(p) ? "LLC" : "entity"} in ${s.name}`,
             category: "registration" as const,
             jurisdiction: "state" as const,
             state: code,
-            authority: s.filing.name,
-            description:
-              "Certificate of Authority / Foreign Registration, with a certificate of good standing from the formation state, required to do business here.",
+            authority: az ? azPartnershipAuthority : s.filing.name,
+            description: az
+              ? p.entityType === "lp"
+                ? "File the foreign limited partnership registration. A separate Arizona agent is optional; the Secretary of State is the statutory fallback for service of process."
+                : "File the statement of foreign qualification and list the Arizona agent for service of process."
+              : "Certificate of Authority / Foreign Registration, with a certificate of good standing from the formation state, required to do business here.",
             frequency: "once" as const,
             reason: `Formed in ${p.formationState} with employees or property in ${code}`,
-            url: s.links.formation,
+            url: az ? [azPartnershipForms] : s.links.formation,
           };
         }),
   },

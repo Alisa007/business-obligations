@@ -42,7 +42,7 @@ export const californiaIndustryWageChecks: Rule = {
         key: "health-care",
         title: "Check California's health care worker minimum wage",
         description:
-          "Use the state's wage schedule for the facility category and effective date, not one rate for all health care workers. The rules can cover patient care and support workers, including some contractor employees. Some facilities and roles are excluded. If you supply staff to a covered facility, check joint employment and the more-than-half-of-a-workweek test.",
+          "Use the state's wage schedule for the facility category and effective date, not one rate for all health care workers. The rules can cover patient care and support workers, including some contractor employees. Some facilities and roles are excluded. If you supply staff to a covered facility, check joint employment and the more-than-half-of-a-workweek test. For a covered exempt worker, the salary floor is the greater of 1.5 times the applicable health care wage or twice the statewide minimum wage, on a full-time basis. Duties still matter.",
         url: [
           "https://www.dir.ca.gov/dlse/Health-Care-Worker-Minimum-Wage-FAQ.htm",
           "https://www.dir.ca.gov/iwc/MW-2026-Supplement-Health-Care.pdf",

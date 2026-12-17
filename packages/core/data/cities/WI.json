@@ -11,6 +11,31 @@
     "idPrefix": "green-bay",
     "items": [
       {
+        "id": "direct-seller-stand",
+        "title": "Check Green Bay’s direct seller permit for your stand",
+        "description": "If selling from a nonpermanent stand in Green Bay, check the location-specific direct seller permit. Vendors already part of a farmers market or special event are exempt from this permit. Food sellers may also need the Brown County transient food license.",
+        "category": "license",
+        "authority": "City Clerk",
+        "sources": ["wi-green-bay-direct-seller"],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": ["sidewalk-vending"]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "check"
+        }
+      },
+      {
         "template": "city-local-licenses-2",
         "sources": ["greenbaywi-gov-clerk"]
       },
@@ -486,6 +511,40 @@
     },
     "idPrefix": "de-pere",
     "items": [
+      {
+        "id": "mobile-food-public-property",
+        "title": "Check De Pere’s mobile food truck license for public sites",
+        "description": "For a food truck using public property or the right-of-way in De Pere, apply to the City Clerk and provide a copy of your health license. The municipal license is valid July 1 through June 30. Confirm separate location or event approvals before operating.",
+        "category": "license",
+        "authority": "City Clerk",
+        "sources": ["wi-de-pere-food-truck"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["mobile-food"]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["722330"]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "check"
+        }
+      },
       {
         "template": "county-wi-retail-food-license",
         "sources": ["wi-food-de-pere"],

@@ -1,3 +1,4 @@
+import { azPartnershipAuthority, azPartnershipFiling, azPartnershipForms } from "./arizona-partnerships";
 import { countyLabel } from "../jurisdiction";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
 import { stateInfo as info } from "../data";
@@ -69,6 +70,7 @@ export const dissolutionRules: Rule[] = [
     when: (p) => when(p) && isSeparateEntity(p),
     items: (p) => {
       const s = info(p.formationState);
+      const az = azPartnershipFiling(p.formationState, p);
       const what =
         p.entityType === "lp"
           ? "certificate of cancellation of the limited partnership"
@@ -83,34 +85,39 @@ export const dissolutionRules: Rule[] = [
         category: "filing",
         jurisdiction: "state",
         state: p.formationState,
-        authority: s.filing.name,
+        authority: az ? azPartnershipAuthority : s.filing.name,
         description: caLlc
           ? "A California LLC that never operated may qualify for short-form cancellation (LLC-4/8) within 12 months of formation. Check the vote, assets, investor refunds, liabilities and final-return requirements. An eligible filing can avoid the first annual tax but does not refund amounts already paid."
           : `Ends the entity's existence in ${s.name}. Settle debts and distribute remaining assets in the order the statute requires; some states require tax clearance or final reports first.`,
         frequency: "once",
         reason: `Business is being dissolved (${dissolving(p)})`,
-        url: caLlc ? [...s.filing.url, "https://www.ftb.ca.gov/forms/misc/3556.html"] : s.filing.url,
+        url: az
+          ? [azPartnershipForms]
+          : caLlc
+            ? [...s.filing.url, "https://www.ftb.ca.gov/forms/misc/3556.html"]
+            : s.filing.url,
       };
     },
   },
   {
     id: "dissolution.foreign-withdrawal",
     description: "Withdraw foreign registrations in other states",
-    inputs: ["dissolutionDate", "multistate", "formationState"],
+    inputs: ["dissolutionDate", "multistate", "formationState", "entityType"],
     when: (p) => when(p) && isSeparateEntity(p) && foreignStates(p).length > 0,
     items: (p) =>
       foreignStates(p).map((code) => {
         const s = info(code);
+        const az = azPartnershipFiling(code, p);
         return {
           title: `Withdraw the foreign registration in ${s.name}`,
           category: "filing" as const,
           jurisdiction: "state" as const,
           state: code,
-          authority: s.filing.name,
+          authority: az ? azPartnershipAuthority : s.filing.name,
           description: `File a certificate or application of withdrawal so ${s.name} stops expecting annual reports and fees; final returns for the state's tax accounts come first.`,
           frequency: "once" as const,
           reason: `Entity is registered in ${code} and is being dissolved`,
-          url: s.filing.url,
+          url: az ? [azPartnershipForms] : s.filing.url,
         };
       }),
   },
