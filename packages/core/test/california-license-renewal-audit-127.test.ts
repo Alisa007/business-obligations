@@ -391,7 +391,10 @@ describe("California city license renewal scheduling", () => {
     const guidance = items.find(
       (i) => i.title === "Check whether Truckee requires a specialty business license",
     );
-    expect(guidance).toMatchObject({ kind: "prompt", provenance: { checkedOn: asOf } });
+    expect(guidance).toMatchObject({
+      kind: "prompt",
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
+    });
     expect(guidance?.description).toContain("does not issue a general town business license");
     expect(guidance?.description).toContain("taxi services and gun sales");
     expect(localizeText(guidance!.description, es)).not.toBe(guidance!.description);

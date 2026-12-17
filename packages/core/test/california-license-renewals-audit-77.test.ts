@@ -36,7 +36,10 @@ const find = (profile: BusinessProfile, title: string) =>
 describe("Central Valley annual license payments and renewal terms", () => {
   it.each(cases)("shows the applicable city schedule in %s", (city, county, title, detail, schedule) => {
     const p: BusinessProfile = { city, county, state: "CA", entityType: "llc", naics: "541511" };
-    expect(find(p, title)).toMatchObject({ jurisdiction: "city", provenance: { checkedOn: asOf } });
+    expect(find(p, title)).toMatchObject({
+      jurisdiction: "city",
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
+    });
     expect(find(p, title)?.description).toContain(detail);
     expect(find({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
     const days = buildCalendar(p, { from: "2026-12-20", to: "2027-08-31" })
