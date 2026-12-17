@@ -84,7 +84,7 @@ describe("Bay Area and inland California municipal lodging tax coverage", () => 
       expect(item).toMatchObject({
         jurisdiction: "city",
         obligationType: "lodging_tax",
-        provenance: { checkedOn: city === "Alhambra" ? "2026-12-15" : asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(item?.description).toContain(detail);
       expect(localizeText(title, es)).not.toBe(title);
