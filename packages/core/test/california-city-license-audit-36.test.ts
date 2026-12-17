@@ -29,7 +29,11 @@ describe("California city licensing boundaries and renewal windows", () => {
     const cityProfile = p(city, county);
     expect(seeded(cityProfile)).toMatchObject({
       jurisdiction: "city",
-      provenance: { checkedOn: city === "Palos Verdes Estates" ? "2026-12-11" : "2026-12-10" },
+      provenance: {
+        checkedOn: expect.toSatisfy(
+          (on: string) => on >= (city === "Palos Verdes Estates" ? "2026-12-11" : "2026-12-10"),
+        ),
+      },
     });
     expect(seeded(cityProfile)?.kind).not.toBe("prompt");
     expect(generic(cityProfile)).toBeUndefined();

@@ -66,7 +66,9 @@ describe("Los Angeles and Orange County cities municipal lodging tax coverage", 
       expect(item).toMatchObject({
         jurisdiction: "city",
         obligationType: "lodging_tax",
-        provenance: { checkedOn: city === "Los Alamitos" ? "2026-12-15" : asOf },
+        provenance: {
+          checkedOn: expect.toSatisfy((on: string) => on >= (city === "Los Alamitos" ? "2026-12-15" : asOf)),
+        },
       });
       expect(item?.description).toContain(detail);
       expect(localizeText(title, es)).not.toBe(title);

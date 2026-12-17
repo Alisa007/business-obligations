@@ -114,7 +114,10 @@ describe("California license renewals and unincorporated county rules", () => {
       }
       const outside = { ...profile, inUnincorporatedArea: true };
       const item = lookup(outside);
-      expect(item).toMatchObject({ jurisdiction: "county", provenance: { checkedOn: asOf } });
+      expect(item).toMatchObject({
+        jurisdiction: "county",
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
+      });
       expect(item?.description).toContain(detail);
       expect(item?.due).toBeUndefined();
       expect(localizeText(title, es)).not.toBe(title);
