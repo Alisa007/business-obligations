@@ -196,20 +196,50 @@ export function packedMessages(texts: readonly (string | null)[]): string {
   }
   // The catalog's sorted messages often share long starts. Encode the prefix length relative to the
   // preceding message. Keep plain strings for small or irregular catalogs where the decoder costs more.
-  const encoded = texts.map((text, i) => {
+  const prefixes = texts.map((text, i) => {
     const value = text ?? "";
     const prev = texts[i - 1] ?? "";
     let prefix = 0;
     while (prefix < value.length && value[prefix] === prev[prefix]) {
       prefix++;
     }
-    return prefix >= 16 ? `^${prefix.toString(36)}:${value.slice(prefix)}` : value;
+    return prefix;
   });
-  const front = `(()=>{let p="";return ${JSON.stringify(encoded.join(separator))}.split("~").map(s=>{
-    if(s[0]==="^"){const i=s.indexOf(":");s=p.slice(0,parseInt(s.slice(1,i),36))+s.slice(i+1);}
-    return p=s;
-  });})()`;
-  return gzipSync(front).length < gzipSync(plain).length ? front : plain;
+  let smallest = plain;
+  let bytes = gzipSync(plain).length;
+  for (const minimum of [4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48]) {
+    const encoded = texts.map((text, i) => {
+      const value = text ?? "";
+      const prefix = prefixes[i]!;
+      return prefix >= minimum ? `^${prefix.toString(36)}:${value.slice(prefix)}` : value;
+    });
+    const front = `(()=>{let p="";return ${JSON.stringify(encoded.join(separator))}.split("~").map(s=>{
+      if(s[0]==="^"){const i=s.indexOf(":");s=p.slice(0,parseInt(s.slice(1,i),36))+s.slice(i+1);}
+      return p=s;
+    });})()`;
+    const size = gzipSync(front).length;
+    if (size < bytes) {
+      smallest = front;
+      bytes = size;
+    }
+    // Two base-36 digits cover common long prefixes and avoid a delimiter per reference.
+    // Fall back to the variable-width encoding for longer strings.
+    if (prefixes.every((prefix) => prefix < 1296)) {
+      const fixed = texts.map((text, i) => {
+        const value = text ?? "";
+        const prefix = prefixes[i]!;
+        return prefix >= minimum ? `^${prefix.toString(36).padStart(2, "0")}${value.slice(prefix)}` : value;
+      });
+      const fixedFront = `(()=>{let p="";return ${JSON.stringify(fixed.join(separator))}.split("~").map(s=>
+        p=s[0]==="^"?p.slice(0,parseInt(s.slice(1,3),36))+s.slice(3):s);})()`;
+      const fixedSize = gzipSync(fixedFront).length;
+      if (fixedSize < bytes) {
+        smallest = fixedFront;
+        bytes = fixedSize;
+      }
+    }
+  }
+  return smallest;
 }
 
 /**
