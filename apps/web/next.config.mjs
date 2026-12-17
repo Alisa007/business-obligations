@@ -13,6 +13,8 @@ const basePath = process.env.BASE_PATH ?? "";
 /** @type {import('next').NextConfig} */
 export default {
   output: "export",
+  // The browser tests build a second copy, with analytics switched on, beside the first.
+  distDir: process.env.NEXT_DIST_DIR || undefined,
   basePath,
   assetPrefix: basePath || undefined,
   images: { unoptimized: true },
