@@ -47,7 +47,7 @@ console.log(results);
 if (results.some(({ status }) => status === "failed")) process.exitCode = 1;
 ```
 
-Use `platforms: "all"` and configure all seven targets to publish everywhere. The default invocation is a dry run:
+Use `platforms: "all"` and configure all ten targets to publish everywhere. The default invocation is a dry run:
 it validates and reads only the explicitly listed local files, checks that target configuration objects exist, and
 never invokes subprocesses or HTTP. It does not verify credentials or remote validation rules. Results are
 `planned`, `published`, `submitted` (accepted or processing, not independently verified as publicly visible), or
@@ -58,15 +58,18 @@ never invokes subprocesses or HTTP. It does not verify credentials or remote val
 Create accounts and API credentials through the provider first. Use environment secrets in CI rather than committing
 credentials. Set up the proper public repository, account, metadata, category and license before a live publication.
 
-| Target        | Options                                                                                                                      | Version/update strategy                                                                                                          |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Hugging Face  | `token`, `repo` (owner/name), optional `license`                                                                             | Set `existing: true` to upload to an existing public dataset.                                                                    |
-| Kaggle        | `username`, `key` (legacy API key), `repo`, Kaggle `license` ID                                                              | Set `existing: true` to create a new version of an existing public dataset.                                                      |
-| GitHub        | `token`, public `repo`, optional `tag`                                                                                       | Each version creates a draft release, uploads assets and publishes it. Existing tags/releases are not overwritten automatically. |
-| Zenodo        | `token`, optional `sandbox`, license ID, `previousId` or `draftId`                                                           | `previousId` opens a new version; `draftId` resumes a target draft. Previous files not replaced by name may remain.              |
-| Figshare      | `token`, `licenseId`, `categoryIds`, optional `draftId`                                                                      | New record by default; supply an existing draft to complete it.                                                                  |
-| Dataverse     | `token`, `collection`, `contactEmail`, `subject`, `licenseName`, `licenseUri`, optional `server`, `datasetId`, `versionType` | `datasetId` adds files and publishes a new major/minor version; existing same-name files may need manual replacement.            |
-| Mendeley Data | user OAuth `token`, `licenseId`, `categoryIds`, optional `draftId`                                                           | Supply an existing editable draft for updates. Client registration and moderation may apply.                                     |
+| Target        | Options                                                                                                                      | Version/update strategy                                                                                                                                                                                               |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hugging Face  | `token`, `repo` (owner/name), optional `license`                                                                             | Set `existing: true` to upload to an existing public dataset.                                                                                                                                                         |
+| Kaggle        | `username`, `key` (legacy API key), `repo`, Kaggle `license` ID                                                              | Set `existing: true` to create a new version of an existing public dataset.                                                                                                                                           |
+| GitHub        | `token`, public `repo`, optional `tag`                                                                                       | Each version creates a draft release, uploads assets and publishes it. Existing tags/releases are not overwritten automatically.                                                                                      |
+| Zenodo        | `token`, optional `sandbox`, license ID, `previousId` or `draftId`                                                           | `previousId` opens a new version; `draftId` resumes a target draft. Previous files not replaced by name may remain.                                                                                                   |
+| Figshare      | `token`, `licenseId`, `categoryIds`, optional `draftId`                                                                      | New record by default; supply an existing draft to complete it.                                                                                                                                                       |
+| Dataverse     | `token`, `collection`, `contactEmail`, `subject`, `licenseName`, `licenseUri`, optional `server`, `datasetId`, `versionType` | `datasetId` adds files and publishes a new major/minor version; existing same-name files may need manual replacement.                                                                                                 |
+| Mendeley Data | user OAuth `token`, `licenseId`, `categoryIds`, optional `draftId`                                                           | Supply an existing editable draft for updates. Client registration and moderation may apply.                                                                                                                          |
+| OSF           | `token`, optional `projectId`, `publishExistingPrivate`, `replaceExistingFiles`                                              | Creates a private project, uploads files, then makes it public. Existing projects must be dedicated to the dataset. Replacement is opt-in; existing private projects are never made public without explicit approval. |
+| OpenML        | `apiKey`, stable `name` slug, optional `file`, `defaultTarget`, `sandbox`                                                    | Publishes one ARFF file from the explicit dataset list as a new processed dataset version. Use the same name and new version label.                                                                                   |
+| DagsHub       | `token`, existing public `repo`, optional `branch`, `replaceExistingFiles`                                                   | Commits data and generated README to a public repository. Replacement requires explicit opt-in and uses the current branch SHA as a write lease.                                                                      |
 
 The callers retain control of remote identifiers and can persist them via `onCheckpoint` immediately after draft
 creation. Do not blindly retry a failed create/publish request: inspect the saved draft ID and remote state first to
@@ -79,6 +82,20 @@ changed. Ensure you have permission to redistribute the dataset, choose the corr
 exclude private information. File names are flat, unique and explicit; generated card/metadata names are reserved.
 Uploads are buffered in memory, so use modest-sized datasets. Only HTTPS endpoints are accepted.
 
+### OpenML format and public-project safety
+
+OpenML's v1 API accepts a single ARFF table and XML metadata. Include an ARFF file in `files` along with the CSV/JSON
+exports when using `platforms: "all"`. Set `openml.file` to the remote filename if more than one ARFF is present. Only
+the selected ARFF is uploaded to OpenML, while the other providers receive the full list. OpenML requires Basic Latin
+metadata and a slug without spaces; it may process/validate the table asynchronously.
+
+OSF creates a private project first and only changes the public flag after all uploads succeed. If resuming a private
+project after a partial failure, explicitly set `publishExistingPrivate: true` **only after reviewing all project
+contents**. Existing public projects are updated in place; `replaceExistingFiles: true` permits same-name file
+replacement. DagsHub requires a dedicated, initialized public repository. Use `replaceExistingFiles: true` when its
+README or data files already exist; Git-backed uploads are intended for modest-sized data. The OSF project and
+DagsHub README describe the dataset license, but do not modify project-level license settings.
+
 ## API references
 
 - [Hugging Face dataset CLI](https://huggingface.co/docs/datasets/share)
@@ -88,6 +105,9 @@ Uploads are buffered in memory, so use modest-sized datasets. Only HTTPS endpoin
 - [Figshare API v2](https://docs.figshare.com/v2/)
 - [Dataverse native API](https://guides.dataverse.org/en/latest/api/native-api.html)
 - [Mendeley Data API](https://data.mendeley.com/api/docs/) and [draft dataset operations](https://dev.mendeley.com/methods/)
+- [OSF API v2](https://developer.osf.io/) and [Waterbutler file operations](https://github.com/CenterForOpenScience/waterbutler/blob/develop/docs/api.rst)
+- [OpenML data upload metadata](https://docs.openml.org/contributing/clients/metadata_definition/)
+- [DagsHub API](https://dagshub.com/docs/api/)
 
 ## Verification
 

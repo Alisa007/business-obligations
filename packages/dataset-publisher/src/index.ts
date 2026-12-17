@@ -1,4 +1,5 @@
 import * as adapters from "./adapters.js";
+import * as extraAdapters from "./extra-adapters.js";
 import { contextFor, prepare } from "./shared.js";
 import { platforms } from "./types.js";
 import type { Dataset, Publication, PublishOptions } from "./types.js";
@@ -61,6 +62,15 @@ export async function publishDataset(dataset: Dataset, options: PublishOptions):
           break;
         case "mendeley":
           result = await adapters.mendeley(ctx, target.mendeley!);
+          break;
+        case "osf":
+          result = await extraAdapters.osf(ctx, target.osf!);
+          break;
+        case "openml":
+          result = await extraAdapters.openml(ctx, target.openml!);
+          break;
+        case "dagshub":
+          result = await extraAdapters.dagshub(ctx, target.dagshub!);
           break;
       }
       results.push({ platform, ...result });

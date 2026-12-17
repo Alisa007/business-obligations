@@ -37,6 +37,9 @@ const targets = {
     licenseUri: "https://creativecommons.org/licenses/by/4.0/",
   },
   mendeley: { token: "md-token", licenseId: "cc-by", categoryIds: ["category"] },
+  osf: { token: "osf-token" },
+  openml: { apiKey: "oml-token", name: "us-licenses" },
+  dagshub: { token: "dagshub-token", repo: "owner/licenses" },
 };
 
 function mockFetch(steps) {
@@ -386,4 +389,204 @@ test("missing targets are reported independently during planning", async (t) => 
     result.map(({ status }) => status),
     ["planned", "failed"],
   );
+});
+
+test("OSF creates a private project, uploads the explicit files, then makes it public", async (t) => {
+  const dataset = await fixture(t);
+  const base = "https://api.osf.io/v2/nodes/";
+  const project = { data: { id: "abc12", attributes: { public: false } } };
+  const steps = [
+    [
+      "POST",
+      base,
+      project,
+      (init) => {
+        const attr = jsonBody(init).data.attributes;
+        assert.equal(attr.public, false);
+        checkSource(attr.description);
+      },
+    ],
+    [
+      "PUT",
+      "https://files.osf.io/v1/resources/abc12/providers/osfstorage/?kind=file&name=sample.csv&conflict=warn",
+      undefined,
+      (init) => assert.match(Buffer.from(init.body).toString(), /Oakland/),
+      201,
+    ],
+    [
+      "PATCH",
+      `${base}abc12/`,
+      { data: { id: "abc12", attributes: { public: true } } },
+      (init) => assert.equal(jsonBody(init).data.attributes.public, true),
+    ],
+  ];
+  const result = await publishDataset(dataset, {
+    platforms: ["osf"],
+    targets,
+    execute: true,
+    fetch: mockFetch(steps),
+  });
+  assert.equal(result[0].status, "published");
+  assert.equal(result[0].url, "https://osf.io/abc12/");
+  assert.equal(steps.length, 0);
+});
+
+test("OSF never exposes an existing private project's contents without explicit approval", async (t) => {
+  const dataset = await fixture(t);
+  const steps = [
+    ["GET", "https://api.osf.io/v2/nodes/abc12/", { data: { id: "abc12", attributes: { public: false } } }],
+  ];
+  const result = await publishDataset(dataset, {
+    platforms: ["osf"],
+    targets: { osf: { ...targets.osf, projectId: "abc12" } },
+    execute: true,
+    fetch: mockFetch(steps),
+  });
+  assert.equal(result[0].status, "failed");
+  assert.match(result[0].error, /private OSF project/);
+  assert.equal(steps.length, 0);
+});
+
+test("OSF resumes a reviewed private project and explicitly replaces files", async (t) => {
+  const dataset = await fixture(t);
+  const base = "https://api.osf.io/v2/nodes/abc12/";
+  const steps = [
+    ["GET", base, { data: { id: "abc12", attributes: { public: false } } }],
+    [
+      "PUT",
+      "https://files.osf.io/v1/resources/abc12/providers/osfstorage/?kind=file&name=sample.csv&conflict=replace",
+      undefined,
+    ],
+    ["PATCH", base, { data: { id: "abc12", attributes: { public: true } } }],
+  ];
+  const result = await publishDataset(dataset, {
+    platforms: ["osf"],
+    targets: {
+      osf: { ...targets.osf, projectId: "abc12", publishExistingPrivate: true, replaceExistingFiles: true },
+    },
+    execute: true,
+    fetch: mockFetch(steps),
+  });
+  assert.equal(result[0].status, "published");
+  assert.equal(steps.length, 0);
+});
+
+test("OpenML sends only a selected ARFF table and ordered XML metadata, using the sandbox when requested", async (t) => {
+  const dataset = await fixture(t);
+  const path = join(dataset.files[0], "..", "sample.arff");
+  await writeFile(path, "@RELATION licensing\n@ATTRIBUTE fee NUMERIC\n@DATA\n10\n");
+  dataset.files.push(path);
+  dataset.description += " & <test>";
+  const steps = [
+    [
+      "POST",
+      "https://test.openml.org/api/v1/json/data",
+      { upload_data_set: { id: "123" } },
+      async (init) => {
+        const form = init.body;
+        assert.equal(form.get("api_key"), "oml-token");
+        assert.equal(form.get("dataset").name, "sample.arff");
+        assert.match(await form.get("dataset").text(), /@RELATION licensing/);
+        assert.equal(form.getAll("dataset").length, 1);
+        const xml = await form.get("description").text();
+        checkSource(xml);
+        assert.match(xml, /&amp; &lt;test&gt;/);
+        assert.match(xml, /<oml:format>arff<\/oml:format>/);
+        assert.match(xml, /<oml:visibility>public<\/oml:visibility>/);
+      },
+    ],
+  ];
+  const result = await publishDataset(dataset, {
+    platforms: ["openml"],
+    targets: { openml: { ...targets.openml, sandbox: true, file: "sample.arff" } },
+    execute: true,
+    fetch: mockFetch(steps),
+  });
+  assert.equal(result[0].status, "submitted");
+  assert.equal(result[0].url, "https://test.openml.org/d/123");
+  assert.equal(steps.length, 0);
+});
+
+test("OpenML refuses non-ARFF files rather than uploading incompatible content", async (t) => {
+  const dataset = await fixture(t);
+  const result = await publishDataset(dataset, {
+    platforms: ["openml"],
+    targets,
+    execute: true,
+    fetch: () => assert.fail("network"),
+  });
+  assert.equal(result[0].status, "failed");
+  assert.match(result[0].error, /ARFF/);
+});
+
+test("DagsHub commits data and source-attributed README together to public repository", async (t) => {
+  const dataset = await fixture(t);
+  const base = "https://dagshub.com/api/v1/repos/owner/licenses";
+  const steps = [
+    ["GET", base, { private: false, default_branch: "main" }],
+    [
+      "PUT",
+      `${base}/content/main/`,
+      undefined,
+      async (init) => {
+        const form = init.body;
+        assert.equal(form.get("commit_choice"), "direct");
+        assert.equal(form.get("last_commit"), null);
+        const files = form.getAll("files");
+        assert.deepEqual(
+          files.map((f) => f.name),
+          ["sample.csv", "README.md"],
+        );
+        checkSource(await files[1].text());
+        assert.equal(init.headers.get("Authorization"), "Bearer dagshub-token");
+      },
+    ],
+  ];
+  const result = await publishDataset(dataset, {
+    platforms: ["dagshub"],
+    targets,
+    execute: true,
+    fetch: mockFetch(steps),
+  });
+  assert.equal(result[0].status, "published");
+  assert.equal(steps.length, 0);
+});
+
+test("DagsHub protects an explicit file replacement with the branch SHA", async (t) => {
+  const dataset = await fixture(t);
+  const base = "https://dagshub.com/api/v1/repos/owner/licenses";
+  const steps = [
+    ["GET", base, { private: false, default_branch: "main" }],
+    ["GET", `${base}/branches/main`, { commit: { id: "head-sha" } }],
+    [
+      "PUT",
+      `${base}/content/main/`,
+      undefined,
+      (init) => assert.equal(init.body.get("last_commit"), "head-sha"),
+    ],
+  ];
+  const result = await publishDataset(dataset, {
+    platforms: ["dagshub"],
+    targets: { dagshub: { ...targets.dagshub, replaceExistingFiles: true } },
+    execute: true,
+    fetch: mockFetch(steps),
+  });
+  assert.equal(result[0].status, "published");
+  assert.equal(steps.length, 0);
+});
+
+test("DagsHub refuses private repositories", async (t) => {
+  const dataset = await fixture(t);
+  const steps = [
+    ["GET", "https://dagshub.com/api/v1/repos/owner/licenses", { private: true, default_branch: "main" }],
+  ];
+  const result = await publishDataset(dataset, {
+    platforms: ["dagshub"],
+    targets,
+    execute: true,
+    fetch: mockFetch(steps),
+  });
+  assert.equal(result[0].status, "failed");
+  assert.match(result[0].error, /public repository/);
+  assert.equal(steps.length, 0);
 });
