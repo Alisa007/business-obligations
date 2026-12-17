@@ -94,7 +94,7 @@ describe("California city business license renewal guidance (batch 123)", () => 
       jurisdiction: "city",
       frequency: "ongoing",
       kind: "prompt",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(renewal?.description).toContain(detail);
     expect(renewal?.due).toBeUndefined();

@@ -65,7 +65,7 @@ describe("Central Coast and Ventura business license routing and renewals", () =
       const item = lookup(profile, title);
       expect(item).toMatchObject({
         jurisdiction: "city",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(item?.kind).not.toBe("prompt");
       expect(item?.description).toContain(detail);

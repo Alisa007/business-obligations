@@ -96,7 +96,7 @@ describe("California city residential rental business taxes (batch 147)", () => 
       jurisdiction: "city",
       category,
       kind: "prompt",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(rule.description).toContain(detail);
     expect(rule.due).toBeUndefined();

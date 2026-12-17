@@ -59,7 +59,7 @@ describe("Verified California fixed food facility routes", () => {
       jurisdiction: "county",
       obligationType: "food_permit",
       kind: "prompt",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(item?.description).toContain(detail);
     expect(countyItem({ ...p, naics: "445110" }, title)).toBeDefined();

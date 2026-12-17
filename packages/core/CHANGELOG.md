@@ -5,6 +5,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Changed
+
+- **data:** Concord's rent registry and apartment business tax records carry the city's published per-unit fees.
+
 ## [0.24.0] - 2026-12-17
 
 ### Added
@@ -31,6 +35,12 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - **data:** confirmed city license figures in Los Angeles, Orange and San Diego counties against city codes and documents, and replaced Chula Vista's dead source.
 - **data:** Ventura's business license penalty now includes the municipal code's monthly penalty alongside the fee schedule's late charges; Sacramento, Visalia, Santa Rosa, San Pablo and Oxnard figures were confirmed.
 - **data:** Metairie (LA), Spring (TX) and Canyon Country (CA) are recorded in `scripts/local-skip.json` as unincorporated communities or neighbourhoods, not cities; Canyon Country's unverified city entry is removed, and no city is seeded for them.
+- **data:** Los Angeles County shows its published rent registry fee and late fees, and its air permit prompt names the South Coast district as well as Antelope Valley.
+- **data:** re-checked California county air district, weights and measures and hazardous materials records against their state sources, and added Alameda County's business license fee.
+- **data:** Fresno County's cottage food fees and El Dorado County's change-of-ownership fee now show, from the county pages.
+- **data:** California breweries, wineries and distilleries now see TTB's 75-day permit service goal, and the opening estimate allows for it.
+- **data:** Madera County's business license record now names the office that takes applications and its changed renewal cycles.
+- **data:** Antioch's business license records carry the city's July 2026 fees and its published 2 to 4 week approval time, which the opening estimate now counts.
 
 ### Added
 

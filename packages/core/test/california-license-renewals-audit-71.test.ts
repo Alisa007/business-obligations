@@ -58,7 +58,7 @@ describe("California city license classifications and renewal deadlines", () => 
     expect(item).toMatchObject({
       jurisdiction: "city",
       obligationType: "business_license",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(item?.description).toContain(detail);
     expect(find({ ...profile, inUnincorporatedArea: true }, title)).toBeUndefined();

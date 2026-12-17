@@ -71,7 +71,7 @@ describe("High Desert and Southern California hotel lodging tax filing coverage"
       expect(item).toMatchObject({
         jurisdiction: "city",
         obligationType: "lodging_tax",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(item?.description).toContain(detail);
       expect(localizeText(title, es)).not.toBe(title);

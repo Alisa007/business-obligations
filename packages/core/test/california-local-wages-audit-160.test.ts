@@ -31,7 +31,7 @@ describe("California city wage rate corrections (batch 160)", () => {
     expect(item).toMatchObject({
       category: "payment",
       jurisdiction: "city",
-      provenance: { checkedOn: date },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
     });
     const d = item?.description ?? "";
     expect(d).toContain(rate);

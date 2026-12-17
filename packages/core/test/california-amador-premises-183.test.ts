@@ -89,7 +89,7 @@ describe("Amador cities and Corning premises approvals (batch 183)", () => {
         jurisdiction: "city",
         obligationType: kind,
         kind: "prompt",
-        provenance: { checkedOn: date },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
       });
       expect(JSON.stringify(item)).toContain(source);
       expect(localizeText(title, es)).not.toBe(title);

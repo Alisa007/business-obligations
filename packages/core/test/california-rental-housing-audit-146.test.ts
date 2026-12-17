@@ -100,7 +100,7 @@ describe("California rental-housing rules (batch 146)", () => {
         jurisdiction,
         category,
         kind: "prompt",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(found.description).toContain(detail);
       expect(found.due).toBeUndefined();

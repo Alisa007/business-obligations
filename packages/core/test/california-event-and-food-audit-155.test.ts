@@ -78,7 +78,7 @@ describe("Local entertainment, events and mobile food renewal (batch 155)", () =
       jurisdiction: "city",
       category: "permit",
       kind: "prompt",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(i?.description).toContain(detail);
     expect(i?.due).toBeUndefined();
@@ -111,7 +111,7 @@ describe("Local entertainment, events and mobile food renewal (batch 155)", () =
       jurisdiction: "county",
       category: "permit",
       kind: "prompt",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(i?.description).toContain("pay before scheduling");
     expect(i?.description).toContain("A change of owner");

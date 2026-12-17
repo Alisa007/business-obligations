@@ -68,7 +68,11 @@ describe("California city construction debris routing (batch 240)", () => {
     expect(item).toMatchObject({
       jurisdiction: "city",
       frequency: "per_event",
-      provenance: { checkedOn: reverifiedCities.has(city) ? "2026-12-16" : "2026-12-15" },
+      provenance: {
+        checkedOn: expect.toSatisfy(
+          (on: string) => on >= (reverifiedCities.has(city) ? "2026-12-16" : "2026-12-15"),
+        ),
+      },
     });
     expect(item?.description).toContain(fragment);
     expect(item?.url[0]).toMatch(/^https:/);

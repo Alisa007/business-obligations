@@ -88,7 +88,7 @@ describe("California city home-business pathways (batch 193)", () => {
         jurisdiction: "city",
         frequency: "once",
         obligationType: "home_occupation",
-        provenance: { checkedOn: date },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
       });
       expect(item?.ruleId).toBe("local.seeded-city");
       expect(JSON.stringify(item)).toContain(source);

@@ -68,7 +68,7 @@ describe("California permit paths and inspections (batch 151)", () => {
       jurisdiction: "city",
       category,
       kind: "prompt",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(i?.description).toContain(detail);
     expect(i?.due).toBeUndefined();

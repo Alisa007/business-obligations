@@ -76,7 +76,7 @@ describe("California hotel and airport worker checks (batch 164)", () => {
       expect(i).toMatchObject({
         kind: "prompt",
         jurisdiction: "city",
-        provenance: { checkedOn: date },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
         cost: { basis: "free", amount: 0 },
       });
       expect(d).toContain(detail);

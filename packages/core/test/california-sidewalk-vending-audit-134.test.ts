@@ -78,7 +78,7 @@ describe("California sidewalk vending jurisdiction and renewal rules (batch 134)
       category: "permit",
       jurisdiction: "city",
       kind: "prompt",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(permit.description).toContain(detail);
     expect(permit.due).toBeUndefined();

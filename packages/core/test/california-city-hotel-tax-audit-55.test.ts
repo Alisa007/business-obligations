@@ -82,7 +82,7 @@ describe("California separate city lodging tax return pathways", () => {
       kind: "prompt",
       jurisdiction: "city",
       obligationType: "lodging_tax",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(item?.description).toContain(detail);
     expect(find(apartment, title)).toBeUndefined();

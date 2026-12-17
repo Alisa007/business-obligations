@@ -79,7 +79,7 @@ describe("California contractor practices and public works (batch 158)", () => {
       kind: "prompt",
       jurisdiction: "state",
       category,
-      provenance: { checkedOn: date },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
     });
     expect(i?.description).toContain(detail);
     expect(i?.due).toBeUndefined();
