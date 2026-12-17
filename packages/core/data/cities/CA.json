@@ -13938,8 +13938,8 @@
           }
         },
         "verified": {
-          "on": "2026-12-11",
-          "level": "page_only"
+          "level": "page_only",
+          "on": "2026-12-16"
         },
         "obligationType": "business_license"
       },
@@ -14561,8 +14561,8 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-12",
-          "level": "page_only"
+          "level": "page_only",
+          "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
       },
@@ -14787,8 +14787,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-13",
-          "level": "page_only"
+          "level": "page_only",
+          "on": "2026-12-16"
         },
         "obligationType": "zoning"
       },
@@ -21692,8 +21692,8 @@
           "note": "10% of the tax if unpaid after July 31 and 40% if unpaid through August 31 (per compliance-service listings; confirm with the city)."
         },
         "verified": {
-          "on": "2026-12-11",
-          "level": "page_only"
+          "level": "page_only",
+          "on": "2026-12-16"
         },
         "obligationType": "business_license"
       },
@@ -84502,7 +84502,7 @@
         "title": "Obtain a City of Tehama business license for contracting work",
         "category": "license",
         "authority": "City of Tehama",
-        "description": "The city's flood and property repair guidance requires contractors to have a City of Tehama business license as well as the applicable county or trade credentials. Confirm the license procedure with City Hall; this source does not establish a general license requirement for unrelated businesses.",
+        "description": "The city's flood and property repair guidance requires contractors to have a City of Tehama business license as well as the applicable county or trade credentials. Confirm the license procedure with City Hall.",
         "sources": [
           "ca-481fe3"
         ],
@@ -84533,13 +84533,13 @@
         "obligationType": "business_license"
       },
       {
-        "id": "general-license-verification",
-        "title": "Confirm the City of Tehama general business license requirement",
+        "id": "business-license",
+        "title": "Get a City of Tehama business license",
         "category": "license",
         "authority": "City of Tehama City Clerk",
-        "description": "Ask the City Clerk whether your business needs a city license and obtain the current application, exemptions and fee schedule. The separate contractor-specific licensing source does not establish a general license requirement.",
+        "description": "The city code requires a license before doing business in the city. Apply to the City Clerk. Licenses are due January 1; one for a business that starts later may be prorated. Growers selling their own produce from a vehicle, and wholesalers selling to city retailers for resale, do not pay the license tax.",
         "sources": [
-          "ca-72337a"
+          "tehama-code-504"
         ],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
@@ -84547,11 +84547,19 @@
           "value": true
         },
         "schedule": {
-          "frequency": "once"
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": "$30 a year for a fixed place of business. Solicitors and peddlers pay $5 a day, $15 a month or $30 a year."
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 50,
+          "note": "50% penalty if not paid by April 1."
         },
         "verified": {
-          "on": "2026-12-13",
-          "level": "page_only"
+          "on": "2026-12-17"
         },
         "obligationType": "business_license"
       }
