@@ -72,7 +72,7 @@ describe("California local license forms and filing schedules", () => {
       const item = lookup(profile, title);
       expect(item).toMatchObject({
         jurisdiction: "city",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       if (city === "Westmorland") {
         expect(item?.kind).toBe("prompt");

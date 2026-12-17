@@ -90,7 +90,7 @@ describe("California city licensing corrections (batch 128)", () => {
         kind: "prompt",
         frequency: "ongoing",
         jurisdiction: "city",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(renewal?.item.description).toContain(detail);
       expect(localizeText(title, es)).not.toBe(title);

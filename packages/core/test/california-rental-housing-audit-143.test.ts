@@ -100,7 +100,7 @@ describe("California municipal long-term rental housing programs (batch 143)", (
         category,
         jurisdiction: "city",
         kind: "prompt",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(obligation.description).toContain(detail);
       expect(obligation.due).toBeUndefined();

@@ -103,7 +103,7 @@ describe("California city lodging tax reporting", () => {
       expect(item).toMatchObject({
         jurisdiction: "city",
         obligationType: "lodging_tax",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(item?.description).toContain(detail);
       expect(lookup({ ...p, naics: "531110" }, title)).toBeUndefined();

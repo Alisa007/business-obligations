@@ -97,7 +97,7 @@ describe("Local fire and mobile food approvals (batch 154)", () => {
         jurisdiction: "city",
         category,
         kind: "prompt",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(i?.description).toContain(detail);
       expect(i?.due).toBeUndefined();

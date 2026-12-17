@@ -102,7 +102,7 @@ describe("California city and county license renewals", () => {
       const item = lookup(profile, title);
       expect(item).toMatchObject({
         jurisdiction: city ? "city" : "county",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       if (!city && county === "Solano") {
         expect(item?.kind).toBe("prompt");

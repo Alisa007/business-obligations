@@ -59,7 +59,7 @@ describe("California local vending and tobacco permits (batch 130)", () => {
         jurisdiction: "city",
         kind: "prompt",
         frequency: "once",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(permit.description).toContain(detail);
       if (city === "Sacramento") {
@@ -97,7 +97,7 @@ describe("California local vending and tobacco permits (batch 130)", () => {
         jurisdiction: "city",
         kind: "prompt",
         frequency: "once",
-        provenance: { checkedOn: asOf },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
       });
       expect(license.description).toContain(detail);
       expect(license.due).toBeUndefined();

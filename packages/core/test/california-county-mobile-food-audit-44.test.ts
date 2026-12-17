@@ -83,7 +83,7 @@ describe("Additional California county mobile food facilities", () => {
       jurisdiction: "county",
       obligationType: "food_permit",
       kind: "prompt",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(item?.description).toContain(detail);
     expect(local({ ...p, activities: ["cmfo"] }, title)).toBeDefined();

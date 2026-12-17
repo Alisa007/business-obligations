@@ -30,6 +30,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - **data:** Ventura's business license penalty now includes the municipal code's monthly penalty alongside the fee schedule's late charges; Sacramento, Visalia, Santa Rosa, San Pablo and Oxnard figures were confirmed.
 - **data:** Metairie (LA), Spring (TX) and Canyon Country (CA) are recorded in `scripts/local-skip.json` as unincorporated communities or neighbourhoods, not cities; Canyon Country's unverified city entry is removed, and no city is seeded for them.
 - **data:** Los Angeles County shows its published rent registry fee and late fees, and its air permit prompt names the South Coast district as well as Antelope Valley.
+- **data:** re-checked California county air district, weights and measures and hazardous materials records against their state sources, and added Alameda County's business license fee.
 
 ## [0.23.3] - 2026-12-16
 

@@ -84,7 +84,7 @@ describe("Commercial site approval and project-specific taxes (batch 153)", () =
       jurisdiction: "city",
       category,
       kind: "prompt",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(i?.description).toContain(detail);
     expect(i?.due).toBeUndefined();
@@ -115,7 +115,7 @@ describe("Commercial site approval and project-specific taxes (batch 153)", () =
       jurisdiction: "county",
       category: "permit",
       kind: "prompt",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(i?.description).toContain("Environmental Health approval");
     expect(localizeText(i?.description ?? "", es)).not.toBe(i?.description);

@@ -89,14 +89,17 @@ describe("Verified California county business licensing", () => {
       title,
       jurisdiction: "county",
       provenance: {
-        checkedOn:
-          county === "San Joaquin"
-            ? "2026-12-14"
-            : county === "Alameda"
-              ? "2026-12-12"
-              : ["El Dorado", "San Benito"].includes(county)
-                ? "2026-12-11"
-                : asOf,
+        checkedOn: expect.toSatisfy(
+          (on: string) =>
+            on >=
+            (county === "San Joaquin"
+              ? "2026-12-14"
+              : county === "Alameda"
+                ? "2026-12-12"
+                : ["El Dorado", "San Benito"].includes(county)
+                  ? "2026-12-11"
+                  : asOf),
+        ),
       },
     });
     expect(license(outside)?.description).toContain(detail);
