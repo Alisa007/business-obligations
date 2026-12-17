@@ -248,7 +248,9 @@ const unincorporatedLocation = (p: ResolvedProfile): boolean | undefined => {
 };
 
 function ohioFoodOperation(it: LocalItem, p: ResolvedProfile) {
-  if (p.state !== "OH" || !it.id.endsWith(".food-license")) return undefined;
+  if (p.state !== "OH" || !it.id.endsWith(".food-license")) {
+    return undefined;
+  }
   if (p.activities?.some((a) => a === "temporary-food-facility" || a === "temporary-food-vendor")) {
     return "temporary";
   }
