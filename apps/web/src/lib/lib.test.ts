@@ -43,6 +43,25 @@ describe("playground logic", () => {
   });
 });
 
+describe("a plan without a place", () => {
+  it("shows the federal obligations, with their yearly cost, and no error", () => {
+    const profile = profileFromChoices({ ...PROFILE_DEFAULTS, entityType: "llc" });
+    const data = analyze(profile, { asOf: "2026-10-13", federalOnly: true, isNew: true });
+    expect(data.federalOnly).toBe(true);
+    expect(data.result.items.length).toBeGreaterThan(0);
+    expect(data.result.items.every((item) => item.jurisdiction === "federal")).toBe(true);
+    expect(data.ongoingCosts.oneTime).toBe(0);
+  });
+});
+
+describe("a plan with a half-typed ZIP code", () => {
+  it("shows the federal obligations instead of refusing the ZIP code", () => {
+    const profile = profileFromChoices({ ...PROFILE_DEFAULTS, entityType: "llc", zip: "787" });
+    const data = analyze(profile, { asOf: "2026-10-13", federalOnly: true, isNew: true });
+    expect(data.result.items.length).toBeGreaterThan(0);
+  });
+});
+
 describe("conditionally applicable items", () => {
   const profile = buildProfile({ employeeCount: undefined });
 
@@ -95,10 +114,6 @@ describe("analytics", () => {
     const client: PostHogClient = {
       init: (...a) => void calls.push(["init", ...a]),
       capture: (...a) => void calls.push(["capture", ...a]),
-      logger: {
-        info: (...a) => void calls.push(["info", ...a]),
-        warn: (...a) => void calls.push(["warn", ...a]),
-      },
     };
     return { calls, load: () => Promise.resolve(client) };
   };
@@ -115,7 +130,6 @@ describe("analytics", () => {
       const a = createAnalytics({ ...opts, load });
       expect(a.enabled).toBe(false);
       a.track("tab_viewed", { tab: "plan" });
-      a.log("plan_generated", { entityType: "llc" });
     }
     await tick();
     expect(calls).toEqual([]);
@@ -139,7 +153,6 @@ describe("analytics", () => {
       city: "Austin",
     });
     a.track("not_allowed" as never, { zip: "78701" });
-    a.log("plan_generation_failed", { reason: "unknown_zip", zip: "78701" });
     await tick();
     const init = calls.find((c) => c[0] === "init")!;
     expect(init[2]).toMatchObject({
@@ -155,9 +168,8 @@ describe("analytics", () => {
         { entityType: "llc", naics: "722511", isNew: true, zip: "78701", employees: 5 },
       ],
     ]);
-    expect(calls.filter((c) => c[0] === "warn")).toEqual([
-      ["warn", "Compliance plan generation failed", { reason: "unknown_zip" }],
-    ]);
+    // no log lines: PostHog puts the page's whole address, with the form in it, on every one
+    expect(calls.filter((c) => c[0] === "info" || c[0] === "warn")).toEqual([]);
   });
 
   it("sanitizes property values", () => {

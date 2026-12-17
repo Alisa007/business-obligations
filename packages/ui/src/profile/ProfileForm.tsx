@@ -4,6 +4,7 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
   type CSSProperties,
   type ReactNode,
 } from "react";
@@ -64,6 +65,12 @@ function Section({
   children: ReactNode;
 }) {
   const compact = useContext(CompactContext);
+  // The address is read after the first render (the page is built without it), so the answers arrive late; a section
+  // that gets its first answer then opens, once. It stays as the visitor leaves it after that.
+  const [answered, setAnswered] = useState(count > 0);
+  if (count > 0 && !answered) {
+    setAnswered(true);
+  }
   if (!show) {
     return null;
   }
@@ -78,10 +85,12 @@ function Section({
   return (
     <Full>
       <Collapse
+        // a new key starts the row again, open, when the first answer arrives
+        key={String(answered)}
         level={3}
         icon="left"
         flush
-        defaultOpen={open || count > 0}
+        defaultOpen={open || answered}
         summary={
           <Text
             fontSize="xs"

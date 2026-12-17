@@ -136,11 +136,6 @@ export function Playground() {
           isNew: !state.isFormed,
           formationDate: state.isFormed ? state.formationDate || undefined : undefined,
         });
-        analytics.log("plan_generated", {
-          entityType: state.entityType,
-          naics: state.naics,
-          isNew: !state.isFormed,
-        });
         setData(result);
         setError(undefined);
       } catch (err) {
@@ -148,9 +143,6 @@ export function Playground() {
           return;
         }
         const message = err instanceof Error ? err.message : String(err);
-        analytics.log("plan_generation_failed", {
-          reason: message.startsWith("Unknown ZIP") ? "unknown_zip" : "analysis_error",
-        });
         setData(undefined);
         setError(message);
       }
@@ -165,7 +157,6 @@ export function Playground() {
 
   const onCalendarDownload = (events: number) => {
     analytics.track("ics_downloaded", { events });
-    analytics.log("ics_downloaded", { events });
   };
 
   const renderView = () => {

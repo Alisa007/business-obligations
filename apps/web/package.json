@@ -10,6 +10,7 @@
     "start": "npx serve out",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "build:analytics": "NEXT_DIST_DIR=out-analytics NEXT_PUBLIC_POSTHOG_KEY=phc_e2e NEXT_PUBLIC_POSTHOG_HOST=http://posthog.test:4175 next build",
     "e2e": "playwright test"
   },
   "dependencies": {

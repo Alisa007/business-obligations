@@ -1,0 +1,47 @@
+name: End-to-end tests
+
+on:
+  pull_request:
+    paths: ["apps/web/**", "packages/**", "package-lock.json", ".github/workflows/e2e.yml"]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      update-screenshots:
+        description: "Make new screenshot baselines (download them from the e2e-results artifact and commit them)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run build:web
+      - run: npm run build:analytics -w @business-obligations/web
+      - run: npx playwright install --with-deps chromium
+      - name: Run the browser tests
+        run: npm run e2e -w @business-obligations/web -- ${{ inputs.update-screenshots && '--update-snapshots' || '' }}
+        env:
+          UPDATE_SCREENSHOTS: ${{ inputs.update-screenshots && '1' || '' }}
+      # Traces and screenshots of what failed, and the new pictures when asked for them.
+      - uses: actions/upload-artifact@v7
+        if: ${{ always() }}
+        with:
+          name: e2e-results
+          path: |
+            apps/web/test-results
+            apps/web/playwright-report
+            apps/web/e2e/*-snapshots
+          if-no-files-found: ignore
