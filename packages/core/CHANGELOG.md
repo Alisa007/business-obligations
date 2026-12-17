@@ -5,6 +5,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-17
+
 ### Added
 
 - **launch:** `processingDays` on an item stretches its phase, so a published issuing time longer than the planning allowance moves the opening date. California alcohol licenses carry ABC's 90 days.
@@ -29,6 +31,16 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - **data:** confirmed city license figures in Los Angeles, Orange and San Diego counties against city codes and documents, and replaced Chula Vista's dead source.
 - **data:** Ventura's business license penalty now includes the municipal code's monthly penalty alongside the fee schedule's late charges; Sacramento, Visalia, Santa Rosa, San Pablo and Oxnard figures were confirmed.
 - **data:** Metairie (LA), Spring (TX) and Canyon Country (CA) are recorded in `scripts/local-skip.json` as unincorporated communities or neighbourhoods, not cities; Canyon Country's unverified city entry is removed, and no city is seeded for them.
+
+### Added
+
+- fit California processing times into the opening estimate and fix California records
+
+### Fixed
+
+- **data:** replace Nevada's dead labor poster link
+- **data:** seed missing cities and counties (local coverage bot)
+- **data:** correct ten county food licensing routes
 
 ## [0.23.3] - 2026-12-16
 
