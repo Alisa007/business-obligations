@@ -1450,6 +1450,38 @@
           "on": "2026-12-16"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "home-occupation",
+        "title": "Pay the home occupation review fee in unincorporated Calaveras County",
+        "category": "permit",
+        "authority": "Calaveras County Planning Department",
+        "description": "Calaveras County's planning fee schedule lists a Home Occupation/Business License Review. Contact the Planning Department to confirm the zoning for your parcel and how to submit the review. The fee page does not describe the home occupation standards.",
+        "sources": [
+          "calaveras-fees"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "fee": {
+          "basis": "flat",
+          "amount": 29,
+          "note": "$29 for the Home Occupation/Business License Review, per the county's current planning fee schedule."
+        }
       }
     ]
   },
