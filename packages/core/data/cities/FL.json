@@ -1579,38 +1579,13 @@
   {
     "name": "Ocala",
     "counties": ["Marion"],
-    "status": "rules",
+    "status": "none",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-17"
     },
     "sources": ["ocalafl-7d7b9"],
-    "idPrefix": "ocala",
-    "items": [
-      {
-        "id": "local-licenses",
-        "title": "Renew Ocala business tax receipt",
-        "category": "license",
-        "authority": "City of Ocala Growth Management, Building Licensing",
-        "description": "Ocala currently requires an approved Business Tax Receipt before conducting business, with annual renewals due September 30 and fees set by business type and ordinance. The city is considering an ordinance to repeal the BTR program; while that proposal is pending, the city's current BTR page says no penalties will be assessed during the stated review period.",
-        "sources": ["ocalafl-7d7b9"],
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=9;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
-        },
-        "penalty": {
-          "basis": "percent",
-          "rate": 25,
-          "note": {
-            "ref": "delinquent-after-september-30-10-in-october"
-          }
-        }
-      }
-    ]
+    "notRequired": ["business_license"],
+    "note": "Ocala repealed its city Business Tax Receipt requirement and fees under Ordinance No. 2027-1. Other applicable permits and approvals still apply."
   },
   {
     "name": "Delray Beach",
