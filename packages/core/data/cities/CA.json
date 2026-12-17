@@ -1431,7 +1431,7 @@
         "category": "license",
         "authority": "City of Burbank Community Development",
         "description": "All businesses located in Burbank or conducting business in Burbank must apply for a city business license or tax account; the city provides a business-license renewal process. Starting December 1, 2026, use the city's HdL portal for applications, renewals and payments. Contractors based outside Burbank instead pay the contractor business tax per city construction job when the building permit is issued.",
-        "sources": ["burbankca-1f9fa", "burbankca-25c0c", "burbankca-7b076"],
+        "sources": ["burbankca-1f9fa", "burbankca-25c0c", "burbankca-7b076", "burbank-hdl-license-portal"],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued"
@@ -1919,6 +1919,73 @@
         },
         "verified": {
           "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "carlsbad-debris-plan",
+        "title": "Submit Carlsbad’s waste plan in Green Halo",
+        "category": "filing",
+        "authority": "City of Carlsbad Building Division",
+        "description": "For covered work, file the Green Halo plan before the permit and upload weight tickets. Use Republic Services or document eligible self-hauling to Palomar Transfer Station. Separate trash, recycling and debris.",
+        "sources": ["carlsbad-debris-plan"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "carlsbad-ca-coastal-rental-approval",
+        "title": "Check Carlsbad’s short-term vacation rental permit",
+        "category": "permit",
+        "authority": "City of Carlsbad",
+        "description": "For a residential rental under 30 days, check zoning in the Coastal Zone or La Costa Resort and Spa Master Plan area. Obtain the city rental permit and a separate business license before operating.",
+        "sources": ["carlsbadca-b92f7"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -3192,6 +3259,36 @@
         },
         "schedule": {
           "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "costa-mesa-debris-hauling",
+        "title": "Report construction waste for the whole Costa Mesa project",
+        "category": "filing",
+        "authority": "City of Costa Mesa Public Works",
+        "description": "Use a franchise hauler or follow the city’s self-haul procedures. Document diversion for the entire permit, including buildout and demolition, and submit the applicable report and weight tickets before final inspection.",
+        "sources": ["costa-mesa-debris-hauling"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
         },
         "verified": {
           "on": "2026-12-16",
@@ -4912,6 +5009,36 @@
         },
         "schedule": {
           "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "fremont-construction-waste",
+        "title": "Submit Fremont’s construction waste plan and final report",
+        "category": "filing",
+        "authority": "City of Fremont Environmental Services",
+        "description": "Use Fremont Waste Tracking for qualifying projects: file the Waste Handling Plan before permit issuance and the diversion report with receipts before requesting final inspection. The city lists new residential or commercial buildings, residential additions, commercial improvements over $200,000, commercial additions over 1,000 square feet and all demolition.",
+        "sources": ["fremont-construction-waste"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
         },
         "verified": {
           "on": "2026-12-16",
@@ -6650,6 +6777,43 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "huntington-beach-ca-coastal-rental-approval",
+        "title": "Check Huntington Beach’s hosted rental rules",
+        "category": "permit",
+        "authority": "City of Huntington Beach",
+        "description": "Obtain a city short-term rental permit. New unhosted rentals are prohibited outside Sunset Beach (Zone 2); check the city’s separate eligibility rules for Zone 2 before listing.",
+        "sources": ["huntington-beach-ca-coastal-rental-approval-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -6845,7 +7009,12 @@
         "category": "license",
         "authority": "City of Irvine Business Licensing",
         "description": "Licenses generally run for 12 months from the first day of the application month. Renew by the printed expiration date. A late penalty is assessed 60 days after the license expires; this is not the renewal deadline. Irvine’s business-license change form directs businesses with a changed federal employer identification number to file a new business license application instead of using the routine change form.",
-        "sources": ["cityofirvine-77df1", "irvine-8a112", "business-account-change-irvine-275-source-1"],
+        "sources": [
+          "cityofirvine-77df1",
+          "irvine-8a112",
+          "business-account-change-irvine-275-source-1",
+          "irv-prism-223"
+        ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued",
@@ -7452,6 +7621,96 @@
     "idPrefix": "long-beach",
     "items": [
       {
+        "id": "hotel-service-charges",
+        "title": "Distribute Long Beach hotel service charges",
+        "category": "payment",
+        "authority": "City of Long Beach",
+        "description": "Covered hotels with at least 100 guest rooms or suites must distribute service charges to the workers who provided the service in the next payroll. Do not pay these charges to supervisors or managers, retain them or credit them against minimum wages. Voluntary tips are separate.",
+        "sources": ["lb-hotel-rw"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["721110", "721120"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "covered-hospitality-worksite",
+                    "hotel-property-services",
+                    "hotel-housekeeping-contractor"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
+      {
+        "id": "hotel-sick-pay",
+        "title": "Check Long Beach hotel sick pay",
+        "category": "payment",
+        "authority": "City of Long Beach",
+        "description": "For covered hotels with at least 100 guest rooms or suites, accrue five-twelfths of a paid sick day per full month, usable as earned. Pay unused local sick time at year end. Check state protections and any express collective-bargaining waiver.",
+        "sources": ["lb-hotel-rw"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["721110", "721120"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "covered-hospitality-worksite",
+                    "hotel-property-services",
+                    "hotel-housekeeping-contractor"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
+      {
         "id": "longbeach.business-license",
         "title": "Renew Long Beach business license",
         "category": "license",
@@ -7697,8 +7956,8 @@
         "title": "Check the Long Beach hotel worker minimum wage",
         "category": "payment",
         "authority": "City of Long Beach",
-        "description": "Beginning July 1, 2026, the Long Beach hotel worker minimum wage is $26.50 per hour under Chapter 5.48 and Measure RW. Check coverage for hotels with at least 100 guest rooms or suites, including qualifying contracted businesses or service providers at those properties. This is not the general statewide rate or the separate civic-venue concessionaire rule.",
-        "sources": ["longbeach-44c5a", "longbeach-8ca2c", "mcclibraryfunc-3c6e6"],
+        "description": "For covered Long Beach hotel workers, the hourly minimum is $26.50 from July 1, 2026, $28 from July 1, 2027, and $29.50 from July 1, 2028. Check coverage at hotels with at least 100 guest rooms or suites, including certain contractors. The city-venue rule is separate.",
+        "sources": ["longbeach-44c5a", "longbeach-8ca2c", "mcclibraryfunc-3c6e6", "lb-hotel-rw"],
         "appliesWhen": {
           "all": [
             {
@@ -7749,7 +8008,7 @@
         "title": "Check Long Beach’s city-venue concessionaire wage",
         "category": "payment",
         "authority": "City of Long Beach",
-        "description": "Starting July 1, 2026, the Chapter 16.60 floor is $26.50 per hour for workers covered by Long Beach's concessionaire ordinance. Check whether the concession contract covers operations at Long Beach Airport, the Convention Center or the Temporary Amphitheater. Work near one of these venues does not by itself qualify. This is separate from the hotel worker rule.",
+        "description": "The covered concessionaire wage is $26.50 per hour from July 1, 2026. Notify each covered worker in writing of rate changes and update payroll by July 1. Check the concession contract for Long Beach Airport, the Convention Center or the Temporary Amphitheater; nearby work alone is not covered.",
         "sources": ["longbeach-44c5a", "longbeach-8bbbf"],
         "appliesWhen": {
           "all": [
@@ -9397,6 +9656,73 @@
           "level": "page_only"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "murrieta-debris-plan",
+        "title": "Submit Murrieta’s construction waste form DS-153",
+        "category": "filing",
+        "authority": "City of Murrieta Building and Safety",
+        "description": "For applicable projects, submit DS-153 to Building and Safety for approval. Keep recycling and disposal receipts; the city form accepts one cumulative receipt from the franchise hauler.",
+        "sources": ["murrieta-debris-plan", "murrieta-debris-plan-form"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "murrieta-str-permit",
+        "title": "Check Murrieta’s vacation rental permit eligibility",
+        "category": "permit",
+        "authority": "City of Murrieta",
+        "description": "Apply for a city permit. Hosted rentals may qualify in residential areas; whole-home rentals without an on-site host are restricted to ER-1, ER-2 and RR zones. Check parcel eligibility and permit availability.",
+        "sources": ["murrieta-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -9586,6 +9912,51 @@
     "sources": ["oaklandca-f37bc"],
     "idPrefix": "oakland",
     "items": [
+      {
+        "id": "hospitality-service-charges",
+        "title": "Distribute Oakland hospitality service charges",
+        "category": "payment",
+        "authority": "City of Oakland",
+        "description": "If a covered hospitality employer collects service charges, pay them to the employees who provided the service.",
+        "sources": ["oaklandca-03372"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["72"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
+      {
+        "id": "paid-sick-leave-check",
+        "title": "Check Oakland paid sick leave",
+        "category": "payment",
+        "authority": "City of Oakland",
+        "description": "Employees working at least two hours in Oakland in a week accrue one hour of paid sick leave per 30 hours worked. Apply Measure FF and any more protective state rule.",
+        "sources": ["oaklandca-03372"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
       {
         "id": "business-tax-certificate",
         "title": "Renew Oakland Business Tax Certificate",
@@ -10220,7 +10591,7 @@
         "title": "File Oakland’s construction recycling plan and final report",
         "category": "filing",
         "authority": "City of Oakland Construction and Demolition Recycling",
-        "description": "Use Green Halo to submit the recycling plan before permit issuance and the summary report before scheduling final inspection. Oakland requires recovery of 100% of inert debris and at least 65% of other material under its construction recycling requirements. Use Oakland-authorized facilities and verify who is permitted to haul the project’s debris.",
+        "description": "Use Green Halo for the plan before issuance and the summary before final inspection. Send debris to approved facilities for recovery of 100% of inert debris and 65% of other materials. Use an authorized hauler or confirm the owner or construction contractor qualifies to self-haul; a demolition-only contractor cannot haul the debris.",
         "sources": ["oakland-construction-debris-240-source-1", "oakland-construction-debris-240-source-2"],
         "appliesWhen": {
           "all": [
@@ -10240,7 +10611,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-15",
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -10452,6 +10823,43 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "oceanside-coastal-rental-approval",
+        "title": "Check Oceanside’s vacation rental location restrictions",
+        "category": "permit",
+        "authority": "City of Oceanside",
+        "description": "New non-hosted rentals are prohibited outside the Coastal Zone. Within the Coastal Zone, check the city’s separate zoning limits and permit availability. Do not assume a permit for an inland property will renew after a transfer.",
+        "sources": ["oceanside-coastal-rental-approval-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -10646,6 +11054,36 @@
         },
         "schedule": {
           "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "ontario-debris-plan",
+        "title": "Check Ontario’s construction and demolition recycling plan",
+        "category": "filing",
+        "authority": "City of Ontario Building Department",
+        "description": "Ontario’s plan-check list calls for a recycling plan for new buildings and demolition, renovation or tenant improvements valued at $100,000 or more. List the requirement on the plan cover sheet.",
+        "sources": ["ontario-debris-plan"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
         },
         "verified": {
           "on": "2026-12-16",
@@ -10906,6 +11344,36 @@
         },
         "schedule": {
           "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "orange-construction-waste",
+        "title": "Report construction and demolition debris to the City of Orange",
+        "category": "filing",
+        "authority": "City of Orange Public Works",
+        "description": "For covered city permit work, identify where debris will go and what share will be diverted. Check the city’s 65% diversion standard; CR&R offers recycling and reporting for this program.",
+        "sources": ["orange-construction-waste"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
         },
         "verified": {
           "on": "2026-12-16",
@@ -11765,6 +12233,36 @@
         },
         "verified": {
           "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "rancho-cucamonga-debris-refund",
+        "title": "Claim Rancho Cucamonga’s construction debris deposit",
+        "category": "filing",
+        "authority": "City of Rancho Cucamonga Environmental Programs",
+        "description": "If the city deposit applies, request the refund in Accelerate within 60 days of final inspection with weight tickets proving at least 65% diversion. Eligible general contractors need approval before self-hauling.",
+        "sources": ["rancho-cucamonga-debris-refund"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -13155,7 +13653,7 @@
         "title": "Submit Sacramento’s building or wrecking waste plan",
         "category": "filing",
         "authority": "City of Sacramento Recycling and Solid Waste",
-        "description": "For a covered city building or wrecking permit, submit the waste management plan and recycle 65% of project debris. For applications submitted January 15, 2026 or later, use Green Halo for the plan and waste log and upload recycling receipts. Earlier applications use the city’s PDF forms. A wrecking permit has an additional city review step; follow the wrecking instructions.",
+        "description": "For covered building or wrecking work, recycle 65% and submit the plan and log via Green Halo for applications from January 15, 2026, or use paper forms for earlier applications. Before issuance, budget the city’s separate debris administration fee: 0.04% of job value, with a $40 minimum and $800 maximum. Follow the separate wrecking review if applicable.",
         "sources": [
           "sacramento-construction-debris-240-source-1",
           "sacramento-construction-debris-240-source-2"
@@ -13178,7 +13676,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-15",
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -13701,7 +14199,15 @@
         "appliesWhen": {
           "field": "activities",
           "op": "in",
-          "value": ["short-term-rental", "home-sharing", "short-term-residential-rental"]
+          "value": [
+            "short-term-rental",
+            "home-sharing",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental",
+            "airbnb",
+            "vrbo"
+          ]
         },
         "schedule": {
           "frequency": "ongoing"
@@ -14562,8 +15068,12 @@
         "title": "Check San Francisco’s construction debris recovery plan",
         "category": "filing",
         "authority": "San Francisco Environment Department",
-        "description": "For permitted work subject to the city’s green building rules, prepare the Material Reduction and Recovery Plan and document the recovery rate specified in the city form for your project. Mixed debris has a separate permitted-transporter and registered-facility route; consult the city’s rules for owner hauling and full demolition before work begins.",
-        "sources": ["sf-construction-debris-240-source-1", "sf-construction-debris-240-source-2"],
+        "description": "For covered work, submit the Material Reduction and Recovery Plan and weight tickets in Green Halo. Divert at least 65%; DBI Form 6 full building demolition requires 75%. Mixed debris needs a permitted transporter and registered facility; verify the city’s owner-hauling rules.",
+        "sources": [
+          "sf-debris-recovery-law",
+          "sf-construction-debris-240-source-1",
+          "sf-construction-debris-240-source-2"
+        ],
         "appliesWhen": {
           "all": [
             {
@@ -14582,7 +15092,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-15",
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -15062,7 +15572,7 @@
         "title": "Check San José’s construction diversion deposit and refund",
         "category": "filing",
         "authority": "City of San José Environmental Services",
-        "description": "Determine whether your city building or demolition permit requires a refundable Construction and Demolition Diversion Deposit. Use approved collection or processing routes and keep weight tickets that identify the project address or permit number. Follow the city’s documentation and review process to claim any refund.",
+        "description": "San José’s deposit covers residential alterations of $2,000 or more, nonresidential alterations of $5,000 or more, and all demolition. For the refund, divert 50% without counting alternative daily cover, keep approved facility weight tickets showing the project address or permit number, and submit through Waste Tracking within 365 days of final inspection. Check separate CALGreen requirements.",
         "sources": ["san-jose-construction-debris-240-source-1", "san-jose-construction-debris-240-source-2"],
         "appliesWhen": {
           "all": [
@@ -15082,7 +15592,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-15",
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -15643,7 +16153,7 @@
         "category": "license",
         "authority": "City of Santa Ana Business License Tax Division",
         "description": "Every business operating within the city limits pays an annual business license tax, whether or not it is run for profit, and the owner alone is responsible for renewing it by the expiration date printed on the business tax permit. Operating without a valid license may carry a penalty of 50% of the current year's fee plus unpaid fees for up to the preceding 36 months. A home-based business first needs a one-time home occupation permit.",
-        "sources": ["santaana-dcae9"],
+        "sources": ["santaana-dcae9", "santa-ana-business-license-portal"],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued",
@@ -17183,6 +17693,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "sunnyvale-construction-waste",
+        "title": "File Sunnyvale’s construction waste plan before permit approval",
+        "category": "filing",
+        "authority": "City of Sunnyvale Environmental Services",
+        "description": "For qualifying work, use the Green Halo project created after permit intake and submit the Waste Management Plan before permit approval. Divert 65% of nonhazardous debris for commercial demolition and residential work removing at least 50% of an exterior wall.",
+        "sources": ["sunnyvale-construction-waste"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -17379,6 +17919,43 @@
         },
         "verified": {
           "on": "2026-12-15",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "temecula-str-restriction",
+        "title": "Check Temecula’s short-term rental prohibition",
+        "category": "filing",
+        "authority": "City of Temecula",
+        "description": "Temecula prohibits renting all or part of a dwelling for up to 30 consecutive days. This applies inside the city; a Temecula mailing address does not establish city jurisdiction.",
+        "sources": ["temecula-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -18227,6 +18804,44 @@
         },
         "schedule": {
           "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "ventura-ca-str-pathway-318",
+        "title": "Choose Ventura’s vacation rental or homestay permit",
+        "category": "permit",
+        "authority": "City of Ventura",
+        "description": "Use the city’s homestay permit for a qualifying hosted rental or the separate vacation rental permit for a qualifying whole-home rental. Check location eligibility before applying or advertising.",
+        "sources": ["cityofventura-a826c"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
         },
         "verified": {
           "on": "2026-12-16",
@@ -20039,7 +20654,7 @@
         "title": "File Pasadena’s construction waste plan and compliance report",
         "category": "filing",
         "authority": "Pasadena Department of Public Works",
-        "description": "For projects covered by Pasadena’s construction and demolition waste ordinance, get the Green Halo plan approved before permit issuance, retain and upload weight tickets, and divert at least 75% through recycling, salvage or deconstruction. Submit the final compliance report for approval before final inspection and to support any deposit refund.",
+        "description": "For covered work, get the Green Halo plan approved before permitting, upload weight tickets, and divert at least 75%. Get the compliance report approved before final inspection. File the separate city refund request after approval; approval alone does not return your deposit.",
         "sources": ["pasadena-construction-debris-240-source-1", "pasadena-construction-debris-240-source-2"],
         "appliesWhen": {
           "all": [
@@ -20059,7 +20674,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-15",
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -21823,6 +22438,80 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "indio-str-permit",
+        "title": "Obtain Indio’s short-term rental approvals",
+        "category": "permit",
+        "authority": "City of Indio",
+        "description": "Before listing a short-term rental, obtain the city’s rental permit and business license and register for lodging tax. A former owner’s permit does not authorize a buyer to operate.",
+        "sources": ["indio-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "indio-str-renewal",
+        "title": "Renew Indio’s short-term rental permit",
+        "category": "filing",
+        "authority": "City of Indio",
+        "description": "File the renewal and fee at least 60 days before the rental permit expires. Late filing before expiration is discretionary. The code provides a separate 30-day late-renewal process for permits in good standing.",
+        "sources": ["indio-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -22627,6 +23316,24 @@
     "idPrefix": "santa-monica",
     "items": [
       {
+        "id": "service-charge-distribution",
+        "title": "Distribute Santa Monica service charges",
+        "category": "payment",
+        "authority": "City of Santa Monica",
+        "description": "If your business collects covered service charges, pay the workers who provided the service by the next payroll. Distribute cash charges by close of business that day; check separate rules for benefit surcharges.",
+        "sources": ["sm-service-charges"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
+      {
         "id": "initial-local-business-registration",
         "title": "Apply for a new Santa Monica business license before starting",
         "category": "license",
@@ -23206,8 +23913,8 @@
         "title": "Submit Santa Monica’s construction waste plan in Waste Tracker",
         "category": "filing",
         "authority": "City of Santa Monica Resource Recovery and Recycling",
-        "description": "For work covered by Santa Monica’s construction and demolition ordinance, submit the Waste Management Plan through the city’s Waste Tracker (Green Halo) before permit issuance. Follow the city’s diversion and approved-hauler instructions, keep weight tickets and for electronically submitted plans, upload supporting documents in Waste Tracker before calling for final inspection.",
-        "sources": ["santa-monica-construction-debris-240-source-1"],
+        "description": "For covered work, submit the Waste Tracker plan before permit issuance. Santa Monica requires at least 70% overall diversion, plus 100% of inert and organic materials and all universal waste unless exempted. Use approved haulers and facilities to protect the deposit; keep weight tickets and upload them for electronic plans before calling for final inspection.",
+        "sources": ["santa-monica-construction-debris-240-source-1", "sm-debris-code"],
         "appliesWhen": {
           "all": [
             {
@@ -23226,7 +23933,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-15",
+          "on": "2026-12-16",
           "level": "check"
         },
         "obligationType": "other"
@@ -24040,6 +24747,74 @@
         },
         "schedule": {
           "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "santa-barbara-debris-hauling",
+        "title": "Check Santa Barbara’s permit for hauling job-site waste",
+        "category": "filing",
+        "authority": "City of Santa Barbara Clean Community Division",
+        "description": "Hire a city-permitted hauler. If hauling your own job-site waste, check the Unscheduled Hauler Permit when your vehicle has a gross weight of at least seven tons or your container exceeds ten cubic yards.",
+        "sources": ["santa-barbara-debris-hauling"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "santa-barbara-str-pathway-318",
+        "title": "Check Santa Barbara’s inland or coastal rental rules",
+        "category": "permit",
+        "authority": "City of Santa Barbara",
+        "description": "Verify which rules apply to the address. The new inland ordinance takes effect January 11, 2027. The new coastal ordinance requires Coastal Commission certification before it takes effect. Do not treat inland approval as coastal clearance.",
+        "sources": ["santa-barbara-str-pathway-318-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
         },
         "verified": {
           "on": "2026-12-16",
@@ -26231,6 +27006,73 @@
           "level": "check"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "newport-beach-demo-deposit",
+        "title": "Check Newport Beach’s demolition hauler deposit",
+        "category": "filing",
+        "authority": "City of Newport Beach Municipal Operations",
+        "description": "Pay the demolition deposit at application. Use a franchised hauler and notify Municipal Operations 24 to 72 hours before demolition. Submit weight tickets after final signoff for the refund.",
+        "sources": ["newport-beach-demo-deposit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "newport-beach-coastal-rental-approval",
+        "title": "Check Newport Beach’s short-term lodging permit availability",
+        "category": "permit",
+        "authority": "City of Newport Beach",
+        "description": "A qualifying residential rental of 30 days or less needs both a city lodging permit and a business license. Check the city’s current application status; the published forms page reports that new lodging permits are not being issued.",
+        "sources": ["newportbeachca-f37ce"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -28802,6 +29644,43 @@
           "level": "page_only"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "lake-elsinore-str-permit",
+        "title": "Obtain Lake Elsinore’s short-term rental permit",
+        "category": "permit",
+        "authority": "City of Lake Elsinore",
+        "description": "Register for the city’s lodging tax and obtain short-term rental approval before advertising. The city application requires proof of tax registration; a general business license alone is not enough.",
+        "sources": ["lake-elsinore-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -31314,6 +32193,36 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "palo-alto-construction-waste",
+        "title": "Check Palo Alto’s enhanced construction waste reduction standard",
+        "category": "filing",
+        "authority": "City of Palo Alto Development Services",
+        "description": "Palo Alto’s green building amendments generally require 80% reduction for covered residential and nonresidential projects valued at $25,000 or more. Check the applicable code section and exceptions; projects below the threshold still need to meet applicable CALGreen rules. Track diversion in Green Halo.",
+        "sources": ["palo-alto-construction-waste", "palo-alto-cd-res", "palo-alto-cd-nonres"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -33100,6 +34009,43 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "san-clemente-coastal-rental-approval",
+        "title": "Choose San Clemente’s short-term lodging approval",
+        "category": "permit",
+        "authority": "City of San Clemente",
+        "description": "Use the zoning permit for an eligible Short-Term Lodging Unit or the separate STAR permit for an eligible primary-residence apartment rental. Both paths require a city operating license renewed annually.",
+        "sources": ["sanclemente-201dc"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -33974,6 +34920,73 @@
         },
         "schedule": {
           "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "encinitas-debris-plan",
+        "title": "File Encinitas form BLD-120 for construction debris",
+        "category": "filing",
+        "authority": "City of Encinitas Public Works",
+        "description": "For covered work, file BLD-120. With EDCO, keep receipts. If self-hauling, complete both diversion plan parts and submit weight tickets before final inspection. Divert at least 65%.",
+        "sources": ["encinitas-debris-plan", "encinitas-debris-plan-form"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "encinitas-coastal-rental-approval",
+        "title": "Obtain Encinitas’ short-term rental permit",
+        "category": "permit",
+        "authority": "City of Encinitas",
+        "description": "Check the city permit for renting a covered home or duplex for 30 days or less. Use the city’s property-specific application; a lodging-tax filing does not replace the permit.",
+        "sources": ["encinitas-coastal-rental-approval-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
         },
         "verified": {
           "on": "2026-12-16",
@@ -34914,7 +35927,7 @@
         "category": "license",
         "authority": "Cupertino local licensing authority",
         "description": "Cupertino's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
-        "sources": ["cupertino-gov-bluserguide"],
+        "sources": ["cupertino-gov-bluserguide", "cupertino-hdl-new-business"],
         "schedule": {
           "frequency": "once"
         },
@@ -37208,6 +38221,73 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "palm-desert-debris-report",
+        "title": "File Palm Desert’s debris plan and final report",
+        "category": "filing",
+        "authority": "City of Palm Desert Building and Safety",
+        "description": "For covered projects, get the debris plan approved before the permit. File the final diversion report before the certificate of occupancy; keep weight tickets if self-hauling.",
+        "sources": ["palm-desert-debris-report"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "palm-desert-hpr-rentals",
+        "title": "Check Palm Desert’s HPR rental permit cutoff",
+        "category": "filing",
+        "authority": "City of Palm Desert",
+        "description": "Palm Desert issues no new off-site short-term rental permits in the HPR zone. Existing HPR off-site permits end December 31, 2026. Check the parcel and permit type before booking.",
+        "sources": ["palmdesert-str-hpr"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -37400,6 +38480,43 @@
         },
         "schedule": {
           "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "cathedral-city-rental-eligibility",
+        "title": "Check Cathedral City’s restricted rental permit eligibility",
+        "category": "filing",
+        "authority": "City of Cathedral City",
+        "description": "Before advertising or renting for 30 days or less, get a city permit. Qualifying home shares and certain common-interest developments are exceptions to the phase-out. Confirm the parcel and governing rules with the city.",
+        "sources": ["cathedralcity-rental-eligibility"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
         },
         "verified": {
           "on": "2026-12-16",
@@ -38223,6 +39340,44 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "san-luis-obispo-str-pathway-318",
+        "title": "Check San Luis Obispo’s homestay permit",
+        "category": "permit",
+        "authority": "City of San Luis Obispo",
+        "description": "For a qualifying owner-occupied homestay, obtain a city homestay permit and business license. Review occupancy, parking and use restrictions; lodging-tax collection does not replace the permits.",
+        "sources": ["slocity-263d5"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -39835,7 +40990,7 @@
         "category": "license",
         "authority": "Cerritos local licensing authority",
         "description": "Cerritos's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
-        "sources": ["cerritos-ddbf9"],
+        "sources": ["cerritos-ddbf9", "cerritos-new-business-portal"],
         "schedule": {
           "frequency": "once"
         },
@@ -40568,6 +41723,43 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "coachella-str-permit",
+        "title": "Obtain Coachella’s vacation rental permit",
+        "category": "permit",
+        "authority": "City of Coachella",
+        "description": "Get an annual or seasonal permit before renting or advertising. The application requires a city business license, lodging-tax registration, insurance and a nuisance response plan.",
+        "sources": ["coachella-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -40769,6 +41961,73 @@
         },
         "schedule": {
           "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "palm-springs-debris-certification",
+        "title": "File Palm Springs’ construction waste certificate and closeout worksheet",
+        "category": "filing",
+        "authority": "City of Palm Springs Building and Safety",
+        "description": "For covered work, submit the Certificate of Implementation before permit issuance. Divert 65%, retain weight tickets and file the worksheet at completion before the certificate of occupancy.",
+        "sources": ["palm-springs-debris-certification", "palm-springs-debris-certification-form"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": ["new_construction", "addition", "alteration", "demolition"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "palm-springs-neighborhood-rental-cap",
+        "title": "Check Palm Springs’ neighborhood cap before applying",
+        "category": "filing",
+        "authority": "City of Palm Springs",
+        "description": "Check the city’s current Organized Neighborhood map. At or above the 20% cap, a new Vacation Rental Registration Certificate application is returned; request the waitlist instead. Existing certificates are not canceled by the cap.",
+        "sources": ["palmsprings-vr-neighborhoods"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
         },
         "verified": {
           "on": "2026-12-16",
@@ -43124,6 +44383,43 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "la-quinta-new-rental-permit",
+        "title": "Check La Quinta’s new rental permit restrictions",
+        "category": "filing",
+        "authority": "City of La Quinta",
+        "description": "New General and Primary permits are limited to exempt properties. Owner-occupied homeshares and qualifying single parcels of at least 25,000 square feet have separate exemption routes; a large lot alone does not qualify.",
+        "sources": ["laquinta-str-permit"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -45353,6 +46649,44 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "carpinteria-str-pathway-318",
+        "title": "Check Carpinteria’s vacation rental overlay",
+        "category": "permit",
+        "authority": "City of Carpinteria",
+        "description": "The city licenses hosted and non-hosted rentals separately. New non-hosted Vacation Rental licenses are limited to the Vacation Rental Overlay District. Verify the parcel and category before applying.",
+        "sources": ["carpinteria-str-pathway-318-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -45866,6 +47200,43 @@
           "level": "page_only"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "desert-hot-springs-str-permit",
+        "title": "Obtain Desert Hot Springs’ vacation rental permit",
+        "category": "permit",
+        "authority": "City of Desert Hot Springs",
+        "description": "Obtain a city business license before applying for the vacation rental permit. Confirm the property qualifies under the city’s current limits before advertising.",
+        "sources": ["desert-hot-springs-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -45902,6 +47273,51 @@
     "sources": ["emeryville-d8984", "emeryville-cc027"],
     "idPrefix": "emeryville",
     "items": [
+      {
+        "id": "hospitality-service-charges",
+        "title": "Distribute Emeryville hospitality service charges",
+        "category": "payment",
+        "authority": "City of Emeryville",
+        "description": "If a covered hospitality employer collects service charges, pay the full amount to the workers who provided the service.",
+        "sources": ["emeryville-40165"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["72"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
+      {
+        "id": "paid-sick-leave-check",
+        "title": "Check Emeryville paid sick leave",
+        "category": "payment",
+        "authority": "City of Emeryville",
+        "description": "For employees working at least two hours in Emeryville in a week, the city lists 48 annual hours for businesses with 55 or fewer employees in the city and 72 for 56 or more. Apply more protective state rules where required.",
+        "sources": ["emeryville-40165"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
       {
         "id": "business-license",
         "title": "Obtain and renew an Emeryville business license",
@@ -46424,6 +47840,44 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "grover-beach-str-pathway-318",
+        "title": "Obtain Grover Beach’s short-term rental permit",
+        "category": "permit",
+        "authority": "City of Grover Beach",
+        "description": "Check the city’s permit and property eligibility for renting a private residence or part of it for less than 30 days. A separate city business license is also required.",
+        "sources": ["grover-beach-str-pathway-318-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -46748,6 +48202,43 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "laguna-beach-coastal-rental-approval",
+        "title": "Check Laguna Beach’s short-term lodging zoning",
+        "category": "permit",
+        "authority": "City of Laguna Beach",
+        "description": "Check the city’s eligible commercial and mixed-use zones. The city uses an Administrative Use Permit in listed districts and a Conditional Use Permit in SLV. Existing permitted residential units may continue as legal nonconforming uses.",
+        "sources": ["laguna-beach-coastal-rental-approval-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -48193,6 +49684,44 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "morro-bay-str-pathway-318",
+        "title": "Check Morro Bay’s permit category and rules",
+        "category": "permit",
+        "authority": "City of Morro Bay",
+        "description": "Before operating, get the rental permit, business license and lodging-tax account. Whole-home residential rentals have a waitlist and a 175-foot separation rule. That permit cap does not apply to home-shares or commercially zoned properties.",
+        "sources": ["morro-bay-str-pathway-318-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -48242,7 +49771,7 @@
         "category": "license",
         "authority": "City of Ojai Business License Department",
         "description": "Obtain the city license before doing business in Ojai. Covered commercial, industrial and other business buildings must have a city certificate of occupancy before license issuance. Ojai’s code states both an issuance-anniversary renewal rule and a January 1 due date for annual licenses; confirm the date on your city renewal notice before scheduling payment.",
-        "sources": ["ojai-649c2", "ecode360-com-44869718"],
+        "sources": ["ojai-649c2", "ecode360-com-44869718", "ojai-hdlgov-com-home-home"],
         "schedule": {
           "frequency": "ongoing"
         },
@@ -48575,6 +50104,44 @@
           "on": "2026-12-10"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "paso-robles-str-pathway-318",
+        "title": "Obtain Paso Robles’ short-term rental permit",
+        "category": "permit",
+        "authority": "City of Paso Robles",
+        "description": "Get a city rental permit for both homeshare and non-hosted accommodations. Check the applicable category and eligibility, and use the city’s separate renewal process for an existing permit.",
+        "sources": ["paso-robles-str-pathway-318-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -48664,6 +50231,44 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "pismo-beach-str-pathway-318",
+        "title": "Check Pismo Beach’s separate rental permit paths",
+        "category": "permit",
+        "authority": "City of Pismo Beach",
+        "description": "The city does not issue new residential Short-Term Rental permits. Qualifying downtown properties can apply for a separate Vacation Rental permit in eligible zones. Get planning approval before applying for the business license.",
+        "sources": ["pismo-beach-str-pathway-318-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -51000,6 +52605,43 @@
         "verified": {
           "on": "2026-12-13",
           "level": "page_only"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "yucca-valley-str-permit",
+        "title": "Obtain Yucca Valley’s vacation rental permit",
+        "category": "permit",
+        "authority": "Town of Yucca Valley",
+        "description": "Apply through the town’s temporary short-term vacation rental program for a qualifying single-family dwelling. The lodging tax filing is separate from the rental permit.",
+        "sources": ["yuccavalley-10254"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
         },
         "obligationType": "other"
       }
@@ -55740,6 +57382,43 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "dana-point-coastal-rental-approval",
+        "title": "Check Dana Point’s short-term rental permit category",
+        "category": "permit",
+        "authority": "City of Dana Point",
+        "description": "Apply for the city permit for the property’s location and rental category. Coastal and inland limits differ, and some applications go to a waitlist when the applicable cap is reached.",
+        "sources": ["dana-point-coastal-rental-approval-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -55879,6 +57558,44 @@
           "level": "check"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "del-mar-str-pathway-318",
+        "title": "Check Del Mar’s short-term rental waitlist",
+        "category": "permit",
+        "authority": "City of Del Mar",
+        "description": "New operators cannot apply directly while the 129-permit cap is filled. Use the city waitlist and wait for eligibility and permit approval before operating. The existing-rental application window closed May 1, 2026.",
+        "sources": ["del-mar-str-pathway-318-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -59815,9 +61532,13 @@
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-11"
+          "on": "2026-12-16"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "From July 1, 2026: outside vendor $118.01; home occupation $369.34 new or $139.87 renewal. Add 4.7% and $4; see other categories."
+        }
       },
       {
         "id": "indian-wells-ca.city-lodging-tax-filing",
@@ -59880,6 +61601,73 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "indian-wells-landscape-courses",
+        "title": "Complete Indian Wells’ annual landscape courses",
+        "category": "filing",
+        "authority": "City of Indian Wells",
+        "description": "Before applying for or renewing the city business license, gardeners and landscape professionals need annual CVAG overseeding and CVWD water conservation certificates.",
+        "sources": ["indianwellsca-4907a"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["561730"]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "indian-wells-str-permit",
+        "title": "Check Indian Wells’ minimum rental stay",
+        "category": "permit",
+        "authority": "City of Indian Wells",
+        "description": "New permits generally require 29 nights, with a seven-night minimum during the city’s tennis-tournament window. An approved HOA opt-out affects the stay minimum only; the city license and permit still apply.",
+        "sources": ["indianwellsca-ed736"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -64051,6 +65839,44 @@
         },
         "obligationType": "home_occupation",
         "supersedes": ["local.home-occupation"]
+      },
+      {
+        "id": "pacific-grove-str-pathway-318",
+        "title": "Check Pacific Grove’s short-term rental license",
+        "category": "permit",
+        "authority": "City of Pacific Grove",
+        "description": "Check whether the residential property qualifies under Chapter 7.40. Obtain the city short-term rental license before operation; a lodging-tax account does not authorize the rental.",
+        "sources": ["pacific-grove-str-pathway-318-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -64392,7 +66218,13 @@
         "category": "license",
         "authority": "City of Pinole",
         "description": "A standard license covers January 1 through December 31. The code makes ordinary annual tax payable in advance January 1; the city identifies January 31 as its usual cutoff to avoid a late penalty. Rental housing has separate December 31 program requirements, including enrollment, fees and a valid Certificate of Compliance. Check the requirements for your category.",
-        "sources": ["pinole-727ab", "codelibrary-4926e", "pinole-bdee8", "pinole-gov-inspections"],
+        "sources": [
+          "pinole-727ab",
+          "codelibrary-4926e",
+          "pinole-bdee8",
+          "pinole-gov-inspections",
+          "pinole-renewal-2027"
+        ],
         "schedule": {
           "frequency": "once"
         },
@@ -64402,10 +66234,14 @@
           "note": "50% of the license tax if it is not paid by January 31."
         },
         "verified": {
-          "on": "2026-12-12",
+          "on": "2026-12-16",
           "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "2027: $176 basic fee for a fixed business location, plus $4 state fee. Staff, inspections and licenses for other categories may add charges."
+        }
       },
       {
         "template": "city-ca-building-permit-3",
@@ -65217,6 +67053,43 @@
           "level": "page_only"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "rancho-mirage-str-restriction",
+        "title": "Check Rancho Mirage’s short-term rental prohibition",
+        "category": "filing",
+        "authority": "City of Rancho Mirage",
+        "description": "The city prohibits covered short-term rentals in every zone. Units in city-approved hotels, motels, timeshares and bed-and-breakfasts are outside this definition.",
+        "sources": ["rancho-mirage-str-city"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -67272,8 +69145,8 @@
         "title": "Obtain and renew a Seaside business license",
         "category": "license",
         "authority": "City of Seaside",
-        "description": "Obtain the city business operations tax certificate before transacting business in Seaside. The city's ordinary annual renewal filing is typically due July 31 and payment by August 30. Use the current online portal and confirm the dates for any specialty license. Paying the tax does not authorize the proposed use of the premises.",
-        "sources": ["ci-f4909", "ci-3da5a"],
+        "description": "Get Seaside’s business tax certificate before operating. Renew by July 31. The code sets payment at August 31 or 30 days after the tax statement, whichever is later. The city notice lists August 30; follow your notice for payment instructions. Tax registration does not authorize land use.",
+        "sources": ["ci-f4909", "seaside-hdl-business-tax", "seaside-code-5-04-130"],
         "schedule": {
           "frequency": "ongoing"
         },
@@ -67770,6 +69643,43 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "solana-beach-coastal-rental-approval",
+        "title": "Check Solana Beach’s vacation rental permit and stay length",
+        "category": "permit",
+        "authority": "City of Solana Beach",
+        "description": "Use the city’s annual permit process for a covered residential rental of 7 to 30 consecutive days. The permit program includes multifamily buildings, duplexes and single-family homes.",
+        "sources": ["cityofsolanabe-cbf33"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -69697,6 +71607,24 @@
     "sources": ["weho-65610"],
     "idPrefix": "west-hollywood",
     "items": [
+      {
+        "id": "compensated-and-uncompensated-leave",
+        "title": "Check West Hollywood employee leave",
+        "category": "payment",
+        "authority": "City of West Hollywood",
+        "description": "For covered city work, full-time employees receive at least 96 paid hours annually for illness, vacation or personal needs and 80 additional unpaid sick hours after paid leave is exhausted. Check part-time accrual and approved waivers.",
+        "sources": ["weho-leave"],
+        "appliesWhen": {
+          "group": "employees"
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        }
+      },
       {
         "template": "city-ca-business-license",
         "sources": ["weho-65610"],

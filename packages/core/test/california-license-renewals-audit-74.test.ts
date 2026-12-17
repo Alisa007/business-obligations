@@ -18,7 +18,7 @@ const lookup = (profile: BusinessProfile) =>
     (i) =>
       i.ruleId === "local.seeded-city" &&
       i.obligationType === "business_license" &&
-      i.provenance.checkedOn === (profile.city === "Pinole" ? "2026-12-12" : asOf),
+      i.provenance.checkedOn === (profile.city === "Pinole" ? "2026-12-16" : asOf),
   );
 
 describe("California city license payment deadlines", () => {

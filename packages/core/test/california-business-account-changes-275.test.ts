@@ -28,7 +28,7 @@ const rows = [
       "Irvine’s business-license change form directs businesses with a changed federal employer identification number to file a new business license application instead of using the routine change form.",
     spanish:
       "Las licencias suelen durar 12 meses desde el primer día del mes de solicitud. Renueve antes de la fecha impresa de vencimiento. La multa se aplica 60 días después del vencimiento; esa fecha no es el plazo de renovación. Si cambia el número de identificación patronal federal, el formulario de Irvine indica que se presente una solicitud nueva de licencia en lugar del formulario habitual de cambios.",
-    url: "https://legacy.cityofirvine.org/civica/filebank/blobdload.asp?BlobID=22684",
+    url: "https://www.cityofirvine.gov/formdirectory/community-development/business-license-change-form",
     schedule: {
       rrule: "FREQ=YEARLY",
       anchor: "license_issued",

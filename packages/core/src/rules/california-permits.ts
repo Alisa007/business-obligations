@@ -21,6 +21,15 @@ export function californiaIndependentFoodOffice(p: ResolvedProfile) {
     : undefined;
 }
 
+export function isBerkeleyCityFoodLocation(p: ResolvedProfile): boolean {
+  return (
+    p.state === "CA" &&
+    p.inUnincorporatedArea !== true &&
+    normalizeCounty(p.county) === "alameda" &&
+    normalizeCity(p.city) === "berkeley"
+  );
+}
+
 export function californiaHomeFood(p: ResolvedProfile) {
   if (p.state !== "CA" || !p.homeBased) {
     return undefined;

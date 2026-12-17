@@ -2,7 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { hydrate, MARK } from "../src/data/hydrate";
-import { buildTable, encode, MIN_COUNT, MIN_LENGTH } from "../tsup.dedupe";
+import { stringsOf, type Translation } from "../src/locales/messages";
+import {
+  buildTable,
+  encode,
+  MIN_COUNT,
+  MIN_LENGTH,
+  orderMessageIds,
+  orderStringRegistry,
+} from "../tsup.dedupe";
 
 const root = path.resolve(__dirname, "..");
 const long = (c: string) => c.repeat(MIN_LENGTH + 1);
@@ -45,16 +53,70 @@ describe("shared string table for local data", () => {
     expect(hydrate(structuredClone(encoded), table)).toEqual(doc);
   });
 
-  it("round-trips every city and county file unchanged", () => {
-    const docs = ["cities", "counties"].flatMap((dir) =>
-      fs
-        .readdirSync(path.join(root, "data", dir))
-        .map((f) => JSON.parse(fs.readFileSync(path.join(root, "data", dir, f), "utf8")) as unknown),
+  it("groups registry URLs with deterministic ties without changing any lookup", () => {
+    const sources = {
+      east: "https://z.example.gov/license",
+      second: "https://a.example.gov/license",
+      coast: "https://a.example.gov/zoning",
+      first: "https://a.example.gov/license",
+    };
+    const sorted = orderStringRegistry(sources);
+    expect(Object.keys(sorted)).toEqual(["first", "second", "coast", "east"]);
+    expect(sorted).toEqual(sources);
+    expect(Object.keys(sources)).toEqual(["east", "second", "coast", "first"]);
+  });
+
+  it("round-trips all city, county, source and shared template/text files unchanged", () => {
+    const docs = ["cities", "counties", "sources"].flatMap((dir) =>
+      fs.readdirSync(path.join(root, "data", dir)).map((f) => ({
+        dir,
+        data: JSON.parse(fs.readFileSync(path.join(root, "data", dir, f), "utf8")) as unknown,
+      })),
     );
-    const table = buildTable(docs);
+    for (const f of ["templates", "texts"]) {
+      docs.push({
+        dir: f,
+        data: JSON.parse(fs.readFileSync(path.join(root, "data", `${f}.json`), "utf8")) as unknown,
+      });
+    }
+    const table = buildTable(docs.map(({ data }) => data));
     expect(table.length).toBeGreaterThan(0);
-    for (const doc of docs) {
-      expect(hydrate(structuredClone(encode(doc, table)), table)).toEqual(doc);
+    for (const { dir, data } of docs) {
+      const ordered =
+        dir === "sources" || dir === "texts" ? orderStringRegistry(data as Record<string, string>) : data;
+      expect(hydrate(structuredClone(encode(ordered, table)), table)).toEqual(data);
+    }
+  });
+});
+
+describe("shared locale bundle order", () => {
+  it("preserves duplicate English precedence and missing translations", () => {
+    const en = { a: "Same", b: "Prior", c: "Same", d: "Untranslated" };
+    const es = { a: { text: "Zeta", of: "" }, b: { text: "Beta", of: "" }, c: { text: "Alfa", of: "" } };
+    const byId: Record<string, Translation> = es;
+    const ids = orderMessageIds(en, byId);
+    expect(ids).toEqual(["b", "d", "a", "c"]);
+    expect(
+      stringsOf([ids.map((id) => en[id as keyof typeof en]), ids.map((id) => byId[id]?.text ?? null)]),
+    ).toEqual(stringsOf([en, byId]));
+  });
+
+  it("preserves every packaged Spanish text lookup", () => {
+    const base = path.join(root, "src", "locales");
+    for (const f of fs.readdirSync(path.join(base, "en", "messages"))) {
+      const en = JSON.parse(fs.readFileSync(path.join(base, "en", "messages", f), "utf8")) as Record<
+        string,
+        string
+      >;
+      const es = JSON.parse(fs.readFileSync(path.join(base, "es", "messages", f), "utf8")) as Record<
+        string,
+        Translation
+      >;
+      const ids = orderMessageIds(en, es);
+      const previous = Object.keys(en).sort();
+      expect(stringsOf([ids.map((id) => en[id]!), ids.map((id) => es[id]?.text ?? null)])).toEqual(
+        stringsOf([previous.map((id) => en[id]!), previous.map((id) => es[id]?.text ?? null)]),
+      );
     }
   });
 });

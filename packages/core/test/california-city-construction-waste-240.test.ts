@@ -49,6 +49,14 @@ const cities = [
     "90 days after project completion",
   ],
 ] as const;
+const reverifiedCities = new Set([
+  "San Francisco",
+  "San Jose",
+  "Oakland",
+  "Pasadena",
+  "Santa Monica",
+  "Sacramento",
+]);
 const find = (p: BusinessProfile, title: string) =>
   evaluate(p).items.find((i) => i.ruleId === "local.seeded-city" && i.title === title);
 
@@ -60,7 +68,7 @@ describe("California city construction debris routing (batch 240)", () => {
     expect(item).toMatchObject({
       jurisdiction: "city",
       frequency: "per_event",
-      provenance: { checkedOn: "2026-12-15" },
+      provenance: { checkedOn: reverifiedCities.has(city) ? "2026-12-16" : "2026-12-15" },
     });
     expect(item?.description).toContain(fragment);
     expect(item?.url[0]).toMatch(/^https:/);

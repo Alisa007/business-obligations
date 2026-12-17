@@ -1952,6 +1952,47 @@
           "level": "page_only"
         },
         "obligationType": "grading_permit"
+      },
+      {
+        "id": "el-dorado-str-pathway-319",
+        "title": "Choose El Dorado County’s home rental permit",
+        "category": "permit",
+        "authority": "El Dorado County",
+        "description": "Use the hosted permit if a qualifying owner or long-term tenant stays on site, or the Vacation Home Rental permit for a qualifying whole home. Check area-specific eligibility.",
+        "sources": ["el-dorado-str-pathway-319-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -2540,7 +2581,7 @@
         "category": "permit",
         "authority": "Imperial County Environmental Health",
         "description": "Get Imperial County’s temporary food facility application from the event organizer for a covered booth. After approval, obtain the permit from the organizer and post it visibly at the booth before serving the public.",
-        "sources": ["imperial-event-food-230"],
+        "sources": ["imperial-event-food-230", "imperial-event-vendor-form-321"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
@@ -4044,6 +4085,47 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "los-angeles-ca-str-pathway-319",
+        "title": "Check Los Angeles County’s short-term rental registration",
+        "category": "permit",
+        "authority": "Los Angeles County",
+        "description": "For an eligible primary residence in unincorporated noncoastal Los Angeles County, obtain the county registration certificate before renting. Check coastal rules separately.",
+        "sources": ["los-angeles-ca-str-pathway-319-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -5757,6 +5839,47 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "monterey-ca-str-pathway-319",
+        "title": "Check Monterey County’s inland vacation rental license",
+        "category": "permit",
+        "authority": "Monterey County",
+        "description": "For an eligible unincorporated inland rental, apply for a Vacation Rental Operation License and check the separate land-use approval for your category. Coastal rules are separate.",
+        "sources": ["monterey-ca-str-pathway-319-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -5963,6 +6086,47 @@
         },
         "obligationType": "air_permit",
         "issuer": "district"
+      },
+      {
+        "id": "napa-str-pathway-319",
+        "title": "Check Napa County’s residential rental prohibition",
+        "category": "permit",
+        "authority": "Napa County",
+        "description": "Unincorporated Napa County generally prohibits short-term rentals in residential and agricultural zones. Permitted inns and other approved lodging follow separate rules.",
+        "sources": ["napa-str-pathway-319-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -6803,6 +6967,47 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "placer-ca-str-pathway-319",
+        "title": "Check Eastern Placer County’s short-term rental permit",
+        "category": "permit",
+        "authority": "Placer County",
+        "description": "Confirm the address is in the Eastern Placer County program area and check any applicable lodging exception. Obtain the county permit before operating or advertising a covered rental.",
+        "sources": ["placer-ca-str-pathway-319-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -7320,6 +7525,47 @@
           "level": "check"
         },
         "obligationType": "other",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "riverside-ca-str-pathway-319",
+        "title": "Check Riverside County’s short-term rental certificate",
+        "category": "permit",
+        "authority": "Riverside County",
+        "description": "Get a county certificate for a covered unincorporated rental. Idyllwild and Temecula Wine Country have separate caps and lottery eligibility rules.",
+        "sources": ["riverside-ca-str-pathway-319-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "zoning",
         "requiresUnincorporatedLocation": true
       }
     ]
@@ -9531,6 +9777,47 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "san-luis-obispo-ca-str-pathway-319",
+        "title": "Get San Luis Obispo County’s vacation rental approvals",
+        "category": "permit",
+        "authority": "San Luis Obispo County",
+        "description": "Covered county rentals need zoning clearance and a county business license. Choose the inland, coastal, or Williamson Act clearance route for the parcel.",
+        "sources": ["san-luis-obispo-ca-str-pathway-319-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -10219,6 +10506,47 @@
           "level": "page_only"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "santa-barbara-ca-str-pathway-319",
+        "title": "Check Santa Barbara County’s inland rental permit",
+        "category": "permit",
+        "authority": "Santa Barbara County",
+        "description": "In unincorporated inland areas, obtain a county permit before advertising. Hosted stays and whole-home rentals have different zoning rules. Check coastal rules and lodging tax separately.",
+        "sources": ["santa-barbara-ca-str-pathway-319-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -10665,6 +10993,47 @@
         },
         "obligationType": "air_permit",
         "issuer": "district"
+      },
+      {
+        "id": "santa-cruz-ca-str-pathway-319",
+        "title": "Choose Santa Cruz County’s hosted or non-hosted permit",
+        "category": "permit",
+        "authority": "Santa Cruz County",
+        "description": "In unincorporated Santa Cruz County, use the hosted permit for a qualifying live-in rental or the non-hosted permit for a whole home. Check parcel limits and waitlists.",
+        "sources": ["santa-cruz-ca-str-pathway-319-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -10717,7 +11086,7 @@
         "category": "permit",
         "authority": "Shasta County Planning Division",
         "description": "At an unincorporated Shasta County address, check the zoning permit route for home occupations without customer vehicle trips. A business that generates customer vehicle trips uses the administrative permit route instead. This is zoning review, not a general county business license.",
-        "sources": ["shastacounty-gov-media-26051", "shastacounty-0de3e", "shastacounty-gov-media-69286"],
+        "sources": ["shastacounty-gov-media-26051", "shasta-county-code-zoning-320"],
         "appliesWhen": {
           "field": "homeBased",
           "op": "==",
@@ -13335,6 +13704,47 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "ventura-ca-str-pathway-319",
+        "title": "Check Ventura County’s rental overlay rules",
+        "category": "permit",
+        "authority": "Ventura County",
+        "description": "Verify the parcel’s coastal or noncoastal overlay. The county permits qualifying coastal rentals and homeshares; the noncoastal Ojai overlay restricts whole-home rentals to qualifying historic landmarks.",
+        "sources": ["ventura-ca-str-pathway-319-source"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
