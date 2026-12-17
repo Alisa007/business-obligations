@@ -25,7 +25,7 @@ const rows = [
     "Seaside",
     "Monterey",
     "Obtain Seaside’s home occupation permit and business license",
-    "https://ci.seaside.ca.us/DocumentCenter/View/11185/Application-for-Home-Occupation-Permitpdf",
+    "https://www.seasideca.gov/DocumentCenter/View/1997",
   ],
   [
     "Marina",
