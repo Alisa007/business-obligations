@@ -47,7 +47,7 @@ const rows = [
   ],
   ["Paradise", "Butte", "business-license", "https://www.paradiseca.gov/1417/Business-License-Information"],
 ] as const;
-describe("California source migration (batch 212)", () => {
+describe("California source migration", () => {
   it.each(rows)("provides the specific current city source for %s", (city, county, id, url) => {
     const row = cities.find((x) => x.name === city);
     const rule = row?.items?.find((x) => x.id === id);

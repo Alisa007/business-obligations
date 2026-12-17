@@ -18,7 +18,7 @@ const current = [
   ],
 ] as const;
 
-describe("California filing and application paths (batch 224)", () => {
+describe("California filing and application paths", () => {
   it.each(current)("keeps the current official path for %s", (name, url) => {
     expect(JSON.stringify(findCity("CA", name))).toContain(url);
   });

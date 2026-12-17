@@ -26,7 +26,7 @@ const cases = [
   ["Banning", "city", "https://banningca.gov/963/Business-License"],
 ] as const;
 
-describe("California licensing and county source migration (batch 221)", () => {
+describe("California licensing and county source migration", () => {
   it.each(cases)("exposes the current source for %s", (place, type, url) => {
     const rule = type === "city" ? findCity("CA", place) : findCounty("CA", place);
     expect(rule).toBeDefined();

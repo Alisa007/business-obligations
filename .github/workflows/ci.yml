@@ -12,8 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  # Node policy: the library and the repository's tooling support Node 22.12+ (the compat job runs the built package on 24; the
-  # node-floor job runs the full check on 22.12.0), and day-to-day development uses the current LTS.
+  # Node policy: the library and the repository's tooling support Node 22.12+ (every job runs on 22.12.0; the compat job runs the built package on 24 and 26), and day-to-day development uses the current LTS.
   # The checks run as parallel jobs. `check` is the required status check: it gathers them into one result.
   pr-title:
     if: ${{ vars.ACTIONS_DISABLED != 'true' }}
@@ -33,56 +32,118 @@ jobs:
             exit 1
           fi
 
-  typecheck:
+  # Which packages a pull request touches, plus the packages that depend on them (core -> ui -> web). A change outside
+  # packages/ and apps/ (root config, workflows, docs, lockfile) runs the checks once on the whole repository.
+  # Pushes to main and manual runs check everything.
+  changes:
     if: ${{ vars.ACTIONS_DISABLED != 'true' }}
     runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.diff.outputs.packages }}
+      # Whether the newer-Node smoke test (compat) should run: see the comment on compat.
+      floor: ${{ steps.diff.outputs.floor }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck
+          fetch-depth: 0
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          root='[{"id":"root"}]'
+          if [ "$EVENT" != pull_request ]; then
+            echo "packages=$root" >> "$GITHUB_OUTPUT"
+            echo "floor=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          core=false ui=false web=false other=false floor=false
+          while read -r f; do
+            case "$f" in
+              package.json | package-lock.json | .nvmrc | .github/* | */package.json | */tsup.config.* | */tsconfig*.json) floor=true ;;
+            esac
+            case "$f" in
+              packages/core/*) core=true ;;
+              packages/ui/*) ui=true ;;
+              apps/web/*) web=true ;;
+              *) other=true ;;
+            esac
+          done < <(git diff --name-only "$BASE...$HEAD")
+          # Dependents: core is used by ui and web, ui by web.
+          [ $core = true ] && ui=true
+          [ $ui = true ] && web=true
+          if [ $other = true ]; then
+            list="$root"
+          else
+            list='[]'
+            add() { list=$(jq -c ". + [$1]" <<<"$list"); }
+            [ $core = true ] && add '{"id":"core","name":"business-obligations"}'
+            [ $ui = true ] && add '{"id":"ui","name":"business-obligations-ui"}'
+            [ $web = true ] && add '{"id":"web","name":"@business-obligations/web"}'
+          fi
+          echo "packages=$list" >> "$GITHUB_OUTPUT"
+          echo "floor=$floor" >> "$GITHUB_OUTPUT"
 
-  lint:
-    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
+  # Typecheck, lint and tests for each affected package, one job per package so the checks list stays short and
+  # each package installs and builds once. A change outside the packages runs a single job on the whole repository.
+  package:
+    name: ${{ matrix.pkg.id == 'root' && 'whole repository' || matrix.pkg.id }}
+    needs: changes
+    if: ${{ vars.ACTIONS_DISABLED != 'true' && needs.changes.outputs.packages != '[]' }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pkg: ${{ fromJSON(needs.changes.outputs.packages) }}
+    env:
+      NAME: ${{ matrix.pkg.name }}
+      DIR: ${{ matrix.pkg.id == 'web' && 'apps/web' || format('packages/{0}', matrix.pkg.id) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 22.12.0
           cache: npm
       - run: npm ci
-      # Type-aware lint rules resolve the library's and the UI package's types from their build output.
-      - run: npm run build
-      - run: npm run build -w business-obligations-ui
+      # Tests, typecheck and the type-aware lint rules use the built core and UI packages. The build is reused from an
+      # earlier run while their sources and the lockfile are unchanged.
+      - id: built
+        uses: actions/cache@v6
+        with:
+          path: |
+            packages/core/dist
+            packages/ui/dist
+          key: built-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/core/**', 'packages/ui/**', '!packages/*/dist/**', '!packages/*/node_modules/**') }}
+      - name: Build core and ui
+        if: steps.built.outputs.cache-hit != 'true'
+        run: |
+          npm run build
+          npm run build -w business-obligations-ui
+      - name: Typecheck
+        run: ${{ matrix.pkg.id == 'root' && 'npm run typecheck' || 'npm run typecheck -w "$NAME"' }}
       # ESLint also enforces Prettier formatting, in code, JSON, Markdown, CSS and YAML files.
-      - run: npm run lint
-
-  test:
-    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm test
+      - name: Lint
+        run: ${{ matrix.pkg.id == 'root' && 'npm run lint' || 'npx eslint "$DIR"' }}
+      - name: Test
+        run: ${{ matrix.pkg.id == 'root' && 'npm test' || 'npm run test -w "$NAME"' }}
 
   build:
-    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
+    needs: changes
+    if: ${{ vars.ACTIONS_DISABLED != 'true' && needs.changes.outputs.packages != '[]' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 22.12.0
           cache: npm
       - run: npm ci
+      - uses: actions/cache@v6
+        with:
+          path: apps/web/.next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
       - run: npm run build
       - run: npm run size
       - run: npm run build:web
@@ -92,24 +153,31 @@ jobs:
           path: packages/core/dist
 
   check:
-    needs: [pr-title, typecheck, lint, test, build]
+    needs: [pr-title, changes, package, build]
     # Runs even when a check failed or was skipped, so the required "check" status is always reported.
+    # A check skipped because no package it covers changed counts as passed; `changes` itself must succeed.
     if: ${{ always() && vars.ACTIONS_DISABLED != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: All checks passed
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}
+          CHANGES: ${{ needs.changes.result }}
         run: |
-          for r in $RESULTS; do [ "$r" = success ] || { echo "A check did not succeed: $RESULTS" >&2; exit 1; }; done
+          [ "$CHANGES" = success ] || { echo "Could not tell which packages changed: $CHANGES" >&2; exit 1; }
+          for r in $RESULTS; do [ "$r" = success ] || [ "$r" = skipped ] || { echo "A check did not succeed: $RESULTS" >&2; exit 1; }; done
 
+  # The built package on newer Node versions. Everything else runs on 22.12.0, the oldest Node the repository supports.
+  # This runs on pushes to main, manual runs, and pull requests that change package manifests, build or TypeScript
+  # config, .nvmrc or workflows: the changes that can break a Node version.
   compat:
-    needs: build
+    needs: [changes, build]
+    if: ${{ needs.changes.outputs.floor == 'true' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        node: [24]
+        node: [24, 26]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -127,19 +195,3 @@ jobs:
           node dist/cli.js --version | grep -qE "^[0-9]+\.[0-9]+\.[0-9]+"
           node examples/quickstart.mjs > /dev/null
           node dist/cli.js rules --json | node -e 'JSON.parse(require("fs").readFileSync(0,"utf8"))'
-
-  # The oldest Node the repository claims to support: type-check, lint, test and build the playground on it.
-  node-floor:
-    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22.12.0
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build:web

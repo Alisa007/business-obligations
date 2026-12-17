@@ -35,7 +35,7 @@ const cases = [
   ],
 ] as const;
 
-describe("California official application sources (batch 223)", () => {
+describe("California official application sources", () => {
   it.each(cases)("keeps a current path for %s", (name, type, url) => {
     const place = type === "city" ? findCity("CA", name) : findCounty("CA", name);
     expect(JSON.stringify(place)).toContain(url);
