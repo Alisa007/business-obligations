@@ -4,7 +4,7 @@
     "counties": ["Deschutes"],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-17"
     },
     "sources": ["bendoregon-a4c6f"],
     "idPrefix": "bend",
@@ -14,7 +14,7 @@
         "title": "Hold a Bend business registration",
         "category": "registration",
         "authority": "City of Bend Licensing Division",
-        "description": "The city requires a current business registration before specialty licenses are issued; the registration is renewed annually.",
+        "description": "Register for $121 or renew for $94. Pay before the expiration on your registration notice; the city lists a $20 late fee.",
         "sources": ["bendoregon-a4c6f"],
         "schedule": {
           "frequency": "ongoing"
@@ -27,15 +27,15 @@
     "counties": ["Lane"],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-17"
     },
     "sources": ["eugeneor-1090a"],
-    "note": "Only code excerpts for specific license types were found; the general renewal date was not confirmed.",
     "idPrefix": "eugene",
     "items": [
       {
         "template": "city-local-licenses-2",
-        "sources": ["eugeneor-1090a"]
+        "sources": ["eugeneor-1090a"],
+        "description": "Eugene does not issue a general business license. Check permits for payday lending, passenger vehicles or waste hauling; city payroll tax registration is separate."
       }
     ]
   },
@@ -149,31 +149,15 @@
     "counties": ["Marion", "Polk"],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-17"
     },
-    "sources": ["cityofsalem-6f41a"],
+    "sources": ["or-salem-which-license", "cityofsalem-6f41a"],
     "idPrefix": "salem-or",
     "items": [
       {
-        "id": "business-license",
-        "title": "Renew Salem business license",
-        "category": "license",
-        "authority": "City of Salem Permit Application Center",
-        "description": "Renewal must be completed within 30 days of the license's expiration date; renewal forms and invoices are mailed in November.",
-        "sources": ["cityofsalem-6f41a"],
-        "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=30"
-        },
-        "fee": {
-          "basis": "varies",
-          "note": "The fee is set by the City Council and depends on the license type."
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-published-pages-for-this-item"
-          }
-        }
+        "template": "city-local-licenses-2",
+        "sources": ["or-salem-which-license", "cityofsalem-6f41a"],
+        "description": "Salem licenses specific activities, not every business. If licensed, renew before your license expires; the city lists December 31 for calendar-year licenses."
       }
     ]
   },
