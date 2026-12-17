@@ -126,6 +126,24 @@ the rule's `url`) and run `npm run check:links`. A test fails when an item cites
 
 Do not copy text from commercial compliance-guide sites; summarise the requirement and cite the agency.
 
+## Re-verifying a state
+
+The `Source verification` workflow runs every Monday (and on demand from the Actions tab). It fetches every official page
+the data cites (`data/sources`, `data/state-sources` and URLs written inline) and keeps one issue, labelled
+`data-freshness`, listing per state what needs a look: **bare domains** and **broken** links (the only things that fail the run; `npm run check:links` runs the same check),
+**unreachable** pages (bot protection or a busy server: open them yourself), pages that **moved** to another host, pages
+whose text **changed** since the hash stored in `data/source-hashes.json`, and states whose `verified.on` is older than
+180 days. Changed pages are noisy (dates, banners), so they are a prompt to read the page, not an error.
+
+To re-verify a state, run `node scripts/check-sources.mjs --state CA` (repeat `--state` for more, `--stale-days N` to change
+the threshold, `--report file.md` to write the Markdown), then:
+
+1. Replace each broken link with the new official page; if the page is gone, say so in `verified.unconfirmed`.
+2. Open each changed page and compare it with the fee, deadline or requirement the data states. Fix the data if it differs.
+3. Set `verified.on` to today's date in the state file, only for what you actually compared.
+4. Run `node scripts/check-sources.mjs --state CA --update-hashes` to store the new page hashes, and commit
+   `data/source-hashes.json` with the change.
+
 ## Recording a rule change
 
 When a fee, deadline, threshold or requirement changes (or is announced), add an entry to `data/changes.json` and bump
