@@ -791,44 +791,20 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
     "Todas las ciudades de {1} cobran un impuesto de licencia comercial; las áreas no incorporadas dependen del condado. Los nombres ficticios se registran ante la secretaría del condado.",
   ],
   [
-    "{1:p} has no general local business license; trade names are registered with the town clerk.",
-    "{1} no tiene una licencia comercial local general; los nombres comerciales se registran ante la secretaría del pueblo.",
-  ],
-  [
     "{1:p} local governments issue business/occupation tax certificates.",
     "Los gobiernos locales de {1} emiten certificados del impuesto comercial o de ocupación.",
-  ],
-  [
-    "{1} has no general local business license; counties issue zoning, building and industry permits.",
-    "{1} no tiene una licencia comercial local general; los condados emiten permisos de zonificación, construcción y de la industria.",
-  ],
-  [
-    "{1:p} has no general local business license; zoning and industry permits apply.",
-    "{1} no tiene una licencia comercial local general; se aplican los permisos de zonificación y de la industria.",
   ],
   [
     "Some {1:p} cities require business licenses; most licensing is industry-specific.",
     "Algunas ciudades de {1} exigen licencias comerciales; la mayoría de las licencias son específicas de cada industria.",
   ],
   [
-    "{1} has no general local business license; local zoning/occupancy and industry permits apply.",
-    "{1} no tiene una licencia comercial local general; se aplican los permisos locales de zonificación y ocupación y los de la industria.",
-  ],
-  [
     "Many {1:p} cities require a local occupation or business license.",
     "Muchas ciudades de {1} exigen una licencia local de ocupación o comercial.",
   ],
   [
-    "{1:p} has no general business license; municipalities license specific activities.",
-    "{1} no tiene una licencia comercial general; los municipios otorgan licencias para actividades específicas.",
-  ],
-  [
     "{1} cities may require local business licenses; several levy city income taxes (e.g., Detroit).",
     "Las ciudades de {1} pueden exigir licencias comerciales locales; varias cobran impuestos municipales sobre la renta (p. ej., Detroit).",
-  ],
-  [
-    "{1:p} cities license specific activities; no general state-wide business license.",
-    "Las ciudades de {1} otorgan licencias para actividades específicas; no hay una licencia comercial general en todo el estado.",
   ],
   [
     "{1} City, St. Louis and many cities require business licenses and occupational taxes.",
@@ -851,16 +827,8 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
     "Algunas ciudades de {1} otorgan licencias a negocios específicos.",
   ],
   [
-    "{1:p} has no general local business license; local zoning and health permits apply.",
-    "{1} no tiene una licencia comercial local general; se aplican los permisos locales de zonificación y de salud.",
-  ],
-  [
     "{1:p} requires a local business license in addition to the state business license.",
     "{1} exige una licencia comercial local además de la licencia comercial estatal.",
-  ],
-  [
-    "{1} has no general business license; NYC and other cities license specific industries.",
-    "{1} no tiene una licencia comercial general; la Ciudad de Nueva York y otras ciudades otorgan licencias a industrias específicas.",
   ],
   [
     "{1} municipalities levy net profits and payroll income taxes; register via the {2} Business Gateway or the city.",
@@ -883,24 +851,12 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
     "Los negocios de {1} obtienen una licencia comercial local y presentan declaraciones del impuesto comercial estatal y local.",
   ],
   [
-    "{1} has no general state or city business license; occupancy, health, signage and industry permits are local, and DBAs go to the county clerk.",
-    "{1} no tiene una licencia comercial general estatal ni municipal; los permisos de ocupación, salud, rótulos y de la industria son locales, y los DBA se registran ante la secretaría del condado.",
-  ],
-  [
     "{1:p} cities and counties require business licenses.",
     "Las ciudades y los condados de {1} exigen licencias comerciales.",
   ],
   [
     "{1:p} localities require a Business, Professional and Occupational License (BPOL).",
     "Las localidades de {1} exigen una Licencia Comercial, Profesional y Ocupacional (BPOL).",
-  ],
-  [
-    "{1:p} has no general business license; town zoning and local permits apply.",
-    "{1} no tiene una licencia comercial general; se aplican la zonificación del pueblo y los permisos locales.",
-  ],
-  [
-    "{1:p} has no general business license; local permits and zoning approvals apply.",
-    "{1} no tiene una licencia comercial general; se aplican los permisos locales y las aprobaciones de zonificación.",
   ],
   [
     "{1:p} municipalities levy B&O taxes and issue local business licenses.",
