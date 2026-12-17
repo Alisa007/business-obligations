@@ -841,6 +841,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Apply online for a Bakersfield Home Occupation Permit",
+        "category": "permit",
+        "description": "Bakersfield handles a Home Occupation Permit through its Planning Division. The city says the application is completely electronic: create an account in the self-serve permit system, then upload the Home Occupation Permit form. The city's Title 17 zoning ordinance sets the rules; confirm the current fee with Planning.",
+        "authority": "City of Bakersfield Planning Division",
+        "sources": [
+          "bakersfield-hop"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
