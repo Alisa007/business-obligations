@@ -6835,6 +6835,53 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "hotel-worker-safety",
+        "title": "Check Garden Grove hotel worker safety requirements",
+        "description": "From January 1, 2027, covered hotels must provide free devices to workers assigned alone in guest rooms or restrooms, keep trained responders available, and give guest notices and paid worker training. Check the city’s coverage and extension rules.",
+        "category": "recordkeeping",
+        "authority": "City of Garden Grove",
+        "sources": [
+          "garden-grove-hotel-worker"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "721110"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "hotel-housekeeping-contractor"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "check"
+        }
       }
     ]
   },
@@ -9856,14 +9903,15 @@
         "title": "File the Los Angeles annual business tax renewal",
         "category": "filing",
         "authority": "Los Angeles Office of Finance",
-        "description": "File an annual Los Angeles business tax renewal even if no tax is due. The tax is due January 1; confirm the penalty-free filing cutoff with the Office of Finance, normally the last day of February. A registered small business may qualify for an exemption if prior-year worldwide gross receipts were $100,000 or less and it files the renewal on time. Check the separate residential rental thresholds if you are a landlord. If you sell the business or stop operating in Los Angeles, use the Office of Finance’s Taxpayer Information Update form to cancel the city registration. Moving the office outside the city does not end local tax duties if covered business continues in Los Angeles.",
+        "description": "File the annual Los Angeles business tax renewal via MyTaxLA, by mail or in person, even if no tax is due. The tax is due January 1; confirm the penalty-free filing cutoff with the Office of Finance, normally the last day of February. A registered small business may qualify for an exemption if prior-year worldwide gross receipts were $100,000 or less and it files the renewal on time. Check the separate residential rental thresholds if you are a landlord. If you sell the business or stop operating in Los Angeles, use the Office of Finance’s Taxpayer Information Update form to cancel the city registration. Moving the office outside the city does not end local tax duties if covered business continues in Los Angeles.",
         "sources": [
           "finance-cdeaf",
           "finance-fbe6f",
           "finance-8d198",
           "finance-d84ed",
           "finance-08765",
-          "ca-5014ed"
+          "ca-5014ed",
+          "la-mytaxla-renewal"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
@@ -11680,11 +11728,12 @@
         "title": "Renew Oakland Business Tax Certificate",
         "category": "filing",
         "authority": "City of Oakland Finance Department, Business Tax Office",
-        "description": "For an existing Oakland business or rental activity, file the annual renewal declaration and pay the applicable business tax on or before March 1, even if the renewal notice did not arrive. This is separate from first-time registration. Rates vary by classification, and some exemptions require renewal certification. If the business is discontinued or sold, use Oakland’s online Business Tax account closure process or provide written notice to close the account. Skipping a renewal does not notify the city of closure.",
+        "description": "For an existing Oakland business or rental activity, file the annual renewal declaration and pay the applicable business tax on or before March 1, even if the renewal notice did not arrive. This is separate from first-time registration. Measure C may waive 2027 tax for eligible classes with up to $1 million in gross receipts and 2028 tax for qualifying commercial locations first opened in 2027. Check eligibility and keep filing; fees can still apply. If the business is discontinued or sold, use Oakland’s online Business Tax account closure process or provide written notice to close the account. Skipping a renewal does not notify the city of closure.",
         "sources": [
           "oaklandca-5373f",
           "oaklandca-8a3e6",
-          "library-68de2"
+          "library-68de2",
+          "oakland-measure-c"
         ],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
@@ -16730,9 +16779,10 @@
         "title": "Check San Diego's paid sick leave rules",
         "category": "recordkeeping",
         "authority": "City of San Diego",
-        "description": "For eligible workers within San Diego city limits, the city requires at least one hour per 30 hours worked in the city and generally requires unused accrued leave to carry over. Follow the city's rules for an accrual cap or frontloading and keep any more protective state minimum, including the five-day rule.",
+        "description": "For covered San Diego work, accrue at least one hour per 30 hours worked or use lawful frontloading; keep the more protective state or local benefit. Since November 29, 2026, local rules include leave for a designated person and generally restore unused leave on rehire within one year. Check when unused leave must carry over and when caps apply.",
         "sources": [
-          "sandiego-7fd6f"
+          "sandiego-7fd6f",
+          "sd-sick-o22151"
         ],
         "appliesWhen": {
           "group": "employees"
@@ -32828,10 +32878,11 @@
         "title": "Pay for renewal of your Milpitas business license",
         "category": "payment",
         "authority": "Milpitas local licensing authority",
-        "description": "Use the PIN on the renewal notice to renew an existing Milpitas license online. Check your license expiration and the payment date on the notice; state-licensed contractor notices are sent 45 days before expiration, which is not itself a filing deadline.",
+        "description": "Use the PIN on the renewal notice to renew an existing Milpitas license online. Check your license expiration and the payment date on the notice; state-licensed contractor notices are sent 45 days before expiration, which is not itself a filing deadline. Voter-approved Measure K starts January 1, 2028; the first payment is due March 16, 2028. Check the new receipts-based rates for that cycle.",
         "sources": [
           "ca-db24ed",
-          "ca-324023"
+          "ca-324023",
+          "milpitas-measure-k"
         ],
         "schedule": {
           "frequency": "ongoing"
@@ -40818,9 +40869,10 @@
         "title": "Obtain a Gilroy business license or tax certificate",
         "category": "license",
         "authority": "Gilroy local licensing authority",
-        "description": "Gilroy's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
+        "description": "Obtain a Gilroy business license. For a new business or location change, check the separate inspection charges in the January 1, 2027 schedule; for example, commercial fire inspection is $576 when required.",
         "sources": [
-          "cityofgilroy-37316"
+          "cityofgilroy-37316",
+          "gilroy-license-inspection-2027"
         ],
         "schedule": {
           "frequency": "once"
@@ -52263,10 +52315,11 @@
         "title": "Check and file Eureka’s lodging tax return",
         "category": "filing",
         "authority": "City of Eureka",
-        "description": "Hotels and covered vacation rentals remit to the City of Eureka. The municipal return and payment are ordinarily due by the last day of the month after each calendar quarter, unless Finance assigns a shorter period. Use the city’s confirmation and forms, not the county return.",
+        "description": "Hotels and covered vacation rentals remit to the City of Eureka. The municipal return and payment are ordinarily due by the last day of the month after each calendar quarter, unless Finance assigns a shorter period. Use the city’s confirmation and forms, not the county return. Measure I raises the city lodging tax from 10% to 12% on January 1, 2027.",
         "sources": [
           "codelibrary-a9134",
-          "eurekaca-5c4de"
+          "eurekaca-5c4de",
+          "eureka-measure-i"
         ],
         "appliesWhen": {
           "any": [
@@ -60930,10 +60983,11 @@
         "title": "Obtain and renew a Scotts Valley business license",
         "category": "license",
         "authority": "City of Scotts Valley",
-        "description": "Businesses operating within or conducting business in Scotts Valley must obtain a city business license and pay the annual business-license tax; renewals are due July 1.",
+        "description": "Obtain a Scotts Valley business license and renew by July 1. Under Measure X, the base tax is $150 and larger businesses can owe more based on gross receipts; use the city’s current tier and exemptions.",
         "sources": [
           "scottsvalley-08006",
-          "scottsvalley-87157"
+          "scottsvalley-87157",
+          "scotts-valley-measure-x"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
@@ -60968,10 +61022,11 @@
         "title": "File Scotts Valley’s monthly city hotel tax return",
         "category": "filing",
         "authority": "City of Scotts Valley",
-        "description": "Prepare the preceding month’s lodging return and remit through city Finance by the last day of each calendar month. Check whether you also owe a tourism district assessment; do not use the unincorporated county’s filing schedule for a city lodging property.",
+        "description": "Prepare the preceding month’s lodging return and remit through city Finance by the last day of each calendar month. Check whether you also owe a tourism district assessment; do not use the unincorporated county’s filing schedule for a city lodging property. Measure G raises the city lodging tax from 11% to 13% on January 1, 2027.",
         "sources": [
           "gocodebook-77eec",
-          "scottsvalley-80ac1"
+          "scottsvalley-80ac1",
+          "scotts-valley-measure-g"
         ],
         "appliesWhen": {
           "any": [

@@ -11,7 +11,7 @@ const rows = [
     addition:
       "If you sell the business or stop operating in Los Angeles, use the Office of Finance’s Taxpayer Information Update form to cancel the city registration. Moving the office outside the city does not end local tax duties if covered business continues in Los Angeles.",
     spanish:
-      "Presente la renovación anual del impuesto comercial de Los Angeles aunque no adeude impuesto. Vence el 1 de enero; confirme con Finanzas el último día para presentar sin multa, normalmente el último día de febrero. Un negocio registrado puede reunir los requisitos de exención si sus ingresos brutos mundiales del año anterior no superaron $100,000 y renovó a tiempo. Los arrendadores deben revisar los umbrales aparte. Si vende el negocio o deja de operar en la ciudad, cancele el registro con el formulario de actualización del contribuyente. Trasladar la oficina fuera de la ciudad no termina las obligaciones si continúa la actividad comercial cubierta en Los Angeles.",
+      "Presente la renovación anual de Los Ángeles en MyTaxLA, por correo o en persona, aunque no deba impuesto. El impuesto vence el 1 de enero; confirme con Finanzas la fecha límite sin sanciones, normalmente el último día de febrero. Una pequeña empresa registrada puede calificar para la exención si declaró ingresos brutos mundiales de hasta $100,000 el año anterior y renueva a tiempo. Si alquila viviendas, consulte los umbrales correspondientes. Si vende o deja de operar, cancele el registro con el formulario de actualización del contribuyente. Mudar la oficina no elimina las obligaciones si sigue operando en Los Ángeles.",
     url: "https://finance.lacity.gov/tax-education/changing-or-closing-business/changing-or-closing-your-business",
     schedule: {
       rrule: "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
@@ -86,7 +86,7 @@ const rows = [
     addition:
       "If the business is discontinued or sold, use Oakland’s online Business Tax account closure process or provide written notice to close the account. Skipping a renewal does not notify the city of closure.",
     spanish:
-      "Para un negocio o alquiler existente en Oakland, presente la renovación anual y pague el impuesto correspondiente a más tardar el 1 de marzo, aunque no reciba aviso. No es el trámite de inscripción inicial. Las tarifas varían según la clase y algunas exenciones exigen certificación al renovar. Si cesa o vende el negocio, use el cierre de cuenta de impuesto comercial en línea o avise por escrito. Omitir la renovación no notifica el cierre a la ciudad.",
+      "Presente la renovación y pague el impuesto que corresponda hasta el 1 de marzo, aun sin aviso. El trámite inicial es distinto. La Medida C puede eximir del impuesto de 2027 a categorías elegibles con ingresos brutos de hasta $1 millón, y del impuesto de 2028 a locales comerciales elegibles abiertos por primera vez en 2027. Confirme si califica y siga presentando declaraciones; pueden aplicar cargos. Si vende o cierra, cancele la cuenta en línea o por escrito; no basta con omitir la renovación.",
     url: "https://www.oaklandca.gov/Business/Business-Taxes-Licenses-Permits",
     schedule: {
       rrule: "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1",
