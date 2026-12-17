@@ -1,12 +1,8 @@
 import { expect, test } from "vitest";
-import {
-  ageInDays,
-  classify,
-  collectUrls,
-  hashText,
-  hostOf,
-  normalizeText,
-} from "../scripts/check-sources.mjs";
+// @ts-expect-error a plain script
+import * as sources from "../scripts/check-sources.mjs";
+
+const { ageInDays, classify, collectUrls, hashText, hostOf, normalizeText } = sources;
 
 test("a page edited only in markup or whitespace keeps the same hash", () => {
   const a = "<html><script>var t=1</script><body><h1>Fee</h1>\n<p>$70  due April 1</p></body></html>";
@@ -45,6 +41,7 @@ test("every cited source page is checked, including the shared source lists", ()
 });
 
 test("a bare agency domain is found among the cited pages' hosts only when no page path is given", async () => {
+  // @ts-expect-error a plain script
   const { isBareDomain } = await import("../scripts/check-urls.mjs");
   expect(isBareDomain("https://www.sos.ca.gov/")).toBe(true);
   expect(isBareDomain("https://www.sos.ca.gov/business-programs/")).toBe(false);
