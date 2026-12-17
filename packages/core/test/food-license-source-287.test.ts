@@ -45,7 +45,16 @@ it.each(cases)(
     const companion =
       state === "IA" ? jurisdiction : "https://codes.ohio.gov/ohio-administrative-code/chapter-3701-21";
     expect(item?.authority).toBe(authority);
-    expect(item?.url).toEqual([source, companion]);
+    expect(item?.url).toEqual(
+      state === "OH"
+        ? [
+            source,
+            companion,
+            "https://codes.ohio.gov/ohio-revised-code/section-3717.43",
+            "https://codes.ohio.gov/ohio-revised-code/section-3717.23",
+          ]
+        : [source, companion],
+    );
     const localized = localize(result, es).items.find((entry) => entry.id === item?.id);
     expect(localized?.title).toMatch(/^Obtener y renovar/);
     expect(localized?.description).not.toEqual(item?.description);

@@ -1229,23 +1229,10 @@
       "value": ["food-service"]
     },
     "schedule": {
-      "rrule": "FREQ=YEARLY",
-      "anchor": "license_issued"
+      "frequency": "ongoing"
     },
     "fee": {
-      "basis": "varies",
-      "note": {
-        "ref": "annual-retail-food-licenses-are-185-555-by"
-      },
-      "min": 50,
-      "max": 555
-    },
-    "penalty": {
-      "basis": "flat",
-      "amount": 100,
-      "note": {
-        "ref": "late-annual-renewal-after-june-30-costs"
-      }
+      "basis": "varies"
     },
     "verified": {
       "on": "2026-10-19"
@@ -1758,9 +1745,8 @@
       "max": 855
     },
     "penalty": {
-      "basis": "flat",
-      "amount": 0,
-      "percentPerMonth": 25,
+      "basis": "percent",
+      "rate": 25,
       "note": {
         "ref": "the-county-application-states-a-mandatory-25"
       }
