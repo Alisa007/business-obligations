@@ -1,0 +1,55 @@
+name: Source verification
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      stale-days:
+        description: "Report states verified longer ago than this many days"
+        default: "180"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sources:
+    if: ${{ vars.ACTIONS_DISABLED != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Exits 1 only on broken links. Changed pages and bot-blocked pages are reported, never counted.
+      - id: check
+        run: node scripts/check-sources.mjs --stale-days "$STALE_DAYS" --report "$RUNNER_TEMP/sources.md"
+        working-directory: packages/core
+        env:
+          STALE_DAYS: ${{ inputs.stale-days || 180 }}
+        continue-on-error: true
+      # One tracking issue, rewritten each run, so there is a single list to work through.
+      - name: Update the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Source verification report"
+          {
+            echo "Updated $(date -u +%F) by the weekly Source verification workflow."
+            echo "Fix a broken link in the data, re-read the page, then bump that item's \`verified.on\`. See CONTRIBUTING.md, \"Re-verifying a state\"."
+            echo
+            cat "$RUNNER_TEMP/sources.md"
+          } > "$RUNNER_TEMP/body.md"
+          # GitHub issue bodies are limited to 65536 characters.
+          head -c 60000 "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/body-cut.md"
+          number=$(gh issue list --label data-freshness --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/body-cut.md"
+          else
+            gh issue create --title "$title" --label data-freshness --body-file "$RUNNER_TEMP/body-cut.md"
+          fi
+      - name: Fail on broken links
+        if: steps.check.outcome == 'failure'
+        run: exit 1
