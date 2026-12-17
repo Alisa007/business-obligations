@@ -5,6 +5,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Changed
+
+- **data:** Metairie (LA), Spring (TX) and Canyon Country (CA) are recorded in `scripts/local-skip.json` as unincorporated communities or neighbourhoods, not cities; Canyon Country's unverified city entry is removed, and no city is seeded for them.
+
 ## [0.23.3] - 2026-12-16
 
 ### Fixed
