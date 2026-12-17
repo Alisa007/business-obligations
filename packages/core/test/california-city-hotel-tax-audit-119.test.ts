@@ -6,7 +6,7 @@ const cases = [
   [
     "Lancaster",
     "Los Angeles",
-    "Use Lancaster’s monthly hotel lodging tax and tourism district filing",
+    "File Lancaster’s hotel lodging tax and tourism district return",
     "hotel",
     "if the property is in the district",
   ],
