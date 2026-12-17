@@ -121,9 +121,14 @@ integration package, not a guarantee that every repository will approve a datase
 The core release workflow calls **Publish California dataset** after a successful npm publish (or successful recovery
 of an already published but untagged npm version). It installs that exact version from npm, expands its
 `business-obligations/local/CA` data, and exports one row per catalogued city/county obligation, not one row per business.
-It includes all local categories, conditions, fees and penalties as structured JSON, schedules and official sources,
-and the original verification dates/levels. It deliberately excludes federal/state-level generated rules, ZIP data,
-and empty/unresearched jurisdictions. It does not claim that every rule applies to every business. The original
+The public research catalog has 20 fields: jurisdiction and county coverage, stable rule ID, title, category,
+obligation type, issuing authority and level, description, unincorporated-area applicability, recorded frequency
+and deadline text, fees, penalties and processing information, official sources, and individual verification
+dates/levels. It deliberately omits internal applicability predicates, form and supersession IDs, recurrence rules,
+calendar anchors/opening windows, additional deadline notes and jurisdiction-level verification dates. A missing
+frequency or deadline is not proof that an obligation has no deadline. Consult the source website for personalized
+requirements and schedules. Federal/state-level generated rules, ZIP data, and empty/unresearched jurisdictions are
+excluded. The catalog does not claim that every rule applies to every business. The original
 project data is MIT-licensed per the repository NOTICE. The CSV, equivalent ARFF, and license are packaged together;
 OpenML accepts only the ARFF (including the license in comments). No provider-specific filtering is performed.
 

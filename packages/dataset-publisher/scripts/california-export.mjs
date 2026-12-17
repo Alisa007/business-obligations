@@ -16,23 +16,15 @@ export const columns = [
   "authority",
   "issuer_level",
   "description",
-  "applies_when_json",
   "requires_unincorporated_location",
   "frequency",
-  "rrule",
-  "anchor",
-  "opens_json",
   "deadline",
-  "deadline_note",
   "fee_json",
   "penalty_json",
   "processing_json",
-  "form_id",
-  "supersedes_json",
   "official_source_urls_json",
   "verified_on",
   "verification_level",
-  "jurisdiction_verified_on",
 ];
 
 const cell = (value) =>
@@ -81,25 +73,17 @@ export function californiaRows(data) {
             item.authority,
             item.issuerLevel ?? kind,
             item.description,
-            item.appliesWhen,
             item.requiresUnincorporatedLocation,
             item.frequency,
-            item.rrule,
-            item.anchor,
-            item.opens,
             item.deadline,
-            item.deadlineNote,
             item.feeDetail,
             item.penalty,
             item.processing ?? item.processingTime,
-            item.formId,
-            item.supersedes,
             item.url,
             item.checkedOn,
             item.kind === "prompt"
               ? "check"
               : (item.verificationLevel ?? (item.checkedOn ? "confirmed" : "not_recorded")),
-            place.checkedOn,
           ].map(cell),
         );
       }
@@ -161,7 +145,7 @@ export async function exportCalifornia(data, directory, version, licensePath) {
     dataset: {
       title: "California Local Business Compliance Requirements",
       description:
-        "One row per catalogued California city or county business obligation, including licenses, permits, filings, taxes and other local requirements. Contains applicability conditions, fees, penalties, schedules, and official source URLs with recorded verification dates and levels. Derived from the business-obligations npm release " +
+        "One row per catalogued California city or county business obligation, including licenses, permits, filings, taxes and other local requirements. Contains jurisdiction, recorded fees, penalties, processing times, frequency and deadline text where available, official source URLs, and individual verification dates and levels. This research catalog omits detailed applicability logic and calendar recurrence rules; use the source website for personalized requirements and current schedules. Derived from the business-obligations npm release " +
         version +
         ". Coverage is not exhaustive; prompts and partially verified records are retained and are not definitive legal advice. Empty cells indicate missing values; structured fields contain JSON. CSV and ARFF encode the same rows; ARFF uses string attributes and missing values. Original project data is MIT licensed; third-party material retains its own terms. CSV SHA-256: " +
         hash +

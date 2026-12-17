@@ -12,10 +12,19 @@ const item = {
   feeDetail: { basis: "unknown" },
   penalty: { basis: "free" },
   verificationLevel: "page_only",
-  appliesWhen: { field: "activities", op: "in", value: ["retail"] },
+  appliesWhen: { field: "activities", op: "in", value: ["internal-applicability-sentinel"] },
+  rrule: "FREQ=YEARLY;BYMONTH=3",
+  anchor: "internal-anchor-sentinel",
+  opens: { internal: "internal-opens-sentinel" },
+  deadlineNote: "internal-deadline-note-sentinel",
+  formId: "internal-form-id-sentinel",
+  supersedes: ["internal-supersedes-sentinel"],
+  frequency: "once",
+  deadline: "Before opening",
+  processingTime: "14 business days",
 };
 const data = {
-  cities: [{ state: "CA", city: "Oakland", counties: ["Alameda"], items: [item] }],
+  cities: [{ state: "CA", city: "Oakland", counties: ["Alameda"], checkedOn: "2026-11-30", items: [item] }],
   counties: [
     {
       state: "CA",
@@ -36,7 +45,40 @@ test("exports California local rules without inferring missing fees or applying 
   assert.equal(county.requires_unincorporated_location, "true");
   assert.equal(county.verification_level, "check");
   assert.equal(city.official_source_urls_json, JSON.stringify(item.url));
-  assert.equal(city.applies_when_json, JSON.stringify(item.appliesWhen));
+  assert.equal(city.frequency, "once");
+  assert.equal(city.deadline, "Before opening");
+  assert.equal(city.processing_json, "14 business days");
+  assert.equal(city.verified_on, item.checkedOn);
+});
+test("publishes only the approved 20 catalog fields, omitting internal rules and calendar logic", () => {
+  assert.deepEqual(columns, [
+    "state",
+    "jurisdiction_type",
+    "jurisdiction",
+    "counties_json",
+    "rule_id",
+    "title",
+    "category",
+    "obligation_type",
+    "authority",
+    "issuer_level",
+    "description",
+    "requires_unincorporated_location",
+    "frequency",
+    "deadline",
+    "fee_json",
+    "penalty_json",
+    "processing_json",
+    "official_source_urls_json",
+    "verified_on",
+    "verification_level",
+  ]);
+  const { csv, arff } = serializeRows(californiaRows(data));
+  for (const output of [csv, arff]) {
+    assert.doesNotMatch(output, /internal-.*-sentinel|FREQ=YEARLY;BYMONTH=3|2026-11-30/);
+    assert.ok(output.includes("Before opening"));
+    assert.ok(output.includes("2026-12-01"));
+  }
 });
 test("rejects non-California data and missing/duplicate sources", () => {
   assert.throws(
