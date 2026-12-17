@@ -5,9 +5,18 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.24.1] - 2026-12-17
+
 ### Changed
 
 - **data:** Concord's rent registry and apartment business tax records carry the city's published per-unit fees.
+
+### Fixed
+
+- **data:** restore twenty official property, licensing and filing links
+- **data:** continue checking California city records
+- **data:** continue checking California records
+- **data:** repair filing links and remove repealed Florida receipts
 
 ## [0.24.0] - 2026-12-17
 
