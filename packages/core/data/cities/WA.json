@@ -99,6 +99,24 @@
           "on": "2026-12-15"
         },
         "obligationType": "minimum_wage"
+      },
+      {
+        "id": "bo-tax-return",
+        "title": "File Bellingham B&O tax returns",
+        "category": "filing",
+        "authority": "City of Bellingham Finance Department",
+        "description": "Registered businesses file a city return even if no tax is due, unless exempt. Monthly or quarterly returns are due the last day of the following month; annual returns are due April 15. The no-tax thresholds are under $5,000 in quarterly or $20,000 in annual Bellingham-sourced revenue.",
+        "sources": ["wa-bellingham-bo"],
+        "schedule": {
+          "frequency": "periodic",
+          "text": "Use the filing frequency assigned to your account"
+        },
+        "fee": {
+          "basis": "free"
+        },
+        "verified": {
+          "on": "2026-12-17"
+        }
       }
     ]
   },
@@ -570,17 +588,15 @@
     "counties": ["King"],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-17"
     },
-    "sources": ["dor-d0ec9"],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
+    "sources": ["wa-lic-federal-way"],
     "idPrefix": "federal-way",
     "items": [
       {
-        "template": "city-local-licenses",
-        "sources": ["dor-d0ec9"]
+        "template": "wa-city-business-endorsement",
+        "description": "Use My DOR and renew by the listed expiration. The city fee starts at $81 for up to 10 local employees including working owners; home businesses pay $51. Mobile food and retail vendors also submit a city checklist at application and renewal.",
+        "sources": ["wa-lic-federal-way"]
       }
     ]
   },
@@ -857,17 +873,15 @@
     "counties": ["King"],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-17"
     },
-    "sources": ["dor-d0ec9"],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
+    "sources": ["wa-lic-burien"],
     "idPrefix": "burien",
     "items": [
       {
-        "template": "city-local-licenses",
-        "sources": ["dor-d0ec9"]
+        "template": "wa-city-business-endorsement",
+        "description": "Use My DOR and renew by the listed expiration. The city fee is $180 for 0–39 local employees or $350 for 40 or more, counting part-time staff. Home businesses pay $70. Check the separate license for covered rental complexes.",
+        "sources": ["wa-lic-burien"]
       },
       {
         "id": "wa-burien-minimum-wage-264",
@@ -1005,17 +1019,15 @@
     "counties": ["Snohomish"],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-17"
     },
-    "sources": ["dor-d0ec9"],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
+    "sources": ["wa-lic-lake-stevens"],
     "idPrefix": "lake-stevens",
     "items": [
       {
-        "template": "city-local-licenses",
-        "sources": ["dor-d0ec9"]
+        "template": "wa-city-business-endorsement",
+        "description": "Use My DOR and renew by the listed expiration. The standard city fee is $126 to apply and $26 to renew. Home businesses pay $95 to apply and $26 to renew. Nonresidents with up to $4,000 in local receipts pay no city fee.",
+        "sources": ["wa-lic-lake-stevens"]
       }
     ]
   },
@@ -1171,6 +1183,91 @@
         "template": "wa-city-business-endorsement",
         "description": "Use My DOR and renew by the listed expiration. Commercial sites need a building walk-through. The city fee is $0 through $2,000 of Wenatchee receipts for resident businesses or $4,000 for nonresidents; higher fees depend on local employees.",
         "sources": ["wa-lic-wenatchee"]
+      }
+    ]
+  },
+  {
+    "name": "Issaquah",
+    "counties": ["King"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-12-17"
+    },
+    "sources": ["wa-lic-issaquah"],
+    "idPrefix": "issaquah",
+    "items": [
+      {
+        "template": "wa-city-business-endorsement",
+        "description": "Use My DOR and renew by the listed expiration. The standard city fee is $60 to apply and $50 to renew. Nonresidents with up to $4,000 in city receipts pay no city fee. Klahanie and Mirrormont are outside Issaquah city limits.",
+        "sources": ["wa-lic-issaquah"]
+      }
+    ]
+  },
+  {
+    "name": "Longview",
+    "counties": ["Cowlitz"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-12-17"
+    },
+    "sources": ["wa-lic-longview"],
+    "idPrefix": "longview",
+    "items": [
+      {
+        "template": "wa-city-business-endorsement",
+        "description": "Use My DOR and renew by the listed expiration. The standard and nonprofit city fees are $50 to apply or renew. Nonresidents with up to $4,000 in Longview receipts need no general endorsement.",
+        "sources": ["wa-lic-longview"]
+      }
+    ]
+  },
+  {
+    "name": "Mount Vernon",
+    "counties": ["Skagit"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-12-17"
+    },
+    "sources": ["wa-lic-mount-vernon"],
+    "idPrefix": "mount-vernon",
+    "items": [
+      {
+        "template": "wa-city-business-endorsement",
+        "description": "Use My DOR and renew by the listed expiration. The standard and home-business city fees are $50 to apply or renew. Nonresidents with up to $4,000 in Mount Vernon receipts pay no city fee.",
+        "sources": ["wa-lic-mount-vernon"]
+      }
+    ]
+  },
+  {
+    "name": "Pullman",
+    "counties": ["Whitman"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-12-17"
+    },
+    "sources": ["wa-lic-pullman"],
+    "idPrefix": "pullman",
+    "items": [
+      {
+        "template": "wa-city-business-endorsement",
+        "description": "Use My DOR and renew by the listed expiration. Standard and home-business city fees are $15 to apply or renew. Nonresidents with up to $4,000 in Pullman receipts need no general endorsement. Check the separate rental endorsement if you rent property.",
+        "sources": ["wa-lic-pullman"]
+      }
+    ]
+  },
+  {
+    "name": "Gig Harbor",
+    "counties": ["Pierce"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-12-17"
+    },
+    "sources": ["wa-lic-gig-harbor"],
+    "idPrefix": "gig-harbor",
+    "items": [
+      {
+        "template": "wa-city-business-endorsement",
+        "description": "Use My DOR and renew by the listed expiration. The standard city fee is $60 through 200 square feet or $120 above that. Home businesses pay $60. Peddlers and solicitors apply directly to the city instead of My DOR.",
+        "sources": ["wa-lic-gig-harbor"]
       }
     ]
   }

@@ -781,7 +781,7 @@ export const extraStateRules: Rule[] = [
             x.state === "CA"
               ? "Generally, California employees qualify after working for the same employer in California for at least 30 days within a year and may use leave beginning on their 90th day of employment. Allow at least 40 hours or five days of paid sick leave per year, whichever is greater. Follow the accrual or frontloading rules, post the notice, show available leave on wage statements or a separate writing, and check for more protective local rules."
               : x.state === "WA"
-                ? "Accrue at least one hour of paid sick leave per 40 hours worked, including overtime; carry over unused balances of up to 40 hours. Pay normal hourly compensation and give required notices."
+                ? "Accrue at least one hour of paid sick leave per 40 hours worked, including overtime; carry over unused balances of up to 40 hours. Pay normal hourly compensation and give required notices. Allow leave to prepare for or participate in a judicial or administrative immigration proceeding involving the employee or their family. Only request verification after more than three consecutive scheduled workdays of absence, subject to the state’s safeguards. Accept a written employee statement without immigration-status details."
                 : `${info(x.state).name} requires employers with ${info(x.state).paidSickLeave!.minEmployees}+ employees to provide paid sick leave, post notice and keep records.`,
           frequency: "ongoing" as const,
           cost: FREE("There is no fee; the cost is the paid leave employees earn."),
