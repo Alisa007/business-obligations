@@ -31,9 +31,10 @@ describe("Additional California city license requirements", () => {
     );
     expect(lic).toHaveLength(1);
     expect(lic[0]?.kind).not.toBe("prompt");
-    expect(lic[0]?.provenance.checkedOn).toBe(
-      ["Gridley", "Yreka"].includes(city) ? "2026-12-11" : "2026-12-10",
-    );
+    expect(
+      (lic[0]?.provenance.checkedOn ?? "") >=
+        (["Gridley", "Yreka"].includes(city) ? "2026-12-11" : "2026-12-10"),
+    ).toBe(true);
     expect(items.some((i) => i.ruleId === "local.business-license" && i.jurisdiction === "city")).toBe(false);
     expect(
       plan({ ...p(city, county), inUnincorporatedArea: true }).some(

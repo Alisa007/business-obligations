@@ -14,6 +14,10 @@ describe("CalGOLD permits by trade code", () => {
     ["Application for Registration", "811210", "541213"],
     ["Application for Approval to Operate an Accredited Institution", "611519", "541213"],
     ["License to Practice Chiropractic", "621310", "621111"],
+    ["Licensure by Credential", "621210", "621111"],
+    ["Mobile Dental Clinic Permit", "621210", "621111"],
+    ["Oral and Maxillofacial Surgery Permit", "621210", "621111"],
+    ["Practice Dental Hygiene through Licensure by Credential", "621210", "621111"],
     ["Car Washing and Polishing Registration", "811192", "811121"],
   ])("shows %s to the trade it covers only", (title, covered, other) => {
     expect(has(covered, title)).toBe(true);

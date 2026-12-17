@@ -51,7 +51,7 @@ const cities = [
     "Obtain and renew a Thousand Oaks sidewalk vendor permit",
     "must be submitted by December 1",
   ],
-  ["Perris", "Riverside", "Obtain and renew a Perris sidewalk vending license", "at least 90 days before"],
+  ["Perris", "Riverside", "Obtain and renew a Perris sidewalk vending license", "when to renew it"],
 ] as const;
 const item = (p: BusinessProfile, title: string) =>
   evaluate(p, { asOf }).items.find((i) => i.title === title);

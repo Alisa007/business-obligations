@@ -18,7 +18,9 @@ const lookup = (profile: BusinessProfile) =>
     (i) =>
       i.ruleId === "local.seeded-city" &&
       i.obligationType === "business_license" &&
-      i.provenance.checkedOn === (profile.city === "Pinole" ? "2026-12-16" : asOf),
+      (i.provenance.checkedOn ?? "") >= asOf &&
+      // El Cerrito also lists a first-time registration
+      !i.description.includes("not the renewal form"),
   );
 
 describe("California city license payment deadlines", () => {

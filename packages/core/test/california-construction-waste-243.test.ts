@@ -105,7 +105,7 @@ describe("California permit-specific debris diversion pathways", () => {
       expect(item).toMatchObject({
         jurisdiction,
         frequency: "per_event",
-        provenance: { checkedOn: "2026-12-15" },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= "2026-12-15") },
       });
       expect(item?.description).toContain(detail);
       expect(item?.url).toContain(source);

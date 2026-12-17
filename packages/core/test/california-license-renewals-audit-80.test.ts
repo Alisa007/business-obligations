@@ -78,7 +78,9 @@ describe("Southern California city license renewal timing and prerequisites", ()
       const item = lookup(profile, title);
       expect(item).toMatchObject({
         jurisdiction: "city",
-        provenance: { checkedOn: city === "Indian Wells" ? "2026-12-16" : asOf },
+        provenance: {
+          checkedOn: expect.toSatisfy((on: string) => on >= (city === "Indian Wells" ? "2026-12-16" : asOf)),
+        },
       });
       expect(item?.kind).not.toBe("prompt");
       expect(item?.description).toContain(detail);

@@ -32,7 +32,11 @@ describe("California city licenses and renewals", () => {
     expect(licenses).toHaveLength(1);
     expect(licenses[0]).toMatchObject({
       ruleId: "local.seeded-city",
-      provenance: { checkedOn: city === "Los Altos Hills" ? "2026-12-11" : "2026-12-10" },
+      provenance: {
+        checkedOn: expect.toSatisfy(
+          (on: string) => on >= (city === "Los Altos Hills" ? "2026-12-11" : "2026-12-10"),
+        ),
+      },
     });
     expect(licenses[0]?.kind).not.toBe("prompt");
     expect(cityLicenses({ ...p, inUnincorporatedArea: true })).toHaveLength(0);

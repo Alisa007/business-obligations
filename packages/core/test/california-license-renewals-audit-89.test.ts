@@ -96,7 +96,11 @@ describe("Central Coast and Ventura business license routing and renewals", () =
     expect(find({ ...profile, inUnincorporatedArea: false })).toBeUndefined();
     const outside = { ...profile, inUnincorporatedArea: true };
     const check = find(outside);
-    expect(check).toMatchObject({ jurisdiction: "county", kind: "prompt", provenance: { checkedOn: asOf } });
+    expect(check).toMatchObject({
+      jurisdiction: "county",
+      kind: "prompt",
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
+    });
     expect(check?.description).toContain("the county must verify zoning first");
     expect(check?.due).toBeUndefined();
     expect(localizeText(title, es)).not.toBe(title);

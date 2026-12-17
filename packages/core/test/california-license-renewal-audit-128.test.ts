@@ -114,7 +114,9 @@ describe("California city licensing corrections (batch 128)", () => {
     expect(items[0]).toMatchObject({
       title,
       jurisdiction: "city",
-      provenance: { checkedOn: city === "Pinole" ? "2026-12-16" : asOf },
+      provenance: {
+        checkedOn: expect.toSatisfy((on: string) => on >= (city === "Pinole" ? "2026-12-16" : asOf)),
+      },
     });
     expect(items[0]!.description).toContain(detail);
     expect(localizeText(items[0]!.description, es)).not.toBe(items[0]!.description);

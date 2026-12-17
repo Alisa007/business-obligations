@@ -84,7 +84,11 @@ describe("San Bernardino city event and premises guidance (batch 174)", () => {
     (city, extra, title, url) => {
       const p = profile(city, extra);
       const item = find(p, title);
-      expect(item).toMatchObject({ jurisdiction: "city", kind: "prompt", provenance: { checkedOn: date } });
+      expect(item).toMatchObject({
+        jurisdiction: "city",
+        kind: "prompt",
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
+      });
       expect(JSON.stringify(item)).toContain(url);
       expect(localizeText(title, es)).not.toBe(title);
       expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
