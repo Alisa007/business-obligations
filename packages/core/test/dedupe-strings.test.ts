@@ -36,6 +36,20 @@ describe("shared string table for local data", () => {
     expect(buildTable(docs)).toEqual([long("c"), long("a"), long("b")]);
   });
 
+  it("keeps the shortest references and groups later entries by prefix without changing values", () => {
+    const frequent = Array.from({ length: 36 }, (_, i) => `frequent-string-${String(i).padStart(2, "0")}`);
+    const later = ["bbb-long-reference", "aaa-long-reference", "ccc-long-reference"];
+    const values = [
+      ...frequent.flatMap((s) => Array.from({ length: MIN_COUNT + 2 }, () => s)),
+      ...Array.from({ length: MIN_COUNT + 1 }, () => later[0]!),
+      ...later.slice(1).flatMap((s) => Array.from({ length: MIN_COUNT }, () => s)),
+    ];
+    const table = buildTable([values]);
+    expect(table.slice(0, 36)).toEqual(frequent);
+    expect(table.slice(36)).toEqual([later[1], later[0], later[2]]);
+    expect(hydrate(encode(values, table), table)).toEqual(values);
+  });
+
   it("refuses data that already starts with the marker", () => {
     expect(() => buildTable([{ a: `${MARK}1` }])).toThrow(/starts with/);
   });

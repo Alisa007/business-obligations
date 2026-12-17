@@ -70,12 +70,79 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-44d42"],
-    "note": "Brown County sales and use tax is confirmed by the Wisconsin Department of Revenue; other county-level business duties were not checked.",
+    "note": "County sales tax and retail food licensing are covered; De Pere and Oneida Nation have separate health jurisdictions.",
     "idPrefix": "wi-brown",
     "items": [
       {
         "template": "county-wi-county-sales-tax",
         "sources": ["revenue-44d42"]
+      },
+      {
+        "template": "county-wi-retail-food-license",
+        "sources": ["wi-food-brown", "wi-brown-health-area"],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["4451", "4452", "7225"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["food-service"]
+                },
+                {
+                  "field": "foodService",
+                  "op": "==",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "not": {
+                "any": [
+                  {
+                    "field": "activities",
+                    "op": "in",
+                    "value": ["mobile-food", "temporary-food-vendor"]
+                  },
+                  {
+                    "field": "naics",
+                    "op": "startsWith",
+                    "value": ["722330"]
+                  }
+                ]
+              }
+            },
+            {
+              "not": {
+                "field": "city",
+                "op": "in",
+                "value": ["Oneida", "Oneida Nation"]
+              }
+            },
+            {
+              "not": {
+                "all": [
+                  {
+                    "field": "city",
+                    "op": "==",
+                    "value": "De Pere"
+                  },
+                  {
+                    "field": "inUnincorporatedArea",
+                    "op": "!=",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "description": "Apply to Brown County before opening, unless the site is regulated by De Pere or the Oneida Nation. Confirm plan review and inspection."
       }
     ]
   },
@@ -910,12 +977,71 @@
       "on": "2026-10-18"
     },
     "sources": ["revenue-44d42"],
-    "note": "Racine County sales and use tax is confirmed by the Wisconsin Department of Revenue; other county-level business duties were not checked.",
+    "note": "County sales tax and retail food licensing are covered; the City of Racine licenses its own food establishments.",
     "idPrefix": "wi-racine",
     "items": [
       {
         "template": "county-wi-county-sales-tax",
         "sources": ["revenue-44d42"]
+      },
+      {
+        "template": "county-wi-retail-food-license",
+        "sources": ["wi-food-racine-county", "wi-racine-health-area"],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["4451", "4452", "7225"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["food-service"]
+                },
+                {
+                  "field": "foodService",
+                  "op": "==",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "not": {
+                "any": [
+                  {
+                    "field": "activities",
+                    "op": "in",
+                    "value": ["mobile-food", "temporary-food-vendor"]
+                  },
+                  {
+                    "field": "naics",
+                    "op": "startsWith",
+                    "value": ["722330"]
+                  }
+                ]
+              }
+            },
+            {
+              "not": {
+                "all": [
+                  {
+                    "field": "city",
+                    "op": "==",
+                    "value": "Racine"
+                  },
+                  {
+                    "field": "inUnincorporatedArea",
+                    "op": "!=",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
       }
     ]
   },

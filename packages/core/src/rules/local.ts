@@ -668,7 +668,13 @@ export const localRules: Rule[] = [
     items: (p) => {
       const irving =
         p.state === "TX" && !p.inUnincorporatedArea && findCity("TX", p.city, p.county)?.city === "Irving";
-      const url = irving ? ["https://irvingtx.gov/Online-Permit-Instructions"] : stateInfo(p.state).local.url;
+      const greenBay =
+        p.state === "WI" && !p.inUnincorporatedArea && findCity("WI", p.city, p.county)?.city === "Green Bay";
+      const url = irving
+        ? ["https://irvingtx.gov/Online-Permit-Instructions"]
+        : greenBay
+          ? ["https://www.greenbaywi.gov/315/Permitting-Process"]
+          : stateInfo(p.state).local.url;
       if (p.state === "CA") {
         const city = findCity(p.state, p.city, p.county);
         if (
@@ -715,7 +721,7 @@ export const localRules: Rule[] = [
         url,
         provenance: {
           confidence: "checked" as const,
-          checkedOn: irving ? "2026-12-17" : "2026-10-19",
+          checkedOn: irving || greenBay ? "2026-12-17" : "2026-10-19",
           sources: url,
         },
         appliesWhen: { field: "homeBased", op: "==", value: false },

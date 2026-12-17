@@ -30,7 +30,7 @@ const visit = (node: unknown, onString: (s: string) => void): void => {
   }
 };
 
-/** The long strings that occur at least `MIN_COUNT` times across the documents, most frequent first, when moving them pays off. */
+/** Select profitable shared strings; preserve the shortest codes for frequent values. */
 export function buildTable(docs: unknown[]): string[] {
   const counts = new Map<string, number>();
   for (const doc of docs) {
@@ -45,10 +45,20 @@ export function buildTable(docs: unknown[]): string[] {
       }
     });
   }
-  return [...counts]
+  const ranked = [...counts]
     .filter(([s, n]) => n >= MIN_COUNT && s.length * (n - 1) > REFERENCE_COST * n)
     .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
     .map(([s]) => s);
+  // Keep each value's code width while giving the gzip table neighboring common prefixes.
+  const table = ranked.slice(0, TABLE_INDEX_RADIX);
+  for (
+    let start = TABLE_INDEX_RADIX, end = start ** 2;
+    start < ranked.length;
+    start = end, end *= TABLE_INDEX_RADIX
+  ) {
+    table.push(...ranked.slice(start, end).sort());
+  }
+  return table;
 }
 
 /** Base-36 indices keep most references short. A copy of `node` with every string in the table replaced by its marked index. */
