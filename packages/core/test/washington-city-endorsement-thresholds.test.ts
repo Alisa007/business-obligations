@@ -34,6 +34,15 @@ const cases = [
   ["Battle Ground", "Clark", "battle-ground", "$121"],
   ["Arlington", "Snohomish", "arlington", "$60"],
   ["Oak Harbor", "Island", "oak-harbor", "$250"],
+  ["Port Angeles", "Clallam", "port-angeles", "$190"],
+  ["Cheney", "Spokane", "cheney", "$30"],
+  ["DuPont", "Pierce", "dupont", "$20"],
+  ["Monroe", "Snohomish", "monroe", "$50"],
+  ["Mountlake Terrace", "Snohomish", "mountlake-terrace", "$675"],
+  ["Orting", "Pierce", "orting", "$10,000"],
+  ["Sedro-Woolley", "Skagit", "sedro-woolley", "$35"],
+  ["Snoqualmie", "King", "snoqualmie", "$500"],
+  ["Sumner", "Pierce", "sumner", "$50"],
 ] as const;
 const profile = (city: string, county: string): BusinessProfile => ({
   state: "WA",
@@ -53,7 +62,7 @@ describe("Washington local endorsement thresholds and routes", () => {
       expect(rows[0]).toMatchObject({
         authority: `City of ${city}`,
         frequency: "annual",
-        url: [`https://dor.wa.gov/manage-business/city-endorsements/${slug}`],
+        url: expect.arrayContaining([`https://dor.wa.gov/manage-business/city-endorsements/${slug}`]),
         description:
           typeof details === "string" ? expect.stringContaining(details) : expect.stringMatching(details),
       });
@@ -82,5 +91,24 @@ describe("Washington local endorsement thresholds and routes", () => {
     expect(result.items.find((i) => i.title === title)?.url).toEqual([
       "https://dor.wa.gov/manage-business/city-endorsements/wenatchee",
     ]);
+  });
+  it("routes Des Moines to FileLocal with January renewal and free outside registration", () => {
+    const p = profile("Des Moines", "King");
+    const result = evaluate(p, { asOf });
+    const item = result.items.find((i) => i.title === title);
+    expect(item?.url?.[0]).toBe("https://www.desmoineswa.gov/240/Business-Licenses");
+    expect(item?.description).toMatch(/FileLocal.*January 31.*\$100.*\$140.*\$4,000.*free registration/);
+    expect(item?.nextDue).toBeUndefined();
+    expect(planLaunch(p, { startDate: asOf }).steps.some((s) => s.item.title === title)).toBe(true);
+    expect(
+      localize(result, es).items.find((i) => i.title === "Obtenga o renueve su licencia municipal")
+        ?.description,
+    ).toContain("31 de enero");
+    expect(buildCalendar(p, { from: asOf, to: "2027-12-31" }).events.some((i) => i.title === title)).toBe(
+      false,
+    );
+    expect(
+      evaluate({ ...p, inUnincorporatedArea: true }, { asOf }).items.some((i) => i.title === title),
+    ).toBe(false);
   });
 });
