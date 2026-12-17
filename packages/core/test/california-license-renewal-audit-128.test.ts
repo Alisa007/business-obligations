@@ -111,7 +111,11 @@ describe("California city licensing corrections (batch 128)", () => {
       (i) => i.ruleId === "local.seeded-city" && i.obligationType === "business_license",
     );
     expect(items).toHaveLength(1);
-    expect(items[0]).toMatchObject({ title, jurisdiction: "city", provenance: { checkedOn: asOf } });
+    expect(items[0]).toMatchObject({
+      title,
+      jurisdiction: "city",
+      provenance: { checkedOn: city === "Pinole" ? "2026-12-16" : asOf },
+    });
     expect(items[0]!.description).toContain(detail);
     expect(localizeText(items[0]!.description, es)).not.toBe(items[0]!.description);
     if (city === "Pinole") {

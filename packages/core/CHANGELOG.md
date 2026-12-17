@@ -24,6 +24,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - **data:** seven California CalGOLD permit prompts now show only for the trades their own agency pages cover (for example, medical device registration no longer shows to restaurants).
 - **data:** confirmed city license figures in Los Angeles, Orange and San Diego counties against city codes and documents, and replaced Chula Vista's dead source.
 - **data:** Ventura's business license penalty now includes the municipal code's monthly penalty alongside the fee schedule's late charges; Sacramento, Visalia, Santa Rosa, San Pablo and Oxnard figures were confirmed.
+- **data:** Metairie (LA), Spring (TX) and Canyon Country (CA) are recorded in `scripts/local-skip.json` as unincorporated communities or neighbourhoods, not cities; Canyon Country's unverified city entry is removed, and no city is seeded for them.
 
 ## [0.23.3] - 2026-12-16
 
