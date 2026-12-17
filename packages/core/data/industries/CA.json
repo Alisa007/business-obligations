@@ -3650,7 +3650,7 @@
     "category": "permit",
     "authority": "Alcohol and Tobacco Tax and Trade Bureau",
     "description": "Alcohol producers qualify with TTB (a permit, brewer's notice or bonded winery registration, depending on the product) before starting.",
-    "sources": ["ttb-1c92d"],
+    "sources": ["ttb-1c92d", "ttb-processing-times"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
@@ -3660,8 +3660,17 @@
       "frequency": "once"
     },
     "verified": {
-      "on": "2026-12-04",
+      "on": "2026-12-16",
       "level": "page_only"
+    },
+    "processingTime": "TTB aims to issue 85% of permits within 75 days (TTB processing times)",
+    "processing": {
+      "days": 75,
+      "appliesWhen": {
+        "field": "naics",
+        "op": "startsWith",
+        "value": ["31212", "31213", "31214"]
+      }
     }
   },
   {

@@ -34,4 +34,11 @@ describe("published processing times in the launch plan", () => {
     const item = evaluate({ ...base, isFormed: false }).items.find((i) => i.ruleId === "state.formation");
     expect(item?.processingTime).toContain("two weeks by mail");
   });
+
+  it("gives a California brewery the TTB permit wait", () => {
+    const brewery = { ...base, naics: "312120" };
+    const permit = evaluate(brewery).items.find((i) => i.processingDays === 75);
+    expect(permit?.processingTime).toContain("TTB");
+    expect(evaluate(base).items.some((i) => i.processingDays === 75)).toBe(false);
+  });
 });

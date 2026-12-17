@@ -32,6 +32,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - **data:** Los Angeles County shows its published rent registry fee and late fees, and its air permit prompt names the South Coast district as well as Antelope Valley.
 - **data:** re-checked California county air district, weights and measures and hazardous materials records against their state sources, and added Alameda County's business license fee.
 - **data:** Fresno County's cottage food fees and El Dorado County's change-of-ownership fee now show, from the county pages.
+- **data:** California breweries, wineries and distilleries now see TTB's 75-day permit service goal, and the opening estimate allows for it.
 
 ## [0.23.3] - 2026-12-16
 
