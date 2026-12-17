@@ -68,7 +68,7 @@ it("links Washington trade names to the Department of Revenue registration instr
 });
 
 it("links Washington cities without a dedicated endorsement rule to the directory", () => {
-  const p = profile("WA", "Thurston", "Lacey");
+  const p = profile("WA", "Thurston", "Tumwater");
   expect(
     evaluate(p, { asOf }).items.find((item) => item.title.startsWith("City business license endorsement"))
       ?.url,
