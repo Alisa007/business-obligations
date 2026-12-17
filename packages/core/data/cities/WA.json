@@ -14,11 +14,11 @@
         "title": "File Bellevue business and occupation tax returns",
         "category": "filing",
         "authority": "City of Bellevue Tax Division",
-        "description": "The city business license does not expire, but active licenses file B&O returns on the frequency in the welcome letter: quarterly (due April 30, July 31, October 31 and January 31) or annually (April 30).",
+        "description": "The Bellevue license does not expire. With an active account, file even if no tax is due. Follow the assigned frequency: annual returns are due April 30; quarterly returns are due the last day of the following month.",
         "sources": ["bellevuewa-c2c92"],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-          "note": "annual filers file once a year, in April"
+          "frequency": "periodic",
+          "text": "Use the filing frequency assigned to your account"
         },
         "fee": {
           "basis": "free",
@@ -31,6 +31,9 @@
           "min": 5,
           "max": 29,
           "note": "The city code applies the state schedule (the RCW chapter on tax administration): 9% of the tax owed in the first month late, 19% in the second and 29% after that, with a $5 minimum, plus interest."
+        },
+        "verified": {
+          "on": "2026-12-17"
         }
       }
     ]
@@ -114,11 +117,11 @@
         "title": "File Everett business and occupation tax returns",
         "category": "filing",
         "authority": "City of Everett Business Tax Division",
-        "description": "The city business license assigns a B&O tax number; annual filers are due April 30 and quarterly filers the last day of the month after each quarter.",
+        "description": "File even if no tax is due. Use Everett’s assigned monthly or quarterly frequency (last day of the following month), or annual filing (April 30). If the date is a weekend or holiday, postmark by the next business day.",
         "sources": ["everettwa-gov-166"],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1",
-          "text": "April 30 for annual filers; quarterly after each quarter"
+          "frequency": "periodic",
+          "text": "Use the filing frequency assigned to your account"
         },
         "fee": {
           "basis": "free",
@@ -131,6 +134,9 @@
           "min": 5,
           "max": 29,
           "note": "The city's tax page: 9% of the tax owed in the first month late, 19% in the second and 29% after that, with a $5 minimum, plus interest."
+        },
+        "verified": {
+          "on": "2026-12-17"
         }
       },
       {
@@ -211,14 +217,35 @@
     "items": [
       {
         "id": "business-license-bo-tax",
-        "title": "Renew Renton business license and file B&O tax",
+        "title": "Get or renew your Renton business license",
+        "supersedes": ["local.business-license"],
         "category": "license",
         "authority": "City of Renton Tax and License Division",
-        "description": "Businesses in Renton hold a city license and file a B&O tax return through FileLocal; annual filers' due date aligns with the license expiration date.",
+        "description": "Apply or renew through FileLocal. Check the expiration on your city license or renewal notice, separately from your B&O filing frequency.",
+        "sources": ["wa-renton-license"],
+        "schedule": {
+          "rrule": "FREQ=YEARLY",
+          "anchor": "assigned",
+          "text": "Use the expiration printed on your license"
+        },
+        "verified": {
+          "on": "2026-12-17"
+        }
+      },
+      {
+        "id": "bo-tax-return",
+        "category": "filing",
+        "authority": "City of Renton Tax and License Division",
         "sources": ["rentonwa-46a49"],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30",
-          "note": "annual filers"
+          "frequency": "periodic",
+          "text": "Use the filing frequency assigned to your account"
+        },
+        "fee": {
+          "basis": "free"
+        },
+        "verified": {
+          "on": "2026-12-17"
         },
         "penalty": {
           "basis": "percent",
@@ -228,9 +255,8 @@
           "max": 29,
           "note": "The city's flyer applies the state schedule: 9% of the tax owed in the first month late, 19% in the second and 29% after that, with a $5 minimum, plus interest."
         },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "title": "File Renton B&O tax returns",
+        "description": "Active accounts file in FileLocal even if no tax is due. Annual returns are due April 30; quarterly returns are due the last day of the next month. Use the city’s assigned frequency, separate from the $500,000 annual Renton taxable revenue threshold."
       },
       {
         "id": "wa-renton-minimum-wage-263",
@@ -280,19 +306,37 @@
     "items": [
       {
         "id": "business-license-tax",
-        "title": "Obtain Seattle business license tax certificate and file B&O tax",
+        "title": "Get or renew your Seattle business license tax certificate",
+        "supersedes": ["local.business-license"],
         "category": "license",
         "authority": "Seattle Department of Finance and Administrative Services",
-        "description": "Seattle requires a business license tax certificate (via the state Business Licensing Service) and a Seattle B&O tax return when taxable revenue exceeds the threshold.",
+        "description": "Apply or renew through FileLocal, not the state Business Licensing Service. The certificate expires December 31. From 2026, businesses with no Seattle premises and up to $4,000 of annual Seattle gross business income can qualify for an exemption.",
         "sources": ["seattle-0df7a"],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
         },
         "fee": {
           "basis": "varies",
-          "note": "2026 annual license fee by prior-year taxable revenue; $10 per additional branch",
-          "min": 73,
-          "max": 3210
+          "note": "See the city’s fee table by prior-year taxable revenue; $10 per additional location."
+        },
+        "verified": {
+          "on": "2026-12-17"
+        }
+      },
+      {
+        "id": "bo-tax-return",
+        "category": "filing",
+        "authority": "Seattle Department of Finance and Administrative Services",
+        "sources": ["wa-seattle-tax", "wa-seattle-shield"],
+        "schedule": {
+          "frequency": "periodic",
+          "text": "Use the filing frequency assigned to your account"
+        },
+        "fee": {
+          "basis": "free"
+        },
+        "verified": {
+          "on": "2026-12-17"
         },
         "penalty": {
           "basis": "percent",
@@ -302,9 +346,8 @@
           "max": 29,
           "note": "The city's annual tax form: 9% of the tax owed in the first month late, 19% in the second and 29% from the third month, with a $5 minimum, plus interest."
         },
-        "verified": {
-          "on": "2026-10-19"
-        }
+        "title": "File Seattle B&O tax returns",
+        "description": "Use FileLocal and report Seattle revenue on your assigned schedule, even if it is zero or below the $2 million tax threshold. From 2026, the standard deduction is also $2 million for taxpayers above the threshold. The 2026 annual return is due April 30, 2027."
       },
       {
         "id": "wa-seattle-minimum-wage-263",
@@ -354,13 +397,15 @@
       {
         "id": "city-endorsement",
         "title": "Hold a Spokane city endorsement on your state business license",
+        "supersedes": ["local.business-license"],
         "category": "license",
         "authority": "Washington Department of Revenue, Business Licensing Service",
         "description": "Doing business in Spokane requires a Washington business license with a Spokane endorsement (under the city code); certain limited activities can request an exemption.",
-        "sources": ["dor-a4a1f"],
+        "sources": ["dor-a4a1f", "wa-bls-renewal"],
         "schedule": {
           "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
+          "anchor": "assigned",
+          "text": "Use the expiration printed on your license"
         },
         "fee": {
           "basis": "varies",
@@ -373,6 +418,9 @@
           "note": {
             "ref": "the-state-page-this-entry-cites-gives"
           }
+        },
+        "verified": {
+          "on": "2026-12-17"
         }
       }
     ]
@@ -390,12 +438,14 @@
       {
         "id": "business-license",
         "title": "Renew Tacoma general business license",
+        "supersedes": ["local.business-license"],
         "category": "license",
         "authority": "City of Tacoma Tax and License Division",
-        "description": "Renewal notices are mailed in December; payment must be paid or postmarked by January 31 to avoid a late penalty. A state business license does not replace the city license.",
-        "sources": ["cityoftacoma-04a91"],
+        "description": "The license term ends December 31. Pay or postmark the renewal by January 31, or the next day that is not a weekend or federal or city holiday. A state license does not replace this city license.",
+        "sources": ["cityoftacoma-04a91", "wa-tacoma-code"],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31;X-WEEKEND=NEXT-MONDAY",
+          "text": "January 31 or the next business day"
         },
         "fee": {
           "basis": "varies",
@@ -406,6 +456,9 @@
           "rate": 20,
           "min": 25,
           "note": "The city's site: a 20% penalty on the license fee from the day after the due date, with a $25 minimum; licenses with only an administrative fee are exempt."
+        },
+        "verified": {
+          "on": "2026-12-17"
         }
       }
     ]
@@ -423,14 +476,15 @@
       {
         "id": "business-endorsement",
         "title": "Hold a Vancouver city business license endorsement",
+        "supersedes": ["local.business-license"],
         "category": "license",
         "authority": "City of Vancouver Business Licensing",
         "description": "A city endorsement is required for businesses physically in Vancouver or working there, one per location. Renewals go through the state's Business Licensing Service and a My DOR account.",
-        "sources": ["cityofvancouve-110c7"],
+        "sources": ["cityofvancouve-110c7", "wa-bls-renewal"],
         "schedule": {
           "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued",
-          "text": "Month before the license expires"
+          "anchor": "assigned",
+          "text": "Use the expiration printed on your license"
         },
         "fee": {
           "basis": "varies",
@@ -441,7 +495,29 @@
           "rate": 50,
           "max": 150,
           "note": "The state Business Licensing Service charges half the endorsement fee, up to $150, on renewals received after the expiration date."
+        },
+        "verified": {
+          "on": "2026-12-17"
         }
+      },
+      {
+        "id": "retail-bo-tax",
+        "category": "filing",
+        "authority": "City of Vancouver",
+        "sources": ["wa-vancouver-bo"],
+        "schedule": {
+          "frequency": "periodic",
+          "text": "Use the filing frequency assigned to your account"
+        },
+        "fee": {
+          "basis": "free"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "check"
+        },
+        "title": "Check Vancouver retail B&O filing",
+        "description": "If Vancouver classifies your activity as retail sales or retail services, file in Localgov even when no tax is due. The 0.100% rate applies above $12,500 quarterly or $50,000 annually. File at the end of the month after each quarter, or April 15 if annual; weekends and holidays roll to the next business day."
       }
     ]
   },
