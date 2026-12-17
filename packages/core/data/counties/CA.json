@@ -975,11 +975,16 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-14",
-          "level": "page_only"
+          "level": "page_only",
+          "on": "2026-12-16"
         },
         "obligationType": "zoning",
-        "requiresUnincorporatedLocation": true
+        "requiresUnincorporatedLocation": true,
+        "fee": {
+          "basis": "flat",
+          "amount": 219.45,
+          "note": "$219.45 for the county's short-term rental administrative permit."
+        }
       },
       {
         "id": "butte-ca.lodging-registration",
@@ -1039,7 +1044,12 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax",
-        "requiresUnincorporatedLocation": true
+        "requiresUnincorporatedLocation": true,
+        "penalty": {
+          "basis": "percent",
+          "rate": 10,
+          "note": "10% if the tax is not paid within 30 days of the due date, plus interest of 1% a month."
+        }
       },
       {
         "id": "butte-ca.tourism-assessment",
@@ -15305,8 +15315,8 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-10",
-          "level": "page_only"
+          "level": "page_only",
+          "on": "2026-12-16"
         },
         "obligationType": "food_permit"
       },
