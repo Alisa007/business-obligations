@@ -36,7 +36,7 @@ const rows = [
     "Fairfield includes certain events open to the public on private nonresidential sites when 75 or more people are involved and traffic and crowd control are likely. Check the city’s separate rules for temporary land uses and whether the proposed event is minor or major; the city lists submission lead times of at least 60 or 90 days, respectively.",
     "Verifique el permiso de Fairfield para eventos públicos en predios privados",
     "Fairfield incluye ciertos eventos abiertos al público en predios privados no residenciales que reúnen a 75 personas o más y probablemente requieren control del tránsito y del público. Consulte las reglas separadas de uso temporal y si el evento es menor o mayor; los plazos mínimos de solicitud indicados son 60 o 90 días, respectivamente.",
-    "https://www.fairfield.ca.gov/government/city-departments/community-development/special-events-information",
+    "https://www.fairfield.ca.gov/government/city-departments/parks-and-recreation/facility-park-picnic-rentals/special-events-information",
   ],
   [
     "Temecula",

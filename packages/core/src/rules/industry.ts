@@ -60,7 +60,7 @@ const naicsLicences: Rule = {
       description: it.description,
       ...draftSchedule(it),
       url: it.url ? [...it.url] : undefined,
-      ...extras(it, undefined),
+      ...extras(it, undefined, p),
       reason: `The business's NAICS code ${p.naics} falls under ${matchedNaicsPrefix(it.appliesWhen, p.naics!) ?? p.naics!}`,
     })),
 };

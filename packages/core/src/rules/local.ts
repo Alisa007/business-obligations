@@ -43,7 +43,7 @@ export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] 
 }
 
 /** Optional fields a seed item may carry beyond the common ones, copied onto the emitted item when present. */
-export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
+export function extras(it: LocalItem, entryCheckedOn: string | undefined, profile?: ResolvedProfile) {
   const checkedOn = it.checkedOn ?? entryCheckedOn;
   const level = it.verificationLevel ?? "requirement";
   const confirmed = level === "requirement";
@@ -62,6 +62,9 @@ export function extras(it: LocalItem, entryCheckedOn: string | undefined) {
     ...(it.formId ? { formId: it.formId } : {}),
     ...(it.filingMethod ? { filingMethod: it.filingMethod } : {}),
     ...(it.processingTime ? { processingTime: it.processingTime } : {}),
+    ...(it.processing && profile && satisfies(it.processing.appliesWhen, profile)
+      ? { processingDays: it.processing.days }
+      : {}),
     ...(it.renewal ? { renewal: it.renewal } : {}),
     ...feeCost(it),
     ...penaltyOf(it),

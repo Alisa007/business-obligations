@@ -24,14 +24,14 @@ const rows: readonly Row[] = [
     true,
     "home_occupation",
     "Check Eastvale’s home occupation standards for business registration",
-    "https://www.eastvaleca.gov/home/showdocument?id=13373",
+    "https://www.eastvale.gov/Faq.aspx?TID=17",
   ],
   [
     "Eastvale",
     false,
     "certificate_of_occupancy",
     "Check Eastvale’s certificate of occupancy for a new commercial use",
-    "https://www.eastvaleca.gov/business/grand-opening-checklist",
+    "https://www.eastvale.gov/35/Business",
   ],
   [
     "Indian Wells",
@@ -96,7 +96,7 @@ describe("Riverside County city premises licensing (batch 177)", () => {
         jurisdiction: "city",
         obligationType: kind,
         kind: "prompt",
-        provenance: { checkedOn: date },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
       });
       expect(JSON.stringify(item)).toContain(source);
       expect(localizeText(title, es)).not.toBe(title);

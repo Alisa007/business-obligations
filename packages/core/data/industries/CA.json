@@ -31,6 +31,7 @@
     "verified": {
       "on": "2026-12-13"
     },
+    "processingTime": "CSLB reviewed exam applications received about two weeks earlier (queue on December 14, 2026). The exam, bond, final fees and issuance come after that",
     "renewal": "Use the active license expiration shown by CSLB. Inactive licenses have a separate four-year renewal cycle."
   },
   {
@@ -56,7 +57,7 @@
       "frequency": "ongoing"
     },
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-16"
     }
   },
   {
@@ -64,8 +65,30 @@
     "title": "Obtain and renew a California ABC alcohol license",
     "category": "license",
     "authority": "California Department of Alcoholic Beverage Control",
-    "description": "Businesses manufacturing, distributing or selling alcoholic beverages need the applicable ABC license. Application and annual fees depend on license type; 2026 examples include $1,135 for many non-priority general or non-general applications, plus an annual fee, and renewal is due by the expiration date. A 50% penalty applies through 60 days after expiration and a 100% penalty applies during the following 30-day reactivation period.",
-    "sources": ["abc-6d09f"],
+    "description": "Businesses manufacturing, distributing or selling alcoholic beverages need the applicable ABC license. Application and annual fees depend on license type. From January 1, 2027 they rise 3.31%: for example, the application fee for many non-priority general licenses goes from $1,135 to $1,170, plus an annual fee. Renewal is due by the expiration date. A 50% penalty applies through 60 days after expiration and a 100% penalty applies during the following 30-day reactivation period.",
+    "sources": [
+      "abc-6d09f",
+      "abc-ca-gov-wp-content-uploads-forms-abc-520-pdf",
+      "abc-ca-gov-upcoming-application-fees"
+    ],
+    "processingTime": "Often over 90 days, and longer if the application is protested or incomplete (ABC form ABC-520)",
+    "processing": {
+      "days": 90,
+      "appliesWhen": {
+        "any": [
+          {
+            "field": "naics",
+            "op": "startsWith",
+            "value": ["3121", "4248", "4453"]
+          },
+          {
+            "field": "activities",
+            "op": "in",
+            "value": ["alcohol", "alcohol-sales", "sell-alcohol", "serve-alcohol"]
+          }
+        ]
+      }
+    },
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
@@ -76,7 +99,7 @@
       "anchor": "license_issued"
     },
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-16"
     },
     "renewal": "Pay by the expiration date posted on the license; 50% and 100% late penalties apply in the stated post-expiration periods."
   },
@@ -97,7 +120,7 @@
       "anchor": "license_issued"
     },
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-16"
     },
     "renewal": "Pay the annual license fee before the license is issued or renewed."
   },
@@ -675,7 +698,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["811121", "811192"]
+      "value": ["811192"]
     },
     "schedule": {
       "frequency": "once"
@@ -811,7 +834,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["6211", "62131"]
+      "value": ["62131"]
     },
     "schedule": {
       "frequency": "once"
@@ -831,7 +854,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["423930", "54194", "562920", "6211", "62131", "62132", "72232", "722330", "7225"]
+      "value": ["33911", "334510", "334517"]
     },
     "schedule": {
       "frequency": "once"
@@ -851,7 +874,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["5416"]
+      "value": ["111", "112", "311"]
     },
     "schedule": {
       "frequency": "once"
@@ -1511,7 +1534,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["541213"]
+      "value": ["81121", "81141"]
     },
     "schedule": {
       "frequency": "once"
@@ -1531,7 +1554,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["541213"]
+      "value": ["6113", "6114", "6115"]
     },
     "schedule": {
       "frequency": "once"
@@ -1551,7 +1574,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["541213"]
+      "value": ["6113", "6114", "6115"]
     },
     "schedule": {
       "frequency": "once"
@@ -2171,7 +2194,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["561621", "238290"]
+      "value": ["561621", "238290", "561622"]
     },
     "schedule": {
       "frequency": "once"
@@ -2832,7 +2855,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["238990"]
+      "value": ["238990", "238110"]
     },
     "schedule": {
       "frequency": "once"
@@ -2853,7 +2876,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["238990"]
+      "value": ["238990", "238910"]
     },
     "schedule": {
       "frequency": "once"
@@ -2916,7 +2939,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["238990"]
+      "value": ["238990", "561622", "238350"]
     },
     "schedule": {
       "frequency": "once"
@@ -2958,7 +2981,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["238990"]
+      "value": ["238990", "238190"]
     },
     "schedule": {
       "frequency": "once"
@@ -2979,7 +3002,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["238990"]
+      "value": ["238990", "238350"]
     },
     "schedule": {
       "frequency": "once"
@@ -3000,7 +3023,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["238990"]
+      "value": ["238990", "238320"]
     },
     "schedule": {
       "frequency": "once"
@@ -3021,7 +3044,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["238990"]
+      "value": ["238990", "238910"]
     },
     "schedule": {
       "frequency": "once"
@@ -3168,7 +3191,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["238990"]
+      "value": ["238990", "238170"]
     },
     "schedule": {
       "frequency": "once"
@@ -3210,7 +3233,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["238990"]
+      "value": ["238990", "238310"]
     },
     "schedule": {
       "frequency": "once"
@@ -3231,7 +3254,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["238990"]
+      "value": ["238990", "238390"]
     },
     "schedule": {
       "frequency": "once"
@@ -3273,7 +3296,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["238990"]
+      "value": ["238990", "238910"]
     },
     "schedule": {
       "frequency": "once"
@@ -3294,7 +3317,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["238990"]
+      "value": ["238990", "561730"]
     },
     "schedule": {
       "frequency": "once"
@@ -3378,7 +3401,7 @@
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": ["238990"]
+      "value": ["238990", "238310"]
     },
     "schedule": {
       "frequency": "once"
@@ -4374,6 +4397,55 @@
     },
     "verified": {
       "on": "2026-12-13",
+      "level": "page_only"
+    }
+  },
+  {
+    "id": "cottage-food-state-rules",
+    "title": "Check California’s cottage food rules before selling food made at home",
+    "category": "permit",
+    "authority": "California Department of Public Health and your local environmental health department",
+    "description": "A cottage food business registers or gets a permit from the local environmental health department. Class A sells directly to customers, with a gross annual sales limit of $75,000; Class B may also sell indirectly, with a limit of $150,000. Only approved foods are allowed, labels must meet state and federal rules, and operator training is due within three months of registration or permit. Check the current limits and food list before you start.",
+    "sources": ["cdph-cottage-food-operations"],
+    "appliesWhen": {
+      "all": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["311"]
+        },
+        {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-16",
+      "level": "page_only"
+    }
+  },
+  {
+    "id": "federal-incidental-take-permit",
+    "title": "Check whether your project needs a federal endangered species permit",
+    "category": "permit",
+    "authority": "U.S. Fish and Wildlife Service",
+    "description": "If otherwise lawful work on your land or project may harm an endangered or threatened species, check whether you need an incidental take permit. The application must include a habitat conservation plan. California has separate state rules for protected species.",
+    "sources": ["fws-incidental-take-permits"],
+    "appliesWhen": {
+      "field": "naics",
+      "op": "startsWith",
+      "value": ["111", "112", "113", "212", "236", "237"]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-16",
       "level": "page_only"
     }
   }

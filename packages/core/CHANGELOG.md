@@ -5,12 +5,29 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Added
+
+- **launch:** `processingDays` on an item stretches its phase, so a published issuing time longer than the planning allowance moves the opening date. California alcohol licenses carry ABC's 90 days.
+- **data:** processing times for the California Secretary of State formation filing, CSLB contractor applications and ABC licenses.
+
 ### Fixed
 
 - **data:** Nevada's labor poster link answered 404; it now points at the Labor Commissioner's required postings page, and the unemployment agency at DETR's own page.
 
 ### Changed
 
+- **data:** Hidden Hills' license and fee are confirmed from its municipal code; Calipatria, Laguna Woods, Buellton and Rolling Hills say what their official pages show now.
+- **data:** corrected business license fees or late fees for Carmel, Dublin, Eastvale, Glendale, Highland, Irvine, Inglewood and Yuba City against each city's own page.
+- **data:** ABC license fees name the 3.31% increase from January 1, 2027; county business property statements cite Revenue and Taxation Code section 463; Roseville says its code and web page disagree on the late penalty.
+- **data:** repaired or removed dead California source links (Fairfield, Manhattan Beach, Alameda, Eastvale, Mendocino and the state cottage food page).
+- **data:** re-checked 50 California city records last compared in October, and cited Lake Forest's own page for its no-business-license statement.
+- **data:** re-checked California county lodging tax and business property records against return forms, and repaired the San Joaquin, Marin and Ventura form links.
+- **data:** added California state cottage food rules (CDPH) and a federal incidental take permit prompt (U.S. Fish and Wildlife Service).
+- **data:** corrected Hemet, El Cajon, Fontana, Fountain Valley and Richmond fees, penalties and dates against official documents; removed figures no official source states.
+- **data:** CSLB locksmith and C-61 specialty classifications now show for their own NAICS trade codes, not only 238990.
+- **data:** seven California CalGOLD permit prompts now show only for the trades their own agency pages cover (for example, medical device registration no longer shows to restaurants).
+- **data:** confirmed city license figures in Los Angeles, Orange and San Diego counties against city codes and documents, and replaced Chula Vista's dead source.
+- **data:** Ventura's business license penalty now includes the municipal code's monthly penalty alongside the fee schedule's late charges; Sacramento, Visalia, Santa Rosa, San Pablo and Oxnard figures were confirmed.
 - **data:** Metairie (LA), Spring (TX) and Canyon Country (CA) are recorded in `scripts/local-skip.json` as unincorporated communities or neighbourhoods, not cities; Canyon Country's unverified city entry is removed, and no city is seeded for them.
 
 ## [0.23.3] - 2026-12-16

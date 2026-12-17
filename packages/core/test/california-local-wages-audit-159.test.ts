@@ -114,7 +114,7 @@ describe("California municipal and county wage rate corrections (batch 159)", ()
       expect(item).toMatchObject({
         category: "payment",
         jurisdiction: scope === "county" ? "county" : "city",
-        provenance: { checkedOn: date },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
       });
       const d = item?.description ?? "";
       expect(d).toContain(previous);

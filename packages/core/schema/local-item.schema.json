@@ -119,6 +119,16 @@
       "type": "string",
       "minLength": 3
     },
+    "processing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["days"],
+      "description": "The agency's published time to issue. appliesWhen narrows it to the businesses that wait for it.",
+      "properties": {
+        "days": { "type": "integer", "minimum": 1, "maximum": 730 },
+        "appliesWhen": { "$ref": "condition.schema.json" }
+      }
+    },
     "renewal": {
       "type": "string",
       "minLength": 3

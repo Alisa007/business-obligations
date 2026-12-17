@@ -70,7 +70,7 @@ describe("California business license renewal and applicability corrections", ()
     expect(item).toMatchObject({
       jurisdiction: "city",
       obligationType: "business_license",
-      provenance: { checkedOn: asOf },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(item?.description).toContain(detail);
     expect(find({ ...profile, inUnincorporatedArea: true }, title)).toBeUndefined();

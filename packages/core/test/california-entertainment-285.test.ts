@@ -130,7 +130,6 @@ const rows = [
     descEs:
       "Use la solicitud municipal para entretenimiento cubierto en cafés o para bailes. Consulte con Planificación la categoría del permiso y si el sonido amplificado o un cambio en las condiciones del uso requiere una aprobación separada.",
     links: [
-      "https://www.manhattanbeach.gov/departments/community-development/planning-zoning/permits-forms-and-handouts",
       "https://manhattanbeach.legistar.com/LegislationDetail.aspx?FullText=1&GUID=B1AF9A94-70BD-42EA-906D-28C7EBDF771A&ID=6631904",
     ],
   },
