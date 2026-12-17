@@ -1,11 +1,12 @@
 import { readdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { gzipSync } from "node:zlib";
 import type { Plugin } from "esbuild";
 import { MARK, TABLE_INDEX_RADIX } from "./src/data/hydrate";
 
-/** Include recurring references as short as 16 characters; keep the occurrence floor to limit shared-table growth. */
-export const MIN_LENGTH = 16;
+/** Include recurring references as short as 12 characters; keep the occurrence floor to limit shared-table growth. */
+export const MIN_LENGTH = 12;
 /**
  * Strings that occur fewer times than this stay where they are. gzip already squeezes repeats within one file, so a
  * table entry only pays off for strings that recur across many places, and a small table keeps the files for a single
@@ -13,7 +14,7 @@ export const MIN_LENGTH = 16;
  */
 export const MIN_COUNT = 4;
 /** Conservative reference cost for the eligibility heuristic, including quoting and separators. */
-const REFERENCE_COST = 12;
+const REFERENCE_COST = 9;
 
 const visit = (node: unknown, onString: (s: string) => void): void => {
   if (typeof node === "string") {
@@ -111,25 +112,35 @@ export function compactLocalData(root: string): Plugin {
         { filter: /[\\/]data[\\/]((cities|counties|sources)[\\/][A-Z]{2}|templates|texts)\.json$/ },
         async ({ path: file }) => {
           const doc = JSON.parse(await readFile(file, "utf8")) as unknown;
-          const data = encode(
-            path.basename(path.dirname(file)) === "sources" || path.basename(file) === "texts.json"
+          const sourceFile = path.basename(path.dirname(file)) === "sources";
+          const registry =
+            sourceFile || path.basename(file) === "texts.json"
               ? orderStringRegistry(doc as Record<string, string>)
-              : doc,
-            await load(),
-          );
+              : undefined;
+          const data = encode(registry ?? doc, await load());
           const payload = JSON.stringify(JSON.stringify(data));
+          const hydrateImport = `import { hydrate } from ${JSON.stringify(path.join(root, "src/data/hydrate.ts"))};`;
+          const original = [
+            hydrateImport,
+            `import table from ${JSON.stringify(TABLE_MODULE)};`,
+            `export default /* @__PURE__ */ hydrate(JSON.parse(${payload}), table);`,
+          ].join("\n");
+          const packed = sourceFile && registry ? packedRegistry(registry) : undefined;
           return {
-            contents: [
-              `import { hydrate } from ${JSON.stringify(path.join(root, "src/data/hydrate.ts"))};`,
-              `import table from ${JSON.stringify(TABLE_MODULE)};`,
-              `export default /* @__PURE__ */ hydrate(JSON.parse(${payload}), table);`,
-            ].join("\n"),
+            contents: packed && gzipSync(packed).length < gzipSync(original).length ? packed : original,
             loader: "js",
           };
         },
       );
     },
   };
+}
+
+/** Preserve source lookups while giving adjacent URLs a chance to share host and path prefixes. */
+export function packedRegistry(registry: Record<string, string>): string {
+  const keys = packedMessages(Object.keys(registry));
+  const values = packedMessages(Object.values(registry));
+  return `export default /* @__PURE__ */ ((k,v)=>Object.fromEntries(k.map((id,i)=>[id,v[i]])))(${keys},${values});`;
 }
 
 /** Keep similar translated texts near each other in both bundle arrays, retaining ID order for duplicate English. */
@@ -156,9 +167,29 @@ export function orderMessageIds(
 export function packedMessages(texts: readonly (string | null)[]): string {
   // Empty entries are skipped by stringsOf, like the nulls in the JSON path.
   const separator = "~";
-  return texts.length > 0 && texts.every((text) => !text?.includes(separator))
-    ? `${JSON.stringify(texts.join(separator))}.split(${JSON.stringify(separator)})`
-    : `JSON.parse(${JSON.stringify(JSON.stringify(texts))})`;
+  if (texts.length === 0 || texts.some((text) => text?.includes(separator))) {
+    return `JSON.parse(${JSON.stringify(JSON.stringify(texts))})`;
+  }
+  const plain = `${JSON.stringify(texts.join(separator))}.split("~")`;
+  if (texts.some((text) => text?.startsWith("^"))) {
+    return plain;
+  }
+  // The catalog's sorted messages often share long starts. Encode the prefix length relative to the
+  // preceding message. Keep plain strings for small or irregular catalogs where the decoder costs more.
+  const encoded = texts.map((text, i) => {
+    const value = text ?? "";
+    const prev = texts[i - 1] ?? "";
+    let prefix = 0;
+    while (prefix < value.length && value[prefix] === prev[prefix]) {
+      prefix++;
+    }
+    return prefix >= 16 ? `^${prefix.toString(36)}:${value.slice(prefix)}` : value;
+  });
+  const front = `(()=>{let p="";return ${JSON.stringify(encoded.join(separator))}.split("~").map(s=>{
+    if(s[0]==="^"){const i=s.indexOf(":");s=p.slice(0,parseInt(s.slice(1,i),36))+s.slice(i+1);}
+    return p=s;
+  });})()`;
+  return gzipSync(front).length < gzipSync(plain).length ? front : plain;
 }
 
 /**

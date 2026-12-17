@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { runInNewContext } from "node:vm";
 import { describe, expect, it } from "vitest";
 import { hydrate, MARK } from "../src/data/hydrate";
 import { stringsOf, type Translation } from "../src/locales/messages";
@@ -10,6 +11,7 @@ import {
   MIN_LENGTH,
   orderMessageIds,
   packedMessages,
+  packedRegistry,
   orderStringRegistry,
 } from "../tsup.dedupe";
 
@@ -86,6 +88,11 @@ describe("shared string table for local data", () => {
       const ordered =
         dir === "sources" || dir === "texts" ? orderStringRegistry(data as Record<string, string>) : data;
       expect(hydrate(structuredClone(encode(ordered, table)), table)).toEqual(data);
+      if (dir === "sources") {
+        expect(
+          runInNewContext(packedRegistry(ordered as Record<string, string>).replace(/^export default/, "")),
+        ).toEqual(data);
+      }
     }
   });
 });
@@ -107,9 +114,23 @@ describe("shared locale bundle order", () => {
     expect(packedMessages([])).toMatch(/^JSON.parse/);
     expect(packedMessages(["a", null, "b"])).toBe('"a~~b".split("~")');
     expect(stringsOf([["one", "missing", "two"], "a~~b".split("~")])).toEqual({ one: "a", two: "b" });
+    expect(runInNewContext(packedMessages(["^not an index", null, "mañana"]))).toEqual([
+      "^not an index",
+      "",
+      "mañana",
+    ]);
   });
 
-  it("preserves every packaged Spanish text lookup", () => {
+  it("round-trips packed URL keys and values, including delimiters and Unicode", () => {
+    const registry = orderStringRegistry({
+      formulario: "https://example.gov/formulario?name=muñoz",
+      charter: "https://example.gov/licenses/~forms",
+      "zoning~permit": "https://example.gov/licenses/~forms",
+    });
+    expect(runInNewContext(packedRegistry(registry).replace(/^export default/, ""))).toEqual(registry);
+  });
+
+  it("preserves every packaged Spanish text lookup after decoding", () => {
     const base = path.join(root, "src", "locales");
     for (const f of fs.readdirSync(path.join(base, "en", "messages"))) {
       const en = JSON.parse(fs.readFileSync(path.join(base, "en", "messages", f), "utf8")) as Record<
@@ -122,7 +143,9 @@ describe("shared locale bundle order", () => {
       >;
       const ids = orderMessageIds(en, es);
       const previous = Object.keys(en).sort();
-      expect(stringsOf([ids.map((id) => en[id]!), ids.map((id) => es[id]?.text ?? null)])).toEqual(
+      const english = packedMessages(ids.map((id) => en[id]!));
+      const spanish = packedMessages(ids.map((id) => es[id]?.text ?? null));
+      expect(stringsOf([runInNewContext(english), runInNewContext(spanish)])).toEqual(
         stringsOf([previous.map((id) => en[id]!), previous.map((id) => es[id]?.text ?? null)]),
       );
     }

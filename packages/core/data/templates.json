@@ -2262,5 +2262,28 @@
         "ref": "no-late-listing-penalty-amount-was-found-in"
       }
     }
+  },
+  "wa-city-business-endorsement": {
+    "id": "city-business-license",
+    "title": "Get or renew your city business license",
+    "category": "license",
+    "authority": "City of {place}",
+    "description": "Use the city endorsement and renew by the listed expiration.",
+    "appliesWhen": {
+      "field": "inUnincorporatedArea",
+      "op": "!=",
+      "value": true
+    },
+    "schedule": {
+      "rrule": "FREQ=YEARLY",
+      "anchor": "assigned"
+    },
+    "obligationType": "business_license",
+    "supersedes": [
+      "local.business-license"
+    ],
+    "fee": {
+      "basis": "varies"
+    }
   }
 }

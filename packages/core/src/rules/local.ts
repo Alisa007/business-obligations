@@ -472,7 +472,7 @@ export const localRules: Rule[] = [
         }
       }
       return (
-        !["MT", "LA", "CA"].includes(p.state) ||
+        !["MT", "LA", "CA", "WA"].includes(p.state) ||
         ![
           ...(usesLaCitySeed(p) ? (findCity(p.state, p.city, p.county)?.items ?? []) : []),
           ...(p.state === "LA"
