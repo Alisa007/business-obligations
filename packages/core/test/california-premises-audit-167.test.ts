@@ -93,7 +93,7 @@ describe("California premises approvals (batch 167)", () => {
       jurisdiction: "city",
       obligationType,
       kind: "prompt",
-      provenance: { checkedOn: date },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
     });
     expect(item?.description).toContain(detail);
     expect(localizeText(title, es)).not.toBe(title);

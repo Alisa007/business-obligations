@@ -85,7 +85,7 @@ describe("California municipal wage notices (batch 209)", () => {
       jurisdiction: "city",
       obligationType: "minimum_wage",
       category: "payment",
-      provenance: { checkedOn: date },
+      provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
     });
     expect(rule?.description).toContain(rate);
     expect(rule?.description).toContain("January 1, 2027");

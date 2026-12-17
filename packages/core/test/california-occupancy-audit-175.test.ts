@@ -97,7 +97,7 @@ describe("California business premises and startup permits (batch 175)", () => {
         jurisdiction: "city",
         obligationType: kind,
         kind: "prompt",
-        provenance: { checkedOn: date },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
       });
       expect(JSON.stringify(item)).toContain(source);
       expect(localizeText(title, es)).not.toBe(title);

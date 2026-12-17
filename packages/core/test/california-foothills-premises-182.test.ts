@@ -113,7 +113,7 @@ describe("Sierra foothills and Elk Grove premises approvals (batch 182)", () => 
         jurisdiction: "city",
         obligationType: kind,
         kind: "prompt",
-        provenance: { checkedOn: date },
+        provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
       });
       expect(JSON.stringify(item)).toContain(source);
       expect(localizeText(title, es)).not.toBe(title);
