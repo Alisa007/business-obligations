@@ -117,8 +117,6 @@ jobs:
         pkg: ${{ fromJSON(needs.changes.outputs.packages) }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -131,21 +129,11 @@ jobs:
       - name: Lint the whole repository
         if: matrix.pkg.id == 'root'
         run: npm run lint
-      # Only the files this pull request changed in the package. A package that was only affected through a
-      # dependency has none, so it is skipped: a configuration change takes the whole-repository path above.
-      - name: Lint the changed files in ${{ matrix.pkg.id }}
+      - name: Lint ${{ matrix.pkg.id }}
         if: matrix.pkg.id != 'root'
+        run: npx eslint "$DIR"
         env:
           DIR: ${{ matrix.pkg.id == 'web' && 'apps/web' || format('packages/{0}', matrix.pkg.id) }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-        run: |
-          mapfile -t files < <(git diff --name-only --diff-filter=d "$BASE...$HEAD" -- "$DIR")
-          if [ ${#files[@]} -eq 0 ]; then
-            echo "No changed files in $DIR."
-          else
-            npx eslint --no-warn-ignored "${files[@]}"
-          fi
 
   test:
     needs: changes
