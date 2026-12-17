@@ -954,27 +954,27 @@
         "title": "Register for the Essex County occupancy tax",
         "category": "registration",
         "authority": "Essex County Treasurer",
-        "description": "Each rental property registers separately with the County Treasurer, choosing a reporting period: the same as the operator's New York sales tax period, or quarterly on the sales tax quarters (December to February, March to May, June to August, September to November) if not registered for state sales tax.",
-        "sources": ["essexcountyny-af37c"],
+        "description": "Each hotel, motel and short-term rental unit needs its own registration with the County Treasurer through the county’s online portal, including units registered before the portal opened. A new operator has 10 days after opening to file, but a unit may not be listed without a current registration. Registration lasts 2 years; apply to renew at least 30 days before it expires.",
+        "sources": ["essexcountyny-af37c", "essexcountyny-portal-guide"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
           "value": ["lodging"]
         },
         "schedule": {
-          "frequency": "once"
+          "rrule": "FREQ=YEARLY;INTERVAL=2",
+          "anchor": "license_issued"
         },
         "fee": {
-          "basis": "free",
-          "note": {
-            "ref": "there-is-no-fee-to-file-or"
-          }
+          "basis": "varies",
+          "note": "The 2026 local law requires an application and renewal registration fee set by the Board of Supervisors. We did not find the amount; check with the County Treasurer."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "no-penalty-amount-for-late-or-missing"
-          }
+          "basis": "schedule",
+          "note": "Listing a unit without a current registration is unlawful and can bar it from registration for 12 months. Violations of the law bring a warning first, then fines of up to $200, and up to $1,000 a day after that."
+        },
+        "verified": {
+          "on": "2026-12-17"
         }
       },
       {
@@ -982,15 +982,15 @@
         "title": "File the Essex County occupancy tax return",
         "category": "filing",
         "authority": "Essex County Treasurer",
-        "description": "Operators file for their chosen period and remit the 5% room occupancy tax on net revenue by the 20th of the month after the period ends (March 20, June 20, September 20 and December 20 for quarterly filers). A payment not paid or postmarked by the 20th adds a 5% penalty, and interest of 1% a month applies when payment is more than 30 days after the period.",
-        "sources": ["essexcountyny-af37c"],
+        "description": "File every month through the county’s portal, within 20 days after the month ends, including a $0 return for a month with no guests. Booking platforms such as Airbnb and Vrbo remit the 5% tax on their bookings, but you still report that revenue; collect and remit the tax on direct bookings. The 2026 law itself names sales tax quarters unless the Treasurer sets other periods, so hotels and motels should confirm theirs.",
+        "sources": ["essexcountyny-portal-guide", "essexcountyny-treasurer", "essexcountyny-af37c"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
           "value": ["lodging"]
         },
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=3,6,9,12;BYMONTHDAY=20"
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20"
         },
         "fee": {
           "basis": "free",
@@ -1002,6 +1002,9 @@
           "basis": "percent",
           "rate": 5,
           "note": "5% penalty, and interest of 1% a month when payment is more than 30 days after the period."
+        },
+        "verified": {
+          "on": "2026-12-17"
         }
       }
     ]
