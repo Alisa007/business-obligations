@@ -115,3 +115,83 @@ Tests use simulated repository responses and injected CLI runners. Authenticated
 performed. Validate against sandbox or throwaway public records before enabling automation; Mendeley in particular
 requires a registered OAuth client and its migrated API must be confirmed with real credentials. This is an initial
 integration package, not a guarantee that every repository will approve a dataset or pass SEO ranking credit.
+
+## Automatic California publication on npm releases
+
+The core release workflow calls **Publish California dataset** after a successful npm publish (or successful recovery
+of an already published but untagged npm version). It installs that exact version from npm, expands its
+`business-obligations/local/CA` data, and exports one row per catalogued city/county obligation, not one row per business.
+It includes all local categories, conditions, fees and penalties as structured JSON, schedules and official sources,
+and the original verification dates/levels. It deliberately excludes federal/state-level generated rules, ZIP data,
+and empty/unresearched jurisdictions. It does not claim that every rule applies to every business. The original
+project data is MIT-licensed per the repository NOTICE. The CSV, equivalent ARFF, and license are packaged together;
+OpenML accepts only the ARFF (including the license in comments). No provider-specific filtering is performed.
+
+### One-time setup
+
+1. Create an initialized, dedicated public GitHub repository for the dataset and a fine-grained token with Contents
+   write permission **only** there. Create the public Hugging Face/Kaggle destinations (or let the adapters create
+   them), a dedicated public DagsHub repository, and register accounts/API credentials for each archive. Verify their
+   chosen license options agree with the MIT license; do not assume a provider-specific license identifier.
+2. In the source repository's GitHub Actions settings, create the environment `dataset-publishing` and add its
+   secret `DATASET_TARGETS_JSON`. Use the following template with real credentials/IDs (never commit it). Category and
+   license placeholders are illustrative and must be replaced with the corresponding account's valid values.
+
+   ```json
+   {
+     "huggingface": { "repo": "OWNER/california-business-obligations", "token": "TOKEN", "license": "mit" },
+     "kaggle": {
+       "repo": "OWNER/california-business-obligations",
+       "username": "OWNER",
+       "key": "KEY",
+       "license": "other"
+     },
+     "github": { "repo": "OWNER/california-business-obligations", "token": "TOKEN" },
+     "zenodo": { "token": "TOKEN", "license": "mit" },
+     "figshare": { "token": "TOKEN", "licenseId": 0, "categoryIds": [0] },
+     "dataverse": {
+       "token": "TOKEN",
+       "collection": "COLLECTION",
+       "contactEmail": "ACCOUNT_EMAIL",
+       "subject": "Business and Management",
+       "licenseUri": "https://opensource.org/license/mit",
+       "licenseName": "MIT"
+     },
+     "mendeley": { "token": "OAUTH_ACCESS_TOKEN", "licenseId": "LICENSE_ID", "categoryIds": ["CATEGORY_ID"] },
+     "osf": { "token": "TOKEN" },
+     "openml": { "apiKey": "KEY", "name": "california_business_obligations" },
+     "dagshub": {
+       "repo": "OWNER/california-business-obligations",
+       "token": "TOKEN",
+       "replaceExistingFiles": true
+     }
+   }
+   ```
+
+   For existing public HF/Kaggle datasets set `existing: true`. Mendeley may require refreshing/rotating its OAuth
+   access token. Check supported license choices and obtain valid numeric Figshare and string Mendeley IDs before use.
+
+3. Run **Publish California dataset** manually on main with an already published version and `execute=false` to check
+   the generated artifact, then set repository variable `DATASET_PUBLISHING_ENABLED=true` to enable automatic uploads.
+   Run with `execute=true` for the first publication. Without the variable, npm releases still generate the downloadable
+   export and no credentials or external provider requests are needed.
+
+### Versions, retries, and operational behavior
+
+Each npm release uses the npm version label (and GitHub tag `vX.Y.Z` in the separate dataset repository).
+The workflow retains its CSV hash and per-provider status/ID in `california-publisher-state.json` on that
+repository's default branch, using GitHub's content SHA for guarded writes. Do not edit it during a run.
+Successful or accepted providers are skipped when rerunning a version. HF, Kaggle, Zenodo, OSF and DagsHub use
+existing records when possible; Figshare, Dataverse and Mendeley create separate versioned snapshots by default.
+OpenML submits a new version of the same dataset name. Archive APIs may retain older files or require moderation;
+`submitted` does not mean verified public visibility. All data is identical at submission, although providers may
+transform tabular files on ingestion.
+
+A failed or interrupted upload is not blindly retried. Inspect the durable state and provider's actual draft or
+public record, clean up or configure the appropriate existing/draft ID if needed, and dispatch the latest version
+with `retry_failed=true`. If the record already succeeded remotely, reconcile its checkpoint instead of creating a
+duplicate. Clear any one-time draft ID from the secret before the following release. Older versions cannot overwrite
+the latest dataset. The workflow reports independent failures and preserves the generated files as a 30-day Actions
+artifact; the npm package itself is already released, regardless of provider outcome. Credentials are used only
+in the dataset job, not by the npm publishing job. Actual provider access, license compatibility and approval still
+need to be verified with your accounts.
