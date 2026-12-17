@@ -152,7 +152,7 @@ export function seededCityRule(lookup: CityLookup, id = "local.seeded-city"): Ru
             // A permanent health permit remains in force independently of one-off special-event permits.
             ...(it.id === BERKELEY_FIXED_FOOD_PERMIT ? { frequency: "ongoing" as const } : draftSchedule(it)),
             url: it.url ? [...it.url] : undefined,
-            ...extras(it, j.checkedOn),
+            ...extras(it, j.checkedOn, p),
             reason: `Business is located in ${j.city}, ${j.state}`,
           }))
       );
@@ -307,7 +307,7 @@ export function seededCountyRule(lookup: CountyLookup, id = "local.seeded-county
             miFood && ["eaton-mi.food-license", "isabella-mi.food-license"].includes(it.id);
           const reviewedRenewal = miFood ? fixedMichiganOffice.renewalRrule : undefined;
           const reviewedCost = michiganFixedRestaurantCost(miFood ? fixedMichiganOffice : undefined, p);
-          const original = extras(it, j.checkedOn);
+          const original = extras(it, j.checkedOn, p);
           const sources = miFood
             ? [
                 ...fixedMichiganOffice.url,

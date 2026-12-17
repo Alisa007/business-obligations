@@ -34,6 +34,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - **data:** Fresno County's cottage food fees and El Dorado County's change-of-ownership fee now show, from the county pages.
 - **data:** California breweries, wineries and distilleries now see TTB's 75-day permit service goal, and the opening estimate allows for it.
 - **data:** Madera County's business license record now names the office that takes applications and its changed renewal cycles.
+- **data:** Antioch's business license records carry the city's July 2026 fees and its published 2 to 4 week approval time, which the opening estimate now counts.
 
 ## [0.23.3] - 2026-12-16
 

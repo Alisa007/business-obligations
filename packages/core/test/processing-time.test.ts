@@ -42,3 +42,19 @@ describe("published processing times in the launch plan", () => {
     expect(evaluate(base).items.some((i) => i.processingDays === 75)).toBe(false);
   });
 });
+
+describe("Antioch's published business license approval time", () => {
+  it("allows 28 days for a new Antioch license", () => {
+    const profile: BusinessProfile = {
+      state: "CA",
+      county: "Contra Costa",
+      city: "Antioch",
+      entityType: "llc",
+    };
+    const item = evaluate(profile).items.find(
+      (i) => i.title === "Apply for an initial Antioch business license",
+    );
+    expect(item?.processingDays).toBe(28);
+    expect(item?.cost?.note).toContain("$34 application fee");
+  });
+});
