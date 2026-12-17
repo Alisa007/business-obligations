@@ -3764,7 +3764,12 @@
           "on": "2026-12-12",
           "level": "check"
         },
-        "obligationType": "other"
+        "obligationType": "other",
+        "fee": {
+          "basis": "flat",
+          "amount": 425,
+          "note": "$425 permit fee, invoiced after the city reviews the application."
+        }
       },
       {
         "id": "home-occupation-permit",
@@ -28831,8 +28836,8 @@
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-12",
-          "level": "check"
+          "level": "check",
+          "on": "2026-12-16"
         },
         "obligationType": "other"
       },
@@ -42389,17 +42394,18 @@
           "frequency": "once"
         },
         "fee": {
-          "basis": "varies",
-          "note": "Businesses earning $1,000 to $5,000 may obtain a $94.49 small-income license; other rates depend on the business."
+          "basis": "flat",
+          "amount": 185,
+          "note": "$185 a year for most businesses, including home businesses ($181 plus a $4 state fee). A small-income license costs $94.49 for $1,000 to $5,000 in gross receipts."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
+          "basis": "percent",
+          "rate": 20,
+          "percentPerMonth": 20,
+          "note": "20% of the unpaid tax for each month, up to 100% a year, plus 1% interest a month."
         },
         "verified": {
-          "on": "2026-12-04"
+          "on": "2026-12-16"
         },
         "obligationType": "business_license"
       },
@@ -42473,7 +42479,10 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "percentPerMonth": 20,
+          "note": "20% of the unpaid tax for each month, up to 100% a year, plus 1% interest a month."
         },
         "verified": {
           "on": "2026-12-12",
