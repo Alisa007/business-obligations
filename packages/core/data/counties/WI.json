@@ -1539,14 +1539,15 @@
         "appliesWhen": {
           "all": [
             {
-              "field": "naics",
-              "op": "startsWith",
-              "value": ["445", "722"]
-            },
-            {
-              "field": "foodService",
-              "op": "==",
-              "value": true
+              "any": [
+                { "field": "naics", "op": "startsWith", "value": ["445"] },
+                {
+                  "all": [
+                    { "field": "naics", "op": "startsWith", "value": ["722"] },
+                    { "field": "foodService", "op": "==", "value": true }
+                  ]
+                }
+              ]
             },
             {
               "not": {

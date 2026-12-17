@@ -1,3 +1,4 @@
+import { satisfies } from "../applicability";
 import { californiaNonprofit } from "./state-california-nonprofit";
 import { CA_FTB_NEXUS, caEntityTaxReason, californiaEntityTax } from "./state-california-entity-tax";
 import { capitalized, ENTITY_NAMES } from "../entity-names";
@@ -16,7 +17,7 @@ import { EMPLOYER_ITEMS } from "../data/employers";
 import { applicable, extras } from "./local";
 import { countyLabel } from "../jurisdiction";
 import type { BoardRef } from "../data";
-import type { EntityTaxDetail, ReportRule } from "../data/types";
+import type { EntityTaxDetail, FeeAmount, FeeTier, ReportRule } from "../data/types";
 import {
   hasStaff,
   isCorpLike,
@@ -65,8 +66,23 @@ export const reportKey = (p: ResolvedProfile, state: string): ReportKey => {
   return "corpReport";
 };
 
-const reportFor = (p: ResolvedProfile, state: string): ReportRule | null =>
-  info(state)[reportKey(p, state)] ?? null;
+const reportFor = (p: ResolvedProfile, state: string): ReportRule | null => {
+  const report = info(state)[reportKey(p, state)] ?? null;
+  if (!report) {
+    return null;
+  }
+  const tier =
+    report.feeDetail.basis === "tiered" && report.feeDetail.tiers.find((t) => satisfies(t.when, p));
+  const penalty =
+    state === "AZ" && p.entityType === "nonprofit" ? { basis: "free" as const } : report.penalty;
+  if (!tier) {
+    return { ...report, penalty };
+  }
+  const feeDetail: FeeAmount & Partial<Pick<FeeTier, "label" | "when">> = { ...tier };
+  delete feeDetail.label;
+  delete feeDetail.when;
+  return { ...report, feeDetail, penalty };
+};
 
 const FREE = (note: string) => ({ basis: "free" as const, amount: 0, currency: "USD" as const, note });
 const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
@@ -253,6 +269,7 @@ export const stateRules: Rule[] = [
         .map((code) => {
           const s = info(code);
           const r = reportFor(p, code)!;
+          const azLlp = code === "AZ" && p.entityType === "llp";
           const foreign = code !== p.formationState;
           const schedule = resolveSchedule(r);
           return {
@@ -260,7 +277,7 @@ export const stateRules: Rule[] = [
             category: "filing" as const,
             jurisdiction: "state" as const,
             state: code,
-            authority: s.filing.name,
+            authority: azLlp ? "Arizona Secretary of State" : s.filing.name,
             description:
               `Fee: ${describeFee(r.feeDetail)}. Required to keep the entity in good standing.` +
               (code === "CA" && r.title === "File Statement of Information"
@@ -272,8 +289,9 @@ export const stateRules: Rule[] = [
             reason: foreign
               ? `Registered as a foreign ${ENTITY_NAMES[p.entityType]} in ${code}`
               : `${capitalized(ENTITY_NAMES[p.entityType])} formed in ${code}`,
-            url:
-              code === "CA" && r.title === "File Statement of Information"
+            url: azLlp
+              ? ["https://azsos.gov/business/partnerships/partnership-forms"]
+              : code === "CA" && r.title === "File Statement of Information"
                 ? [...new Set([...s.links.annualReport, CA_SOS_STATEMENT])]
                 : s.links.annualReport,
           };

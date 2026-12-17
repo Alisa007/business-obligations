@@ -15,8 +15,16 @@
   "llcReport": null,
   "corpReport": {
     "fee": {
-      "basis": "flat",
-      "amount": 45
+      "basis": "tiered",
+      "tiers": [
+        {
+          "basis": "flat",
+          "label": "Nonprofit corporation",
+          "when": { "field": "entityType", "op": "==", "value": "nonprofit" },
+          "amount": 10
+        },
+        { "basis": "flat", "label": "For-profit corporation", "amount": 45 }
+      ]
     },
     "penalty": {
       "basis": "per_item",
@@ -25,8 +33,8 @@
     },
     "schedule": {
       "rrule": "FREQ=YEARLY",
-      "anchor": "formation",
-      "text": "On or before the anniversary of incorporation"
+      "anchor": "assigned",
+      "text": "By the date assigned by the Arizona Corporation Commission"
     }
   },
   "llpReport": {

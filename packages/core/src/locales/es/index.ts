@@ -45,6 +45,8 @@ export const es: Catalog = {
   ...labels,
   strings: {
     [ENGLISH_DISCLAIMER]: labels.disclaimer,
+    "By the date assigned by the Arizona Corporation Commission":
+      "A más tardar en la fecha asignada por la Comisión de Corporaciones de Arizona",
     "For covered Long Beach hotel workers, the hourly minimum is $26.50 from July 1, 2026, $28 from July 1, 2027, and $29.50 from July 1, 2028. Check coverage at hotels with at least 100 guest rooms or suites, including certain contractors. The city-venue rule is separate.":
       "Para el personal hotelero cubierto de Long Beach, el mínimo por hora es $26.50 desde el 1 de julio de 2026, $28 desde el 1 de julio de 2027 y $29.50 desde el 1 de julio de 2028. Verifique la cobertura de hoteles con al menos 100 habitaciones o suites, incluidos ciertos contratistas. La norma de recintos municipales es distinta.",
     "The covered concessionaire wage is $26.50 per hour from July 1, 2026. Notify each covered worker in writing of rate changes and update payroll by July 1. Check the concession contract for Long Beach Airport, the Convention Center or the Temporary Amphitheater; nearby work alone is not covered.":
