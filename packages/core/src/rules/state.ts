@@ -780,14 +780,20 @@ export const extraStateRules: Rule[] = [
           description:
             x.state === "CA"
               ? "Generally, California employees qualify after working for the same employer in California for at least 30 days within a year and may use leave beginning on their 90th day of employment. Allow at least 40 hours or five days of paid sick leave per year, whichever is greater. Follow the accrual or frontloading rules, post the notice, show available leave on wage statements or a separate writing, and check for more protective local rules."
-              : `${info(x.state).name} requires employers with ${info(x.state).paidSickLeave!.minEmployees}+ employees to provide paid sick leave, post notice and keep records.`,
+              : x.state === "WA"
+                ? "Accrue at least one hour of paid sick leave per 40 hours worked, including overtime; carry over unused balances of up to 40 hours. Pay normal hourly compensation and give required notices."
+                : `${info(x.state).name} requires employers with ${info(x.state).paidSickLeave!.minEmployees}+ employees to provide paid sick leave, post notice and keep records.`,
           frequency: "ongoing" as const,
           cost: FREE("There is no fee; the cost is the paid leave employees earn."),
           reason: `${x.employeeCount} employees in ${x.state}, at or above the state's ${info(x.state).paidSickLeave!.minEmployees}-employee threshold`,
           url:
             x.state === "CA"
               ? ["https://www.dir.ca.gov/dlse/paid_sick_leave.htm"]
-              : info(x.state).links.laborPosters,
+              : x.state === "WA"
+                ? [
+                    "https://www.lni.wa.gov/workers-rights/leave/paid-sick-leave/paid-sick-leave-minimum-requirements",
+                  ]
+                : info(x.state).links.laborPosters,
         })),
   },
 

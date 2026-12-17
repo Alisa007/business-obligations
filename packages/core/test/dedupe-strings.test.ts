@@ -9,6 +9,7 @@ import {
   MIN_COUNT,
   MIN_LENGTH,
   orderMessageIds,
+  packedMessages,
   orderStringRegistry,
 } from "../tsup.dedupe";
 
@@ -99,6 +100,13 @@ describe("shared locale bundle order", () => {
     expect(
       stringsOf([ids.map((id) => en[id as keyof typeof en]), ids.map((id) => byId[id]?.text ?? null)]),
     ).toEqual(stringsOf([en, byId]));
+  });
+
+  it("keeps delimiter collisions and missing messages intact", () => {
+    expect(packedMessages(["a~b", null])).toMatch(/^JSON.parse/);
+    expect(packedMessages([])).toMatch(/^JSON.parse/);
+    expect(packedMessages(["a", null, "b"])).toBe('"a~~b".split("~")');
+    expect(stringsOf([["one", "missing", "two"], "a~~b".split("~")])).toEqual({ one: "a", two: "b" });
   });
 
   it("preserves every packaged Spanish text lookup", () => {

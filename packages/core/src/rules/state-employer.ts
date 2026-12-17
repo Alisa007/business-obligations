@@ -230,13 +230,15 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
           ? "Report and remit applicable Paid Leave Oregon contributions as part of the same combined quarterly payroll filing (Form OQ), not a separate return."
           : x.state === "MN"
             ? "Use the same quarterly wage detail report for Minnesota Paid Leave and unemployment insurance. Pay any applicable Paid Leave premium separately by the same due date. Confirm legal holidays with the filing agency; calendar dates adjust weekends only."
-            : s.paidLeave.description,
+            : x.state === "WA"
+              ? "Submit one quarterly report for Paid Leave and WA Cares; pay each premium separately. In 2027, Paid Leave is 1.20% of wages excluding tips up to $192,300; employers classified under 50 employees need not pay the employer share. WA Cares is generally 0.58% of gross wages. Confirm legal holidays with the filing agency; calendar dates adjust weekends only."
+              : s.paidLeave.description,
       ...(x.state === "CA"
         ? {
             frequency: "ongoing" as const,
             deadline: "Deposit on the EDD schedule assigned from federal timing and California withholding",
           }
-        : x.state === "OR" || x.state === "MN"
+        : x.state === "OR" || x.state === "MN" || x.state === "WA"
           ? { rrule: quarterRRule, deadline: BUSINESS_DAY_DEADLINE }
           : { rrule: QUARTER_END }),
       cost: VARIES("Contributions are a share of payroll at the program's rate."),
@@ -251,7 +253,13 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
             ? ["https://paidleave.oregon.gov/resources/common-questions.html"]
             : x.state === "MN"
               ? ["https://ui.mn.gov/employers/wages-taxes/reports-payments/due-dates.jsp"]
-              : s.links.laborPosters,
+              : x.state === "WA"
+                ? [
+                    "https://paidleave.wa.gov/reporting/",
+                    "https://paidleave.wa.gov/updates/",
+                    "https://wacaresfund.wa.gov/employers",
+                  ]
+                : s.links.laborPosters,
     });
   }
   return items;

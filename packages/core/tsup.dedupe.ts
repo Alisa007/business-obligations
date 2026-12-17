@@ -11,7 +11,7 @@ export const MIN_LENGTH = 16;
  * table entry only pays off for strings that recur across many places, and a small table keeps the files for a single
  * state small (each one imports the table).
  */
-export const MIN_COUNT = 10;
+export const MIN_COUNT = 4;
 /** Conservative reference cost for the eligibility heuristic, including quoting and separators. */
 const REFERENCE_COST = 12;
 
@@ -104,7 +104,7 @@ export function compactLocalData(root: string): Plugin {
         namespace: "local-strings",
       }));
       build.onLoad({ filter: /.*/, namespace: "local-strings" }, async () => ({
-        contents: `export default ${JSON.stringify(await load())};`,
+        contents: `export default /* @__PURE__ */ ${packedMessages(await load())};`,
         loader: "js",
       }));
       build.onLoad(
@@ -153,6 +153,14 @@ export function orderMessageIds(
     .map(([id]) => id);
 }
 
+export function packedMessages(texts: readonly (string | null)[]): string {
+  // Empty entries are skipped by stringsOf, like the nulls in the JSON path.
+  const separator = "~";
+  return texts.length > 0 && texts.every((text) => !text?.includes(separator))
+    ? `${JSON.stringify(texts.join(separator))}.split(${JSON.stringify(separator)})`
+    : `JSON.parse(${JSON.stringify(JSON.stringify(texts))})`;
+}
+
 /**
  * Bundles each `src/locales/<locale>/messages/*.json` as a list of texts in the same deterministic order. The ids
  * and the review hashes are for the people who edit the files (`stringsOf` reads the lists the same way as the files), so
@@ -186,10 +194,7 @@ export function compactMessages(): Plugin {
               ? reference
               : await read<typeof reference>(file);
           const texts = ids.map((id) => (own === undefined ? english[id]! : (own[id]?.text ?? null)));
-          return {
-            contents: `export default JSON.parse(${JSON.stringify(JSON.stringify(texts))});`,
-            loader: "js",
-          };
+          return { contents: `export default ${packedMessages(texts)};`, loader: "js" };
         },
       );
     },

@@ -75,7 +75,7 @@
           {
             "field": "naics",
             "op": "startsWith",
-            "value": ["3121", "4248", "4453"]
+            "value": ["31212", "31213", "31214", "4248", "4453", "722410"]
           },
           {
             "field": "activities",
@@ -86,9 +86,19 @@
       }
     },
     "appliesWhen": {
-      "field": "naics",
-      "op": "startsWith",
-      "value": ["3121", "4248", "4453", "7225"]
+      "any": [
+        { "field": "industry", "op": "==", "value": "alcohol" },
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["31212", "31213", "31214", "4248", "4453", "722410"]
+        },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": ["alcohol", "alcohol-sales", "sell-alcohol", "serve-alcohol"]
+        }
+      ]
     },
     "schedule": {
       "rrule": "FREQ=YEARLY",

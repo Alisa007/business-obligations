@@ -923,5 +923,115 @@
         "sources": ["dor-d0ec9"]
       }
     ]
+  },
+  {
+    "name": "Tukwila",
+    "counties": ["King"],
+    "status": "rules",
+    "verified": { "on": "2026-12-17" },
+    "idPrefix": "tukwila-wa",
+    "items": [
+      {
+        "id": "minimum-wage",
+        "title": "Check Tukwila minimum wage coverage",
+        "category": "payment",
+        "authority": "City of Tukwila",
+        "description": "Covered Tukwila work pays at least $21.65 per hour in 2026 and $22.45 from January 1, 2027. Check the 15-employee worldwide, $2 million in Tukwila revenue, and franchise coverage tests.",
+        "sources": ["tw-wage"],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "check"
+        }
+      },
+      {
+        "id": "city-bo-and-endorsement",
+        "title": "Check Tukwila licensing and city B&O filing",
+        "category": "filing",
+        "authority": "City of Tukwila",
+        "description": "Use the Tukwila endorsement and local B&O return. Through 2027, pay B&O above $750,000 in annual Tukwila income: 0.05% retail or 0.085% other. Below the threshold, still file unless exempt or approved not to report. Rates change January 2028.",
+        "sources": ["tw-bo", "tw-rates", "tw-license"],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "check"
+        }
+      }
+    ]
+  },
+  {
+    "name": "SeaTac",
+    "counties": ["King"],
+    "status": "rules",
+    "verified": { "on": "2026-12-17" },
+    "idPrefix": "seatac-wa",
+    "items": [
+      {
+        "id": "minimum-wage",
+        "title": "Check SeaTac hospitality and transportation wages",
+        "category": "payment",
+        "authority": "City of SeaTac",
+        "description": "From January 1, 2027, covered SeaTac hospitality and transportation workers earn at least $21.47 per hour. Hotel coverage generally requires both 100 rooms and 30 workers; other covered operations have separate tests. Check the ordinance.",
+        "sources": ["st-wage", "st-code"],
+        "appliesWhen": {
+          "all": [
+            {
+              "all": [
+                {
+                  "group": "employees"
+                },
+                {
+                  "field": "inUnincorporatedArea",
+                  "op": "!=",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["48", "49", "721", "722", "44", "45"]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["lodging", "food-service", "retail"]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "check"
+        }
+      }
+    ]
   }
 ]
