@@ -2285,5 +2285,60 @@
     "fee": {
       "basis": "varies"
     }
+  },
+  "county-wi-retail-food-license": {
+    "id": "food-license",
+    "title": "Apply for the local retail food license",
+    "description": "Apply before opening a covered food establishment. Use the local health authority’s application and confirm plan review and pre-opening inspection.",
+    "category": "license",
+    "authority": "{county} Public Health",
+    "appliesWhen": {
+      "all": [
+        {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["4451", "4452", "7225"]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-service"]
+            },
+            {
+              "field": "foodService",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        {
+          "not": {
+            "any": [
+              {
+                "field": "activities",
+                "op": "in",
+                "value": ["mobile-food", "temporary-food-vendor"]
+              },
+              {
+                "field": "naics",
+                "op": "startsWith",
+                "value": ["722330"]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "fee": {
+      "basis": "varies"
+    },
+    "verified": {
+      "on": "2026-12-17"
+    }
   }
 }

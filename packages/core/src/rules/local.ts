@@ -666,7 +666,9 @@ export const localRules: Rule[] = [
           it.supersedes?.includes("local.certificate-of-occupancy"),
         )),
     items: (p) => {
-      const url = stateInfo(p.state).local.url;
+      const irving =
+        p.state === "TX" && !p.inUnincorporatedArea && findCity("TX", p.city, p.county)?.city === "Irving";
+      const url = irving ? ["https://irvingtx.gov/Online-Permit-Instructions"] : stateInfo(p.state).local.url;
       if (p.state === "CA") {
         const city = findCity(p.state, p.city, p.county);
         if (
@@ -701,7 +703,9 @@ export const localRules: Rule[] = [
         jurisdiction: "city",
         state: p.state,
         authority: `${p.city} (${countyLabel(p.county, p.state)}) building department`,
-        description: "The commercial space must be approved for its intended use before operating.",
+        description: irving
+          ? "Get approval before occupying leased commercial space. Use Irving’s permit portal for the certificate of occupancy."
+          : "The commercial space must be approved for its intended use before operating.",
         frequency: "once",
         cost: {
           basis: "varies",
@@ -711,7 +715,7 @@ export const localRules: Rule[] = [
         url,
         provenance: {
           confidence: "checked" as const,
-          checkedOn: "2026-10-19",
+          checkedOn: irving ? "2026-12-17" : "2026-10-19",
           sources: url,
         },
         appliesWhen: { field: "homeBased", op: "==", value: false },
