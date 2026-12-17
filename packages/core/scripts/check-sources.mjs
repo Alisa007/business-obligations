@@ -1,6 +1,7 @@
 // Re-checks every official source page the data cites (data/sources, data/state-sources and the URLs written
 // inline in data/), and reports per state:
-//   BROKEN       gone (404, 410, DNS failure ...). The only thing that makes the exit code 1.
+//   BARE         a bare agency domain instead of the specific page. Fails the run, like BROKEN.
+//   BROKEN       gone (404, 410, DNS failure ...). Fails the run (exit code 1); nothing else does.
 //   UNREACHABLE  blocked or busy (401, 403, 429, 5xx, timeout, TLS). Usually bot protection; check by hand.
 //   MOVED        redirects to a different host.
 //   CHANGED      the page text differs from the hash stored in data/source-hashes.json. Noisy by design: report only.
@@ -17,6 +18,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isBareDomain } from "./check-urls.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = join(root, "data");
@@ -164,13 +166,20 @@ async function main() {
   const states = new Map();
   const bucket = (s) => {
     if (!states.has(s)) {
-      states.set(s, { broken: [], unreachable: [], moved: [], changed: [], stale: null });
+      states.set(s, { bare: [], broken: [], unreachable: [], moved: [], changed: [], stale: null });
     }
     return states.get(s);
   };
   const nextHashes = { ...stored };
   let unreachableCount = 0;
   let brokenCount = 0;
+  let bareCount = 0;
+  for (const [url, states] of urlStates) {
+    if (isBareDomain(url)) {
+      states.forEach((s) => bucket(s).bare.push(url));
+      bareCount++;
+    }
+  }
   for (const [url, r] of results) {
     const kind = classify(r);
     const label = r.status || r.error;
@@ -208,7 +217,14 @@ async function main() {
 
   const lines = [];
   for (const [code, b] of [...states].sort(([a], [z]) => a.localeCompare(z))) {
-    if (!b.broken.length && !b.unreachable.length && !b.moved.length && !b.changed.length && !b.stale) {
+    if (
+      !b.bare.length &&
+      !b.broken.length &&
+      !b.unreachable.length &&
+      !b.moved.length &&
+      !b.changed.length &&
+      !b.stale
+    ) {
       continue;
     }
     lines.push(`## ${code}`);
@@ -216,6 +232,7 @@ async function main() {
       lines.push(`- STALE: last verified ${b.stale} (older than ${staleDays} days)`);
     }
     for (const [tag, list] of [
+      ["BARE DOMAIN (cite the specific page)", b.bare],
       ["BROKEN", b.broken],
       ["UNREACHABLE (check by hand)", b.unreachable],
       ["MOVED to another host", b.moved],
@@ -225,7 +242,7 @@ async function main() {
     }
     lines.push("");
   }
-  const summary = `${urlStates.size} pages checked: ${brokenCount} broken, ${unreachableCount} unreachable (not counted as broken).`;
+  const summary = `${urlStates.size} pages checked: ${bareCount} bare domains, ${brokenCount} broken, ${unreachableCount} unreachable (not counted as broken).`;
   const text = lines.join("\n");
   console.log(text);
   console.log(summary);
@@ -240,7 +257,7 @@ async function main() {
       console.log(`Stored hashes in data/source-hashes.json (${Object.keys(sorted).length} pages).`);
     }
   }
-  process.exit(brokenCount ? 1 : 0);
+  process.exit(brokenCount || bareCount ? 1 : 0);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

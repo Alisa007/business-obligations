@@ -130,7 +130,7 @@ Do not copy text from commercial compliance-guide sites; summarise the requireme
 
 The `Source verification` workflow runs every Monday (and on demand from the Actions tab). It fetches every official page
 the data cites (`data/sources`, `data/state-sources` and URLs written inline) and keeps one issue, labelled
-`data-freshness`, listing per state what needs a look: **broken** links (the only thing that fails the run),
+`data-freshness`, listing per state what needs a look: **bare domains** and **broken** links (the only things that fail the run; `npm run check:links` runs the same check),
 **unreachable** pages (bot protection or a busy server: open them yourself), pages that **moved** to another host, pages
 whose text **changed** since the hash stored in `data/source-hashes.json`, and states whose `verified.on` is older than
 180 days. Changed pages are noisy (dates, banners), so they are a prompt to read the page, not an error.

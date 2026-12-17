@@ -43,3 +43,9 @@ test("every cited source page is checked, including the shared source lists", ()
   expect(urls.size).toBeGreaterThan(50);
   expect([...urls.values()].every((s) => s.has("CA"))).toBe(true);
 });
+
+test("a bare agency domain is found among the cited pages' hosts only when no page path is given", async () => {
+  const { isBareDomain } = await import("../scripts/check-urls.mjs");
+  expect(isBareDomain("https://www.sos.ca.gov/")).toBe(true);
+  expect(isBareDomain("https://www.sos.ca.gov/business-programs/")).toBe(false);
+});
