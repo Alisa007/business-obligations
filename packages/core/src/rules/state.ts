@@ -753,7 +753,12 @@ export const extraStateRules: Rule[] = [
           state: x.state,
           authority: it.authority,
           description: it.description,
-          ...draftSchedule(it),
+          ...draftSchedule(
+            it.id === "wa.unclaimed-property-report" &&
+              (p.naics?.startsWith("5241") || p.activities?.includes("life-insurance"))
+              ? { ...it, rrule: "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30" }
+              : it,
+          ),
           url: it.url ? [...it.url] : undefined,
           ...extras(it, undefined),
           reason: x.home
@@ -811,23 +816,39 @@ export const extraStateRules: Rule[] = [
           (x) =>
             hasStaff(x) &&
             info(x.state).paidSickLeave &&
-            x.employeeCount >= info(x.state).paidSickLeave!.minEmployees,
+            (x.state === "OR" || x.employeeCount >= info(x.state).paidSickLeave!.minEmployees),
         )
         .map((x) => ({
-          title: `Provide paid sick leave (${info(x.state).name})`,
+          title:
+            x.state === "OR"
+              ? "Provide Oregon protected sick time"
+              : `Provide paid sick leave (${info(x.state).name})`,
           category: "recordkeeping" as const,
           jurisdiction: "state" as const,
           state: x.state,
-          authority: x.state === "CA" ? CA_DIR : info(x.state).labor.name,
+          authority:
+            x.state === "CA"
+              ? CA_DIR
+              : x.state === "OR"
+                ? "Oregon Bureau of Labor and Industries"
+                : info(x.state).labor.name,
           description:
             x.state === "CA"
               ? "Generally, California employees qualify after working for the same employer in California for at least 30 days within a year and may use leave beginning on their 90th day of employment. Allow at least 40 hours or five days of paid sick leave per year, whichever is greater. Follow the accrual or frontloading rules, post the notice, show available leave on wage statements or a separate writing, and check for more protective local rules."
               : x.state === "WA"
                 ? "Accrue at least one hour of paid sick leave per 40 hours worked, including overtime; carry over unused balances of up to 40 hours. Pay normal hourly compensation and give required notices. Allow leave to prepare for or participate in a judicial or administrative immigration proceeding involving the employee or their family. Only request verification after more than three consecutive scheduled workdays of absence, subject to the state’s safeguards. Accept a written employee statement without immigration-status details."
-                : `${info(x.state).name} requires employers with ${info(x.state).paidSickLeave!.minEmployees}+ employees to provide paid sick leave, post notice and keep records.`,
+                : x.state === "OR"
+                  ? "Provide protected Oregon sick time, paid at 10 or more Oregon employees, or six or more if the employer has a Portland location. Smaller employers provide unpaid protected time. Allow qualifying blood donation and report the balance at least quarterly."
+                  : `${info(x.state).name} requires employers with ${info(x.state).paidSickLeave!.minEmployees}+ employees to provide paid sick leave, post notice and keep records.`,
           frequency: "ongoing" as const,
-          cost: FREE("There is no fee; the cost is the paid leave employees earn."),
-          reason: `${x.employeeCount} employees in ${x.state}, at or above the state's ${info(x.state).paidSickLeave!.minEmployees}-employee threshold`,
+          cost:
+            x.state === "OR"
+              ? undefined
+              : FREE("There is no fee; the cost is the paid leave employees earn."),
+          reason:
+            x.state === "OR"
+              ? "Has employees working in Oregon"
+              : `${x.employeeCount} employees in ${x.state}, at or above the state's ${info(x.state).paidSickLeave!.minEmployees}-employee threshold`,
           url:
             x.state === "CA"
               ? ["https://www.dir.ca.gov/dlse/paid_sick_leave.htm"]
@@ -835,7 +856,9 @@ export const extraStateRules: Rule[] = [
                 ? [
                     "https://www.lni.wa.gov/workers-rights/leave/paid-sick-leave/paid-sick-leave-minimum-requirements",
                   ]
-                : info(x.state).links.laborPosters,
+                : x.state === "OR"
+                  ? ["https://www.oregon.gov/boli/workers/pages/sick-time.aspx"]
+                  : info(x.state).links.laborPosters,
         })),
   },
 

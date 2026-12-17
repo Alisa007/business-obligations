@@ -137,7 +137,11 @@ export function compactLocalData(root: string): Plugin {
           ].join("\n");
           const candidates = [original];
           if (sourceFile && registry) {
-            candidates.push(packedRegistry(registry), plainRegistry(registry));
+            candidates.push(
+              packedRegistry(registry),
+              plainRegistry(registry),
+              plainRegistry(doc as Record<string, string>),
+            );
           }
           return {
             contents: candidates.reduce((best, current) =>
@@ -186,11 +190,12 @@ export function orderMessageIds(
 
 export function packedMessages(texts: readonly (string | null)[]): string {
   // Empty entries are skipped by stringsOf, like the nulls in the JSON path.
-  const separator = "~";
-  if (texts.length === 0 || texts.some((text) => text?.includes(separator))) {
+  const separators = texts.length < 25 ? ["~"] : ["~", "|", "¦", "⁂"];
+  const separator = separators.find((c) => texts.every((text) => !text?.includes(c)));
+  if (texts.length === 0 || separator === undefined) {
     return `JSON.parse(${JSON.stringify(JSON.stringify(texts))})`;
   }
-  const plain = `${JSON.stringify(texts.join(separator))}.split("~")`;
+  const plain = `${JSON.stringify(texts.join(separator))}.split(${JSON.stringify(separator)})`;
   if (texts.some((text) => text?.startsWith("^"))) {
     return plain;
   }
@@ -213,7 +218,7 @@ export function packedMessages(texts: readonly (string | null)[]): string {
       const prefix = prefixes[i]!;
       return prefix >= minimum ? `^${prefix.toString(36)}:${value.slice(prefix)}` : value;
     });
-    const front = `(()=>{let p="";return ${JSON.stringify(encoded.join(separator))}.split("~").map(s=>{
+    const front = `(()=>{let p="";return ${JSON.stringify(encoded.join(separator))}.split(${JSON.stringify(separator)}).map(s=>{
       if(s[0]==="^"){const i=s.indexOf(":");s=p.slice(0,parseInt(s.slice(1,i),36))+s.slice(i+1);}
       return p=s;
     });})()`;
@@ -230,7 +235,7 @@ export function packedMessages(texts: readonly (string | null)[]): string {
         const prefix = prefixes[i]!;
         return prefix >= minimum ? `^${prefix.toString(36).padStart(2, "0")}${value.slice(prefix)}` : value;
       });
-      const fixedFront = `(()=>{let p="";return ${JSON.stringify(fixed.join(separator))}.split("~").map(s=>
+      const fixedFront = `(()=>{let p="";return ${JSON.stringify(fixed.join(separator))}.split(${JSON.stringify(separator)}).map(s=>
         p=s[0]==="^"?p.slice(0,parseInt(s.slice(1,3),36))+s.slice(3):s);})()`;
       const fixedSize = gzipSync(fixedFront).length;
       if (fixedSize < bytes) {

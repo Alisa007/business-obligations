@@ -55,5 +55,34 @@
       "on": "2026-12-15",
       "level": "page_only"
     }
+  },
+  {
+    "id": "construction-labor-licensing",
+    "title": "Check Oregon construction labor contractor licensing",
+    "description": "Verify the labor supplier’s Oregon license. From January 1, 2027, knowingly using an unlicensed construction labor contractor can trigger criminal penalties. Verify whether the contractor holds the separate Construction Contractors Board license.",
+    "category": "recordkeeping",
+    "authority": "Oregon Bureau of Labor and Industries",
+    "sources": ["or-boli-2027-laws"],
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    },
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["23"]
+        },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": ["construction"]
+        }
+      ]
+    }
   }
 ]

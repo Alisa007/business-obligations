@@ -34,5 +34,50 @@
       "op": "==",
       "value": true
     }
+  },
+  {
+    "id": "new-hire-payroll-paystub-guide",
+    "title": "Explain Oregon earnings and deductions to new hires",
+    "description": "Give new hires the Oregon pay statement guide, including pay rates, benefits, deductions and payroll codes. Review and update it by January 1 each year.",
+    "category": "recordkeeping",
+    "authority": "Oregon Bureau of Labor and Industries",
+    "sources": ["or-boli-2027-laws"],
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    },
+    "appliesWhen": {
+      "group": "employees"
+    }
+  },
+  {
+    "id": "companionship-overtime",
+    "title": "Check Oregon home care wage and overtime",
+    "description": "Beginning January 1, 2027, third-party home care or companionship businesses cannot claim Oregon’s companionship wage and overtime exemption. Other employers must check the qualifying duties.",
+    "category": "recordkeeping",
+    "authority": "Oregon Bureau of Labor and Industries",
+    "sources": ["or-boli-2027-laws"],
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    },
+    "appliesWhen": {
+      "all": [
+        {
+          "group": "employees"
+        },
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["621610", "624120"]
+        }
+      ]
+    }
   }
 ]

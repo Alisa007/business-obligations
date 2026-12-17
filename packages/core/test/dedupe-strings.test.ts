@@ -138,6 +138,14 @@ describe("shared locale bundle order", () => {
     ]);
   });
 
+  it("packs long catalogs with an alternate separator without changing ordered lookups", () => {
+    const entries = Array.from({ length: 30 }, (_, i) => `city.example.gov/renewal/guide/~page-${i}`);
+    entries[3] = "A literal | and ~ in the same value";
+    const packed = packedMessages(entries);
+    expect(packed).toContain(".split(");
+    expect(runInNewContext(packed)).toEqual(entries);
+  });
+
   it("round-trips packed URL keys and values, including delimiters and Unicode", () => {
     const registry = orderStringRegistry({
       formulario: "https://example.gov/formulario?name=muñoz",
