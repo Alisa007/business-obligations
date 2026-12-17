@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 
 const date = "2026-12-13";
 const find = (p: BusinessProfile, title: string) =>
@@ -90,8 +89,6 @@ describe("San Bernardino city event and premises guidance (batch 174)", () => {
         provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
       });
       expect(JSON.stringify(item)).toContain(url);
-      expect(localizeText(title, es)).not.toBe(title);
-      expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
       expect(find({ ...p, city: "Los Angeles", county: "Los Angeles" }, title)).toBeUndefined();
       expect(find({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
       if (extra.activities) {

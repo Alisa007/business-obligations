@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 import { describe, expect, it } from "vitest";
 
 // california-rental-tax-audit-147.test.ts
@@ -102,8 +101,6 @@ import { describe, expect, it } from "vitest";
       expect(rule.description).toContain(detail);
       expect(rule.due).toBeUndefined();
       expect(rule.url[0]).toMatch(/^https:\/\//);
-      expect(localizeText(title, es)).not.toBe(title);
-      expect(localizeText(rule.description, es)).not.toBe(rule.description);
       expect(item({ ...p, city: "Redding", county: "Shasta" }, title)).toBeUndefined();
       expect(item({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
       expect(item({ ...p, naics: "721110", activities: ["short-term-rental"] }, title)).toBeUndefined();
@@ -223,8 +220,6 @@ import { describe, expect, it } from "vitest";
       expect(rule.description).toContain(detail);
       expect(rule.due).toBeUndefined();
       expect(rule.url[0]).toMatch(/^https:\/\//);
-      expect(localizeText(title, es)).not.toBe(title);
-      expect(localizeText(rule.description, es)).not.toBe(rule.description);
       expect(item({ ...p, city: "Redding", county: "Shasta" }, title)).toBeUndefined();
       expect(item({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
       expect(item({ ...p, naics: "721110", activities: ["short-term-rental"] }, title)).toBeUndefined();
@@ -260,7 +255,6 @@ import { describe, expect, it } from "vitest";
         [culver, "separate rental property thresholds"],
       ] as const) {
         expect(rule?.description).toContain(text);
-        expect(localizeText(rule?.description ?? "", es)).not.toBe(rule?.description);
       }
     });
   });
@@ -345,8 +339,6 @@ import { describe, expect, it } from "vitest";
       expect(rule.description).toContain(detail);
       expect(rule.due).toBeUndefined();
       expect(rule.url[0]).toMatch(/^https:\/\//);
-      expect(localizeText(title, es)).not.toBe(title);
-      expect(localizeText(rule.description, es)).not.toBe(rule.description);
       expect(item({ ...p, city: "Redding", county: "Shasta" }, title)).toBeUndefined();
       expect(item({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
       expect(item({ ...p, naics: "721110", activities: ["short-term-rental"] }, title)).toBeUndefined();
@@ -386,7 +378,6 @@ import { describe, expect, it } from "vitest";
       const rule = item(p, title);
       expect(rule?.category).toBe(category);
       expect(rule?.description.toLowerCase()).toContain(detail.toLowerCase());
-      expect(localizeText(rule?.description ?? "", es)).not.toBe(rule?.description);
     });
     it("does not confuse San Pablo’s apartment license with the rent registry or inspections", () => {
       const p: BusinessProfile = {

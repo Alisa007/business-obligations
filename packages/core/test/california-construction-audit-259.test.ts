@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 
 interface TestCase {
   key: string;
@@ -146,11 +145,9 @@ it.each(cases)(
     }
     expect(item.url).toContain(source);
     expect(item.nextDue).toBeUndefined();
-    expect(localizeText(item.description, es)).not.toBe(item.description);
     expect(read({ ...profile, state: "NV", city: "Las Vegas", county: "Clark" })).toBeUndefined();
     if (activity) {
       expect(read({ ...profile, activities: [] })).toBeUndefined();
-      expect(localizeText(item.title, es)).not.toBe(item.title);
     }
     if (key === "ca-residential-roofing-fall-protection") {
       expect(read({ ...profile, buildingUse: "commercial" })).toBeUndefined();

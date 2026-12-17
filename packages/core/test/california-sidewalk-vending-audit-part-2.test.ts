@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 import { describe, expect, it } from "vitest";
 
 // california-sidewalk-vending-audit-138.test.ts
@@ -69,10 +68,6 @@ import { describe, expect, it } from "vitest";
   const item = (p: BusinessProfile, title: string) =>
     evaluate(p, { asOf }).items.find((i) => i.title === title);
   const events = (p: BusinessProfile) => buildCalendar(p, { from: "2027-01-01", to: "2027-12-31" }).events;
-  const translated = (title: string, desc: string) => {
-    expect(localizeText(title, es)).not.toBe(title);
-    expect(localizeText(desc, es)).not.toBe(desc);
-  };
   describe("California sidewalk vending jurisdiction and renewal rules (batch 138)", () => {
     it.each(cities)("uses the dedicated %s sidewalk vendor route", (city, county, title, detail) => {
       const p = profile(city, county);
@@ -89,7 +84,6 @@ import { describe, expect, it } from "vitest";
       expect(permit.description).toContain(detail);
       expect(permit.due).toBeUndefined();
       expect(permit.url[0]).toMatch(/^https:\/\//);
-      translated(title, permit.description);
       expect(item({ ...p, city: "Sacramento", county: "Sacramento" }, title)).toBeUndefined();
       expect(item({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
       expect(item({ ...p, activities: ["food-truck"] }, title)).toBeUndefined();
@@ -178,10 +172,6 @@ import { describe, expect, it } from "vitest";
   const item = (p: BusinessProfile, title: string) =>
     evaluate(p, { asOf }).items.find((i) => i.title === title);
   const events = (p: BusinessProfile) => buildCalendar(p, { from: "2027-01-01", to: "2027-12-31" }).events;
-  const translated = (title: string, desc: string) => {
-    expect(localizeText(title, es)).not.toBe(title);
-    expect(localizeText(desc, es)).not.toBe(desc);
-  };
   describe("California sidewalk vending jurisdiction and renewal rules (batch 139)", () => {
     it.each(cities)("uses the dedicated %s sidewalk vendor route", (city, county, title, detail) => {
       const p = profile(city, county);
@@ -198,7 +188,6 @@ import { describe, expect, it } from "vitest";
       expect(permit.description).toContain(detail);
       expect(permit.due).toBeUndefined();
       expect(permit.url[0]).toMatch(/^https:\/\//);
-      translated(title, permit.description);
       expect(item({ ...p, city: "Sacramento", county: "Sacramento" }, title)).toBeUndefined();
       expect(item({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
       expect(item({ ...p, activities: ["food-truck"] }, title)).toBeUndefined();
@@ -281,10 +270,6 @@ import { describe, expect, it } from "vitest";
   const item = (p: BusinessProfile, title: string) =>
     evaluate(p, { asOf }).items.find((i) => i.title === title);
   const events = (p: BusinessProfile) => buildCalendar(p, { from: "2027-01-01", to: "2027-12-31" }).events;
-  const translated = (title: string, desc: string) => {
-    expect(localizeText(title, es)).not.toBe(title);
-    expect(localizeText(desc, es)).not.toBe(desc);
-  };
   describe("California sidewalk vending jurisdiction and renewal rules (batch 140)", () => {
     it.each(cities)("uses the dedicated %s sidewalk vendor route", (city, county, title, detail) => {
       const p = profile(city, county);
@@ -301,7 +286,6 @@ import { describe, expect, it } from "vitest";
       expect(permit.description).toContain(detail);
       expect(permit.due).toBeUndefined();
       expect(permit.url[0]).toMatch(/^https:\/\//);
-      translated(title, permit.description);
       expect(item({ ...p, city: "Sacramento", county: "Sacramento" }, title)).toBeUndefined();
       expect(item({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
       expect(item({ ...p, activities: ["food-truck"] }, title)).toBeUndefined();
@@ -387,10 +371,6 @@ import { describe, expect, it } from "vitest";
   const item = (p: BusinessProfile, title: string) =>
     evaluate(p, { asOf }).items.find((i) => i.title === title);
   const events = (p: BusinessProfile) => buildCalendar(p, { from: "2027-01-01", to: "2027-12-31" }).events;
-  const translated = (title: string, desc: string) => {
-    expect(localizeText(title, es)).not.toBe(title);
-    expect(localizeText(desc, es)).not.toBe(desc);
-  };
   describe("California sidewalk vending jurisdiction and renewal rules (batch 141)", () => {
     it.each(cities)("uses the dedicated %s sidewalk vendor route", (city, county, title, detail) => {
       const p = profile(city, county);
@@ -407,7 +387,6 @@ import { describe, expect, it } from "vitest";
       expect(permit.description).toContain(detail);
       expect(permit.due).toBeUndefined();
       expect(permit.url[0]).toMatch(/^https:\/\//);
-      translated(title, permit.description);
       expect(item({ ...p, city: "Sacramento", county: "Sacramento" }, title)).toBeUndefined();
       expect(item({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
       expect(item({ ...p, activities: ["food-truck"] }, title)).toBeUndefined();

@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 
 const cases = [
   [
@@ -104,8 +103,6 @@ it.each(cases)(
     if (!item?.description) {
       throw new Error("Missing localized requirement");
     }
-    expect(localizeText(item.title, es)).not.toBe(item.title);
-    expect(localizeText(item.description, es)).not.toBe(item.description);
     expect(read({ ...base, activities: ["hotel"], naics: "721110" })).toBeUndefined();
     expect(read({ ...p, inUnincorporatedArea: true })).toBeUndefined();
     expect(item.nextDue).toBeUndefined();

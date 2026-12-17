@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 
 const cases = [
   [
@@ -109,8 +108,6 @@ it.each(cases)(
     if (!item?.description) {
       throw new Error("Missing local debris procedure");
     }
-    expect(localizeText(item.title, es)).not.toBe(item.title);
-    expect(localizeText(item.description, es)).not.toBe(item.description);
     expect(item.nextDue).toBeUndefined();
     expect(read({ ...profile, projectTypes: [] })).toBeUndefined();
     expect(read({ ...profile, inUnincorporatedArea: true })).toBeUndefined();

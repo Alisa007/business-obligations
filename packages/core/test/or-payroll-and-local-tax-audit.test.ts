@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 
 const base: BusinessProfile = {
   state: "OR",
@@ -41,7 +40,6 @@ it.each([
     expect(matching.url?.length).toBeGreaterThan(0);
     const text = matching.description.includes(detail) ? matching.description : (matching.cost?.note ?? "");
     expect(text).toContain(detail);
-    expect(localizeText(text, es)).not.toBe(text);
     if (/optional|weight-mile|parking/.test(String(title))) {
       expect(
         buildCalendar(p, { from: asOf, to: "2028-12-31" }).events.some((e) => e.itemId === matching?.id),

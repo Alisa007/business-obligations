@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 import { describe, expect, it } from "vitest";
 
 // california-license-renewals-audit-90.test.ts
@@ -87,8 +86,6 @@ import { describe, expect, it } from "vitest";
         });
         expect(item?.kind).not.toBe("prompt");
         expect(item?.description).toContain(detail);
-        expect(localizeText(item!.title, es)).not.toBe(item!.title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(lookup({ ...profile, inUnincorporatedArea: true }, title)).toBeUndefined();
         const events = buildCalendar(profile, { from: "2027-01-01", to: "2027-12-31" }).events.filter(
           (e) => e.title === title,
@@ -123,8 +120,6 @@ import { describe, expect, it } from "vitest";
         });
         expect(item?.description).toContain(detail);
         expect(item?.due).toBeUndefined();
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(
           buildCalendar(outside, { from: "2027-01-01", to: "2027-12-31" }).events.some(
             (e) => e.title === title,

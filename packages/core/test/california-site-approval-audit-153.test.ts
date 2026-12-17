@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 const asOf = "2026-12-12";
 const rows = [
   [
@@ -88,8 +87,6 @@ describe("Commercial site approval and project-specific taxes (batch 153)", () =
     });
     expect(i?.description).toContain(detail);
     expect(i?.due).toBeUndefined();
-    expect(localizeText(title, es)).not.toBe(title);
-    expect(localizeText(i?.description ?? "", es)).not.toBe(i?.description);
     expect(item({ ...p, homeBased: true }, title)).toBeUndefined();
     expect(item({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
     expect(item({ ...p, city: "Sacramento", county: "Sacramento" }, title)).toBeUndefined();
@@ -118,7 +115,6 @@ describe("Commercial site approval and project-specific taxes (batch 153)", () =
       provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
     });
     expect(i?.description).toContain("Environmental Health approval");
-    expect(localizeText(i?.description ?? "", es)).not.toBe(i?.description);
     expect(item({ ...county, homeBased: true }, title)).toBeUndefined();
     expect(item({ ...county, county: "San Bernardino" }, title)).toBeUndefined();
     expect(

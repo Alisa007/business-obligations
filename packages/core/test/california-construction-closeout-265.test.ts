@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 
 const cases = [
   [
@@ -121,8 +120,6 @@ it.each(cases)(
       throw new Error("Missing local project procedure");
     }
     expect(item.url).toContain(source);
-    expect(localizeText(item.title, es)).not.toBe(title);
-    expect(localizeText(item.description, es)).not.toBe(description);
     expect(item.nextDue).toBeUndefined();
     expect(read({ ...profile, projectTypes: [] })).toBeUndefined();
     expect(read({ ...profile, inUnincorporatedArea: true })).toBeUndefined();

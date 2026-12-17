@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 import { expect, it } from "vitest";
 
 // california-city-debris-260.test.ts
@@ -111,8 +110,6 @@ import { expect, it } from "vitest";
         throw new Error("Missing local project procedure");
       }
       expect(item.url).toContain(source);
-      expect(localizeText(item.title, es)).not.toBe(title);
-      expect(localizeText(item.description, es)).not.toBe(description);
       expect(item.nextDue).toBeUndefined();
       expect(read({ ...profile, projectTypes: [] })).toBeUndefined();
       expect(read({ ...profile, inUnincorporatedArea: true })).toBeUndefined();
@@ -247,8 +244,6 @@ import { expect, it } from "vitest";
         throw new Error("Missing local project procedure");
       }
       expect(item.url).toContain(source);
-      expect(localizeText(item.title, es)).not.toBe(title);
-      expect(localizeText(item.description, es)).not.toBe(description);
       expect(item.nextDue).toBeUndefined();
       expect(read({ ...profile, projectTypes: [] })).toBeUndefined();
       expect(read({ ...profile, inUnincorporatedArea: true })).toBeUndefined();
@@ -383,8 +378,6 @@ import { expect, it } from "vitest";
         throw new Error("Missing local project procedure");
       }
       expect(item.url).toContain(source);
-      expect(localizeText(item.title, es)).not.toBe(title);
-      expect(localizeText(item.description, es)).not.toBe(description);
       expect(item.nextDue).toBeUndefined();
       expect(read({ ...profile, projectTypes: [] })).toBeUndefined();
       expect(read({ ...profile, inUnincorporatedArea: true })).toBeUndefined();

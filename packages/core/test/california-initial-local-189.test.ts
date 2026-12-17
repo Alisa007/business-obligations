@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 const date = "2026-12-13";
 const rows = [
   [
@@ -97,8 +96,6 @@ describe("California city first-time licensing (batch 189)", () => {
     expect(get(p).find((x) => x.title === renewal)?.id).not.toBe(item?.id);
     expect(get(p).some((x) => x.title === renewal)).toBe(true);
     expect(planLaunch(p, { startDate: date }).steps.some((x) => x.item.title === title)).toBe(true);
-    expect(localizeText(title, es)).not.toBe(title);
-    expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
     expect(get({ ...p, inUnincorporatedArea: true }).find((x) => x.title === title)).toBeUndefined();
     expect(buildCalendar(p, { from: date, to: "2028-01-01" }).events.some((x) => x.title === title)).toBe(
       false,

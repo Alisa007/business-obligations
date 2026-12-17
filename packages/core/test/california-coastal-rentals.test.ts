@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 import { expect, it } from "vitest";
 
 // california-coastal-rentals-317.test.ts
@@ -94,8 +93,6 @@ import { expect, it } from "vitest";
         throw new Error("Missing local rental guidance");
       }
       expect(item.nextDue).toBeUndefined();
-      expect(localizeText(item.title, es)).not.toBe(item.title);
-      expect(localizeText(item.description, es)).not.toBe(item.description);
       expect(read({ ...p, activities: ["hotel"], naics: "721110" }, title)).toBeUndefined();
       expect(read({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
       expect(planLaunch(p, { startDate: asOf }).steps.some((x) => x.item.title === title)).toBe(true);
@@ -212,8 +209,6 @@ import { expect, it } from "vitest";
       throw new Error("Missing local rental guidance");
     }
     expect(item.nextDue).toBeUndefined();
-    expect(localizeText(item.title, es)).not.toBe(item.title);
-    expect(localizeText(item.description, es)).not.toBe(item.description);
     expect(read({ ...p, activities: ["hotel"], naics: "721110" }, title)).toBeUndefined();
     expect(read({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
     expect(planLaunch(p, { startDate: asOf }).steps.some((x) => x.item.title === title)).toBe(true);

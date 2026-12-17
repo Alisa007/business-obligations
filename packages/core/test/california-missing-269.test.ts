@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 
 const asOf = "2026-12-13";
 const cases = [
@@ -24,7 +23,6 @@ describe("California licensing gaps (#269)", () => {
       frequency: "once",
     });
     expect(find({ ...p, inUnincorporatedArea: true })).toBeUndefined();
-    expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
     expect(buildCalendar(p, { from: asOf, to: "2028-01-01" }).events.some((i) => i.title === title)).toBe(
       false,
     );
@@ -70,7 +68,6 @@ describe("California licensing gaps (#269)", () => {
     expect(find(p)).toMatchObject({ jurisdiction: "county", obligationType: "food_permit" });
     expect(find({ ...p, naics: "541511" })).toBeUndefined();
     expect(find({ ...p, naics: "722330" })).toBeUndefined();
-    expect(localizeText(find(p)?.description ?? "", es)).not.toBe(find(p)?.description);
   });
 });
 

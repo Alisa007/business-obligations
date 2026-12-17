@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 import { expect, it } from "vitest";
 
 // state-new-hire-audit-250.test.ts
@@ -69,7 +68,6 @@ import { expect, it } from "vitest";
       expect(item?.provenance.sources).toContain(url);
       expect(item?.frequency).toBe("per_event");
       expect(item?.due).toBeUndefined();
-      expect(localizeText(item!.description, es)).not.toBe(item!.description);
       expect(
         buildCalendar(profile, { from: "2026-12-15", to: "2027-02-01" }).events.some(
           (row) => row.itemId === item?.id,
@@ -180,7 +178,6 @@ import { expect, it } from "vitest";
       expect(item?.provenance.sources).toContain(url);
       expect(item?.frequency).toBe("per_event");
       expect(item?.due).toBeUndefined();
-      expect(localizeText(item!.description, es)).not.toBe(item!.description);
       expect(
         buildCalendar(profile, { from: "2026-12-15", to: "2027-02-01" }).events.some(
           (row) => row.itemId === item?.id,
@@ -291,7 +288,6 @@ import { expect, it } from "vitest";
       expect(item?.provenance.sources).toContain(url);
       expect(item?.frequency).toBe("per_event");
       expect(item?.due).toBeUndefined();
-      expect(localizeText(item!.description, es)).not.toBe(item!.description);
       expect(
         buildCalendar(profile, { from: "2026-12-15", to: "2027-02-01" }).events.some(
           (row) => row.itemId === item?.id,

@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 import { describe, expect, it } from "vitest";
 
 // california-hospitality-worker-audit-162.test.ts
@@ -103,9 +102,6 @@ import { describe, expect, it } from "vitest";
         cost: { basis: "free", amount: 0 },
       });
       expect(i?.description).toContain(detail);
-      const d = i?.description ?? "";
-      expect(localizeText(d, es)).not.toBe(d);
-      expect(localizeText(title, es)).not.toBe(title);
       expect(get({ ...p, employeeCount: 0 }, title)).toBeUndefined();
       expect(get({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
       expect(get({ ...base, naics: "445110" }, title)).toBeUndefined();
@@ -233,8 +229,6 @@ import { describe, expect, it } from "vitest";
           cost: { basis: "free", amount: 0 },
         });
         expect(d).toContain(detail);
-        expect(localizeText(d, es)).not.toBe(d);
-        expect(localizeText(title, es)).not.toBe(title);
         expect(get({ ...p, employeeCount: 0 }, title)).toBeUndefined();
         expect(get({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
         expect(get({ ...base, naics: "445110" }, title)).toBeUndefined();

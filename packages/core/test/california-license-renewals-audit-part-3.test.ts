@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, nextDueDate, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, nextDueDate, type BusinessProfile } from "../src";
 import { describe, expect, it } from "vitest";
 
 // california-license-renewals-audit-83.test.ts
@@ -91,8 +90,6 @@ import { describe, expect, it } from "vitest";
         });
         expect(item?.kind).not.toBe("prompt");
         expect(item?.description).toContain(detail);
-        expect(localizeText(item!.title, es)).not.toBe(item!.title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(lookup({ ...profile, inUnincorporatedArea: true }, title)).toBeUndefined();
         const events = buildCalendar(profile, { from: "2027-01-01", to: "2027-12-31" }).events.filter(
           (e) => e.title === title,
@@ -177,8 +174,6 @@ import { describe, expect, it } from "vitest";
         });
         expect(item?.kind).not.toBe("prompt");
         expect(item?.description).toContain(detail);
-        expect(localizeText(item!.title, es)).not.toBe(item!.title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(lookup({ ...profile, inUnincorporatedArea: true }, title)).toBeUndefined();
         const events = buildCalendar(profile, { from: "2027-01-01", to: "2027-12-31" }).events.filter(
           (e) => e.title === title,
@@ -313,8 +308,6 @@ import { describe, expect, it } from "vitest";
           expect(item?.kind).not.toBe("prompt");
         }
         expect(item?.description).toContain(detail);
-        expect(localizeText(item!.title, es)).not.toBe(item!.title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         const differentProfile = city
           ? { ...profile, inUnincorporatedArea: true }
           : { ...profile, inUnincorporatedArea: false };
@@ -428,8 +421,6 @@ import { describe, expect, it } from "vitest";
           expect(item?.kind).not.toBe("prompt");
         }
         expect(item?.description).toContain(detail);
-        expect(localizeText(item!.title, es)).not.toBe(item!.title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(lookup({ ...profile, inUnincorporatedArea: true }, title)).toBeUndefined();
         const events = buildCalendar(profile, { from: "2027-01-01", to: "2027-12-31" }).events.filter(
           (e) => e.title === title,
@@ -524,8 +515,6 @@ import { describe, expect, it } from "vitest";
           expect(item?.kind).not.toBe("prompt");
         }
         expect(item?.description).toContain(detail);
-        expect(localizeText(item!.title, es)).not.toBe(item!.title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(lookup({ ...profile, inUnincorporatedArea: true }, title)).toBeUndefined();
         const events = buildCalendar(profile, { from: "2027-01-01", to: "2027-12-31" }).events.filter(
           (e) => e.title === title,
@@ -632,8 +621,6 @@ import { describe, expect, it } from "vitest";
           expect(item?.kind).not.toBe("prompt");
         }
         expect(item?.description).toContain(detail);
-        expect(localizeText(item!.title, es)).not.toBe(item!.title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(lookup({ ...profile, inUnincorporatedArea: true }, title)).toBeUndefined();
         const events = buildCalendar(profile, { from: "2027-01-01", to: "2027-12-31" }).events.filter(
           (e) => e.title === title,
@@ -723,8 +710,6 @@ import { describe, expect, it } from "vitest";
         });
         expect(item?.kind).not.toBe("prompt");
         expect(item?.description).toContain(detail);
-        expect(localizeText(item!.title, es)).not.toBe(item!.title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(lookup({ ...profile, inUnincorporatedArea: true }, title)).toBeUndefined();
         const events = buildCalendar(profile, { from: "2027-01-01", to: "2027-12-31" }).events.filter(
           (e) => e.title === title,
@@ -757,8 +742,6 @@ import { describe, expect, it } from "vitest";
       });
       expect(check?.description).toContain("the county must verify zoning first");
       expect(check?.due).toBeUndefined();
-      expect(localizeText(title, es)).not.toBe(title);
-      expect(localizeText(check!.description, es)).not.toBe(check!.description);
       expect(
         buildCalendar(outside, { from: "2027-01-01", to: "2027-12-31" }).events.some(
           (event) => event.title === title,

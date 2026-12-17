@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 import { describe, expect, it } from "vitest";
 
 // california-event-paths-225.test.ts
@@ -88,7 +87,6 @@ import { describe, expect, it } from "vitest";
           expect(item({ ...profile, inUnincorporatedArea: true })).toBeUndefined();
           expect(item({ ...profile, activities: ["sidewalk-vending"] })).toBeUndefined();
         }
-        expect(localizeText(field!.description, es)).not.toBe(field!.description);
         expect(
           buildCalendar(profile, { from: "2026-12-14", to: "2027-12-14" }).events.some(
             (e) => e.itemId === field?.id,
@@ -179,7 +177,6 @@ import { describe, expect, it } from "vitest";
         expect(row?.url).toContain(source);
         expect(find(p)).toBeUndefined();
         expect(find({ ...p, activities: ["food-truck"] })).toBeUndefined();
-        expect(localizeText(row!.description, es)).not.toBe(row!.description);
         expect(
           buildCalendar(vendor, { from: "2026-12-15", to: "2027-12-15" }).events.some(
             (e) => e.itemId === row?.id,

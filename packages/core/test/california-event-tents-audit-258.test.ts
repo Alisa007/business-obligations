@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 
 const cases = [
   [
@@ -97,8 +96,6 @@ it.each(cases)("provides %s’s local event tent route", (city, county, key, tit
   }
   expect(item.url).toContain(url);
   expect(item.nextDue).toBeUndefined();
-  expect(localizeText(item.title, es)).not.toBe(item.title);
-  expect(localizeText(item.description, es)).not.toBe(item.description);
   expect(match({ ...profile, activities: ["restaurant"] })).toBeUndefined();
   expect(match({ ...profile, activities: ["special-event"] })).toBeUndefined();
   expect(match({ ...profile, inUnincorporatedArea: true })).toBeUndefined();

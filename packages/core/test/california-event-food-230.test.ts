@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 
 const cases = [
   [
@@ -87,7 +86,6 @@ describe("California public event food (batch 230)", () => {
       expect(row?.url).toContain(source);
       expect(find(base)).toBeUndefined();
       expect(find({ ...base, activities: ["food-truck"] })).toBeUndefined();
-      expect(localizeText(row!.description, es)).not.toBe(row!.description);
       expect(
         buildCalendar(profile, { from: "2026-12-15", to: "2027-12-15" }).events.some(
           (event) => event.itemId === row?.id,

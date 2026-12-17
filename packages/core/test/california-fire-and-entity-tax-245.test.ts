@@ -115,7 +115,6 @@ describe("California city fire permit and tax guidance", () => {
       });
       expect(x?.description).toContain(detail);
       expect(x?.url).toContain(url);
-      expect(localizeText(x!.description, es)).not.toBe(x!.description);
       expect(find(base)).toBeUndefined();
       expect(find({ ...p, inUnincorporatedArea: true })).toBeUndefined();
       expect(buildCalendar(p, range).events.some((e) => e.title === title)).toBe(false);

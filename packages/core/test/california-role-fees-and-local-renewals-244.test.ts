@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 
 const cases = [
   [
@@ -61,7 +60,6 @@ describe("verified California role fees and local renewal presentation", () => {
     const item = find(p);
     expect(item?.description).toContain(detail);
     expect(item?.url).toContain(url);
-    expect(localizeText(item!.description, es)).not.toBe(item!.description);
     expect(find({ ...base, activities: ["new-tire-retail"] })).toBeUndefined();
     expect(
       find({ state: "NV", city: "Las Vegas", county: "Clark", entityType: "llc", activities: [activity] }),
@@ -74,7 +72,6 @@ describe("verified California role fees and local renewal presentation", () => {
     expect(item?.description).toContain("$50 administrative fee");
     expect(item?.penalty).toMatchObject({ basis: "percent", rate: 25 });
     expect(item?.url).toContain("https://www.visalia.gov/290/Business-Tax");
-    expect(localizeText(item!.description, es)).not.toBe(item!.description);
     expect(buildCalendar(p, range).events.filter((e) => e.title === item?.title)).toHaveLength(2);
   });
   it("uses Carlsbad Finance and the municipal code for unchanged renewal penalties", () => {

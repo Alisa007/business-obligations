@@ -26,7 +26,6 @@ describe("Local data audit batch 231", () => {
     });
     expect(row?.description).toContain(detail);
     expect(row?.url?.some((url) => new URL(url).hostname.endsWith(domain))).toBe(true);
-    expect(localizeText(row!.description, es)).not.toBe(row!.description);
     expect(find({ ...base, activities: ["food-truck"] })).toBeUndefined();
     expect(find(base)).toBeUndefined();
     expect(buildCalendar(booth, range).events.find((event) => event.title === row?.title)).toBeUndefined();

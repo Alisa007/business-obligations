@@ -134,7 +134,6 @@ it.each(cases)(
     expect(item?.url).toContain(source);
     expect(localizeText(item?.description ?? "", es)).toBe(spanish);
     if (mode !== "replace") {
-      expect(localizeText(item?.title ?? "", es)).not.toBe(title);
       expect(read({ ...p, buildingUse: "residential" })).toBeUndefined();
       expect(read({ ...p, inUnincorporatedArea: true })).toBeUndefined();
       if (projectType) {

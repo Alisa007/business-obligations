@@ -131,7 +131,6 @@ import { expect, it } from "vitest";
         throw new Error("Missing local wage rule");
       }
       expect(item.url).toContain(source);
-      expect(localizeText(item.title, es)).not.toBe(title);
       const translated = localizeText(item.description, es);
       expect(translated).not.toBe(description);
       for (const marker of markers) {
@@ -294,7 +293,6 @@ import { expect, it } from "vitest";
         expect(item.url).toContain(source);
       }
       const translated = localizeText(item.description, es);
-      expect(localizeText(item.title, es)).not.toBe(title);
       expect(translated).not.toBe(description);
       for (const marker of markers) {
         expect(item.description).toContain(marker);

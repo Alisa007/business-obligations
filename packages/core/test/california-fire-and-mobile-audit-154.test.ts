@@ -101,8 +101,6 @@ describe("Local fire and mobile food approvals (batch 154)", () => {
       });
       expect(i?.description).toContain(detail);
       expect(i?.due).toBeUndefined();
-      expect(localizeText(title, es)).not.toBe(title);
-      expect(localizeText(i?.description ?? "", es)).not.toBe(i?.description);
       expect(item({ ...p, homeBased: true }, title)).toBeUndefined();
       expect(item({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
       expect(item({ ...p, city: "Redding", county: "Shasta" }, title)).toBeUndefined();

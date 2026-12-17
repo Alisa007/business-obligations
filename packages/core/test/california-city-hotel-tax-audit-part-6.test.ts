@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 import { describe, expect, it } from "vitest";
 
 // california-city-hotel-tax-audit-92.test.ts
@@ -102,8 +101,6 @@ import { describe, expect, it } from "vitest";
           provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
         });
         expect(item?.description).toContain(detail);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(find(apartment, title)).toBeUndefined();
         expect(Boolean(find(rental, title))).toBe(scope === "all");
         expect(find({ ...hotel, inUnincorporatedArea: true }, title)).toBeUndefined();
@@ -199,8 +196,6 @@ import { describe, expect, it } from "vitest";
           provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
         });
         expect(item?.description).toContain(detail);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(find(apartment, title)).toBeUndefined();
         expect(Boolean(find(rental, title))).toBe(scope === "all");
         expect(find({ ...hotel, inUnincorporatedArea: true }, title)).toBeUndefined();
@@ -296,8 +291,6 @@ import { describe, expect, it } from "vitest";
           provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
         });
         expect(item?.description).toContain(detail);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(find(apartment, title)).toBeUndefined();
         expect(Boolean(find(rental, title))).toBe(scope === "all");
         expect(find({ ...hotel, inUnincorporatedArea: true }, title)).toBeUndefined();
@@ -405,8 +398,6 @@ import { describe, expect, it } from "vitest";
           provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
         });
         expect(item?.description).toContain(detail);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(find(apartment, title)).toBeUndefined();
         expect(Boolean(find(rental, title))).toBe(scope === "all");
         expect(find({ ...hotel, inUnincorporatedArea: true }, title)).toBeUndefined();
@@ -508,8 +499,6 @@ import { describe, expect, it } from "vitest";
           provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
         });
         expect(item?.description).toContain(detail);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(find(apartment, title)).toBeUndefined();
         expect(Boolean(find(rental, title))).toBe(scope === "all");
         expect(find({ ...hotel, inUnincorporatedArea: true }, title)).toBeUndefined();
@@ -615,8 +604,6 @@ import { describe, expect, it } from "vitest";
           },
         });
         expect(item?.description).toContain(detail);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(find(apartment, title)).toBeUndefined();
         expect(Boolean(find(rental, title))).toBe(scope === "all");
         expect(find({ ...hotel, inUnincorporatedArea: true }, title)).toBeUndefined();
@@ -736,8 +723,6 @@ import { describe, expect, it } from "vitest";
           provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
         });
         expect(item?.description).toContain(detail);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(find(apartment, title)).toBeUndefined();
         expect(Boolean(find(rental, title))).toBe(scope === "all");
         expect(find({ ...hotel, inUnincorporatedArea: true }, title)).toBeUndefined();

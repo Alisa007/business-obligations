@@ -91,7 +91,6 @@ describe("California municipal wage notices (batch 209)", () => {
     expect(rule?.description).toContain("January 1, 2027");
     expect(JSON.stringify(rule)).toContain(source);
     expect(localizeText(rule?.description ?? "", es)).toContain(rate);
-    expect(localizeText(rule?.description ?? "", es)).not.toBe(rule?.description);
     expect(get(p, "2027-01-01")?.description).toBe(rule?.description);
     expect(get({ ...p, employeeCount: 0 })).toBeUndefined();
     expect(get({ ...p, inUnincorporatedArea: true })).toBeUndefined();

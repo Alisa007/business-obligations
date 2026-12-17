@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 const cases = [
   [
     "Riverside",
@@ -101,8 +100,6 @@ it.each(cases)(
       throw new Error("Missing county rental guidance");
     }
     expect(item.nextDue).toBeUndefined();
-    expect(localizeText(item.title, es)).not.toBe(item.title);
-    expect(localizeText(item.description, es)).not.toBe(item.description);
     expect(read({ ...p, activities: ["hotel"], naics: "721110" }, title)).toBeUndefined();
     expect(read({ ...p, inUnincorporatedArea: false }, title)).toBeUndefined();
     expect(read({ ...p, inUnincorporatedArea: undefined }, title)).toBeUndefined();

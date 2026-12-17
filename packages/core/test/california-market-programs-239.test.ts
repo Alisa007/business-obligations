@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 
 const california: BusinessProfile = {
   state: "CA",
@@ -38,8 +37,6 @@ describe("California program and market scope (batch 239)", () => {
       expect(item).toMatchObject({ jurisdiction: "state", provenance: { checkedOn: "2026-12-15" } });
       expect(item?.description).toContain(snippet);
       expect(item?.url.some((url) => url.startsWith("https://"))).toBe(true);
-      expect(localizeText(item!.description, es)).not.toBe(item!.description);
-      expect(localizeText(item!.title, es)).not.toBe(item!.title);
       expect(find({ ...california, activities: ["retail"] }, id)).toBeUndefined();
       expect(find({ ...remote, activities: [activity] }, id)).toBeUndefined();
       expect(

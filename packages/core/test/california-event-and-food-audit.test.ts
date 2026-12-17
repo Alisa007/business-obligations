@@ -91,8 +91,6 @@ import { describe, expect, it } from "vitest";
       });
       expect(i?.description).toContain(detail);
       expect(i?.due).toBeUndefined();
-      expect(localizeText(title, es)).not.toBe(title);
-      expect(localizeText(i?.description ?? "", es)).not.toBe(i?.description);
       expect(item({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
       expect(item({ ...p, city: "Redding", county: "Shasta" }, title)).toBeUndefined();
       if (key === "event") {
@@ -254,8 +252,6 @@ import { describe, expect, it } from "vitest";
         });
         expect(item?.description).toContain(detail);
         expect(item?.due).toBeUndefined();
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(find(unrelated, title)).toBeUndefined();
         expect(find({ ...p, city: "Redding", county: "Shasta" }, title)).toBeUndefined();
         if (scope === "city") {

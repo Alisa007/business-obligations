@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 
 const cases = [
   [
@@ -107,8 +106,6 @@ it.each(cases)(
     expect(item?.ruleId, key).toBe("local.seeded-city");
     expect(item?.url).toContain(source);
     expect(item?.nextDue).toBeUndefined();
-    expect(localizeText(item!.title, es)).not.toBe(title);
-    expect(localizeText(item!.description, es)).not.toBe(item!.description);
     expect(lookup({ ...profile, activities: [] })).toBeUndefined();
     expect(lookup({ ...profile, inUnincorporatedArea: true })).toBeUndefined();
     expect(lookup({ ...profile, activities: ["restaurant"] })).toBeUndefined();

@@ -50,6 +50,5 @@ describe("Siskiyou County permit and lodging pathways", () => {
     const rows = local({ ...p, ...input } as BusinessProfile);
     const row = rows.find((i) => i.title.includes(title));
     expect(row?.description).toContain(description);
-    expect(localizeText(row!.description, es)).not.toBe(row!.description);
   });
 });

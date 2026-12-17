@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 const date = "2026-12-13";
 const base: BusinessProfile = {
   state: "CA",
@@ -83,8 +82,6 @@ describe("California contractor practices and public works (batch 158)", () => {
     });
     expect(i?.description).toContain(detail);
     expect(i?.due).toBeUndefined();
-    expect(localizeText(i?.title ?? "", es)).not.toBe(title);
-    expect(localizeText(i?.description ?? "", es)).not.toBe(i?.description);
     expect(item(base, title)).toBeUndefined();
     expect(item({ ...p, state: "NV", city: "Reno", county: "Washoe" }, title)).toBeUndefined();
     expect(

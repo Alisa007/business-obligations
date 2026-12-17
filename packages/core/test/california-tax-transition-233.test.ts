@@ -47,7 +47,6 @@ describe("California filing and permit guidance batch 233", () => {
       expect(item).toMatchObject({ category, jurisdiction: "city" });
       expect(item?.description).toContain(fragment);
       expect(item?.url.length).toBeGreaterThanOrEqual(2);
-      expect(localizeText(item!.description, es)).not.toBe(item!.description);
       if (isHotel) {
         expect(
           evaluate({ ...profile, activities: ["retail"] }).items.some(

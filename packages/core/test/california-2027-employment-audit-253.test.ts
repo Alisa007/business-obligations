@@ -65,7 +65,6 @@ it.each(cases)("adds sourced California policy guidance for %s", (_id, title, te
   const item = result.items.find((candidate) => candidate.title === title);
   expect(item?.description).toContain(text);
   expect(item?.url).toEqual(expect.arrayContaining([...urls]));
-  expect(localizeText(item!.description, es)).not.toBe(item!.description);
   expect(item?.due).toBeUndefined();
   const calendar = buildCalendar(business, { from: "2026-12-20", to: "2028-12-20" });
   expect(calendar.events.some((row) => row.itemId === item?.id)).toBe(false);

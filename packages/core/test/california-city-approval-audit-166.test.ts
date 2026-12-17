@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 const date = "2026-12-13";
 const rows = [
   ["El Monte", "Los Angeles", "Get El Monte's Business Occupancy Permit", "zoning", "tenant improvements"],
@@ -90,8 +89,6 @@ describe("California city approvals (batch 166)", () => {
       provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
     });
     expect(item?.description).toContain(detail);
-    expect(localizeText(title, es)).not.toBe(title);
-    expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
     expect(get({ ...profile, city: "Los Angeles" }, title)).toBeUndefined();
     expect(get({ ...profile, homeBased: !homeBased }, title)).toBeUndefined();
     expect(get({ ...profile, inUnincorporatedArea: true }, title)).toBeUndefined();

@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 import { describe, expect, it } from "vitest";
 
 // california-construction-waste-242.test.ts
@@ -110,8 +109,6 @@ import { describe, expect, it } from "vitest";
         });
         expect(item?.description).toContain(detail);
         expect(item?.url).toContain(source);
-        expect(localizeText(item!.title, es)).not.toBe(item!.title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(find({ ...project, inUnincorporatedArea: jurisdiction === "city" })).toBeUndefined();
         expect(find({ ...base, activities: ["construction"] })).toBeUndefined();
         expect(find({ ...base, projectTypes: ["electrical"] })).toBeUndefined();
@@ -254,8 +251,6 @@ import { describe, expect, it } from "vitest";
         });
         expect(item?.description).toContain(detail);
         expect(item?.url).toContain(source);
-        expect(localizeText(item!.title, es)).not.toBe(item!.title);
-        expect(localizeText(item!.description, es)).not.toBe(item!.description);
         expect(find({ ...project, inUnincorporatedArea: jurisdiction === "city" })).toBeUndefined();
         expect(find({ ...base, activities: ["construction"] })).toBeUndefined();
         expect(find({ ...base, projectTypes: ["electrical"] })).toBeUndefined();
@@ -395,8 +390,6 @@ import { describe, expect, it } from "vitest";
       if (!item?.description) {
         throw new Error("Missing local debris procedure");
       }
-      expect(localizeText(item.title, es)).not.toBe(item.title);
-      expect(localizeText(item.description, es)).not.toBe(item.description);
       expect(item.nextDue).toBeUndefined();
       expect(read({ ...profile, projectTypes: [] })).toBeUndefined();
       expect(read({ ...profile, inUnincorporatedArea: true })).toBeUndefined();

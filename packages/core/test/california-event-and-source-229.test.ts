@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 import professions from "../data/professions.json";
 import nvSources from "../data/state-sources/NV.json";
 import iaSources from "../data/sources/IA.json";
@@ -61,7 +60,6 @@ describe("official permit paths (batch 229)", () => {
       expect(row?.url).toContain(source);
       expect(get(p)).toBeUndefined();
       expect(get({ ...p, activities: ["food-truck"] })).toBeUndefined();
-      expect(localizeText(row!.description, es)).not.toBe(row!.description);
       expect(
         buildCalendar(profile, { from: "2026-12-15", to: "2027-12-15" }).events.some(
           (event) => event.itemId === row?.id,

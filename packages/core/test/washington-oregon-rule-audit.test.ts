@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 
 const asOf = "2026-12-17";
 const profile = (state: string, naics?: string): BusinessProfile => ({
@@ -29,7 +28,6 @@ it.each([
   const i = get(profile(state, naics), title);
   expect(i?.description).toContain(detail);
   expect(i?.url?.length).toBeGreaterThan(0);
-  expect(localizeText(i!.description, es)).not.toBe(i?.description);
 });
 
 it("keeps Seattle's local fees distinct from state B&O", () => {

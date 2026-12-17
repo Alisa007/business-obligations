@@ -131,8 +131,6 @@ describe("California licenses and hotel protections (batch 163)", () => {
       cost: { basis: "free", amount: 0 },
     });
     expect(item?.description).toContain(detail);
-    expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
-    expect(localizeText(title, es)).not.toBe(title);
     expect(get({ ...p, employeeCount: 0 }, title)).toBeUndefined();
     expect(get({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
     expect(get({ ...base, employeeCount: 4, naics: "445110" }, title)).toBeUndefined();

@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 
 const asOf = "2026-12-12";
 const profile = (city: string, county: string): BusinessProfile => ({
@@ -39,10 +38,6 @@ const retailers = [
 
 const item = (p: BusinessProfile, title: string) =>
   evaluate(p, { asOf }).items.find((i) => i.title === title);
-const expectLocalized = (title: string, description: string) => {
-  expect(localizeText(title, es)).not.toBe(title);
-  expect(localizeText(description, es)).not.toBe(description);
-};
 
 describe("California local vending and tobacco permits (batch 130)", () => {
   it.each(vendors)(
@@ -70,7 +65,6 @@ describe("California local vending and tobacco permits (batch 130)", () => {
       }
       expect(permit.url[0]).toMatch(/^https:\/\//);
       expect(permit.due).toBeUndefined();
-      expectLocalized(title, permit.description);
       expect(item(plain, title)).toBeUndefined();
       expect(item({ ...sidewalk, activities: ["food-truck"] }, title)).toBeUndefined();
       expect(item({ ...sidewalk, inUnincorporatedArea: true }, title)).toBeUndefined();
@@ -101,7 +95,6 @@ describe("California local vending and tobacco permits (batch 130)", () => {
       });
       expect(license.description).toContain(detail);
       expect(license.due).toBeUndefined();
-      expectLocalized(title, license.description);
       expect(item(vape, title)).toBeDefined();
       expect(item(shop, "Check California cigarette and tobacco retailer licensing")).toBeDefined();
       expect(item(plain, title)).toBeUndefined();

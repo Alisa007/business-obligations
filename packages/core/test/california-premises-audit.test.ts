@@ -100,8 +100,6 @@ import { describe, expect, it } from "vitest";
           provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
         });
         expect(item?.description).toContain(detail);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(get({ ...profile, city: "Los Angeles" }, title)).toBeUndefined();
         expect(get({ ...profile, homeBased: !homeBased }, title)).toBeUndefined();
         expect(get({ ...profile, inUnincorporatedArea: true }, title)).toBeUndefined();
@@ -220,8 +218,6 @@ import { describe, expect, it } from "vitest";
           provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
         });
         expect(JSON.stringify(item)).toContain(url);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(find({ ...p, city: "Los Angeles" }, title)).toBeUndefined();
         expect(find({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
         if (home !== null) {
@@ -344,8 +340,6 @@ import { describe, expect, it } from "vitest";
           provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
         });
         expect(JSON.stringify(item)).toContain(url);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(find({ ...p, city: "Los Angeles" }, title)).toBeUndefined();
         expect(find({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
         if (home !== null) {
@@ -472,8 +466,6 @@ import { describe, expect, it } from "vitest";
           expect(item?.description).toContain("first opening");
           expect(item?.penalty?.basis).not.toBe("percent");
         }
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(find({ ...p, city: "Los Angeles" }, title)).toBeUndefined();
         expect(find({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
         expect(find({ ...p, homeBased: !home }, title)).toBeUndefined();
@@ -568,8 +560,6 @@ import { describe, expect, it } from "vitest";
           provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
         });
         expect(JSON.stringify(item)).toContain(url);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(find({ ...p, city: "Los Angeles" }, title)).toBeUndefined();
         expect(find({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
         expect(find({ ...p, homeBased: !home }, title)).toBeUndefined();

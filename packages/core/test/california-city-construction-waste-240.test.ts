@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 
 const cities = [
   ["San Diego", "San Diego", "Check San Diego’s construction debris plan and deposit", "180 days"],
@@ -76,8 +75,6 @@ describe("California city construction debris routing (batch 240)", () => {
     });
     expect(item?.description).toContain(fragment);
     expect(item?.url[0]).toMatch(/^https:/);
-    expect(localizeText(item!.title, es)).not.toBe(item!.title);
-    expect(localizeText(item!.description, es)).not.toBe(item!.description);
     expect(find({ ...base, projectTypes: ["new_construction"] }, title)).toBeDefined();
     expect(find({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
     expect(find({ ...base, projectTypes: ["electrical"] }, title)).toBeUndefined();

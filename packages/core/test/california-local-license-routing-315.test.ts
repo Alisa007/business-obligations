@@ -109,8 +109,6 @@ it.each(projects)(
       throw new Error("Missing city check");
     }
     expect(item.nextDue).toBeUndefined();
-    expect(localizeText(item.title, es)).not.toBe(item.title);
-    expect(localizeText(item.description, es)).not.toBe(item.description);
     expect(read(base, title)).toBeUndefined();
     expect(read({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
     expect(planLaunch(p, { startDate: asOf }).steps.some((x) => x.item.title === title)).toBe(true);

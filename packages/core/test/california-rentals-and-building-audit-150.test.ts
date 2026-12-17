@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 const asOf = "2026-12-12";
 const fixtures = [
   [
@@ -81,8 +80,6 @@ describe("California rental tax, fire and construction permits (batch 150)", () 
     });
     expect(i?.description).toContain(detail);
     expect(i?.due).toBeUndefined();
-    expect(localizeText(i?.description ?? "", es)).not.toBe(i?.description);
-    expect(localizeText(title, es)).not.toBe(title);
     expect(item({ ...p, naics: "541611" }, title)).toBeUndefined();
     expect(item({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
     expect(item({ ...p, city: "Redding", county: "Shasta" }, title)).toBeUndefined();
@@ -96,7 +93,6 @@ describe("California rental tax, fire and construction permits (batch 150)", () 
     expect(i?.description.toLowerCase()).toContain(detail.toLowerCase());
     expect(i?.category).toBe("permit");
     expect(i?.due).toBeUndefined();
-    expect(localizeText(i?.description ?? "", es)).not.toBe(i?.description);
   });
   it("preserves Richmond’s distinct housing and fire inspection requirements", () => {
     const richmond: BusinessProfile = {

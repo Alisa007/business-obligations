@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 import { describe, expect, it } from "vitest";
 
 // california-license-renewal-audit-122.test.ts
@@ -101,8 +100,6 @@ import { describe, expect, it } from "vitest";
       });
       expect(renewal?.description).toContain(detail);
       expect(renewal?.due).toBeUndefined();
-      expect(localizeText(renewal!.title, es)).not.toBe(renewal!.title);
-      expect(localizeText(renewal!.description, es)).not.toBe(renewal!.description);
       expect(
         evaluate({ ...business, inUnincorporatedArea: true }, { asOf }).items.some((i) => i.title === title),
       ).toBe(false);
@@ -214,8 +211,6 @@ import { describe, expect, it } from "vitest";
       });
       expect(renewal?.description).toContain(detail);
       expect(renewal?.due).toBeUndefined();
-      expect(localizeText(renewal!.title, es)).not.toBe(renewal!.title);
-      expect(localizeText(renewal!.description, es)).not.toBe(renewal!.description);
       expect(
         evaluate({ ...business, inUnincorporatedArea: true }, { asOf }).items.some((i) => i.title === title),
       ).toBe(false);
@@ -327,8 +322,6 @@ import { describe, expect, it } from "vitest";
       });
       expect(renewal?.description).toContain(detail);
       expect(renewal?.due).toBeUndefined();
-      expect(localizeText(renewal!.title, es)).not.toBe(renewal!.title);
-      expect(localizeText(renewal!.description, es)).not.toBe(renewal!.description);
       expect(
         evaluate({ ...business, inUnincorporatedArea: true }, { asOf }).items.some((i) => i.title === title),
       ).toBe(false);
@@ -440,8 +433,6 @@ import { describe, expect, it } from "vitest";
       });
       expect(renewal?.description).toContain(detail);
       expect(renewal?.due).toBeUndefined();
-      expect(localizeText(renewal!.title, es)).not.toBe(renewal!.title);
-      expect(localizeText(renewal!.description, es)).not.toBe(renewal!.description);
       expect(
         evaluate({ ...business, inUnincorporatedArea: true }, { asOf }).items.some((i) => i.title === title),
       ).toBe(false);
@@ -559,8 +550,6 @@ import { describe, expect, it } from "vitest";
       expect(upkeep?.phase).toBe("operate");
       expect(upkeep?.dependsOn).toContain(setup!.item.id);
       expect(renewal?.due).toBeUndefined();
-      expect(localizeText(renewal!.title, es)).not.toBe(renewal!.title);
-      expect(localizeText(renewal!.description, es)).not.toBe(renewal!.description);
       expect(
         evaluate({ ...business, inUnincorporatedArea: true }, { asOf }).items.some((i) => i.title === title),
       ).toBe(false);

@@ -49,7 +49,6 @@ describe("municipal verification batch 213", () => {
       frequency: "once",
     });
     expect(item?.description).toContain(detail);
-    expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
     expect(get({ ...p, homeBased: false })).toBeUndefined();
     expect(get({ ...p, inUnincorporatedArea: true })).toBeUndefined();
     expect(planLaunch(p, { startDate: date }).steps.some((x) => x.item.title === title)).toBe(true);

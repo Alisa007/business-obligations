@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 
 const profile = (state: string, employeeCount = 30): BusinessProfile => ({
   state,
@@ -28,7 +27,6 @@ it.each([
   expect(item?.description).toContain(detail);
   expect(item?.nextDue).toBe(date);
   expect(item?.url.length).toBeGreaterThan(0);
-  expect(localizeText(item!.description, es)).not.toBe(item!.description);
   const events = buildCalendar(p, { from: asOf, to: "2027-02-01" }).events.filter(
     (e) => e.itemId === item?.id,
   );

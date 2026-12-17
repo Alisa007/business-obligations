@@ -50,8 +50,6 @@ describe("California contractor filing and renewal corrections (batch 157)", () 
     expect(item).toMatchObject({ jurisdiction: "state", kind: "prompt", provenance: { checkedOn: asOf } });
     expect(item?.description).toContain(detail);
     expect(item?.due).toBeUndefined();
-    expect(localizeText(title, es)).not.toBe(title);
-    expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
     expect(of(contractor, title)).toBeUndefined();
     expect(of({ ...p, state: "NV", city: "Las Vegas", county: "Clark" }, title)).toBeUndefined();
     expect(

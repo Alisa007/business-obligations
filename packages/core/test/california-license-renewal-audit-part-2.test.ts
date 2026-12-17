@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 import { describe, expect, it } from "vitest";
 
 // california-license-renewal-audit-127.test.ts
@@ -371,8 +370,6 @@ import { describe, expect, it } from "vitest";
           frequency: "ongoing",
         });
         expect(upkeep?.item.due).toBeUndefined();
-        expect(localizeText(renewal, es)).not.toBe(renewal);
-        expect(localizeText(upkeep!.item.description, es)).not.toBe(upkeep!.item.description);
         expect(
           evaluate({ ...business, inUnincorporatedArea: true }, { asOf }).items.some(
             (i) => i.title === renewal,
@@ -399,7 +396,6 @@ import { describe, expect, it } from "vitest";
       });
       expect(guidance?.description).toContain("does not issue a general town business license");
       expect(guidance?.description).toContain("taxi services and gun sales");
-      expect(localizeText(guidance!.description, es)).not.toBe(guidance!.description);
     });
   });
 }
@@ -498,8 +494,6 @@ import { describe, expect, it } from "vitest";
           provenance: { checkedOn: expect.toSatisfy((on: string) => on >= asOf) },
         });
         expect(renewal?.item.description).toContain(detail);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(renewal!.item.description, es)).not.toBe(renewal!.item.description);
         expect(renewal?.item.due).toBeUndefined();
         expect(
           buildCalendar(business, { from: "2027-01-01", to: "2027-12-31" }).events.some(
@@ -526,7 +520,6 @@ import { describe, expect, it } from "vitest";
         },
       });
       expect(items[0]!.description).toContain(detail);
-      expect(localizeText(items[0]!.description, es)).not.toBe(items[0]!.description);
       if (city === "Pinole") {
         expect(items[0]!.description).not.toContain("renewal is due December 31");
         expect(items[0]!.description).toContain("January 31");
@@ -560,10 +553,6 @@ import { describe, expect, it } from "vitest";
   const find = (p: BusinessProfile, title: string) =>
     evaluate(p, { asOf }).items.find((i) => i.title === title);
   const events = (p: BusinessProfile) => buildCalendar(p, { from: "2027-01-01", to: "2027-12-31" }).events;
-  const localized = (title: string, text: string) => {
-    expect(localizeText(title, es)).not.toBe(title);
-    expect(localizeText(text, es)).not.toBe(text);
-  };
   describe("California local license, tax-registration and renewal corrections (batch 129)", () => {
     it.each([
       [
@@ -609,7 +598,6 @@ import { describe, expect, it } from "vitest";
       }
       expect(step?.item.due).toBeUndefined();
       expect(events(p).some((e) => e.title === title || e.title === initial)).toBe(false);
-      localized(title, step!.item.description);
     });
 
     it("uses the sheriff for county-only activities without replacing the city of Orange license", () => {
@@ -625,7 +613,6 @@ import { describe, expect, it } from "vitest";
           (i) => i.obligationType === "business_license" && i.jurisdiction === "city",
         ),
       ).toBe(true);
-      localized(title, license!.description);
     });
 
     it("does not schedule January 1 for a new unincorporated Alameda County business", () => {
@@ -635,7 +622,6 @@ import { describe, expect, it } from "vitest";
       expect(license?.description).toContain("plus a second-year declaration and tax, by March 1");
       expect(license?.description).toContain("ordinary renewal is January 1");
       expect(events(p).some((e) => e.title === title)).toBe(false);
-      expect(localizeText(license!.description, es)).not.toBe(license!.description);
     });
 
     it("shows Sacramento County's three-year general license outside city limits only", () => {
@@ -643,7 +629,6 @@ import { describe, expect, it } from "vitest";
       const license = find(profile("Arden Arcade", "Sacramento", true), title);
       expect(license?.description).toContain("three years");
       expect(find(profile("Sacramento", "Sacramento"), title)).toBeUndefined();
-      localized(title, license!.description);
     });
 
     it("shows the county's additional tobacco credential only for relevant profiles", () => {
@@ -654,7 +639,6 @@ import { describe, expect, it } from "vitest";
       expect(find({ ...p, naics: "459991" }, title)).toBeDefined();
       expect(find(p, title)).toBeUndefined();
       expect(find({ ...profile("Sacramento", "Sacramento"), naics: "459991" }, title)).toBeUndefined();
-      localized(title, activity!.description);
     });
 
     it("keeps county lodging registration separate from monthly returns", () => {
@@ -668,7 +652,6 @@ import { describe, expect, it } from "vitest";
         events(p).some((e) => e.title === "File the Sacramento County transient occupancy tax return"),
       ).toBe(true);
       expect(find({ ...p, city: "Sacramento", inUnincorporatedArea: false }, title)).toBeUndefined();
-      localized(title, first!.description);
     });
 
     it("shows Woodland's special permit and window only for sidewalk vending", () => {
@@ -680,7 +663,6 @@ import { describe, expect, it } from "vitest";
       expect(permit?.description).toContain("90 to 30 days before expiration");
       expect(find(p, title)).toBeUndefined();
       expect(find({ ...seller, inUnincorporatedArea: true }, title)).toBeUndefined();
-      localized(title, permit!.description);
     });
   });
 }

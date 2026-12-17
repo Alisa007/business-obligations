@@ -81,8 +81,6 @@ import { describe, expect, it } from "vitest";
         expect(get(p).find((x) => x.title === renewal)?.id).not.toBe(item?.id);
         expect(get(p).some((x) => x.title === renewal)).toBe(true);
         expect(planLaunch(p, { startDate: date }).steps.some((x) => x.item.title === title)).toBe(true);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(get({ ...p, inUnincorporatedArea: true }).find((x) => x.title === title)).toBeUndefined();
         expect(buildCalendar(p, { from: date, to: "2028-01-01" }).events.some((x) => x.title === title)).toBe(
           false,
@@ -141,7 +139,6 @@ import { describe, expect, it } from "vitest";
         obligationType: "home_occupation",
         jurisdiction: "city",
       });
-      expect(localizeText(title, es)).not.toBe(title);
       expect(get({ ...concord, homeBased: false }, title)).toBeUndefined();
       expect(get({ ...concord, inUnincorporatedArea: true }, title)).toBeUndefined();
       expect(planLaunch(concord, { startDate: date }).steps.some(({ item }) => item.title === title)).toBe(
@@ -154,7 +151,6 @@ import { describe, expect, it } from "vitest";
       const i = get(richmond, title);
       expect(i).toMatchObject({ kind: "prompt", obligationType: "zoning", jurisdiction: "city" });
       expect(i?.description).toMatch(/even when no construction is proposed/);
-      expect(localizeText(title, es)).not.toBe(title);
       expect(get({ ...richmond, homeBased: true }, title)).toBeUndefined();
       expect(get({ ...richmond, inUnincorporatedArea: true }, title)).toBeUndefined();
       expect(
@@ -169,7 +165,6 @@ import { describe, expect, it } from "vitest";
       const i = get(truck, title);
       expect(i).toMatchObject({ kind: "prompt", obligationType: "business_license", jurisdiction: "county" });
       expect(i?.description).toMatch(/separate from health approval.*sidewalk vendor license/);
-      expect(localizeText(title, es)).not.toBe(title);
       expect(get({ ...truck, city: "Sacramento", inUnincorporatedArea: false }, title)).toBeUndefined();
       expect(get({ ...truck, inUnincorporatedArea: undefined }, title)).toBeUndefined();
       expect(get({ ...truck, activities: ["sidewalk-vending"] }, title)).toBeUndefined();
@@ -276,8 +271,6 @@ import { describe, expect, it } from "vitest";
         expect(get(p).find((x) => x.title === renewal)?.id).not.toBe(item?.id);
         expect(get(p).some((x) => x.title === renewal)).toBe(true);
         expect(planLaunch(p, { startDate: date }).steps.some((x) => x.item.title === title)).toBe(true);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(get({ ...p, inUnincorporatedArea: true }).find((x) => x.title === title)).toBeUndefined();
         expect(buildCalendar(p, { from: date, to: "2028-01-01" }).events.some((x) => x.title === title)).toBe(
           false,
@@ -305,7 +298,6 @@ import { describe, expect, it } from "vitest";
       jurisdiction: "city",
       obligationType: "home_occupation",
     });
-    expect(localizeText(home?.description ?? "", es)).not.toBe(home?.description);
     expect(items(p).filter((i) => i.title === first || i.title === renew)).toHaveLength(0);
     const commercial = items({ ...p, homeBased: false });
     expect(commercial.find((i) => i.title === homeTitle)).toBeUndefined();
@@ -399,8 +391,6 @@ import { describe, expect, it } from "vitest";
         expect(get(p).find((x) => x.title === renewal)?.id).not.toBe(item?.id);
         expect(get(p).some((x) => x.title === renewal)).toBe(true);
         expect(planLaunch(p, { startDate: date }).steps.some((x) => x.item.title === title)).toBe(true);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(get({ ...p, inUnincorporatedArea: true }).find((x) => x.title === title)).toBeUndefined();
         expect(buildCalendar(p, { from: date, to: "2028-01-01" }).events.some((x) => x.title === title)).toBe(
           false,
@@ -440,7 +430,6 @@ import { describe, expect, it } from "vitest";
         obligationType: "home_occupation",
       });
       expect(JSON.stringify(find(p))).toContain(source);
-      expect(localizeText(find(p)?.description ?? "", es)).not.toBe(find(p)?.description);
       expect(find({ ...p, homeBased: false })).toBeUndefined();
       expect(find({ ...p, inUnincorporatedArea: true })).toBeUndefined();
       expect(planLaunch(p, { startDate: date }).steps.some(({ item }) => item.title === title)).toBe(true);

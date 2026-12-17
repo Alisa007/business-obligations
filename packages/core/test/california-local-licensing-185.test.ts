@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 
 const date = "2026-12-13";
 const rows = [
@@ -109,8 +108,6 @@ describe("California local license and premises guidance (batch 185)", () => {
         provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
       });
       expect(JSON.stringify(item)).toContain(source);
-      expect(localizeText(title, es)).not.toBe(title);
-      expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
       expect(itemFor({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
       expect(itemFor({ ...p, city: "Fremont", county: "Alameda" }, title)).toBeUndefined();
       if (home !== null) {

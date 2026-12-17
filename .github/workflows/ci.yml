@@ -12,8 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  # Node policy: the library and the repository's tooling support Node 22.12+ (the compat job runs the built package on 24 and 26; the
-  # node-floor job runs the full check on 22.12.0), and day-to-day development uses the current LTS.
+  # Node policy: the library and the repository's tooling support Node 22.12+ (every job runs on 22.12.0; the compat job runs the built package on 24 and 26), and day-to-day development uses the current LTS.
   # The checks run as parallel jobs. `check` is the required status check: it gathers them into one result.
   pr-title:
     if: ${{ vars.ACTIONS_DISABLED != 'true' }}
@@ -41,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       packages: ${{ steps.diff.outputs.packages }}
-      # Whether the Node version checks (node-floor, compat) should run: see the comment on node-floor.
+      # Whether the newer-Node smoke test (compat) should run: see the comment on compat.
       floor: ${{ steps.diff.outputs.floor }}
       # The test matrix: the same packages, with a whole-repository change expanded to every package.
       tests: ${{ steps.diff.outputs.tests }}
@@ -106,7 +105,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 22.12.0
           cache: npm
       - run: npm ci
       - name: Whole repository
@@ -134,7 +133,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 22.12.0
           cache: npm
       - run: npm ci
       # Type-aware lint rules resolve the library's and the UI package's types from their build output.
@@ -158,13 +157,11 @@ jobs:
       fail-fast: false
       matrix:
         pkg: ${{ fromJSON(needs.changes.outputs.tests) }}
-        # Where the Node version can matter (see node-floor), the tests also run on the oldest supported Node.
-        node: ${{ fromJSON(needs.changes.outputs.floor == 'true' && '["22","22.12.0"]' || '["22"]') }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node }}
+          node-version: 22.12.0
           cache: npm
       - run: npm ci
       # The tests use the built core and UI packages. The build is reused from an earlier run while their sources
@@ -175,13 +172,13 @@ jobs:
           path: |
             packages/core/dist
             packages/ui/dist
-          key: built-${{ runner.os }}-node${{ matrix.node }}-${{ hashFiles('package-lock.json', 'packages/core/**', 'packages/ui/**', '!packages/*/dist/**', '!packages/*/node_modules/**') }}
+          key: built-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/core/**', 'packages/ui/**', '!packages/*/dist/**', '!packages/*/node_modules/**') }}
       - name: Build core and ui
         if: steps.built.outputs.cache-hit != 'true'
         run: |
           npm run build
           npm run build -w business-obligations-ui
-      - name: Test ${{ matrix.pkg.id }} on Node ${{ matrix.node }}
+      - name: Test ${{ matrix.pkg.id }}
         env:
           NAME: ${{ matrix.pkg.name }}
         run: npm run test -w "$NAME"
@@ -194,9 +191,14 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 22.12.0
           cache: npm
       - run: npm ci
+      - uses: actions/cache@v6
+        with:
+          path: apps/web/.next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
       - run: npm run build
       - run: npm run size
       - run: npm run build:web
@@ -220,7 +222,9 @@ jobs:
           [ "$CHANGES" = success ] || { echo "Could not tell which packages changed: $CHANGES" >&2; exit 1; }
           for r in $RESULTS; do [ "$r" = success ] || [ "$r" = skipped ] || { echo "A check did not succeed: $RESULTS" >&2; exit 1; }; done
 
-  # Like node-floor, only where the Node version can matter: see the comment there.
+  # The built package on newer Node versions. Everything else runs on 22.12.0, the oldest Node the repository supports.
+  # This runs on pushes to main, manual runs, and pull requests that change package manifests, build or TypeScript
+  # config, .nvmrc or workflows: the changes that can break a Node version.
   compat:
     needs: [changes, build]
     if: ${{ needs.changes.outputs.floor == 'true' }}
@@ -246,26 +250,3 @@ jobs:
           node dist/cli.js --version | grep -qE "^[0-9]+\.[0-9]+\.[0-9]+"
           node examples/quickstart.mjs > /dev/null
           node dist/cli.js rules --json | node -e 'JSON.parse(require("fs").readFileSync(0,"utf8"))'
-
-  # The oldest Node the repository claims to support. Its tests are the `test` job's 22.12.0 entries; this job builds
-  # the playground on it. Typecheck and lint do not depend on the Node version, so they run once above. Both run on
-  # pushes to main, manual runs, and pull requests that change package manifests, build or TypeScript config,
-  # .nvmrc or workflows: the changes that can break a Node version. The `compat` job shares that trigger.
-  node-floor:
-    needs: changes
-    if: ${{ vars.ACTIONS_DISABLED != 'true' && needs.changes.outputs.floor == 'true' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22.12.0
-          cache: npm
-      - run: npm ci
-      - uses: actions/cache@v6
-        with:
-          path: apps/web/.next/cache
-          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
-          restore-keys: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
-      - run: npm run build
-      - run: npm run build:web

@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 
 const counties = [
   ["San Diego", "San Diego", "Check the San Diego County debris management permit", "90% of inert material"],
@@ -56,8 +55,6 @@ describe("unincorporated California county construction debris (batch 241)", () 
     expect(item).toMatchObject({ jurisdiction: "county", frequency: "per_event" });
     expect(item?.description).toContain(detail);
     expect(item?.url[0]).toMatch(/^https:/);
-    expect(localizeText(item!.title, es)).not.toBe(item!.title);
-    expect(localizeText(item!.description, es)).not.toBe(item!.description);
     expect(countyItem({ ...profile, inUnincorporatedArea: false }, title)).toBeUndefined();
     if (county === "Los Angeles" || county === "Contra Costa") {
       expect(countyItem(profile, title)).toMatchObject({

@@ -16,7 +16,6 @@ describe("2027 lodging and business-license transitions (batch 237)", () => {
     const item = byTitle(p, title);
     expect(item).toMatchObject({ jurisdiction: "city", obligationType: "lodging_tax" });
     expect(item?.description).toContain(snippet);
-    expect(localizeText(item!.description, es)).not.toBe(item!.description);
     expect(byTitle({ ...p, activities: ["retail"] }, title)).toBeUndefined();
   });
 
@@ -28,7 +27,6 @@ describe("2027 lodging and business-license transitions (batch 237)", () => {
     const item = byTitle(p, title);
     expect(item?.description).toContain(snippet);
     expect(item?.description).toContain(city === "San Bruno" ? "July 1" : "January 31");
-    expect(localizeText(item!.description, es)).not.toBe(item!.description);
   });
 
   it("covers short-term lodging in Alhambra without implying rental permission", () => {

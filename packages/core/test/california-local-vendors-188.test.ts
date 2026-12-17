@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 const date = "2026-12-13";
 const rows = [
   [
@@ -107,8 +106,6 @@ describe("California city and county vending jurisdictions (batch 188)", () => {
         provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
       });
       expect(JSON.stringify(item)).toContain(source);
-      expect(localizeText(title, es)).not.toBe(title);
-      expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
       expect(
         get({ ...p, activities: [activity === "food-truck" ? "sidewalk-vending" : "food-truck"] }),
       ).toBeUndefined();

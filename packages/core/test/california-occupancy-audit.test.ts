@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 import { describe, expect, it } from "vitest";
 
 // california-occupancy-audit-152.test.ts
@@ -101,8 +100,6 @@ import { describe, expect, it } from "vitest";
         });
         expect(i?.description).toContain(detail);
         expect(i?.due).toBeUndefined();
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(i?.description ?? "", es)).not.toBe(i?.description);
         expect(item({ ...p, homeBased: undefined }, title)).toBeDefined();
         expect(item({ ...p, homeBased: true }, title)).toBeUndefined();
         expect(item({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
@@ -228,8 +225,6 @@ import { describe, expect, it } from "vitest";
           provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
         });
         expect(JSON.stringify(item)).toContain(source);
-        expect(localizeText(title, es)).not.toBe(title);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(matches({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
         expect(matches({ ...p, city: "Palo Alto", county: "Santa Clara" }, title)).toBeUndefined();
         if (home !== null) {

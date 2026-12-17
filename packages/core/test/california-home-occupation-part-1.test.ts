@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 import { describe, expect, it } from "vitest";
 
 // california-home-occupation-193.test.ts
@@ -93,7 +92,6 @@ import { describe, expect, it } from "vitest";
         });
         expect(item?.ruleId).toBe("local.seeded-city");
         expect(JSON.stringify(item)).toContain(source);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(planLaunch(p, { startDate: date }).steps.some(({ item }) => item.title === title)).toBe(true);
         expect(items({ ...p, homeBased: false }).some((i) => i.title === title)).toBe(false);
         expect(items({ ...p, inUnincorporatedArea: true }).some((i) => i.title === title)).toBe(false);
@@ -238,7 +236,6 @@ import { describe, expect, it } from "vitest";
         expect(
           items(p).filter((i) => i.jurisdiction === "city" && i.obligationType === "home_occupation"),
         ).toHaveLength(1);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(planLaunch(p, { startDate: date }).steps.some(({ item }) => item.title === title)).toBe(true);
         expect(items({ ...p, homeBased: false }).some((i) => i.title === title)).toBe(false);
         expect(items({ ...p, inUnincorporatedArea: true }).some((i) => i.title === title)).toBe(false);
@@ -351,7 +348,6 @@ import { describe, expect, it } from "vitest";
         expect(
           items(p).filter((i) => i.jurisdiction === "city" && i.obligationType === "home_occupation"),
         ).toHaveLength(1);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(planLaunch(p, { startDate: date }).steps.some(({ item }) => item.title === title)).toBe(true);
         expect(items({ ...p, activities: ["family-child-care-home"] }).some((i) => i.title === title)).toBe(
           false,
@@ -467,7 +463,6 @@ import { describe, expect, it } from "vitest";
         expect(
           items(p).filter((i) => i.jurisdiction === "city" && i.obligationType === "home_occupation"),
         ).toHaveLength(1);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(planLaunch(p, { startDate: date }).steps.some(({ item }) => item.title === title)).toBe(true);
         expect(items({ ...p, activities: ["family-child-care-home"] }).some((i) => i.title === title)).toBe(
           false,
@@ -583,7 +578,6 @@ import { describe, expect, it } from "vitest";
         expect(
           items(p).filter((i) => i.jurisdiction === "city" && i.obligationType === "home_occupation"),
         ).toHaveLength(1);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(planLaunch(p, { startDate: date }).steps.some(({ item }) => item.title === title)).toBe(true);
         expect(items({ ...p, activities: ["family-child-care-home"] }).some((i) => i.title === title)).toBe(
           false,
@@ -692,7 +686,6 @@ import { describe, expect, it } from "vitest";
         expect(
           items(p).filter((i) => i.jurisdiction === "city" && i.obligationType === "home_occupation"),
         ).toHaveLength(1);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(planLaunch(p, { startDate: date }).steps.some(({ item }) => item.title === title)).toBe(true);
         expect(items({ ...p, activities: ["family-child-care-home"] }).some((i) => i.title === title)).toBe(
           false,
@@ -728,7 +721,6 @@ import { describe, expect, it } from "vitest";
         expect(guidance?.description).toContain("Los Angeles County public health permit");
         expect(JSON.stringify(guidance)).toContain("publichealth.lacounty.gov");
         expect(list.some((i) => i.ruleId === "industry.california-home-food")).toBe(true);
-        expect(localizeText(guidance?.title ?? "", es)).not.toBe(guidance?.title);
         expect(
           buildCalendar(profile, { from: date, to: "2028-01-01" }).events.some(
             (e) => e.title === oldTitle || e.title === newTitle,

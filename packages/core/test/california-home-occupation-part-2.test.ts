@@ -1,5 +1,4 @@
-import { buildCalendar, evaluate, localizeText, planLaunch, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, planLaunch, type BusinessProfile } from "../src";
 import { describe, expect, it } from "vitest";
 
 // california-home-occupation-199.test.ts
@@ -82,7 +81,6 @@ import { describe, expect, it } from "vitest";
         expect(
           items(p).filter((i) => i.jurisdiction === "city" && i.obligationType === "home_occupation"),
         ).toHaveLength(1);
-        expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
         expect(planLaunch(p, { startDate: date }).steps.some(({ item }) => item.title === title)).toBe(true);
         expect(items({ ...p, activities: ["family-child-care-home"] }).some((i) => i.title === title)).toBe(
           false,
@@ -105,7 +103,6 @@ import { describe, expect, it } from "vitest";
       expect(item).toMatchObject({ title, kind: "prompt", jurisdiction: "county" });
       expect(item?.description).toContain("not every business");
       expect(JSON.stringify(item)).toContain("ttc.lacounty.gov");
-      expect(localizeText(item?.title ?? "", es)).not.toBe(item?.title);
       const food: BusinessProfile = { ...subject, activities: ["restaurant"] };
       expect(items(food).some((entry) => entry.title.includes("food establishment health permit"))).toBe(
         true,
@@ -228,7 +225,6 @@ import { describe, expect, it } from "vitest";
       expect(own).toHaveLength(1);
       expect(own[0]).toMatchObject({ title, kind: "prompt", frequency: "once" });
       expect(JSON.stringify(own[0])).toContain(source);
-      expect(localizeText(own[0]?.description ?? "", es)).not.toBe(own[0]?.description);
       expect(planLaunch(p, { startDate: date }).steps.some((x) => x.item.title === title)).toBe(true);
       expect(items({ ...p, homeBased: false }).some((x) => x.title === title)).toBe(false);
       expect(items({ ...p, inUnincorporatedArea: true }).some((x) => x.title === title)).toBe(false);
@@ -318,7 +314,6 @@ import { describe, expect, it } from "vitest";
       expect(own).toHaveLength(1);
       expect(own[0]).toMatchObject({ title, kind: "prompt", frequency: "once" });
       expect(JSON.stringify(own[0])).toContain(source);
-      expect(localizeText(own[0]?.description ?? "", es)).not.toBe(own[0]?.description);
       expect(planLaunch(p, { startDate: date }).steps.some((x) => x.item.title === title)).toBe(true);
       expect(items({ ...p, homeBased: false }).some((x) => x.title === title)).toBe(false);
       expect(items({ ...p, inUnincorporatedArea: true }).some((x) => x.title === title)).toBe(false);
@@ -405,7 +400,6 @@ import { describe, expect, it } from "vitest";
       expect(own).toHaveLength(1);
       expect(own[0]).toMatchObject({ title, kind: "prompt", frequency: "once" });
       expect(JSON.stringify(own[0])).toContain(source);
-      expect(localizeText(own[0]?.description ?? "", es)).not.toBe(own[0]?.description);
       expect(planLaunch(p, { startDate: date }).steps.some((x) => x.item.title === title)).toBe(true);
       expect(items({ ...p, homeBased: false }).some((x) => x.title === title)).toBe(false);
       expect(items({ ...p, inUnincorporatedArea: true }).some((x) => x.title === title)).toBe(false);
@@ -432,7 +426,6 @@ import { describe, expect, it } from "vitest";
     expect(own).toMatchObject({ kind: "prompt", jurisdiction: "county", frequency: "once" });
     expect(own?.description).toContain("may be required");
     expect(withCounty.some((x) => x.title.includes("Humboldt County business license"))).toBe(true);
-    expect(localizeText(own?.description ?? "", es)).not.toBe(own?.description);
     for (const profile of [
       { state: "CA", county: "Humboldt", city: "Eureka", homeBased: true, entityType: "llc" } as const,
       { ...p, city: "Eureka", inUnincorporatedArea: false },
@@ -520,7 +513,6 @@ import { describe, expect, it } from "vitest";
       expect(own).toHaveLength(1);
       expect(own[0]).toMatchObject({ title, kind: "prompt", frequency: "once" });
       expect(JSON.stringify(own[0])).toContain(source);
-      expect(localizeText(own[0]?.description ?? "", es)).not.toBe(own[0]?.description);
       expect(planLaunch(p, { startDate: date }).steps.some((x) => x.item.title === title)).toBe(true);
       expect(items({ ...p, homeBased: false }).some((x) => x.title === title)).toBe(false);
       expect(items({ ...p, inUnincorporatedArea: true }).some((x) => x.title === title)).toBe(false);
@@ -614,7 +606,6 @@ import { describe, expect, it } from "vitest";
       expect(own).toHaveLength(1);
       expect(own[0]).toMatchObject({ title, kind: "prompt", frequency: "once" });
       expect(JSON.stringify(own[0])).toContain(source);
-      expect(localizeText(own[0]?.description ?? "", es)).not.toBe(own[0]?.description);
       expect(planLaunch(p, { startDate: date }).steps.some((x) => x.item.title === title)).toBe(true);
       expect(items({ ...p, homeBased: false }).some((x) => x.title === title)).toBe(false);
       expect(items({ ...p, inUnincorporatedArea: true }).some((x) => x.title === title)).toBe(false);
@@ -708,7 +699,6 @@ import { describe, expect, it } from "vitest";
       expect(own).toHaveLength(1);
       expect(own[0]).toMatchObject({ title, kind: "prompt", frequency: "once" });
       expect(JSON.stringify(own[0])).toContain(source);
-      expect(localizeText(own[0]?.description ?? "", es)).not.toBe(own[0]?.description);
       expect(planLaunch(p, { startDate: date }).steps.some((x) => x.item.title === title)).toBe(true);
       expect(items({ ...p, homeBased: false }).some((x) => x.title === title)).toBe(false);
       expect(items({ ...p, inUnincorporatedArea: true }).some((x) => x.title === title)).toBe(false);

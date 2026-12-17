@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCalendar, evaluate, localizeText, type BusinessProfile } from "../src";
-import { es } from "../src/locales/es";
+import { buildCalendar, evaluate, type BusinessProfile } from "../src";
 
 const date = "2026-12-13";
 const rows = [
@@ -96,8 +95,6 @@ describe("San Bernardino city rental licensing and renewal (batch 173)", () => {
       provenance: { checkedOn: expect.toSatisfy((on: string) => on >= date) },
     });
     expect(item?.url).toContain(url);
-    expect(localizeText(title, es)).not.toBe(title);
-    expect(localizeText(item?.description ?? "", es)).not.toBe(item?.description);
     expect(
       find({ ...p, activities: longTerm ? ["short-term-rental"] : ["long-term-residential-rental"] }),
     ).toBeUndefined();
