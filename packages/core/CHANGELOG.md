@@ -5,6 +5,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-17
+
 ### Added
 
 - **launch:** `processingDays` on an item stretches its phase, so a published issuing time longer than the planning allowance moves the opening date. California alcohol licenses carry ABC's 90 days.
@@ -35,6 +37,16 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - **data:** California breweries, wineries and distilleries now see TTB's 75-day permit service goal, and the opening estimate allows for it.
 - **data:** Madera County's business license record now names the office that takes applications and its changed renewal cycles.
 - **data:** Antioch's business license records carry the city's July 2026 fees and its published 2 to 4 week approval time, which the opening estimate now counts.
+
+### Added
+
+- fit California processing times into the opening estimate and fix California records
+
+### Fixed
+
+- **data:** replace Nevada's dead labor poster link
+- **data:** seed missing cities and counties (local coverage bot)
+- **data:** correct ten county food licensing routes
 
 ## [0.23.3] - 2026-12-16
 

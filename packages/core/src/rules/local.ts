@@ -414,6 +414,16 @@ export const localRules: Rule[] = [
           return false;
         }
       }
+      if (p.state === "FL" && findCounty(p.state, p.county)?.notRequired?.includes("business_license")) {
+        const city = findCity(p.state, p.city, p.county);
+        if (
+          p.inUnincorporatedArea === true ||
+          (city?.counties.some((county) => normalizeCounty(county) === normalizeCounty(p.county)) &&
+            city.notRequired?.includes("business_license"))
+        ) {
+          return false;
+        }
+      }
       return (
         !["MT", "LA", "CA"].includes(p.state) ||
         ![
@@ -432,6 +442,23 @@ export const localRules: Rule[] = [
     },
     items: (p) => {
       const s = stateInfo(p.state);
+      const county = p.state === "FL" ? findCounty(p.state, p.county) : undefined;
+      if (county?.notRequired?.includes("business_license")) {
+        return {
+          title: "Check whether a city business tax receipt is required",
+          category: "license",
+          jurisdiction: "city",
+          state: p.state,
+          authority: "City licensing office",
+          description:
+            "The county does not require a general business tax receipt. Check city requirements separately.",
+          frequency: "once",
+          kind: "prompt",
+          verificationLevel: "page_only",
+          reason: `Business is located in ${p.city}, ${p.state}`,
+          url: county.sourceUrl,
+        };
+      }
       if (p.state === "CA") {
         const outsideCity = unincorporatedLocation(p);
         const businessCity = normalizeCity(p.city);
