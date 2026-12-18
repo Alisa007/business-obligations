@@ -17,6 +17,7 @@ export const ACTIVITIES = [
   "all",
   "architectural-paint-retail",
   "assembly-venue",
+  "backflow-prevention-assembly",
   "bakery",
   "bed-and-breakfast",
   "business-relocation",

@@ -9429,7 +9429,8 @@
         "sources": [
           "longbeach-18d36",
           "longbeach-245aa",
-          "ca-b0cc9d"
+          "ca-b0cc9d",
+          "longbeach-bl-instructions"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
@@ -9449,7 +9450,11 @@
         "verified": {
           "on": "2026-12-16"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "processingTime": "Inspections or investigations usually take two weeks or less",
+        "processing": {
+          "days": 14
+        }
       },
       {
         "template": "city-ca-building-permit-3",
@@ -26083,6 +26088,40 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "tracy-backflow-annual-test",
+        "title": "Check Tracy’s annual backflow assembly testing",
+        "category": "permit",
+        "authority": "City of Tracy",
+        "description": "The City requires annual tests for installed assemblies on covered domestic, irrigation and fire service lines. Confirm your assigned date and make sure the tester submits the result through the City portal. Fire backflow permits are handled separately by the South San Joaquin County Fire Authority.",
+        "sources": [
+          "tracy-backflow-annual-test"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "backflow-prevention-assembly"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -36407,6 +36446,40 @@
         "verified": {
           "level": "check",
           "on": "2026-12-16"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "pleasanton-backflow-annual-test",
+        "title": "Check Pleasanton’s backflow test and fee",
+        "category": "permit",
+        "authority": "City of Pleasanton",
+        "description": "Have a certified tester perform a field test on a required assembly at installation, repair or relocation, and at least annually thereafter. The City lists a $60 annual administration fee per device, collected via the tester when the result is submitted. Use the City’s assigned due date.",
+        "sources": [
+          "pleasanton-backflow-annual-test"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "backflow-prevention-assembly"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
         },
         "obligationType": "other"
       }
@@ -48504,6 +48577,54 @@
         },
         "verified": {
           "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "covina-annual-rental-inspection",
+        "title": "Check Covina’s annual rental inspection permit",
+        "category": "permit",
+        "authority": "City of Covina",
+        "description": "For rental housing covered by Chapter 5.06, obtain the City’s annual inspection permit and pay its regulatory fee separately from any business license tax. Coverage depends on the use, not on having multiple units; verify the chapter’s definitions before filing.",
+        "sources": [
+          "covina-annual-rental-inspection"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "long-term-residential-rental",
+                    "residential-rental-property",
+                    "residential-property-leasing"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
           "level": "check"
         },
         "obligationType": "other"
@@ -64581,6 +64702,54 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "alturas-rental-housing-inspection",
+        "title": "Check Alturas rental registration and inspections",
+        "category": "permit",
+        "authority": "City of Alturas",
+        "description": "Ordinance 531 requires covered rental properties to register before operating and pay an annual program fee. Designate the local contact required by the City, follow the assigned inspection notice, and use self-certification only when eligible. Transient lodging is separately defined and is not part of this checklist item.",
+        "sources": [
+          "alturas-rental-housing-inspection"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "long-term-residential-rental",
+                    "residential-rental-property",
+                    "residential-property-leasing"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -70531,6 +70700,40 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "dixon-backflow-failed-test",
+        "title": "Respond to a failed City of Dixon backflow test",
+        "category": "permit",
+        "authority": "City of Dixon",
+        "description": "Dixon performs the annual field test. If the assembly fails, the owner or manager is responsible for repair or replacement and certified retesting. Submit the passing Field Test and Maintenance Report to Water Operations within 30 days of the failed-test notice.",
+        "sources": [
+          "dixon-backflow-failed-test"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "backflow-prevention-assembly"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -70797,6 +71000,40 @@
         },
         "schedule": {
           "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "dunsmuir-backflow-annual-test",
+        "title": "Check Dunsmuir’s annual backflow assembly test",
+        "category": "permit",
+        "authority": "City of Dunsmuir",
+        "description": "If your City water service has a required backflow assembly, arrange its annual test with a certified tester. The City says it sends instructions and a Test and Maintenance Report form about 90 days before the prior inspection expires. Use the date on your notice.",
+        "sources": [
+          "dunsmuir-backflow-annual-test"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "backflow-prevention-assembly"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
         },
         "verified": {
           "on": "2026-12-18",
@@ -76549,6 +76786,38 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "laguna-woods-home-occupation-standards",
+        "title": "Check Laguna Woods home-occupation standards",
+        "category": "permit",
+        "authority": "City of Laguna Woods",
+        "description": "Home occupations are listed as allowed in the residential zoning table subject to the home occupation standards in the zoning code. Check those zoning standards with City Planning before starting. The City’s fixed-commercial-location business registration does not apply to a home occupation; voluntary registration does not substitute for zoning compliance.",
+        "sources": [
+          "laguna-woods-home-occupation-standards"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -78308,6 +78577,99 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "maywood-rental-registry",
+        "title": "Check Maywood’s annual rental registration",
+        "category": "permit",
+        "authority": "City of Maywood",
+        "description": "Maywood says owners register and recertify rental units by January 31 each year, including units that are exempt from rent stabilization. Use the City rental registry and check the separate business-license requirement.",
+        "sources": [
+          "maywood-rental-registry"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "long-term-residential-rental",
+                    "residential-rental-property",
+                    "residential-property-leasing"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "maywood-new-business-occupancy",
+        "title": "Check Maywood’s occupancy permit for a new premises",
+        "category": "permit",
+        "authority": "City of Maywood",
+        "description": "The City tells new businesses to apply for an occupancy permit before opening, even if the selected leased premises need no remodeling. Use Building Division’s occupancy application and confirm any separate planning or construction approvals.",
+        "sources": [
+          "maywood-new-business-occupancy"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "all": [
+                {
+                  "field": "homeBased",
+                  "op": "!=",
+                  "value": true
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "business-relocation",
+                    "commercial-property-leasing",
+                    "remodeling"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -82538,6 +82900,40 @@
                     "long-term-residential-rental"
                   ]
                 }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "rio-dell-backflow-annual-test",
+        "title": "Check Rio Dell’s annual backflow device test",
+        "category": "permit",
+        "authority": "City of Rio Dell",
+        "description": "If required on your Rio Dell water connection, have a certified cross-connection specialist inspect, test and tag the device annually or more often after a failure. The municipal code assigns testing, maintenance and repairs to the owner or occupant; confirm the schedule with City water staff.",
+        "sources": [
+          "rio-dell-backflow-annual-test"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "backflow-prevention-assembly"
               ]
             },
             {
