@@ -1,3 +1,4 @@
+import { todayIso } from "../i18n/format";
 import { industryFromNaics, type BusinessProfile } from "business-obligations";
 import { DETAIL_FIELDS, NUMBER_FIELDS, type ProfileChoices } from "./choices";
 import type * as ZipModule from "business-obligations/zip";
@@ -43,6 +44,14 @@ export function profileFromChoices(choices: ProfileChoices, place?: Place): Busi
     llcTaxClassification: ["llc", "pllc"].includes(entityType) ? choices.llcTaxClassification : undefined,
     formationDate: choices.isFormed ? choices.formationDate || undefined : undefined,
   };
+  // Completed years since formation, so a rule about the age of the business follows the date the form already has.
+  if (profile.formationDate) {
+    const today = todayIso();
+    const formed = choices.formationDate;
+    const years =
+      Number(today.slice(0, 4)) - Number(formed.slice(0, 4)) - (today.slice(5) < formed.slice(5) ? 1 : 0);
+    profile.businessAgeYears = Math.max(0, years);
+  }
   for (const field of [...NUMBER_FIELDS, ...DETAIL_FIELDS]) {
     profile[field] = choices[field];
   }

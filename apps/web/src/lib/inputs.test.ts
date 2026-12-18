@@ -2,8 +2,8 @@ import { listRules } from "business-obligations";
 import { PROFILE_PARAMS } from "business-obligations-ui";
 import { describe, expect, it } from "vitest";
 
-/** What the form works out from an answer rather than asking: the place from the ZIP code, the industry from the NAICS code. */
-const DERIVED = ["state", "city", "county", "industry", "activities"];
+/** What the form works out from an answer rather than asking: the place from the ZIP code, the industry from the NAICS code, the age of the business from its formation date. */
+const DERIVED = ["state", "city", "county", "industry", "activities", "businessAgeYears"];
 
 /**
  * Inputs a rule reads that the form cannot ask yet, so a plan cannot depend on them. The list is checked both ways:
@@ -14,8 +14,6 @@ const NOT_ASKED = [
   "alcoholActivity",
   "buildingUse",
   "buildingYearBuilt",
-  "businessAgeYears",
-  "businessPropertyValueUsd",
   "californiaDoingBusiness",
   "californiaFictitiousNameFiledOn",
   "californiaFreelanceContractTotalUsd",
@@ -36,16 +34,12 @@ const NOT_ASKED = [
   "firstTaxYearStartDate",
   "floorAreaSqFt",
   "formationState",
-  "hasAutomatedPayrollSystem",
   "hasCaliforniaNotifiableDataBreach",
-  "hasQualifiedRetirementPlan",
-  "inUnincorporatedArea",
   "licenseClass",
   "multistate",
   "placerTotCollectedPriorFiscalYearUsd",
   "projectTypes",
   "projectValueUsd",
-  "quarterlyPayrollUsd",
 ];
 
 describe("the form and the rules' inputs", () => {

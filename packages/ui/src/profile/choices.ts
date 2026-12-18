@@ -136,8 +136,8 @@ const SPECS = {
   zip: zipCode("zip"),
   /** `undefined` means none chosen. */
   entityType: oneOf("type", ENTITY_TYPES),
-  /** NAICS code of the business, 2 to 6 digits (fewer while it is being typed), or "" for none. */
-  naics: text("naics", (raw) => (/^\d{1,6}$/.test(raw) ? raw : undefined)),
+  /** NAICS code of the business, 2 to 6 digits, or "" for none. */
+  naics: text("naics", (raw) => (/^\d{2,6}$/.test(raw) ? raw : undefined)),
   profession: oneOf("profession", PROFESSIONS),
   llcTaxClassification: oneOf("llcTax", LLC_TAX_CLASSIFICATIONS),
   /** False for a business that has not been formed yet (the default). */
@@ -154,6 +154,8 @@ const SPECS = {
   annualNetIncome: number("netIncome"),
   largestContractorPaymentUsd: number("contractor"),
   priorYearPayrollTaxLiability: number("priorTax"),
+  businessPropertyValueUsd: number("propertyValue"),
+  quarterlyPayrollUsd: number("quarterlyPayroll"),
   /** 1 to 12. */
   fiscalYearEndMonth: number("fiscalMonth", { whole: true, range: [1, 12] }),
   /** Each yes/no detail is `true` (yes), `false` (no) or `undefined` (not answered yet). */
@@ -164,6 +166,9 @@ const SPECS = {
   hasSignage: answer("signage"),
   foodService: answer("food"),
   sCorpElection: answer("sElection"),
+  inUnincorporatedArea: answer("unincorporated"),
+  hasAutomatedPayrollSystem: answer("autoPayroll"),
+  hasQualifiedRetirementPlan: answer("retirementPlan"),
 } as const;
 
 type Specs = typeof SPECS;

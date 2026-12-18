@@ -86,6 +86,7 @@ describe("tree shaking", () => {
   });
 
   it("stays small for one component", async () => {
-    expect((await bundleOf(["LaunchList"])).length).toBeLessThan(44_000);
+    // LaunchList carries the shared filter bar (search, level and facet filters), which is most of its size
+    expect((await bundleOf(["LaunchList"])).length).toBeLessThan(52_000);
   });
 });

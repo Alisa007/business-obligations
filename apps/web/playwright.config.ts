@@ -12,6 +12,8 @@ const HOST_RULES = "MAP bo.test 127.0.0.1, MAP posthog.test 127.0.0.1";
  */
 export default defineConfig({
   testDir: "./e2e",
+  // One picture per screen, without the browser and system in its name (the pictures are made on Linux).
+  snapshotPathTemplate: "{testDir}/{testFileName}-snapshots/{arg}{ext}",
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,

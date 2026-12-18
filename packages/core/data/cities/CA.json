@@ -2021,7 +2021,8 @@
         "description": "Get a city business license for covered activity in Carlsbad. This includes a business based in the city and outside businesses that conduct covered work in the city. Use the new license application; the anniversary-month schedule is for renewals.",
         "sources": [
           "carlsbadca-5e365",
-          "ca-19984f"
+          "ca-19984f",
+          "carlsbad-bl-qa"
         ],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
@@ -2035,7 +2036,11 @@
         "verified": {
           "on": "2026-12-13"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "processingTime": "Approval takes about 4 to 6 weeks",
+        "processing": {
+          "days": 42
+        }
       },
       {
         "id": "business-license",
@@ -8292,6 +8297,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Apply online for a Huntington Beach home-based business license",
+        "category": "permit",
+        "description": "Huntington Beach offers an online Home Based Business License application for people who live in the city and have no physical business location outside their residence. You must accept the home occupation conditions, then complete and upload the Application for Home Based Business License. The page states no fee. For other situations, call or email the license office.",
+        "authority": "City of Huntington Beach Community Development",
+        "sources": [
+          "hb-home-based-app"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -9224,6 +9264,41 @@
           "on": "2026-12-16"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Submit a Home Occupation Application in Lancaster",
+        "category": "permit",
+        "description": "Lancaster's FAQ says a business based out of a residence in the city, or a mobile business, must complete a Home Occupation Application and submit it with the Business License Application. Get both from the Planning Department, 661-723-6095. The FAQ states no fee for the home occupation application.",
+        "authority": "City of Lancaster Planning Department",
+        "sources": [
+          "lancaster-faq"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -14300,6 +14375,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Submit a Home Occupation Permit and floor plan in Palmdale",
+        "category": "permit",
+        "description": "Palmdale's business license page says home-based businesses in the city must submit a Home Occupation Permit and a floor plan in addition to the Business License application. Apply for the license online at the city's license portal. The page says payment is not required until the application is reviewed and approved, and it states no fee for the home occupation permit.",
+        "authority": "City of Palmdale Economic & Community Development",
+        "sources": [
+          "palmdale-bl-home"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -20304,6 +20414,41 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Add the Home Occupation Form in Santa Maria",
+        "category": "permit",
+        "description": "Santa Maria's business license steps say that if you live in the city and your business address is your home, you also complete the Home Occupation Form with the Business License Application and Storm Water Form. Planning reviews the application for zoning before any building inspection. The page says zoning fees are due when you submit, and this record states no amount.",
+        "authority": "City of Santa Maria Planning Division",
+        "sources": [
+          "santamaria-bl-steps"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -22244,6 +22389,41 @@
           "on": "2026-12-16"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get a Home Occupation Permit in Vacaville",
+        "category": "permit",
+        "description": "Vacaville's guide to starting a business says that if you operate from a residential address, you also need a Home Occupation Permit. Contact the Planning Division at 707-449-5140 to confirm zoning requirements before you apply. The guide states no fee for the permit.",
+        "authority": "City of Vacaville Planning Division",
+        "sources": [
+          "vacaville-start"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -41691,6 +41871,41 @@
           "on": "2026-12-16"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Apply for a Gilroy Home Occupation Permit",
+        "category": "permit",
+        "description": "Gilroy lists a Home Occupation Permit among its special zoning application forms. The Planning Division takes new applications through the city's online permit system, GO Permit. Call 408-846-0440 to ask whether your home business needs one. The page points to the city's planning fee schedule, effective July 1, 2026, and this record states no amount.",
+        "authority": "City of Gilroy Planning Division",
+        "sources": [
+          "gilroy-planning-apps"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -42387,6 +42602,41 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get a Petaluma Home Occupation Permit",
+        "category": "permit",
+        "description": "Petaluma says you need a Home Occupation Permit to run a business from your own or someone else's home, including services, selling products made elsewhere and making products. Download the General Application and the Home Occupation Permit Application, and register for a free account in the city's Permits & Planning Hub before you submit. The city says it can be issued the same day for most businesses with an approved license, and is issued once unless your location or operations change. The page points to the city's fee schedule for the cost and states no amount.",
+        "authority": "City of Petaluma Planning Division",
+        "sources": [
+          "petaluma-hop"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -63841,6 +64091,55 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "alturas-city-building-route",
+        "title": "Check the Alturas city building permit",
+        "category": "permit",
+        "authority": "City of Alturas",
+        "description": "For covered construction inside Alturas, use the City Building & Safety office and its building permit application. For work outside the city, confirm the separate Modoc County path.",
+        "sources": [
+          "alturas-city-building-office",
+          "alturas-city-building-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "construction",
+                    "remodeling"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "236",
+                    "237",
+                    "238"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -69975,6 +70274,41 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "dunsmuir-commercial-cannabis-permit",
+        "title": "Check Dunsmuir’s commercial cannabis permits and fees",
+        "category": "license",
+        "authority": "City of Dunsmuir",
+        "description": "For covered commercial cannabis activity, use the City application for your business type and check separate state licensing. The City lists a $1,500 application fee and $6,000 deposit; it separately lists a $460 annual renewal fee and $552 annual regulatory license fee. Confirm which charges apply to your permit.",
+        "sources": [
+          "dunsmuir-commercial-cannabis-forms"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-cannabis",
+                "cannabis"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -70938,6 +71272,55 @@
           "on": "2026-12-13"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "etna-building-application-route",
+        "title": "Check Etna’s building permit routing",
+        "category": "permit",
+        "authority": "City of Etna",
+        "description": "Start with Etna Public Works for covered construction. The City lists Planning separately and links its Building Permits form to the Siskiyou County application page. Confirm city land-use clearance and the correct filing office before submitting plans.",
+        "sources": [
+          "etna-city-public-works",
+          "etna-city-forms-building"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "construction",
+                    "remodeling"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "236",
+                    "237",
+                    "238"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -71564,6 +71947,43 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "fort-jones-commercial-use-path",
+        "title": "Check Fort Jones commercial use approval",
+        "category": "permit",
+        "authority": "Town of Fort Jones",
+        "description": "Before opening or changing a physical commercial use, ask Town Planning which approval applies. The Town publishes separate conforming-use and commercial-use forms. Its documented food-processing example used the conforming form rather than a conditional or nonconforming permit; do not assume that outcome for other sites.",
+        "sources": [
+          "fort-jones-commercial-use-forms",
+          "fort-jones-conforming-use-example"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "business-relocation",
+                "remodeling",
+                "commercial-property-leasing"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -72748,6 +73168,53 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "guadalupe-remodel-fire-review",
+        "title": "Check Guadalupe fire sign-off for a cannabis retail remodel",
+        "category": "permit",
+        "authority": "City of Guadalupe",
+        "description": "For a cannabis retail remodel, confirm with City Building and Fire whether an inspection is required before occupancy. In the City’s documented 2024 retail project, Fire inspected after the completed remodel and signed off before the City issued occupancy and the business license. That example is not a blanket inspection rule for new business licenses.",
+        "sources": [
+          "guadalupe-cannabis-remodel-report",
+          "guadalupe-fire-department"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "all": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "cannabis",
+                    "commercial-cannabis"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "remodeling"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -74406,6 +74873,55 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "ione-building-application-route",
+        "title": "Check Ione’s city building permit packet",
+        "category": "permit",
+        "authority": "City of Ione",
+        "description": "For projects requiring a building permit inside Ione, use the City’s building application and submittal checklist. Confirm the plans and any separate city planning review required for the proposed use. Amador County’s general building permit portal serves unincorporated areas.",
+        "sources": [
+          "ione-city-building-packet",
+          "amador-building-unincorporated"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "construction",
+                    "remodeling"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "236",
+                    "237",
+                    "238"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -81401,6 +81917,54 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "rio-dell-building-route",
+        "title": "Check Rio Dell building permits and plan review",
+        "category": "permit",
+        "authority": "City of Rio Dell",
+        "description": "Use the City Building Department for covered work. The City applies the 2025 California Building Standards Codes to new permit and plan-review applications from January 1, 2026, including building, electrical, mechanical, plumbing, energy and fire review as applicable.",
+        "sources": [
+          "rio-dell-building-department"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "construction",
+                    "remodeling"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "236",
+                    "237",
+                    "238"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -81965,6 +82529,55 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "rolling-hills-building-review",
+        "title": "Check Rolling Hills planning and building approval",
+        "category": "permit",
+        "authority": "City of Rolling Hills",
+        "description": "For work that needs a building permit, ask the City about planning approval and the Rolling Hills Community Association review. Los Angeles County Building and Safety lists Rolling Hills as a contract city. Confirm the assigned plan review and inspection office before filing. Do not use the Rolling Hills Estates application.",
+        "sources": [
+          "rolling-hills-building-county",
+          "rolling-hills-housing-element"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "construction",
+                    "remodeling"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "236",
+                    "237",
+                    "238"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ],
     "idPrefix": "rolling-hills"
@@ -85280,17 +85893,59 @@
     "idPrefix": "tehama",
     "items": [
       {
-        "template": "city-ca-building-permit",
+        "id": "building-permit",
+        "title": "Check Tehama site and flood review before a building permit",
+        "category": "permit",
+        "authority": "City of Tehama",
+        "description": "For work requiring a building permit in the City of Tehama, obtain the City Clerk’s site-plan and flood-elevation approval first. The Tehama County Building Department then issues the permit.",
         "sources": [
-          "tehama-77c48"
-        ]
+          "tehama-planning-routing"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "construction",
+                    "remodeling"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "236",
+                    "237",
+                    "238"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       },
       {
         "id": "contractor-business-license",
-        "title": "Obtain a City of Tehama business license for contracting work",
-        "category": "license",
+        "title": "Check separate county or trade credentials for Tehama contracting",
+        "category": "permit",
         "authority": "City of Tehama",
-        "description": "The city's flood and property repair guidance requires contractors to have a City of Tehama business license as well as the applicable county or trade credentials. Confirm the license procedure with City Hall.",
+        "description": "The City’s flood and repair guidance also calls for contractors to be licensed or registered with Tehama County as applicable. Check those credentials separately. The City business license named in that guidance is the ordinary City of Tehama business license, not a second city license.",
         "sources": [
           "ca-481fe3"
         ],
@@ -85316,9 +85971,10 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18",
+          "level": "check"
         },
-        "obligationType": "business_license"
+        "obligationType": "other"
       },
       {
         "id": "business-license",

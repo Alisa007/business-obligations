@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { H1, Paragraph, ScrollView, Tabs, Text, XStack, YStack } from "tamagui";
+import { H1, Paragraph, Text, XStack, YStack } from "tamagui";
 import { DISCLAIMER } from "business-obligations";
 import {
-  Chip,
   CalendarDownload,
   ExternalLink,
   LaunchList,
@@ -15,7 +14,9 @@ import {
   needsProfession,
   profileFromChoices,
   todayIso,
+  SegmentedTabs,
   SidebarLayout,
+  TabPanel,
   ThemeToggle,
   useBeforePaint,
   useHydrated,
@@ -173,6 +174,8 @@ export function Playground() {
             done={done}
             summary={false}
             onToggle={toggle}
+            filters={filters}
+            onFilters={setFilters}
           />
         );
       case "items":
@@ -208,10 +211,9 @@ export function Playground() {
       }
     >
       <YStack gap="2.5" alignItems="flex-start" width="100%" maxWidth={720}>
-        <a href="https://businessobligations.com">
-          <Chip tone="info" outline>
-            Compliance planning, simplified
-          </Chip>
+        <a href="https://businessobligations.com" className="eyebrow">
+          <span className="eyebrow-dot" aria-hidden />
+          Compliance planning, made simple
         </a>
         <H1
           fontSize={{ default: "2xl", md: "3xl" }}
@@ -261,50 +263,25 @@ export function Playground() {
           {data && (
             <>
               <ResultSummary data={data} tab={tab} done={done} />
-              <Tabs
-                value={tab}
-                onValueChange={(v) => {
-                  setTab(v as TabId);
-                  analytics.track("tab_viewed", { tab: v });
-                }}
-                orientation="horizontal"
-                flexDirection="column"
-                gap="3"
-              >
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} flexGrow={0}>
-                  <Tabs.List borderBottomWidth={1} borderColor="border-color" borderRadius={0} gap="1">
-                    {TABS.map(([id, label]) => {
-                      const active = id === tab;
-                      const count = id === "items" ? data.ongoing.length : undefined;
-                      return (
-                        <Tabs.Tab
-                          key={id}
-                          value={id}
-                          flexShrink={0}
-                          backgroundColor="transparent"
-                          borderWidth={0}
-                          borderRadius={0}
-                          borderBottomWidth={2}
-                          borderBottomColor={active ? "accent-background" : "transparent"}
-                          marginBottom={-1}
-                          paddingHorizontal="3"
-                          gap="1.5"
-                        >
-                          <Text
-                            whiteSpace="nowrap"
-                            fontWeight={active ? "700" : "500"}
-                            color={active ? "color" : "placeholder-color"}
-                          >
-                            {label}
-                          </Text>
-                          {count !== undefined && <Chip>{count}</Chip>}
-                        </Tabs.Tab>
-                      );
-                    })}
-                  </Tabs.List>
-                </ScrollView>
-                <Tabs.Content value={tab}>{renderView()}</Tabs.Content>
-              </Tabs>
+              <YStack gap="3">
+                <SegmentedTabs
+                  label="Results"
+                  idPrefix="results"
+                  value={tab}
+                  tabs={TABS.map(([id, label]) => ({
+                    id,
+                    label,
+                    badge: id === "items" ? data.ongoing.length : undefined,
+                  }))}
+                  onChange={(id) => {
+                    setTab(id);
+                    analytics.track("tab_viewed", { tab: id });
+                  }}
+                />
+                <TabPanel tab={tab} idPrefix="results">
+                  {renderView()}
+                </TabPanel>
+              </YStack>
             </>
           )}
         </YStack>

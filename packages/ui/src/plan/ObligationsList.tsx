@@ -1,20 +1,14 @@
 import type { ComplianceItem } from "business-obligations";
-import { Button, Input, Text, XStack, YStack } from "tamagui";
+import { Text, XStack, YStack } from "tamagui";
 import { WithLocale, useI18n } from "../i18n/context";
 import type { Messages } from "../i18n/messages";
-import { Disclosure } from "../shared/Disclosure";
 import { Chip } from "../shared/primitives";
 import { CompactGroup, type LevelLink } from "./CompactGroup";
 import { ConditionChip } from "./ConditionChip";
 import { ObligationCard } from "./ObligationCard";
 import { isSoon } from "./items";
-import {
-  JURISDICTIONS,
-  NO_OBLIGATION_FILTERS,
-  filterObligations,
-  itemMatches,
-  type ObligationFilters,
-} from "./filters";
+import { FilterBar } from "./FilterBar";
+import { JURISDICTIONS, filterObligations, itemMatches, withLevel, type ObligationFilters } from "./filters";
 
 /**
  * An item that is not in the list now, but would be if details left blank turned out a certain way: for each such
@@ -105,8 +99,9 @@ function ObligationsListBody({
     new Intl.DateTimeFormat(tag, { month: "long", year: "numeric", timeZone: "UTC" }).format(
       new Date(`${iso}T00:00:00Z`),
     );
-  const filtered = filterObligations(items, filters);
-  const shownConditional = conditional.filter(({ item }) => itemMatches(item, filters));
+  const level = withLevel([...items, ...conditional.map(({ item }) => item)], filters);
+  const filtered = filterObligations(items, level);
+  const shownConditional = conditional.filter(({ item }) => itemMatches(item, level));
   // The first obligation shown starts open, so the list opens on an example of what a card holds.
   const firstId =
     groupBy === "date"
@@ -117,54 +112,14 @@ function ObligationsListBody({
             : filtered.filter((item) => item.jurisdiction === level).sort(dueOrder),
         )[0]?.id;
   const titleById = new Map(items.map((item) => [item.id, item.title]));
-  const count = (jurisdiction: string) =>
-    items.filter((item) => itemMatches(item, { ...filters, jurisdiction })).length;
-  const conditionalCount = (jurisdiction: string) =>
-    shownConditional.filter(({ item }) => item.jurisdiction === jurisdiction).length;
-  const availableJurisdictions = JURISDICTIONS.filter(
-    (jurisdiction) =>
-      items.some((item) => item.jurisdiction === jurisdiction) ||
-      conditional.some(({ item }) => item.jurisdiction === jurisdiction),
-  );
-  const hasFilters = filters.jurisdiction !== "all" || filters.query !== "";
-  const clearFilters = () => {
-    onFilters({ ...NO_OBLIGATION_FILTERS });
-  };
   return (
     <YStack gap="3">
-      <XStack gap="3" flexWrap="wrap" alignItems={"flex-end"}>
-        <Input
-          flex={1}
-          flexBasis={220}
-          placeholder={m.searchObligations}
-          aria-label={m.searchObligations}
-          value={filters.query}
-          onChangeText={(query) => {
-            onFilters({ ...filters, query });
-          }}
-        />
-      </XStack>
-      <XStack gap="1.5" flexWrap="wrap">
-        {(["all", ...availableJurisdictions] as const).map((key) => (
-          <Button
-            key={key}
-            size="sm"
-            theme={filters.jurisdiction === key ? "accent" : undefined}
-            disabled={count(key) + conditionalCount(key) === 0 && key !== "all"}
-            onPress={() => {
-              onFilters({ ...filters, jurisdiction: key });
-            }}
-            aria-pressed={filters.jurisdiction === key}
-          >
-            {key === "all" ? m.all : m.jurisdictions[key]} {count(key)}
-          </Button>
-        ))}
-        {hasFilters && (
-          <Button size="sm" onPress={clearFilters} marginLeft="auto">
-            {m.clearFilters}
-          </Button>
-        )}
-      </XStack>
+      <FilterBar
+        items={items}
+        more={conditional.map(({ item }) => item)}
+        filters={filters}
+        onFilters={onFilters}
+      />
       {groupBy === "date" && (
         <Text fontSize="sm" color="placeholder-color">
           {m.dateNote}
@@ -226,31 +181,28 @@ function ObligationsListBody({
                   {shownConditional.length}
                 </Chip>
               </XStack>
-              {/* closed until opened, but in the page: the cards are many and only some will apply */}
-              <Disclosure label={m.showConditional(shownConditional.length)}>
-                <Text fontSize="sm" color="placeholder-color" paddingTop="2" paddingBottom="2">
-                  {m.conditionalNote}
-                </Text>
-                <YStack gap="3">
-                  {[...shownConditional]
-                    .sort((a, b) => dueOrder(a.item, b.item))
-                    .map(({ item, when }) => (
-                      <YStack key={item.id} opacity={0.8}>
-                        <ObligationCard
-                          item={item}
-                          asOf={asOf}
-                          titleOf={(id) => titleById.get(id)}
-                          showLevel
-                          note={
-                            <XStack gap="1.5" flexWrap="wrap">
-                              <ConditionChip when={when} onEditField={onEditField} />
-                            </XStack>
-                          }
-                        />
-                      </YStack>
-                    ))}
-                </YStack>
-              </Disclosure>
+              <Text fontSize="sm" color="placeholder-color" paddingTop="1" paddingBottom="2">
+                {m.conditionalNote}
+              </Text>
+              <YStack gap="3">
+                {[...shownConditional]
+                  .sort((a, b) => dueOrder(a.item, b.item))
+                  .map(({ item, when }) => (
+                    <YStack key={item.id} opacity={0.8}>
+                      <ObligationCard
+                        item={item}
+                        asOf={asOf}
+                        titleOf={(id) => titleById.get(id)}
+                        showLevel
+                        note={
+                          <XStack gap="1.5" flexWrap="wrap">
+                            <ConditionChip when={when} onEditField={onEditField} />
+                          </XStack>
+                        }
+                      />
+                    </YStack>
+                  ))}
+              </YStack>
             </YStack>
           )}
         </>

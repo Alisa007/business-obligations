@@ -1,34 +1,126 @@
 "use client";
 
-import { Paragraph, Text, YStack } from "tamagui";
-import { Collapse, ExternalLink, ObligationsSummary, PlanSummary, formatDate } from "business-obligations-ui";
+import { Paragraph, Text, XStack, YStack } from "tamagui";
+import {
+  Chip,
+  Collapse,
+  ExternalLink,
+  ObligationsSummary,
+  PlanSummary,
+  formatDate,
+  formatMoney,
+  getMessages,
+} from "business-obligations-ui";
 import { summarize, type Analysis } from "../lib/plan";
-import { ListRow, Muted } from "./ui";
+import { Muted } from "./ui";
 
 // ---- What-if ----
+
+const MONEY_FIELDS = new Set([
+  "annualPayroll",
+  "annualRevenue",
+  "annualNetIncome",
+  "largestContractorPaymentUsd",
+  "projectValueUsd",
+]);
+const FIELD_NAMES = getMessages("en").fields;
+
+/** "employeeCount" as "Number of employees": the package's own name for the input, or the key spaced out. */
+const fieldName = (field: string) => {
+  const name = FIELD_NAMES[field] ?? field.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
+  return name.charAt(0).toUpperCase() + name.slice(1);
+};
+
+/** A value as a person would say it: yes or no, a dollar amount, a number with its separators. */
+const showValue = (field: string, value: unknown): string => {
+  if (typeof value === "boolean") {
+    return value ? "Yes" : "No";
+  }
+  if (typeof value === "number") {
+    return MONEY_FIELDS.has(field) ? formatMoney(value) : value.toLocaleString("en-US");
+  }
+  return typeof value === "string" ? value : JSON.stringify(value);
+};
+
+function Delta({ added, removed }: { added: number; removed: number }) {
+  return (
+    <XStack gap="1.5" alignItems="center" flexWrap="wrap">
+      {added > 0 && (
+        <Chip tone="good" outline>
+          +{added} added
+        </Chip>
+      )}
+      {removed > 0 && (
+        <Chip tone="bad" outline>
+          −{removed} removed
+        </Chip>
+      )}
+    </XStack>
+  );
+}
 
 export function WhatIfView({ data }: { data: Analysis }) {
   const { sensitivity } = data.analysis;
   return (
     <YStack gap="3">
-      <Muted>Inputs you left at their defaults, and what would change if they differed.</Muted>
+      <Muted>
+        Details you left blank are filled in with a typical value. Here is what would change in your list if
+        they were different.
+      </Muted>
       {sensitivity.length === 0 ? (
         <Muted>Nothing changes with these inputs.</Muted>
       ) : (
-        <YStack>
+        <YStack gap="3">
           {sensitivity.map((s) => (
-            <ListRow key={s.field} columnGap="4">
-              <Text flex={1} flexBasis={200} minWidth={0}>
-                {s.field} (now {JSON.stringify(s.current)})
-              </Text>
-              <YStack flex={1} flexBasis={200} minWidth={0}>
-                {s.changes.slice(0, 4).map((c) => (
-                  <Text key={JSON.stringify(c.value)}>
-                    {JSON.stringify(c.value)}: +{c.added.length} / −{c.removed.length}
+            <YStack
+              key={s.field}
+              render="section"
+              aria-label={fieldName(s.field)}
+              borderWidth={1}
+              borderColor="border-color"
+              borderRadius="lg"
+              overflow="hidden"
+            >
+              <XStack
+                gap="2"
+                alignItems="center"
+                justifyContent="space-between"
+                flexWrap="wrap"
+                paddingHorizontal="3"
+                paddingVertical="2.5"
+                backgroundColor="color-2"
+              >
+                <Text fontWeight="700">{fieldName(s.field)}</Text>
+                <Text fontSize="sm" color="placeholder-color">
+                  Now:{" "}
+                  <Text fontWeight="600" color="color">
+                    {showValue(s.field, s.current)}
                   </Text>
+                </Text>
+              </XStack>
+              <YStack>
+                {s.changes.slice(0, 4).map((c, index) => (
+                  <XStack
+                    key={JSON.stringify(c.value)}
+                    gap="2"
+                    columnGap="4"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    flexWrap="wrap"
+                    paddingHorizontal="3"
+                    paddingVertical="2.5"
+                    borderTopWidth={index === 0 ? 0 : 1}
+                    borderColor="border-color"
+                  >
+                    <Text>
+                      <Text color="placeholder-color">If </Text>
+                      <Text fontWeight="600">{showValue(s.field, c.value)}</Text>
+                    </Text>
+                    <Delta added={c.added.length} removed={c.removed.length} />
+                  </XStack>
                 ))}
               </YStack>
-            </ListRow>
+            </YStack>
           ))}
         </YStack>
       )}
