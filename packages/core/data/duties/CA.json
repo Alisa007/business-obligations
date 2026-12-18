@@ -978,8 +978,8 @@
     "title": "Check California mattress recycling charges and take-back",
     "category": "recordkeeping",
     "authority": "CalRecycle",
-    "description": "On covered mattress sales to California consumers, use the approved recycling charge and show it separately on the receipt. When delivering a new mattress, offer to take back the used mattress at no extra charge, subject to applicable exceptions. For common-carrier deliveries, offer to arrange take-back within 30 days of delivery; for your own or contracted delivery, offer take-back at delivery.",
-    "sources": ["ca-470ccd"],
+    "description": "On covered California sales, charge $18 per mattress, futon or foundation sold from April 1, 2026; itemize it without sales tax and remit it to the Mattress Recycling Council. When delivering a new mattress, offer free used-mattress take-back at delivery or, for a common carrier, arrange it within 30 days, subject to exceptions.",
+    "sources": ["mattress-current-recycle-fee", "ca-470ccd"],
     "appliesWhen": {
       "field": "activities",
       "op": "in",
@@ -989,7 +989,7 @@
       "frequency": "ongoing"
     },
     "verified": {
-      "on": "2026-12-15",
+      "on": "2026-12-18",
       "level": "page_only"
     }
   },
@@ -3430,6 +3430,222 @@
       "op": "in",
       "value": [
         "ca-cbep-manufacturer"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "mattress-retailer-registration",
+    "title": "Register California mattress retail sales for recycling",
+    "category": "registration",
+    "authority": "CalRecycle",
+    "description": "Retailers selling mattresses in or into California must register with an approved Mattress Recycling Organization, currently the Mattress Recycling Council. This is separate from CDTFA registration.",
+    "sources": [
+      "ca-470ccd"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "new-mattress-retail"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-mattress-producer-plan",
+    "title": "Join an approved California mattress stewardship plan",
+    "category": "registration",
+    "authority": "CalRecycle",
+    "description": "Manufacturers offering or selling mattresses in or into California must participate in an approved plan. Most register with the Mattress Recycling Council; eligible manufacturers can seek approval for their own plan. Direct consumer sales also carry retailer duties.",
+    "sources": [
+      "ca-470ccd"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-mattress-producer"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-mattress-material-report",
+    "title": "File the California mattress recovery report",
+    "category": "filing",
+    "authority": "CalRecycle",
+    "description": "Covered mattress recyclers, renovators and solid waste facilities file by May 1 with CalRecycle and the mattress recycling organization. Report mattress activity for the previous calendar year through the state reporting system.",
+    "sources": [
+      "mattress-waste-annual-report"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-mattress-waste-reporting-facility"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-carpet-manufacturer-plan",
+    "title": "Participate in California carpet stewardship as a manufacturer",
+    "category": "registration",
+    "authority": "CalRecycle",
+    "description": "Carpet manufacturers selling or offering carpet in or into California must participate in an approved Carpet Stewardship Plan, individually or through a stewardship organization. This is separate from passing the assessment through invoices.",
+    "sources": [
+      "ca-b9e1b4"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-carpet-manufacturer"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-carpet-compliant-suppliers",
+    "title": "Check California carpet suppliers for stewardship compliance",
+    "category": "recordkeeping",
+    "authority": "CalRecycle",
+    "description": "Retailers and distributors selling covered carpet to California consumers must monitor CalRecycle’s compliant manufacturers list and source from compliant manufacturers, including for online sales. This is separate from itemizing the assessment.",
+    "sources": [
+      "carpet-current-compliant-makers"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "covered-carpet-retail"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-paint-manufacturer-stewardship",
+    "title": "Participate in California architectural paint stewardship",
+    "category": "registration",
+    "authority": "CalRecycle",
+    "description": "Manufacturers offering covered architectural paint in or into California must participate in a CalRecycle-approved program, individually or through a stewardship organization. Retail brand-list monitoring does not establish manufacturer participation.",
+    "sources": [
+      "ca-c81413"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-architectural-paint-manufacturer"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-crv-third-party-plastic-proof",
+    "title": "Prepare third-party recycled-plastic proof for California CRV containers",
+    "category": "filing",
+    "authority": "CalRecycle",
+    "description": "Starting March 1, 2028, covered beverage manufacturers must provide CalRecycle evidence that postconsumer recycled plastic content can be validated and has been validated by a third party. This adds to the existing March 1 content report.",
+    "sources": [
+      "sb633-chaptered"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-crv-plastic-beverage-manufacturer-report"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cbep-battery-chemistry-label",
+    "title": "Identify the manufacturer and battery chemistry on covered California products",
+    "category": "recordkeeping",
+    "authority": "CalRecycle",
+    "description": "Covered battery-embedded product manufacturers must mark the product with their name or brand and identify battery chemistry on the product or the manufacturer’s website. This is separate from notices to retailers and the annual report.",
+    "sources": [
+      "cbep-labeling"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cbep-manufacturer"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-covered-video-display-report",
+    "title": "File the California covered video display device report",
+    "category": "filing",
+    "authority": "CalRecycle",
+    "description": "Manufacturers selling covered video display devices in California report prior-year data to CalRecycle by July 1 each year, using a separate Form 242 for each brand. Do not confuse this with the battery-product report that starts in 2027.",
+    "sources": [
+      "cbep-manufacturer"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-covered-video-display-manufacturer"
       ]
     },
     "schedule": {

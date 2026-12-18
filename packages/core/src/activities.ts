@@ -310,6 +310,11 @@ export const ACTIVITIES = [
   "ca-ust-installation-certification",
   "ca-winery-land-discharge-annual-report",
   "ca-winery-land-discharge-enrollment",
+  "ca-architectural-paint-manufacturer",
+  "ca-carpet-manufacturer",
+  "ca-covered-video-display-manufacturer",
+  "ca-mattress-producer",
+  "ca-mattress-waste-reporting-facility",
 ] as const;
 
 export type Activity = (typeof ACTIVITIES)[number];
