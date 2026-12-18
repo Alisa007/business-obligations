@@ -17197,6 +17197,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Check San Diego's home occupation rules before you start",
+        "category": "permit",
+        "description": "San Diego's Information Bulletin 540, dated July 2020, says a home occupation that follows the Land Development Code rules does not need a city permit. Those rules include no signs, no loss of required parking, and storage kept indoors and under 1,000 cubic feet. If you cannot follow them, you need a Neighborhood Use Permit. The bulletin says every home occupation needs a City Business Tax License and may need permits from other agencies.",
+        "authority": "City of San Diego Development Services Department",
+        "sources": [
+          "sandiego-ib540"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
