@@ -1674,6 +1674,217 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "berkeley-sugar-sweetened-beverage-distribution",
+        "title": "Check Berkeley’s sugary beverage distribution tax",
+        "category": "filing",
+        "authority": "Berkeley Treasury Division",
+        "description": "Berkeley Measure AA replaces the 1 cent per fluid ounce distribution tax with 2 cents per fluid ounce from April 1, 2027. Check whether your distribution and products are covered, including exemptions for qualifying small retailers and specified products. Use the City’s current distributor remittance instructions; direct-to-consumer retail by itself is not the taxable distribution activity.",
+        "sources": [
+          "berkeley-sugar-sweetened-beverage-distribution-src-1",
+          "berkeley-sugar-sweetened-beverage-distribution-src-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "sugar-sweetened-beverage-distribution"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "berkeley-taxable-district-sales",
+        "title": "Check Berkeley’s April 2027 district sales tax change",
+        "category": "filing",
+        "authority": "California Department of Tax and Fee Administration",
+        "description": "Measure V adds 0.50 percentage points from April 1, 2027. The City projects a combined rate of 10.75%, compared with 10.25% in the January 2027 CDTFA schedule. Confirm the rate for the applicable transaction address and date in CDTFA’s lookup and report through the normal state return, not a separate City return.",
+        "sources": [
+          "berkeley-taxable-district-sales-src-1",
+          "berkeley-taxable-district-sales-src-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "taxable-district-sales"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "berkeley-ride-platform-tax-remittance",
+        "title": "Register and remit Berkeley’s rideshare platform tax",
+        "category": "filing",
+        "authority": "Berkeley Treasury Division",
+        "description": "A transportation network company registers within 30 days of starting and files quarterly, by the last day of the following month. For qualifying trips originating in Berkeley in 2027, the ordinance sets 65.1005 cents for a non-pooled trip and 31.7889 cents per user arranging a qualifying pooled trip. This is the platform’s collection and remittance, not an individual driver’s city filing.",
+        "sources": [
+          "berkeley-ride-platform-tax-remittance-src-1",
+          "berkeley-ride-platform-tax-remittance-src-2",
+          "berkeley-ride-platform-tax-remittance-src-3"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "ride-platform-tax-remittance"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "berkeley-paid-parking-lot-operation",
+        "title": "Collect and remit Berkeley’s parking space rental tax",
+        "category": "filing",
+        "authority": "Berkeley Treasury Division",
+        "description": "For a covered paid parking lot, collect 10% of taxable gross parking rent from customers. Use the City’s monthly remittance form and remit by the last day of the following month. This is separate from business license tax and does not apply just because a business has a free customer lot.",
+        "sources": [
+          "berkeley-paid-parking-lot-operation-src-1",
+          "berkeley-paid-parking-lot-operation-src-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "paid-parking-lot-operation"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "berkeley-utility-supplier-tax-remittance",
+        "title": "File Berkeley utility users tax as a covered supplier",
+        "category": "filing",
+        "authority": "Berkeley Treasury Division",
+        "description": "Covered utility service suppliers or their billing agents collect the City’s utility users tax from customers. The City form lists 7.5% on covered charges. Register before remitting and file monthly by the last day of the following month. A business that only pays the tax on a utility bill does not file as the supplier. Check separate self-remittance rules if gas or electric tax was not fully collected.",
+        "sources": [
+          "berkeley-utility-supplier-tax-remittance-src-1",
+          "berkeley-utility-supplier-tax-remittance-src-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "utility-supplier-tax-remittance"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "berkeley-residential-unit-long-vacancy",
+        "title": "Check Berkeley’s Empty Homes Tax if a unit stays vacant",
+        "category": "filing",
+        "authority": "Berkeley Rent Stabilization Board and Finance Department",
+        "description": "The Rent Board says the tax can apply when a covered residential unit is vacant for more than 182 days in a calendar year, whether consecutive or not. Confirm exemptions and vacancy exclusion periods before assuming tax is owed. The City sends a bill when applicable; appeal a bill within 30 days of the billing statement. This is separate from rent registration.",
+        "sources": [
+          "berkeley-residential-unit-long-vacancy-src-1",
+          "berkeley-residential-unit-long-vacancy-src-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "residential-unit-long-vacancy"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -13010,6 +13221,41 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "oakland-oakland-new-commercial-location-2027",
+        "title": "Check Oakland’s 2028 tax relief for a new 2027 commercial location",
+        "category": "filing",
+        "authority": "Oakland Revenue Management Bureau",
+        "description": "Measure C’s separate new-location exemption may cover eligible 2028 business tax for a qualifying commercial site opened during 2027. Check the purchase or agreement of at least six months, ability to accommodate employees, no physical Oakland location in the prior two tax years, and exclusions such as acquiring an existing business. File timely, keep the account in good standing and pay applicable certificate fees. This is not a 2027 registration waiver.",
+        "sources": [
+          "oakland-oakland-new-commercial-location-2027-src-1",
+          "oakland-oakland-new-commercial-location-2027-src-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "oakland-new-commercial-location-2027"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -18739,6 +18985,40 @@
         },
         "verified": {
           "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "san-francisco-ride-platform-tax-remittance",
+        "title": "Check San Francisco’s congestion mitigation tax on platform rides",
+        "category": "filing",
+        "authority": "San Francisco Treasurer & Tax Collector",
+        "description": "Covered rideshare companies and mobility providers must check San Francisco’s tax on qualifying fares for rides originating in the City, including covered autonomous and private transit services. Use the City’s 1.5% to 3.25% schedule, trip type and applicable outside-city allocation rules. File using the City tax account and instructions; this is not an individual driver’s return.",
+        "sources": [
+          "san-francisco-ride-platform-tax-remittance-src-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "ride-platform-tax-remittance"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
           "level": "check"
         },
         "obligationType": "other"
@@ -66489,6 +66769,41 @@
           "on": "2026-12-13"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "bell-taxable-district-sales",
+        "title": "Check the January 2027 district sales tax rate in Bell",
+        "category": "filing",
+        "authority": "California Department of Tax and Fee Administration",
+        "description": "CDTFA lists a combined rate of 11.25% in the City of Bell from January 1, 2027, up from 10.25%. Confirm the applicable transaction location and date rather than applying the city rate to a whole county or every sale. Report through your ordinary CDTFA return.",
+        "sources": [
+          "bell-taxable-district-sales-src-1",
+          "bell-taxable-district-sales-src-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "taxable-district-sales"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -78269,6 +78584,41 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "lomita-taxable-district-sales",
+        "title": "Check the January 2027 district sales tax rate in Lomita",
+        "category": "filing",
+        "authority": "California Department of Tax and Fee Administration",
+        "description": "CDTFA lists a combined rate of 11.25% in the City of Lomita from January 1, 2027, up from 11.00%. Confirm the applicable transaction location and date rather than applying the city rate to a whole county or every sale. Report through your ordinary CDTFA return.",
+        "sources": [
+          "lomita-taxable-district-sales-src-1",
+          "lomita-taxable-district-sales-src-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "taxable-district-sales"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
