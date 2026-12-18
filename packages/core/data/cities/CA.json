@@ -20492,6 +20492,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Find the right Santa Rosa permit for a home business",
+        "category": "permit",
+        "description": "Santa Rosa allows small home occupations run by someone who lives in the home. Low-impact ones, such as online or phone businesses or tutoring up to two students at a time, need a Zoning Clearance. A business with client visits or up to two non-resident workers typically needs a Minor Conditional Use Permit decided by the Zoning Administrator. Some businesses, such as auto repair, are not allowed at home. Apply through the Planning Application Portal; the page does not state fees.",
+        "authority": "City of Santa Rosa Planning Division",
+        "sources": [
+          "santarosa-home"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
