@@ -12664,6 +12664,42 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get an Oakland Zoning Clearance for your home business",
+        "category": "permit",
+        "description": "Oakland's Planning Department issues a Zoning Clearance to obtain a business license, which covers home-based businesses. Apply online. The city's turnaround table lists same day to up to 10 days. The 2026 to 2027 planning fee schedule lists the Zoning Clearance for Business License at $107.10. Confirm the current fee before you pay.",
+        "authority": "City of Oakland Planning Department",
+        "sources": [
+          "oakland-zc-times",
+          "oakland-zc-fee"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
