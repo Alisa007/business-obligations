@@ -5394,6 +5394,30 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "fire-code-inspection",
+        "title": "Check Escondido Fire's business inspection and permits to operate",
+        "category": "permit",
+        "description": "Escondido Fire Department inspects existing businesses for fire and life safety and requires a range of permits to operate. Its fee list shows a Fire Safety Inspection for annual and new businesses at $150 in a column marked current and $349 in a column marked new, and does not give a date for either. Ask the department which amount applies, and which permits to operate your business needs.",
+        "authority": "Escondido Fire Department",
+        "sources": [
+          "escondido-fire-prev",
+          "escondido-fire-fees"
+        ],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
