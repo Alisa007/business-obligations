@@ -30,6 +30,13 @@ const visit = (node: unknown, onString: (s: string) => void): void => {
   }
 };
 
+/** JSON for embedding in generated code: also escapes characters that could end a script or a line. */
+const js = (value: unknown): string =>
+  JSON.stringify(value).replace(
+    /[<>\u2028\u2029]/g,
+    (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`,
+  );
+
 /** Select profitable shared strings; preserve the shortest codes for frequent values. */
 export function buildTable(docs: unknown[]): string[] {
   const counts = new Map<string, number>();
@@ -128,11 +135,11 @@ export function compactLocalData(root: string): Plugin {
               ? orderStringRegistry(doc as Record<string, string>)
               : undefined;
           const data = encode(registry ?? doc, await load());
-          const payload = JSON.stringify(JSON.stringify(data));
-          const hydrateImport = `import { hydrate } from ${JSON.stringify(path.join(root, "src/data/hydrate.ts"))};`;
+          const payload = js(JSON.stringify(data));
+          const hydrateImport = `import { hydrate } from ${js(path.join(root, "src/data/hydrate.ts"))};`;
           const original = [
             hydrateImport,
-            `import table from ${JSON.stringify(TABLE_MODULE)};`,
+            `import table from ${js(TABLE_MODULE)};`,
             `export default /* @__PURE__ */ hydrate(JSON.parse(${payload}), table);`,
           ].join("\n");
           const candidates = [original];
@@ -157,7 +164,7 @@ export function compactLocalData(root: string): Plugin {
 
 /** A small source map can be cheaper without any shared-table or prefix decoder dependency. */
 export function plainRegistry(registry: Record<string, string>): string {
-  return `export default /* @__PURE__ */ JSON.parse(${JSON.stringify(JSON.stringify(registry))});`;
+  return `export default /* @__PURE__ */ JSON.parse(${js(JSON.stringify(registry))});`;
 }
 
 /** Preserve source lookups while giving adjacent URLs a chance to share host and path prefixes. */
@@ -193,9 +200,9 @@ export function packedMessages(texts: readonly (string | null)[]): string {
   const separators = texts.length < 25 ? ["~"] : ["~", "|", "¦", "⁂"];
   const separator = separators.find((c) => texts.every((text) => !text?.includes(c)));
   if (texts.length === 0 || separator === undefined) {
-    return `JSON.parse(${JSON.stringify(JSON.stringify(texts))})`;
+    return `JSON.parse(${js(JSON.stringify(texts))})`;
   }
-  const plain = `${JSON.stringify(texts.join(separator))}.split(${JSON.stringify(separator)})`;
+  const plain = `${js(texts.join(separator))}.split(${js(separator)})`;
   if (texts.some((text) => text?.startsWith("^"))) {
     return plain;
   }
@@ -218,7 +225,7 @@ export function packedMessages(texts: readonly (string | null)[]): string {
       const prefix = prefixes[i]!;
       return prefix >= minimum ? `^${prefix.toString(36)}:${value.slice(prefix)}` : value;
     });
-    const front = `(()=>{let p="";return ${JSON.stringify(encoded.join(separator))}.split(${JSON.stringify(separator)}).map(s=>{
+    const front = `(()=>{let p="";return ${js(encoded.join(separator))}.split(${js(separator)}).map(s=>{
       if(s[0]==="^"){const i=s.indexOf(":");s=p.slice(0,parseInt(s.slice(1,i),36))+s.slice(i+1);}
       return p=s;
     });})()`;
@@ -235,7 +242,7 @@ export function packedMessages(texts: readonly (string | null)[]): string {
         const prefix = prefixes[i]!;
         return prefix >= minimum ? `^${prefix.toString(36).padStart(2, "0")}${value.slice(prefix)}` : value;
       });
-      const fixedFront = `(()=>{let p="";return ${JSON.stringify(fixed.join(separator))}.split(${JSON.stringify(separator)}).map(s=>
+      const fixedFront = `(()=>{let p="";return ${js(fixed.join(separator))}.split(${js(separator)}).map(s=>
         p=s[0]==="^"?p.slice(0,parseInt(s.slice(1,3),36))+s.slice(3):s);})()`;
       const fixedSize = gzipSync(fixedFront).length;
       if (fixedSize < bytes) {

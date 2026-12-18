@@ -9,7 +9,7 @@ export async function openPlan(page: Page, query = "?zip=78701&type=llc") {
 /** Opens the section of the form called `title` (the ones with an answer in them are open already). */
 export async function openSection(page: Page, title: string) {
   const button = page.getByRole("button", {
-    name: new RegExp(`^${title.replace(/[()]/g, "\\$&")}( \\(\\d+\\))?$`),
+    name: new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}( \\(\\d+\\))?$`),
   });
   if ((await button.getAttribute("aria-expanded")) !== "true") {
     await button.click();
