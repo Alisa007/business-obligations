@@ -13042,6 +13042,29 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "fire-code-inspection",
+        "title": "Pass Oceanside's fire inspection before your business license",
+        "category": "permit",
+        "description": "Oceanside Fire says a successful fire inspection is required to approve and finalize your business license, and the inspection fee is paid with the license fees. Inspectors visit once the premises are ready to open, with tenant work finished and stock in place. An operational permit may also be required depending on the business, and changes to fire sprinklers, alarms or hood suppression systems need a permit. Call 760-435-4101 or request online.",
+        "authority": "Oceanside Fire Department Community Risk Reduction",
+        "sources": [
+          "oceanside-fire-newbiz"
+        ],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -14378,6 +14401,41 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get a Pomona zoning clearance for a home-based business",
+        "category": "permit",
+        "description": "Pomona's Planning Division must issue a zoning clearance, confirming that the business use is legally permitted, before you get a business license. Home-based businesses use a separate Zoning Clearance Application for Home Occupations. The city says the Finance Department usually includes these forms in the business license application. The page states no fee for the clearance.",
+        "authority": "City of Pomona Planning Division",
+        "sources": [
+          "pomona-zoning-clearance"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -20081,6 +20139,41 @@
           "on": "2026-12-16"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Apply for a Santa Clarita Home Occupation Permit",
+        "category": "permit",
+        "description": "Santa Clarita's Planning Division has a Home Occupation Permit application. Under Unified Development Code chapter 17.65, it lists uses subject to approval, such as telecommuting, business and professional offices without regular customer visits, and teaching with no more than five pupils at a time. The form needs the property owner's signature. It is a 2018 version and states no fee, so confirm the current form and fee with the city.",
+        "authority": "City of Santa Clarita Planning Division",
+        "sources": [
+          "santaclarita-hop"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -20491,6 +20584,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Find the right Santa Rosa permit for a home business",
+        "category": "permit",
+        "description": "Santa Rosa allows small home occupations run by someone who lives in the home. Low-impact ones, such as online or phone businesses or tutoring up to two students at a time, need a Zoning Clearance. A business with client visits or up to two non-resident workers typically needs a Minor Conditional Use Permit decided by the Zoning Administrator. Some businesses, such as auto repair, are not allowed at home. Apply through the Planning Application Portal; the page does not state fees.",
+        "authority": "City of Santa Rosa Planning Division",
+        "sources": [
+          "santarosa-home"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },

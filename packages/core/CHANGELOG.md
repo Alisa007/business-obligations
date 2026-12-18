@@ -5,6 +5,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-18
+
 ### Changed
 
 - Removed the per-place data tests (about 30,000 lines); the schema, invariant checks and snapshots cover the data. `CONTRIBUTING.md` says what to test.
@@ -13,6 +15,39 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 - Fixed all open code scanning alerts: generated code escapes `<`, `>` and line separators, `setPath` rejects `__proto__`, `constructor` and `prototype`, and the place-name slug functions no longer use backtracking regexes.
 - Overrode `glob` and `minimatch` to patched versions (dev tooling only).
+
+### Added
+
+- weekly source verification workflow
+
+### Fixed
+
+- **data:** continue California gaps from #269 (Pomona home occupation)
+- **data:** continue California gaps from #269 (Santa Clarita home occupation)
+- **data:** continue California gaps from #269 (Santa Rosa home business)
+- **data:** continue California gaps from #269 (Daly City fire fees)
+- **data:** continue California gaps from #269 (Escondido fire inspection)
+- **data:** continue California gaps from #269 (Pasadena fire prevention)
+- **data:** continue California gaps from #269 (Santa Ana fire services)
+- **data:** continue California gaps from #269 (Fontana fire prevention)
+- **data:** continue California gaps from #269 (Chula Vista fire inspection)
+- **data:** continue California gaps from #269 (Oxnard fire)
+- **security:** resolve code scanning alerts and vulnerable dependencies
+- **data:** continue California gaps from #269 (Fresno County home occupation)
+- **data:** continue California gaps from #269 (Fresno fire prevention)
+- **data:** continue California gaps from #269 (Imperial fire inspection fee)
+- **data:** continue California gaps from #269 (San Jose)
+- **data:** continue California gaps from #269 (Oxnard, San Diego, Oakland, San Bernardino)
+- **data:** verify California and other state compliance rules
+- **data:** continue California gaps from #269 (Long Beach home occupation)
+- **security:** harden jurisdiction normalization and rule patches
+- **data:** continue California gaps from #269
+- **data:** replace six dead official source links
+- **data:** link ten official local filing forms
+- **data:** continue checking California city records
+- **data:** say no general business license was found, not that none exists
+- **data:** update Essex, Knox, Licking, Vermont and Palm Desert records
+- **data:** replace dead official source links and update changed fees
 
 ## [0.24.1] - 2026-12-17
 
