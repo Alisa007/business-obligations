@@ -3655,5 +3655,245 @@
       "on": "2026-12-18",
       "level": "check"
     }
+  },
+  {
+    "id": "ca-waste-tire-hauler-expiration",
+    "title": "Check the California waste tire hauler renewal deadline",
+    "category": "registration",
+    "authority": "CalRecycle",
+    "description": "If registration applies, CalRecycle waste tire hauler registration expires December 31. Renew before hauling in the next calendar year and check vehicle documents and decals. Statutory registration exemptions do not remove manifest duties.",
+    "sources": [
+      "tire-annual-registration"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "used-waste-tire-hauling"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-waste-tire-manifest-deadline",
+    "title": "File California waste tire trip logs on time",
+    "category": "filing",
+    "authority": "CalRecycle",
+    "description": "For covered trips, keep the Comprehensive Trip Log for three years and file the CalRecycle copy within 90 days of initial use. CalRecycle recommends submitting within 14 days; that is not the statutory deadline.",
+    "sources": [
+      "tire-trip-log"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "used-waste-tire-hauling"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-waste-tire-facility-permit",
+    "title": "Check California permits before stockpiling waste tires",
+    "category": "permit",
+    "authority": "CalRecycle",
+    "description": "For 500 or more waste tires at a site, meet storage standards and obtain a facility permit or confirm an exemption or exclusion. The minor tier covers 500 to 4,999; major starts at 5,000.",
+    "sources": [
+      "tire-facility-permit"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-waste-tire-stockpile"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-waste-tire-unregistered-receiver",
+    "title": "Report California waste tires received from an unregistered hauler",
+    "category": "filing",
+    "authority": "CalRecycle",
+    "description": "If an end-use facility takes 10 or more tires from an unregistered hauler, check applicable authorizations and exceptions. When reportable, use CalRecycle Form 204 within 30 days. This is not the normal trip log.",
+    "sources": [
+      "tire-trip-log"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-waste-tire-unregistered-receipt"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-used-oil-collection-center",
+    "title": "Certify a California public used-oil collection center",
+    "category": "registration",
+    "authority": "CalRecycle",
+    "description": "For this voluntary CalRecycle program, certify the location, accept used motor oil free during normal business hours and pay 40 cents per gallon to qualifying do-it-yourselfers on request. The center must accept at least five gallons per person per day.",
+    "sources": [
+      "used-oil-center"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-public-used-oil-collection-center"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-used-oil-generator-incentive",
+    "title": "Register for California’s industrial used-oil incentive",
+    "category": "registration",
+    "authority": "CalRecycle",
+    "description": "Businesses recycling oil from equipment they own or operate can apply with Form 30 and file claims after approval. Use a registered hazardous-waste transporter to a qualifying facility. This is an incentive, not mandatory registration for all shops. Send the oil to an authorized recycler.",
+    "sources": [
+      "used-oil-generator"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-own-equipment-used-oil-incentive"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-nonvisible-report",
+    "title": "Report non-visible pollutants under California’s construction permit",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "Report required non-visible monitoring in SMARTS within 30 days of obtaining analytical results, or within 10 days of obtaining results that exceed an applicable limit or level specified by the permit. Do not use the ordinary field-sampling event clock.",
+    "sources": [
+      "cgp-adopted-sampling"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-nonvisible-monitoring"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-receiving-water-report",
+    "title": "Report California construction receiving-water samples",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "For a Risk Level 3 construction project with receiving-water monitoring, submit those samples in SMARTS within 10 days of the precipitation event. This is separate from runoff field and non-visible pollutant reporting.",
+    "sources": [
+      "cgp-adopted-sampling"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-receiving-water-monitoring"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-dewatering-notice",
+    "title": "Notify California regulators before covered construction dewatering",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "For discharges under Attachment J, notify the Regional Water Board at least 24 hours before planned dewatering. Update the site stormwater plan as required. If a separate dewatering permit applies, use that permit instead.",
+    "sources": [
+      "cgp-dewatering-notice"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-attachment-j-dewatering"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-igp-storm-sample-collection",
+    "title": "Collect California industrial stormwater samples on time",
+    "category": "recordkeeping",
+    "authority": "California State Water Resources Control Board",
+    "description": "Under the industrial permit, generally sample two qualifying events per reporting half and collect within four hours of discharge starting or of the start of operations if discharge began earlier. Apply permit safety exceptions and approved sampling reductions separately.",
+    "sources": [
+      "igp-qualifying-event-monitoring"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-industrial-stormwater-sampling-results"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
   }
 ]

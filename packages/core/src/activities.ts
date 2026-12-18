@@ -315,6 +315,13 @@ export const ACTIVITIES = [
   "ca-covered-video-display-manufacturer",
   "ca-mattress-producer",
   "ca-mattress-waste-reporting-facility",
+  "ca-cgp-attachment-j-dewatering",
+  "ca-cgp-nonvisible-monitoring",
+  "ca-cgp-receiving-water-monitoring",
+  "ca-own-equipment-used-oil-incentive",
+  "ca-public-used-oil-collection-center",
+  "ca-waste-tire-stockpile",
+  "ca-waste-tire-unregistered-receipt",
 ] as const;
 
 export type Activity = (typeof ACTIVITIES)[number];
