@@ -63,6 +63,9 @@ export function changeMatchesItem(c: RuleChange, item: { id: string; state?: str
 
 function setPath(target: Record<string, unknown>, path: string, value: unknown): void {
   const keys = path.split(".");
+  if (keys.some((k) => k === "__proto__" || k === "constructor" || k === "prototype")) {
+    throw new Error(`Unsafe path segment in ${path}`);
+  }
   let cur = target;
   for (const k of keys.slice(0, -1)) {
     const next = cur[k];

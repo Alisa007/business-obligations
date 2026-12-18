@@ -31,7 +31,9 @@ test("no source address is two addresses run together", () => {
   expect(
     [
       ...new Set(
-        urls.filter((url) => runTogether(url) && !KNOWN.includes(url) && !url.includes("web.archive.org")),
+        urls.filter(
+          (url) => runTogether(url) && !KNOWN.includes(url) && new URL(url).hostname !== "web.archive.org",
+        ),
       ),
     ].sort(),
   ).toEqual([]);

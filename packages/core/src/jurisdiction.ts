@@ -57,18 +57,27 @@ export const STATE_FIPS: Readonly<Record<string, string>> = {
   WY: "56",
 };
 
-const slug = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+const trimDashes = (s: string) => {
+  let start = 0;
+  let end = s.length;
+  while (start < end && s[start] === "-") {
+    start++;
+  }
+  while (end > start && s[end - 1] === "-") {
+    end--;
+  }
+  return s.slice(start, end);
+};
+
+const slug = (s: string) => trimDashes(s.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
 
 /** Drops the generic suffix of a county name ("Travis County" and "Travis" are the same county). */
 const countySlug = (s: string) =>
   slug(
     s
-      .replace(/\s+(county|parish|borough|census area|municipality|city and borough)$/i, "")
-      .replace(/\s+county$/i, ""),
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/ (county|parish|borough|census area|municipality|city and borough)$/i, ""),
   );
 
 type PlaceTable = Record<string, { c: Record<string, string>; p: Record<string, string> }>;

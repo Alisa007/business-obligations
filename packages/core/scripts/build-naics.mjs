@@ -10,15 +10,10 @@ if (!file) {
   process.exit(1);
 }
 const unzip = (part) => execFileSync("unzip", ["-p", file, part], { encoding: "utf8", maxBuffer: 1 << 26 });
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", "#39": "'" };
+// One pass, so an escaped entity is never decoded twice and tags never reappear after stripping.
 const text = (xml) =>
-  xml
-    .replace(/<[^>]+>/g, "")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;|&#39;/g, "'")
-    .trim();
+  xml.replace(/<[^>]*>|&(amp|lt|gt|quot|apos|#39);/g, (_, entity) => (entity ? ENTITIES[entity] : "")).trim();
 const strings = [...unzip("xl/sharedStrings.xml").matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => text(m[1]));
 const sheet = unzip("xl/worksheets/sheet1.xml");
 const cell = (row, col) => {
