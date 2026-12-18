@@ -163,7 +163,7 @@ When a fee, deadline, threshold or requirement changes (or is announced), add an
 - A rule must be a **pure function of the profile**. If an obligation depends on a fact the profile does not capture,
   add an input (and to `schema/business-profile.schema.json` and the README table) instead of hedging in the output.
 - Item ids must be stable. Use `state` and `key` on the draft to keep ids stable across profiles.
-- Add tests: a focused test in `test/` and, for data changes, the per-state snapshots update automatically.
+- Add tests: a focused test in `test/` for new behaviour (see [What to test](#what-to-test)). Data changes need no test of their own; the per-state snapshots update automatically.
 
 ## Adding or correcting a profession board
 
@@ -192,6 +192,23 @@ you call a county `none`:
 `none` means all of these were checked. If you checked only some (for example only the personal property return),
 use `unverified` and say in the `note` what was checked and what was not. A test fails if a `none` county's text
 mentions only personal property.
+
+## What to test
+
+Test **behaviour and invariants**, not the data itself. A table of "city X has item Y with this title and URL" only
+restates the JSON, breaks on every correction and says nothing the data checks do not already say.
+
+- **Data changes (a city, county, fee, date, link):** do not write a test. `npm run check` already validates the schema,
+  unique ids, shared texts, sources, dates and translations, and the snapshot diff (`npm run test:update`) shows exactly
+  what the change did to the output. Review that diff instead.
+- **A new kind of rule, condition or schedule, or a bug in the engine:** add one focused test in `test/` that exercises the
+  behaviour with a small profile, ideally against a fixture, not a real place.
+- **A new rule about all data** (every item has a source, no bare domains): write it once as an invariant over the whole
+  data set, not once per place.
+- **A bug that a place exposed:** fix the data, and test the underlying rule only if the engine was wrong.
+
+Do not add per-place or per-state test files (`<place>.test.ts`). If a data change seems to need one, the missing piece is
+usually a schema field or a general check; add that.
 
 ## Adding a city
 
