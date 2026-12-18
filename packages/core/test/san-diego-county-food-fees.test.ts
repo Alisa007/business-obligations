@@ -36,6 +36,16 @@ const facts = [
   [organizer, "two temporary food vendors", "dos o más vendedores temporales", "tempevents"],
   [kitchen, "$673 initial permit; $335", "$673 iniciales y $335", feeSource],
   [restaurant, "$842 (1–10)", "$842 (1–10)", feeSource],
+  [restaurant, "seller’s permit does not transfer", "del vendedor no se transfiere", "changeofownership"],
+  [restaurant, "minor remodels $670", "remodelaciones menores $670", "Fees_Plan_Check"],
+  [restaurant, "Up to three times", "Hasta tres veces", "128218"],
+  [restaurant, "cards last three years", "la tarjeta dura tres años", "foodhandler"],
+  [restaurant, "expiration on your permit", "vencimiento del permiso", "How_to_Read_DEHQ_Permit"],
+  [mobile, "$293 prepackaged", "$293 unidad envasada", "Fees_Plan_Check"],
+  [mobile, "$624 for up to two", "$624 por hasta dos", feeSource],
+  [vendor, "$111 annually", "$111 al año", "128244"],
+  [vendor, "up to two community-event permits", "hasta dos permisos de eventos comunitarios", "128244"],
+  [organizer, "identical event and location only", "solo el mismo evento y lugar", "128244"],
 ] as const;
 
 it.each(facts)(
@@ -49,6 +59,9 @@ it.each(facts)(
       spanish,
     );
     expect([item?.url].flat().some((url) => url?.includes(source))).toBe(true);
+    if (title === restaurant) {
+      expect(item?.penalty).toMatchObject({ basis: "percent", rate: 300 });
+    }
     if (title === vendor) {
       expect(item?.penalty).toMatchObject({ basis: "flat", amount: 204 });
     }
