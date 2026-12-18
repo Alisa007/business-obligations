@@ -241,6 +241,16 @@ export const ACTIVITIES = [
   "petroleum-underground-tank-owner",
   "solid-waste-disposal-facility",
   "volunteer-fire-department-sales",
+  "abc-cocktails-to-go",
+  "abc-manufacturer-sensory-research",
+  "abc-off-sale-merchandising",
+  "abc-type-48-public-premises",
+  "alternative-motor-fuel-fleet-user",
+  "alternative-motor-fuel-vendor",
+  "craft-distiller-type-94",
+  "out-of-state-wine-direct-shipping",
+  "used-vehicle-retail-dealer",
+  "winegrower-certified-market-sales",
 ] as const;
 
 export type Activity = (typeof ACTIVITIES)[number];
