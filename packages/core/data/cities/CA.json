@@ -20082,6 +20082,41 @@
           "on": "2026-12-16"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Apply for a Santa Clarita Home Occupation Permit",
+        "category": "permit",
+        "description": "Santa Clarita's Planning Division has a Home Occupation Permit application. Under Unified Development Code chapter 17.65, it lists uses subject to approval, such as telecommuting, business and professional offices without regular customer visits, and teaching with no more than five pupils at a time. The form needs the property owner's signature. It is a 2018 version and states no fee, so confirm the current form and fee with the city.",
+        "authority": "City of Santa Clarita Planning Division",
+        "sources": [
+          "santaclarita-hop"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
