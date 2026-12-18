@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Button, TamaguiProvider } from "tamagui";
 import { WithLocale, useI18n } from "../i18n/context";
 import { useBeforePaint } from "../shared/hooks";
@@ -38,6 +38,11 @@ export interface ThemeProviderProps {
   defaultPreference?: ThemePreference;
   /** Where the choice is remembered in this browser; `null` to not remember it. */
   storageKey?: string | null;
+  /**
+   * Leave the theme and token CSS out of the page, for an app that generates it at build time and loads it as a
+   * stylesheet (`tamagui generate-css`).
+   */
+  disableInjectCSS?: boolean;
   children: ReactNode;
 }
 
@@ -51,6 +56,7 @@ export function ThemeProvider({
   config,
   defaultPreference = "system",
   storageKey = "bo-theme",
+  disableInjectCSS,
   children,
 }: ThemeProviderProps) {
   const [preference, setPreferenceState] = useState<ThemePreference>(defaultPreference);
@@ -68,6 +74,23 @@ export function ThemeProvider({
     }
     setReady(true);
   }, [storageKey]);
+
+  // Another tab changing the choice changes this one too.
+  useEffect(() => {
+    if (!storageKey) {
+      return;
+    }
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === storageKey || event.key === null) {
+        const saved = event.newValue;
+        setPreferenceState(isPreference(saved) ? saved : defaultPreference);
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+    };
+  }, [storageKey, defaultPreference]);
 
   useBeforePaint(() => {
     if (typeof matchMedia !== "function") {
@@ -110,7 +133,7 @@ export function ThemeProvider({
   );
   return (
     <ThemeContext.Provider value={value}>
-      <TamaguiProvider config={config} defaultTheme={theme}>
+      <TamaguiProvider config={config} defaultTheme={theme} disableInjectCSS={disableInjectCSS}>
         {children}
       </TamaguiProvider>
     </ThemeContext.Provider>

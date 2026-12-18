@@ -88,7 +88,7 @@ describe("business-obligations-ui", () => {
         onFilters={() => undefined}
       />,
     );
-    expect(stripTags(html).replaceAll("<!-- -->", "")).toContain(`All ${String(items.length)}`);
+    expect(stripTags(html).replaceAll("<!-- -->", "")).toContain(`All${String(items.length)}`);
   });
 
   it("shows compact levels in short, keeping every item and linking to the level", () => {
@@ -245,7 +245,7 @@ describe("business-obligations-ui", () => {
     expect(render("es")).not.toContain("tiene empleados a tiempo completo");
   });
 
-  it("keeps the conditional group of a date-grouped list behind a closed disclosure, and the note free of the launch plan", () => {
+  it("always shows the conditional group of a date-grouped list, with its note and cards", () => {
     const item = items[0];
     const maybe = { ...item, id: "maybe-3", title: "Only with a payroll" };
     const html = renderToStaticMarkup(
@@ -260,13 +260,9 @@ describe("business-obligations-ui", () => {
         />
       </TamaguiProvider>,
     );
-    // heading and count stay visible; the cards are in the page, inside a <details> that is not open
     expect(html).toContain("Conditionally applicable");
-    expect(html).toContain("Show the 1 that may apply");
-    const start = html.indexOf("Show the 1 that may apply");
-    expect(html.lastIndexOf("<details", start)).toBeGreaterThan(-1);
-    expect(html.slice(html.lastIndexOf("<details", start), start)).not.toMatch(/\bopen\b/);
-    expect(html.indexOf("Only with a payroll")).toBeGreaterThan(start);
+    expect(html).toContain("Only with a payroll");
+    expect(html).not.toContain("that may apply");
     expect(html).not.toContain("launch plan");
   });
 

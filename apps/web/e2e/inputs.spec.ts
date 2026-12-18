@@ -23,6 +23,8 @@ const NUMBER_LABEL: Record<Exclude<NumberField, "fiscalYearEndMonth">, string> =
   annualNetIncome: en.profileForm.netIncome,
   largestContractorPaymentUsd: en.profileForm.contractor,
   priorYearPayrollTaxLiability: en.profileForm.priorTax,
+  businessPropertyValueUsd: en.profileForm.propertyValue,
+  quarterlyPayrollUsd: en.profileForm.quarterlyPayroll,
 };
 const SECTION: Record<Exclude<NumberField, "fiscalYearEndMonth">, string> = {
   employeeCount: "Size",
@@ -33,6 +35,8 @@ const SECTION: Record<Exclude<NumberField, "fiscalYearEndMonth">, string> = {
   annualNetIncome: "Money (USD)",
   largestContractorPaymentUsd: "Money (USD)",
   priorYearPayrollTaxLiability: "Money (USD)",
+  businessPropertyValueUsd: "Money (USD)",
+  quarterlyPayrollUsd: "Money (USD)",
 };
 
 test.describe("every number in the form", () => {

@@ -183,7 +183,8 @@ export function Collapse({
           visibility: open ? "visible" : "hidden",
         }}
       >
-        <div style={{ overflow: "hidden", minHeight: 0 }}>
+        {/* The clipping box has room around the content (cancelled by the negative margin), so a focus ring on a field at its edge is not cut off. */}
+        <div style={{ overflow: "hidden", minHeight: 0, padding: 4, margin: -4 }}>
           <YStack paddingBottom="3" paddingHorizontal={gutter}>
             <YStack paddingLeft={left && !flush ? "6" : 0}>{children}</YStack>
           </YStack>

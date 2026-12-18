@@ -59,6 +59,10 @@ export interface Messages {
   searchObligations: string;
   all: string;
   noMatch: string;
+  searchSteps: string;
+  filterLabels: {
+    level: string;
+  };
   // Details
   feeLabel: string;
   notListed: string;
@@ -69,7 +73,6 @@ export interface Messages {
   no: string;
   /** Heading of the section of items that apply only if something not yet known turns out a certain way. */
   dateNote: string;
-  showConditional: (count: number) => string;
   conditionalHeading: string;
   dateGroups: {
     overdue: string;
@@ -181,12 +184,17 @@ export interface Messages {
     fullTimePlaceholder: string;
     money: string;
     /** Example amounts shown as the placeholder of each amount field. */
-    examples: Record<"payroll" | "revenue" | "netIncome" | "contractor" | "priorTax", string>;
+    examples: Record<
+      "payroll" | "revenue" | "netIncome" | "contractor" | "priorTax" | "propertyValue" | "quarterlyPayroll",
+      string
+    >;
     payroll: string;
     revenue: string;
     netIncome: string;
     contractor: string;
     priorTax: string;
+    propertyValue: string;
+    quarterlyPayroll: string;
     tax: string;
     fiscalMonth: string;
     calendarYear: string;
