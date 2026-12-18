@@ -713,6 +713,41 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Sign the home occupation affidavit in Antioch",
+        "category": "permit",
+        "description": "Antioch treats a home-based business license as a home occupation. The application needs the property owner's signature, and the applicant and owner, if different, sign an affidavit on page 2 of the Home-Based Business License application. It confirms they understand the rules and prohibited uses and have met all federal, state and local rules for the business. Apply online or with the fillable PDF. The page states no fee.",
+        "authority": "City of Antioch Planning Division",
+        "sources": [
+          "antioch-home-occ"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
