@@ -50,6 +50,11 @@ const everything: ProfileChoices = {
   hasSignage: true,
   foodService: undefined,
   sCorpElection: false,
+  inUnincorporatedArea: false,
+  businessPropertyValueUsd: 40000,
+  quarterlyPayrollUsd: 60000,
+  hasAutomatedPayrollSystem: false,
+  hasQualifiedRetirementPlan: false,
 };
 
 describe("the whole form in the address", () => {
@@ -221,6 +226,8 @@ describe("ProfileForm", () => {
           annualNetIncome: 3,
           largestContractorPaymentUsd: 4,
           priorYearPayrollTaxLiability: 5,
+          businessPropertyValueUsd: 6,
+          quarterlyPayrollUsd: 7,
         }}
       />,
     );
@@ -262,6 +269,8 @@ describe("ProfileForm", () => {
           annualNetIncome: 0,
           largestContractorPaymentUsd: 0,
           priorYearPayrollTaxLiability: 0,
+          businessPropertyValueUsd: 0,
+          quarterlyPayrollUsd: 0,
           fiscalYearEndMonth: 12,
           sellsTaxableGoods: false,
           homeBased: false,
@@ -270,6 +279,9 @@ describe("ProfileForm", () => {
           hasSignage: false,
           foodService: false,
           sCorpElection: false,
+          inUnincorporatedArea: false,
+          hasAutomatedPayrollSystem: false,
+          hasQualifiedRetirementPlan: false,
         }}
       />,
     );

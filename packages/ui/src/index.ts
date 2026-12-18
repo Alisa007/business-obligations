@@ -10,6 +10,7 @@ export { formatDate, formatMoney, relativeDays, todayIso } from "./i18n/format";
 export { Chip, ExternalLink, Stat } from "./shared/primitives";
 export { Collapse, type CollapseProps } from "./shared/Collapse";
 export { Select, type SelectOption, type SelectProps } from "./shared/Select";
+export { SegmentedTabs, TabPanel, type SegmentedTab, type SegmentedTabsProps } from "./shared/SegmentedTabs";
 export { safeUrl } from "./shared/url";
 export { useBeforePaint, useHydrated } from "./shared/hooks";
 
@@ -25,13 +26,7 @@ export type { LevelLink } from "./plan/CompactGroup";
 export type { ConditionalItem, ObligationsListProps } from "./plan/ObligationsList";
 export { FilterBar } from "./plan/FilterBar";
 export type { FilterBarProps } from "./plan/FilterBar";
-export {
-  FACETS,
-  NO_OBLIGATION_FILTERS,
-  facetOptions,
-  filterObligations,
-  hasActiveFilters,
-} from "./plan/filters";
+export { NO_OBLIGATION_FILTERS, filterObligations, hasActiveFilters } from "./plan/filters";
 export type { ObligationFilters } from "./plan/filters";
 export { isVerified } from "./plan/items";
 export type { ComplianceItem, LaunchPlan } from "business-obligations";

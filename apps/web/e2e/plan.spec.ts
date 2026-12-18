@@ -124,13 +124,19 @@ test.describe("the obligations", () => {
     await expect.poll(() => rows.count()).toBe(all);
   });
 
-  test("a level filter keeps only that level", async ({ page }) => {
+  test("a level filter keeps only that level, and the first level is chosen to begin with", async ({
+    page,
+  }) => {
     const rows = page.getByRole("tabpanel").getByRole("heading", { level: 3 });
+    const tabs = page.getByRole("tablist", { name: "Level" }).getByRole("tab");
+    await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
+    await expect(tabs.last()).toContainText(/^All/);
+    await tabs.last().click();
+    await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
     const all = await rows.count();
-    await page.getByRole("button", { name: /^Federal/ }).click();
-    await expect(page.getByRole("button", { name: /^Federal/ })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("tab", { name: /^Federal/ }).click();
+    await expect(page.getByRole("tab", { name: /^Federal/ })).toHaveAttribute("aria-selected", "true");
     await expect.poll(() => rows.count()).toBeLessThan(all);
-    await expect(page.getByRole("button", { name: /^All/ })).toHaveAttribute("aria-pressed", "false");
   });
 
   test("an item opens to its reason, authority and sources", async ({ page }) => {

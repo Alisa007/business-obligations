@@ -144,6 +144,8 @@ const MONEY_FIELDS = [
   "annualNetIncome",
   "largestContractorPaymentUsd",
   "priorYearPayrollTaxLiability",
+  "businessPropertyValueUsd",
+  "quarterlyPayrollUsd",
 ] as const;
 
 /** The fields of one group: as many equal columns as fit, each at least `min` px wide; see `FORM_CSS`. */
@@ -241,6 +243,8 @@ function ProfileFormBody({
               ["annualNetIncome", f.netIncome, f.examples.netIncome],
               ["largestContractorPaymentUsd", f.contractor, f.examples.contractor],
               ["priorYearPayrollTaxLiability", f.priorTax, f.examples.priorTax],
+              ["businessPropertyValueUsd", f.propertyValue, f.examples.propertyValue],
+              ["quarterlyPayrollUsd", f.quarterlyPayroll, f.examples.quarterlyPayroll],
             ] as const
           ).map(
             ([field, label, example]) =>

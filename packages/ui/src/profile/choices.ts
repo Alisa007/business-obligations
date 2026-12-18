@@ -154,6 +154,8 @@ const SPECS = {
   annualNetIncome: number("netIncome"),
   largestContractorPaymentUsd: number("contractor"),
   priorYearPayrollTaxLiability: number("priorTax"),
+  businessPropertyValueUsd: number("propertyValue"),
+  quarterlyPayrollUsd: number("quarterlyPayroll"),
   /** 1 to 12. */
   fiscalYearEndMonth: number("fiscalMonth", { whole: true, range: [1, 12] }),
   /** Each yes/no detail is `true` (yes), `false` (no) or `undefined` (not answered yet). */
@@ -164,6 +166,9 @@ const SPECS = {
   hasSignage: answer("signage"),
   foodService: answer("food"),
   sCorpElection: answer("sElection"),
+  inUnincorporatedArea: answer("unincorporated"),
+  hasAutomatedPayrollSystem: answer("autoPayroll"),
+  hasQualifiedRetirementPlan: answer("retirementPlan"),
 } as const;
 
 type Specs = typeof SPECS;

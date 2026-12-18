@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { H1, Paragraph, ScrollView, Tabs, Text, XStack, YStack } from "tamagui";
+import { H1, Paragraph, Text, XStack, YStack } from "tamagui";
 import { DISCLAIMER } from "business-obligations";
 import {
-  Chip,
   CalendarDownload,
   ExternalLink,
   LaunchList,
@@ -15,7 +14,9 @@ import {
   needsProfession,
   profileFromChoices,
   todayIso,
+  SegmentedTabs,
   SidebarLayout,
+  TabPanel,
   ThemeToggle,
   useBeforePaint,
   useHydrated,
@@ -262,55 +263,25 @@ export function Playground() {
           {data && (
             <>
               <ResultSummary data={data} tab={tab} done={done} />
-              <Tabs
-                value={tab}
-                onValueChange={(v) => {
-                  setTab(v as TabId);
-                  analytics.track("tab_viewed", { tab: v });
-                }}
-                orientation="horizontal"
-                flexDirection="column"
-                gap="3"
-              >
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} flexGrow={0}>
-                  <Tabs.List
-                    backgroundColor="color-2"
-                    borderRadius="lg"
-                    padding="1"
-                    gap="1"
-                    borderWidth={0}
-                    alignSelf="flex-start"
-                  >
-                    {TABS.map(([id, label]) => {
-                      const active = id === tab;
-                      const count = id === "items" ? data.ongoing.length : undefined;
-                      return (
-                        <Tabs.Tab
-                          key={id}
-                          value={id}
-                          flexShrink={0}
-                          backgroundColor={active ? "background" : "transparent"}
-                          borderWidth={0}
-                          borderRadius="md"
-                          paddingHorizontal="3.5"
-                          gap="1.5"
-                          className={active ? "tab tab-active" : "tab"}
-                        >
-                          <Text
-                            whiteSpace="nowrap"
-                            fontWeight={active ? "700" : "500"}
-                            color={active ? "color" : "placeholder-color"}
-                          >
-                            {label}
-                          </Text>
-                          {count !== undefined && <Chip tone={active ? "info" : "neutral"}>{count}</Chip>}
-                        </Tabs.Tab>
-                      );
-                    })}
-                  </Tabs.List>
-                </ScrollView>
-                <Tabs.Content value={tab}>{renderView()}</Tabs.Content>
-              </Tabs>
+              <YStack gap="3">
+                <SegmentedTabs
+                  label="Results"
+                  idPrefix="results"
+                  value={tab}
+                  tabs={TABS.map(([id, label]) => ({
+                    id,
+                    label,
+                    badge: id === "items" ? data.ongoing.length : undefined,
+                  }))}
+                  onChange={(id) => {
+                    setTab(id);
+                    analytics.track("tab_viewed", { tab: id });
+                  }}
+                />
+                <TabPanel tab={tab} idPrefix="results">
+                  {renderView()}
+                </TabPanel>
+              </YStack>
             </>
           )}
         </YStack>

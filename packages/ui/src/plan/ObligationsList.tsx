@@ -2,14 +2,13 @@ import type { ComplianceItem } from "business-obligations";
 import { Text, XStack, YStack } from "tamagui";
 import { WithLocale, useI18n } from "../i18n/context";
 import type { Messages } from "../i18n/messages";
-import { Disclosure } from "../shared/Disclosure";
 import { Chip } from "../shared/primitives";
 import { CompactGroup, type LevelLink } from "./CompactGroup";
 import { ConditionChip } from "./ConditionChip";
 import { ObligationCard } from "./ObligationCard";
 import { isSoon } from "./items";
 import { FilterBar } from "./FilterBar";
-import { JURISDICTIONS, filterObligations, itemMatches, type ObligationFilters } from "./filters";
+import { JURISDICTIONS, filterObligations, itemMatches, withLevel, type ObligationFilters } from "./filters";
 
 /**
  * An item that is not in the list now, but would be if details left blank turned out a certain way: for each such
@@ -100,8 +99,9 @@ function ObligationsListBody({
     new Intl.DateTimeFormat(tag, { month: "long", year: "numeric", timeZone: "UTC" }).format(
       new Date(`${iso}T00:00:00Z`),
     );
-  const filtered = filterObligations(items, filters);
-  const shownConditional = conditional.filter(({ item }) => itemMatches(item, filters));
+  const level = withLevel([...items, ...conditional.map(({ item }) => item)], filters);
+  const filtered = filterObligations(items, level);
+  const shownConditional = conditional.filter(({ item }) => itemMatches(item, level));
   // The first obligation shown starts open, so the list opens on an example of what a card holds.
   const firstId =
     groupBy === "date"
@@ -181,31 +181,28 @@ function ObligationsListBody({
                   {shownConditional.length}
                 </Chip>
               </XStack>
-              {/* closed until opened, but in the page: the cards are many and only some will apply */}
-              <Disclosure label={m.showConditional(shownConditional.length)}>
-                <Text fontSize="sm" color="placeholder-color" paddingTop="2" paddingBottom="2">
-                  {m.conditionalNote}
-                </Text>
-                <YStack gap="3">
-                  {[...shownConditional]
-                    .sort((a, b) => dueOrder(a.item, b.item))
-                    .map(({ item, when }) => (
-                      <YStack key={item.id} opacity={0.8}>
-                        <ObligationCard
-                          item={item}
-                          asOf={asOf}
-                          titleOf={(id) => titleById.get(id)}
-                          showLevel
-                          note={
-                            <XStack gap="1.5" flexWrap="wrap">
-                              <ConditionChip when={when} onEditField={onEditField} />
-                            </XStack>
-                          }
-                        />
-                      </YStack>
-                    ))}
-                </YStack>
-              </Disclosure>
+              <Text fontSize="sm" color="placeholder-color" paddingTop="1" paddingBottom="2">
+                {m.conditionalNote}
+              </Text>
+              <YStack gap="3">
+                {[...shownConditional]
+                  .sort((a, b) => dueOrder(a.item, b.item))
+                  .map(({ item, when }) => (
+                    <YStack key={item.id} opacity={0.8}>
+                      <ObligationCard
+                        item={item}
+                        asOf={asOf}
+                        titleOf={(id) => titleById.get(id)}
+                        showLevel
+                        note={
+                          <XStack gap="1.5" flexWrap="wrap">
+                            <ConditionChip when={when} onEditField={onEditField} />
+                          </XStack>
+                        }
+                      />
+                    </YStack>
+                  ))}
+              </YStack>
             </YStack>
           )}
         </>

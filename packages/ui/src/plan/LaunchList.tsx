@@ -3,13 +3,12 @@ import { useState } from "react";
 import { Paragraph, Text, XStack, YStack } from "tamagui";
 import { WithLocale, useI18n } from "../i18n/context";
 import type { Messages } from "../i18n/messages";
-import { Collapse } from "../shared/Collapse";
 import { Chip, ExternalLink, Stat } from "../shared/primitives";
 import { StepCard, stepCardId } from "./StepCard";
 import { StepTree, stepLayers } from "./StepTree";
 import { Fee, FeeNote } from "./chips";
 import { FilterBar } from "./FilterBar";
-import { JURISDICTIONS, itemMatches, type ObligationFilters } from "./filters";
+import { JURISDICTIONS, itemMatches, withLevel, type ObligationFilters } from "./filters";
 import { ConditionChip } from "./ConditionChip";
 import type { ConditionalItem } from "./ObligationsList";
 
@@ -79,11 +78,13 @@ function LaunchListBody({
     return relative && plan.startDate ? m.fromDate(relative, date(plan.startDate)) : undefined;
   };
   // A box that looks pressable has to change when it is pressed, even if the host keeps nothing.
-  const [own, setOwn] = useState<ReadonlySet<string>>(() => doneProp ?? new Set());
-  const done = onToggle ? (doneProp ?? own) : own;
-  const toggle =
-    onToggle ??
-    ((id: string, checked: boolean) => {
+  const [own, setOwn] = useState<ReadonlySet<string>>(() => new Set());
+  // The host's set wins when it gives one; otherwise the box follows what was pressed here, whether or not the host
+  // also hears of it through `onToggle`.
+  const done = doneProp ?? own;
+  const toggle = (id: string, checked: boolean) => {
+    onToggle?.(id, checked);
+    if (!doneProp) {
       setOwn((prev) => {
         const next = new Set(prev);
         if (checked) {
@@ -93,7 +94,8 @@ function LaunchListBody({
         }
         return next;
       });
-    });
+    }
+  };
   const completed = plan.steps.filter((step) => done.has(step.item.id)).length;
   const byId = new Map(plan.steps.map((step) => [step.item.id, step.item]));
   // in the order the tree shows them, so "next" is the first card on screen that is not done
@@ -109,10 +111,11 @@ function LaunchListBody({
   );
   // Steps left out by the filters are out of the tree; the progress above still counts the whole plan.
   const filtering = Boolean(filters && onFilters);
-  const visibleSteps = filters ? plan.steps.filter((step) => itemMatches(step.item, filters)) : plan.steps;
-  const visibleConditional = filters
-    ? conditional.filter(({ item }) => itemMatches(item, filters))
-    : conditional;
+  const level =
+    filters &&
+    withLevel([...plan.steps.map((step) => step.item), ...conditional.map(({ item }) => item)], filters);
+  const visibleSteps = level ? plan.steps.filter((step) => itemMatches(step.item, level)) : plan.steps;
+  const visibleConditional = level ? conditional.filter(({ item }) => itemMatches(item, level)) : conditional;
   return (
     <YStack gap="4">
       {filters && onFilters && (
@@ -245,53 +248,56 @@ function LaunchListBody({
         )}
       />
       {visibleConditional.length > 0 && (
-        <Collapse
-          card
-          level={2}
-          summary={
-            <XStack gap="2" alignItems="center" flexWrap="wrap">
-              <Text fontWeight="600">{m.conditionalHeading}</Text>
-              <Chip tone="warn" outline>
-                {visibleConditional.length}
-              </Chip>
-            </XStack>
-          }
-        >
-          <YStack gap="3">
-            <Paragraph fontSize="sm" color="placeholder-color">
-              {m.conditionalNote}
-            </Paragraph>
-            {JURISDICTIONS.map((jurisdiction) => {
-              const group = visibleConditional.filter(({ item }) => item.jurisdiction === jurisdiction);
-              if (!group.length) {
-                return null;
-              }
-              return (
-                <YStack key={jurisdiction} gap="2">
-                  <Text fontSize="sm" fontWeight="700" color="placeholder-color">
-                    {m.jurisdictions[jurisdiction]}
-                  </Text>
-                  {group.map(({ item, when }) => (
-                    <YStack key={item.id} gap="1" paddingVertical="1">
-                      <Text fontWeight="600">
-                        <ExternalLink url={item.url}>{item.title}</ExternalLink>
-                      </Text>
-                      <Text fontSize="sm" color="placeholder-color">
-                        {item.authority}
-                      </Text>
-                      <XStack flexWrap="wrap" gap="1.5">
-                        <ConditionChip when={when} onEditField={onEditField} />
-                        <Fee item={item} />
-                        <Chip>{m.frequencies[item.frequency]}</Chip>
-                      </XStack>
-                      <FeeNote item={item} />
-                    </YStack>
-                  ))}
-                </YStack>
-              );
-            })}
-          </YStack>
-        </Collapse>
+        // Always on the page, like the obligations list: what may apply, grouped by level, after the steps.
+        <YStack gap="2">
+          <XStack gap="2" alignItems="center" paddingTop="3" flexWrap="wrap">
+            <Text render="h2" fontSize="lg" fontWeight="600" margin={0}>
+              {m.conditionalHeading}
+            </Text>
+            <Chip tone="warn" outline>
+              {visibleConditional.length}
+            </Chip>
+          </XStack>
+          <Paragraph fontSize="sm" color="placeholder-color">
+            {m.conditionalNote}
+          </Paragraph>
+          {JURISDICTIONS.map((jurisdiction) => {
+            const group = visibleConditional.filter(({ item }) => item.jurisdiction === jurisdiction);
+            if (!group.length) {
+              return null;
+            }
+            return (
+              <YStack key={jurisdiction} gap="2">
+                {group.map(({ item, when }) => (
+                  <YStack
+                    key={item.id}
+                    gap="2"
+                    padding="3"
+                    borderWidth={1}
+                    borderColor="border-color"
+                    borderRadius="lg"
+                    backgroundColor="background"
+                  >
+                    <XStack gap="3" alignItems="flex-start" justifyContent="space-between">
+                      <YStack gap="0.5" flex={1} minWidth={0}>
+                        <Text fontWeight="600">
+                          <ExternalLink url={item.url}>{item.title}</ExternalLink>
+                        </Text>
+                        <Text fontSize="sm" color="placeholder-color">
+                          {item.authority} · {m.frequencies[item.frequency]}
+                        </Text>
+                      </YStack>
+                      <Fee item={item} />
+                    </XStack>
+                    <FeeNote item={item} />
+                    {/* what would bring it into the plan: each condition leads to the input that answers it */}
+                    <ConditionChip when={when} onEditField={onEditField} />
+                  </YStack>
+                ))}
+              </YStack>
+            );
+          })}
+        </YStack>
       )}
     </YStack>
   );

@@ -3,12 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { defaultConfig } from "@tamagui/config/v6";
 import { TamaguiProvider, createTamagui } from "tamagui";
-import { localizePlan, planLaunch, type BusinessProfile, type ComplianceItem } from "business-obligations";
+import { localizePlan, planLaunch, type BusinessProfile } from "business-obligations";
 import { es } from "business-obligations/locales/es";
 import {
   ExternalLink,
-  FilterBar,
-  facetOptions,
   filterObligations,
   LaunchList,
   messages,
@@ -74,7 +72,7 @@ describe("business-obligations-ui", () => {
         onFilters={() => undefined}
       />,
     );
-    expect(html.replace(/<[^>]+>|<!-- -->/g, "")).toContain(`All ${String(items.length)}`);
+    expect(html.replace(/<[^>]+>|<!-- -->/g, "")).toContain(`All${String(items.length)}`);
   });
 
   it("shows compact levels in short, keeping every item and linking to the level", () => {
@@ -231,7 +229,7 @@ describe("business-obligations-ui", () => {
     expect(render("es")).not.toContain("tiene empleados a tiempo completo");
   });
 
-  it("keeps the conditional group of a date-grouped list behind a closed disclosure, and the note free of the launch plan", () => {
+  it("always shows the conditional group of a date-grouped list, with its note and cards", () => {
     const item = items[0];
     const maybe = { ...item, id: "maybe-3", title: "Only with a payroll" };
     const html = renderToStaticMarkup(
@@ -246,13 +244,9 @@ describe("business-obligations-ui", () => {
         />
       </TamaguiProvider>,
     );
-    // heading and count stay visible; the cards are in the page, inside a <details> that is not open
     expect(html).toContain("Conditionally applicable");
-    expect(html).toContain("Show the 1 that may apply");
-    const start = html.indexOf("Show the 1 that may apply");
-    expect(html.lastIndexOf("<details", start)).toBeGreaterThan(-1);
-    expect(html.slice(html.lastIndexOf("<details", start), start)).not.toMatch(/\bopen\b/);
-    expect(html.indexOf("Only with a payroll")).toBeGreaterThan(start);
+    expect(html).toContain("Only with a payroll");
+    expect(html).not.toContain("that may apply");
     expect(html).not.toContain("launch plan");
   });
 
@@ -360,50 +354,6 @@ describe("business-obligations-ui", () => {
     expect(html).toContain("Clear filters");
     expect(html).toContain('href="https://');
     expect(html).not.toContain("text-align:center");
-  });
-
-  const some = items.slice(0, 6);
-
-  it("offers each category, frequency and agency the items have, and counts them", () => {
-    const first = some[0];
-    if (!first) {
-      throw new Error("expected launch fixture to contain an obligation");
-    }
-    const categories = facetOptions(some, filters(), "category");
-    expect(categories.map((option) => option.value).sort()).toEqual(
-      [...new Set(some.map((item) => item.category))].sort(),
-    );
-    expect(categories.reduce((sum, option) => sum + option.count, 0)).toBe(some.length);
-    // a value the package has no name for still gets a choice, and filters
-    const odd = { ...first, id: "odd", category: "brand-new_kind" as ComplianceItem["category"] };
-    expect(facetOptions([...some, odd], filters(), "category").map((option) => option.value)).toContain(
-      "brand-new_kind",
-    );
-    expect(filterObligations([...some, odd], filters({ category: "brand-new_kind" }))).toEqual([odd]);
-  });
-
-  it("counts a choice against the other filters, and keeps the chosen value even with no item left", () => {
-    const federalOnly = facetOptions(some, filters({ jurisdiction: "federal" }), "authority");
-    expect(federalOnly.reduce((sum, option) => sum + option.count, 0)).toBe(
-      some.filter((item) => item.jurisdiction === "federal").length,
-    );
-    const gone = facetOptions(some, filters({ authority: "Nowhere Agency" }), "authority");
-    expect(gone.find((option) => option.value === "Nowhere Agency")?.count).toBe(0);
-  });
-
-  it("shows a filter only when the items differ in it", () => {
-    const same = some.map((item) => ({ ...item, frequency: "annual" as const }));
-    const html = render(<FilterBar items={same} filters={filters()} onFilters={() => undefined} />);
-    expect(html).not.toContain("How often");
-    const varied = render(
-      <FilterBar
-        items={[{ ...(same[0] as ComplianceItem), frequency: "monthly" }, ...same]}
-        filters={filters()}
-        onFilters={() => undefined}
-      />,
-    );
-    expect(varied).toContain("How often");
-    expect(varied).toContain("Monthly");
   });
 });
 
