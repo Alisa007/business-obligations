@@ -3840,7 +3840,8 @@
         "authority": "City of Corona Finance Department, Business License Division",
         "description": "Licenses must be renewed annually on a 12-month anniversary of the date the business first operated in Corona.",
         "sources": [
-          "coronaca-d0a93"
+          "coronaca-d0a93",
+          "ca-b61961"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
@@ -3849,7 +3850,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "The city's page does not publish fee amounts: flat-rate and gross-receipts tax schedules are linked."
+          "note": "Use the flat-rate or gross-receipts schedule. The city lists receipts under $5,000 as a payment exemption; exempt businesses still register and provide proof."
         },
         "penalty": {
           "basis": "not_stated",
@@ -25417,27 +25418,29 @@
         "title": "Obtain and renew the Pasadena business license tax",
         "category": "license",
         "authority": "City of Pasadena Business Services Section",
-        "description": "Obtain a business license and pay the fee before operating. The license year and renewal depend on the business classification; use the expiration printed on the permit rather than assuming it is the issue-date anniversary. The tax amount also depends on the classification. A Pasadena business tax permit does not transfer to a new owner. If the same business moves to another location, Finance requires a new application and approvals from the appropriate city departments for that location.",
+        "description": "Pay the license tax before operating and renew by the expiration printed on the permit. For changes to name, address or staffing, coordinate with Finance rather than paying an unchanged renewal. A new owner needs a new license; relocation requires new site approvals.",
         "sources": [
           "ca-04374b",
-          "ca-402210"
+          "ca-402210",
+          "pasadena-starter-rate",
+          "pasadena-license-tax-penalties"
         ],
         "schedule": {
           "frequency": "ongoing"
         },
         "fee": {
           "basis": "varies",
-          "note": "Most business license tax is a flat rate plus an amount by number of employees."
+          "note": "The tax varies by class and staffing. Check eligibility for Pasadena’s $1 first-year starter rate before budgeting the standard tax."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
+          "basis": "percent",
+          "rate": 100,
+          "percentPerMonth": 25,
+          "note": "The code adds 25% of the original unpaid license tax per month, up to 100%, plus 1.5% monthly interest on the unpaid balance."
         },
         "verified": {
           "level": "check",
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         },
         "obligationType": "business_license"
       },
@@ -25447,9 +25450,14 @@
         "category": "permit",
         "description": "For a covered business in a Pasadena residence, obtain the Home Occupation Permit approval through Code Compliance before obtaining the city business license. The city’s Finance instructions also call for signed permission from the property owner.",
         "authority": "City of Pasadena Code Compliance",
+        "fee": {
+          "basis": "varies",
+          "note": "The FY 2027 schedule lists $28 for the initial home occupation permit and inspection application; the license tax is separate."
+        },
         "sources": [
           "ca-5323b9",
-          "ca-04374b"
+          "ca-04374b",
+          "pasadena-fy27-home-permit"
         ],
         "appliesWhen": {
           "all": [
@@ -25470,7 +25478,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         },
         "obligationType": "home_occupation",
         "supersedes": [
@@ -50532,26 +50540,24 @@
         "description": "Get the city license before conducting business in Azusa. The city’s licensing portal says annual licenses expire in their anniversary month. Verify the exact date on the certificate or renewal notice instead of assuming a calendar-year deadline.",
         "sources": [
           "azusaca-a6b91",
-          "blweb-1c4c1"
+          "blweb-1c4c1",
+          "azusa-licensing-fee-schedule-2026",
+          "azusa-business-tax-code"
         ],
         "schedule": {
           "frequency": "ongoing"
         },
         "fee": {
           "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
+          "note": "The city lists $80 for an outside contractor or rental business, $60 to reinstate an outside contractor, and $200 for other new applications. Renewal tax varies."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "this-entry-covers-the-city-s-local-licenses"
-          }
+          "basis": "schedule",
+          "note": "Late annual tax: 15% per month, starting on the tenth day of each month after the due date. Late tax returns have a separate 5% monthly penalty, capped at 25%."
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         },
         "obligationType": "business_license"
       },
@@ -69920,9 +69926,14 @@
         "category": "permit",
         "authority": "City of Claremont Planning Division",
         "description": "Obtain a home occupation permit before starting business at a Claremont residence and renew it annually. Submit the permit and the business tax application; use the city's instructions for the permit's actual renewal date.",
+        "fee": {
+          "basis": "varies",
+          "note": "The city lists a $64 home occupation permit application charge, separate from the business tax."
+        },
         "sources": [
           "claremontca-db007",
-          "claremontca-53655"
+          "claremontca-53655",
+          "claremont-business-payment"
         ],
         "appliesWhen": {
           "all": [
@@ -69945,7 +69956,7 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-13",
+          "on": "2026-12-18",
           "level": "page_only"
         },
         "obligationType": "home_occupation",
@@ -69959,9 +69970,14 @@
         "category": "permit",
         "authority": "City of Claremont Planning Division",
         "description": "At a commercial location in Claremont, submit the separate Business Permit and Business Tax Application. Check the proposed use with Planning; an operator with no Claremont office uses the business tax application instead.",
+        "fee": {
+          "basis": "varies",
+          "note": "The city lists $93 for the in-town commercial Business Permit, separate from the business tax."
+        },
         "sources": [
           "claremontca-db007",
-          "ca-abcd05"
+          "ca-abcd05",
+          "claremont-business-payment"
         ],
         "appliesWhen": {
           "all": [
@@ -69982,7 +69998,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         },
         "obligationType": "zoning"
       },
@@ -69991,10 +70007,11 @@
         "title": "Apply for the initial Claremont business tax certificate",
         "category": "license",
         "authority": "City of Claremont",
-        "description": "After obtaining applicable site approval and permits, submit the initial business license application and pay the city business tax. The tax certificate is separate from the commercial Business Permit or home occupation permit; it does not authorize a prohibited use.",
+        "description": "After securing site approval, file the initial tax certificate application and payment in person or by US mail. The city accepts online payment only for renewals. The tax certificate does not replace zoning permits.",
         "sources": [
           "ca-718d32",
-          "ca-55e479"
+          "ca-55e479",
+          "claremont-business-payment"
         ],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
@@ -70005,7 +70022,7 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-13"
+          "on": "2026-12-18"
         },
         "obligationType": "business_license"
       }

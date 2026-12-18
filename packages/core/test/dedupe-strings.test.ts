@@ -18,7 +18,7 @@ import {
 } from "../tsup.dedupe";
 
 const root = path.resolve(__dirname, "..");
-const long = (c: string) => c.repeat(MIN_LENGTH + 1);
+const long = (c: string) => c.repeat(MIN_LENGTH + 4);
 
 describe("shared string table for local data", () => {
   it("keeps only long strings that repeat often enough to pay for a reference", () => {
@@ -28,6 +28,14 @@ describe("shared string table for local data", () => {
       [long("z")],
     ];
     expect(buildTable(docs)).toEqual([long("x")]);
+  });
+
+  it("round-trips short references when their repetition pays for the table entry", () => {
+    const token = "account";
+    const docs = [Array.from({ length: 20 }, () => token)];
+    const table = buildTable(docs);
+    expect(table).toContain(token);
+    expect(hydrate(encode(docs, table), table)).toEqual(docs);
   });
 
   it("orders the table by frequency, then alphabetically, so builds are reproducible", () => {
