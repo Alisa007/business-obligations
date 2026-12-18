@@ -125,6 +125,17 @@ export function compactLocalData(root: string): Plugin {
         contents: `export default /* @__PURE__ */ ${packedMessages(await load())};`,
         loader: "js",
       }));
+      // Dense JSON avoids generated object-literal overhead without changing values or property order.
+      build.onLoad(
+        { filter: /[\\/]data[\\/](duties|employers|industries)[\\/][A-Z]{2}\.json$/ },
+        async ({ path: file }) => {
+          const data = JSON.parse(await readFile(file, "utf8")) as unknown;
+          return {
+            contents: `export default /* @__PURE__ */ JSON.parse(${js(JSON.stringify(data))});`,
+            loader: "js",
+          };
+        },
+      );
       build.onLoad(
         { filter: /[\\/]data[\\/]((cities|counties|sources)[\\/][A-Z]{2}|templates|texts)\.json$/ },
         async ({ path: file }) => {
