@@ -28,6 +28,22 @@ test("individual secrets support incremental rollout and override legacy setting
   );
 });
 
+test("Kaggle token configuration and legacy keys both work", () => {
+  for (const auth of [{ token: "kaggle-token" }, { username: "owner", key: "legacy-key" }]) {
+    const target = { repo: "owner/licenses", license: "other", ...auth };
+    assert.deepEqual(targetsFromEnv({ DATASET_KAGGLE_TARGET_JSON: JSON.stringify(target) }), {
+      kaggle: target,
+    });
+  }
+  assert.throws(
+    () =>
+      targetsFromEnv({
+        DATASET_KAGGLE_TARGET_JSON: JSON.stringify({ repo: "owner/licenses", license: "other", token: "" }),
+      }),
+    /Missing production target/,
+  );
+});
+
 test("checkpoint branch retains only metadata and uses a guarded content SHA", async () => {
   const base = "https://api.github.com/repos/owner/source";
   const startSha = "a".repeat(40);
@@ -67,7 +83,9 @@ test("checkpoint branch retains only metadata and uses a guarded content SHA", a
     assert.equal(url, expectedUrl);
     assert.equal(init.method ?? "GET", method);
     assert.equal(init.headers.Authorization, "Bearer workflow-token");
-    if (verify) verify(JSON.parse(init.body));
+    if (verify) {
+      verify(JSON.parse(init.body));
+    }
     return new Response(JSON.stringify(payload), { status });
   };
   const checkpoint = await stateStore("owner/source", "workflow-token", startSha, mockFetch);

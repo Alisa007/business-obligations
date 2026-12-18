@@ -81,19 +81,25 @@ export async function stateStore(sourceRepo, token, startSha, fetchImpl = fetch)
 }
 
 export function targetsFromEnv(env = process.env) {
-  let targets = {};
+  const targets = {};
   try {
     if (env.DATASET_TARGETS_JSON) {
       const legacy = JSON.parse(env.DATASET_TARGETS_JSON);
-      if (!legacy || typeof legacy !== "object" || Array.isArray(legacy)) throw new Error();
+      if (!legacy || typeof legacy !== "object" || Array.isArray(legacy)) {
+        throw new Error();
+      }
       // Preserve compatibility with existing configuration while ignoring removed providers.
       for (const platform of platforms) {
-        if (legacy[platform]) targets[platform] = legacy[platform];
+        if (legacy[platform]) {
+          targets[platform] = legacy[platform];
+        }
       }
     }
     for (const platform of platforms) {
       const value = env["DATASET_" + platform.toUpperCase() + "_TARGET_JSON"];
-      if (value) targets[platform] = JSON.parse(value);
+      if (value) {
+        targets[platform] = JSON.parse(value);
+      }
     }
   } catch {
     throw new Error("Invalid dataset provider JSON configuration");
@@ -103,15 +109,26 @@ export function targetsFromEnv(env = process.env) {
   }
   const requiredFields = {
     huggingface: ["token", "repo"],
-    kaggle: ["username", "key", "repo", "license"],
+    kaggle: ["repo", "license"],
     zenodo: ["token"],
   };
   for (const platform of platforms) {
-    if (!(platform in targets)) continue;
+    if (!(platform in targets)) {
+      continue;
+    }
     const target = targets[platform];
+    const fields =
+      platform === "kaggle"
+        ? [
+            ...requiredFields[platform],
+            ...(target && typeof target === "object" && "token" in target ? ["token"] : ["username", "key"]),
+          ]
+        : requiredFields[platform];
     if (
       !target ||
-      requiredFields[platform].some((field) => typeof target[field] !== "string" || !target[field].trim()) ||
+      typeof target !== "object" ||
+      Array.isArray(target) ||
+      fields.some((field) => typeof target[field] !== "string" || !target[field].trim()) ||
       target.sandbox
     ) {
       throw new Error("Missing production target configuration for " + platform);
@@ -153,9 +170,9 @@ async function main() {
   const targets = targetsFromEnv();
   // Subprocesses receive only the credentials assigned to their own adapter.
   delete process.env.DATASET_TARGETS_JSON;
-  for (const platform of platforms) {
-    delete process.env["DATASET_" + platform.toUpperCase() + "_TARGET_JSON"];
-  }
+  delete process.env.DATASET_HUGGINGFACE_TARGET_JSON;
+  delete process.env.DATASET_KAGGLE_TARGET_JSON;
+  delete process.env.DATASET_ZENODO_TARGET_JSON;
   const checkpointToken = process.env.GITHUB_TOKEN;
   delete process.env.GITHUB_TOKEN;
   const { state, save } = await stateStore(

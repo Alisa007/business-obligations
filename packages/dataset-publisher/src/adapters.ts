@@ -48,10 +48,13 @@ export async function huggingface(ctx: Context, target: Target<"huggingface">): 
 
 export async function kaggle(ctx: Context, target: Target<"kaggle">): Promise<Result> {
   const repo = repoName(target.repo);
-  const env = {
-    KAGGLE_USERNAME: required(target.username, "Kaggle username"),
-    KAGGLE_KEY: required(target.key, "Kaggle API key"),
-  };
+  const env: Record<string, string> =
+    "token" in target
+      ? { KAGGLE_API_TOKEN: required(target.token, "Kaggle API token") }
+      : {
+          KAGGLE_USERNAME: required(target.username, "Kaggle username"),
+          KAGGLE_KEY: required(target.key, "Kaggle API key"),
+        };
   const metadata = {
     id: repo,
     title: ctx.dataset.title,

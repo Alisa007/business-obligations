@@ -58,11 +58,11 @@ never invokes subprocesses or HTTP. It does not verify credentials or remote val
 Create accounts and API credentials through the provider first. Use environment secrets in CI rather than committing
 credentials. Set up the proper public repository, account, metadata, category and license before a live publication.
 
-| Target       | Options                                                            | Version/update strategy                                                                                             |
-| ------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| Hugging Face | `token`, `repo` (owner/name), optional `license`                   | Set `existing: true` to upload to an existing public dataset.                                                       |
-| Kaggle       | `username`, `key` (legacy API key), `repo`, Kaggle `license` ID    | Set `existing: true` to create a new version of an existing public dataset.                                         |
-| Zenodo       | `token`, optional `sandbox`, license ID, `previousId` or `draftId` | `previousId` opens a new version; `draftId` resumes a target draft. Previous files not replaced by name may remain. |
+| Target       | Options                                                                           | Version/update strategy                                                                                             |
+| ------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Hugging Face | `token`, `repo` (owner/name), optional `license`                                  | Set `existing: true` to upload to an existing public dataset.                                                       |
+| Kaggle       | `token` (recommended) or legacy `username` and `key`, `repo`, Kaggle `license` ID | Set `existing: true` to create a new version of an existing public dataset.                                         |
+| Zenodo       | `token`, optional `sandbox`, license ID, `previousId` or `draftId`                | `previousId` opens a new version; `draftId` resumes a target draft. Previous files not replaced by name may remain. |
 
 The callers retain control of remote identifiers and can persist them via `onCheckpoint` immediately after draft
 creation. Do not blindly retry a failed create/publish request: inspect the saved draft ID and remote state first to
@@ -116,13 +116,14 @@ and license are packaged together. Each provider receives the same files; no pro
    | Environment secret                | JSON value (placeholders only)                                                                                   |
    | --------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
    | `DATASET_HUGGINGFACE_TARGET_JSON` | `{"repo":"BusinessObligations/california-business-obligations","token":"TOKEN","license":"mit","existing":true}` |
-   | `DATASET_KAGGLE_TARGET_JSON`      | `{"repo":"OWNER/california-business-obligations","username":"OWNER","key":"KEY","license":"other"}`              |
+   | `DATASET_KAGGLE_TARGET_JSON`      | `{"repo":"alisa007/california-business-obligations","token":"API_TOKEN","license":"other"}`                      |
    | `DATASET_ZENODO_TARGET_JSON`      | `{"token":"TOKEN","license":"mit"}`                                                                              |
 
    Never commit credential values. GitHub is not a dataset publisher and no personal GitHub token or separate
    dataset repository is required. The workflow uses its short-lived GitHub Actions token only for metadata checkpoints.
 
-   For existing public HF/Kaggle datasets set `existing: true`.
+   For existing public HF/Kaggle datasets set `existing: true`. Kaggle API tokens authenticate through
+   `KAGGLE_API_TOKEN`; the legacy `username`/`key` pair remains supported.
 
 3. Run **Publish California dataset** manually on main with an already published version and `execute=false` to check
    the generated artifact, then set repository variable `DATASET_PUBLISHING_ENABLED=true` to enable automatic uploads.

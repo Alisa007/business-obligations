@@ -117,6 +117,22 @@ test("Hugging Face and Kaggle stage only explicit files and source metadata", as
   );
 });
 
+test("Kaggle accepts a recommended API token without a legacy username/key", async (t) => {
+  const dataset = await fixture(t);
+  const token = "example-kaggle-api-token";
+  const result = await publishDataset(dataset, {
+    platforms: ["kaggle"],
+    targets: { kaggle: { repo: "owner/licenses", token, license: "other" } },
+    execute: true,
+    run: async (command, args, env) => {
+      assert.equal(command, "kaggle");
+      assert.deepEqual(env, { KAGGLE_API_TOKEN: token });
+      assert.ok(args.includes("--public"));
+    },
+  });
+  assert.equal(result[0].status, "submitted");
+});
+
 test("only Hugging Face, Kaggle and Zenodo are supported dataset publishers", async (t) => {
   const dataset = await fixture(t);
   assert.deepEqual(platforms, ["huggingface", "kaggle", "zenodo"]);

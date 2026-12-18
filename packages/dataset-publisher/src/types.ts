@@ -35,7 +35,9 @@ interface TokenTarget {
 }
 export interface Targets {
   huggingface?: TokenTarget & { repo: string; existing?: boolean; license?: string };
-  kaggle?: { repo: string; username: string; key: string; existing?: boolean; license: string };
+  kaggle?: { repo: string; existing?: boolean; license: string } & (
+    { token: string } | { username: string; key: string }
+  );
   zenodo?: TokenTarget & { sandbox?: boolean; license?: string; previousId?: string; draftId?: string };
 }
 
