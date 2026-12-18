@@ -17,6 +17,22 @@ describe("NAICS code list", () => {
     expect(naicsTitle("000000")).toBeUndefined();
   });
 
+  it("allows real sector, subsector and group prefixes without choosing a narrower code", () => {
+    expect(naicsTitle("72")).toBe("Accommodation and Food Services");
+    expect(naicsTitle("722")).toBe("Food Services and Drinking Places");
+    expect(naicsTitle("7225")).toBe("Restaurants and Other Eating Places");
+    expect(naicsTitle("72251")).toBe("Restaurants and Other Eating Places");
+    expect(naicsTitle("541")).toBeDefined();
+    expect(naicsTitle("7")).toBeUndefined();
+    expect(naicsTitle("00")).toBeUndefined();
+    expect(searchNaics("72")[0]?.code).toBe("72");
+    expect(searchNaics("722")[0]?.code).toBe("722");
+    expect(searchNaics("7225")[0]?.code).toBe("7225");
+    expect(searchNaics("72251")[0]?.code).toBe("72251");
+    expect(searchNaics("7").every(({ code }) => code.length >= 2)).toBe(true);
+    expect(searchNaics("00")).toEqual([]);
+  });
+
   it("searches by code prefix and by words", () => {
     expect(searchNaics("7225").map((c) => c.code)).toContain("722511");
     expect(searchNaics("restaurant").map((c) => c.code)).toContain("722511");
