@@ -13410,7 +13410,8 @@
         "authority": "City of Oceanside Business License Office",
         "description": "All businesses operating in the city, including home-based ones, need a business license. The tax is based on gross receipts for the past 12 months, at 50 cents per $1,000 with a $50 minimum. The city mails a renewal form around the 15th of the month the license expires, and the form and payment are due by the 20th of the following month.",
         "sources": [
-          "ci-08cac"
+          "ci-08cac",
+          "oceanside-license-penalty"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
@@ -13419,17 +13420,15 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "50 cents per $1,000 of gross receipts for the past 12 months, with a $50 minimum."
+          "note": "50 cents per $1,000 of gross receipts for the past 12 months, with a $50 minimum. Application and renewal also carry separate city administration fees."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
+          "basis": "schedule",
+          "note": "10% if unpaid at the end of the month due, plus 15% of tax for each later month unpaid."
         },
         "obligationType": "business_license",
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         }
       },
       {
@@ -22685,7 +22684,9 @@
         "authority": "City of Torrance Business Licensing",
         "description": "Start with the city's new business license application. Check the proposed site's zoning before signing a lease or moving in; some types of business require approval from the License Review Board. Changes of ownership or location require a new license application, not a renewal.",
         "sources": [
-          "ca-8b8a89"
+          "ca-8b8a89",
+          "torrance-fy27-fees",
+          "torrance-license-faq"
         ],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
@@ -22696,26 +22697,30 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-13",
-          "level": "page_only"
+          "on": "2026-12-18"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "The 2026–27 schedule lists a $39 new-license processing fee, plus applicable tax and the $4 state fee."
+        }
       },
       {
         "id": "business-license",
         "title": "Renew Torrance business license",
         "category": "license",
         "authority": "City of Torrance Finance Department",
-        "description": "Renewals are due January 31; payments after that date carry a penalty that grows by 1% every three days up to 50%.",
+        "description": "Renew by January 31. An outside contractor without a Torrance job does not pay renewal until it has city work; renew for work continuing from the prior year.",
         "sources": [
-          "torranceca-9156f"
+          "torranceca-9156f",
+          "torrance-license-faq"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
         },
         "fee": {
           "basis": "varies",
-          "note": "The tax depends on the business type and gross receipts or employee count under the city's published schedule."
+          "note": "The tax varies by business class. Hotels, motels, apartments, out-of-town state contractors and certain other classes do not add the per-person tax."
         },
         "penalty": {
           "basis": "percent",
@@ -22724,7 +22729,7 @@
         },
         "obligationType": "business_license",
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         }
       },
       {
@@ -67887,20 +67892,25 @@
         "title": "Obtain and renew a Benicia business license",
         "category": "license",
         "authority": "City of Benicia",
-        "description": "Obtain a city license before operating, including from home. The city’s current application describes annual expiration on March 31, and the municipal code requires the annual statement for continuing businesses by March 31. A change in tax or fee eligibility does not by itself remove the need to hold a license.",
+        "description": "Confirm licensing before operating, including from home. Under Measure X, a new business files its initial statement within 30 days. Annual applications and prior-year tax are due February 1; unpaid tax is delinquent April 1. Confirm which rules apply to your 2027 transition with the city.",
         "sources": [
           "ci-60bea",
           "ca-fd2997",
-          "benicia-0de48"
+          "benicia-0de48",
+          "benicia-measure-x",
+          "benicia-measure-x-analysis"
         ],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=31"
+          "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-11",
-          "level": "page_only"
+          "on": "2026-12-18"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "From 2027 under Measure X: $0.25–$1.25 per $1,000 by class, with a $1,500 cap in 2027. Marine terminals pay 3% uncapped. Receipts of $100,000 or less qualify for tax exemption with a sworn statement; licensing still applies."
+        }
       },
       {
         "template": "city-ca-building-permit-2",
@@ -68963,7 +68973,12 @@
         "category": "license",
         "authority": "City of Buellton Planning Department",
         "description": "For a new or changed business at a site in Buellton, check the City Planning zoning clearance and use its Project Application Form’s Business (New/Change) option. The form calls for the project details, location and property-owner signature or accepted authorization. Home occupations use a separate option. No general business license was found in Title 5; check separately for listed activities such as solicitor or peddler work.",
-        "sources": ["ca-3d4e69", "ca-883c5b", "ca-7636c2", "buellton-town-planning-project-app"],
+        "sources": [
+          "ca-3d4e69",
+          "ca-883c5b",
+          "ca-7636c2",
+          "buellton-town-planning-project-app"
+        ],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
           "op": "!=",
@@ -69226,7 +69241,10 @@
         "category": "license",
         "authority": "City of Calipatria Finance Department",
         "description": "Check with Calipatria Finance for the general business license application, fee and renewal date. For city public works, check your project’s bid specifications: the city’s Main Street project specifically requires contractors and subcontractors to obtain a city business license at City Hall. That contract does not establish the rules for other businesses.",
-        "sources": ["ca-36eb32", "calipatria-main-st-city-contractor-license"],
+        "sources": [
+          "ca-36eb32",
+          "calipatria-main-st-city-contractor-license"
+        ],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
           "op": "!=",
@@ -87541,7 +87559,7 @@
         "description": "Get a certificate if based in or operating in Solana Beach. New certificates issued October through December also cover the following calendar year. The city closes existing certificates if 2027 renewal payment is not received by January 31, 2027.",
         "fee": {
           "basis": "varies",
-          "note": "The 2026 application lists $317 for in-city premises, $127 for a home or kiosk, and $95 for an outside business, plus $4 state fee and applicable occupancy charges."
+          "note": "The 2026 application lists $317 for in-city premises, $127 for a home or kiosk, and $95 for an outside business, plus $4 state fee and applicable occupancy charges. Online payments add 2.95% by card or $0.75 by e-check."
         },
         "sources": [
           "ca-9d7fbc",

@@ -70,7 +70,7 @@ const cases = [
     "fee",
     "$127",
     "https://www.cityofsolanabeach.ca.gov/sites/default/files/Solana%20Beach/Finance/Business%20Certificates/2026%20Business%20Certificate%20Application.pdf#page=2",
-    "La solicitud de 2026 indica $317 para locales dentro de la ciudad, $127 para negocios en casa o quioscos y $95 para negocios externos, más $4 estatales y cargos de ocupación aplicables.",
+    "La solicitud de 2026 indica $317 para locales en la ciudad, $127 para casas o quioscos y $95 para negocios de fuera, más $4 estatales y los cargos de ocupación correspondientes. En línea se añade el 2,95% con tarjeta o $0,75 por cheque electrónico.",
   ],
   [
     "Solana Beach",
