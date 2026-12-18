@@ -13447,6 +13447,54 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "residential-rental-safety-program",
+        "title": "Check Ontario’s rental inspection schedule",
+        "category": "permit",
+        "authority": "City of Ontario",
+        "description": "Use the City rental property registration form for covered rentals. Ontario says housing units older than seven years normally have a four-year inspection cycle; the next inspection is assigned by the City. The annual fee invoice is separate from the inspection appointment.",
+        "sources": [
+          "ontario-rental-safety-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-property-leasing",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -29203,6 +29251,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Submit a home occupation checklist in Santa Monica",
+        "category": "permit",
+        "description": "Santa Monica says a business run from your residence needs a business license application along with a home occupation checklist, and a business license is required for every home occupation. Review the home occupation regulations in the municipal code first. After the unit processes your application, it emails payment instructions, then routes the application to city departments for review. The city denies a license if the submission does not meet local, county or state rules. This record states no fee amount.",
+        "authority": "City of Santa Monica Business License Unit",
+        "sources": [
+          "santamonica-home-bl"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -34188,6 +34271,54 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "residential-rental-safety-program",
+        "title": "Register covered Pittsburg rentals for inspection",
+        "category": "permit",
+        "authority": "City of Pittsburg",
+        "description": "For a covered residential rental, register each unit through City Accela and follow City inspection or approved self-certification instructions. Check the City’s exemptions, including fully subsidized housing, before assuming the ordinary inspection route applies.",
+        "sources": [
+          "pittsburg-rental-safety-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-property-leasing",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -36617,6 +36748,54 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "residential-rental-safety-program",
+        "title": "Check Tulare rental inspections and tenant notice",
+        "category": "permit",
+        "authority": "City of Tulare",
+        "description": "For covered rentals, allow inspections under Chapter 4.80. When signing a lease or rental agreement, give tenants the City’s notice about the inspection program and complaint process. Ask the City about the applicable inspection schedule.",
+        "sources": [
+          "tulare-rental-safety-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-property-leasing",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -38188,6 +38367,54 @@
         "verified": {
           "level": "check",
           "on": "2026-12-16"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "residential-rental-safety-program",
+        "title": "Check Madera’s residential rental inspection cycle",
+        "category": "permit",
+        "authority": "City of Madera",
+        "description": "City code generally requires inspection at least every three years for covered properties, with separate rules for self-certification and other exceptions. Arrange for the owner, listed local representative, or designee to be present at the City appointment.",
+        "sources": [
+          "madera-rental-safety-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-property-leasing",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
         },
         "obligationType": "other"
       }
@@ -42175,6 +42402,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Read Encinitas's home occupation regulations",
+        "category": "permit",
+        "description": "Encinitas lists Home Occupation Regulations on its applications page, described as the regulations for conducting a business at a residence. Read them before you register a home business. The same page lists the Business Registration Application, required of any person or business that does business in the city. This record does not summarize the regulations or state a fee.",
+        "authority": "City of Encinitas",
+        "sources": [
+          "encinitas-apps-info"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -46631,6 +46893,41 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get a Novato Home Occupation Permit first",
+        "category": "permit",
+        "description": "Novato's FAQ says that if you plan to operate a business in your home, a Home Occupation Permit is required before you get a business license. Contact the Planning Division at 415-899-8989 or the Community Development counter at 922 Machin Avenue to ask about the permit and zoning. The FAQ states no fee for the permit.",
+        "authority": "City of Novato Community Development",
+        "sources": [
+          "novato-faq"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -49193,6 +49490,54 @@
           "on": "2026-12-16"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "residential-rental-safety-program",
+        "title": "Check annual Azusa residential rental registration",
+        "category": "permit",
+        "authority": "City of Azusa",
+        "description": "For a qualifying residential rental, use Azusa’s annual rental-registration and exterior-inspection program. Registration is required before utility connection for covered properties. Review the form’s exemptions and check business licensing separately, even if rental registration is exempt.",
+        "sources": [
+          "azusa-rental-safety-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-property-leasing",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -54581,6 +54926,54 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "residential-rental-safety-program",
+        "title": "Check Arcata rental inspection registration",
+        "category": "permit",
+        "authority": "City of Arcata",
+        "description": "Register covered one- and two-family rentals through the City program. The City lists multifamily apartments, mobile home parks, and construction within the last five years as exemptions. Do not treat the July opening announced for the program launch as an annual deadline.",
+        "sources": [
+          "arcata-rental-safety-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-property-leasing",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -60196,6 +60589,54 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "residential-rental-safety-program",
+        "title": "Check Oroville multifamily rental inspections and annual fee",
+        "category": "permit",
+        "authority": "City of Oroville",
+        "description": "Chapter 15.68 generally covers rental properties with two or more dwellings on the same lot, subject to its exclusions. Owners of covered properties pay the City’s annual regulatory fee. The inspection cadence depends on the property and conditions in the ordinance.",
+        "sources": [
+          "oroville-rental-safety-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-property-leasing",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -68180,6 +68621,59 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "residential-rental-safety-program",
+        "title": "Register covered Clearlake rentals and schedule inspection",
+        "category": "permit",
+        "authority": "City of Clearlake",
+        "description": "Register covered units through the City portal, including covered short-term as well as long-term rentals. Register an owner-occupied unit converted to rental use before renting it. The City schedules an initial inspection; use self-certification later only if the City approves it. This does not replace lodging taxes or other permits.",
+        "sources": [
+          "clearlake-rental-safety-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-property-leasing",
+                    "residential-rental-property",
+                    "long-term-residential-rental",
+                    "short-term-rental",
+                    "short-term-residential-rental",
+                    "short-term-vacation-rental",
+                    "vacation-rental",
+                    "airbnb"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -75086,6 +75580,54 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "residential-rental-safety-program",
+        "title": "Register covered Isleton rentals for inspection",
+        "category": "permit",
+        "authority": "City of Isleton",
+        "description": "Submit the City’s rental housing registration with the required fee. Use the property-status form if the property is not a rental. Follow the City inspection checklist; registration and inspections have separate charges under the current schedule.",
+        "sources": [
+          "isleton-rental-safety-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-property-leasing",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -81959,6 +82501,54 @@
         },
         "schedule": {
           "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "residential-rental-safety-program",
+        "title": "Check Rio Dell rental inspection registration",
+        "category": "permit",
+        "authority": "City of Rio Dell",
+        "description": "Register covered one- and two-family long-term rentals through the City program. The City lists apartment buildings with three or more units, mobile home parks, and new construction within the last five years as exemptions. Use the City’s registration form and inspection information, not the lodging-tax return.",
+        "sources": [
+          "rio-dell-rental-safety-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "residential-property-leasing",
+                    "residential-rental-property",
+                    "long-term-residential-rental"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
         },
         "verified": {
           "on": "2026-12-18",
