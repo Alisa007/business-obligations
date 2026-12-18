@@ -301,6 +301,15 @@ export const ACTIVITIES = [
   "winegrower-certified-market-sales",
   "employer-required-cpr-certification",
   "declared-disaster-hazardous-debris-removal",
+  "ca-cbep-manufacturer",
+  "ca-cgp-field-sampling",
+  "ca-crv-plastic-beverage-manufacturer-report",
+  "ca-crv-plastic-material-reclaimer-report",
+  "ca-crv-postconsumer-resin-manufacturer-report",
+  "ca-ust-financial-responsibility",
+  "ca-ust-installation-certification",
+  "ca-winery-land-discharge-annual-report",
+  "ca-winery-land-discharge-enrollment",
 ] as const;
 
 export type Activity = (typeof ACTIVITIES)[number];
