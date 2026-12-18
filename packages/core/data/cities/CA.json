@@ -42567,6 +42567,41 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get a Petaluma Home Occupation Permit",
+        "category": "permit",
+        "description": "Petaluma says you need a Home Occupation Permit to run a business from your own or someone else's home, including services, selling products made elsewhere and making products. Download the General Application and the Home Occupation Permit Application, and register for a free account in the city's Permits & Planning Hub before you submit. The city says it can be issued the same day for most businesses with an approved license, and is issued once unless your location or operations change. The page points to the city's fee schedule for the cost and states no amount.",
+        "authority": "City of Petaluma Planning Division",
+        "sources": [
+          "petaluma-hop"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
