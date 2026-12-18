@@ -103,11 +103,48 @@ export const runCommand: CommandRunner = async (command, args, env) => {
       timeout: 600_000,
       maxBuffer: 2 * 1024 * 1024,
     });
-  } catch {
-    // CLI errors can contain credentials or signed URLs; do not expose raw stdout/stderr.
-    throw new Error(`${command} failed; check installation, credentials and repository state`);
+  } catch (error) {
+    // Return only fixed, allowlisted diagnostic categories. Raw output may contain credentials or signed URLs.
+    const diagnostic = commandDiagnostic(error);
+    // eslint-disable-next-line preserve-caught-error -- the raw error can contain credentials
+    throw new Error(`${command} failed (${diagnostic})`);
   }
 };
+
+// Inspect CLI output locally but never print or return arbitrary text from it.
+export function commandDiagnostic(error: unknown): string {
+  if (!(error instanceof Error)) {
+    return "unknown command error";
+  }
+  const stderr = "stderr" in error && typeof error.stderr === "string" ? error.stderr : "";
+  const stdout = "stdout" in error && typeof error.stdout === "string" ? error.stdout : "";
+  const output = stderr + "\n" + stdout;
+  if (/phone.*verif|verif.*phone/i.test(output)) {
+    return "phone verification required";
+  }
+  if (/401 Client Error|HTTP(?:Error)?[^\n]{0,20}401|401 Unauthorized/i.test(output)) {
+    return "HTTP 401 authentication rejected";
+  }
+  if (/403 Client Error|HTTP(?:Error)?[^\n]{0,20}403|403 Forbidden/i.test(output)) {
+    return "HTTP 403 permission denied";
+  }
+  if (/400 Client Error|HTTP(?:Error)?[^\n]{0,20}400|400 Bad Request/i.test(output)) {
+    return "HTTP 400 invalid request";
+  }
+  if (/429 Client Error|429 Too Many Requests/i.test(output)) {
+    return "HTTP 429 rate limited";
+  }
+  if (/unrecognized arguments|no such option/i.test(output)) {
+    return "unsupported CLI option";
+  }
+  if (/ModuleNotFoundError|ImportError/.test(output)) {
+    return "CLI dependency unavailable";
+  }
+  if (/authentication credentials|not authenticated|invalid token|api token.*invalid/i.test(output)) {
+    return "authentication rejected";
+  }
+  return "command exited unsuccessfully";
+}
 
 export function auth(token: string, scheme = "Bearer"): Record<string, string> {
   return { Authorization: `${scheme} ${required(token, "API token")}` };

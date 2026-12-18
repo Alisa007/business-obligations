@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { publishDataset, platforms } from "../dist/index.js";
+import { commandDiagnostic } from "../dist/shared.js";
 
 async function fixture(t) {
   const dir = await mkdtemp(join(tmpdir(), "publisher-test-"));
@@ -155,8 +156,16 @@ test("Zenodo initializes metadata, uploads bytes and submits for publication", a
   const draft = { id: 12, links: { bucket: "https://zenodo.org/api/files/bucket" } };
   const steps = [
     ["POST", base, draft, (init) => checkSource(jsonBody(init).metadata.description)],
+    [
+      "POST",
+      `${base}/12/files`,
+      undefined,
+      async (init) => {
+        assert.equal(init.body.get("name"), "sample.csv");
+        assert.equal(await init.body.get("file").text(), "city,fee\nOakland,10\n");
+      },
+    ],
     ["PUT", `${base}/12`, draft],
-    ["PUT", `${draft.links.bucket}/sample.csv`, undefined],
     ["POST", `${base}/12/actions/publish`, { ...draft, doi: "10.5281/zenodo.12" }, undefined, 202],
   ];
   const result = await publishDataset(dataset, {
@@ -177,8 +186,7 @@ test("a failed upload reports the draft checkpoint without stopping other destin
   const draft = { id: 12, links: { bucket: "https://zenodo.org/api/files/bucket" } };
   const steps = [
     ["POST", base, draft],
-    ["PUT", `${base}/12`, draft],
-    ["PUT", `${draft.links.bucket}/sample.csv`, { secret: "token" }, undefined, 500],
+    ["POST", `${base}/12/files`, { secret: "token" }, undefined, 500],
   ];
   const result = await publishDataset(dataset, {
     platforms: ["zenodo", "huggingface"],
@@ -231,8 +239,8 @@ test("Zenodo updates a dataset using the latest version draft URL", async (t) =>
   const steps = [
     ["POST", `${base}/12/actions/newversion`, { id: 12, links: { latest_draft: `${base}/19` } }],
     ["GET", `${base}/19`, draft],
+    ["POST", `${base}/19/files`, undefined],
     ["PUT", `${base}/19`, draft],
-    ["PUT", `${draft.links.bucket}/sample.csv`, undefined],
     ["POST", `${base}/19/actions/publish`, draft, undefined, 202],
   ];
   const result = await publishDataset(dataset, {
@@ -255,5 +263,35 @@ test("missing targets are reported independently during planning", async (t) => 
   assert.deepEqual(
     result.map(({ status }) => status),
     ["planned", "failed"],
+  );
+});
+
+test("resumes an existing Zenodo draft even if bucket link is absent", async (t) => {
+  const dataset = await fixture(t);
+  const base = "https://zenodo.org/api/deposit/depositions";
+  const draft = { id: 12, links: {} };
+  const steps = [
+    ["GET", `${base}/12`, draft],
+    ["POST", `${base}/12/files`, undefined],
+    ["PUT", `${base}/12`, draft],
+    ["POST", `${base}/12/actions/publish`, draft, undefined, 202],
+  ];
+  const result = await publishDataset(dataset, {
+    platforms: ["zenodo"],
+    targets: { zenodo: { ...targets.zenodo, draftId: "12" } },
+    execute: true,
+    fetch: mockFetch(steps),
+  });
+  assert.equal(result[0].id, "12");
+  assert.equal(result[0].status, "submitted");
+  assert.equal(steps.length, 0);
+});
+
+test("CLI diagnostics never return raw provider output or secrets", () => {
+  const error = Object.assign(new Error("secret"), { stderr: "403 Client Error: token=SECRET" });
+  assert.equal(commandDiagnostic(error), "HTTP 403 permission denied");
+  assert.equal(
+    commandDiagnostic(Object.assign(new Error("secret"), { stdout: "KAGGLE_TOKEN=SECRET" })),
+    "command exited unsuccessfully",
   );
 });
