@@ -26860,6 +26860,15 @@
         "obligationType": "business_license",
         "verified": {
           "on": "2026-12-18"
+        },
+        "appliesWhen": {
+          "not": {
+            "field": "activities",
+            "op": "in",
+            "value": [
+              "pawnbroker"
+            ]
+          }
         }
       },
       {
@@ -26974,7 +26983,7 @@
         "title": "Check El Cajon’s special operation license for cabarets and dance halls",
         "category": "permit",
         "authority": "El Cajon Finance Department",
-        "description": "For a covered cabaret or dance hall, file a sworn special operation application with Finance. This license is separate from the city business license. You can get the business license first, but obtain both before opening.",
+        "description": "For a covered cabaret or dance hall, file a sworn special operation application with Finance. This license is separate from the city business license. You can get the business license first, but obtain both before opening. Renew yearly from the special permit’s issue date. For a denial or conditional approval, file any written appeal with the City Clerk within 10 days of the city manager’s decision.",
         "sources": [
           "ca-02cba9",
           "ca-cdef76",
@@ -27009,6 +27018,154 @@
           "basis": "varies",
           "note": "The city fee schedule lists $335 for the special operation application and investigation for cabarets and public dances, separate from business tax. The fee is generally nonrefundable."
         }
+      },
+      {
+        "id": "pawn-business-license",
+        "title": "Get the El Cajon pawnbroker business license",
+        "category": "license",
+        "authority": "City of El Cajon",
+        "description": "Get the city business license before opening. The pawnbroker tax is due the first day of each calendar quarter. A separate business or site may need its own license.",
+        "sources": [
+          "el-cajon-pawn-licensing-code",
+          "el-cajon-pawn-tax-code",
+          "el-cajon-annual-tax-code",
+          "el-cajon-license-tax-table"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "pawnbroker"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=1"
+        },
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "flat",
+          "amount": 30,
+          "note": "Per quarter; add the $4 state fee when applying or renewing."
+        }
+      },
+      {
+        "id": "pawn-operations",
+        "title": "Get the El Cajon special operation license and state pawnbroker license",
+        "category": "permit",
+        "authority": "City of El Cajon",
+        "description": "Before opening, obtain the city special operation license and the distinct California pawnbroker credential through local licensing. Renew the city special permit annually from its issue date.",
+        "sources": [
+          "el-cajon-pawn-licensing-code",
+          "ca-doj-secondhand-licensing",
+          "ca-cdef76",
+          "el-cajon-special-operation-fees"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "pawnbroker"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "obligationType": "other",
+        "fee": {
+          "basis": "flat",
+          "amount": 505,
+          "note": "City special operation application and investigation only; excludes license tax and state licensing."
+        }
+      },
+      {
+        "id": "pawn-zoning",
+        "title": "Get El Cajon zoning approval for a pawn shop",
+        "category": "permit",
+        "authority": "City of El Cajon",
+        "description": "Check the site before leasing and obtain a conditional use permit. Separation is generally 2,000 feet from similar stores and 500 feet from specified sensitive sites. Check the Specific Plan limits and large-mall exception. The chapter excludes thrift/resale stores and incidental trade-ins of similar goods.",
+        "sources": [
+          "el-cajon-pawn-zoning-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "pawnbroker"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "pawn-operating-records",
+        "title": "Follow El Cajon pawn shop hours and daily reporting",
+        "category": "recordkeeping",
+        "authority": "City of El Cajon",
+        "description": "Conduct pawn transactions only from 8 a.m. to 9 p.m. Keep records of covered purchases, pawns and trades and submit them daily in the police-approved format. Confirm the reporting route with the licensing agency.",
+        "sources": [
+          "el-cajon-pawn-licensing-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "pawnbroker"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "obligationType": "other"
       }
     ]
   },
