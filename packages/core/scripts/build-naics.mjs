@@ -10,18 +10,15 @@ if (!file) {
   process.exit(1);
 }
 const unzip = (part) => execFileSync("unzip", ["-p", file, part], { encoding: "utf8", maxBuffer: 1 << 26 });
-const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", "#39": "'" };
-const text = (xml) => {
-  let current = xml;
-  let previous;
-  do {
-    previous = current;
-    current = current.replace(/<[^>]*>|&(amp|lt|gt|quot|apos|#39);/g, (_, entity) =>
-      entity ? ENTITIES[entity] : ""
-    );
-  } while (current !== previous);
-  return current.trim();
-};
+const text = (xml) =>
+  xml
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;|&#39;/g, "'")
+    .trim();
 const strings = [...unzip("xl/sharedStrings.xml").matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => text(m[1]));
 const sheet = unzip("xl/worksheets/sheet1.xml");
 const cell = (row, col) => {

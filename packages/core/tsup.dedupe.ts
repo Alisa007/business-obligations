@@ -30,7 +30,6 @@ const visit = (node: unknown, onString: (s: string) => void): void => {
   }
 };
 
-/** Select profitable shared strings; preserve the shortest codes for frequent values. */
 /** JSON for embedding in generated code: also escapes characters that could end a script or a line. */
 const js = (value: unknown): string =>
   JSON.stringify(value).replace(
@@ -38,6 +37,7 @@ const js = (value: unknown): string =>
     (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`,
   );
 
+/** Select profitable shared strings; preserve the shortest codes for frequent values. */
 export function buildTable(docs: unknown[]): string[] {
   const counts = new Map<string, number>();
   for (const doc of docs) {

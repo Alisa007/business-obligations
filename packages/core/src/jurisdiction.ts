@@ -57,27 +57,25 @@ export const STATE_FIPS: Readonly<Record<string, string>> = {
   WY: "56",
 };
 
-const trimDashes = (s: string) => {
-  let start = 0;
-  let end = s.length;
-  while (start < end && s[start] === "-") {
-    start++;
-  }
-  while (end > start && s[end - 1] === "-") {
-    end--;
-  }
-  return s.slice(start, end);
-};
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
-const slug = (s: string) => trimDashes(s.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
+// Match only the last whitespace before a suffix, then trim the remaining whitespace in linear time.
+const stripSuffix = (s: string, suffix: RegExp) => {
+  const match = suffix.exec(s);
+  return match ? s.slice(0, match.index).trimEnd() : s;
+};
 
 /** Drops the generic suffix of a county name ("Travis County" and "Travis" are the same county). */
 const countySlug = (s: string) =>
   slug(
-    s
-      .replace(/\s+/g, " ")
-      .trim()
-      .replace(/ (county|parish|borough|census area|municipality|city and borough)$/i, ""),
+    stripSuffix(
+      stripSuffix(s, /\s(county|parish|borough|census area|municipality|city and borough)$/i),
+      /\scounty$/i,
+    ),
   );
 
 type PlaceTable = Record<string, { c: Record<string, string>; p: Record<string, string> }>;

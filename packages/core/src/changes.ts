@@ -63,12 +63,13 @@ export function changeMatchesItem(c: RuleChange, item: { id: string; state?: str
 
 function setPath(target: Record<string, unknown>, path: string, value: unknown): void {
   const keys = path.split(".");
-  if (keys.some((k) => k === "__proto__" || k === "constructor" || k === "prototype")) {
-    throw new Error(`Unsafe path segment in ${path}`);
+  // Validate the entire path before writing any property, and never traverse inherited objects.
+  if (keys.some((key) => key === "__proto__" || key === "constructor" || key === "prototype")) {
+    throw new TypeError("Unsafe rule patch path");
   }
   let cur = target;
   for (const k of keys.slice(0, -1)) {
-    const next = cur[k];
+    const next = Object.hasOwn(cur, k) ? cur[k] : undefined;
     if (typeof next !== "object" || next === null) {
       cur[k] = {};
     }

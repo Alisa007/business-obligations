@@ -120,8 +120,8 @@
     "title": "Check California packaging producer registration and plan participation",
     "category": "registration",
     "authority": "CalRecycle",
-    "description": "Under SB 54, determine whether you are the statutory producer of covered single-use packaging or plastic food service ware sold or distributed in California. Responsibility can fall on a manufacturer, brand owner or importer, depending on the supply chain. A covered producer must register and apply to participate through Circular Action Alliance or seek an approved independent path or a small-producer exemption, as applicable. Check the current filing deadline with CalRecycle; it depends on when you became a producer and your compliance route. An out-of-state address does not by itself remove coverage.",
-    "sources": ["calrecycle-5f00b", "www2-4c0b9", "www2-60aea"],
+    "description": "Under SB 54, check whether you produce covered single-use packaging or plastic food service ware for California. If you do not meet the participation requirements, the restriction on selling, offering, importing or distributing covered material starts on plan approval or January 1, 2027, whichever is earlier. Apply through Circular Action Alliance or confirm an approved independent route or exemption. Check PEPRS and agency guidance for your filing route.",
+    "sources": ["calrecycle-5f00b", "www2-4c0b9", "www2-60aea", "ca-packaging-peprs-2027"],
     "appliesWhen": {
       "any": [
         {
@@ -898,8 +898,8 @@
     "title": "Register for California’s covered battery-embedded product recycling fee",
     "category": "registration",
     "authority": "California Department of Tax and Fee Administration",
-    "description": "Retailers of covered new or refurbished battery-embedded products sold or leased for use in California must register for the separate CDTFA fee account, collect, file and remit the fee unless they make the permitted election to pay the fee to a vendor on the consumer’s behalf. Check coverage and the rate for the sale date in the CDTFA guide. Do not apply this fee automatically to removable batteries, lead-acid replacement batteries or every electronic device.",
-    "sources": ["ca-18f40d", "ca-c03141"],
+    "description": "Retailers of covered new or refurbished battery-embedded products sold or leased for use in California must register for the separate CDTFA fee account, collect, file and remit the fee unless they make the permitted election to pay the fee to a vendor on the consumer’s behalf. Check coverage and the rate for the sale date in the CDTFA guide. Do not apply this fee automatically to removable batteries, lead-acid replacement batteries or every electronic device. The fee is 1.5%; the per-product cap drops from $15 to $1 on January 1, 2027.",
+    "sources": ["ca-18f40d", "ca-c03141", "ca-cbe-cap-2027"],
     "appliesWhen": {
       "field": "activities",
       "op": "in",
@@ -1158,8 +1158,8 @@
     "title": "Register and check surcharges for California prepaid wireless sales",
     "category": "registration",
     "authority": "CDTFA",
-    "description": "For retail prepaid mobile telephony sales to California consumers, register for the prepaid MTS account unless another party is responsible under a valid arrangement. Collect and report the applicable 911 and 988 surcharges and any location-based charge. Check CDTFA’s rate table for the transaction date and the rules for remote sales.",
-    "sources": ["ca-505cad", "ca-3cd1db"],
+    "description": "For covered California prepaid wireless sales, register for the prepaid MTS account unless another party is responsible under an accepted arrangement. In 2027 collect $0.59 for 911 and $0.11 for 988 per retail transaction, plus applicable local charges. Check CDTFA’s remote-sale and sourcing rules.",
+    "sources": ["ca-505cad", "ca-3cd1db", "ca-911-988-2027"],
     "appliesWhen": {
       "field": "activities",
       "op": "in",
@@ -1231,6 +1231,198 @@
     "verified": {
       "on": "2026-12-15",
       "level": "page_only"
+    }
+  },
+  {
+    "id": "alcohol-tied-house-credit",
+    "title": "Check California alcohol supplier payment rules",
+    "description": "Starting January 1, 2027, covered suppliers assess 1% on unpaid balances on day 32 after delivery, not day 43, and another 1% for each successive 30-day period. The retailer’s 30-day payment term remains. Wholesalers initiate electronic payment; voluntary withdrawals can be revoked in writing at least 72 hours before withdrawal.",
+    "category": "recordkeeping",
+    "authority": "California Department of Alcoholic Beverage Control",
+    "sources": ["ca-abc-credit-2027"],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["4248"]
+        },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": ["alcohol-wholesale-supply"]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pharmacy-benefit-manager-license",
+    "title": "Obtain a California pharmacy benefit manager license",
+    "description": "To act as a pharmacy benefit manager for a California payer, obtain a DMHC license by January 1, 2027. Legacy registration is no substitute. Use the DMHC licensing instructions and form DMHC 10-293 if you have not obtained the required license.",
+    "category": "license",
+    "authority": "California Department of Managed Health Care",
+    "sources": ["ca-pbm-license-2027"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["pharmacy-benefit-manager"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "tobacco-nitrous-site",
+    "title": "Check California nitrous oxide restrictions at tobacco sites",
+    "description": "From January 1, 2027, businesses selling cigarettes or tobacco products must not possess or distribute the specified nitrous oxide products at sites where they store or sell tobacco products. Check CDTFA’s definitions and exceptions for qualified food and other uses.",
+    "category": "recordkeeping",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": ["ca-tobacco-2027-topics"],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["459991", "453991"]
+        },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": ["tobacco-retail", "vape-retail", "nicotine-e-cigarette-retail", "nicotine-vape-retail"]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "disposable-battery-vapor-device",
+    "title": "Check California disposable battery vape phaseout",
+    "description": "California prohibits importing or manufacturing new or refurbished disposable battery-embedded vapor devices for sale in the state from January 1, 2027. The ban on sale, distribution or offers for sale begins January 1, 2028. Check the statutory device definition.",
+    "category": "recordkeeping",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": ["ca-tobacco-2027-topics"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "vape-retail",
+        "nicotine-e-cigarette-retail",
+        "nicotine-vape-retail",
+        "disposable-vapor-device-supply"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "tobacco-screening-sign",
+    "title": "Prepare California tobacco retail cancer screening signage",
+    "description": "CDPH must make free lung-cancer screening signs available by July 1, 2027. Starting January 1, 2028, cigarette and tobacco retailers must display the sign conspicuously at each retail location. Follow current CDPH ordering and display guidance.",
+    "category": "recordkeeping",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": ["ca-tobacco-2027-topics"],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["459991", "453991"]
+        },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": ["tobacco-retail", "vape-retail", "nicotine-e-cigarette-retail", "nicotine-vape-retail"]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "contractor-final-tax-liabilities",
+    "title": "Check final tax liabilities when renewing a California contractor license",
+    "description": "Starting January 1, 2027, unresolved final CDTFA liabilities can affect issuance, reinstatement, reactivation or renewal of a contractor license. Check CSLB's suspension rules and the exception for a qualifying written installment agreement. An ordinary pending or disputed bill is not necessarily final.",
+    "category": "recordkeeping",
+    "authority": "California Contractors State License Board",
+    "sources": ["ca-cslb-sb1165"],
+    "appliesWhen": {
+      "field": "naics",
+      "op": "startsWith",
+      "value": ["236", "237", "238"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "untaxed-digital-purchases",
+    "title": "Check California use tax on untaxed digital purchases",
+    "description": "From January 1, 2027, a purchaser may need to report California use tax on covered digital products when the seller did not collect tax or an exemption no longer applies. Use in California within 90 days of an out-of-state purchase can trigger a presumption of California use. Check CDTFA exemptions and reporting options.",
+    "category": "filing",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": ["ca-digital-purchaser-2027", "ca-digital-90-day"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["untaxed-digital-product-purchase"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "lithium-extraction-excise",
+    "title": "Register and file California lithium extraction excise tax",
+    "description": "For California lithium extraction, register with CDTFA and file and pay by the last day of the month after each quarter. In 2027 the marginal rates per metric ton of lithium carbonate equivalent are $439 through 20,000 lifetime tons, $660 over 20,000 through 30,000, and $880 above 30,000. Allocate extraction by county.",
+    "category": "filing",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": ["ca-lithium-rates-2027", "ca-lithium-returns"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["lithium-extraction"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-17",
+      "level": "check"
     }
   }
 ]
