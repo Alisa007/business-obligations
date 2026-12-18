@@ -46666,6 +46666,41 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get a Novato Home Occupation Permit first",
+        "category": "permit",
+        "description": "Novato's FAQ says that if you plan to operate a business in your home, a Home Occupation Permit is required before you get a business license. Contact the Planning Division at 415-899-8989 or the Community Development counter at 922 Machin Avenue to ask about the permit and zoning. The FAQ states no fee for the permit.",
+        "authority": "City of Novato Community Development",
+        "sources": [
+          "novato-faq"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
