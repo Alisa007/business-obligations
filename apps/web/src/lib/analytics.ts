@@ -1,14 +1,13 @@
-// Minimal usage analytics (PostHog). What is sent: page views, a few coarse events, a few log lines and
-// unhandled errors. When a plan is generated, the form values are sent with it (ZIP, entity type, headcount,
+// Minimal usage analytics (PostHog). What is sent: page views, a few coarse events and unhandled
+// errors. When a plan is generated, the form values are sent with it (ZIP, entity type, headcount,
 // payroll, ...); editing a field reports only its name. Never sent: cookies, session recordings, autocapture.
 
 export type EventName = "plan_generated" | "tab_viewed" | "ics_downloaded" | "field_used";
-export type LogName = "plan_generated" | "ics_downloaded" | "plan_generation_failed";
 type Props = Record<string, unknown>;
 type Primitive = string | number | boolean;
 
 /** Event names and the only properties each may carry. Anything else is dropped before sending. */
-const ALLOWED: Record<EventName, readonly string[]> = {
+export const ALLOWED: Record<EventName, readonly string[]> = {
   plan_generated: [
     "zip",
     "entityType",
@@ -28,20 +27,6 @@ const ALLOWED: Record<EventName, readonly string[]> = {
   tab_viewed: ["tab"],
   ics_downloaded: ["events"],
   field_used: ["field"],
-};
-
-const LOGS: Record<LogName, { level: "info" | "warn"; message: string; attributes: readonly string[] }> = {
-  plan_generated: {
-    level: "info",
-    message: "Compliance plan generated",
-    attributes: ["entityType", "naics", "isNew"],
-  },
-  ics_downloaded: { level: "info", message: "Calendar downloaded", attributes: ["events"] },
-  plan_generation_failed: {
-    level: "warn",
-    message: "Compliance plan generation failed",
-    attributes: ["reason"],
-  },
 };
 
 /**
@@ -75,7 +60,6 @@ export function sanitize(name: string, props: Props = {}): Record<string, Primit
 export interface PostHogClient {
   init(key: string, options: Record<string, unknown>): void;
   capture(name: string, props?: Record<string, unknown>): void;
-  logger?: Partial<Record<"info" | "warn", (message: string, attributes?: Record<string, unknown>) => void>>;
 }
 
 interface AnalyticsOptions {
@@ -83,7 +67,6 @@ interface AnalyticsOptions {
   host?: string;
   hostname?: string;
   doNotTrack?: boolean;
-  production?: boolean;
   /** Replaces the dynamic import of posthog-js (tests). */
   load?: () => Promise<PostHogClient>;
 }
@@ -91,7 +74,6 @@ interface AnalyticsOptions {
 export interface Analytics {
   enabled: boolean;
   track(name: EventName, props?: Props): void;
-  log(name: LogName, props?: Props): void;
 }
 
 const loadPostHog = async (): Promise<PostHogClient> => {
@@ -108,7 +90,6 @@ export function createAnalytics({
   host,
   hostname,
   doNotTrack,
-  production,
   load = loadPostHog,
 }: AnalyticsOptions = {}): Analytics {
   const local = ["localhost", "127.0.0.1", "[::1]", ""].includes(hostname ?? "");
@@ -141,10 +122,6 @@ export function createAnalytics({
           person_profiles: "identified_only",
           respect_dnt: true,
           ip: false,
-          logs: {
-            serviceName: "business-obligations-site",
-            environment: production ? "production" : "development",
-          },
           capture_exceptions: {
             capture_unhandled_errors: true,
             capture_unhandled_rejections: true,
@@ -170,14 +147,6 @@ export function createAnalytics({
           client!.capture(name, clean);
         });
       }
-    },
-    log(name, props) {
-      const definition = enabled ? LOGS[name] : undefined;
-      if (!definition) {
-        return;
-      }
-      const attributes = pick(definition.attributes, props);
-      run(() => client!.logger?.[definition.level]?.(definition.message, attributes));
     },
   };
 }

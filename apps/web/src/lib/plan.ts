@@ -81,8 +81,8 @@ function launchCosts(plan: ReturnType<typeof planLaunch>, profile: ReturnType<ty
 const isOngoing = (item: { frequency: string }) => item.frequency !== "once";
 
 /** What the business pays each year once it is formed: the recurring fees, without the one-time launch ones. */
-function ongoingCosts(profile: BusinessProfile, asOf: string) {
-  const formed = evaluate({ ...profile, isFormed: true }, { asOf });
+function ongoingCosts(profile: BusinessProfile, asOf: string, scope?: Scope) {
+  const formed = evaluate({ ...profile, isFormed: true }, { asOf, scope });
   const costs = estimateCosts(formed.items, {
     profile: formed.profile,
     ownerCount: formed.profile.ownerCount,
@@ -93,6 +93,10 @@ function ongoingCosts(profile: BusinessProfile, asOf: string) {
 /** Runs every analysis the playground shows. Throws the library's errors for the UI to display. */
 export function analyze(profile: BusinessProfile, options: AnalyzeOptions = {}) {
   const asOf = options.asOf || todayIso();
+  // Without a place the federal rules need no ZIP code, and a half-typed one would be refused as unknown.
+  if (options.federalOnly) {
+    profile = { ...profile, zip: undefined };
+  }
   // Every view answers for the same business: a new one has not formed yet, so its annual reports and returns
   // are not on the calendar and "what if" starts from the unformed profile.
   const current = { ...profile, isFormed: !options.isNew };
@@ -127,7 +131,7 @@ export function analyze(profile: BusinessProfile, options: AnalyzeOptions = {}) 
     events: calendar.events,
     ics: toICS(calendar.events, { calendarName: "Compliance deadlines" }),
     costs: launchCosts(plan, result.profile),
-    ongoingCosts: ongoingCosts(current, asOf),
+    ongoingCosts: ongoingCosts(current, asOf, scope),
     analysis,
   };
 }

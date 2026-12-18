@@ -52,8 +52,6 @@ describe("preview audit city startup and deadline corrections", () => {
       expect(initial).toMatchObject({ phase: "license", item: { frequency: "once", deadline } });
       expect(initial?.item.url).toContain(source);
       expect(initial?.legalDeadline).toBeUndefined();
-      expect(localizeText(title, es)).not.toBe(title);
-      expect(localizeText(initial?.item.description ?? "", es)).not.toBe(initial?.item.description);
       expect(find({ ...p, inUnincorporatedArea: true }, title)).toBeUndefined();
       const renewal = find(p, renewals[city]!);
       expect(renewal?.phase).toBe("operate");

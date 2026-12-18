@@ -14,6 +14,20 @@ import { es } from "../src/locales/es";
 import { collectCorpus } from "./helpers/i18n-corpus";
 import { loadMessages } from "./helpers/messages";
 
+/** Every text the engine can show and its Spanish, worked out once for the tests that go through all of them. */
+let translatedCorpus:
+  { corpus: ReturnType<typeof collectCorpus>["corpus"]; spanish: Map<string, string> } | undefined;
+function corpusInSpanish() {
+  if (!translatedCorpus) {
+    const { corpus } = collectCorpus();
+    translatedCorpus = {
+      corpus,
+      spanish: new Map([...corpus].map(([text]) => [text, localizeText(text, es)])),
+    };
+  }
+  return translatedCorpus;
+}
+
 /** The message whose English is closest to `text`, to show what a reworded text used to say. */
 function nearestMessage(text: string, messages: [string, string][]): string {
   const words = (s: string) => new Set(s.toLowerCase().match(/[\p{L}\p{N}$%]+/gu) ?? []);
@@ -143,9 +157,9 @@ describe("es catalog", () => {
 
   it("translates every text the engine can show", { timeout: 120_000 }, () => {
     // Official agency names (the `authority` field) stay as the agency writes them.
-    const { corpus } = collectCorpus();
+    const { corpus, spanish } = corpusInSpanish();
     const missing = [...corpus].filter(
-      ([text, meta]) => meta.field !== "authority" && localizeText(text, es) === text,
+      ([text, meta]) => meta.field !== "authority" && spanish.get(text) === text,
     );
     const known: [string, string][] = loadMessages("es").flatMap(({ english }) => Object.entries(english));
     const untranslated = missing.map(
@@ -159,10 +173,10 @@ describe("es catalog", () => {
     const english = /(?<![-\p{L}])(the|when|must|your|are|is|before|after|within|each|if)(?![-\p{L}])/u;
     // Official names stay in English: "Secretary of the State", "Admissions to the Bar", "St. John the Baptist".
     const officialName = /\b(of|to|for|John) the (?=\p{Lu})/gu;
-    const { corpus } = collectCorpus();
+    const { corpus, spanish } = corpusInSpanish();
     const half = [...corpus]
       .filter(([, meta]) => meta.field !== "authority")
-      .map(([text]) => localizeText(text, es))
+      .map(([text]) => spanish.get(text) ?? text)
       .filter((text) => english.test(text.replace(officialName, "")));
     expect(half).toEqual([]);
   });
