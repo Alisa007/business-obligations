@@ -18730,6 +18730,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Check San Jose zoning for a home-based business",
+        "category": "permit",
+        "description": "San José's business FAQ says a home-based business must make sure its operations are allowed in its zoning type and must also get the city business registration, which is renewed every year. It adds that other federal, state and county requirements may apply. The FAQ does not name a home occupation permit or state a fee, so ask the city whether your activity needs one.",
+        "authority": "City of San José",
+        "sources": [
+          "sanjose-faq-home"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
