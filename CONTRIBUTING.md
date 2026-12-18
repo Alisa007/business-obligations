@@ -356,7 +356,7 @@ One-time setup:
    reviewer's approval, and the build job installs dependencies with scripts disabled and never holds publish rights.
    Tags `v*` cannot be changed or deleted (ruleset "Protect release tags"); pushing a tag does not publish anything.
 
-npm releases are automatic and need no extra secrets. Contributing a releasable change is all it takes:
+Releases are automatic and need no extra secrets. Contributing a releasable change is all it takes:
 
 1. **Title your PR as a Conventional Commit** (CI checks it, and squash merge makes it the commit subject):
    `feat(scope): ...` bumps the minor version, `fix(...)`, `perf(...)` and `revert(...)` bump the patch version, and
@@ -381,19 +381,3 @@ npm releases are automatic and need no extra secrets. Contributing a releasable 
 
 Other one-time setup: enable GitHub Pages (Settings, Pages, Source: GitHub Actions) so the playground deploys on each
 push to `main`.
-
-### Keeping the website up to date
-
-After either npm package is published (or a previously published version is tagged), the release workflow calls
-`update-website.yml`. It refreshes both `business-obligations` and `business-obligations-ui` to npm's latest stable
-versions in `Alisa007/businessobligations`, updates the manifest and lockfile, and opens or refreshes one pull request.
-It does not merge the website PR or deploy the website. Its existing checks run as usual.
-
-One-time setup: create a fine-grained GitHub personal access token limited to the **businessobligations** repository,
-with Contents (read/write) and Pull requests (read/write) permissions. Save it as the `WEBSITE_UPDATE_TOKEN` repository
-Actions secret in **business-obligations**, not in the website repository. The default Actions token cannot write
-to another repository. Rotate the scoped token before it expires.
-
-The branch `automation/update-business-obligations` is reserved for the updater; do not put unrelated edits on it.
-To catch up or retry the update without publishing another npm version, run **Update website dependencies** manually
-from the source repository's Actions tab on main. If both dependencies are already up to date, no PR is opened.

@@ -228,14 +228,3 @@ jobs:
           printf 'Published business-obligations-ui v%s.\n' "$VERSION" > "$RUNNER_TEMP/notes.md"
           gh release create "ui-v$VERSION" --title "business-obligations-ui v$VERSION" \
             --notes-file "$RUNNER_TEMP/notes.md" --target "$GITHUB_SHA"
-
-  # Refresh the website only after a real npm publish (or recovery of an already published version).
-  update-website:
-    needs: [plan, publish, tag]
-    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.publish.result == 'success' || needs.tag.result == 'success') }}
-    uses: ./.github/workflows/update-website.yml
-    with:
-      package: business-obligations-ui
-      version: ${{ needs.plan.outputs.version }}
-    secrets:
-      WEBSITE_UPDATE_TOKEN: ${{ secrets.WEBSITE_UPDATE_TOKEN }}

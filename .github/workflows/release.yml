@@ -286,14 +286,3 @@ jobs:
     with:
       version: ${{ needs.plan.outputs.version }}
       execute: true
-
-  # Refresh the website only after a real npm publish (or recovery of an already published version).
-  update-website:
-    needs: [plan, publish, tag]
-    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.publish.result == 'success' || needs.tag.result == 'success') }}
-    uses: ./.github/workflows/update-website.yml
-    with:
-      package: business-obligations
-      version: ${{ needs.plan.outputs.version }}
-    secrets:
-      WEBSITE_UPDATE_TOKEN: ${{ secrets.WEBSITE_UPDATE_TOKEN }}
