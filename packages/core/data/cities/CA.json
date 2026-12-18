@@ -14290,6 +14290,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Submit a Home Occupation Permit and floor plan in Palmdale",
+        "category": "permit",
+        "description": "Palmdale's business license page says home-based businesses in the city must submit a Home Occupation Permit and a floor plan in addition to the Business License application. Apply for the license online at the city's license portal. The page says payment is not required until the application is reviewed and approved, and it states no fee for the home occupation permit.",
+        "authority": "City of Palmdale Economic & Community Development",
+        "sources": [
+          "palmdale-bl-home"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
