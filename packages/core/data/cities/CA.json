@@ -9224,6 +9224,41 @@
           "on": "2026-12-16"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Submit a Home Occupation Application in Lancaster",
+        "category": "permit",
+        "description": "Lancaster's FAQ says a business based out of a residence in the city, or a mobile business, must complete a Home Occupation Application and submit it with the Business License Application. Get both from the Planning Department, 661-723-6095. The FAQ states no fee for the home occupation application.",
+        "authority": "City of Lancaster Planning Department",
+        "sources": [
+          "lancaster-faq"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
