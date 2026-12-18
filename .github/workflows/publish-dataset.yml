@@ -61,7 +61,11 @@ jobs:
           python-version: "3.12"
       - name: Install provider CLIs
         if: env.DATASET_EXECUTE == 'true'
-        run: python -m pip install huggingface_hub kaggle
+        run: |
+          # Kaggle 2.2.5 imports six, but python-dateutil 4 no longer installs it transitively.
+          python -m pip install huggingface_hub kaggle six
+          kaggle --version
+          hf --help > /dev/null
       - name: Export and publish identical California data
         env:
           DATASET_TARGETS_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_TARGETS_JSON || '' }}
