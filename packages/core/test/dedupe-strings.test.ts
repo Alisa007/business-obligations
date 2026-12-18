@@ -24,14 +24,18 @@ describe("shared string table for local data", () => {
   it("keeps only long strings that repeat often enough to pay for a reference", () => {
     const times = (s: string, n: number) => Array.from({ length: n }, () => s);
     const docs = [
-      [...times(long("x"), MIN_COUNT), ...times(long("y"), MIN_COUNT - 1), ...times("tiny", 50)],
+      [
+        ...times(long("x"), MIN_COUNT),
+        ...times(long("y"), MIN_COUNT - 1),
+        ...times("t".repeat(MIN_LENGTH - 1), 50),
+      ],
       [long("z")],
     ];
     expect(buildTable(docs)).toEqual([long("x")]);
   });
 
   it("round-trips short references when their repetition pays for the table entry", () => {
-    const token = "month";
+    const token = "city";
     const docs = [Array.from({ length: 20 }, () => token)];
     const table = buildTable(docs);
     expect(table).toContain(token);

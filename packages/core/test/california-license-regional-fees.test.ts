@@ -40,7 +40,7 @@ const cases = [
     "description",
     "location or owner changes",
     "https://www.encinitasca.gov/home/showpublisheddocument/8063/638464456427670000#page=1",
-    "Encinitas exige un certificado de registro comercial, no una licencia general. Presente un registro nuevo al cambiar de local o titular; el certificado no se transfiere.",
+    "Encinitas exige registro, no una licencia general, incluso a negocios temporales o de fuera. Presente un registro nuevo si cambia la ubicación o el titular; los certificados no se transfieren.",
   ],
   [
     "Del Mar",

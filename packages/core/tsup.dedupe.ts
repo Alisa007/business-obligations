@@ -5,8 +5,8 @@ import { gzipSync } from "node:zlib";
 import type { Plugin } from "esbuild";
 import { MARK, TABLE_INDEX_RADIX } from "./src/data/hydrate";
 
-/** Include recurring references as short as five characters; keep the occurrence floor to limit shared-table growth. */
-export const MIN_LENGTH = 5;
+/** Include recurring references as short as four characters; keep the occurrence floor to limit shared-table growth. */
+export const MIN_LENGTH = 4;
 /**
  * Strings that occur fewer times than this stay where they are. gzip already squeezes repeats within one file, so a
  * table entry only pays off for strings that recur across many places, and a small table keeps the files for a single
@@ -14,7 +14,7 @@ export const MIN_LENGTH = 5;
  */
 export const MIN_COUNT = 4;
 /** Estimate the incremental reference cost after excluding the quotes already present on the string. */
-const REFERENCE_COST = 4;
+const REFERENCE_COST = 3;
 
 const visit = (node: unknown, onString: (s: string) => void): void => {
   if (typeof node === "string") {

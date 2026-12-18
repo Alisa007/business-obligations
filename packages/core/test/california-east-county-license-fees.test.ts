@@ -73,8 +73,8 @@ const cases = [
     "Lemon Grove",
     0,
     "description",
-    "due January 1; renew by January 31",
-    "vence el 1 de enero; renueve hasta el 31 de enero",
+    "due January 1. Renew by January 31",
+    "vence el 1 de enero. Renueve hasta el 31 de enero",
     "44605718",
   ],
   [
