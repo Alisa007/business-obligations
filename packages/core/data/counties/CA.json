@@ -2824,6 +2824,33 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "home-occupation",
+        "title": "Check Fresno County's Class I or Class II home occupation rules",
+        "category": "permit",
+        "authority": "Fresno County Development Services",
+        "description": "Fresno County's zoning standards (November 2023 version) split home occupations into two classes. Class I needs no special use permit if it stays incidental to the home, uses no more than half of the home and attached garage floor area, and meets the listed limits. Class II is approved through the Director's review procedure and is limited to ten customers a day and one or two non-resident employees depending on parcel size. The standards state no fee; confirm the current rules and any fee with the county.",
+        "sources": [
+          "fresnocounty-855"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },

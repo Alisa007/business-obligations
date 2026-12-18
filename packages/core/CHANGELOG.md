@@ -9,6 +9,11 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 - Removed the per-place data tests (about 30,000 lines); the schema, invariant checks and snapshots cover the data. `CONTRIBUTING.md` says what to test.
 
+### Security
+
+- Fixed all open code scanning alerts: generated code escapes `<`, `>` and line separators, `setPath` rejects `__proto__`, `constructor` and `prototype`, and the place-name slug functions no longer use backtracking regexes.
+- Overrode `glob` and `minimatch` to patched versions (dev tooling only).
+
 ## [0.24.1] - 2026-12-17
 
 ### Changed

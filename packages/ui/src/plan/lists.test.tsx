@@ -36,6 +36,22 @@ const tamaguiConfig = createTamagui(defaultConfig);
 
 const DUE_CHIP = />Due [A-Z][a-z]{2} \d/;
 
+/** Removes tags and comments from rendered HTML, one character at a time. */
+const stripTags = (html: string): string => {
+  let out = "";
+  let depth = 0;
+  for (const ch of html) {
+    if (ch === "<") {
+      depth++;
+    } else if (ch === ">" && depth > 0) {
+      depth--;
+    } else if (depth === 0) {
+      out += ch;
+    }
+  }
+  return out;
+};
+
 describe("business-obligations-ui", () => {
   const plan = planLaunch(profile, { startDate: "2026-11-02" });
   const items = plan.result.items;
@@ -72,7 +88,7 @@ describe("business-obligations-ui", () => {
         onFilters={() => undefined}
       />,
     );
-    expect(html.replace(/<[^>]+>|<!-- -->/g, "")).toContain(`All${String(items.length)}`);
+    expect(stripTags(html).replaceAll("<!-- -->", "")).toContain(`All${String(items.length)}`);
   });
 
   it("shows compact levels in short, keeping every item and linking to the level", () => {

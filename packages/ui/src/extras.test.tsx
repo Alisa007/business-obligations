@@ -36,6 +36,22 @@ const profile: BusinessProfile = {
   state: "CA",
 };
 
+/** Removes tags and comments from rendered HTML, one character at a time. */
+const stripTags = (html: string): string => {
+  let out = "";
+  let depth = 0;
+  for (const ch of html) {
+    if (ch === "<") {
+      depth++;
+    } else if (ch === ">" && depth > 0) {
+      depth--;
+    } else if (depth === 0) {
+      out += ch;
+    }
+  }
+  return out;
+};
+
 describe("LocationSummary", () => {
   it("summarizes the city when there is one, and not the county or state", () => {
     const html = render(<LocationSummary state="CA" county="San Francisco" city="San Francisco" />);
@@ -190,14 +206,14 @@ describe("conditions that lead to an input", () => {
           locale={locale}
         />,
       );
-    const en = list("en").replace(/<[^>]+>/g, "");
+    const en = stripTags(list("en"));
     expect(en).toContain("Applies if");
     expect(en).toContain("has employees");
     expect(en).toContain("home-based business");
     expect(en).not.toContain("home-based business: yes");
-    expect(list("es").replace(/<[^>]+>/g, "")).toContain("Aplica si");
-    expect(list("es").replace(/<[^>]+>/g, "")).toContain("tiene empleados");
-    expect(list("es").replace(/<[^>]+>/g, "")).toContain("negocio en casa");
+    expect(stripTags(list("es"))).toContain("Aplica si");
+    expect(stripTags(list("es"))).toContain("tiene empleados");
+    expect(stripTags(list("es"))).toContain("negocio en casa");
   });
 
   it("turns a condition into a button for the host to handle", () => {
