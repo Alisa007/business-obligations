@@ -1,5 +1,4 @@
 import * as adapters from "./adapters.js";
-import * as extraAdapters from "./extra-adapters.js";
 import { contextFor, prepare } from "./shared.js";
 import { platforms } from "./types.js";
 import type { Dataset, Publication, PublishOptions } from "./types.js";
@@ -48,29 +47,8 @@ export async function publishDataset(dataset: Dataset, options: PublishOptions):
         case "kaggle":
           result = await adapters.kaggle(ctx, target.kaggle!);
           break;
-        case "github":
-          result = await adapters.github(ctx, target.github!);
-          break;
         case "zenodo":
           result = await adapters.zenodo(ctx, target.zenodo!);
-          break;
-        case "figshare":
-          result = await adapters.figshare(ctx, target.figshare!);
-          break;
-        case "dataverse":
-          result = await adapters.dataverse(ctx, target.dataverse!);
-          break;
-        case "mendeley":
-          result = await adapters.mendeley(ctx, target.mendeley!);
-          break;
-        case "osf":
-          result = await extraAdapters.osf(ctx, target.osf!);
-          break;
-        case "openml":
-          result = await extraAdapters.openml(ctx, target.openml!);
-          break;
-        case "dagshub":
-          result = await extraAdapters.dagshub(ctx, target.dagshub!);
           break;
       }
       results.push({ platform, ...result });

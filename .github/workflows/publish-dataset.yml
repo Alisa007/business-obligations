@@ -16,7 +16,7 @@ on:
         type: string
         required: true
       execute:
-        description: Publish to all ten providers (otherwise export only)
+        description: Publish to configured providers (otherwise export only)
         type: boolean
         default: false
       retry_failed:
@@ -25,7 +25,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write # persist metadata-only checkpoints in the dataset-publishing-state branch
 
 concurrency:
   group: california-dataset-publication
@@ -65,6 +65,10 @@ jobs:
       - name: Export and publish identical California data
         env:
           DATASET_TARGETS_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_TARGETS_JSON || '' }}
+          DATASET_HUGGINGFACE_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_HUGGINGFACE_TARGET_JSON || '' }}
+          DATASET_KAGGLE_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_KAGGLE_TARGET_JSON || '' }}
+          DATASET_ZENODO_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_ZENODO_TARGET_JSON || '' }}
+          GITHUB_TOKEN: ${{ env.DATASET_EXECUTE == 'true' && github.token || '' }}
         run: |
           if [[ "$DATASET_EXECUTE" != true ]]; then
             echo "Dataset uploads disabled or export-only run; set DATASET_PUBLISHING_ENABLED=true to enable uploads." >> "$GITHUB_STEP_SUMMARY"

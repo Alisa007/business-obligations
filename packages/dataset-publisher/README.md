@@ -14,7 +14,7 @@ npm test -w business-obligations-dataset-publisher
 ```
 
 Hugging Face and Kaggle use their official `hf` and `kaggle` command-line clients, which must be installed on the
-machine or CI runner. The remaining adapters use native HTTPS requests with no runtime npm dependencies.
+machine or CI runner. The Zenodo adapter uses native HTTPS requests with no runtime npm dependencies.
 
 ## Usage
 
@@ -28,7 +28,7 @@ const results = await publishDataset(
     sourceUrl: "https://businessobligations.com/datasets",
     version: "2026-12-17",
     license: "CC-BY-4.0",
-    creators: [{ givenName: "Alisa", familyName: "Belousova" }],
+    creators: [{ organizationName: "BusinessObligations", givenName: "Business", familyName: "Obligations" }],
     files: ["export/obligations.csv", "export/obligations.json"],
   },
   {
@@ -47,7 +47,7 @@ console.log(results);
 if (results.some(({ status }) => status === "failed")) process.exitCode = 1;
 ```
 
-Use `platforms: "all"` and configure all ten targets to publish everywhere. The default invocation is a dry run:
+Use `platforms: "all"` and configure all three targets to publish everywhere. The default invocation is a dry run:
 it validates and reads only the explicitly listed local files, checks that target configuration objects exist, and
 never invokes subprocesses or HTTP. It does not verify credentials or remote validation rules. Results are
 `planned`, `published`, `submitted` (accepted or processing, not independently verified as publicly visible), or
@@ -58,18 +58,11 @@ never invokes subprocesses or HTTP. It does not verify credentials or remote val
 Create accounts and API credentials through the provider first. Use environment secrets in CI rather than committing
 credentials. Set up the proper public repository, account, metadata, category and license before a live publication.
 
-| Target        | Options                                                                                                                      | Version/update strategy                                                                                                                                                                                               |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hugging Face  | `token`, `repo` (owner/name), optional `license`                                                                             | Set `existing: true` to upload to an existing public dataset.                                                                                                                                                         |
-| Kaggle        | `username`, `key` (legacy API key), `repo`, Kaggle `license` ID                                                              | Set `existing: true` to create a new version of an existing public dataset.                                                                                                                                           |
-| GitHub        | `token`, public `repo`, optional `tag`                                                                                       | Each version creates a draft release, uploads assets and publishes it. Existing tags/releases are not overwritten automatically.                                                                                      |
-| Zenodo        | `token`, optional `sandbox`, license ID, `previousId` or `draftId`                                                           | `previousId` opens a new version; `draftId` resumes a target draft. Previous files not replaced by name may remain.                                                                                                   |
-| Figshare      | `token`, `licenseId`, `categoryIds`, optional `draftId`                                                                      | New record by default; supply an existing draft to complete it.                                                                                                                                                       |
-| Dataverse     | `token`, `collection`, `contactEmail`, `subject`, `licenseName`, `licenseUri`, optional `server`, `datasetId`, `versionType` | `datasetId` adds files and publishes a new major/minor version; existing same-name files may need manual replacement.                                                                                                 |
-| Mendeley Data | user OAuth `token`, `licenseId`, `categoryIds`, optional `draftId`                                                           | Supply an existing editable draft for updates. Client registration and moderation may apply.                                                                                                                          |
-| OSF           | `token`, optional `projectId`, `publishExistingPrivate`, `replaceExistingFiles`                                              | Creates a private project, uploads files, then makes it public. Existing projects must be dedicated to the dataset. Replacement is opt-in; existing private projects are never made public without explicit approval. |
-| OpenML        | `apiKey`, stable `name` slug, optional `file`, `defaultTarget`, `sandbox`                                                    | Publishes one ARFF file from the explicit dataset list as a new processed dataset version. Use the same name and new version label.                                                                                   |
-| DagsHub       | `token`, existing public `repo`, optional `branch`, `replaceExistingFiles`                                                   | Commits data and generated README to a public repository. Replacement requires explicit opt-in and uses the current branch SHA as a write lease.                                                                      |
+| Target       | Options                                                                           | Version/update strategy                                                                                             |
+| ------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Hugging Face | `token`, `repo` (owner/name), optional `license`                                  | Set `existing: true` to upload to an existing public dataset.                                                       |
+| Kaggle       | `token` (recommended) or legacy `username` and `key`, `repo`, Kaggle `license` ID | Set `existing: true` to create a new version of an existing public dataset.                                         |
+| Zenodo       | `token`, optional `sandbox`, license ID, `previousId` or `draftId`                | `previousId` opens a new version; `draftId` resumes a target draft. Previous files not replaced by name may remain. |
 
 The callers retain control of remote identifiers and can persist them via `onCheckpoint` immediately after draft
 creation. Do not blindly retry a failed create/publish request: inspect the saved draft ID and remote state first to
@@ -82,38 +75,16 @@ changed. Ensure you have permission to redistribute the dataset, choose the corr
 exclude private information. File names are flat, unique and explicit; generated card/metadata names are reserved.
 Uploads are buffered in memory, so use modest-sized datasets. Only HTTPS endpoints are accepted.
 
-### OpenML format and public-project safety
-
-OpenML's v1 API accepts a single ARFF table and XML metadata. Include an ARFF file in `files` along with the CSV/JSON
-exports when using `platforms: "all"`. Set `openml.file` to the remote filename if more than one ARFF is present. Only
-the selected ARFF is uploaded to OpenML, while the other providers receive the full list. OpenML requires Basic Latin
-metadata and a slug without spaces; it may process/validate the table asynchronously.
-
-OSF creates a private project first and only changes the public flag after all uploads succeed. If resuming a private
-project after a partial failure, explicitly set `publishExistingPrivate: true` **only after reviewing all project
-contents**. Existing public projects are updated in place; `replaceExistingFiles: true` permits same-name file
-replacement. DagsHub requires a dedicated, initialized public repository. Use `replaceExistingFiles: true` when its
-README or data files already exist; Git-backed uploads are intended for modest-sized data. The OSF project and
-DagsHub README describe the dataset license, but do not modify project-level license settings.
-
 ## API references
 
 - [Hugging Face dataset CLI](https://huggingface.co/docs/datasets/share)
 - [Kaggle CLI datasets](https://github.com/Kaggle/kaggle-cli/blob/main/docs/datasets.md)
-- [GitHub releases](https://docs.github.com/en/rest/releases)
 - [Zenodo deposit API](https://developers.zenodo.org/)
-- [Figshare API v2](https://docs.figshare.com/v2/)
-- [Dataverse native API](https://guides.dataverse.org/en/latest/api/native-api.html)
-- [Mendeley Data API](https://data.mendeley.com/api/docs/) and [draft dataset operations](https://dev.mendeley.com/methods/)
-- [OSF API v2](https://developer.osf.io/) and [Waterbutler file operations](https://github.com/CenterForOpenScience/waterbutler/blob/develop/docs/api.rst)
-- [OpenML data upload metadata](https://docs.openml.org/contributing/clients/metadata_definition/)
-- [DagsHub API](https://dagshub.com/docs/api/)
 
 ## Verification
 
 Tests use simulated repository responses and injected CLI runners. Authenticated end-to-end publishing has not been
-performed. Validate against sandbox or throwaway public records before enabling automation; Mendeley in particular
-requires a registered OAuth client and its migrated API must be confirmed with real credentials. This is an initial
+performed. Validate against sandbox or throwaway public records before enabling automation. This is an initial
 integration package, not a guarantee that every repository will approve a dataset or pass SEO ranking credit.
 
 ## Automatic California publication on npm releases
@@ -128,53 +99,31 @@ dates/levels. It deliberately omits internal applicability predicates, form and 
 calendar anchors/opening windows, additional deadline notes and jurisdiction-level verification dates. A missing
 frequency or deadline is not proof that an obligation has no deadline. Consult the source website for personalized
 requirements and schedules. Federal/state-level generated rules, ZIP data, and empty/unresearched jurisdictions are
-excluded. The catalog does not claim that every rule applies to every business. The original
-project data is MIT-licensed per the repository NOTICE. The CSV, equivalent ARFF, and license are packaged together;
-OpenML accepts only the ARFF (including the license in comments). No provider-specific filtering is performed.
+excluded. The catalog does not claim that every rule applies to every business. Public metadata attributes the dataset to BusinessObligations; account-level public authorship is controlled by each provider
+and needs verification. The original project data is MIT-licensed per the repository NOTICE. The CSV, equivalent ARFF,
+and license are packaged together. Each provider receives the same files; no provider-specific filtering is performed.
 
 ### One-time setup
 
-1. Create an initialized, dedicated public GitHub repository for the dataset and a fine-grained token with Contents
-   write permission **only** there. Create the public Hugging Face/Kaggle destinations (or let the adapters create
-   them), a dedicated public DagsHub repository, and register accounts/API credentials for each archive. Verify their
-   chosen license options agree with the MIT license; do not assume a provider-specific license identifier.
-2. In the source repository's GitHub Actions settings, create the environment `dataset-publishing` and add its
-   secret `DATASET_TARGETS_JSON`. Use the following template with real credentials/IDs (never commit it). Category and
-   license placeholders are illustrative and must be replaced with the corresponding account's valid values.
+1. Create public destinations under the BusinessObligations brand where supported. The Hugging Face repository is
+   `BusinessObligations/california-business-obligations`; use a fine-grained token scoped to that repository and
+   set `existing: true`. Create the Kaggle destination and Zenodo account/API token. Confirm the licenses are compatible with MIT.
+2. In GitHub Actions, use the `dataset-publishing` environment restricted to the `main` branch. Add one encrypted
+   JSON target secret per provider. Individual target secrets take precedence over any legacy
+   `DATASET_TARGETS_JSON` map, and unconfigured providers are reported as skipped so rollout can be incremental.
+   The three supported secrets and example values are:
 
-   ```json
-   {
-     "huggingface": { "repo": "OWNER/california-business-obligations", "token": "TOKEN", "license": "mit" },
-     "kaggle": {
-       "repo": "OWNER/california-business-obligations",
-       "username": "OWNER",
-       "key": "KEY",
-       "license": "other"
-     },
-     "github": { "repo": "OWNER/california-business-obligations", "token": "TOKEN" },
-     "zenodo": { "token": "TOKEN", "license": "mit" },
-     "figshare": { "token": "TOKEN", "licenseId": 0, "categoryIds": [0] },
-     "dataverse": {
-       "token": "TOKEN",
-       "collection": "COLLECTION",
-       "contactEmail": "ACCOUNT_EMAIL",
-       "subject": "Business and Management",
-       "licenseUri": "https://opensource.org/license/mit",
-       "licenseName": "MIT"
-     },
-     "mendeley": { "token": "OAUTH_ACCESS_TOKEN", "licenseId": "LICENSE_ID", "categoryIds": ["CATEGORY_ID"] },
-     "osf": { "token": "TOKEN" },
-     "openml": { "apiKey": "KEY", "name": "california_business_obligations" },
-     "dagshub": {
-       "repo": "OWNER/california-business-obligations",
-       "token": "TOKEN",
-       "replaceExistingFiles": true
-     }
-   }
-   ```
+   | Environment secret                | JSON value (placeholders only)                                                                                   |
+   | --------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+   | `DATASET_HUGGINGFACE_TARGET_JSON` | `{"repo":"BusinessObligations/california-business-obligations","token":"TOKEN","license":"mit","existing":true}` |
+   | `DATASET_KAGGLE_TARGET_JSON`      | `{"repo":"alisa007/california-business-obligations","token":"API_TOKEN","license":"other"}`                      |
+   | `DATASET_ZENODO_TARGET_JSON`      | `{"token":"TOKEN","license":"mit"}`                                                                              |
 
-   For existing public HF/Kaggle datasets set `existing: true`. Mendeley may require refreshing/rotating its OAuth
-   access token. Check supported license choices and obtain valid numeric Figshare and string Mendeley IDs before use.
+   Never commit credential values. GitHub is not a dataset publisher and no personal GitHub token or separate
+   dataset repository is required. The workflow uses its short-lived GitHub Actions token only for metadata checkpoints.
+
+   For existing public HF/Kaggle datasets set `existing: true`. Kaggle API tokens authenticate through
+   `KAGGLE_API_TOKEN`; the legacy `username`/`key` pair remains supported.
 
 3. Run **Publish California dataset** manually on main with an already published version and `execute=false` to check
    the generated artifact, then set repository variable `DATASET_PUBLISHING_ENABLED=true` to enable automatic uploads.
@@ -183,12 +132,12 @@ OpenML accepts only the ARFF (including the license in comments). No provider-sp
 
 ### Versions, retries, and operational behavior
 
-Each npm release uses the npm version label (and GitHub tag `vX.Y.Z` in the separate dataset repository).
-The workflow retains its CSV hash and per-provider status/ID in `california-publisher-state.json` on that
-repository's default branch, using GitHub's content SHA for guarded writes. Do not edit it during a run.
-Successful or accepted providers are skipped when rerunning a version. HF, Kaggle, Zenodo, OSF and DagsHub use
-existing records when possible; Figshare, Dataverse and Mendeley create separate versioned snapshots by default.
-OpenML submits a new version of the same dataset name. Archive APIs may retain older files or require moderation;
+Each npm release uses the npm version label. The workflow retains its CSV hash and per-provider status/ID
+in `california-publisher-state.json` on the source repository's dedicated `dataset-publishing-state` branch,
+using GitHub's content SHA for guarded writes. It creates the branch on the first live run and never uploads
+dataset files to GitHub. If migrating an existing legacy state file, copy and review it before enabling live publication. Do not edit it during a run.
+Successful or accepted providers are skipped when rerunning a version. Hugging Face, Kaggle, and Zenodo use
+existing records when possible. Archive APIs may retain older files or require moderation;
 `submitted` does not mean verified public visibility. All data is identical at submission, although providers may
 transform tabular files on ingestion.
 

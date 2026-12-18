@@ -24,12 +24,6 @@ export function required(value: string | undefined, label: string): string {
   return value;
 }
 
-export function positiveId(value: number, label: string): void {
-  if (!Number.isSafeInteger(value) || value <= 0) {
-    throw new Error(`Invalid ${label}`);
-  }
-}
-
 export function repoName(repo: string): string {
   if (!/^[a-zA-Z0-9][a-zA-Z0-9_.-]*\/[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(repo)) {
     throw new Error("Repository must be owner/name");
@@ -38,17 +32,21 @@ export function repoName(repo: string): string {
 }
 
 export function nameOf(creator: Dataset["creators"][number]): string {
-  return `${creator.familyName}, ${creator.givenName}`;
+  return creator.organizationName ?? `${creator.familyName}, ${creator.givenName}`;
 }
 
 export function description(d: Dataset): string {
-  return `${d.description}\n\nSource: ${d.sourceUrl}\nDataset version: ${d.version}\nLicense: ${d.license}`;
+  const publishers = d.creators.filter((creator) => creator.organizationName).map(nameOf);
+  const attribution = publishers.length ? `\nPublisher: ${publishers.join("; ")}` : "";
+  return `${d.description}${attribution}\n\nSource: ${d.sourceUrl}\nDataset version: ${d.version}\nLicense: ${d.license}`;
 }
 
 export function htmlDescription(d: Dataset): string {
   const escape = (s: string) =>
     s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-  return `<p>${escape(d.description)}</p><p>Source: <a href="${escape(d.sourceUrl)}">${escape(d.sourceUrl)}</a></p><p>Dataset version: ${escape(d.version)}; license: ${escape(d.license)}</p>`;
+  const publishers = d.creators.filter((creator) => creator.organizationName).map(nameOf);
+  const attribution = publishers.length ? `<p>Publisher: ${escape(publishers.join("; "))}</p>` : "";
+  return `<p>${escape(d.description)}</p>${attribution}<p>Source: <a href="${escape(d.sourceUrl)}">${escape(d.sourceUrl)}</a></p><p>Dataset version: ${escape(d.version)}; license: ${escape(d.license)}</p>`;
 }
 
 export async function prepare(d: Dataset): Promise<FileData[]> {
@@ -63,6 +61,9 @@ export async function prepare(d: Dataset): Promise<FileData[]> {
     throw new Error("Provide at least one creator and data file");
   }
   for (const author of d.creators) {
+    if (author.organizationName !== undefined) {
+      required(author.organizationName, "creator organizationName");
+    }
     required(author.givenName, "creator givenName");
     required(author.familyName, "creator familyName");
   }

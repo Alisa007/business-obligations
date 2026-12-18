@@ -12,20 +12,22 @@ const compare = (a, b) => {
 };
 const accepted = (result) => result?.status === "published" || result?.status === "submitted";
 
-// Keep a durable checkpoint outside CI's expiring artifacts, in the dedicated public dataset repository.
+// Keep a durable, metadata-only checkpoint on a dedicated source-repository branch.
+// Use the workflow's short-lived GitHub token; GitHub is not a dataset publication destination.
 // Only version, hash, platform status and public link/remote ID are persisted; never credentials or API errors.
-async function stateStore(target, sourceRepo) {
-  if (!/^[\w.-]+\/[\w.-]+$/.test(target.repo) || target.repo.toLowerCase() === sourceRepo.toLowerCase()) {
-    throw new Error("Configure a separate public GitHub dataset repository");
+export async function stateStore(sourceRepo, token, startSha, fetchImpl = fetch) {
+  if (!/^[\w.-]+\/[\w.-]+$/.test(sourceRepo ?? "") || !token || !/^[a-f0-9]{40}$/.test(startSha ?? "")) {
+    throw new Error("Dataset checkpoints require GITHUB_REPOSITORY, GITHUB_TOKEN and GITHUB_SHA");
   }
-  const base = "https://api.github.com/repos/" + target.repo;
+  const branch = "dataset-publishing-state";
+  const base = "https://api.github.com/repos/" + sourceRepo;
   const headers = {
-    Authorization: "Bearer " + target.token,
+    Authorization: "Bearer " + token,
     Accept: "application/vnd.github+json",
     "X-GitHub-Api-Version": "2022-11-28",
   };
   const request = async (url, init = {}, missing = false) => {
-    const response = await fetch(url, {
+    const response = await fetchImpl(url, {
       ...init,
       headers: { ...headers, ...init.headers },
       redirect: "error",
@@ -39,12 +41,16 @@ async function stateStore(target, sourceRepo) {
     }
     return response.json();
   };
-  const repo = await request(base);
-  if (repo.private || !repo.default_branch) {
-    throw new Error("Dataset GitHub repo must be public and initialized");
+  const ref = await request(base + "/git/ref/heads/" + branch, {}, true);
+  if (!ref) {
+    await request(base + "/git/refs", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ref: "refs/heads/" + branch, sha: startSha }),
+    });
   }
   const url = base + "/contents/california-publisher-state.json";
-  const entry = await request(url + "?ref=" + encodeURIComponent(repo.default_branch), {}, true);
+  const entry = await request(url + "?ref=" + encodeURIComponent(branch), {}, true);
   let sha = entry?.sha;
   const state = entry
     ? JSON.parse(Buffer.from(entry.content, "base64").toString("utf8"))
@@ -63,7 +69,7 @@ async function stateStore(target, sourceRepo) {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          branch: repo.default_branch,
+          branch,
           message: "chore: checkpoint California dataset publication",
           content: Buffer.from(JSON.stringify(state, null, 2) + "\n").toString("base64"),
           ...(sha ? { sha } : {}),
@@ -74,48 +80,59 @@ async function stateStore(target, sourceRepo) {
   };
 }
 
-function targetsFromEnv() {
-  let targets;
+export function targetsFromEnv(env = process.env) {
+  const targets = {};
   try {
-    targets = JSON.parse(process.env.DATASET_TARGETS_JSON ?? "");
+    if (env.DATASET_TARGETS_JSON) {
+      const legacy = JSON.parse(env.DATASET_TARGETS_JSON);
+      if (!legacy || typeof legacy !== "object" || Array.isArray(legacy)) {
+        throw new Error();
+      }
+      // Preserve compatibility with existing configuration while ignoring removed providers.
+      for (const platform of platforms) {
+        if (legacy[platform]) {
+          targets[platform] = legacy[platform];
+        }
+      }
+    }
+    for (const platform of platforms) {
+      const value = env["DATASET_" + platform.toUpperCase() + "_TARGET_JSON"];
+      if (value) {
+        targets[platform] = JSON.parse(value);
+      }
+    }
   } catch {
-    throw new Error("Configure DATASET_TARGETS_JSON with all ten provider targets");
+    throw new Error("Invalid dataset provider JSON configuration");
+  }
+  if (!Object.keys(targets).length) {
+    throw new Error("Configure at least one dataset provider environment secret");
   }
   const requiredFields = {
     huggingface: ["token", "repo"],
-    kaggle: ["username", "key", "repo", "license"],
-    github: ["token", "repo"],
+    kaggle: ["repo", "license"],
     zenodo: ["token"],
-    figshare: ["token"],
-    dataverse: ["token", "collection", "contactEmail", "subject", "licenseUri", "licenseName"],
-    mendeley: ["token", "licenseId"],
-    osf: ["token"],
-    openml: ["apiKey", "name"],
-    dagshub: ["token", "repo"],
   };
   for (const platform of platforms) {
-    const target = targets?.[platform];
+    if (!(platform in targets)) {
+      continue;
+    }
+    const target = targets[platform];
+    const fields =
+      platform === "kaggle"
+        ? [
+            ...requiredFields[platform],
+            ...(target && typeof target === "object" && "token" in target ? ["token"] : ["username", "key"]),
+          ]
+        : requiredFields[platform];
     if (
       !target ||
-      requiredFields[platform].some((field) => typeof target[field] !== "string" || !target[field].trim()) ||
+      typeof target !== "object" ||
+      Array.isArray(target) ||
+      fields.some((field) => typeof target[field] !== "string" || !target[field].trim()) ||
       target.sandbox
     ) {
       throw new Error("Missing production target configuration for " + platform);
     }
-  }
-  if (
-    !Number.isSafeInteger(targets.figshare.licenseId) ||
-    targets.figshare.licenseId <= 0 ||
-    !Array.isArray(targets.figshare.categoryIds) ||
-    !targets.figshare.categoryIds.length ||
-    !Array.isArray(targets.mendeley.categoryIds) ||
-    !targets.mendeley.categoryIds.length
-  ) {
-    throw new Error("Configure Figshare and Mendeley license/category identifiers");
-  }
-  // Fixed publication identifiers must not be accidentally reused for every npm version.
-  if (targets.github.tag) {
-    throw new Error("GitHub release tag is derived from the npm version");
   }
   return targets;
 }
@@ -153,9 +170,15 @@ async function main() {
   const targets = targetsFromEnv();
   // Subprocesses receive only the credentials assigned to their own adapter.
   delete process.env.DATASET_TARGETS_JSON;
+  delete process.env.DATASET_HUGGINGFACE_TARGET_JSON;
+  delete process.env.DATASET_KAGGLE_TARGET_JSON;
+  delete process.env.DATASET_ZENODO_TARGET_JSON;
+  const checkpointToken = process.env.GITHUB_TOKEN;
+  delete process.env.GITHUB_TOKEN;
   const { state, save } = await stateStore(
-    targets.github,
-    process.env.GITHUB_REPOSITORY ?? "Alisa007/business-obligations",
+    process.env.GITHUB_REPOSITORY,
+    checkpointToken,
+    process.env.GITHUB_SHA,
   );
   const versions = Object.keys(state.versions).sort(compare);
   if (versions.length && compare(version, versions.at(-1)) < 0) {
@@ -171,6 +194,10 @@ async function main() {
   );
   let incomplete = false;
   for (const platform of platforms) {
+    if (!targets[platform]) {
+      summary.push("| " + platform + " | not configured | | |");
+      continue;
+    }
     const existing = record.results[platform];
     const history = versions
       .filter((v) => v !== version)
@@ -190,23 +217,13 @@ async function main() {
       record.results[platform] = { status: "attempting" };
       await save();
       const target = { ...targets[platform] };
-      if (platform === "github") {
-        target.tag = "v" + version;
-      }
       if (platform === "huggingface" || platform === "kaggle") {
         target.existing = target.existing || accepted(previous);
       }
       if (platform === "zenodo" && accepted(previous) && !target.draftId) {
         target.previousId = previous.id;
       }
-      if (platform === "osf" && accepted(previous)) {
-        target.projectId = previous.id;
-        target.replaceExistingFiles = true;
-      }
-      if (platform === "dagshub" && accepted(previous)) {
-        target.replaceExistingFiles = true;
-      }
-      // Each provider receives identical input paths; OpenML's API selects the equivalent ARFF.
+      // Each provider receives identical input files.
       const [publication] = await publishDataset(snapshot.dataset, {
         platforms: [platform],
         targets: { [platform]: target },
@@ -252,8 +269,10 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  // Adapter errors are sanitized; don't print arbitrary response bodies or environment secrets.
-  console.error(error instanceof Error ? error.message : "Dataset publication failed");
-  process.exitCode = 1;
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main().catch((error) => {
+    // Adapter errors are sanitized; don't print arbitrary response bodies or environment secrets.
+    console.error(error instanceof Error ? error.message : "Dataset publication failed");
+    process.exitCode = 1;
+  });
+}

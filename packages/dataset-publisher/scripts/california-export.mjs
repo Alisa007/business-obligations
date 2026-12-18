@@ -153,7 +153,9 @@ export async function exportCalifornia(data, directory, version, licensePath) {
       sourceUrl: "https://businessobligations.com/",
       version,
       license: "MIT",
-      creators: [{ givenName: "Alisa", familyName: "Belousova" }],
+      creators: [
+        { organizationName: "BusinessObligations", givenName: "Business", familyName: "Obligations" },
+      ],
       keywords: ["California", "business licenses", "permits", "compliance", "local government", "open data"],
       files: files.map((name) => ({ path: join(directory, name), name })),
     },
