@@ -11150,7 +11150,8 @@
         "authority": "San Diego County Environmental Health",
         "description": "Check the applicable single-event or annual temporary food permit, and submit an application 30 days before the event when required. The county warns that filings less than 14 days before the event may incur a late fee.",
         "sources": [
-          "ca-08e324"
+          "ca-08e324",
+          "sd-county-food-fees-2026"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -11167,9 +11168,18 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         },
-        "obligationType": "food_permit"
+        "obligationType": "food_permit",
+        "fee": {
+          "basis": "varies",
+          "note": "For 1–4 days, $148 prepackaged or limited beverage, $251 unpackaged. Annual: $360 or $685 respectively."
+        },
+        "penalty": {
+          "basis": "flat",
+          "amount": 204,
+          "note": "Extra charge for a submission or modification less than 14 days before the event."
+        }
       },
       {
         "id": "san-diego-ca.business-personal-property",
@@ -11285,7 +11295,8 @@
         "description": "Use the county health permit and fee process for a covered retail food facility. If the existing facility has been closed or is being remodeled, consult the county’s Food Plan Check team before applying. For new construction, check plan submission with both county Environmental Health and the local building department.",
         "sources": [
           "ca-d6385d",
-          "ca-d56448"
+          "ca-d56448",
+          "sd-county-food-fees-2026"
         ],
         "appliesWhen": {
           "group": "california_fixed_food"
@@ -11298,9 +11309,13 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         },
-        "obligationType": "food_permit"
+        "obligationType": "food_permit",
+        "fee": {
+          "basis": "varies",
+          "note": "Restaurant annual permit by staff: $842 (1–10), $987 (11–25), $1,170 (26–100), $2,087 (101+). Add $649 per prep area above three."
+        }
       },
       {
         "id": "local-cottage-food",
@@ -11310,7 +11325,8 @@
         "description": "Choose the current county Class A registration or Class B permit packet and submit an initial sample label for each food category sold. After approval, the county allows new approved products without prior county label review; the operator remains responsible for compliant labels and using the state-approved food list.",
         "sources": [
           "ca-07f7ff",
-          "ca-5ab42f"
+          "ca-5ab42f",
+          "sd-county-food-fees-2026"
         ],
         "appliesWhen": {
           "all": [
@@ -11335,9 +11351,13 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         },
-        "obligationType": "food_permit"
+        "obligationType": "food_permit",
+        "fee": {
+          "basis": "varies",
+          "note": "Class A: $231 initially, $92 to renew. Class B: $526 initially, $361 to renew. Initial fees cover up to 10 labels."
+        }
       },
       {
         "template": "county-ca-local-hazmat-3",
@@ -11406,10 +11426,13 @@
         "title": "Check San Diego County mobile food plan review or consultation",
         "category": "permit",
         "authority": "San Diego County Department of Environmental Health and Quality",
-        "description": "Use San Diego County’s Mobile Food Program when vending from a cart or vehicle. New construction or a remodel can require approved plans. A previously permitted mobile unit may qualify for a consultation instead of a complete new plan review; check what records the county needs and confirm the commissary and operating permit separately.",
+        "description": "Use the county Mobile Food Program. New units and remodels may need plan review; ask about consultation for a previously permitted unit. Compact vendors with at most 25 square feet of display and only packaged shelf-stable food or whole uncooked produce are exempt from the county health permit. For permitted compact carts, approved home storage does not authorize food prep. An approved Class B cottage food operation or home kitchen may support up to two carts subject to product and capacity limits.",
         "sources": [
           "ca-ef175f",
-          "ca-2e9a51"
+          "ca-2e9a51",
+          "sd-county-compact-food-faq",
+          "sd-county-compact-food-storage",
+          "sd-county-food-fees-2026"
         ],
         "appliesWhen": {
           "any": [
@@ -11442,9 +11465,13 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         },
-        "obligationType": "food_permit"
+        "obligationType": "food_permit",
+        "fee": {
+          "basis": "varies",
+          "note": "Operating permit examples: $760 full prep, $516 limited prep, $253 packaged lunch truck, or $228 prepackaged ice cream/produce. Plan review is separate."
+        }
       },
       {
         "id": "local-air-district-permit",
@@ -11577,6 +11604,73 @@
           "on": "2026-12-17"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "home-kitchen-mehko",
+        "title": "Apply for a San Diego County home kitchen permit",
+        "category": "permit",
+        "authority": "San Diego County Department of Environmental Health and Quality",
+        "description": "San Diego County permits eligible MEHKOs. Apply through the home kitchen program with operating procedures and arrange an inspection before selling meals.",
+        "sources": [
+          "ca-5ab42f",
+          "sd-county-food-fees-2026"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "mehko"
+              ]
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "obligationType": "food_permit",
+        "fee": {
+          "basis": "varies",
+          "note": "$673 initial permit; $335 to renew. An updated procedure review after issuance is billed by the hour."
+        }
+      },
+      {
+        "id": "temporary-food-organizer",
+        "title": "Check the San Diego County temporary food event organizer permit",
+        "category": "permit",
+        "authority": "San Diego County Department of Environmental Health and Quality",
+        "description": "Organizers of shared facilities for at least two temporary food vendors need an organizer permit, separate from vendor permits. Submit 30 days ahead. An annual organizer permit covers at most 25 days per 90-day period.",
+        "sources": [
+          "ca-08e324",
+          "sd-county-food-fees-2026"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "food-event-organizer"
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "obligationType": "food_permit",
+        "fee": {
+          "basis": "varies",
+          "note": "$376 for 1–4 days; $664 annual. If only permitted mobile vendors participate, $102 single event or $204 annual."
+        }
       }
     ]
   },

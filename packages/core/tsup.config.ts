@@ -8,9 +8,6 @@ export default defineConfig([
       index: "src/index.ts",
       zip: "src/zip-entry.ts",
       naics: "src/naics-entry.ts",
-      "locales/index": "src/locales/index.ts",
-      "locales/en": "src/locales/en.ts",
-      "locales/es": "src/locales/es/index.ts",
       "local/index": "src/local/index.ts",
       ...Object.fromEntries(
         readdirSync("src/local")
@@ -29,6 +26,26 @@ export default defineConfig([
       options.charset = "utf8";
     },
     esbuildPlugins: [compactLocalData(import.meta.dirname), compactMessages()],
+    target: "es2022",
+  },
+  {
+    // The opt-in locale entry points do not need the core index's preserved pure annotations.
+    // Keep whitespace minification here so core consumers can still tree-shake all bundled data.
+    entry: {
+      "locales/index": "src/locales/index.ts",
+      "locales/en": "src/locales/en.ts",
+      "locales/es": "src/locales/es/index.ts",
+    },
+    format: ["esm"],
+    dts: true,
+    clean: false,
+    sourcemap: true,
+    esbuildOptions(options) {
+      options.minifyIdentifiers = true;
+      options.minifyWhitespace = true;
+      options.charset = "utf8";
+    },
+    esbuildPlugins: [compactMessages()],
     target: "es2022",
   },
   {
