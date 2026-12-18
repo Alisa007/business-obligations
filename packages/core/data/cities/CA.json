@@ -8297,6 +8297,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Apply online for a Huntington Beach home-based business license",
+        "category": "permit",
+        "description": "Huntington Beach offers an online Home Based Business License application for people who live in the city and have no physical business location outside their residence. You must accept the home occupation conditions, then complete and upload the Application for Home Based Business License. The page states no fee. For other situations, call or email the license office.",
+        "authority": "City of Huntington Beach Community Development",
+        "sources": [
+          "hb-home-based-app"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
