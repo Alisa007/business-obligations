@@ -23320,6 +23320,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Use San Bernardino's Home Occupation Permit or Exemption Form",
+        "category": "permit",
+        "description": "San Bernardino's Planning Division lists two forms. A Home Occupation Exemption Form is needed to get a Business Registration Certificate for a home occupation that meets the Development Code criteria, such as no signage, no employees or customers at the home, and no manufacturing or repairs. A home occupation that does not meet them must file a Home Occupation Permit application, which needs the property owner's signature. The forms are dated 2018 and state no fee.",
+        "authority": "City of San Bernardino Planning Division",
+        "sources": [
+          "sanbernardino-hop"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
