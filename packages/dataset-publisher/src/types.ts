@@ -1,14 +1,4 @@
-export const platforms = [
-  "huggingface",
-  "kaggle",
-  "zenodo",
-  "figshare",
-  "dataverse",
-  "mendeley",
-  "osf",
-  "openml",
-  "dagshub",
-] as const;
+export const platforms = ["huggingface", "kaggle", "zenodo"] as const;
 export type Platform = (typeof platforms)[number];
 
 export interface DatasetFile {
@@ -19,7 +9,7 @@ export interface DatasetFile {
 }
 
 export interface Creator {
-  /** Institutional creator display name; split names are retained for APIs that only accept them. */
+  /** Institutional creator display name; overrides the split-name display. */
   organizationName?: string;
   givenName: string;
   familyName: string;
@@ -47,39 +37,6 @@ export interface Targets {
   huggingface?: TokenTarget & { repo: string; existing?: boolean; license?: string };
   kaggle?: { repo: string; username: string; key: string; existing?: boolean; license: string };
   zenodo?: TokenTarget & { sandbox?: boolean; license?: string; previousId?: string; draftId?: string };
-  figshare?: TokenTarget & { licenseId: number; categoryIds: number[]; draftId?: string };
-  dataverse?: TokenTarget & {
-    collection: string;
-    contactEmail: string;
-    subject: string;
-    licenseUri: string;
-    licenseName: string;
-    server?: string;
-    datasetId?: string;
-    versionType?: "major" | "minor";
-  };
-  mendeley?: TokenTarget & { licenseId: string; categoryIds: string[]; draftId?: string };
-  osf?: TokenTarget & {
-    projectId?: string;
-    /** Explicitly approve making an existing dedicated private project and all its contents public. */
-    publishExistingPrivate?: boolean;
-    replaceExistingFiles?: boolean;
-  };
-  openml?: {
-    apiKey: string;
-    /** Stable OpenML dataset identifier (letters, numbers, punctuation; no spaces). */
-    name: string;
-    /** The name of one explicitly selected ARFF file. Required if more than one is present. */
-    file?: string;
-    defaultTarget?: string;
-    sandbox?: boolean;
-  };
-  dagshub?: TokenTarget & {
-    repo: string;
-    branch?: string;
-    /** Allow the selected files and generated README to be replaced, guarded by the current branch SHA. */
-    replaceExistingFiles?: boolean;
-  };
 }
 
 export interface Publication {

@@ -24,12 +24,6 @@ export function required(value: string | undefined, label: string): string {
   return value;
 }
 
-export function positiveId(value: number, label: string): void {
-  if (!Number.isSafeInteger(value) || value <= 0) {
-    throw new Error(`Invalid ${label}`);
-  }
-}
-
 export function repoName(repo: string): string {
   if (!/^[a-zA-Z0-9][a-zA-Z0-9_.-]*\/[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(repo)) {
     throw new Error("Repository must be owner/name");

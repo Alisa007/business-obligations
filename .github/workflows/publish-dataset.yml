@@ -68,12 +68,6 @@ jobs:
           DATASET_HUGGINGFACE_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_HUGGINGFACE_TARGET_JSON || '' }}
           DATASET_KAGGLE_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_KAGGLE_TARGET_JSON || '' }}
           DATASET_ZENODO_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_ZENODO_TARGET_JSON || '' }}
-          DATASET_FIGSHARE_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_FIGSHARE_TARGET_JSON || '' }}
-          DATASET_DATAVERSE_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_DATAVERSE_TARGET_JSON || '' }}
-          DATASET_MENDELEY_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_MENDELEY_TARGET_JSON || '' }}
-          DATASET_OSF_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_OSF_TARGET_JSON || '' }}
-          DATASET_OPENML_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_OPENML_TARGET_JSON || '' }}
-          DATASET_DAGSHUB_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_DAGSHUB_TARGET_JSON || '' }}
           GITHUB_TOKEN: ${{ env.DATASET_EXECUTE == 'true' && github.token || '' }}
         run: |
           if [[ "$DATASET_EXECUTE" != true ]]; then

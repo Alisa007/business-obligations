@@ -86,7 +86,7 @@ export function targetsFromEnv(env = process.env) {
     if (env.DATASET_TARGETS_JSON) {
       const legacy = JSON.parse(env.DATASET_TARGETS_JSON);
       if (!legacy || typeof legacy !== "object" || Array.isArray(legacy)) throw new Error();
-      // Preserve compatibility with existing configuration while ignoring the removed GitHub target.
+      // Preserve compatibility with existing configuration while ignoring removed providers.
       for (const platform of platforms) {
         if (legacy[platform]) targets[platform] = legacy[platform];
       }
@@ -105,12 +105,6 @@ export function targetsFromEnv(env = process.env) {
     huggingface: ["token", "repo"],
     kaggle: ["username", "key", "repo", "license"],
     zenodo: ["token"],
-    figshare: ["token"],
-    dataverse: ["token", "collection", "contactEmail", "subject", "licenseUri", "licenseName"],
-    mendeley: ["token", "licenseId"],
-    osf: ["token"],
-    openml: ["apiKey", "name"],
-    dagshub: ["token", "repo"],
   };
   for (const platform of platforms) {
     if (!(platform in targets)) continue;
@@ -122,21 +116,6 @@ export function targetsFromEnv(env = process.env) {
     ) {
       throw new Error("Missing production target configuration for " + platform);
     }
-  }
-  if (
-    targets.figshare &&
-    (!Number.isSafeInteger(targets.figshare.licenseId) ||
-      targets.figshare.licenseId <= 0 ||
-      !Array.isArray(targets.figshare.categoryIds) ||
-      !targets.figshare.categoryIds.length)
-  ) {
-    throw new Error("Configure Figshare license/category identifiers");
-  }
-  if (
-    targets.mendeley &&
-    (!Array.isArray(targets.mendeley.categoryIds) || !targets.mendeley.categoryIds.length)
-  ) {
-    throw new Error("Configure Mendeley category identifiers");
   }
   return targets;
 }
@@ -227,14 +206,7 @@ async function main() {
       if (platform === "zenodo" && accepted(previous) && !target.draftId) {
         target.previousId = previous.id;
       }
-      if (platform === "osf" && accepted(previous)) {
-        target.projectId = previous.id;
-        target.replaceExistingFiles = true;
-      }
-      if (platform === "dagshub" && accepted(previous)) {
-        target.replaceExistingFiles = true;
-      }
-      // Each provider receives identical input paths; OpenML's API selects the equivalent ARFF.
+      // Each provider receives identical input files.
       const [publication] = await publishDataset(snapshot.dataset, {
         platforms: [platform],
         targets: { [platform]: target },

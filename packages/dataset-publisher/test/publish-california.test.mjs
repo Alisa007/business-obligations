@@ -10,13 +10,18 @@ test("individual secrets support incremental rollout and override legacy setting
   };
   assert.deepEqual(
     targetsFromEnv({
-      DATASET_TARGETS_JSON: JSON.stringify({ github: { token: "obsolete" }, huggingface: { token: "old" } }),
+      DATASET_TARGETS_JSON: JSON.stringify({
+        github: { token: "obsolete" },
+        figshare: { token: "obsolete" },
+        huggingface: { token: "old" },
+      }),
+      DATASET_DAGSHUB_TARGET_JSON: "not-json-ignored",
       DATASET_HUGGINGFACE_TARGET_JSON: JSON.stringify(target),
     }),
     { huggingface: target },
   );
   assert.throws(() => targetsFromEnv({}), /at least one/);
-  assert.throws(() => targetsFromEnv({ DATASET_OPENML_TARGET_JSON: "{}" }), /Missing production target/);
+  assert.throws(() => targetsFromEnv({ DATASET_KAGGLE_TARGET_JSON: "{}" }), /Missing production target/);
   assert.throws(
     () => targetsFromEnv({ DATASET_HUGGINGFACE_TARGET_JSON: "secret-not-json" }),
     /Invalid dataset provider JSON/,
