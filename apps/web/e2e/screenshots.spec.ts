@@ -81,6 +81,8 @@ for (const [scheme, device, viewport] of LOOKS) {
           mask: [page.getByText(/\b\d{4}\b|in \d+ days/)],
           maxDiffPixelRatio: 0.01,
           animations: "disabled",
+          // the whole page, not only what fits in the window
+          fullPage: true,
         });
       });
     }
