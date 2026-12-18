@@ -251,6 +251,8 @@ export const ACTIVITIES = [
   "out-of-state-wine-direct-shipping",
   "used-vehicle-retail-dealer",
   "winegrower-certified-market-sales",
+  "employer-required-cpr-certification",
+  "declared-disaster-hazardous-debris-removal",
 ] as const;
 
 export type Activity = (typeof ACTIVITIES)[number];

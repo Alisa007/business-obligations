@@ -2092,5 +2092,143 @@
       "on": "2026-12-18",
       "level": "check"
     }
+  },
+  {
+    "id": "santa-cruz-type-87-tract-check",
+    "title": "Check Santa Cruz County’s restricted Type 87 restaurant license",
+    "category": "license",
+    "authority": "California Department of Alcoholic Beverage Control",
+    "description": "Starting January 1, 2027, ABC can offer a limited Type 87 on-sale general license to qualifying restaurants in Santa Cruz County. Check your premises against the 2020 census tracts listed in Business and Professions Code section 23826.25(b). The law caps issuance at five per year and twelve total, with six concurrent licenses per tract group. A current or recent on-sale general interest for the premises may disqualify you. Check ABC’s drawings; the law does not guarantee an open application period.",
+    "sources": ["ca-ab2731-santa-cruz-type87", "abc-priority-registration-drawings"],
+    "appliesWhen": {
+      "all": [
+        {
+          "field": "county",
+          "op": "==",
+          "value": "Santa Cruz"
+        },
+        {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["restaurant"]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["722511"]
+            }
+          ]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "declared-disaster-hazardous-debris",
+    "title": "Check CSLB qualifications for permitted disaster debris removal",
+    "category": "license",
+    "authority": "California Contractors State License Board",
+    "description": "From January 1, 2027, permitted hazardous debris removal at private residential or commercial property after a declared disaster requires a qualifying CSLB classification (A, B, C-12, C-21, or C-49 only for tree work), approved Hazardous Substance Removal certification, and compliance with Cal/OSHA hazardous-waste operations rules. Check the local permitting agency; this special provision does not apply to ordinary debris or government or utility property.",
+    "sources": ["ca-sb1263-disaster-debris"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["declared-disaster-hazardous-debris-removal"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "cba-cpa-and-firm-renewal-fees",
+    "title": "Check California CPA or accounting firm renewal fees",
+    "category": "license",
+    "authority": "California Board of Accountancy",
+    "description": "For an expiration dated July 31, 2026 or later, the Board lists $400 for individual CPA renewal and $520 for accounting firm renewal. Online renewals add a 2.3% transaction fee under the Board’s new policy. Do not use the individual fee for a firm or treat either amount as an initial application fee.",
+    "sources": ["ca-cba-license-fee-restructure"],
+    "appliesWhen": {
+      "field": "profession",
+      "op": "==",
+      "value": "cpa"
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "bpelsg-engineer-renewal-fee",
+    "title": "Check the California professional engineer license renewal fee",
+    "category": "license",
+    "authority": "California Board for Professional Engineers, Land Surveyors, and Geologists",
+    "description": "The Board’s July 1, 2026 schedule lists $250 to renew a professional engineer license and a separate $125 delinquency charge. Check the license expiration and the Board’s renewal instructions. These fees are for renewals, not the engineering examination or initial application.",
+    "sources": ["ca-bpelsg-licensee-renewal-fees"],
+    "appliesWhen": {
+      "field": "profession",
+      "op": "==",
+      "value": "engineer"
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "architect-license-renewal-cycle",
+    "title": "Check your California architect license renewal month",
+    "category": "license",
+    "authority": "California Architects Board",
+    "description": "California architect licenses renew every two years. Licenses issued before January 1, 2025 expire at the end of the birth month; the newer cycle uses the end of the original issuance month. Use the date in the CAB record. The Board lists a $400 renewal fee and a $100 delinquency fee after 30 days. Do not practice after expiration.",
+    "sources": ["ca-cab-license-renewal-cycle", "cab-fees-269"],
+    "appliesWhen": {
+      "field": "profession",
+      "op": "==",
+      "value": "architect"
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-medical-board-renewal-fees",
+    "title": "Check California physician license renewal fees",
+    "category": "license",
+    "authority": "Medical Board of California",
+    "description": "The Medical Board lists the standard active physician and surgeon renewal at $1,206 every two years, including the $25 and $30 program fees. The Board lists different rates for qualifying military, voluntary service, retired and disabled licenses. It adds a delinquency fee after 30 days and a further penalty after 90 days; check the renewal notice and do not practice after expiration.",
+    "sources": ["ca-medical-board-physician-renewal-fees"],
+    "appliesWhen": {
+      "field": "profession",
+      "op": "==",
+      "value": "physician"
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
   }
 ]
