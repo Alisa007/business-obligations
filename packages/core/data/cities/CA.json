@@ -145,6 +145,86 @@
           "on": "2026-12-16"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "slt-vhr-permit",
+        "title": "Obtain a South Lake Tahoe vacation-home rental permit",
+        "category": "permit",
+        "authority": "City of South Lake Tahoe",
+        "description": "Have the City issue the applicable permit before advertising or renting. Check the property’s zoning and the current residential cap and waitlist; Tourist Core and commercial zones are outside that cap. An application alone does not authorize rentals.",
+        "sources": [
+          "slt-vhr-permit-official"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "slt-vhr-renewal",
+        "title": "Renew a South Lake Tahoe vacation-home rental permit",
+        "category": "permit",
+        "authority": "City of South Lake Tahoe",
+        "description": "Renew before the one-year permit expires. Online access generally opens about 30 days before expiration, not 30 days after. An inactive or expired permit requires a new application; follow the separate paperwork for hosted rentals.",
+        "sources": [
+          "slt-vhr-renewal-official"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -32006,9 +32086,10 @@
         "title": "Register covered San Leandro rentals by January 31",
         "category": "registration",
         "authority": "City of San Leandro Rent Program",
-        "description": "Register each covered San Leandro unit that is rented or offered for rent. Initial registration is due January 31, 2027, and renewals are due January 31 each year. A unit exempt from rent stabilization may still need to register. The registry specifically excludes short-term rentals of 30 days or less and has other exemptions.",
+        "description": "Register covered units that are rented or offered for rent by January 31 each year, first in 2027. The FY 2026–27 fee is $149 per unit, plus $109 for rent-stabilized units; do not pass fees to tenants. A stabilization exemption may not exempt registration. Short-term rentals of 30 days or less are excluded.",
         "sources": [
-          "sanleandro-8adce"
+          "sanleandro-8adce",
+          "san-leandro-rent-fees-2027"
         ],
         "appliesWhen": {
           "all": [
@@ -34487,6 +34568,86 @@
         "verified": {
           "level": "check",
           "on": "2026-12-16"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "milpitas-hosted-rental-permit",
+        "title": "Register a hosted short-term rental in Milpitas",
+        "category": "permit",
+        "authority": "City of Milpitas",
+        "description": "Only hosted rentals in the operator’s own dwelling are allowed. Start the business license process, then submit the separate Planning registration before operating. New residents must have lived in the unit for at least 60 consecutive days before applying.",
+        "sources": [
+          "milpitas-str-official"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "milpitas-hosted-rental-renewal",
+        "title": "Renew Milpitas short-term rental registration",
+        "category": "permit",
+        "authority": "City of Milpitas",
+        "description": "The Planning permit expires December 31 regardless of issue date. Renew Planning registration at the start of the new year alongside the business license. Monthly lodging tax reporting does not renew either approval.",
+        "sources": [
+          "milpitas-str-official"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
         },
         "obligationType": "other"
       }
@@ -44466,6 +44627,40 @@
               "op": "in",
               "value": [
                 "taxable-district-sales"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "gardena-outside-contractor-license",
+        "title": "Check Gardena’s license for outside contractors",
+        "category": "license",
+        "authority": "City of Gardena",
+        "description": "If a state-licensed contractor is based outside Gardena and works in the city, get the Gardena license. The City lists $150 for Class A or B and $75 for Class C or D, plus the $4 state fee. Check separate requirements for agents pulling permits.",
+        "sources": [
+          "gardena-outside-contractor-license-official"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "23"
               ]
             },
             {
@@ -61422,9 +61617,10 @@
         "title": "Check Morro Bay’s permit category and rules",
         "category": "permit",
         "authority": "City of Morro Bay",
-        "description": "Before operating, get the rental permit, business license and lodging-tax account. Whole-home residential rentals have a waitlist and a 175-foot separation rule. That permit cap does not apply to home-shares or commercially zoned properties.",
+        "description": "Before operating, obtain the STR permit, city business license and lodging tax account. Full-home residential permits use a waitlist and a 175-foot buffer; the waitlist fee is $50. Home-shares and commercially zoned rentals are not capped.",
         "sources": [
-          "ca-4a7f60"
+          "ca-4a7f60",
+          "morro-bay-str-official"
         ],
         "appliesWhen": {
           "all": [
@@ -61452,7 +61648,47 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-16",
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "morro-bay-str-renewal",
+        "title": "Renew the Morro Bay short-term rental permit",
+        "category": "permit",
+        "authority": "City of Morro Bay",
+        "description": "Submit the signed annual renewal 60 days before permit expiration. If the permit expires without a renewal application, the City closes it without reinstatement or a grace period. Inspections recur every four years.",
+        "sources": [
+          "morro-bay-str-official"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
           "level": "check"
         },
         "obligationType": "other"
@@ -86518,6 +86754,80 @@
                 "short-term-vacation-rental",
                 "vacation-rental",
                 "airbnb"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "san-pablo-rental-brochure",
+        "title": "Give San Pablo tenants the program brochure",
+        "category": "filing",
+        "authority": "City of San Pablo",
+        "description": "For rentals covered by Measure S, deliver the City brochure at the start of a tenancy, with each rent increase notice, and to current tenants on first publication. Post tenant-rights materials in a common area if one exists.",
+        "sources": [
+          "san-pablo-measure-s-current"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "residential-rental",
+                "residential-property-leasing",
+                "residential-rental-property",
+                "long-term-residential-rental"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "san-pablo-rental-buyout",
+        "title": "Follow San Pablo tenant buyout filing rules",
+        "category": "filing",
+        "authority": "City of San Pablo",
+        "description": "For a covered tenant buyout, deliver the City disclosure at least 10 days before any offer. The tenant generally has 30 days to rescind. File the executed agreement 31–60 days after full signing and keep the signed disclosure and delivery record for five years.",
+        "sources": [
+          "san-pablo-measure-s-current"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "residential-rental",
+                "residential-property-leasing",
+                "residential-rental-property",
+                "long-term-residential-rental"
               ]
             },
             {
