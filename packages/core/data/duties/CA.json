@@ -3895,5 +3895,245 @@
       "on": "2026-12-18",
       "level": "check"
     }
+  },
+  {
+    "id": "ca-used-oil-claim-deadline",
+    "title": "Claim California’s used-oil incentive by quarter",
+    "category": "filing",
+    "authority": "CalRecycle",
+    "description": "Eligible registrants file Form 31 with approved hauler manifests within 45 days after each quarter. Keep claims separate; only eligible shipments from the certification date onward qualify.",
+    "sources": [
+      "oil-claim-45"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-used-oil-incentive-claim"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-lubricating-oil-fee-return",
+    "title": "File California’s lubricating-oil recycling fee return",
+    "category": "filing",
+    "authority": "CalRecycle",
+    "description": "The statutory oil manufacturer generally first takes title in California. File Form 30A by the last day of the month after each quarter. Check exemptions; the lubricating oil charge is separate from CDFA’s motor oil fee. Industrial oil can be reportable without a fee.",
+    "sources": [
+      "oil-calrecycle-fee"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-lubricating-oil-first-title"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-motor-oil-cdfa-dealer-fee",
+    "title": "Remit California’s separate motor oil dealer fee",
+    "category": "filing",
+    "authority": "California Department of Food and Agriculture",
+    "description": "Liable dealers remit five cents per gallon to CDFA within 30 days after the reporting period, normally quarterly unless approved for annual filing. The fee is charged once; oil exported for sale outside California is exempt.",
+    "sources": [
+      "oil-cdfa-fee"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cdfa-first-motor-oil-sale"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-major-tire-facility-assurance",
+    "title": "Maintain financial assurance for a California major waste tire facility",
+    "category": "insurance",
+    "authority": "CalRecycle",
+    "description": "Maintain operating liability insurance and funded financial assurance approved by CalRecycle. This is an ongoing major-facility duty, not a substitute for the waste tire site permit.",
+    "sources": [
+      "tire-major-assurance"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-major-waste-tire-facility"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-waste-tire-five-year-review",
+    "title": "Submit California waste tire facility permit review documents",
+    "category": "filing",
+    "authority": "CalRecycle",
+    "description": "Submit a compliance certification or revision at least 180 days before the five-year anniversary of the last issuance, approved revision or certification review. If the permit has an expiration date, check the separate 180-day advance rule for that date.",
+    "sources": [
+      "tire-five-year-review"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-permitted-waste-tire-operator"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-major-waste-tire-closure",
+    "title": "Submit the California major waste tire closure plan update",
+    "category": "filing",
+    "authority": "CalRecycle",
+    "description": "A major facility operator planning closure submits an updated Closure Plan Part B for CalRecycle approval at least 120 days before anticipated closure. Follow the separate permit conditions for actual closure.",
+    "sources": [
+      "tire-major-closure"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-major-waste-tire-facility-closing"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-schedule-change",
+    "title": "Update California construction permit dates in SMARTS",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "Submit a revised Notice of Intent through Change of Information at least 14 days before the modified start or end date, unless unforeseen circumstances make that infeasible. A later start requires dated photos showing work has not begun.",
+    "sources": [
+      "cgp-date-change"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-change-construction-dates"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-acreage-change",
+    "title": "Update disturbed acreage under the California construction permit",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "Submit a Change of Information before adding disturbed acreage; added acreage is not covered until approved. For qualifying reductions, file within 30 days of reduction. Update permit documents and check when separate coverage is required.",
+    "sources": [
+      "cgp-acreage-owner"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-change-disturbed-area"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-ownership-transfer",
+    "title": "Obtain new California stormwater coverage after ownership changes",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "Construction permit coverage does not transfer. The existing discharger submits an ownership-change termination notice before transfer; the new owner obtains its own coverage and WDID before continuing work or final landscaping.",
+    "sources": [
+      "cgp-acreage-owner"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-project-ownership-change"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-inactive-change",
+    "title": "Request inactive status for a paused California construction project",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "If all construction is suspended for at least 30 days, eligible projects may request inactive status via Change of Information in SMARTS. A pause alone does not change coverage; follow permit conditions and resume active status before restarting.",
+    "sources": [
+      "cgp-inactive-project"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-project-suspension"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
   }
 ]

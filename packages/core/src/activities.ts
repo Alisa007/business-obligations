@@ -322,6 +322,16 @@ export const ACTIVITIES = [
   "ca-public-used-oil-collection-center",
   "ca-waste-tire-stockpile",
   "ca-waste-tire-unregistered-receipt",
+  "ca-cdfa-first-motor-oil-sale",
+  "ca-cgp-change-construction-dates",
+  "ca-cgp-change-disturbed-area",
+  "ca-cgp-project-ownership-change",
+  "ca-cgp-project-suspension",
+  "ca-lubricating-oil-first-title",
+  "ca-major-waste-tire-facility",
+  "ca-major-waste-tire-facility-closing",
+  "ca-permitted-waste-tire-operator",
+  "ca-used-oil-incentive-claim",
 ] as const;
 
 export type Activity = (typeof ACTIVITIES)[number];
