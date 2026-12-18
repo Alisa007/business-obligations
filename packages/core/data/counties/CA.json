@@ -1774,16 +1774,22 @@
         "description": "Apply to the county if based in or conducting covered business in unincorporated Contra Costa County, even with a business license from a city. The county license tax is annual. Use the correct application and confirm your renewal date with the Treasurer-Tax Collector, rather than applying a city’s schedule.",
         "sources": [
           "contracosta-1b2cb",
-          "contracosta-58570"
+          "contracosta-58570",
+          "contra-costa-business-license-current"
         ],
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-10"
+          "on": "2026-12-18",
+          "level": "check"
         },
         "obligationType": "business_license",
-        "requiresUnincorporatedLocation": true
+        "requiresUnincorporatedLocation": true,
+        "penalty": {
+          "basis": "schedule",
+          "note": "The county states a 25% late-payment penalty plus interest at 18% annually."
+        }
       },
       {
         "id": "contra-costa.local-building",

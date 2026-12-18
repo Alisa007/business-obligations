@@ -1994,7 +1994,8 @@
         "description": "Use the city’s HdL portal for the first business tax application. Some activities also require a separate regulatory business license. An outside contractor performing a construction project in Burbank pays the separate contractor business tax per job when the building permit is issued. For an office-type business at a Burbank residence, the Home Occupation Permit is the home-business tax account pathway.",
         "sources": [
           "burbankca-7b076",
-          "burbankca-1f9fa"
+          "burbankca-1f9fa",
+          "burbank-fees-fy-2027"
         ],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
@@ -2005,10 +2006,14 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-13",
-          "level": "page_only"
+          "on": "2026-12-18",
+          "level": "check"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "FY 2026–27 business tax registration is $51.29, plus $4 state accessibility fee. Zoning review and regulatory licenses are separate."
+        }
       },
       {
         "id": "business-license-tax",
@@ -2020,7 +2025,8 @@
           "burbankca-1f9fa",
           "burbankca-25c0c",
           "burbankca-7b076",
-          "ca-e088ab"
+          "ca-e088ab",
+          "burbank-fees-fy-2027"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
@@ -2028,7 +2034,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "A basic annual tax of $103.50 plus 1% of gross receipts over $5,000 on the city's business tax page, which lists rates only through 2020."
+          "note": "FY 2026–27: $130.70 basic annual tax per location for ordinary in-city classes, plus the applicable employee or other levy. Special classes use separate schedules."
         },
         "penalty": {
           "basis": "percent",
@@ -2036,7 +2042,8 @@
           "note": "10% (minimum $10) when one month delinquent and 25% (minimum $25) when two months delinquent."
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18",
+          "level": "check"
         },
         "obligationType": "business_license"
       },
@@ -30830,9 +30837,10 @@
         "title": "Check Santa Barbara’s inland or coastal rental rules",
         "category": "permit",
         "authority": "City of Santa Barbara",
-        "description": "Verify which rules apply to the address. The new inland ordinance takes effect January 11, 2027. The new coastal ordinance requires Coastal Commission certification before it takes effect. Do not treat inland approval as coastal clearance.",
+        "description": "The new inland ordinance starts January 11, 2027. The City says existing unpermitted inland rentals must be licensed by July 10, 2027. The new coastal ordinance requires Coastal Commission certification; verify the property’s zone.",
         "sources": [
-          "ca-cbafa5"
+          "ca-cbafa5",
+          "santa-barbara-str-transition"
         ],
         "appliesWhen": {
           "all": [
@@ -30860,7 +30868,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-16",
+          "on": "2026-12-18",
           "level": "check"
         },
         "obligationType": "other"
@@ -31266,16 +31274,15 @@
         "authority": "San Ramon local licensing authority",
         "description": "San Ramon's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
         "sources": [
-          "sanramon-b7088"
+          "sanramon-b7088",
+          "san-ramon-license-minimum"
         ],
         "schedule": {
           "frequency": "once"
         },
         "fee": {
           "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
+          "note": "The city lists a $210.06 minimum business license fee. A Home Occupation Permit and other approvals are separate."
         },
         "penalty": {
           "basis": "not_stated",
@@ -31284,7 +31291,8 @@
           }
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18",
+          "level": "check"
         },
         "obligationType": "business_license"
       },
@@ -32978,16 +32986,15 @@
         "authority": "Redwood City local licensing authority",
         "description": "Redwood City's website states that a business license, tax certificate or registration is required to do business there. Confirm the fee, renewal date and exemptions with the city.",
         "sources": [
-          "redwoodcity-37d57"
+          "redwoodcity-37d57",
+          "redwood-business-tax-phase-in"
         ],
         "schedule": {
           "frequency": "once"
         },
         "fee": {
           "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
+          "note": "From July 1, 2026 the full schedule applies: $90 annual registration plus category-specific employee, unit or floor-area charges. Do not use the prior year’s half-rate phase-in."
         },
         "penalty": {
           "basis": "percent",
@@ -32996,7 +33003,8 @@
           "note": "10% plus another 10% for each additional month, up to 100% of the tax; a $150 penalty applies for each prior year operated unpaid (Sec. 32.108-32.109)."
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18",
+          "level": "check"
         },
         "obligationType": "business_license"
       },
@@ -33266,7 +33274,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "Through June 30, 2027, the basic tax is $237 for in-city commercial locations, $225 for residential locations, and $355 for businesses based outside the city, plus a $4 state fee. In-city commercial businesses also pay $12 per W-2 employee if they collect sales tax or $24 otherwise, subject to the city’s caps. State-licensed contractors have separate rates."
+          "note": "Through June 30, 2027: $237 in-city commercial, $225 residential or $355 outside-city base, plus $4 state fee. Commercial locations and state-licensed contractors use $12 per W-2 employee with applicable sales tax or seller’s permit, otherwise $24, under separate caps. The contractor base is $225."
         },
         "penalty": {
           "basis": "not_stated",
@@ -33276,7 +33284,7 @@
         },
         "verified": {
           "on": "2026-12-18",
-          "level": "page_only"
+          "level": "check"
         },
         "obligationType": "business_license"
       },
@@ -42282,7 +42290,8 @@
         "sources": [
           "santacruzca-e5c2b",
           "ca-42f2f8",
-          "santacruzca-37115"
+          "santacruzca-37115",
+          "santa-cruz-license-rate-table"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
@@ -42290,7 +42299,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "The city’s published schedule lists a $145.15 basic tax for most businesses plus a class-based per-employee tax. Add the $35 registration fee on a new license or the $16 renewal fee on an annual renewal, plus the $4 state fee in either case. The city adjusts local amounts each January; check the rate for your licensing year."
+          "note": "The published schedule lists $145.15 basic tax for most businesses plus $2.55, $4.95 or $7.40 per employee by class. Add $35 for registration or $16 for renewal, plus $4 state fee. Verify the annual January adjustment."
         },
         "penalty": {
           "basis": "not_stated",
@@ -42300,7 +42309,7 @@
         },
         "verified": {
           "on": "2026-12-18",
-          "level": "page_only"
+          "level": "check"
         },
         "obligationType": "business_license"
       },
@@ -60393,7 +60402,8 @@
           "ca-72fc09",
           "lemoore-ba004",
           "codelibrary-67d9c",
-          "lemoore-3716b"
+          "lemoore-3716b",
+          "lemoore-fee-2026"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
@@ -60403,13 +60413,12 @@
           "note": "The application lists a $54 new-license processing fee, $29 renewal fee, and taxes based on gross receipts."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-cited-city-sources-do-not-state"
-          }
+          "basis": "schedule",
+          "note": "The schedule effective September 1, 2026 lists $14.50 plus 50% of the balance after one month late, or $29 plus 50% after two months late."
         },
         "verified": {
-          "on": "2026-12-11"
+          "on": "2026-12-18",
+          "level": "check"
         },
         "obligationType": "business_license"
       },
@@ -72759,15 +72768,21 @@
           "elcerrito-cd282",
           "elcerrito-6fa35",
           "elcerrito-0acc3",
-          "ca-d1fa98"
+          "ca-d1fa98",
+          "el-cerrito-renewal-fy27"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18",
+          "level": "check"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "For FY 2026–27 add the $36 renewal administration fee and $4 state fee to the applicable license tax."
+        }
       },
       {
         "template": "city-ca-building-permit-3",
