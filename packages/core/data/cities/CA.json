@@ -14379,6 +14379,41 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get a Pomona zoning clearance for a home-based business",
+        "category": "permit",
+        "description": "Pomona's Planning Division must issue a zoning clearance, confirming that the business use is legally permitted, before you get a business license. Home-based businesses use a separate Zoning Clearance Application for Home Occupations. The city says the Finance Department usually includes these forms in the business license application. The page states no fee for the clearance.",
+        "authority": "City of Pomona Planning Division",
+        "sources": [
+          "pomona-zoning-clearance"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
