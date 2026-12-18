@@ -1,16 +1,19 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { openPlan, openSection } from "./helpers";
 
-// Pictures of the page, to see a change in how it looks. The pictures are made on Linux, by the "End-to-end tests"
-// workflow (run it with "update-screenshots" to make new ones); one made on another system differs in its fonts and is
-// not compared. Only the page's own look is compared: today's date moves, so what it prints is hidden.
-test.skip(process.platform !== "linux", "the pictures are made on Linux");
-// Until the first pictures are made there is nothing to compare with (and a missing picture fails the test).
-test.skip(
-  !process.env.UPDATE_SCREENSHOTS && !existsSync(new URL("screenshots.spec.ts-snapshots", import.meta.url)),
-  "no pictures made yet",
-);
+// Pictures of the page, to see a change in how it looks. Each system keeps its own pictures (the file names end in
+// "-linux" or "-darwin"), because fonts are drawn differently. The ones the "End-to-end tests" workflow checks are the
+// Linux ones (run it with "update-screenshots" to make new ones). To make or update them on your own computer, run
+// `npm run screenshots:update -w @business-obligations/web` after `npm run build:web`. Anything but Linux gets a looser
+// comparison, as text and edges are drawn a little differently from one computer to the next. Only the page's own look is
+// compared: today's date moves, so what it prints is hidden.
+const LINUX = process.platform === "linux";
+// Until the first pictures are made on this system there is nothing to compare with (and a missing picture fails the test).
+const PICTURES = new URL("screenshots.spec.ts-snapshots/", import.meta.url);
+const hasPictures =
+  existsSync(PICTURES) && readdirSync(PICTURES).some((f) => f.endsWith(`-${process.platform}.png`));
+test.skip(!process.env.UPDATE_SCREENSHOTS && !hasPictures, `no pictures made on ${process.platform} yet`);
 
 type Shot = readonly [name: string, show: (page: Page) => Promise<void>];
 
@@ -94,7 +97,8 @@ for (const scheme of ["light", "dark"] as const) {
           await expect(page).toHaveScreenshot(`${name}-${scheme}-${device}.png`, {
             // dates and "in N days" change every day
             mask: [page.getByText(/\b\d{4}\b|in \d+ days/)],
-            maxDiffPixelRatio: 0.01,
+            maxDiffPixelRatio: LINUX ? 0.01 : 0.03,
+            threshold: LINUX ? 0.2 : 0.3,
             animations: "disabled",
           });
         });
