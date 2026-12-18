@@ -9,6 +9,8 @@ test.describe("the plan", () => {
     await page.getByRole("option", { name: "LLC", exact: true }).click();
     // there is no button: the plan follows the form
     await expect(page.getByRole("heading", { name: "Austin, TX", level: 2 })).toBeVisible();
+    // the list begins with the most local level; "All" shows every step
+    await page.getByRole("tablist", { name: "Level" }).getByRole("tab").last().click();
     await expect(page.getByRole("tabpanel", { name: "Launch plan" })).toContainText("Texas");
     await expect(page.getByRole("checkbox", { name: /Texas Secretary of State/ }).first()).toBeVisible();
 
@@ -127,6 +129,8 @@ test.describe("the obligations", () => {
   test("a level filter keeps only that level, and the first level is chosen to begin with", async ({
     page,
   }) => {
+    await openPlan(page, "?zip=78701&type=llc", { firstLevel: true });
+    await page.getByRole("tab", { name: /Obligations/ }).click();
     const rows = page.getByRole("tabpanel").getByRole("heading", { level: 3 });
     const tabs = page.getByRole("tablist", { name: "Level" }).getByRole("tab");
     await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
@@ -172,6 +176,8 @@ test.describe("what is kept", () => {
     await step.check();
     await expect(step).toBeChecked();
     await page.reload();
+    // the level is not kept: the list begins with its first level again
+    await page.getByRole("tablist", { name: "Level" }).getByRole("tab").last().click();
     await expect(
       page.getByRole("checkbox", { name: /Obtain an Employer Identification Number/ }),
     ).toBeChecked();
@@ -201,6 +207,8 @@ for (const [name, viewport] of [
     test("the tab row is one line", async ({ page }) => {
       await openPlan(page);
       const boxes = await page
+        .getByRole("tablist")
+        .first()
         .getByRole("tab")
         .evaluateAll((tabs) => tabs.map((t) => t.getBoundingClientRect().top));
       expect(new Set(boxes.map(Math.round)).size).toBe(1);

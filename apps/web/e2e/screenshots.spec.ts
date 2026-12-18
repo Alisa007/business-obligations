@@ -28,14 +28,14 @@ const SHOTS: readonly Shot[] = [
   [
     "plan",
     async (page) => {
-      await openPlan(page, PLAN);
+      await openPlan(page, PLAN, { firstLevel: true });
       await openSection(page, "Size");
     },
   ],
   [
     "obligations",
     async (page) => {
-      await openPlan(page, PLAN);
+      await openPlan(page, PLAN, { firstLevel: true });
       await tab(page, /Obligations/);
       await expect(page.getByRole("textbox", { name: "Search obligations" })).toBeVisible();
     },
@@ -43,7 +43,7 @@ const SHOTS: readonly Shot[] = [
   [
     "money-and-details",
     async (page) => {
-      await openPlan(page, PLAN);
+      await openPlan(page, PLAN, { firstLevel: true });
       await openSection(page, "Money (USD)");
       await openSection(page, "Details");
       await expect(page.getByRole("checkbox", { name: /unincorporated/i })).toBeVisible();
@@ -52,7 +52,7 @@ const SHOTS: readonly Shot[] = [
   [
     "conditionally-applicable",
     async (page) => {
-      await openPlan(page, PLAN);
+      await openPlan(page, PLAN, { firstLevel: true });
       await page.getByRole("tablist", { name: "Level" }).getByRole("tab").last().click();
       const heading = page.getByRole("heading", { name: "Conditionally applicable" });
       await heading.scrollIntoViewIfNeeded();
