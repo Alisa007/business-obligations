@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { stateStore, targetsFromEnv } from "../scripts/publish-california.mjs";
+import { stateStore, targetsFromEnv, recoveryTarget } from "../scripts/publish-california.mjs";
 
 test("individual secrets support incremental rollout and override legacy settings", () => {
   const target = {
@@ -92,4 +92,20 @@ test("checkpoint branch retains only metadata and uses a guarded content SHA", a
   await checkpoint.save();
   await checkpoint.save();
   assert.equal(steps.length, 0);
+});
+
+test("retry reuses a failed Zenodo draft for the same release", () => {
+  const config = { token: "example" };
+  assert.deepEqual(
+    recoveryTarget("zenodo", config, { status: "failed", id: "253" }, { status: "submitted", id: "252" }),
+    { token: "example", draftId: "253" },
+  );
+  assert.deepEqual(recoveryTarget("zenodo", config, undefined, { status: "published", id: "252" }), {
+    token: "example",
+    previousId: "252",
+  });
+  assert.deepEqual(recoveryTarget("zenodo", { ...config, draftId: "254" }, { status: "failed", id: "253" }), {
+    ...config,
+    draftId: "254",
+  });
 });

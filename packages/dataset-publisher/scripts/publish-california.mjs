@@ -12,6 +12,33 @@ const compare = (a, b) => {
 };
 const accepted = (result) => result?.status === "published" || result?.status === "submitted";
 
+// Retrying a reviewed failure for the same version must reuse its existing Zenodo draft.
+export function recoveryTarget(platform, config, existing, previous) {
+  const target = { ...config };
+  if (platform === "huggingface" || platform === "kaggle") {
+    target.existing = target.existing || accepted(previous);
+  }
+  if (platform === "zenodo" && !target.draftId) {
+    if (["failed", "attempting"].includes(existing?.status) && /^\d+$/.test(existing.id ?? "")) {
+      target.draftId = existing.id;
+    } else if (accepted(previous)) {
+      target.previousId = previous.id;
+    }
+  }
+  return target;
+}
+
+// Only emit generated diagnostic categories and known host/status strings; never arbitrary provider responses.
+function safeDiagnostic(message) {
+  const cli =
+    /^(?:hf|kaggle) failed \((?:unknown command error|phone verification required|HTTP 401 authentication rejected|HTTP 403 permission denied|HTTP 400 invalid request|HTTP 429 rate limited|unsupported CLI option|CLI dependency unavailable|authentication rejected|command exited unsuccessfully)\)$/;
+  const http =
+    /^(?:(?:GET|POST|PUT|DELETE) (?:sandbox\.)?zenodo\.org|Upload to (?:sandbox\.)?zenodo\.org) (?:returned HTTP [1-5]\d\d|failed)$/;
+  return cli.test(message ?? "") || http.test(message ?? "")
+    ? message
+    : "Provider call failed; inspect the remote record";
+}
+
 // Keep a durable, metadata-only checkpoint on a dedicated source-repository branch.
 // Use the workflow's short-lived GitHub token; GitHub is not a dataset publication destination.
 // Only version, hash, platform status and public link/remote ID are persisted; never credentials or API errors.
@@ -214,21 +241,18 @@ async function main() {
         continue;
       }
       // Record intent BEFORE the mutating call, so a terminated runner cannot blindly duplicate a record on retry.
-      record.results[platform] = { status: "attempting" };
+      record.results[platform] = { status: "attempting", ...(existing?.id ? { id: existing.id } : {}) };
       await save();
-      const target = { ...targets[platform] };
-      if (platform === "huggingface" || platform === "kaggle") {
-        target.existing = target.existing || accepted(previous);
-      }
-      if (platform === "zenodo" && accepted(previous) && !target.draftId) {
-        target.previousId = previous.id;
-      }
+      const target = recoveryTarget(platform, targets[platform], existing, previous);
       // Each provider receives identical input files.
       const [publication] = await publishDataset(snapshot.dataset, {
         platforms: [platform],
         targets: { [platform]: target },
         execute: true,
       });
+      if (publication.status === "failed") {
+        console.error(platform + ": " + safeDiagnostic(publication.error));
+      }
       let publicUrl;
       if (accepted(publication) && publication.url) {
         try {

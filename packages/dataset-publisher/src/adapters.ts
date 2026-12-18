@@ -79,7 +79,7 @@ export async function kaggle(ctx: Context, target: Target<"kaggle">): Promise<Re
 interface ZenodoDeposit {
   id: number;
   doi?: string;
-  links: { bucket: string; latest_draft?: string; html?: string };
+  links: { bucket?: string; latest_draft?: string; html?: string };
 }
 export async function zenodo(ctx: Context, target: Target<"zenodo">): Promise<Result> {
   const origin = target.sandbox ? "https://sandbox.zenodo.org" : "https://zenodo.org";
@@ -91,6 +91,7 @@ export async function zenodo(ctx: Context, target: Target<"zenodo">): Promise<Re
     description: htmlDescription(ctx.dataset),
     creators: ctx.dataset.creators.map((a) => ({ name: nameOf(a), affiliation: a.affiliation })),
     license: target.license ?? ctx.dataset.license.toLowerCase(),
+    version: ctx.dataset.version,
     access_right: "open",
     keywords: ctx.dataset.keywords ?? [],
     related_identifiers: [{ identifier: ctx.dataset.sourceUrl, relation: "isSupplementTo", scheme: "url" }],
@@ -124,18 +125,28 @@ export async function zenodo(ctx: Context, target: Target<"zenodo">): Promise<Re
     ));
   }
   ctx.checkpoint(String(draft.id));
-  await request(ctx, `${base}/${draft.id}`, { method: "PUT", ...json({ metadata }) }, headers);
-  if (new URL(draft.links.bucket).origin !== origin) {
-    throw new Error("Unexpected Zenodo bucket origin");
-  }
+  // The documented deposition-files endpoint supports small files without requiring a bucket URL.
+  // For larger files, continue to use Zenodo's bucket endpoint.
   for (const file of ctx.files) {
-    await upload(
-      ctx,
-      `${draft.links.bucket}/${encodeURIComponent(file.name)}`,
-      { method: "PUT", body: bytes(file), headers: { "Content-Type": "application/octet-stream" } },
-      headers,
-    );
+    if (file.bytes.length <= 100_000_000) {
+      const body = new FormData();
+      body.append("name", file.name);
+      body.append("file", new Blob([bytes(file)]), file.name);
+      await upload(ctx, `${base}/${draft.id}/files`, { method: "POST", body }, headers);
+    } else {
+      const bucket = required(draft.links.bucket, "Zenodo bucket URL");
+      if (new URL(bucket).origin !== origin) {
+        throw new Error("Unexpected Zenodo bucket origin");
+      }
+      await upload(
+        ctx,
+        `${bucket}/${encodeURIComponent(file.name)}`,
+        { method: "PUT", body: bytes(file), headers: { "Content-Type": "application/octet-stream" } },
+        headers,
+      );
+    }
   }
+  await request(ctx, `${base}/${draft.id}`, { method: "PUT", ...json({ metadata }) }, headers);
   const { data: published } = await request<ZenodoDeposit>(
     ctx,
     `${base}/${draft.id}/actions/publish`,
