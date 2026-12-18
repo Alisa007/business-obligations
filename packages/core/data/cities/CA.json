@@ -13256,6 +13256,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "oakland-paid-parking-remittance",
+        "title": "Collect and remit Oakland’s parking tax",
+        "category": "filing",
+        "authority": "Oakland Revenue Management Bureau",
+        "description": "Covered paid parking lot and garage operators collect 20% of taxable rent, including the 10% Measure NN surcharge in effect since January 1, 2025. File the city parking tax return and remit by the 20th of the following month. Ordinary customers do not file as operators.",
+        "sources": [
+          "oakland-paid-parking-city",
+          "oakland-paid-parking-budget"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "paid-parking-lot-operation"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -27215,9 +27250,11 @@
         "title": "Obtain and renew a Chino business license",
         "category": "license",
         "authority": "City of Chino Business License Division",
-        "description": "Obtain a city license before doing business in Chino, even if you are based elsewhere. The license is valid for one year. Renew by the expiration date on your certificate; the city’s notice is a courtesy sent about 30 days before expiry.",
+        "description": "Obtain a city license before doing business in Chino, even if you are based elsewhere. The license is valid for one year. Renew by the expiration date on your certificate; the city’s notice is a courtesy sent about 30 days before expiry. For tax years beginning January 1, 2027 or later, voter-approved Measure F generally sets a $25 tax on the first $75,000 of Chino gross receipts and charges $0.60 to $1.50 per $1,000 above that amount by business category. Check the city schedule for exemptions and reporting rules.",
         "sources": [
-          "cityofchino-344ef"
+          "cityofchino-344ef",
+          "chino-measure-f-tax",
+          "sb-2026-general"
         ],
         "schedule": {
           "frequency": "ongoing"
@@ -32629,6 +32666,42 @@
           "level": "page_only"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "audit-perris-district-tax",
+        "title": "Check Perris’s October 2026 district sales tax change",
+        "category": "filing",
+        "authority": "California Department of Tax and Fee Administration",
+        "description": "Measure B took effect October 1, 2026. The combined rate in the city went from 7.750% to 8.750%. The city measure adds one percentage point. Check the transaction address and date with CDTFA and report through the state return, not a separate city return.",
+        "sources": [
+          "cdtfa-l1037-oct2026",
+          "cdtfa-rate-changes-audit",
+          "cdtfa-address-rate-audit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "taxable-district-sales"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -32693,10 +32766,12 @@
         "title": "File Hawthorne’s quarterly city lodging tax return",
         "category": "filing",
         "authority": "City of Hawthorne",
-        "description": "Hawthorne’s hotel and permitted short-term rental operators file and remit by the last day of the month after each calendar quarter unless the city assigns a shorter cycle. The city’s rental portal provides separate instructions for short-term rental accounts.",
+        "description": "Hawthorne’s hotel and permitted short-term rental operators file and remit by the last day of the month after each calendar quarter unless the city assigns a shorter cycle. The city’s rental portal provides separate instructions for short-term rental accounts. Voter-approved Measure O raises the rate from 12% to 17%. Confirm the city’s collection start before switching rates.",
         "sources": [
           "gocodebook-d0a4f",
-          "ca-05605e"
+          "ca-05605e",
+          "hawthorne-measure-o-tax",
+          "la-2026-general"
         ],
         "appliesWhen": {
           "any": [
@@ -33946,9 +34021,12 @@
         "title": "Obtain and renew an Upland business license tax certificate",
         "category": "license",
         "authority": "Upland local licensing authority",
-        "description": "Before conducting business in Upland, obtain a separate city certificate for each business location where required, including when you operate at more than one address. Even tax-exempt nonprofits must obtain a certificate. The city assigns one permanent annual renewal date, June 30 or December 31; check the date for each account rather than paying on both dates.",
+        "description": "Before conducting business in Upland, obtain a separate city certificate for each business location where required, including when you operate at more than one address. Even tax-exempt nonprofits must obtain a certificate. The city assigns one permanent annual renewal date, June 30 or December 31; check the date for each account rather than paying on both dates. Voter-approved Measure M changes the business license tax. Use the city’s category schedule for the lower transition rates in 2027 and the regular schedule from January 1, 2028.",
         "sources": [
-          "uplandca-dcb23"
+          "uplandca-dcb23",
+          "upland-measure-m-tax",
+          "upland-measure-m-impartial",
+          "sb-2026-general"
         ],
         "schedule": {
           "frequency": "ongoing"
@@ -46405,10 +46483,12 @@
         "title": "Check Placentia’s hotel and short-term rental lodging tax schedules",
         "category": "filing",
         "authority": "City of Placentia",
-        "description": "The city’s hotel return has a monthly reporting rule for operators regularly grossing more than $50,000 in quarterly rental receipts. Separately, the short-term residential rental code requires a quarterly return within 30 days of quarter-end, even if no tax is due. Use the city filing instructions for your property type.",
+        "description": "The city’s hotel return has a monthly reporting rule for operators regularly grossing more than $50,000 in quarterly rental receipts. Separately, the short-term residential rental code requires a quarterly return within 30 days of quarter-end, even if no tax is due. Use the city filing instructions for your property type. Measure L raises the city hotel tax from 10% to 14% on January 1, 2027. Confirm the rate and reporting form for your property type.",
         "sources": [
           "placentia-deb40",
-          "ca-2d3757"
+          "ca-2d3757",
+          "placentia-measure-l-ordinance",
+          "placentia-measure-l-canvass"
         ],
         "appliesWhen": {
           "any": [
@@ -57072,6 +57152,42 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "audit-calabasas-district-tax",
+        "title": "Check Calabasas’s October 2026 district sales tax change",
+        "category": "filing",
+        "authority": "California Department of Tax and Fee Administration",
+        "description": "Measure K took effect October 1, 2026. The combined rate in the city went from 9.750% to 11.250%. The city measure adds one point, separate from the county’s half-point increase. Check the transaction address and date with CDTFA and report through the state return, not a separate city return.",
+        "sources": [
+          "cdtfa-l1037-oct2026",
+          "cdtfa-rate-changes-audit",
+          "cdtfa-address-rate-audit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "taxable-district-sales"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ],
     "notRequired": [
@@ -70325,6 +70441,42 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "audit-commerce-district-tax",
+        "title": "Check Commerce’s October 2026 district sales tax change",
+        "category": "filing",
+        "authority": "California Department of Tax and Fee Administration",
+        "description": "Measure PC took effect October 1, 2026. The combined rate in the city went from 10.500% to 11.250%. The city measure replaces two city taxes with one 1% tax, separate from the county’s half-point increase. Check the transaction address and date with CDTFA and report through the state return, not a separate city return.",
+        "sources": [
+          "cdtfa-l1037-oct2026",
+          "cdtfa-rate-changes-audit",
+          "cdtfa-address-rate-audit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "taxable-district-sales"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -83528,6 +83680,42 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "audit-red-bluff-district-tax",
+        "title": "Check Red Bluff’s October 2026 district sales tax change",
+        "category": "filing",
+        "authority": "California Department of Tax and Fee Administration",
+        "description": "Measure S took effect October 1, 2026. The combined rate in the city went from 7.500% to 8.500%. The city measure adds one percentage point. Check the transaction address and date with CDTFA and report through the state return, not a separate city return.",
+        "sources": [
+          "cdtfa-l1037-oct2026",
+          "cdtfa-rate-changes-audit",
+          "cdtfa-address-rate-audit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "taxable-district-sales"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },

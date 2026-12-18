@@ -484,6 +484,41 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "alameda-utility-supplier-remittance",
+        "title": "File Alameda County utility users tax as a covered supplier",
+        "category": "filing",
+        "authority": "Alameda County Treasurer-Tax Collector",
+        "description": "For covered utility charges in unincorporated Alameda County, register with the Tax Collector, collect 6.5%, file the county return and remit by the last day of the following month. Keep records for seven years. This is the supplier’s duty, not a filing duty for ordinary customers.",
+        "sources": [
+          "treasurer-1bacf"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "utility-supplier-tax-remittance"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
