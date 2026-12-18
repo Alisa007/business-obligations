@@ -22389,6 +22389,41 @@
           "on": "2026-12-16"
         },
         "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get a Home Occupation Permit in Vacaville",
+        "category": "permit",
+        "description": "Vacaville's guide to starting a business says that if you operate from a residential address, you also need a Home Occupation Permit. Contact the Planning Division at 707-449-5140 to confirm zoning requirements before you apply. The guide states no fee for the permit.",
+        "authority": "City of Vacaville Planning Division",
+        "sources": [
+          "vacaville-start"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
