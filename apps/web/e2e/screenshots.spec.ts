@@ -45,7 +45,7 @@ const SHOTS: readonly Shot[] = [
     async (page) => {
       await openPlan(page, PLAN);
       await tab(page, /What if/);
-      await expect(page.getByRole("tabpanel")).toContainText("Inputs you left at their defaults");
+      await expect(page.getByRole("tabpanel")).toContainText("Details you left blank");
     },
   ],
   [

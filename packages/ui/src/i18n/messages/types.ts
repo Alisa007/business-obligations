@@ -59,6 +59,18 @@ export interface Messages {
   searchObligations: string;
   all: string;
   noMatch: string;
+  searchSteps: string;
+  /** Names of the item types (`license`, `filing`...), for the category filter. */
+  categories: Record<ComplianceItem["category"], string>;
+  filterLabels: {
+    level: string;
+    category: string;
+    frequency: string;
+    authority: string;
+    allCategories: string;
+    allFrequencies: string;
+    allAuthorities: string;
+  };
   // Details
   feeLabel: string;
   notListed: string;

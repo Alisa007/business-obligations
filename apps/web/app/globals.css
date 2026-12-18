@@ -23,3 +23,46 @@ body {
     padding-bottom: max(16px, env(safe-area-inset-bottom));
   }
 }
+
+/* The line above the title: a quiet pill with a dot, not a link-blue box. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--color-2);
+  color: var(--color);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+.eyebrow:hover {
+  border-color: var(--accent-background);
+}
+.eyebrow:focus-visible {
+  outline: 2px solid var(--accent-background);
+  outline-offset: 2px;
+}
+.eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent-background);
+}
+
+/* The chosen tab sits raised on the track; the shadow is what the Tamagui tab alone does not give. */
+.tab-active {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 0 0 1px var(--border-color);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--accent-background);
+  outline-offset: 1px;
+}

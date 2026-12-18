@@ -17,7 +17,7 @@ test.describe("the plan", () => {
     await expect(page.getByRole("tabpanel")).toContainText("Texas");
 
     await page.getByRole("tab", { name: /What if/ }).click();
-    await expect(page.getByRole("tabpanel")).toContainText("Inputs you left at their defaults");
+    await expect(page.getByRole("tabpanel")).toContainText("Details you left blank");
   });
 
   test("the form fills in from the address and the address follows the form", async ({ page }) => {

@@ -23,7 +23,15 @@ export type { ObligationsSummaryProps } from "./plan/ObligationsSummary";
 export { ObligationsList } from "./plan/ObligationsList";
 export type { LevelLink } from "./plan/CompactGroup";
 export type { ConditionalItem, ObligationsListProps } from "./plan/ObligationsList";
-export { NO_OBLIGATION_FILTERS, filterObligations } from "./plan/filters";
+export { FilterBar } from "./plan/FilterBar";
+export type { FilterBarProps } from "./plan/FilterBar";
+export {
+  FACETS,
+  NO_OBLIGATION_FILTERS,
+  facetOptions,
+  filterObligations,
+  hasActiveFilters,
+} from "./plan/filters";
 export type { ObligationFilters } from "./plan/filters";
 export { isVerified } from "./plan/items";
 export type { ComplianceItem, LaunchPlan } from "business-obligations";

@@ -8,7 +8,8 @@ import { Chip, ExternalLink, Stat } from "../shared/primitives";
 import { StepCard, stepCardId } from "./StepCard";
 import { StepTree, stepLayers } from "./StepTree";
 import { Fee, FeeNote } from "./chips";
-import { JURISDICTIONS } from "./filters";
+import { FilterBar } from "./FilterBar";
+import { JURISDICTIONS, itemMatches, type ObligationFilters } from "./filters";
 import { ConditionChip } from "./ConditionChip";
 import type { ConditionalItem } from "./ObligationsList";
 
@@ -27,6 +28,12 @@ export interface LaunchListProps {
    * the same figures are not repeated.
    */
   summary?: boolean;
+  /**
+   * Shows the same search and filters as `ObligationsList` above the steps (the host keeps the filters, so both lists can
+   * share them). Without both props there are no filters.
+   */
+  filters?: ObligationFilters;
+  onFilters?: (filters: ObligationFilters) => void;
   /**
    * Called when a step's box is pressed; the host then updates `done` (and saves it). Without it the boxes still work,
    * but the steps done are forgotten when the page is left.
@@ -62,6 +69,8 @@ function LaunchListBody({
   summary = true,
   onToggle,
   onEditField,
+  filters,
+  onFilters,
 }: LaunchListProps) {
   const { m, money, date, relativeDays } = useI18n();
   // "in 55 days" alone is wrong for anyone reading a copy later, so the note says which date it counts from.
@@ -98,8 +107,23 @@ function LaunchListBody({
       return [phase.id, days > 0 ? `${phase.title} · ${m.phaseDays(days)}` : phase.title];
     }),
   );
+  // Steps left out by the filters are out of the tree; the progress above still counts the whole plan.
+  const filtering = Boolean(filters && onFilters);
+  const visibleSteps = filters ? plan.steps.filter((step) => itemMatches(step.item, filters)) : plan.steps;
+  const visibleConditional = filters
+    ? conditional.filter(({ item }) => itemMatches(item, filters))
+    : conditional;
   return (
     <YStack gap="4">
+      {filters && onFilters && (
+        <FilterBar
+          items={plan.steps.map((step) => step.item)}
+          more={conditional.map(({ item }) => item)}
+          filters={filters}
+          onFilters={onFilters}
+          searchLabel={m.searchSteps}
+        />
+      )}
       {summary && (
         <XStack flexWrap="wrap" gap="3">
           <Stat
@@ -199,8 +223,11 @@ function LaunchListBody({
           </YStack>
         </YStack>
       )}
+      {filtering && visibleSteps.length === 0 && visibleConditional.length === 0 && (
+        <Text color="placeholder-color">{m.noMatch}</Text>
+      )}
       <StepTree
-        steps={plan.steps}
+        steps={visibleSteps}
         done={done}
         renderStep={(step, showAfter) => (
           <StepCard
@@ -217,7 +244,7 @@ function LaunchListBody({
           />
         )}
       />
-      {conditional.length > 0 && (
+      {visibleConditional.length > 0 && (
         <Collapse
           card
           level={2}
@@ -225,7 +252,7 @@ function LaunchListBody({
             <XStack gap="2" alignItems="center" flexWrap="wrap">
               <Text fontWeight="600">{m.conditionalHeading}</Text>
               <Chip tone="warn" outline>
-                {conditional.length}
+                {visibleConditional.length}
               </Chip>
             </XStack>
           }
@@ -235,7 +262,7 @@ function LaunchListBody({
               {m.conditionalNote}
             </Paragraph>
             {JURISDICTIONS.map((jurisdiction) => {
-              const group = conditional.filter(({ item }) => item.jurisdiction === jurisdiction);
+              const group = visibleConditional.filter(({ item }) => item.jurisdiction === jurisdiction);
               if (!group.length) {
                 return null;
               }

@@ -173,6 +173,8 @@ export function Playground() {
             done={done}
             summary={false}
             onToggle={toggle}
+            filters={filters}
+            onFilters={setFilters}
           />
         );
       case "items":
@@ -208,10 +210,9 @@ export function Playground() {
       }
     >
       <YStack gap="2.5" alignItems="flex-start" width="100%" maxWidth={720}>
-        <a href="https://businessobligations.com">
-          <Chip tone="info" outline>
-            Compliance planning, simplified
-          </Chip>
+        <a href="https://businessobligations.com" className="eyebrow">
+          <span className="eyebrow-dot" aria-hidden />
+          Compliance planning, made simple
         </a>
         <H1
           fontSize={{ default: "2xl", md: "3xl" }}
@@ -272,7 +273,14 @@ export function Playground() {
                 gap="3"
               >
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} flexGrow={0}>
-                  <Tabs.List borderBottomWidth={1} borderColor="border-color" borderRadius={0} gap="1">
+                  <Tabs.List
+                    backgroundColor="color-2"
+                    borderRadius="lg"
+                    padding="1"
+                    gap="1"
+                    borderWidth={0}
+                    alignSelf="flex-start"
+                  >
                     {TABS.map(([id, label]) => {
                       const active = id === tab;
                       const count = id === "items" ? data.ongoing.length : undefined;
@@ -281,14 +289,12 @@ export function Playground() {
                           key={id}
                           value={id}
                           flexShrink={0}
-                          backgroundColor="transparent"
+                          backgroundColor={active ? "background" : "transparent"}
                           borderWidth={0}
-                          borderRadius={0}
-                          borderBottomWidth={2}
-                          borderBottomColor={active ? "accent-background" : "transparent"}
-                          marginBottom={-1}
-                          paddingHorizontal="3"
+                          borderRadius="md"
+                          paddingHorizontal="3.5"
                           gap="1.5"
+                          className={active ? "tab tab-active" : "tab"}
                         >
                           <Text
                             whiteSpace="nowrap"
@@ -297,7 +303,7 @@ export function Playground() {
                           >
                             {label}
                           </Text>
-                          {count !== undefined && <Chip>{count}</Chip>}
+                          {count !== undefined && <Chip tone={active ? "info" : "neutral"}>{count}</Chip>}
                         </Tabs.Tab>
                       );
                     })}
