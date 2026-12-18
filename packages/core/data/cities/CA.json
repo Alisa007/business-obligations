@@ -11382,6 +11382,40 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "los-angeles-cannabis-temporary-approval-sunset",
+        "title": "Check when Los Angeles cannabis Temporary Approval ends",
+        "category": "recordkeeping",
+        "authority": "Los Angeles Department of Cannabis Regulation",
+        "description": "DCR lists February 28, 2027 for most Temporary Approval licensees and February 28, 2031 only for Social Equity licensees conducting Storefront Retailer activity. Check your issued approval and renewal milestones. An annual license, required agency clearances and a final inspection are steps toward the Operating Permit.",
+        "sources": [
+          "los-angeles-cannabis-temporary-approval-sunset-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "la-cannabis-temporary-approval"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -13517,6 +13551,43 @@
                     "long-term-residential-rental"
                   ]
                 }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "ontario-backflow-audit",
+        "title": "Use Ontario’s backflow test notice and reporting portal",
+        "category": "recordkeeping",
+        "authority": "Ontario Municipal Utilities Company",
+        "description": "For a required assembly on Ontario municipal water, use a certified tester by the date in the City’s routine notice, normally 45 days after notice. Submit results through the City’s portal by the applicable deadline. Repair or replace an assembly that fails within 30 days of notification.",
+        "sources": [
+          "ontario-backflow-audit-source-1",
+          "ontario-backflow-audit-source-2",
+          "ontario-backflow-audit-source-3",
+          "ontario-backflow-audit-source-4"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "backflow-prevention-assembly"
               ]
             },
             {
@@ -23132,6 +23203,40 @@
         },
         "verified": {
           "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "ventura-backflow-audit",
+        "title": "Use Ventura Water’s backflow testing and BSI reporting route",
+        "category": "recordkeeping",
+        "authority": "Ventura Water",
+        "description": "If Ventura Water serves your property, have an ANSI-accredited certified tester check the required assembly at installation, annually and after repair or relocation. Use the annual notice’s due date and have results submitted through BSI Online, not Ventura County Environmental Health.",
+        "sources": [
+          "ventura-backflow-audit-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "backflow-prevention-assembly"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
           "level": "check"
         },
         "obligationType": "other"
@@ -40938,6 +41043,41 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "porterville-backflow-audit",
+        "title": "Arrange the required Porterville backflow test",
+        "category": "recordkeeping",
+        "authority": "Porterville Water Department",
+        "description": "If City of Porterville water serves your premises and you have a required assembly, arrange testing by a certified tester at least annually. Follow any higher testing frequency notified by the City and confirm where the test report goes.",
+        "sources": [
+          "porterville-backflow-audit-source-1",
+          "porterville-backflow-audit-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "backflow-prevention-assembly"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -41281,6 +41421,40 @@
         "verified": {
           "level": "check",
           "on": "2026-12-16"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "woodland-backflow-audit",
+        "title": "Use Woodland Water’s annual backflow testing route",
+        "category": "recordkeeping",
+        "authority": "Woodland Water Department",
+        "description": "If your required device is on Woodland municipal water, follow the Water Department’s instructions. The department says it performs annual testing. If the Utilities Division asked you to install or repair a device, check the approved equipment and separate contractor or permit instructions.",
+        "sources": [
+          "woodland-backflow-audit-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "backflow-prevention-assembly"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
         },
         "obligationType": "other"
       }
@@ -42445,6 +42619,40 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "gilroy-backflow-audit",
+        "title": "Arrange Gilroy’s annual backflow test",
+        "category": "recordkeeping",
+        "authority": "Gilroy Utilities Department",
+        "description": "If your required assembly is on a City of Gilroy water connection, use a licensed backflow tester annually and follow the City’s instructions for your assembly. The City program does not establish one calendar deadline for every site.",
+        "sources": [
+          "gilroy-backflow-audit-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "backflow-prevention-assembly"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -82006,6 +82214,41 @@
           "on": "2026-12-16"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "placerville-backflow-audit",
+        "title": "Check Placerville’s annual backflow report deadline",
+        "category": "recordkeeping",
+        "authority": "Placerville Water Department",
+        "description": "If you have a required assembly on City water, arrange an annual certified test. The customer pays for the test and is responsible for getting the report to the City within 10 days after the scheduled test date. Follow the City’s instructions for your assembly.",
+        "sources": [
+          "placerville-backflow-audit-source-1",
+          "placerville-backflow-audit-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "backflow-prevention-assembly"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
