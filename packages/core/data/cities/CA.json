@@ -13779,6 +13779,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Submit Oxnard's Home Occupation Permit application",
+        "category": "permit",
+        "description": "Oxnard's permits page says a Home Occupation Permit must be submitted when you plan to run a business out of your residence. It says the permit typically applies to internet-based businesses, home offices or mobile services. The page links a Guide to Starting a Home Based Business and a Home Occupation Permit Application, both updated October 6, 2023. It does not state a fee, so check with the city.",
+        "authority": "City of Oxnard Planning & Environmental Services",
+        "sources": [
+          "oxnard-permits"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
