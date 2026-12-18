@@ -49,6 +49,37 @@ const SHOTS: readonly Shot[] = [
     },
   ],
   [
+    "money-and-details",
+    async (page) => {
+      await openPlan(page, PLAN);
+      await openSection(page, "Money (USD)");
+      await openSection(page, "Details");
+      await expect(page.getByRole("checkbox", { name: /unincorporated/i })).toBeVisible();
+    },
+  ],
+  [
+    "level-filter",
+    async (page) => {
+      await openPlan(page, PLAN);
+      await tab(page, /Obligations/);
+      const levels = page.getByRole("tablist", { name: "Level" });
+      await expect(levels).toBeVisible();
+      // the first level is chosen to begin with, and "All" is the last one
+      await expect(levels.getByRole("tab").first()).toHaveAttribute("aria-selected", "true");
+      await levels.getByRole("tab").last().click();
+    },
+  ],
+  [
+    "conditionally-applicable",
+    async (page) => {
+      await openPlan(page, PLAN);
+      await page.getByRole("tablist", { name: "Level" }).getByRole("tab").last().click();
+      const heading = page.getByRole("heading", { name: "Conditionally applicable" });
+      await heading.scrollIntoViewIfNeeded();
+      await expect(heading).toBeVisible();
+    },
+  ],
+  [
     "profession",
     async (page) => {
       await openPlan(page, "?zip=78701&type=pllc");
