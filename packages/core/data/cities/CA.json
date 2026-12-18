@@ -20374,6 +20374,41 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Add the Home Occupation Form in Santa Maria",
+        "category": "permit",
+        "description": "Santa Maria's business license steps say that if you live in the city and your business address is your home, you also complete the Home Occupation Form with the Business License Application and Storm Water Form. Planning reviews the application for zoning before any building inspection. The page says zoning fees are due when you submit, and this record states no amount.",
+        "authority": "City of Santa Maria Planning Division",
+        "sources": [
+          "santamaria-bl-steps"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
