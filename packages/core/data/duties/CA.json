@@ -1078,19 +1078,25 @@
     "title": "Check California’s occupational lead poisoning prevention fee",
     "category": "filing",
     "authority": "CDTFA",
-    "description": "If your business is in a listed SIC industry and at least ten employees each worked 160 hours or more in California in the prior calendar year, check the CDTFA registration and fee return. The prior-year return and payment are generally due by the last day of February. Use the rate schedule for the fee year, not a generic lead-exposure assumption.",
-    "sources": ["ca-01591b", "ca-8a860f"],
+    "description": "If your business is in a listed SIC industry and at least ten employees each worked 160 hours or more in California, check registration and the annual return due the last day of the following February. For calendar 2027 the Category A rates are $468, $939 and $2,343 for 10–99, 100–499 and 500 or more employees; Category B rates are $672, $1,873 and $5,365 for the same tiers.",
+    "sources": [
+      "ca-lead-fee-2027",
+      "ca-01591b",
+      "ca-8a860f"
+    ],
     "appliesWhen": {
       "field": "activities",
       "op": "in",
-      "value": ["occupational-lead-fee-screening"]
+      "value": [
+        "occupational-lead-fee-screening"
+      ]
     },
     "schedule": {
       "frequency": "ongoing"
     },
     "verified": {
-      "on": "2026-12-15",
-      "level": "page_only"
+      "on": "2026-12-18",
+      "level": "check"
     }
   },
   {
@@ -1422,6 +1428,181 @@
     },
     "verified": {
       "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "environmental-fee",
+    "title": "Check the California annual environmental fee",
+    "description": "A covered business with at least 100 qualifying employees who each worked more than 500 hours in California must check registration and file electronically. The 2026 return is due March 1, 2027. The fee is $1,235 for 100–249, $2,651 for 250–499, $15,674 for 500–999 and $52,997 for 1,000 or more qualifying employees.",
+    "category": "filing",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": [
+      "ca-environmental-fee-2026",
+      "ca-environmental-fee-guide"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "environmental-fee-covered-business"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "hazardous-waste-generation-fee",
+    "title": "Check the California hazardous waste generation and handling fee",
+    "description": "Check each site separately. For FY 2026–27, a site with at least five tons of qualifying waste generated during 2025 owes $62.24 per ton or fraction, including the first five tons. The prepayment was due November 30, 2026; the final return and payment are timely March 1, 2027 under the weekend rule. Review exclusions before calculating tonnage.",
+    "category": "filing",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": [
+      "ca-waste-generation-fy27",
+      "ca-waste-generation-guide"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "hazardous-waste"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "hazardous-waste-facility-fee",
+    "title": "Check the California hazardous waste facility fee",
+    "description": "A covered facility operator files and pays based on the facility’s authorization, separately from any generation and handling fee. For FY 2026–27, the 50% prepayment was due November 30, 2026 and the final return and balance are due March 1, 2027. Use the rate for your permit or authorization shown by CDTFA.",
+    "category": "filing",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": [
+      "ca-waste-facility-fy27"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "hazardous-waste-facility-operator"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawnbroker-buyback-exclusion",
+    "title": "Check California sales tax on a pawn buyback",
+    "description": "Through December 31, 2031, a pawnbroker can exclude a qualifying buyback by the original borrower within six months of default. The borrower must repay the outstanding loan and the applicable charges and interest, and show proof that sales tax was originally paid. The exclusion does not apply to ordinary resale.",
+    "category": "recordkeeping",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": [
+      "ca-pawn-buyback-2031"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "pawnbroker"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "disguised-vape-products",
+    "title": "Check California’s ban on disguised vape products",
+    "description": "Starting January 1, 2027, California prohibits marketing, labeling, distributing or selling vape products with interactive video-game features or that imitate non-vape products to conceal their nature. This restriction is separate from the disposable-device phaseout.",
+    "category": "recordkeeping",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": [
+      "ca-tobacco-2027-notice"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "vape-retail",
+        "nicotine-vape-retail",
+        "nicotine-e-cigarette-retail",
+        "disposable-vapor-device-supply"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ifta-qualified-fleet",
+    "title": "Check California IFTA registration and quarterly reporting",
+    "description": "If California is your base jurisdiction and you operate qualifying vehicles in another IFTA member jurisdiction, check license and decal requirements or applicable trip permits. The quarterly fleet return includes mileage and fuel for all decaled vehicles, including those using electricity, hydrogen or hythane. California-only operation does not require IFTA credentials.",
+    "category": "filing",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": [
+      "ca-ifta-guide",
+      "ca-ifta-return"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ifta-qualified-fleet"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "oil-spill-prevention-fee",
+    "title": "Check California’s oil spill prevention and administration fee",
+    "description": "Covered marine terminals, refineries and renewable fuel facility operators must check which first receipts or shipments are taxable, without charging again on fuel for which the fee was paid. The rate from July 1, 2026 is $0.099 per barrel. File and pay by the 25th of the following month. The separate response fee is not currently collected.",
+    "category": "filing",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": [
+      "ca-oil-spill-fee-return",
+      "ca-oil-spill-fee-rates"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "oil-spill-fee-covered-facility"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
       "level": "check"
     }
   }

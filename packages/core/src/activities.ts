@@ -226,6 +226,11 @@ export const ACTIVITIES = [
   "disposable-vapor-device-supply",
   "untaxed-digital-product-purchase",
   "lithium-extraction",
+  "environmental-fee-covered-business",
+  "hazardous-waste-facility-operator",
+  "ifta-qualified-fleet",
+  "oil-spill-fee-covered-facility",
+  "pawnbroker",
 ] as const;
 
 export type Activity = (typeof ACTIVITIES)[number];
