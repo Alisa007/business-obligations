@@ -2544,10 +2544,11 @@
         "title": "Apply for a new Chula Vista business license",
         "category": "license",
         "authority": "City of Chula Vista Finance Department",
-        "description": "Apply for a city business license before conducting covered business in Chula Vista. Check zoning for the proposed site; the city lists a zoning review fee for new businesses with a fixed in-city location. Use the separate renewal process after the license is issued.",
+        "description": "Apply before conducting covered business in Chula Vista. A new business with a fixed in-city location needs zoning review. The November 2026 schedule lists $110 if the application is filed before establishing a new or changed use and $220 if it is not; the review fee is separate from the business-license tax. Use the separate renewal process after issuance.",
         "sources": [
           "ca-f5956e",
-          "ca-1f7e00"
+          "ca-1f7e00",
+          "chula-vista-zoning-review-fy27"
         ],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
@@ -2558,7 +2559,7 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-13",
+          "on": "2026-12-18",
           "level": "page_only"
         },
         "obligationType": "business_license"
@@ -11263,9 +11264,8 @@
         "authority": "City of Menifee Finance Department",
         "description": "Menifee requires businesses operating there to obtain a city license. Renew by December 31, not the date when late charges may apply. Sun City is an incorporated Menifee neighborhood; confirm the business address is within city limits rather than relying on the postal name.",
         "sources": [
+          "menifee-license-packet-fy27",
           "ca-741ddc",
-          "ca-e07ce6",
-          "menifee-3ffc7",
           "codelibrary-4a0c2"
         ],
         "schedule": {
@@ -11273,16 +11273,16 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "The city's page does not publish fee amounts: a FY27 business license fee document is linked."
+          "note": "For July 2026 through June 2027 the standard renewal is $66.30 including the state CASp fee. Extra inspections or discounts can change the total."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
+          "basis": "flat",
+          "amount": 61.2,
+          "note": "The city packet lists a $61.20 late charge for March through May and possible reinstatement fees from June. A late-payment window does not extend the license expiration."
         },
         "verified": {
-          "on": "2026-12-10"
+          "on": "2026-12-18",
+          "level": "check"
         },
         "obligationType": "business_license"
       },
@@ -29638,17 +29638,17 @@
     "items": [
       {
         "id": "local-licenses",
-        "title": "Obtain and renew a Santa Barbara business tax certificate",
+        "title": "Apply for a Santa Barbara business tax certificate",
         "category": "license",
         "authority": "Santa Barbara local licensing authority",
-        "description": "Obtain the city business tax certificate for covered business activity. Annual certificates follow the calendar year and expire December 31. The city accepts ordinary renewals through January 31 without a late penalty; use your renewal form and any applicable reporting instructions. Renew even if no notice arrives.",
+        "description": "Obtain a city business tax certificate for covered activity. The certificate is valid for the calendar year and expires December 31. There is a separate annual renewal after the initial application.",
         "sources": [
           "ca-0fb769",
           "ca-ab6d4b",
           "ca-c96406"
         ],
         "schedule": {
-          "frequency": "ongoing"
+          "frequency": "once"
         },
         "fee": {
           "basis": "varies",
@@ -29656,16 +29656,35 @@
             "ref": "the-fee-depends-on-the-type-of"
           }
         },
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "business-license-renewal",
+        "title": "Renew the Santa Barbara business tax certificate by January 31",
+        "category": "license",
+        "authority": "City of Santa Barbara",
+        "description": "The certificate expires December 31. Renew and pay by January 31 to avoid a late penalty, even if the city does not send a notice. This is separate from first-time registration.",
+        "sources": [
+          "ca-ab6d4b",
+          "ca-c96406",
+          "santa-barbara-calendar-renewal-notice"
+        ],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
+        },
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2026-12-18"
+        },
         "penalty": {
           "basis": "percent",
           "rate": 100,
           "percentPerMonth": 10,
           "note": "10% for each month past due, capped at 100% of the tax (city certificate application)."
-        },
-        "verified": {
-          "on": "2026-12-16"
-        },
-        "obligationType": "business_license"
+        }
       },
       {
         "template": "city-ca-building-permit",
@@ -32234,7 +32253,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "The 2026-27 base tax starts at $225 to $355 depending on location."
+          "note": "Through June 30, 2027, the basic tax is $237 for in-city commercial locations, $225 for residential locations, and $355 for businesses based outside the city, plus a $4 state fee. In-city commercial businesses also pay $12 per W-2 employee if they collect sales tax or $24 otherwise, subject to the city’s caps. State-licensed contractors have separate rates."
         },
         "penalty": {
           "basis": "not_stated",
@@ -32243,8 +32262,8 @@
           }
         },
         "verified": {
-          "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-18",
+          "level": "page_only"
         },
         "obligationType": "business_license"
       },
@@ -38408,9 +38427,10 @@
         "title": "File Palo Alto’s monthly hotel tax return even if no tax is due",
         "category": "filing",
         "authority": "City of Palo Alto",
-        "description": "File by the last day of the month after the reporting month unless the city assigns a shorter period. File a zero-tax return when no tax was due or collected. This filing is for Palo Alto, not East Palo Alto.",
+        "description": "Collect 15.5% of taxable rent for lodging in Palo Alto. File and remit by the last day of the month after the reporting month unless the city assigns a shorter period. File a zero-tax return when no tax was due or collected. This filing is for Palo Alto, not East Palo Alto.",
         "sources": [
-          "codelibrary-4db60"
+          "codelibrary-4db60",
+          "palo-alto-lodging-tax-rate-code"
         ],
         "appliesWhen": {
           "any": [
@@ -38440,7 +38460,7 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-12",
+          "on": "2026-12-18",
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
@@ -40816,7 +40836,8 @@
         "description": "Pay the initial annual license fee when business activity starts. The municipal code makes the annual license expire twelve months after issuance, and the renewal fee is due when the prior license expires.",
         "sources": [
           "santacruzca-e5c2b",
-          "ca-42f2f8"
+          "ca-42f2f8",
+          "santacruzca-37115"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
@@ -40824,9 +40845,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
+          "note": "The city’s published schedule lists a $145.15 basic tax for most businesses plus a class-based per-employee tax. Add the $35 registration fee on a new license or the $16 renewal fee on an annual renewal, plus the $4 state fee in either case. The city adjusts local amounts each January; check the rate for your licensing year."
         },
         "penalty": {
           "basis": "not_stated",
@@ -40835,7 +40854,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-11",
+          "on": "2026-12-18",
           "level": "page_only"
         },
         "obligationType": "business_license"
@@ -44077,18 +44096,16 @@
         },
         "fee": {
           "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
+          "note": "The city lists $21 for an ordinary business license application or renewal plus the $4 state accessibility fee. Activity-specific permits can add charges."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
+          "basis": "percent",
+          "rate": 60,
+          "percentPerMonth": 10,
+          "note": "Delinquent accounts are assessed 10% per month, up to 60% of the license fee."
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         },
         "obligationType": "business_license"
       },
@@ -47009,17 +47026,17 @@
     "items": [
       {
         "id": "local-licenses",
-        "title": "Obtain and renew a City of San Luis Obispo business license",
+        "title": "Apply for a San Luis Obispo business license and tax certificate",
         "category": "license",
         "authority": "San Luis Obispo local licensing authority",
-        "description": "Obtain a city license for covered transactions within city limits, even if based elsewhere. The ordinary license renews July 1; fees needed to process the renewal must be paid by July 31 to avoid delinquency. Report applicable gross receipts from business in the city, not countywide receipts.",
+        "description": "Obtain a city license for covered business in San Luis Obispo even if based elsewhere. The initial application and minimum business tax are separate from the annual renewal. The city may charge additional fees based on the location and type of business.",
         "sources": [
           "slocity-a150d",
           "pubslocity-85958",
           "ca-9f56f2"
         ],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
+          "frequency": "once"
         },
         "fee": {
           "basis": "flat",
@@ -47033,9 +47050,32 @@
           }
         },
         "verified": {
-          "on": "2026-12-11"
+          "on": "2026-12-18"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "business-license-renewal",
+        "title": "Renew the San Luis Obispo business license by July 31",
+        "category": "license",
+        "authority": "City of San Luis Obispo",
+        "description": "The old license expires July 1. The city opens renewals May 1 and says to submit the annual renewal and pay tax by July 31 to avoid penalties. Report applicable gross receipts from business in the city, not countywide receipts.",
+        "sources": [
+          "slocity-a150d",
+          "pubslocity-85958",
+          "ca-9f56f2"
+        ],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=31"
+        },
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": "The published renewal charges are $43.28 for processing plus the $4 state fee and the greater of $25 or 0.05% of taxable gross receipts. This is not the initial $133.54 minimum."
+        }
       },
       {
         "template": "city-ca-building-permit",
@@ -67193,15 +67233,16 @@
         "title": "Obtain a Capitola business license or tax certificate",
         "category": "license",
         "authority": "City of Capitola",
-        "description": "Capitola's own website states that businesses operating there need a city business license or business tax certificate. Confirm the fee, renewal date and exemptions with the city.",
+        "description": "Capitola’s Finance Department lists $3,157 as its current projected annual gross-revenue threshold: a business whose projected revenue from activity in the city exceeds it generally needs a business license. The threshold is indexed annually; confirm the figure for your license year and any separate zoning or permit requirements.",
         "sources": [
-          "ca-b22f4d"
+          "ca-b22f4d",
+          "ca-3e63ae"
         ],
         "schedule": {
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-17",
+          "on": "2026-12-18",
           "level": "page_only"
         },
         "obligationType": "business_license"
@@ -76210,12 +76251,13 @@
       },
       {
         "id": "home-occupation-pathway",
-        "title": "Use Livingston’s home occupation permit application",
-        "description": "For a covered business operated from a Livingston residence, use the city’s Home Occupation Permit application and review the home occupation restrictions on that form. Follow the city business license process as well.",
+        "title": "Obtain and renew a Livingston home occupation permit",
+        "description": "Apply through Planning before starting or continuing a covered home occupation and follow the separate city business license process. The permit lasts no longer than one year. File a new application to renew and use the expiration date on your permit.",
         "category": "permit",
         "authority": "City of Livingston",
         "sources": [
-          "ca-69cc9b"
+          "livingston-home-occupation-code",
+          "livingston-39784"
         ],
         "appliesWhen": {
           "all": [
@@ -76232,11 +76274,11 @@
           ]
         },
         "schedule": {
-          "frequency": "once"
+          "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-14",
-          "level": "page_only"
+          "on": "2026-12-18",
+          "level": "check"
         },
         "obligationType": "home_occupation",
         "supersedes": [
@@ -77128,7 +77170,7 @@
         "title": "Obtain a Maywood business license or tax certificate",
         "category": "license",
         "authority": "City of Maywood",
-        "description": "Obtain the city business license before operating. Ordinary annual license tax is due January 1. The city applies different initial payment and proration rules to new businesses starting in later quarters; contact the city for the applicable classification.",
+        "description": "Obtain a city license before operating. Maywood lists a $77 first-time fee and different proration rules for starts after March 31. Ordinary annual tax is due January 1 and renewals are based on gross receipts. The city says to renew during January to avoid a 20% charge on February 1 or a 35% charge on March 1.",
         "sources": [
           "ca-2e1268",
           "ca-24bafb"
@@ -77137,7 +77179,7 @@
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         },
         "obligationType": "business_license"
       },
@@ -79843,6 +79885,50 @@
         "fee": {
           "basis": "varies",
           "note": "2027: $176 basic fee for a fixed business location, plus $4 state fee. Staff, inspections and licenses for other categories may add charges."
+        }
+      },
+      {
+        "id": "business-license-renewal",
+        "title": "Renew the Pinole business license by the January 31 penalty cutoff",
+        "category": "license",
+        "authority": "City of Pinole",
+        "description": "Ordinary licenses expire December 31 and the city’s standard late cutoff is January 31; renew even if no notice arrives. A 50% penalty applies after the cutoff. Residential rental properties have separate enrollment and inspection requirements; check those before renewing a rental-property license.",
+        "sources": [
+          "pinole-727ab",
+          "codelibrary-4926e",
+          "pinole-bdee8",
+          "ca-9882da",
+          "ca-4a9076"
+        ],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=31"
+        },
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "appliesWhen": {
+          "not": {
+            "any": [
+              {
+                "field": "naics",
+                "op": "startsWith",
+                "value": [
+                  "531110"
+                ]
+              },
+              {
+                "field": "activities",
+                "op": "in",
+                "value": [
+                  "residential-rental",
+                  "residential-property-leasing",
+                  "residential-rental-property",
+                  "long-term-residential-rental"
+                ]
+              }
+            ]
+          }
         }
       },
       {

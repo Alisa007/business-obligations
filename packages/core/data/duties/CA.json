@@ -1078,19 +1078,25 @@
     "title": "Check California’s occupational lead poisoning prevention fee",
     "category": "filing",
     "authority": "CDTFA",
-    "description": "If your business is in a listed SIC industry and at least ten employees each worked 160 hours or more in California in the prior calendar year, check the CDTFA registration and fee return. The prior-year return and payment are generally due by the last day of February. Use the rate schedule for the fee year, not a generic lead-exposure assumption.",
-    "sources": ["ca-01591b", "ca-8a860f"],
+    "description": "If your business is in a listed SIC industry and at least ten employees each worked 160 hours or more in California, check registration and the annual return due the last day of the following February. For calendar 2027 the Category A rates are $468, $939 and $2,343 for 10–99, 100–499 and 500 or more employees; Category B rates are $672, $1,873 and $5,365 for the same tiers.",
+    "sources": [
+      "ca-lead-fee-2027",
+      "ca-01591b",
+      "ca-8a860f"
+    ],
     "appliesWhen": {
       "field": "activities",
       "op": "in",
-      "value": ["occupational-lead-fee-screening"]
+      "value": [
+        "occupational-lead-fee-screening"
+      ]
     },
     "schedule": {
       "frequency": "ongoing"
     },
     "verified": {
-      "on": "2026-12-15",
-      "level": "page_only"
+      "on": "2026-12-18",
+      "level": "check"
     }
   },
   {
@@ -1422,6 +1428,668 @@
     },
     "verified": {
       "on": "2026-12-17",
+      "level": "check"
+    }
+  },
+  {
+    "id": "environmental-fee",
+    "title": "Check the California annual environmental fee",
+    "description": "A covered business with at least 100 qualifying employees who each worked more than 500 hours in California must check registration and file electronically. The 2026 return is due March 1, 2027. The fee is $1,235 for 100–249, $2,651 for 250–499, $15,674 for 500–999 and $52,997 for 1,000 or more qualifying employees.",
+    "category": "filing",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": [
+      "ca-environmental-fee-2026",
+      "ca-environmental-fee-guide"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "environmental-fee-covered-business"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "hazardous-waste-generation-fee",
+    "title": "Check the California hazardous waste generation and handling fee",
+    "description": "Check each site separately. For FY 2026–27, a site with at least five tons of qualifying waste generated during 2025 owes $62.24 per ton or fraction, including the first five tons. The prepayment was due November 30, 2026; the final return and payment are timely March 1, 2027 under the weekend rule. Review exclusions before calculating tonnage.",
+    "category": "filing",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": [
+      "ca-waste-generation-fy27",
+      "ca-waste-generation-guide"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "hazardous-waste"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "hazardous-waste-facility-fee",
+    "title": "Check the California hazardous waste facility fee",
+    "description": "A covered facility operator files and pays based on the facility’s authorization, separately from any generation and handling fee. For FY 2026–27, the 50% prepayment was due November 30, 2026 and the final return and balance are due March 1, 2027. Use the rate for your permit or authorization shown by CDTFA.",
+    "category": "filing",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": [
+      "ca-waste-facility-fy27"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "hazardous-waste-facility-operator"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawnbroker-buyback-exclusion",
+    "title": "Check California sales tax on a pawn buyback",
+    "description": "Through December 31, 2031, a pawnbroker can exclude a qualifying buyback by the original borrower within six months of default. The borrower must repay the outstanding loan and the applicable charges and interest, and show proof that sales tax was originally paid. The exclusion does not apply to ordinary resale.",
+    "category": "recordkeeping",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": [
+      "ca-pawn-buyback-2031"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "pawnbroker"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "disguised-vape-products",
+    "title": "Check California’s ban on disguised vape products",
+    "description": "Starting January 1, 2027, California prohibits marketing, labeling, distributing or selling vape products with interactive video-game features or that imitate non-vape products to conceal their nature. This restriction is separate from the disposable-device phaseout.",
+    "category": "recordkeeping",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": [
+      "ca-tobacco-2027-notice"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "vape-retail",
+        "nicotine-vape-retail",
+        "nicotine-e-cigarette-retail",
+        "disposable-vapor-device-supply"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ifta-qualified-fleet",
+    "title": "Check California IFTA registration and quarterly reporting",
+    "description": "If California is your base jurisdiction and you operate qualifying vehicles in another IFTA member jurisdiction, check license and decal requirements or applicable trip permits. The quarterly fleet return includes mileage and fuel for all decaled vehicles, including those using electricity, hydrogen or hythane. California-only operation does not require IFTA credentials.",
+    "category": "filing",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": [
+      "ca-ifta-guide",
+      "ca-ifta-return"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ifta-qualified-fleet"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "oil-spill-prevention-fee",
+    "title": "Check California’s oil spill prevention and administration fee",
+    "description": "Covered marine terminals, refineries and renewable fuel facility operators must check which first receipts or shipments are taxable, without charging again on fuel for which the fee was paid. The rate from July 1, 2026 is $0.099 per barrel. File and pay by the 25th of the following month. The separate response fee is not currently collected.",
+    "category": "filing",
+    "authority": "California Department of Tax and Fee Administration",
+    "sources": [
+      "ca-oil-spill-fee-return",
+      "ca-oil-spill-fee-rates"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "oil-spill-fee-covered-facility"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "legacy-new-employment-credit",
+    "title": "Check California’s closing dates for the legacy New Employment Credit",
+    "description": "The credit is unavailable for tax years beginning in 2026 or later. For qualifying hires in earlier tax years, the FTB tentative reservation system closes January 19, 2027 and annual certification closes February 15, 2027. Existing eligibility and filing deadlines still apply.",
+    "category": "filing",
+    "authority": "California Franchise Tax Board",
+    "sources": [
+      "ca-audit-legacy-new-employment-credit"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "legacy-new-employment-credit"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "petroleum-underground-tank-owner",
+    "title": "Check the California underground petroleum tank maintenance fee",
+    "description": "An owner of a covered underground tank reports gallons of petroleum placed in the tank and generally pays $0.02 per gallon. File by the 25th day of the month after the reporting period. Check the limited farm and residential exemption for qualifying noncommercial fuel tanks.",
+    "category": "filing",
+    "authority": "CDTFA",
+    "sources": [
+      "ca-audit-petroleum-underground-tank-owner",
+      "ca-audit-tank-fee-rates"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "petroleum-underground-tank-owner"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "solid-waste-disposal-facility",
+    "title": "Check California’s integrated waste management fee",
+    "description": "Covered disposal-facility operators file and pay by the 25th day of the month after each calendar quarter. The rate is $1.40 per ton for solid waste and $0.75 per ton for nonhazardous wood waste; check excluded tonnage. This is separate from hazardous waste facility fees.",
+    "category": "filing",
+    "authority": "CDTFA",
+    "sources": [
+      "ca-audit-solid-waste-disposal-facility",
+      "ca-audit-solid-waste-rates"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "solid-waste-disposal-facility"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "volunteer-fire-department-sales",
+    "title": "Check California’s sales tax treatment for qualified volunteer fire departments",
+    "description": "Through December 31, 2030, a qualifying all-volunteer fire department is treated as the consumer of goods it sells when profits are used solely for department purposes. Verify the organizational requirements and the $100,000 gross receipts ceiling in each of the two prior calendar years.",
+    "category": "recordkeeping",
+    "authority": "CDTFA",
+    "sources": [
+      "ca-audit-volunteer-fire-department-sales"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "volunteer-fire-department-sales"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "interstate-pipeline-gas-consumer",
+    "title": "Check California’s direct interstate pipeline gas surcharge return",
+    "description": "A California business buying gas directly from an interstate pipeline files CDTFA-501-NC, even for a reporting period with no surcharge due. Report taxable therms by utility service territory and customer class. The quarterly return and payment are due the last day of the following month.",
+    "category": "filing",
+    "authority": "CDTFA",
+    "sources": [
+      "ca-audit-interstate-pipeline-gas-consumer"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "interstate-pipeline-gas-consumer"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "california-mexico-diesel-carrier",
+    "title": "Check California’s interstate diesel license for California–Mexico operations",
+    "description": "A qualifying diesel vehicle operating in California and Mexico, without operating in another IFTA member jurisdiction, generally needs the California Interstate User Diesel Fuel Tax License or an applicable fuel trip permit. Do not assume an IFTA license covers this route. Licensed users file the assigned diesel tax return.",
+    "category": "filing",
+    "authority": "CDTFA",
+    "sources": [
+      "ca-audit-california-mexico-diesel-carrier"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "california-mexico-diesel-carrier"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "california-harvest-timber-owner",
+    "title": "Check California’s timber yield tax return",
+    "description": "An owner with an active California timber yield tax account files the quarterly return by the last day of the following month. Report the harvest and relevant scaling information, and check whether the low-value exemption applies. Ownership of standing timber alone is not the event being taxed.",
+    "category": "filing",
+    "authority": "CDTFA",
+    "sources": [
+      "ca-audit-california-harvest-timber-owner",
+      "ca-audit-timber-quarterly"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "california-harvest-timber-owner"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "childhood-lead-fee-assessed",
+    "title": "Check California’s billed childhood lead prevention fee",
+    "description": "CDPH identifies liable parties and calculates each assessment. If CDTFA bills you, pay by April 1 for the prior calendar year. This billed assessment is separate from the employer occupational lead fee and its return.",
+    "category": "payment",
+    "authority": "CDTFA",
+    "sources": [
+      "ca-audit-childhood-lead-fee-assessed"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "childhood-lead-fee-assessed"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "cigarette-tobacco-wholesaler",
+    "title": "Check California’s cigarette and tobacco wholesaler license",
+    "description": "A wholesaler selling California tax-paid cigarettes or tobacco products for resale needs a separate license for each wholesaling location. The licensing fee is $1,200 per location for a new application or annual renewal. Check separately if your activities instead require a distributor license.",
+    "category": "license",
+    "authority": "CDTFA",
+    "sources": [
+      "ca-audit-cigarette-tobacco-wholesaler",
+      "ca-audit-wholesaler-rates"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "cigarette-tobacco-wholesaler"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "california-motion-picture-postproduction",
+    "title": "Check California’s standalone post-production tax credit",
+    "description": "For tax years beginning January 1, 2027 or later, AB 2319 creates a standalone credit for qualifying California motion-picture post-production expenditures. Check California Film Commission allocation and eligibility rules before claiming; the credit is not automatic or the same as the principal-production incentive.",
+    "category": "filing",
+    "authority": "California Franchise Tax Board",
+    "sources": [
+      "ca-audit-california-motion-picture-postproduction"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "california-motion-picture-postproduction"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "alternative-motor-fuel-vendor",
+    "title": "Check California’s alternative motor fuel vendor permit",
+    "description": "If you sell covered alternative fuel for use in motor vehicles, check the vendor permit and collection requirements. File the vendor return by the last day of the month after the assigned reporting period, including periods with no sales. Fuel for your own fleet may require a separate user account.",
+    "category": "license",
+    "authority": "CDTFA",
+    "sources": [
+      "ca-audit-alternative-motor-fuel-vendor"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "alternative-motor-fuel-vendor"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "alternative-motor-fuel-fleet-user",
+    "title": "Check California’s alternative motor fuel user return",
+    "description": "If you use covered alternative fuel on California highways and do not pay the tax to the vendor, check whether you need a user permit and return. An annual flat-rate decal is an option for certain vehicles and fuels, not a blanket filing exemption. Check current eligibility and your assigned reporting period.",
+    "category": "filing",
+    "authority": "CDTFA",
+    "sources": [
+      "ca-audit-alternative-motor-fuel-fleet-user",
+      "ca-audit-alternative-motor-fuel-fleet-user-filing"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "alternative-motor-fuel-fleet-user"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "used-vehicle-retail-dealer",
+    "title": "Check California DMV tax remittance for used vehicle dealers",
+    "description": "A covered used vehicle dealer generally pays applicable tax to DMV with the registration application for qualifying retail sales. Do not assume that the separate CDTFA reporting obligation disappears. From January 1, 2027, CDTFA may reinstate a withdrawn exemption where the dealer meets the 1,000-sales and good-standing requirements. Wait for official notice and the effective quarter.",
+    "category": "filing",
+    "authority": "CDTFA",
+    "sources": [
+      "ca-audit-used-vehicle-retail-dealer",
+      "ca-audit-used-vehicle-retail-dealer-filing"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "used-vehicle-retail-dealer"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "out-of-state-wine-direct-shipping",
+    "title": "Check California Type 82 wine direct shipping and return requirements",
+    "description": "A qualifying winegrower in another U.S. state needs a Type 82 permit to ship directly to California consumers aged 21 or older. File the CDTFA wine tax return and applicable schedule by the 15th of the month following the reporting period. The permit does not extend to foreign wineries or distilled spirits.",
+    "category": "license",
+    "authority": "California Department of Alcoholic Beverage Control",
+    "sources": [
+      "ca-audit-out-of-state-wine-direct-shipping",
+      "ca-audit-out-of-state-wine-direct-shipping-filing"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "out-of-state-wine-direct-shipping"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "craft-distiller-type-94",
+    "title": "Check the California Type 94 shipping sunset and final report",
+    "description": "Type 94 permits expire after December 31, 2026, cannot be renewed, and no longer authorize direct shipments to California consumers from January 1, 2027. Out-of-state 2026 permit holders must file form ABC-262-DTC with ABC no later than January 1, 2027. This is distinct from qualifying California distillery sales at the licensed premises.",
+    "category": "recordkeeping",
+    "authority": "California Department of Alcoholic Beverage Control",
+    "sources": [
+      "ca-audit-craft-distiller-type-94"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "craft-distiller-type-94"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "abc-type-48-public-premises",
+    "title": "Maintain California Type 48 drink safety notices and supplies",
+    "description": "Type 48 applicants and licensees must maintain a posted notice, provide a drink lid on request, and make qualifying drink-spiking test devices available for free or for sale. AB 1982 removes the sunset from these requirements effective January 1, 2027 and permits an alternative notice. This is not a general rule for all restaurant licenses.",
+    "category": "recordkeeping",
+    "authority": "California Department of Alcoholic Beverage Control",
+    "sources": [
+      "ca-audit-abc-type-48-public-premises"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "abc-type-48-public-premises"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "abc-cocktails-to-go",
+    "title": "Check California’s extended cocktails-to-go rules",
+    "description": "AB 2663 extends the relevant off-sale privileges through December 31, 2029. A qualifying licensee must meet the rules for consumer pickup and identification. For non-manufacturer-sealed cocktails and single-serve wine, check the applicable meal and sealed-container requirements. Do not treat this as authority for delivery.",
+    "category": "recordkeeping",
+    "authority": "California Department of Alcoholic Beverage Control",
+    "sources": [
+      "ca-audit-abc-cocktails-to-go"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "abc-cocktails-to-go"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "winegrower-certified-market-sales",
+    "title": "Check California Type 79 farmers’ market wine sales and tastings",
+    "description": "From January 1, 2027, a licensed winegrower with a Type 79 permit can sell wine it produces and bottles at a certified farmers’ market without having grown all the grapes or agricultural inputs. Up to three permit holders may conduct qualifying instructional tastings with market approval; alcohol service training and serving limits still apply.",
+    "category": "license",
+    "authority": "California Department of Alcoholic Beverage Control",
+    "sources": [
+      "ca-audit-winegrower-certified-market-sales"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "winegrower-certified-market-sales"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "abc-manufacturer-sensory-research",
+    "title": "Check California alcohol sensory research tasting requirements",
+    "description": "From January 1, 2027, qualifying manufacturers can run bona fide sensory studies at their licensed premises, subject to conditions. Use trained adult staff and adult participants, keep records for at least three years, and do not use results for advertising or sell the tested beverage to participants the same day. The law is scheduled to repeal January 1, 2032.",
+    "category": "recordkeeping",
+    "authority": "California Department of Alcoholic Beverage Control",
+    "sources": [
+      "ca-audit-abc-manufacturer-sensory-research"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "abc-manufacturer-sensory-research"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "abc-off-sale-merchandising",
+    "title": "Check California’s off-sale alcohol merchandising exception",
+    "description": "From January 1, 2027, AB 744 increases the qualifying single-serve wine and spirits container ceiling to 500 mL for specified supplier merchandising at an off-sale retailer. It does not authorize every supplier service or override the other tied-house rules. Check the statutory product and service conditions before proceeding.",
+    "category": "recordkeeping",
+    "authority": "California Department of Alcoholic Beverage Control",
+    "sources": [
+      "ca-audit-abc-off-sale-merchandising"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "abc-off-sale-merchandising"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
       "level": "check"
     }
   }
