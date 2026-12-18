@@ -477,6 +477,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get a home occupation permit with your Anaheim business license",
+        "category": "permit",
+        "description": "Every business run from a home in Anaheim needs both a city business license and a home occupation permit. The Planning Department issues the permit, and you submit it with your business license application. Planning reviews the type of business to make sure it is allowed in a residential area and will not affect the neighborhood. The city adds a minimum $37 processing charge to the license tax and the home occupation permit fee.",
+        "authority": "City of Anaheim Planning Department",
+        "sources": [
+          "anaheim-faq-home"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -841,6 +876,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Apply online for a Bakersfield Home Occupation Permit",
+        "category": "permit",
+        "description": "Bakersfield handles a Home Occupation Permit through its Planning Division. The city says the application is completely electronic: create an account in the self-serve permit system, then upload the Home Occupation Permit form. The city's Title 17 zoning ordinance sets the rules; confirm the current fee with Planning.",
+        "authority": "City of Bakersfield Planning Division",
+        "sources": [
+          "bakersfield-hop"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -6218,6 +6288,41 @@
           "on": "2026-12-16"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Get a Home Occupation Zone Clearance from Fresno Planning",
+        "category": "permit",
+        "description": "Fresno uses a Home Occupation Zone Clearance form. It asks for the address, hours, the square footage of the home and of the space used for the business, resident and non-resident employees, and customers per day. The form says the business space may not exceed 25% of the home's floor area, that home changes may need other permits, that Health Department approval may be required, and that you must also get a city tax certificate. The form does not state a fee.",
+        "authority": "City of Fresno Development and Resource Management Department",
+        "sources": [
+          "fresno-hop"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -30382,7 +30487,7 @@
         "title": "Review applicable local licenses and permits in San Leandro",
         "category": "license",
         "authority": "San Leandro local licensing authority",
-        "description": "San Leandro requires a completed city business-license application and payment of the applicable fees before operating; business-license fees are set in the current city fee schedule and unlicensed businesses can incur a 100% fee penalty or $100, whichever is greater.",
+        "description": "San Leandro requires anyone doing business in the city to get a city business license before starting. Complete the application and pay the fee: depending on the business type it is a flat annual fee or a base fee plus a per-unit fee. Rental property counts as a business. New businesses apply with the city's license provider, then submit a zoning conformance form.",
         "sources": [
           "sanleandro-24503"
         ],
@@ -30391,16 +30496,19 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "Fees are set in the current city fee schedule."
+          "note": {
+            "ref": "the-fee-depends-on-the-type-of"
+          }
         },
         "penalty": {
-          "basis": "percent",
-          "rate": 100,
-          "min": 100,
-          "note": "100% of the fee or $100, whichever is greater, for operating without a license."
+          "basis": "not_stated",
+          "note": {
+            "ref": "the-city-s-page-gives-no-penalty-amount"
+          }
         },
         "verified": {
-          "level": "link_only"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
         "obligationType": "business_license"
       },
@@ -31164,7 +31272,7 @@
         "title": "Review applicable local licenses and permits in Hawthorne",
         "category": "license",
         "authority": "Hawthorne local licensing authority",
-        "description": "Hawthorne requires the applicable license fee before conducting business; annual license fees are due January 1 or when the business starts, daily fees are due before business begins, and annual certificates expire December 31.",
+        "description": "Hawthorne's code requires the applicable license fee to be paid before doing business. Annual fees are due January 1 or the day the business starts, whichever is later. Daily fees are due each day before business begins.",
         "sources": [
           "ca-0a931c"
         ],
@@ -31184,7 +31292,8 @@
           "note": "25% of the amount due for each month of delinquency, up to 100%; none if a new business pays within 30 days of starting."
         },
         "verified": {
-          "level": "link_only"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
         "obligationType": "business_license"
       },
@@ -48275,7 +48384,7 @@
         "title": "Review applicable local licenses and permits in Brea",
         "category": "license",
         "authority": "Brea local licensing authority",
-        "description": "Brea requires a business-license tax for all businesses operating in the city, including temporary activities and out-of-city contractors; rates vary by business type, zoning and code approval remain separate, and the license must be renewed before the end of December.",
+        "description": "Brea requires a business-license tax for all businesses operating in the city, including temporary activities and out-of-city contractors. Rates vary by business type. Paying the tax does not mean zoning, building or fire approval; check with the city's Community Development Department. Payments made online through the city's payment provider carry a 2.9% service fee (minimum $2).",
         "sources": [
           "ca-db8a86"
         ],
@@ -48295,7 +48404,8 @@
           }
         },
         "verified": {
-          "level": "link_only"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
         "obligationType": "business_license"
       },
@@ -63508,7 +63618,7 @@
         "title": "Obtain a Angels Camp business license or tax certificate",
         "category": "license",
         "authority": "City of Angels Camp Community Development - Business License",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Angels Camp for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
+        "description": "Angels Camp takes business license applications, renewals and payments through its online portal, and a home occupation permit application is listed there too. If your business moves and had a previous license, you cannot renew it and must file a new application. The portal does not show a fee or deadline; contact the city.",
         "sources": [
           "ca-22aa81"
         ],
@@ -63516,7 +63626,8 @@
           "frequency": "once"
         },
         "verified": {
-          "level": "listing"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
         "obligationType": "business_license"
       },
@@ -66576,6 +66687,7 @@
           "frequency": "once"
         },
         "verified": {
+          "on": "2026-12-17",
           "level": "page_only"
         },
         "obligationType": "business_license"
@@ -68500,15 +68612,21 @@
         "description": "Obtain a Del Mar business license before conducting covered commercial activity in the City. Del Mar’s guidance includes home-based, mobile and out-of-city businesses that work in the City. Use the City’s licensing pathway; renewal is handled separately.",
         "sources": [
           "delmar-8b5e1",
-          "ca-d362ed"
+          "ca-d362ed",
+          "delmar-faq-19"
         ],
         "schedule": {
           "frequency": "once"
         },
         "verified": {
-          "level": "listing"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "schedule",
+          "note": "Operating without a Del Mar business license can bring fines of up to $1,000 per day."
+        }
       },
       {
         "template": "city-ca-local-fire",
@@ -70260,17 +70378,28 @@
         "title": "Obtain a Exeter business license or tax certificate",
         "category": "license",
         "authority": "City of Exeter City Hall - Business License",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Exeter for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
+        "description": "Exeter requires a business license for any business inside the city or that does business there from elsewhere (city code, chapter 5.04). Call City Hall to get one. The license runs January 1 to December 31 and is renewed yearly. The fee depends on gross receipts, which the city asks for near the end of each year. A home business must submit a Home Occupation permit application with it. Changes of location, owner or name need a new application.",
         "sources": [
+          "exeter-license",
           "cityofexeter-85d50"
         ],
         "schedule": {
-          "frequency": "once"
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
         },
         "verified": {
-          "level": "listing"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "The city's page lists a 2021/2022 schedule: $60 for gross annual receipts of $30,000 or less and $80 above that; the page does not show a newer schedule. A Home Occupation permit is a one-time $30."
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 20,
+          "note": "10% added if not paid within 30 days of the due date, and another 10% if not paid within 60 days."
+        }
       },
       {
         "template": "city-ca-encroachment-permit",
@@ -72059,7 +72188,7 @@
         "title": "Obtain a Gustine business license or tax certificate",
         "category": "license",
         "authority": "City of Gustine Economic and Community Development Department",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Gustine for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
+        "description": "Gustine's city code requires everyone doing business in the city, whether based there or not, to get a city license first. Applications, document uploads and fee payment are online, and you need an active email address. The city's page lists the documents to have ready; it does not state a fee or deadline.",
         "sources": [
           "gustineca-ad9ac"
         ],
@@ -72067,7 +72196,8 @@
           "frequency": "once"
         },
         "verified": {
-          "level": "listing"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
         "obligationType": "business_license"
       },
@@ -73105,7 +73235,7 @@
         "title": "Obtain a Hughson business license or tax certificate",
         "category": "license",
         "authority": "City of Hughson Finance - Business License",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Hughson for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
+        "description": "Hughson requires a license for every person who does business in the city or has a fixed place of business there. Submit the application in person, by mail or by email; the fee is due after the application is approved. The city asks for 3 to 4 weeks for approval.",
         "sources": [
           "ca-23972a"
         ],
@@ -73113,9 +73243,15 @@
           "frequency": "once"
         },
         "verified": {
-          "level": "listing"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "Annual fee: $56 in the city (plus $12 per employee for 6 or more full-time employees) or $100 for a business outside the city, plus a $4 state fee. Fees listed effective September 1, 2026."
+        },
+        "processingTime": "The city asks for 3 to 4 weeks for approval."
       },
       {
         "id": "business-license-renewal",
@@ -73874,17 +74010,27 @@
         "title": "Obtain a Jackson business license or tax certificate",
         "category": "license",
         "authority": "City of Jackson Finance & Personnel - Busines License",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Jackson for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
+        "description": "Jackson issues business licenses under Title 5 of its municipal code. Annual license taxes are due July 1. Send the application with the fee to City Hall or email it to the business license office. The city's application also asks whether you serve food, offer body art or handle hazardous materials.",
         "sources": [
           "cms8-60a7b"
         ],
         "schedule": {
-          "frequency": "once"
+          "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
         },
         "verified": {
-          "level": "listing"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "Fixed place in the city: $65 for the owner plus $10 for each additional employee up to nine and $5 for each after that. No fixed place in the city: $64. Professionals: $84. Plus a $4 state fee and a processing fee ($30 for a new commercial business, $40 new home business, $15 renewals)."
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 15,
+          "note": "15% added if the license tax is not paid by July 31."
+        }
       },
       {
         "template": "city-ca-building-permit-2",
@@ -78573,17 +78719,23 @@
         "title": "Obtain a Pacific Grove business license or tax certificate",
         "category": "license",
         "authority": "City of Pacific Grove Business License Division",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Pacific Grove for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
+        "description": "Pacific Grove requires every business, trade, profession or occupation operating in the city to get a business license and pay an annual business license tax. The tax is due by July 31 each year. A business improvement district assessment, 35% of the annual tax, is normally paid at the same time. The process differs for businesses inside and outside the city.",
         "sources": [
-          "pacificgrove-0118d"
+          "pacificgrove-0118d",
+          "pacificgrove-bl"
         ],
         "schedule": {
-          "frequency": "once"
+          "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=31"
         },
         "verified": {
-          "level": "listing"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "schedule",
+          "note": "Delinquent tax gets incremental penalties of up to 50% of the tax owed."
+        }
       },
       {
         "template": "city-ca-building-permit-2",
@@ -80216,18 +80368,23 @@
         "title": "Obtain a Rancho Palos Verdes business license or tax certificate",
         "category": "license",
         "authority": "City of Rancho Palos Verdes Community Development - Business License",
-        "description": "Apply for a Rancho Palos Verdes business license and check the city schedule for your business category. The council approved a 3.7% increase to business license tax rates effective January 1, 2027.",
+        "description": "Rancho Palos Verdes sets its business license tax by business type. The City Council approved a 3.7% increase for 2027 on December 1, 2026, and the city says the 2027 renewal period will start soon. Apply or pay through the city's online business license application.",
         "sources": [
-          "rpvca-1dd86",
+          "rpv-blt-1857",
           "ca-dbc11f"
         ],
         "schedule": {
           "frequency": "once"
         },
         "verified": {
-          "level": "listing"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "2027 tax: in-city business or home occupancy $81 plus $1 per $1,000 of gross receipts over $50,000; general contractor $411; subcontractor $203; out-of-city business $163 plus $2 per $1,000 over $50,000; small rentals (3 to 10 units) $121 plus $43 per unit. Each also pays a $4 disability access fee."
+        }
       },
       {
         "template": "city-ca-building-permit",
@@ -82978,7 +83135,7 @@
         "title": "Obtain a Shafter business license or tax certificate",
         "category": "license",
         "authority": "City of Shafter Finance Department - Business License",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Shafter for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
+        "description": "Shafter's business license application says the license only shows that the business tax was paid; it is not a permit to operate. Before starting, check that your business is an allowed use at the location and that no other approvals are needed. The application asks for workers' compensation information.",
         "sources": [
           "shafter-7415a"
         ],
@@ -82986,7 +83143,8 @@
           "frequency": "once"
         },
         "verified": {
-          "level": "listing"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
         "obligationType": "business_license"
       },
@@ -83050,6 +83208,7 @@
           "frequency": "once"
         },
         "verified": {
+          "on": "2026-12-17",
           "level": "page_only"
         },
         "obligationType": "business_license"
@@ -84192,15 +84351,17 @@
         "title": "Obtain a Sutter Creek business license or tax certificate",
         "category": "license",
         "authority": "City of Sutter Creek City Hall - Business License",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Sutter Creek for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
+        "description": "Sutter Creek issues annual and semi-annual business licenses at City Hall. Submit the one-page application with the police department's business security information form and your payment. A business run from a home in a residential area needs a Use Permit reviewed by the Planning Commission. The city's page does not state a fee.",
         "sources": [
-          "ca-508369"
+          "ca-508369",
+          "suttercreek-apply"
         ],
         "schedule": {
           "frequency": "once"
         },
         "verified": {
-          "level": "listing"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
         "obligationType": "business_license"
       },
@@ -84366,7 +84527,8 @@
           "frequency": "once"
         },
         "verified": {
-          "level": "listing"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
         "obligationType": "business_license"
       },
@@ -87038,7 +87200,7 @@
         "title": "Obtain a Woodlake business license or tax certificate",
         "category": "license",
         "authority": "City of Woodlake",
-        "description": "The state's CalGOLD permit database lists a business license or business tax certificate issued by Woodlake for businesses operating there. Confirm the fee, renewal date and exemptions with the city.",
+        "description": "Woodlake has a business license application. Its planning, building, police and fire departments review each application, and you should check with city staff that your use is allowed at the location, and whether other permits are needed, before you open or sign a lease. A home-based business must also submit a home occupation permit application.",
         "sources": [
           "ca-7a9e64",
           "ca-8adf6a"
@@ -87047,7 +87209,8 @@
           "frequency": "once"
         },
         "verified": {
-          "level": "listing"
+          "on": "2026-12-17",
+          "level": "page_only"
         },
         "obligationType": "business_license"
       },

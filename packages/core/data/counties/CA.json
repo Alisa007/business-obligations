@@ -1450,6 +1450,38 @@
           "on": "2026-12-16"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "home-occupation",
+        "title": "Pay the home occupation review fee in unincorporated Calaveras County",
+        "category": "permit",
+        "authority": "Calaveras County Planning Department",
+        "description": "Calaveras County's planning fee schedule lists a Home Occupation/Business License Review. Contact the Planning Department to confirm the zoning for your parcel and how to submit the review. The fee page does not describe the home occupation standards.",
+        "sources": [
+          "calaveras-fees"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "fee": {
+          "basis": "flat",
+          "amount": 29,
+          "note": "$29 for the Home Occupation/Business License Review, per the county's current planning fee schedule."
+        }
       }
     ]
   },
@@ -1652,6 +1684,33 @@
           "on": "2026-12-16"
         },
         "obligationType": "hazardous_materials"
+      },
+      {
+        "id": "home-occupation",
+        "title": "Apply for a Home Occupation Administrative Permit in unincorporated Colusa County",
+        "category": "permit",
+        "authority": "Colusa County Community Development Department Planning",
+        "description": "Colusa County lists a Home Occupation Administrative Permit among its planning applications. All applications are submitted through the county's online permit portal; call the Planning Department for help. The county's fee schedule is a separate spreadsheet on that page. The page does not describe the home occupation standards.",
+        "sources": [
+          "colusa-permits"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -2999,7 +3058,7 @@
         "title": "Obtain a Humboldt County business license for an unincorporated location",
         "category": "license",
         "authority": "County of Humboldt",
-        "description": "Use the Humboldt County license process for an unincorporated business location. The county offers different applications for businesses such as storefronts, mobile businesses and home-based businesses. A city-based business working outside city limits or contracting with the county should check the county's separate rules for those activities.",
+        "description": "Use the Humboldt County license process for an unincorporated business location. The Treasurer-Tax Collector issues five license types: storefront, mobile, special, cannabis and short-term rental. The storefront application fee is $442 and is non-refundable. A storefront license needs approval from every county department that applies, which can include Building, Environmental Health, the fire district, Planning, Public Works and the Sheriff. A business under contract with the county must hold a county or state license or an exemption.",
         "sources": [
           "humboldtgov-dd13d"
         ],
@@ -3007,7 +3066,7 @@
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-17"
         },
         "obligationType": "business_license",
         "requiresUnincorporatedLocation": true
@@ -3954,6 +4013,59 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "home-occupation",
+        "title": "Get a home occupation permit in unincorporated Kern County",
+        "category": "permit",
+        "authority": "Kern County Planning and Natural Resources Department",
+        "description": "Kern County requires a Home Occupation Permit for a business run from a home in the unincorporated area (zoning ordinance chapter 19.94). Only the occupants may work in the business, it may use up to 25% of one floor, there is no outside storage, work is by appointment only, the only sign is the posted address, and vehicles stay under five tons. There is a one-time filing fee. With no public hearing, applications are normally processed within one to two weeks. The Planning Director can revoke the permit for noncompliance.",
+        "sources": [
+          "kern-form606"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "fee": {
+          "basis": "varies",
+          "note": "A one-time filing fee applies. The county lists current fees on its planning fees page."
+        },
+        "processingTime": "Normally one to two weeks, because no public hearing is required."
+      },
+      {
+        "id": "local-fire",
+        "title": "Check fire permits with the Kern County Fire Department",
+        "category": "permit",
+        "authority": "Kern County Fire Department",
+        "description": "For a business in unincorporated Kern County, the county says certain Kern County Fire Department permits may be required depending on the business activity. See the department's fees, permits and applications page. A business inside a city may also need that city's permits.",
+        "sources": [
+          "kern-permits"
+        ],
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -4289,6 +4401,33 @@
         "sources": [
           "lakecountyca-05dec"
         ]
+      },
+      {
+        "id": "home-occupation",
+        "title": "Meet Lake County's home occupation terms and conditions",
+        "category": "permit",
+        "authority": "Lake County Community Development Department",
+        "description": "Lake County lists Home Occupation Terms and Conditions among its zoning permit documents, under zoning ordinance section 27.3(j). The business must stay secondary to the home. In the R1 and R2 districts and on lots under one acre in the SR district it must be run in the dwelling or attached garage, only by the occupants, with no on-site employees. Elsewhere one employee per two acres is allowed, up to five. Commercial carrier pick-ups and deliveries are limited to ten a week, one non-illuminated sign is allowed, and no more than eight customers a day may visit, between 8 a.m. and 8 p.m. and for an hour at a time. The document does not state a fee; contact Community Development.",
+        "sources": [
+          "lake-homeocc"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -5371,6 +5510,54 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "home-occupation",
+        "title": "Check whether a home occupation needs a zoning permit in unincorporated Madera County",
+        "category": "permit",
+        "authority": "Madera County Planning Division",
+        "description": "Madera County's Zoning Administrator page lists a home occupation as a typical minor accessory use that may need a zoning permit, depending on the zone. Staff review the application, nearby owners within 300 feet get public notice, the Zoning Administrator holds a hearing, and there is a 15-day appeal period after approval. Land use permits are not available through the county's online system, so contact the Planning Division. The page does not state a fee.",
+        "sources": [
+          "madera-za"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "local-fire",
+        "title": "Check fire plan review and inspections with the Madera County Fire Marshal",
+        "category": "permit",
+        "authority": "Madera County Fire Marshal's Office",
+        "description": "The Madera County Fire Marshal's Office provides fire plan review and inspections for all unincorporated areas of the county. It does annual inspections of schools, hotels and motels, and apartment buildings, and regular inspections of public assembly buildings and buildings that use or store acutely hazardous materials. The page says staff comments are preliminary until final plans are submitted, and it does not list fees. Talk to a Fire Prevention Officer before you submit plans.",
+        "sources": [
+          "madera-fire"
+        ],
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -5952,6 +6139,33 @@
           "on": "2026-12-16"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "home-occupation",
+        "title": "Check rural home industry rules in unincorporated Mariposa County",
+        "category": "permit",
+        "authority": "Mariposa County Planning Department",
+        "description": "Mariposa County allows a small business on a property through the rural home industry provisions of its zoning ordinance. The owner must live on the property permanently, and special setback and nuisance rules apply. The Planning Department says it cannot formally approve or deny a rural home industry before it is built or operating, but staff can give an opinion on whether a plan would meet the zoning standards. Call Planning to check your property's zoning first. The FAQ does not state a fee.",
+        "sources": [
+          "mariposa-faq"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -6466,6 +6680,27 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "local-fire",
+        "title": "Get a fire operational permit from the Merced County Fire Department",
+        "category": "permit",
+        "authority": "Merced County Fire Department",
+        "description": "Merced County's fire department runs operational permit inspections of a business or operation. Passing the required inspections produces an annual permit to operate, and the county posts the Operational Fire Permit Application. Serious violations, a change of ownership, a change of operation or business, or a change of occupancy void the permit, and the process starts again. The county lists inspection checklists for child care, assembly, material storage, high-piled storage, hotels and motels, fireworks, tents and tire storage, among others. The page does not state fees.",
+        "sources": [
+          "merced-fire-op"
+        ],
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -6861,6 +7096,33 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "home-occupation",
+        "title": "Ask Mono County about its home occupation plan of operations form",
+        "category": "permit",
+        "authority": "Mono County Community Development Department",
+        "description": "Mono County's Code Compliance page links a Home Occupations Plan of Operations form for businesses run from a home in the unincorporated area. The page does not explain who must file it, what rules apply or what it costs, so contact Community Development before you start.",
+        "sources": [
+          "mono-codecomp"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -8660,6 +8922,27 @@
           "on": "2026-12-17",
           "level": "search_excerpt"
         }
+      },
+      {
+        "id": "local-fire",
+        "title": "Check fire permits and inspections with the Placer County Fire Marshal",
+        "category": "permit",
+        "authority": "Placer County Fire Marshal's Office",
+        "description": "The Placer County Fire Marshal's Office works with the county's Community Development Resource Agency to check that projects, from tenant improvements to large developments, meet fire codes through a permit and inspection process. The office's pages cover inspections, fees, planning and land development, special event permits, fireworks and burn permits. Ask the Fire Marshal's Office which permits apply to your business.",
+        "sources": [
+          "placer-fm"
+        ],
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -9348,6 +9631,54 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "home-occupation",
+        "title": "Check home occupation rules in unincorporated Riverside County",
+        "category": "permit",
+        "authority": "Riverside County Planning Department",
+        "description": "Riverside County says it does not require a business license in the unincorporated area; the zoning of the site decides which land use approval you need, so check with Planning staff. A home occupation must be incidental to the home: only residents work there, all work stays inside the dwelling and not in an accessory structure, the home's appearance does not change, no extra vehicles or trailers are kept on site, and the only sign is one unlighted sign of two square feet or less.",
+        "sources": [
+          "rivco-faq"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "local-fire",
+        "title": "Check fire permits with the Riverside County Fire Department",
+        "category": "permit",
+        "authority": "Riverside County Fire Department",
+        "description": "Riverside County Fire Department's permits page covers construction permits, special event permits, fire life safety inspections and burn permits. Agricultural or tumbleweed burning needs a Permit to Burn from your local fire station and a burn authorization number. The page does not list permits for specific business types; ask the fire marshal's office which ones apply to your activity.",
+        "sources": [
+          "rvcfire-permits"
+        ],
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -11748,6 +12079,27 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "local-fire",
+        "title": "Apply for a fire operational permit in unincorporated San Joaquin County",
+        "category": "permit",
+        "authority": "San Joaquin County Fire Prevention Bureau",
+        "description": "The county's Fire Prevention Bureau acts for the fire districts in the unincorporated area. If your activity needs a fire operational permit, apply online through the county's online permitting system; the application takes about 20 minutes and a first-time user needs an email address to register. The county's page links the operational fire permit application, fireworks and explosives rules, and the adopted 2022 California Fire Code ordinance. Call the bureau to confirm whether your activity needs a permit. A site in a City of Stockton fire district goes through that city instead.",
+        "sources": [
+          "sjgov-fire"
+        ],
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -12056,6 +12408,33 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "home-occupation",
+        "title": "Get a home occupation zoning clearance in unincorporated San Luis Obispo County",
+        "category": "permit",
+        "authority": "County of San Luis Obispo Planning & Building Department",
+        "description": "A business run from a home in unincorporated San Luis Obispo County needs a zoning clearance as part of the county business license. The county has an Express clearance at a reduced fee for businesses with no clients on site, no more than two outgoing or incoming mail shipments a week, no more than one vehicle, no stored materials, no property changes, no garage use, no audible sound off site, no off-site sales and no animals. Any of these puts you in the Regular fee category. The county's fee schedule lists the amounts.",
+        "sources": [
+          "slo-homeocc"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -12909,6 +13288,27 @@
         },
         "obligationType": "zoning",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "local-fire",
+        "title": "Check fire inspection and permit requirements with the Santa Barbara County Fire Department",
+        "category": "permit",
+        "authority": "Santa Barbara County Fire Department Inspection Services",
+        "description": "Santa Barbara County Fire Department's Inspection Services Section coordinates the fire and life safety inspection programs that check local businesses against local fire ordinances and the California Fire Code. Its page lists permit types, including tents and canopies. Call or email Inspection Services to ask which inspections and permits apply to your business.",
+        "sources": [
+          "sbcfire-permits"
+        ],
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -13175,6 +13575,33 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "home-occupation",
+        "title": "Check home occupation rules in unincorporated Santa Clara County",
+        "category": "permit",
+        "authority": "County of Santa Clara Department of Planning and Development",
+        "description": "In unincorporated Santa Clara County, a home occupation is normally allowed as a matter of right and no permit is normally required. An \"expanded\" home occupation needs a special permit; see the ordinance. You can ask the county for a formal interpretation by filing its home occupation questionnaire.",
+        "sources": [
+          "sccgov-homeocc"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -15384,6 +15811,33 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "home-occupation",
+        "title": "Check home occupation rules in unincorporated Stanislaus County",
+        "category": "permit",
+        "authority": "Stanislaus County Planning and Community Development Department",
+        "description": "Stanislaus County handles a home occupation through its business license application, which the Planning Department reviews for a new business. The county's form says only residents of the dwelling work there, the business uses no more than 20% of the home's habitable floor area, noise at the property line stays under 65 dBA, no products are visible from outside, nothing is stored outdoors, no more than two additional vehicles are parked at a time, and the only sign is one of two square feet or less. The full rules are in Title 21, Chapter 21.94 of the county code. The form posted is a 2013 revision, so confirm the current rules and fee.",
+        "sources": [
+          "stan-bl-form"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -16156,6 +16610,27 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "local-fire",
+        "title": "Check fire prevention rules with the Tulare County Fire Department",
+        "category": "permit",
+        "authority": "Tulare County Fire Department Prevention Division",
+        "description": "Tulare County's Fire Prevention Division reduces fire risk through inspections, public education and enforcement of fire regulations and codes. The division's page does not list permits or fees for specific business activities; ask the division which inspections or permits apply to your business.",
+        "sources": [
+          "tulare-fire"
+        ],
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -16446,6 +16921,33 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "home-occupation",
+        "title": "Check home occupation rules in unincorporated Tuolumne County",
+        "category": "permit",
+        "authority": "Tuolumne County Community Development Department",
+        "description": "Tuolumne County's zoning ordinance allows home occupations. Per the county's planning FAQ, the business must be conducted entirely within the dwelling or a private garage, only by the people who live there, and must stay incidental to the residential use without changing the character of the parcel. Outdoor storage is not allowed and employees may not come to the site. A cottage food operation follows different rules. The FAQ does not state a permit fee; check with the county.",
+        "sources": [
+          "tuolumne-faq"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
@@ -17166,6 +17668,27 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "local-fire",
+        "title": "Contact your local fire district for a fire operational permit in Yolo County",
+        "category": "permit",
+        "authority": "Yolo County Community Services and local fire districts",
+        "description": "Yolo County says fire code operational permits are required as set out in the California Fire Code, and to contact your local fire district for the permit and annual inspections. Fire construction permits go to the county's Community Services Department, except in the Davis, East Davis, Springlake, West Sacramento, Winters and Woodland fire districts, which handle their own. The page does not state operational permit fees.",
+        "sources": [
+          "yolo-permits"
+        ],
+        "schedule": {
+          "frequency": "once"
+        },
+        "penalty": {
+          "basis": "not_stated"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-17"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
