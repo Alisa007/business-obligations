@@ -41,7 +41,7 @@ it.each([
   [
     "ca-construction-stormwater-termination",
     "termination of California construction stormwater",
-    "Board approves",
+    "Keep complying until approved",
     "fin de la cobertura",
   ],
   [

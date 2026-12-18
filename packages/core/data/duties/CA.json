@@ -3103,8 +3103,9 @@
     "title": "Request termination of California construction stormwater coverage",
     "category": "filing",
     "authority": "California State Water Resources Control Board",
-    "description": "If your covered site meets the applicable termination conditions, such as completion and final stabilization, have the responsible person or authorized representative submit a Notice of Termination through SMARTS. Keep complying until the Regional Water Board approves the notice. Linear project sites or ownership transfers may require a different filing route.",
+    "description": "File the ordinary Notice of Termination in SMARTS once closure conditions are met. It is automatically approved 30 calendar days after filing unless the Regional Water Board denies, returns or accepts it for review. Keep complying until approved. Programmatic linear sites and owner changes may use different filings.",
     "sources": [
+      "audit-ca-cgp-order-2022",
       "audit-ca-cgp-faq",
       "audit-ca-cgp-not"
     ],
@@ -4126,6 +4127,222 @@
       "op": "in",
       "value": [
         "ca-cgp-project-suspension"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-linear-start",
+    "title": "Notify SMARTS before starting a programmatic linear site",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "For each non-contiguous site under programmatic coverage, file a site-specific Linear Construction Activity Notification before work. Submit the common SWPPP with the Notice of Intent.",
+    "sources": [
+      "audit-ca-cgp-order-2022"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-linear-start"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-linear-close",
+    "title": "Close out each completed programmatic linear segment",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "File a Linear Construction Termination Notification with final stabilization photos for each completed eligible segment. Regional Water Board approval ends coverage for that site only.",
+    "sources": [
+      "audit-ca-cgp-order-2022"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-linear-close"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-cross-region",
+    "title": "File construction stormwater documents for each region",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "Before construction on a covered project crossing Regional Water Board boundaries, submit separate Permit Registration Documents in SMARTS for each jurisdiction. Check the separate statewide programmatic path for eligible broadband projects.",
+    "sources": [
+      "audit-ca-cgp-order-2022"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-cross-region"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-waiver-apply",
+    "title": "Apply for the small-construction rainfall waiver before work",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "For the small-construction waiver, check the one-to-five-acre range and an erosivity factor below 5. If the site is part of a larger common plan or programmatic project, the entire project must qualify. Apply and pay in SMARTS and obtain a waiver ID before regulated work.",
+    "sources": [
+      "audit-ca-cgp-order-2022"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-waiver-apply"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-waiver-extend",
+    "title": "Update a rainfall waiver before it expires",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "If completion will extend beyond the waiver, update the end date in SMARTS before expiration. Obtain permit coverage if the new erosivity factor is at least 5, or immediately if the waiver expires without the update.",
+    "sources": [
+      "audit-ca-cgp-order-2022"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-waiver-extend"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-nona",
+    "title": "Document no discharge for construction stormwater",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "To claim no hydrologic connection to waters of the United States, certify a Notice of Non-Applicability and submit a No Discharge Technical Report in SMARTS. A California-licensed engineer or geologist with hydrologic expertise must sign it and include their license number.",
+    "sources": [
+      "audit-ca-cgp-order-2022"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-nona"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-emergency",
+    "title": "Report qualifying emergency construction activity",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "For a public emergency requiring immediate traditional construction disturbing at least one acre, send the Regional Water Board a description within five calendar days of starting. File Permit Registration Documents in SMARTS within 30 calendar days of starting site activity.",
+    "sources": [
+      "audit-ca-cgp-order-2022"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-emergency"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-municipal-plans",
+    "title": "Upload approved municipal post-construction stormwater plans",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "If you filed preliminary plans under an applicable municipal stormwater permit, submit approved plans and calculations via Change of Information in SMARTS within 14 days of municipal approval. File revisions before requesting termination.",
+    "sources": [
+      "audit-ca-cgp-order-2022"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-municipal-plans"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
+  },
+  {
+    "id": "ca-cgp-swppp-revision",
+    "title": "Keep the amended construction stormwater plan in SMARTS",
+    "category": "filing",
+    "authority": "California State Water Resources Control Board",
+    "description": "Upload the current site-specific SWPPP to the WDID record when the qualified developer amends it. Use Change of Information when the associated change requires it; simply amending the plan does not by itself require that form.",
+    "sources": [
+      "audit-ca-cgp-order-2022"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ca-cgp-swppp-revision"
       ]
     },
     "schedule": {
