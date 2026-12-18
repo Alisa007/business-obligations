@@ -71,6 +71,21 @@ describe("effective-dated rules", () => {
     expect(reportDescription("2030-01-01", [proposed])).not.toMatch(/test fee change/);
   });
 
+  it.each([
+    "__proto__.testFlag",
+    "constructor.prototype.testFlag",
+    "llcReport.__proto__",
+    "llcReport.constructor",
+    "llcReport.prototype.testFlag",
+  ])("rejects unsafe rule patch path %s", (path) => {
+    const unsafeChange: RuleChange = {
+      ...feeChange,
+      id: `unsafe-patch-${path}`,
+      patches: [{ path, value: true }],
+    };
+    expect(() => reportDescription("2027-01-01", [unsafeChange])).toThrow("Unsafe rule patch path");
+  });
+
   it("does not leak patched data between evaluations", () => {
     reportDescription("2027-06-01", [feeChange]);
     expect(reportDescription("2026-10-12", [])).not.toMatch(/test fee change/);

@@ -218,6 +218,14 @@ export const ACTIVITIES = [
   "construction-lead-trigger-task",
   "public-works-ready-mix-delivery",
   "residential-type-framing",
+  "battery-stewardship-producer",
+  "peer-to-peer-car-sharing-platform",
+  "prescription-drug-warehousing-resale",
+  "alcohol-wholesale-supply",
+  "pharmacy-benefit-manager",
+  "disposable-vapor-device-supply",
+  "untaxed-digital-product-purchase",
+  "lithium-extraction",
 ] as const;
 
 export type Activity = (typeof ACTIVITIES)[number];
