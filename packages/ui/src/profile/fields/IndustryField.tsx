@@ -40,12 +40,15 @@ function IndustryControl({ id }: { id: string }) {
   const [text, setText] = useState(value);
   // `undefined` until a search has run; an empty list is then "no match".
   const [results, setResults] = useState<{ code: string; title: string }[] | undefined>();
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(-1);
   const [title, setTitle] = useState("");
-  // A six-digit code that the list, once loaded, does not have.
+  // A numeric code or prefix that is not in the catalog.
   const [unknown, setUnknown] = useState(false);
   const open = results !== undefined;
   const anchorRef = useRef<HTMLDivElement>(null);
+  const request = useRef(0);
+  const lastWritten = useRef<string | undefined>(undefined);
+  const showSuggestions = useRef(false);
   // Where the list goes: under the input, as wide as it, followed while the page scrolls or resizes.
   const [anchor, setAnchor] = useState<{ top: number; left: number; width: number }>();
   useLayoutEffect(() => {
@@ -75,62 +78,84 @@ function IndustryControl({ id }: { id: string }) {
     "aria-expanded": open,
     "aria-controls": listId,
     "aria-autocomplete": "list",
-    "aria-activedescendant": open && results.length > 0 ? `${listId}-${active}` : undefined,
+    "aria-activedescendant": open && active >= 0 && results.length > 0 ? `${listId}-${active}` : undefined,
   } as object;
 
-  // The address can change from outside (a shared link, Back), so follow `value` when it stops matching the text.
+  // A shared link or Back can change the value; an input commit must not overwrite newer text.
   useEffect(() => {
-    setText((current) => (/^\d*$/.test(current) && current !== value ? value : current));
-  }, [value]);
-
-  useEffect(() => {
-    let current = true;
-    if (value.length !== 6) {
-      setTitle("");
-      setUnknown(false);
+    if (lastWritten.current === value) {
+      lastWritten.current = undefined;
+      return;
+    }
+    const version = ++request.current;
+    setText(value);
+    setTitle("");
+    setUnknown(false);
+    setResults(undefined);
+    if (value.length < 2 || value.length > 6) {
       return;
     }
     void loadNaics().then((module) => {
-      if (!current) {
-        return;
-      }
+      if (version !== request.current) return;
       const known = module.naicsTitle(value);
       setTitle(known ?? "");
       setUnknown(known === undefined);
     });
-    return () => {
-      current = false;
-    };
   }, [value]);
 
+  const commit = (code: string, name: string) => {
+    setTitle(name);
+    setUnknown(false);
+    if (code !== value) {
+      lastWritten.current = code;
+      set({ naics: code });
+    }
+  };
   const close = () => {
+    showSuggestions.current = false;
     setResults(undefined);
   };
-  const search = (query: string) => {
-    if (query.length < 2 || (/^\d+$/.test(query) && query.length >= 6)) {
+  const type = (typed: string) => {
+    const version = ++request.current;
+    const query = typed.trim();
+    const numeric = /^\d+$/.test(query);
+    setText(typed);
+    setUnknown(false);
+    setResults(undefined);
+    setActive(-1);
+    if (!query) {
       close();
+      commit("", "");
       return;
     }
+    showSuggestions.current = true;
+    if ((!numeric && query.length < 2) || (numeric && query.length > 6)) return;
     void loadNaics().then((module) => {
-      setResults(module.searchNaics(query, 6));
-      setActive(0);
+      if (version !== request.current) return;
+      const name = numeric ? module.naicsTitle(query) : undefined;
+      if (name !== undefined) {
+        commit(query, name);
+      } else {
+        setUnknown(numeric && query.length >= 2);
+      }
+      if (!showSuggestions.current) return;
+      const matches = module.searchNaics(query, 6);
+      setResults(matches);
+      // Enter must never silently select a narrower industry when the user typed an incomplete/unknown number.
+      setActive(numeric && name === undefined ? -1 : matches.length ? 0 : -1);
     });
   };
-  const type = (typed: string) => {
-    setText(typed);
-    set({ naics: /^\d*$/.test(typed) ? typed.slice(0, 6) : "" });
-    search(typed.trim());
-  };
   const pick = (code: string, name: string) => {
+    request.current++;
     setText(code);
     close();
-    setTitle(name);
-    set({ naics: code });
+    commit(code, name);
   };
   const clear = () => {
+    request.current++;
     setText("");
     close();
-    set({ naics: "" });
+    commit("", "");
   };
   const onKeyDown = (event: React.KeyboardEvent) => {
     if (!open || results.length === 0) {
@@ -139,10 +164,10 @@ function IndustryControl({ id }: { id: string }) {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       const step = event.key === "ArrowDown" ? 1 : results.length - 1;
-      setActive((active + step) % results.length);
+      setActive(active < 0 ? (event.key === "ArrowDown" ? 0 : results.length - 1) : (active + step) % results.length);
     } else if (event.key === "Enter") {
       event.preventDefault();
-      const chosen = results.at(active);
+      const chosen = active >= 0 ? results.at(active) : undefined;
       if (chosen) {
         pick(chosen.code, chosen.title);
       }
