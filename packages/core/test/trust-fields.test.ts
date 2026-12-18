@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { evaluate, seededCityRule, validateProfile } from "../src";
 import type { Rule } from "../src/types";
 import { LOCAL_JURISDICTIONS, STATES, findCity } from "../src/data";
+import { jurisdictionId } from "../src/jurisdiction";
 
 const austin = { entityType: "llc", zip: "78701", city: "Austin", county: "Travis" } as const;
 
@@ -48,6 +49,30 @@ describe("item identity and feedback", () => {
     const state = items.find((i) => i.jurisdiction === "state")!;
     expect(state.jurisdictionId).toBe("US-TX");
     expect(state.stateFips).toBe("48");
+  });
+
+  it("normalizes long and irregular jurisdiction names", () => {
+    expect(
+      jurisdictionId({ jurisdiction: "city", state: "TX" }, { city: "---Fort Worth---", county: "" }),
+    ).toBe("US-TX/city/fort-worth");
+    expect(
+      jurisdictionId(
+        { jurisdiction: "county", state: "TX" },
+        { city: "", county: "Travis" + " ".repeat(100_000) + "County" },
+      ),
+    ).toBe("US-TX/county/travis");
+    expect(
+      jurisdictionId(
+        { jurisdiction: "county", state: "AK" },
+        { city: "", county: "Juneau City and Borough" },
+      ),
+    ).toBe("US-AK/county/juneau");
+    expect(
+      jurisdictionId(
+        { jurisdiction: "county", state: "TX" },
+        { city: "", county: "Travis" + " ".repeat(100_000) + "Region" },
+      ),
+    ).toBe("US-TX/county/travis-region");
   });
 
   it("describes the EIN filing mechanics", () => {
