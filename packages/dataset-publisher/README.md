@@ -28,7 +28,7 @@ const results = await publishDataset(
     sourceUrl: "https://businessobligations.com/datasets",
     version: "2026-12-17",
     license: "CC-BY-4.0",
-    creators: [{ givenName: "Alisa", familyName: "Belousova" }],
+    creators: [{ organizationName: "BusinessObligations", givenName: "Business", familyName: "Obligations" }],
     files: ["export/obligations.csv", "export/obligations.json"],
   },
   {
@@ -47,7 +47,7 @@ console.log(results);
 if (results.some(({ status }) => status === "failed")) process.exitCode = 1;
 ```
 
-Use `platforms: "all"` and configure all ten targets to publish everywhere. The default invocation is a dry run:
+Use `platforms: "all"` and configure all nine targets to publish everywhere. The default invocation is a dry run:
 it validates and reads only the explicitly listed local files, checks that target configuration objects exist, and
 never invokes subprocesses or HTTP. It does not verify credentials or remote validation rules. Results are
 `planned`, `published`, `submitted` (accepted or processing, not independently verified as publicly visible), or
@@ -62,7 +62,6 @@ credentials. Set up the proper public repository, account, metadata, category an
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Hugging Face  | `token`, `repo` (owner/name), optional `license`                                                                             | Set `existing: true` to upload to an existing public dataset.                                                                                                                                                         |
 | Kaggle        | `username`, `key` (legacy API key), `repo`, Kaggle `license` ID                                                              | Set `existing: true` to create a new version of an existing public dataset.                                                                                                                                           |
-| GitHub        | `token`, public `repo`, optional `tag`                                                                                       | Each version creates a draft release, uploads assets and publishes it. Existing tags/releases are not overwritten automatically.                                                                                      |
 | Zenodo        | `token`, optional `sandbox`, license ID, `previousId` or `draftId`                                                           | `previousId` opens a new version; `draftId` resumes a target draft. Previous files not replaced by name may remain.                                                                                                   |
 | Figshare      | `token`, `licenseId`, `categoryIds`, optional `draftId`                                                                      | New record by default; supply an existing draft to complete it.                                                                                                                                                       |
 | Dataverse     | `token`, `collection`, `contactEmail`, `subject`, `licenseName`, `licenseUri`, optional `server`, `datasetId`, `versionType` | `datasetId` adds files and publishes a new major/minor version; existing same-name files may need manual replacement.                                                                                                 |
@@ -100,7 +99,6 @@ DagsHub README describe the dataset license, but do not modify project-level lic
 
 - [Hugging Face dataset CLI](https://huggingface.co/docs/datasets/share)
 - [Kaggle CLI datasets](https://github.com/Kaggle/kaggle-cli/blob/main/docs/datasets.md)
-- [GitHub releases](https://docs.github.com/en/rest/releases)
 - [Zenodo deposit API](https://developers.zenodo.org/)
 - [Figshare API v2](https://docs.figshare.com/v2/)
 - [Dataverse native API](https://guides.dataverse.org/en/latest/api/native-api.html)
@@ -128,50 +126,37 @@ dates/levels. It deliberately omits internal applicability predicates, form and 
 calendar anchors/opening windows, additional deadline notes and jurisdiction-level verification dates. A missing
 frequency or deadline is not proof that an obligation has no deadline. Consult the source website for personalized
 requirements and schedules. Federal/state-level generated rules, ZIP data, and empty/unresearched jurisdictions are
-excluded. The catalog does not claim that every rule applies to every business. The original
+excluded. The catalog does not claim that every rule applies to every business. Public metadata attributes the dataset to BusinessObligations. Where a provider only allows split contributor
+names, the brand is represented as Business / Obligations; account-level public authorship is controlled by each provider
+and needs verification. The original
 project data is MIT-licensed per the repository NOTICE. The CSV, equivalent ARFF, and license are packaged together;
 OpenML accepts only the ARFF (including the license in comments). No provider-specific filtering is performed.
 
 ### One-time setup
 
-1. Create an initialized, dedicated public GitHub repository for the dataset and a fine-grained token with Contents
-   write permission **only** there. Create the public Hugging Face/Kaggle destinations (or let the adapters create
-   them), a dedicated public DagsHub repository, and register accounts/API credentials for each archive. Verify their
-   chosen license options agree with the MIT license; do not assume a provider-specific license identifier.
-2. In the source repository's GitHub Actions settings, create the environment `dataset-publishing` and add its
-   secret `DATASET_TARGETS_JSON`. Use the following template with real credentials/IDs (never commit it). Category and
-   license placeholders are illustrative and must be replaced with the corresponding account's valid values.
+1. Create public destinations under the BusinessObligations brand where supported. The Hugging Face repository is
+   `BusinessObligations/california-business-obligations`; use a fine-grained token scoped to that repository and
+   set `existing: true`. Create a dedicated public DagsHub repository, plus accounts and API credentials for the
+   remaining archives. Confirm the licenses are compatible with the MIT license.
+2. In GitHub Actions, use the `dataset-publishing` environment restricted to the `main` branch. Add one encrypted
+   JSON target secret per provider. Individual target secrets take precedence over any legacy
+   `DATASET_TARGETS_JSON` map, and unconfigured providers are reported as skipped so rollout can be incremental.
+   The nine supported secrets and example values are:
 
-   ```json
-   {
-     "huggingface": { "repo": "OWNER/california-business-obligations", "token": "TOKEN", "license": "mit" },
-     "kaggle": {
-       "repo": "OWNER/california-business-obligations",
-       "username": "OWNER",
-       "key": "KEY",
-       "license": "other"
-     },
-     "github": { "repo": "OWNER/california-business-obligations", "token": "TOKEN" },
-     "zenodo": { "token": "TOKEN", "license": "mit" },
-     "figshare": { "token": "TOKEN", "licenseId": 0, "categoryIds": [0] },
-     "dataverse": {
-       "token": "TOKEN",
-       "collection": "COLLECTION",
-       "contactEmail": "ACCOUNT_EMAIL",
-       "subject": "Business and Management",
-       "licenseUri": "https://opensource.org/license/mit",
-       "licenseName": "MIT"
-     },
-     "mendeley": { "token": "OAUTH_ACCESS_TOKEN", "licenseId": "LICENSE_ID", "categoryIds": ["CATEGORY_ID"] },
-     "osf": { "token": "TOKEN" },
-     "openml": { "apiKey": "KEY", "name": "california_business_obligations" },
-     "dagshub": {
-       "repo": "OWNER/california-business-obligations",
-       "token": "TOKEN",
-       "replaceExistingFiles": true
-     }
-   }
-   ```
+   | Environment secret                | JSON value (placeholders only)                                                                                                                                                         |
+   | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | `DATASET_HUGGINGFACE_TARGET_JSON` | `{"repo":"BusinessObligations/california-business-obligations","token":"TOKEN","license":"mit","existing":true}`                                                                       |
+   | `DATASET_KAGGLE_TARGET_JSON`      | `{"repo":"OWNER/california-business-obligations","username":"OWNER","key":"KEY","license":"other"}`                                                                                    |
+   | `DATASET_ZENODO_TARGET_JSON`      | `{"token":"TOKEN","license":"mit"}`                                                                                                                                                    |
+   | `DATASET_FIGSHARE_TARGET_JSON`    | `{"token":"TOKEN","licenseId":0,"categoryIds":[0]}`                                                                                                                                    |
+   | `DATASET_DATAVERSE_TARGET_JSON`   | `{"token":"TOKEN","collection":"COLLECTION","contactEmail":"ACCOUNT_EMAIL","subject":"Business and Management","licenseUri":"https://opensource.org/license/mit","licenseName":"MIT"}` |
+   | `DATASET_MENDELEY_TARGET_JSON`    | `{"token":"OAUTH_ACCESS_TOKEN","licenseId":"LICENSE_ID","categoryIds":["CATEGORY_ID"]}`                                                                                                |
+   | `DATASET_OSF_TARGET_JSON`         | `{"token":"TOKEN"}`                                                                                                                                                                    |
+   | `DATASET_OPENML_TARGET_JSON`      | `{"apiKey":"KEY","name":"california_business_obligations"}`                                                                                                                            |
+   | `DATASET_DAGSHUB_TARGET_JSON`     | `{"repo":"OWNER/california-business-obligations","token":"TOKEN","replaceExistingFiles":true}`                                                                                         |
+
+   Never commit credential values. GitHub is not a dataset publisher and no personal GitHub token or separate
+   dataset repository is required. The workflow uses its short-lived GitHub Actions token only for metadata checkpoints.
 
    For existing public HF/Kaggle datasets set `existing: true`. Mendeley may require refreshing/rotating its OAuth
    access token. Check supported license choices and obtain valid numeric Figshare and string Mendeley IDs before use.
@@ -183,9 +168,10 @@ OpenML accepts only the ARFF (including the license in comments). No provider-sp
 
 ### Versions, retries, and operational behavior
 
-Each npm release uses the npm version label (and GitHub tag `vX.Y.Z` in the separate dataset repository).
-The workflow retains its CSV hash and per-provider status/ID in `california-publisher-state.json` on that
-repository's default branch, using GitHub's content SHA for guarded writes. Do not edit it during a run.
+Each npm release uses the npm version label. The workflow retains its CSV hash and per-provider status/ID
+in `california-publisher-state.json` on the source repository's dedicated `dataset-publishing-state` branch,
+using GitHub's content SHA for guarded writes. It creates the branch on the first live run and never uploads
+dataset files to GitHub. If migrating an existing legacy state file, copy and review it before enabling live publication. Do not edit it during a run.
 Successful or accepted providers are skipped when rerunning a version. HF, Kaggle, Zenodo, OSF and DagsHub use
 existing records when possible; Figshare, Dataverse and Mendeley create separate versioned snapshots by default.
 OpenML submits a new version of the same dataset name. Archive APIs may retain older files or require moderation;

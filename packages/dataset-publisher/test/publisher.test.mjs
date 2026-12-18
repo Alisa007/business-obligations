@@ -25,7 +25,6 @@ async function fixture(t) {
 const targets = {
   huggingface: { repo: "owner/licenses", token: "hf-token" },
   kaggle: { repo: "owner/licenses", username: "owner", key: "kaggle-key", license: "CC-BY-4.0" },
-  github: { repo: "owner/licenses", token: "github-token" },
   zenodo: { token: "zenodo-token" },
   figshare: { token: "figshare-token", categoryIds: [1], licenseId: 1 },
   dataverse: {
@@ -91,6 +90,9 @@ test("rejects duplicate and internal metadata filenames before network access", 
 
 test("Hugging Face and Kaggle stage only explicit files and source metadata", async (t) => {
   const dataset = await fixture(t);
+  dataset.creators = [
+    { organizationName: "BusinessObligations", givenName: "Business", familyName: "Obligations" },
+  ];
   const calls = [];
   const result = await publishDataset(dataset, {
     platforms: ["huggingface", "kaggle"],
@@ -99,12 +101,16 @@ test("Hugging Face and Kaggle stage only explicit files and source metadata", as
     run: async (command, args, env) => {
       calls.push([command, ...args.slice(0, 2)]);
       if (command === "hf" && args[0] === "upload") {
-        checkSource(await readFile(join(args[2], "README.md"), "utf8"));
+        const card = await readFile(join(args[2], "README.md"), "utf8");
+        checkSource(card);
+        assert.match(card, /Publisher: BusinessObligations/);
         await assert.rejects(readFile(join(args[2], "secret.txt")), { code: "ENOENT" });
         assert.equal(env.HF_TOKEN, "hf-token");
       }
       if (command === "kaggle") {
-        checkSource(JSON.parse(await readFile(join(args[3], "dataset-metadata.json"), "utf8")).description);
+        const metadata = JSON.parse(await readFile(join(args[3], "dataset-metadata.json"), "utf8"));
+        checkSource(metadata.description);
+        assert.match(metadata.description, /Publisher: BusinessObligations/);
         assert.ok(args.includes("--public"));
         assert.equal(env.KAGGLE_KEY, "kaggle-key");
       }
@@ -124,45 +130,19 @@ test("Hugging Face and Kaggle stage only explicit files and source metadata", as
   );
 });
 
-test("GitHub publishes after uploading all assets to a draft release", async (t) => {
+test("GitHub is not a supported dataset publisher", async (t) => {
   const dataset = await fixture(t);
-  const base = "https://api.github.com/repos/owner/licenses";
-  const steps = [
-    ["GET", base, { private: false }],
-    [
-      "POST",
-      `${base}/releases`,
-      {
-        id: 42,
-        upload_url: "https://uploads.github.com/repos/owner/licenses/releases/42/assets{?name,label}",
-      },
-      (init) => {
-        assert.equal(jsonBody(init).draft, true);
-        checkSource(jsonBody(init).body);
-      },
-    ],
-    [
-      "POST",
-      "https://uploads.github.com/repos/owner/licenses/releases/42/assets?name=sample.csv",
-      undefined,
-      (init) => assert.match(Buffer.from(init.body).toString(), /Oakland/),
-      201,
-    ],
-    [
-      "PATCH",
-      `${base}/releases/42`,
-      { id: 42, html_url: "https://github.com/owner/licenses/releases/tag/1.0.0" },
-      (init) => assert.equal(jsonBody(init).draft, false),
-    ],
-  ];
-  const result = await publishDataset(dataset, {
-    platforms: ["github"],
-    targets,
-    execute: true,
-    fetch: mockFetch(steps),
-  });
-  assert.equal(result[0].status, "published");
-  assert.equal(steps.length, 0);
+  assert.equal(platforms.length, 9);
+  assert.ok(!platforms.includes("github"));
+  await assert.rejects(
+    publishDataset(dataset, {
+      targets,
+      platforms: ["github"],
+      execute: true,
+      fetch: () => assert.fail("network"),
+    }),
+    /supported platforms/,
+  );
 });
 
 test("Zenodo initializes metadata, uploads bytes and submits for publication", async (t) => {
@@ -365,24 +345,10 @@ test("Zenodo updates a dataset using the latest version draft URL", async (t) =>
   assert.equal(steps.length, 0);
 });
 
-test("a private GitHub repository is rejected before release creation", async (t) => {
-  const dataset = await fixture(t);
-  const steps = [["GET", "https://api.github.com/repos/owner/licenses", { private: true }]];
-  const result = await publishDataset(dataset, {
-    platforms: ["github"],
-    targets,
-    execute: true,
-    fetch: mockFetch(steps),
-  });
-  assert.equal(result[0].status, "failed");
-  assert.match(result[0].error, /public/);
-  assert.equal(steps.length, 0);
-});
-
 test("missing targets are reported independently during planning", async (t) => {
   const dataset = await fixture(t);
   const result = await publishDataset(dataset, {
-    platforms: ["zenodo", "github"],
+    platforms: ["zenodo", "figshare"],
     targets: { zenodo: targets.zenodo },
   });
   assert.deepEqual(

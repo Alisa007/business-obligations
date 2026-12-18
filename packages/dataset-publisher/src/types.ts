@@ -1,7 +1,6 @@
 export const platforms = [
   "huggingface",
   "kaggle",
-  "github",
   "zenodo",
   "figshare",
   "dataverse",
@@ -20,6 +19,8 @@ export interface DatasetFile {
 }
 
 export interface Creator {
+  /** Institutional creator display name; split names are retained for APIs that only accept them. */
+  organizationName?: string;
   givenName: string;
   familyName: string;
   email?: string;
@@ -30,7 +31,7 @@ export interface Dataset {
   title: string;
   description: string;
   sourceUrl: string;
-  /** Non-empty version label, used for GitHub release tags and metadata. */
+  /** Non-empty version label, used for repository versioning and metadata. */
   version: string;
   /** SPDX identifier; repository-specific license identifiers may differ. */
   license: string;
@@ -45,7 +46,6 @@ interface TokenTarget {
 export interface Targets {
   huggingface?: TokenTarget & { repo: string; existing?: boolean; license?: string };
   kaggle?: { repo: string; username: string; key: string; existing?: boolean; license: string };
-  github?: TokenTarget & { repo: string; tag?: string };
   zenodo?: TokenTarget & { sandbox?: boolean; license?: string; previousId?: string; draftId?: string };
   figshare?: TokenTarget & { licenseId: number; categoryIds: number[]; draftId?: string };
   dataverse?: TokenTarget & {

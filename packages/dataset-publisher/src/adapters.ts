@@ -75,60 +75,6 @@ export async function kaggle(ctx: Context, target: Target<"kaggle">): Promise<Re
   return { status: "submitted", id: repo, url: `https://www.kaggle.com/datasets/${repo}` };
 }
 
-interface GitHubRelease {
-  id: number;
-  upload_url: string;
-  html_url: string;
-}
-export async function github(ctx: Context, target: Target<"github">): Promise<Result> {
-  const repo = repoName(target.repo);
-  const base = `https://api.github.com/repos/${repo}`;
-  const headers = {
-    ...auth(target.token),
-    Accept: "application/vnd.github+json",
-    "X-GitHub-Api-Version": "2022-11-28",
-  };
-  // Never publish to a private repo and never replace existing assets/releases implicitly.
-  const info = await request<{ private: boolean }>(ctx, base, {}, headers);
-  if (info.data.private) {
-    throw new Error("GitHub target repository must be public");
-  }
-  const { data: draft } = await request<GitHubRelease>(
-    ctx,
-    `${base}/releases`,
-    {
-      method: "POST",
-      ...json({
-        tag_name: target.tag ?? ctx.dataset.version,
-        name: ctx.dataset.title,
-        body: description(ctx.dataset),
-        draft: true,
-      }),
-    },
-    headers,
-  );
-  ctx.checkpoint(String(draft.id));
-  const uploadBase = draft.upload_url.split("{")[0];
-  if (!uploadBase || new URL(uploadBase).hostname !== "uploads.github.com") {
-    throw new Error("Invalid GitHub asset upload URL");
-  }
-  for (const file of ctx.files) {
-    await upload(
-      ctx,
-      `${uploadBase}?name=${encodeURIComponent(file.name)}`,
-      { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: bytes(file) },
-      headers,
-    );
-  }
-  const { data: published } = await request<GitHubRelease>(
-    ctx,
-    `${base}/releases/${draft.id}`,
-    { method: "PATCH", ...json({ draft: false }) },
-    headers,
-  );
-  return { status: "published", id: String(published.id), url: published.html_url };
-}
-
 interface ZenodoDeposit {
   id: number;
   doi?: string;

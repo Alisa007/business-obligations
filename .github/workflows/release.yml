@@ -282,6 +282,8 @@ jobs:
   publish-dataset:
     needs: [plan, publish, tag]
     if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.publish.result == 'success' || needs.tag.result == 'success') }}
+    permissions:
+      contents: write # checkpoint metadata only, on a separate branch
     uses: ./.github/workflows/publish-dataset.yml
     with:
       version: ${{ needs.plan.outputs.version }}
