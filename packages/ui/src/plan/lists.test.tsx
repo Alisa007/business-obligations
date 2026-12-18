@@ -72,7 +72,8 @@ describe("business-obligations-ui", () => {
         onFilters={() => undefined}
       />,
     );
-    expect(html.replace(/<[^>]+>|<!-- -->/g, "")).toContain(`All${String(items.length)}`);
+    const text = new DOMParser().parseFromString(html, "text/html").body.textContent ?? "";
+    expect(text).toContain(`All${String(items.length)}`);
   });
 
   it("shows compact levels in short, keeping every item and linking to the level", () => {
