@@ -41871,6 +41871,41 @@
           "on": "2026-12-16"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Apply for a Gilroy Home Occupation Permit",
+        "category": "permit",
+        "description": "Gilroy lists a Home Occupation Permit among its special zoning application forms. The Planning Division takes new applications through the city's online permit system, GO Permit. Call 408-846-0440 to ask whether your home business needs one. The page points to the city's planning fee schedule, effective July 1, 2026, and this record states no amount.",
+        "authority": "City of Gilroy Planning Division",
+        "sources": [
+          "gilroy-planning-apps"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
