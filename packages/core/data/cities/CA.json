@@ -9900,6 +9900,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Sign Long Beach's Home Occupation Standard Rules of Operation",
+        "category": "permit",
+        "description": "Long Beach publishes Home Occupation Standard Rules of Operation, a form where you pick a category and agree to the limits in zoning chapter 21.51. The limits include only residents working in the business, at most two; no visible sign; no outside storage; and storage of no more than 128 cubic feet. The garage cannot be used for the business, and visitors are capped at two an hour and eight a day. The form lists no fee.",
+        "authority": "City of Long Beach Planning Bureau",
+        "sources": [
+          "longbeach-hop"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
