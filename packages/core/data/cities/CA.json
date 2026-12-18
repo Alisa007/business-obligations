@@ -85103,32 +85103,33 @@
       },
       {
         "id": "residential-rent-registry",
-        "title": "Register covered San Pablo rental units and renew annually",
-        "category": "registration",
-        "authority": "City of San Pablo Rent Registry",
-        "description": "Register a covered residential rental unit within 30 days of renting, leasing, or offering it for occupancy, and renew the registration and pay the fee every year. The city's rental inspection certificate and business license are separate.",
+        "title": "Check San Pablo’s new rental filings and fee timing",
+        "category": "filing",
+        "authority": "City of San Pablo",
+        "description": "The City says it repealed the prior rent registry; do not send the old registration payment. Measure S has separate notice filings and unit fees: file covered termination notices with proof of service within three days, and by February 15, 2027 the same three-day rule extends to covered rent-increase and change-of-terms notices. The City says no program fee is due yet and expects collection on or after July 1, 2027. The rental inspection certificate remains separate.",
         "sources": [
-          "sanpabloca-80ffa"
+          "san-pablo-measure-s-current",
+          "san-pablo-previous-registry-repeal"
         ],
         "appliesWhen": {
           "all": [
             {
               "any": [
                 {
-                  "field": "naics",
-                  "op": "startsWith",
-                  "value": [
-                    "531110"
-                  ]
-                },
-                {
                   "field": "activities",
                   "op": "in",
                   "value": [
                     "residential-rental",
-                    "residential-property-leasing",
+                    "long-term-residential-rental",
                     "residential-rental-property",
-                    "long-term-residential-rental"
+                    "residential-property-leasing"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
                   ]
                 }
               ]
@@ -85144,7 +85145,7 @@
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-12",
+          "on": "2026-12-18",
           "level": "check"
         },
         "obligationType": "other"
@@ -85280,6 +85281,152 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "san-pablo-measure-s-rent-cap",
+        "title": "Check San Pablo’s rent rollback for a covered unit",
+        "category": "recordkeeping",
+        "authority": "City of San Pablo",
+        "description": "For units subject to the Measure S rent cap, the City says rent had to roll back from December 17, 2026. Use the rent charged July 1, 2025 or the initial rent for a later tenancy. Credit or refund only any excess collected for December 17 or later. The first annual increase is expected to take effect September 1, 2027. Check exemptions; single-family homes, condominiums and newer units may still have other tenant protections.",
+        "sources": [
+          "san-pablo-measure-s-current"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "residential-rental",
+                    "long-term-residential-rental",
+                    "residential-rental-property",
+                    "residential-property-leasing"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "531110"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "san-pablo-measure-s-tenant-safety-plan",
+        "title": "Check San Pablo tenant safety approval before permitted rental work",
+        "category": "permit",
+        "authority": "City of San Pablo",
+        "description": "For work requiring a permit at an occupied rental property covered by Measure S, get the City-approved tenant safety plan before beginning, except emergency repairs needed within 48 hours. For substantial renovation, also give the required written tenant notice at least 60 days before work. Check coverage and the City's required disclosure.",
+        "sources": [
+          "san-pablo-measure-s-current"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "field": "activities",
+                      "op": "in",
+                      "value": [
+                        "residential-rental",
+                        "long-term-residential-rental",
+                        "residential-rental-property",
+                        "residential-property-leasing"
+                      ]
+                    },
+                    {
+                      "field": "naics",
+                      "op": "startsWith",
+                      "value": [
+                        "531110"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "construction",
+                    "remodeling"
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "san-pablo-measure-s-short-term-rental",
+        "title": "Check San Pablo’s short-term rental license",
+        "category": "license",
+        "authority": "City of San Pablo",
+        "description": "Measure S limits short-term rental of fewer than 30 consecutive days to a primary residence and 90 nights per calendar year. Check the City’s registration and annual license before hosting. The City says registration opens January 1, 2027 without a charge until a licensing fee is adopted. Check lodging taxes separately.",
+        "sources": [
+          "san-pablo-measure-s-current"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
