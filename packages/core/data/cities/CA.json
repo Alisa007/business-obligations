@@ -2352,11 +2352,12 @@
         "title": "Apply for a Carlsbad business license",
         "category": "license",
         "authority": "City of Carlsbad Finance Department, Business License Office",
-        "description": "Get a city business license for covered activity in Carlsbad. This includes a business based in the city and outside businesses that conduct covered work in the city. Use the new license application; the anniversary-month schedule is for renewals.",
+        "description": "Apply before covered work, even if based outside Carlsbad. Pay the initial invoice when received after city approval. The state fee is $4.",
         "sources": [
           "carlsbadca-5e365",
           "ca-19984f",
-          "carlsbad-bl-qa"
+          "carlsbad-bl-qa",
+          "carlsbad-business-license-tips"
         ],
         "appliesWhen": {
           "field": "inUnincorporatedArea",
@@ -2368,7 +2369,7 @@
           "text": "Before starting covered business activity"
         },
         "verified": {
-          "on": "2026-12-13"
+          "on": "2026-12-18"
         },
         "obligationType": "business_license",
         "processingTime": "Approval takes about 4 to 6 weeks",
@@ -2381,11 +2382,14 @@
         "title": "Renew Carlsbad business license",
         "category": "filing",
         "authority": "City of Carlsbad Finance Department, Business License Office",
-        "description": "Under the municipal code the license tax is due annually in advance on the first day of the month the business was established; a 25% penalty applies 60 days after the due date and 50% after 90 days. A city license does not transfer to another owner. When the same licensee moves the business, ask the city about amending the license for the new location and verify zoning separately.",
+        "description": "The annual tax is due the first day of the anniversary month; penalties apply after 60 and 90 days. A license is not transferable. The seller must notify the city to close the license. For a move by the same owner, verify amendment and zoning.",
         "sources": [
           "ca-ee07c4",
           "ca-19984f",
-          "ca-3e7a85"
+          "ca-3e7a85",
+          "carlsbad-bl-qa",
+          "carlsbadca-5e365",
+          "carlsbad-business-license-tips"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
@@ -2394,7 +2398,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "A professional-service flat fee or a gross-receipts charge per $1,000 plus a $25 base fee, with a $34 minimum (Carlsbad Municipal Code 5.08)."
+          "note": "A professional-service flat fee or a gross-receipts charge per $1,000 plus a $25 base fee, with a $34 minimum (Carlsbad Municipal Code 5.08). Check the quote for the $4 state fee."
         },
         "penalty": {
           "basis": "percent",
@@ -2403,7 +2407,7 @@
         },
         "obligationType": "business_license",
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         }
       },
       {
@@ -5605,9 +5609,10 @@
         "title": "Renew Escondido business license",
         "category": "license",
         "authority": "City of Escondido Business License Office",
-        "description": "The license is valid for one year and renewed annually online; a missed renewal adds 25% per month, up to 100%.",
+        "description": "Renew annually online; late renewal adds 25% per month, capped at 100%. A move requires a new supplemental form, review and a $20 address-change fee.",
         "sources": [
-          "escondido-b8b64"
+          "escondido-b8b64",
+          "ca-c5ff35"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
@@ -5628,7 +5633,7 @@
         },
         "obligationType": "business_license",
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         }
       },
       {
@@ -5809,6 +5814,59 @@
           "level": "page_only"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "tobacco-retailer-license",
+        "title": "Obtain an Escondido tobacco retail license",
+        "category": "license",
+        "authority": "City of Escondido",
+        "description": "Get a separate city license for each tobacco-selling location. Renew it annually alongside, but separately from, the general business license.",
+        "sources": [
+          "escondido-tobacco-retail-faq",
+          "escondido-tobacco-license-ordinance"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "459991",
+                    "453991"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "tobacco-retail",
+                    "vape-retail",
+                    "nicotine-e-cigarette-retail",
+                    "nicotine-vape-retail"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 88
+        },
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -49760,18 +49818,18 @@
         "title": "Check the Poway business license rules",
         "category": "license",
         "authority": "Poway local licensing authority",
-        "description": "Poway's website has a page about business license. Confirm whether it applies to your work or premises, and any fee, with the city.",
+        "description": "Commercial premises and contractors working in Poway need a certificate. A home occupation permit substitutes for registration of the home business.",
         "sources": [
-          "poway-fea95"
+          "poway-fea95",
+          "poway-master-fee-schedule",
+          "poway-home-permit-faq"
         ],
         "schedule": {
           "frequency": "once"
         },
         "fee": {
           "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
+          "note": "$115 for a new certificate; the schedule lists a separate $35.44 SB 205 charge where applicable."
         },
         "penalty": {
           "basis": "not_stated",
@@ -49780,10 +49838,34 @@
           }
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "page_only"
+          "on": "2026-12-18"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "homeBased",
+                  "op": "!=",
+                  "value": true
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "23"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       },
       {
         "template": "city-ca-building-permit-2",
@@ -49792,10 +49874,36 @@
         ]
       },
       {
-        "template": "city-ca-home-occupation-permit",
+        "id": "home-occupation-permit",
+        "title": "Obtain and renew a Poway home occupation permit",
+        "category": "permit",
+        "authority": "City of Poway",
+        "description": "For a Poway home business, obtain this permit instead of a business certificate. Renew every two years using the expiration shown on your permit.",
         "sources": [
-          "poway-cb211"
-        ]
+          "poway-cb211",
+          "poway-home-permit-faq"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "obligationType": "home_occupation"
       },
       {
         "template": "city-ca-local-fire",
@@ -49860,16 +49968,45 @@
         "sources": [
           "poway-01d98",
           "ca-310299",
-          "poway-fea95"
+          "poway-fea95",
+          "poway-master-fee-schedule"
         ],
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-12",
-          "level": "page_only"
+          "on": "2026-12-18"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "homeBased",
+                  "op": "!=",
+                  "value": true
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "23"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "fee": {
+          "basis": "varies",
+          "note": "$20 city renewal fee; check applicable state charges."
+        }
       },
       {
         "id": "sidewalk-vending-permit",
