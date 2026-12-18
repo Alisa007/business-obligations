@@ -42210,6 +42210,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Read Encinitas's home occupation regulations",
+        "category": "permit",
+        "description": "Encinitas lists Home Occupation Regulations on its applications page, described as the regulations for conducting a business at a residence. Read them before you register a home business. The same page lists the Business Registration Application, required of any person or business that does business in the city. This record does not summarize the regulations or state a fee.",
+        "authority": "City of Encinitas",
+        "sources": [
+          "encinitas-apps-info"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
