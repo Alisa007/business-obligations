@@ -231,6 +231,16 @@ export const ACTIVITIES = [
   "ifta-qualified-fleet",
   "oil-spill-fee-covered-facility",
   "pawnbroker",
+  "california-harvest-timber-owner",
+  "california-mexico-diesel-carrier",
+  "california-motion-picture-postproduction",
+  "childhood-lead-fee-assessed",
+  "cigarette-tobacco-wholesaler",
+  "interstate-pipeline-gas-consumer",
+  "legacy-new-employment-credit",
+  "petroleum-underground-tank-owner",
+  "solid-waste-disposal-facility",
+  "volunteer-fire-department-sales",
 ] as const;
 
 export type Activity = (typeof ACTIVITIES)[number];
