@@ -136,8 +136,8 @@ const SPECS = {
   zip: zipCode("zip"),
   /** `undefined` means none chosen. */
   entityType: oneOf("type", ENTITY_TYPES),
-  /** NAICS code of the business, 2 to 6 digits (fewer while it is being typed), or "" for none. */
-  naics: text("naics", (raw) => (/^\d{1,6}$/.test(raw) ? raw : undefined)),
+  /** NAICS code of the business, 2 to 6 digits, or "" for none. */
+  naics: text("naics", (raw) => (/^\d{2,6}$/.test(raw) ? raw : undefined)),
   profession: oneOf("profession", PROFESSIONS),
   llcTaxClassification: oneOf("llcTax", LLC_TAX_CLASSIFICATIONS),
   /** False for a business that has not been formed yet (the default). */
