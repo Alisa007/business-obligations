@@ -96,7 +96,9 @@ function IndustryControl({ id }: { id: string }) {
       return;
     }
     void loadNaics().then((module) => {
-      if (version !== request.current) return;
+      if (version !== request.current) {
+        return;
+      }
       const known = module.naicsTitle(value);
       setTitle(known ?? "");
       setUnknown(known === undefined);
@@ -129,16 +131,22 @@ function IndustryControl({ id }: { id: string }) {
       return;
     }
     showSuggestions.current = true;
-    if ((!numeric && query.length < 2) || (numeric && query.length > 6)) return;
+    if ((!numeric && query.length < 2) || (numeric && query.length > 6)) {
+      return;
+    }
     void loadNaics().then((module) => {
-      if (version !== request.current) return;
+      if (version !== request.current) {
+        return;
+      }
       const name = numeric ? module.naicsTitle(query) : undefined;
       if (name !== undefined) {
         commit(query, name);
       } else {
         setUnknown(numeric && query.length >= 2);
       }
-      if (!showSuggestions.current) return;
+      if (!showSuggestions.current) {
+        return;
+      }
       const matches = module.searchNaics(query, 6);
       setResults(matches);
       // Enter must never silently select a narrower industry when the user typed an incomplete/unknown number.
@@ -164,7 +172,9 @@ function IndustryControl({ id }: { id: string }) {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       const step = event.key === "ArrowDown" ? 1 : results.length - 1;
-      setActive(active < 0 ? (event.key === "ArrowDown" ? 0 : results.length - 1) : (active + step) % results.length);
+      setActive(
+        active < 0 ? (event.key === "ArrowDown" ? 0 : results.length - 1) : (active + step) % results.length,
+      );
     } else if (event.key === "Enter") {
       event.preventDefault();
       const chosen = active >= 0 ? results.at(active) : undefined;
