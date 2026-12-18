@@ -29203,6 +29203,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-permit",
+        "title": "Submit a home occupation checklist in Santa Monica",
+        "category": "permit",
+        "description": "Santa Monica says a business run from your residence needs a business license application along with a home occupation checklist, and a business license is required for every home occupation. Review the home occupation regulations in the municipal code first. After the unit processes your application, it emails payment instructions, then routes the application to city departments for review. The city denies a license if the submission does not meet local, county or state rules. This record states no fee amount.",
+        "authority": "City of Santa Monica Business License Unit",
+        "sources": [
+          "santamonica-home-bl"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-17",
+          "level": "page_only"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
