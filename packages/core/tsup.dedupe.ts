@@ -360,6 +360,47 @@ export function packedMessages(texts: readonly (string | null)[]): string {
       }
     }
   }
+  // Use nearby, non-adjacent entries for longer endings that gzip can no longer reach.
+  if (texts.length >= 3000) {
+    const minimum = 48;
+    const recent = new Map<string, number>();
+    const digits = (n: number) => n.toString(36).padStart(2, "0");
+    const encoded = texts.map((text, i) => {
+      const value = text ?? "";
+      const prefix = prefixes[i]! >= 8 && prefixes[i]! < 1296 ? prefixes[i]! : 0;
+      const key = value.slice(-minimum);
+      const previousIndex = value.length >= minimum ? recent.get(key) : undefined;
+      if (value.length >= minimum) {
+        recent.set(key, i);
+      }
+      const offset = previousIndex === undefined ? 0 : i - previousIndex;
+      const prior = previousIndex === undefined ? "" : (texts[previousIndex] ?? "");
+      const limit = Math.min(value.length - prefix, prior.length, 1295);
+      let suffix = 0;
+      if (offset > 0 && offset < 1296 && limit >= minimum) {
+        suffix = minimum;
+        while (suffix < limit && value.at(-suffix - 1) === prior.at(-suffix - 1)) {
+          suffix++;
+        }
+      }
+      const middle = value.slice(prefix, value.length - suffix);
+      const front = prefix ? `^${digits(prefix)}` : "";
+      const end = suffix ? `@${digits(offset)}${digits(suffix)}` : middle.startsWith("@") ? "@" : "";
+      return front + end + middle;
+    });
+    const packed = `(()=>{let out=[];for(let s of ${js(encoded.join(separator))}.split(${js(separator)})){
+      let a=0,b=0,d=0;
+      if(s[0]==="^"){a=parseInt(s.slice(1,3),36);s=s.slice(3);}
+      if(s[0]==="@"){
+        if(s[1]==="@")s=s.slice(1);
+        else {d=parseInt(s.slice(1,3),36);b=parseInt(s.slice(3,5),36);s=s.slice(5);}
+      }
+      out.push((a?out.at(-1).slice(0,a):"")+s+(b?out.at(-d).slice(-b):""));
+    }return out;})()`;
+    if (gzipSync(packed).length < bytes) {
+      smallest = packed;
+    }
+  }
   return smallest;
 }
 

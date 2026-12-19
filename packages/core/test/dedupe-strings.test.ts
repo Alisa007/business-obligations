@@ -191,6 +191,23 @@ describe("shared locale bundle order", () => {
     expect(runInNewContext(packed)).toEqual(entries);
   });
 
+  it("round-trips endings repeated beyond gzip's lookback, including literal markers", () => {
+    let state = 17;
+    const noise = () => {
+      state = (1664525 * state + 1013904223) >>> 0;
+      return state.toString(36);
+    };
+    const endings = Array.from({ length: 900 }, () => Array.from({ length: 18 }, noise).join(""));
+    const entries: (string | null)[] = Array.from({ length: 3600 }, (_, i) => {
+      const label = Array.from({ length: 9 }, noise).join("");
+      const ending = endings[i % endings.length]!;
+      return i % 41 === 0 ? null : (i % 31 === 0 ? "@mañana " : label) + ending;
+    });
+    const packed = packedMessages(entries);
+    expect(packed).toContain("out.at(-d)");
+    expect(runInNewContext(packed)).toEqual(entries.map((entry) => entry ?? ""));
+  });
+
   it("round-trips packed URL keys and values, including delimiters and Unicode", () => {
     const registry = orderStringRegistry({
       formulario: "https://example.gov/formulario?name=muñoz",
