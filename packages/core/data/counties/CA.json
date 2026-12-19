@@ -84,27 +84,49 @@
         "title": "Check the building and construction permit (Alameda County)",
         "category": "permit",
         "authority": "County of Alameda",
-        "description": "The state's CalGOLD permit database lists a building and construction permit for Alameda County. It covers the unincorporated area; inside a city, ask the city.",
+        "description": "Use the county permit portal for covered construction or changes of use at an unincorporated address. Verify the address before applying for building inspection.",
         "sources": [
-          "ca-da7a4f"
+          "alameda-county-building-direct"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "236",
+                "237",
+                "238"
+              ]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": [
+                "new_construction",
+                "addition",
+                "alteration",
+                "demolition"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement"
+              ]
+            }
           ]
         },
         "schedule": {
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "building_permit"
+        "obligationType": "building_permit",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "alameda.local-zoning",
@@ -1796,25 +1818,70 @@
         "title": "Check the building and construction permit (Contra Costa County)",
         "category": "permit",
         "authority": "County of Contra Costa",
-        "description": "The state's CalGOLD permit database lists a building and construction permit for Contra Costa County. It covers the unincorporated area; inside a city, ask the city.",
+        "description": "The county handles building permits in unincorporated areas and in Clayton, Hercules, Lafayette, Moraga and Orinda. Those five municipalities handle their own planning approvals.",
         "sources": [
-          "contracosta-b0e9e"
+          "contra-costa-county-building-direct"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "236",
+                    "237",
+                    "238"
+                  ]
+                },
+                {
+                  "field": "projectTypes",
+                  "op": "in",
+                  "value": [
+                    "new_construction",
+                    "addition",
+                    "alteration",
+                    "demolition"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "tenant-improvement"
+                  ]
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "field": "inUnincorporatedArea",
+                  "op": "!=",
+                  "value": false
+                },
+                {
+                  "field": "city",
+                  "op": "in",
+                  "value": [
+                    "Clayton",
+                    "Hercules",
+                    "Lafayette",
+                    "Moraga",
+                    "Orinda"
+                  ]
+                }
+              ]
+            }
           ]
         },
         "schedule": {
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "building_permit"
       },
@@ -4184,27 +4251,49 @@
         "title": "Check the building and construction permit (Kings County)",
         "category": "permit",
         "authority": "County of Kings",
-        "description": "The state's CalGOLD permit database lists a building and construction permit for Kings County. It covers the unincorporated area; inside a city, ask the city.",
+        "description": "For unincorporated addresses, use Kings County’s permit center to check building permit status and arrange inspections. For an incorporated address, check its city’s process.",
         "sources": [
-          "ca-f635f8"
+          "kings-county-building-direct"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "236",
+                "237",
+                "238"
+              ]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": [
+                "new_construction",
+                "addition",
+                "alteration",
+                "demolition"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement"
+              ]
+            }
           ]
         },
         "schedule": {
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "building_permit"
+        "obligationType": "building_permit",
+        "requiresUnincorporatedLocation": true
       },
       {
         "template": "county-ca-local-hazmat",
@@ -8072,10 +8161,10 @@
         "id": "nevada.local-air",
         "title": "Check the air district permit (Nevada County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Northern Sierra",
-        "description": "The state's CalGOLD permit database lists a air district permit for Nevada County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Northern Sierra Air Quality Management District",
+        "description": "Check Northern Sierra Air Quality Management District permits before installing, changing or operating equipment that can emit pollutants. Use the district’s permit and exemption guidance.",
         "sources": [
-          "ncuaqmd-b505d"
+          "northern-sierra-air-permit-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -8092,8 +8181,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -9170,10 +9259,10 @@
         "id": "local-air",
         "title": "Check the air district permit (Plumas County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Northern Sierra",
-        "description": "The state's CalGOLD permit database lists a air district permit for Plumas County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Northern Sierra Air Quality Management District",
+        "description": "Check Northern Sierra Air Quality Management District permits before installing, changing or operating equipment that can emit pollutants. Use the district’s permit and exemption guidance.",
         "sources": [
-          "ncuaqmd-b505d"
+          "northern-sierra-air-permit-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -9190,8 +9279,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -9379,10 +9468,10 @@
         "id": "riverside.local-air",
         "title": "Check the air district permit (Riverside County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): South Coast",
-        "description": "The state's CalGOLD permit database lists a air district permit for Riverside County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Applicable local air district",
+        "description": "Identify the air district for the equipment address before applying. South Coast AQMD and Mojave Desert AQMD cover different parts of these counties; use the state district lookup, not the county name alone.",
         "sources": [
-          "aqmd-c3cc5"
+          "carb-air-districts-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -9399,8 +9488,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -9978,27 +10067,49 @@
         "title": "Check the building and construction permit (Sacramento County)",
         "category": "permit",
         "authority": "County of Sacramento",
-        "description": "The state's CalGOLD permit database lists a building and construction permit for Sacramento County. It covers the unincorporated area; inside a city, ask the city.",
+        "description": "The county Building Division issues permits only in unincorporated areas. Use its online permit portal for covered commercial work, including tenant improvements.",
         "sources": [
-          "planning-3e3f5"
+          "sacramento-county-building-direct"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "236",
+                "237",
+                "238"
+              ]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": [
+                "new_construction",
+                "addition",
+                "alteration",
+                "demolition"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement"
+              ]
+            }
           ]
         },
         "schedule": {
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "building_permit"
+        "obligationType": "building_permit",
+        "requiresUnincorporatedLocation": true
       },
       {
         "template": "county-ca-local-zoning-2",
@@ -10743,10 +10854,10 @@
         "id": "san-bernardino.local-air",
         "title": "Check the air district permit (San Bernardino County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): South Coast",
-        "description": "The state's CalGOLD permit database lists a air district permit for San Bernardino County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Applicable local air district",
+        "description": "Identify the air district for the equipment address before applying. South Coast AQMD and Mojave Desert AQMD cover different parts of these counties; use the state district lookup, not the county name alone.",
         "sources": [
-          "aqmd-c3cc5"
+          "carb-air-districts-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -10763,8 +10874,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -11782,17 +11893,17 @@
         "id": "local-zoning",
         "title": "Check the land use and zoning approval (San Francisco County)",
         "category": "permit",
-        "authority": "City & County of San Francisco",
-        "description": "The state's CalGOLD permit database lists a land use and zoning approval for San Francisco County. It covers the unincorporated area; inside a city, ask the city.",
+        "authority": "San Francisco Planning",
+        "description": "Check the proposed business use at the address with San Francisco Planning before signing a lease. A change of use can need approvals even if the space was already a business.",
         "sources": [
-          "sfplanning-56622"
+          "sf-business-zoning-direct"
         ],
         "schedule": {
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "zoning"
       },
@@ -14461,10 +14572,10 @@
         "id": "local-air",
         "title": "Check the air district permit (Sierra County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Northern Sierra",
-        "description": "The state's CalGOLD permit database lists a air district permit for Sierra County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Northern Sierra Air Quality Management District",
+        "description": "Check Northern Sierra Air Quality Management District permits before installing, changing or operating equipment that can emit pollutants. Use the district’s permit and exemption guidance.",
         "sources": [
-          "ncuaqmd-b505d"
+          "northern-sierra-air-permit-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -14481,8 +14592,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -15192,10 +15303,10 @@
         "id": "solano.local-air",
         "title": "Check the air district permit (Solano County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Yolo/Solano",
-        "description": "The state's CalGOLD permit database lists a air district permit for Solano County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Applicable local air district",
+        "description": "Use the equipment address to identify the district. Bay Area AQMD covers western Solano County; Yolo-Solano AQMD covers eastern Solano County. Check the applicable district’s equipment permit rules.",
         "sources": [
-          "ysaqmd-377c8"
+          "carb-air-districts-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -15212,8 +15323,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -17065,10 +17176,10 @@
         "id": "local-air",
         "title": "Check the air district permit (Tuolumne County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Tuolomne County",
-        "description": "The state's CalGOLD permit database lists a air district permit for Tuolumne County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Tuolumne County Air Pollution Control District",
+        "description": "Check the county Air District permit for covered stationary equipment or processes. State Air Resources Board rules govern portable and other mobile emission sources separately.",
         "sources": [
-          "ca-b43895"
+          "tuolumne-stationary-air-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -17085,8 +17196,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -17286,27 +17397,49 @@
         "title": "Check the building and construction permit (Ventura County)",
         "category": "permit",
         "authority": "County of Ventura",
-        "description": "The state's CalGOLD permit database lists a building and construction permit for Ventura County. It covers the unincorporated area; inside a city, ask the city.",
+        "description": "Ventura County Building and Safety issues permits for covered work at unincorporated sites. The county also checks required clearances from other agencies before issuing the permit.",
         "sources": [
-          "ca-bf5233"
+          "ventura-county-building-direct"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "236",
+                "237",
+                "238"
+              ]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": [
+                "new_construction",
+                "addition",
+                "alteration",
+                "demolition"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement"
+              ]
+            }
           ]
         },
         "schedule": {
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "building_permit"
+        "obligationType": "building_permit",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "ventura.local-food-health",
