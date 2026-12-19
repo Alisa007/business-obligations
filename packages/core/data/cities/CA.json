@@ -2125,6 +2125,7 @@
         "authority": "City of Burbank Building & Safety Division",
         "description": "Burbank issues occupancy certificates after applicable inspection and permit conditions are met. If you need an early temporary certificate, identify the use, such as stocking or training, and describe any partial area in the city application. Wait for the issued approval and follow its stated use and expiration; renew before expiration if continued temporary use is approved.",
         "sources": [
+          "burbank-2026-27-occupancy-certificate-fees",
           "burbankca-2cd47",
           "ca-791852"
         ],
@@ -2133,9 +2134,9 @@
         },
         "fee": {
           "basis": "varies",
-          "note": {
-            "ref": "the-fee-is-set-in-the-city-s"
-          }
+          "min": 469.37,
+          "max": 533.08,
+          "note": "Temporary or standard certificate; temporary approvals also require a bond."
         },
         "penalty": {
           "basis": "not_stated",
@@ -2143,7 +2144,11 @@
             "ref": "no-penalty-amount-for-occupying-without-a"
           }
         },
-        "obligationType": "certificate_of_occupancy"
+        "obligationType": "certificate_of_occupancy",
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        }
       },
       {
         "id": "burbank-ca.lodging-tax-guide",
@@ -7035,6 +7040,7 @@
         "description": "Fresno uses a Home Occupation Zone Clearance form. It asks for the address, hours, the square footage of the home and of the space used for the business, resident and non-resident employees, and customers per day. The form says the business space may not exceed 25% of the home's floor area, that home changes may need other permits, that Health Department approval may be required, and that you must also get a city tax certificate. The form does not state a fee.",
         "authority": "City of Fresno Development and Resource Management Department",
         "sources": [
+          "fresno-planning-zone-clearance-timing",
           "fresno-hop"
         ],
         "appliesWhen": {
@@ -7055,13 +7061,14 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-17",
-          "level": "page_only"
+          "level": "page_only",
+          "on": "2026-12-19"
         },
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "processingTime": "Up to 14 business days from acceptance."
       },
       {
         "template": "city-ca-local-fire",
@@ -17294,6 +17301,7 @@
         "authority": "City of Sacramento Special Event Services",
         "description": "File a complete Special Event Permit application at least 60 days before the event and no more than one year ahead. This covers organized gatherings of more than 50 on public streets, sidewalks or alleys, and park events with at least 200 attendees, public admission, alcohol or covered amplified sound. A qualifying residents-only block party uses a different application.",
         "sources": [
+          "sacramento-2026-27-special-event-packet",
           "ca-9ec9ba"
         ],
         "appliesWhen": {
@@ -17332,9 +17340,14 @@
         },
         "verified": {
           "level": "check",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
-        "obligationType": "other"
+        "obligationType": "other",
+        "fee": {
+          "basis": "varies",
+          "min": 55,
+          "note": "Nonrefundable application fee; permit and service charges are separate."
+        }
       },
       {
         "id": "event-waste-diversion-report",
@@ -17378,6 +17391,7 @@
         "authority": "City of Sacramento Revenue and Planning Divisions",
         "description": "Submit the city’s Home Occupation Permit application with the Business Operations Tax Certificate application for a business run from a Sacramento residence. Planning reviews the home permit; the tax certificate is a separate requirement.",
         "sources": [
+          "sacramento-july-2026-administrative-permit-fees",
           "ca-957808",
           "ca-9fd94b"
         ],
@@ -17400,12 +17414,16 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "flat",
+          "amount": 333
+        }
       },
       {
         "id": "truck-vending-local-approval",
@@ -22749,6 +22767,7 @@
         "authority": "City of Temecula Planning Division",
         "description": "If the business operates from your Temecula residence, complete the Home Occupation Form and submit it with your city business license application. Use the home occupation application packet rather than the commercial site or outside contractor packet.",
         "sources": [
+          "temecula-2026-27-user-fee-schedule",
           "ca-107515"
         ],
         "appliesWhen": {
@@ -22770,7 +22789,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "home_occupation",
         "supersedes": [
@@ -22778,7 +22797,8 @@
         ],
         "fee": {
           "basis": "flat",
-          "amount": 59
+          "amount": 20,
+          "note": "One-time permit; license fees are separate."
         }
       },
       {
@@ -22820,6 +22840,7 @@
         "authority": "Temecula City Government",
         "description": "Temecula Planning classifies covered private-site temporary uses as minor or major. Submit the application packet and supporting documents at least 30 days before the event. Check any separate Riverside County temporary food approval and other permits that may apply.",
         "sources": [
+          "temecula-2026-27-user-fee-schedule",
           "ca-2e521f"
         ],
         "appliesWhen": {
@@ -22844,9 +22865,15 @@
         },
         "verified": {
           "level": "check",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
-        "obligationType": "other"
+        "obligationType": "other",
+        "fee": {
+          "basis": "varies",
+          "min": 78,
+          "max": 316,
+          "note": "Minor or major events; nonprofit rates differ."
+        }
       },
       {
         "id": "temecula-str-restriction",
@@ -28788,6 +28815,8 @@
         "authority": "City of Redding City Clerk",
         "description": "Redding requires a business license application and payment; home-based businesses also submit a Home Occupation Affidavit. The city application lists an annual base rate of $50 for retail/wholesale/miscellaneous businesses plus employee-based charges, with category-specific fees.",
         "sources": [
+          "files-2267e",
+          "redding-fy-2026-27-master-fees",
           "files-c81f0",
           "ca-d84500"
         ],
@@ -28801,14 +28830,14 @@
           "amount": 50
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
+          "basis": "percent",
+          "rate": 10,
+          "note": "Per month, capped at 50% of the license fee."
         },
         "obligationType": "business_license",
         "verified": {
-          "on": "2026-12-16"
+          "level": "page_only",
+          "on": "2026-12-19"
         }
       },
       {
@@ -46335,6 +46364,39 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "template": "city-ca-home-occupation-permit-2",
+        "description": "File the Home Occupation Permit with the business license application for a covered Gardena residence.",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "sources": [
+          "gardena-adopted-july-2026-user-fees",
+          "gardena-home-occupation-code"
+        ],
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 134
+        },
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -65169,6 +65231,7 @@
         "authority": "City of Oroville Planning Division",
         "description": "Use the City’s home occupation application with its Certificate of Occupancy and Business License packet for a business based at an Oroville residence. These are City forms, not the county permit for an unincorporated address.",
         "sources": [
+          "oroville-adopted-2026-27-service-fees",
           "orovilleca-66bc2"
         ],
         "appliesWhen": {
@@ -65187,17 +65250,33 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "varies",
+          "min": 136,
+          "max": 272,
+          "note": "Low impact or moderate impact; technology fee extra."
+        }
       },
       {
         "template": "city-ca-local-fire",
         "sources": [
+          "oroville-adopted-2026-27-service-fees",
           "orovilleca-932a4"
-        ]
+        ],
+        "fee": {
+          "basis": "flat",
+          "amount": 100,
+          "note": "Initial business life-safety inspection; $50 if reinspected."
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        }
       },
       {
         "template": "city-ca-building-permit",

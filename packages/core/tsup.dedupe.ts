@@ -405,6 +405,61 @@ export function packedMessages(texts: readonly (string | null)[]): string {
   return smallest;
 }
 
+/** Reference recurring phrases across the gzip window; retain the original packing when it is smaller. */
+export function packMessagePhrases(texts: readonly (string | null)[], original: string): string {
+  const marker = "\u0001";
+  if (texts.length < 800 || texts.length >= 3000 || texts.some((text) => text?.includes(marker))) {
+    return original;
+  }
+  const counts = new Map<string, number>();
+  for (const text of texts) {
+    if (!text) {
+      continue;
+    }
+    const words = [...text.matchAll(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)];
+    for (const [start, first] of words.entries()) {
+      for (let length = 2; length <= 6 && start + length <= words.length; length++) {
+        const last = words[start + length - 1]!;
+        const phrase = text.slice(first.index, last.index + last[0].length);
+        if (phrase.length >= 12 && phrase.length <= 100) {
+          counts.set(phrase, (counts.get(phrase) ?? 0) + 1);
+        }
+      }
+    }
+  }
+  // Score repetitions before reserving a single ASCII digit per dictionary entry.
+  const score = ([p, n]: [string, number]) => (p.length - 3) * n - p.length;
+  const ranked = [...counts].filter(([, n]) => n >= 5).sort((a, b) => score(b) - score(a));
+  const alphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const encoded = texts.map((text) => text ?? "");
+  const phrases: string[] = [];
+  let best = original;
+  let bytes = gzipSync(best).length;
+  for (const [phrase] of ranked.slice(0, 1400)) {
+    const pattern = new RegExp(phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+    if (encoded.reduce((n, text) => n + (text.match(pattern)?.length ?? 0), 0) < 6) {
+      continue;
+    }
+    const token = marker + alphabet[phrases.length]!;
+    for (let i = 0; i < encoded.length; i++) {
+      encoded[i] = encoded[i]!.replace(pattern, () => token);
+    }
+    phrases.push(phrase);
+    if (phrases.length === 24 || phrases.length === 48) {
+      const compact = `(()=>{const d=${JSON.stringify(phrases)},a=${js(alphabet)};return ${packedMessages(encoded)}.map(s=>s.replace(/\\x01([0-9A-Za-z])/g,(_,k)=>d[a.indexOf(k)]));})()`;
+      const size = gzipSync(compact).length;
+      if (size < bytes) {
+        best = compact;
+        bytes = size;
+      }
+      if (phrases.length === 48) {
+        break;
+      }
+    }
+  }
+  return best;
+}
+
 /** Pair both bundles under a shared ordering, choosing a compact ordering for both compressed arrays. */
 export function compactMessagePair(
   english: Readonly<Record<string, string>>,
@@ -488,7 +543,16 @@ export function compactMessagePair(
     );
   }
   const candidates = orderingChoices.map((ordering) => pack(orderMessageIds(english, ordering)));
-  return candidates.reduce((best, next) => (next.size < best.size ? next : best));
+  const best = candidates.reduce((best, next) => (next.size < best.size ? next : best));
+  const en = packMessagePhrases(
+    best.ids.map((id) => english[id]!),
+    best.en,
+  );
+  const es = packMessagePhrases(
+    best.ids.map((id) => reference[id]?.text ?? null),
+    best.es,
+  );
+  return { ids: best.ids, en, es, size: gzipSync(en).length + gzipSync(es).length };
 }
 
 /**

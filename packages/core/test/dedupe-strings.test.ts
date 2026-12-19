@@ -13,6 +13,7 @@ import {
   MIN_LENGTH,
   orderMessageIds,
   packedMessages,
+  packMessagePhrases,
   packedRegistry,
   plainRegistry,
   orderStringRegistry,
@@ -169,6 +170,14 @@ describe("shared locale bundle order", () => {
     };
     const pair = compactMessagePair(en, es);
     expect(stringsOf([runInNewContext(pair.en), runInNewContext(pair.es)])).toEqual(stringsOf([en, es]));
+  });
+
+  it("keeps a literal phrase-marker byte as text", () => {
+    const texts = Array.from({ length: 800 }, (_, i) => `Consulta de planificación municipal número ${i}`);
+    texts[0] = "Literal \u0001a and café";
+    const original = packedMessages(texts);
+    expect(packMessagePhrases(texts, original)).toBe(original);
+    expect(runInNewContext(original)).toEqual(texts);
   });
 
   it("keeps delimiter collisions and missing messages intact", () => {

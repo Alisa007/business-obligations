@@ -5,6 +5,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+- California: verify permit fees, Redding late charges and Fresno home zoning turnaround.
+
 - California: separate event organizer permits from vendor licenses in ten cities.
 
 - California: clarify eight district air-permit paths, Alameda fire-plan intake, and Coalinga lodging-tax registration.
