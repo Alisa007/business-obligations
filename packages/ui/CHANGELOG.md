@@ -4,6 +4,17 @@ All notable changes to `business-obligations-ui` are documented here.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-19
+
+### Added
+
+- **naics:** support valid partial industry codes
+- **ui:** add shared filter bar and refresh tabs, what-if and header
+
+### Fixed
+
+- **security:** resolve code scanning alerts and vulnerable dependencies
+
 ## [0.14.2] - 2026-12-16
 
 ### Added

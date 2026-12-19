@@ -67,15 +67,18 @@ function setPath(target: Record<string, unknown>, path: string, value: unknown):
   if (keys.some((key) => key === "__proto__" || key === "constructor" || key === "prototype")) {
     throw new TypeError("Unsafe rule patch path");
   }
+  // An own property is defined rather than assigned, so a prototype setter can never run.
+  const write = (object: object, key: string, next: unknown) =>
+    Object.defineProperty(object, key, { value: next, writable: true, enumerable: true, configurable: true });
   let cur = target;
   for (const k of keys.slice(0, -1)) {
     const next = Object.hasOwn(cur, k) ? cur[k] : undefined;
     if (typeof next !== "object" || next === null) {
-      cur[k] = {};
+      write(cur, k, {});
     }
     cur = cur[k] as Record<string, unknown>;
   }
-  cur[keys[keys.length - 1]!] = value;
+  write(cur, keys[keys.length - 1]!, value);
 }
 
 /** Evaluation context: the date and the set of changes in force for the current `evaluate` call. */

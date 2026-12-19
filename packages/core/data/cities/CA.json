@@ -1967,6 +1967,43 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "berkeley-certificate-of-occupancy",
+        "title": "Check whether your Berkeley project needs a certificate of occupancy",
+        "authority": "City of Berkeley Building and Safety Division",
+        "description": "Berkeley issues a separate certificate for new buildings and for changes in use or occupancy classification. For other additions and alterations, the approved final inspection on the job card serves as the certificate. A new tenant alone is not listed as a trigger.",
+        "sources": [
+          "berkeley-occupancy-guideline"
+        ],
+        "category": "permit",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "industry",
+              "op": "!=",
+              "value": "transportation"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-18"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -2721,6 +2758,44 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "carlsbad.certificate-of-occupancy",
+        "title": "Check whether your Carlsbad project needs a certificate of occupancy",
+        "authority": "Carlsbad Building Division",
+        "description": "Carlsbad requires a certificate for new buildings and for tenant improvements or additions that change the use or occupancy group. Request it with form B-35 after final inspection; a passed inspection alone is not approval to occupy. Allow two weeks.",
+        "sources": [
+          "carlsbad-occupancy-form",
+          "carlsbad-building-code"
+        ],
+        "category": "permit",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "industry",
+              "op": "!=",
+              "value": "transportation"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-18"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -20426,6 +20501,30 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "business-location-zoning",
+        "title": "Confirm zoning for your San Mateo business location",
+        "category": "permit",
+        "authority": "City of San Mateo Planning Division",
+        "description": "Before you sign a lease, confirm that the city's zoning allows your business at the address. Ask the Planning Division to confirm the use and discuss any construction. City zoning applies inside San Mateo, not county zoning.",
+        "sources": [
+          "san-mateo-starting-a-business"
+        ],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once",
+          "text": "Before signing a lease"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-18"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -24265,7 +24364,8 @@
         "description": "Get the certificate before conducting any business, trade or profession within city limits, including work in the city by a business based elsewhere. It is a tax certificate, so get any zoning or other approval you need first.",
         "sources": [
           "visalia-5ac8a",
-          "visalia-f7012"
+          "visalia-f7012",
+          "ca-497952"
         ],
         "schedule": {
           "frequency": "once",
@@ -24273,12 +24373,39 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "Set in the city's Business Tax brochure by business type."
+          "note": "The business tax depends on the business type and is invoiced after approval. The application fee is separate."
         },
         "verified": {
-          "on": "2026-12-10"
+          "on": "2026-12-18"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "business-tax-application-fee",
+        "title": "Pay the Visalia business tax application fee",
+        "category": "payment",
+        "authority": "City of Visalia Business Tax Division",
+        "description": "Pay this fee when you submit a new application. It is not the full cost of the certificate: the city invoices the business tax after Planning approves the application. The city's brochure also lists a $4 state accessibility fee on applications and renewals; ask whether it is added.",
+        "sources": [
+          "ca-497952"
+        ],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once",
+          "text": "When you submit the application"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 26.5
+        },
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "obligationType": "other"
       },
       {
         "id": "business-tax-certificate",
@@ -40058,9 +40185,10 @@
         "title": "Register for a Palo Alto Business Registry Certificate",
         "category": "license",
         "authority": "City of Palo Alto Business Registry",
-        "description": "Most businesses with fixed commercial premises in Palo Alto must register within 30 days of starting. Some, including transitory or virtual businesses, instead file a no-fee annual exemption. Confirm the first-year charge with the city. This is separate from the quarterly square-footage tax.",
+        "description": "Most businesses with fixed commercial premises in Palo Alto must register within 30 days of starting. The city publishes a $54 annual fee, including a $4 state fee, but does not say whether a first registration is prorated, so confirm the first-year charge. Some businesses, including those with less than one full-time-equivalent employee, file a no-fee exemption each year. This is separate from the quarterly business tax.",
         "sources": [
-          "paloalto-01adc"
+          "paloalto-01adc",
+          "palo-alto-business-registry-faq"
         ],
         "appliesWhen": {
           "field": "homeBased",
@@ -40072,9 +40200,14 @@
           "text": "Within 30 days of starting business"
         },
         "verified": {
-          "on": "2026-12-10"
+          "on": "2026-12-18"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "exemptions": [
+          "Home-based, transitory and virtual businesses",
+          "Businesses and nonprofits with less than one full-time-equivalent employee, including the owner",
+          "Religious organizations with no ancillary business on site"
+        ]
       },
       {
         "id": "business-registry-renewal",
@@ -40103,7 +40236,7 @@
           "note": "$25 after April 30 and another $25 after May 30."
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         },
         "obligationType": "other"
       },
@@ -40454,6 +40587,47 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "palo-alto-use-and-occupancy",
+        "title": "Get a Palo Alto certificate of use and occupancy for a new tenancy",
+        "authority": "Palo Alto Planning and Development Services",
+        "description": "Palo Alto requires a new certificate for each change of occupancy, business name or tenant, even with no building work. Apply with site and floor plans and pay the one-time fee. Code exceptions include work that needs no building permit and unfinished shell space.",
+        "sources": [
+          "palo-alto-use-occupancy-form",
+          "palo-alto-use-occupancy-code"
+        ],
+        "fee": {
+          "basis": "varies"
+        },
+        "category": "permit",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "industry",
+              "op": "!=",
+              "value": "transportation"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-18"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -50525,18 +50699,20 @@
         "title": "Check the Poway business license rules",
         "category": "license",
         "authority": "Poway local licensing authority",
-        "description": "Commercial premises and contractors working in Poway need a certificate. A home occupation permit substitutes for registration of the home business.",
+        "description": "Commercial premises and contractors working in Poway need a certificate. A home occupation permit substitutes for registration of the home business. Keep the certificate posted or immediately available at fixed premises; keep it immediately available without a fixed site.",
         "sources": [
           "poway-fea95",
           "poway-master-fee-schedule",
-          "poway-home-permit-faq"
+          "poway-home-permit-faq",
+          "poway-certificate-display",
+          "poway-fee-waiver-faq"
         ],
         "schedule": {
           "frequency": "once"
         },
         "fee": {
           "basis": "varies",
-          "note": "$115 for a new certificate; the schedule lists a separate $35.44 SB 205 charge where applicable."
+          "note": "New: $363 in Poway or $309 outside Poway, plus $4 state fee and, if applicable, $30 SB 205 administration. Qualifying in-city businesses can check the one-time waiver."
         },
         "penalty": {
           "basis": "not_stated",
@@ -50545,7 +50721,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-18"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license",
         "appliesWhen": {
@@ -50588,7 +50764,8 @@
         "description": "For a Poway home business, obtain this permit instead of a business certificate. Renew every two years using the expiration shown on your permit.",
         "sources": [
           "poway-cb211",
-          "poway-home-permit-faq"
+          "poway-home-permit-faq",
+          "poway-master-fee-schedule"
         ],
         "appliesWhen": {
           "all": [
@@ -50608,15 +50785,47 @@
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-18"
+          "on": "2026-12-19"
         },
-        "obligationType": "home_occupation"
+        "obligationType": "home_occupation",
+        "fee": {
+          "basis": "flat",
+          "amount": 163,
+          "note": "Includes the state fee. Renewal every two years costs $39 including the state fee."
+        }
       },
       {
-        "template": "city-ca-local-fire",
+        "id": "local-fire",
+        "title": "Check the Poway fire prevention rules",
+        "category": "permit",
+        "authority": "City of Poway",
+        "description": "For covered commercial premises, Poway Fire performs an initial inspection after the new Business Certificate is issued.",
         "sources": [
+          "poway-initial-fire-inspection",
           "ca-92c982"
-        ]
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       },
       {
         "template": "city-ca-grading-permit",
@@ -50671,18 +50880,19 @@
         "title": "Renew the Poway business certificate through city online services",
         "category": "filing",
         "authority": "Poway local licensing authority",
-        "description": "For an unchanged business, use the city's online business certificate renewal and check the expiration shown on your certificate. If the ownership, location or type of business changes, verify the right filing with the city. A regulatory license or home occupation permit is separate; check its own requirements.",
+        "description": "For an unchanged business, use the city's online business certificate renewal and check the expiration shown on your certificate. Apply for a new certificate if ownership, location or type of business changes; the new term is at most 24 months. A regulatory license or home occupation permit is separate; check its own requirements.",
         "sources": [
           "poway-01d98",
           "ca-310299",
           "poway-fea95",
-          "poway-master-fee-schedule"
+          "poway-master-fee-schedule",
+          "poway-business-certificate-code"
         ],
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-18"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license",
         "appliesWhen": {
@@ -50712,7 +50922,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "$20 city renewal fee; check applicable state charges."
+          "note": "$94 city renewal fee plus $4 state fee and, if applicable, $30 SB 205 administration."
         }
       },
       {
@@ -50743,6 +50953,183 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "poway-sign-permits",
+        "title": "Check Poway’s sign permits",
+        "category": "permit",
+        "authority": "City of Poway",
+        "description": "Permanent signs need sign and building permits. Most temporary signs need a temporary sign permit; temporary banners are limited to 75 days per calendar year.",
+        "sources": [
+          "poway-compliance"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "poway-tenant-review",
+        "title": "Check Poway tenant improvement review",
+        "category": "permit",
+        "authority": "City of Poway",
+        "description": "Ask Building before tenant work. A change of use can trigger building improvements even if you planned no construction.",
+        "sources": [
+          "poway-compliance"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement",
+                "business-relocation"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "poway-food-discharge",
+        "title": "Check Poway’s food wastewater discharge permit",
+        "category": "permit",
+        "authority": "City of Poway",
+        "description": "Work with Wastewater on a city Food Establishment Wastewater Discharge Permit and periodic inspections. This is separate from County food health approval.",
+        "sources": [
+          "poway-fewd"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "foodService",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "poway-food-truck-license",
+        "title": "Check Poway’s food truck license and staff cards",
+        "category": "license",
+        "authority": "City of Poway",
+        "description": "Ordinary vending requires a solicitor’s license and a card per worker, not a business certificate. Approved City park events use a business certificate and insurance; at private rentals, serve only the rental group. Check the certificate for catering. The County permit is separate.",
+        "sources": [
+          "poway-food-truck-faq",
+          "poway-regulatory-licenses",
+          "poway-master-fee-schedule"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "food-truck"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": "Adopted schedule: license $257 new or $203 renewal; each card $148 new or $121 renewal."
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "poway-event-tup",
+        "title": "Check Poway’s temporary use permit for events",
+        "category": "permit",
+        "authority": "City of Poway",
+        "description": "Food truck event organizers need a Temporary Use Permit. For a business parking-lot event, submit at least 15 days ahead; vendor credentials are separate.",
+        "sources": [
+          "poway-compliance",
+          "poway-food-truck-faq",
+          "poway-temporary-use-form"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "food-event-organizer",
+                "event-organizer",
+                "special-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },

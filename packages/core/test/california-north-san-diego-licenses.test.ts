@@ -14,14 +14,14 @@ const p = (city: string, patch: Partial<BusinessProfile> = {}): BusinessProfile 
 });
 
 const cases = [
-  ["Poway", "Check the Poway business license rules", false, "fee", "$115", "$115", "Master-Fee-Schedule"],
+  ["Poway", "Check the Poway business license rules", false, "fee", "$363", "$363", "Master-Fee-Schedule"],
   [
     "Poway",
     "Check the Poway business license rules",
     false,
     "fee",
-    "$35.44 SB 205",
-    "$35,44 por SB 205",
+    "$30 SB 205",
+    "$30 por trámite de SB 205",
     "Master-Fee-Schedule",
   ],
   [
@@ -29,8 +29,8 @@ const cases = [
     "Renew the Poway business certificate through city online services",
     false,
     "fee",
-    "$20",
-    "$20",
+    "$94",
+    "$94",
     "Master-Fee-Schedule",
   ],
   [
