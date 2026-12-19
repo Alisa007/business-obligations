@@ -36395,6 +36395,42 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "commercial-fire-plan-check",
+        "title": "Route Alameda fire plans through the Permit Center",
+        "category": "permit",
+        "authority": "City of Alameda Permit Center",
+        "description": "For tenant improvements needing fire plan review, submit fire permits through the city Permit Center. It routes plans for review; the Fire Department handles inspections.",
+        "sources": [
+          "alameda-fire-plan-check",
+          "alamedaca-088a4"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement",
+                "retail-tenant-improvement-review"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -73602,6 +73638,49 @@
           "level": "page_only"
         },
         "obligationType": "encroachment_permit"
+      },
+      {
+        "id": "coalinga-lodging-registration",
+        "title": "Register to collect Coalinga lodging tax",
+        "category": "registration",
+        "authority": "City of Coalinga",
+        "description": "Register with the city tax administrator within 15 days of starting hotel operations. Collect tax on taxable stays from the start.",
+        "sources": [
+          "coalinga-tot-penalty-code",
+          "gocodebook-e05ed"
+        ],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
+          "basis": "free"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "lodging_tax",
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "721110",
+                "721191"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "hotel",
+                "motel",
+                "bed-and-breakfast"
+              ]
+            }
+          ]
+        }
       }
     ]
   },

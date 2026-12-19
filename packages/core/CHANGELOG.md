@@ -5,6 +5,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+- California: clarify eight district air-permit paths, Alameda fire-plan intake, and Coalinga lodging-tax registration.
+
 ## [0.26.0] - 2026-12-19
 
 - California county zoning checks no longer appear for businesses inside incorporated cities (#470). The Census place table was rebuilt, so far more cities are recognised as incorporated.

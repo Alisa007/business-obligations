@@ -446,6 +446,31 @@ export function compactMessagePair(
       }),
     );
   const orderingChoices = [reference, {}, folded, stemmed, byLength(140)];
+  if (Object.keys(english).length >= 800 && Object.keys(english).length < 3000) {
+    // Try finer length groups in midsize topics, keeping the smallest paired layout.
+    orderingChoices.push(
+      ...(
+        [
+          [30, false],
+          [150, false],
+          [25, true],
+          [30, true],
+        ] as const
+      ).map(([width, both]) =>
+        Object.fromEntries(
+          Object.keys(english).map((id) => {
+            const value = reference[id]?.text ?? english[id]!;
+            const key = fold(value)
+              .replace(/\d[\d,.]*/g, "#")
+              .replace(/[^a-z#]+/g, " ")
+              .trim();
+            const length = both ? (value.length + english[id]!.length) / 2 : value.length;
+            return [id, { text: String(Math.floor(length / width)).padStart(2, "0") + key }];
+          }),
+        ),
+      ),
+    );
+  }
   if (Object.keys(english).length >= 3000) {
     orderingChoices.push(...[72, 100, 180, 240].map(byLength));
     orderingChoices.push(

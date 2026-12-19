@@ -889,28 +889,42 @@
         "id": "local-air",
         "title": "Check the air quality rules (Amador County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Amador County",
-        "description": "The website of Amador County has a page about air quality. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "authority": "Amador Air District",
+        "description": "Use the district’s construction application for covered installations or modifications. Use its separate transfer form for an active operating permit when ownership or control changes.",
         "sources": [
-          "amadorcounty-cf4cc"
+          "ca-524f9c"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "31",
-            "32",
-            "33",
-            "8111",
-            "8123"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
           ]
         },
         "schedule": {
-          "frequency": "once"
+          "frequency": "per_event"
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -3582,10 +3596,9 @@
         "title": "Check air permits for a stationary source in Imperial County",
         "category": "permit",
         "authority": "Imperial County APCD",
-        "description": "CARB identifies Imperial County APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "Rule 201 requires construction and operating approval for covered equipment. Display the operating permit or accepted identification, or keep it accessible as the rule allows.",
         "sources": [
-          "ca-52eed3",
-          "ca-3cc860"
+          "imperial-air-permit-rule"
         ],
         "appliesWhen": {
           "any": [
@@ -3617,7 +3630,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -4086,10 +4099,10 @@
         "title": "Check air permits for a stationary source in Kern County",
         "category": "permit",
         "authority": "Eastern Kern APCD or San Joaquin Valley APCD",
-        "description": "CARB identifies Eastern Kern APCD or San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "Use the equipment address to choose a district. San Joaquin Valley covers western Kern, including Bakersfield; Eastern Kern covers the eastern area.",
         "sources": [
-          "ca-52eed3",
-          "ca-3cc860"
+          "carb-air-districts-direct",
+          "kern-carb-district-boundary"
         ],
         "appliesWhen": {
           "any": [
@@ -4121,7 +4134,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -6556,10 +6569,9 @@
         "title": "Check air permits for a stationary source in Mendocino County",
         "category": "permit",
         "authority": "Mendocino County AQMD",
-        "description": "CARB identifies Mendocino County AQMD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "Check with the district before modifying or moving permitted equipment. For new covered operations, secure construction approval before work and show compliance for the operating permit.",
         "sources": [
-          "ca-52eed3",
-          "ca-3cc860"
+          "mendocino-air-permitting"
         ],
         "appliesWhen": {
           "any": [
@@ -6591,7 +6603,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -8454,28 +8466,42 @@
         "id": "orange.local-air",
         "title": "Check the air district permit (Orange County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): South Coast",
-        "description": "The state's CalGOLD permit database lists a air district permit for Orange County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "South Coast AQMD",
+        "description": "Check South Coast Rule 219 before installing covered equipment. Even some permit-exempt equipment must be filed under Rule 222.",
         "sources": [
-          "aqmd-c3cc5"
+          "ca-989b27"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "31",
-            "32",
-            "33",
-            "8111",
-            "8123"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
           ]
         },
         "schedule": {
-          "frequency": "once"
+          "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "level": "page_only",
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -11620,10 +11646,9 @@
         "title": "Check air permits for a stationary source in San Diego County",
         "category": "permit",
         "authority": "San Diego County APCD",
-        "description": "CARB identifies San Diego County APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "For a new unit built under a valid Authority to Construct, notify the District in writing before operating. Under Rule 24, that authority then serves as a temporary operating permit.",
         "sources": [
-          "ca-52eed3",
-          "ca-3cc860"
+          "san-diego-air-temporary-operation"
         ],
         "appliesWhen": {
           "any": [
@@ -11655,7 +11680,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -17658,10 +17683,9 @@
         "title": "Check air permits for a stationary source in Ventura County",
         "category": "permit",
         "authority": "Ventura County APCD",
-        "description": "CARB identifies Ventura County APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "Under Rule 10, certain small or medium sources moving equipment no more than five miles within Ventura County, without higher emissions, apply directly for a Permit to Operate.",
         "sources": [
-          "ca-52eed3",
-          "ca-3cc860"
+          "ventura-air-permit-rule"
         ],
         "appliesWhen": {
           "any": [
@@ -17693,7 +17717,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -17865,28 +17889,43 @@
         "id": "local-air",
         "title": "Check the air quality rules (Yolo County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Yolo/Solano",
-        "description": "The website of Yolo County has a page about air quality. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "authority": "Yolo-Solano AQMD",
+        "description": "Get construction approval first if required. When authorized work is complete, submit the District’s notification card to apply for authority to operate.",
         "sources": [
-          "yolocounty-01299"
+          "yolo-solano-stationary-permits",
+          "yolo-solano-permit-notice"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "31",
-            "32",
-            "33",
-            "8111",
-            "8123"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
           ]
         },
         "schedule": {
-          "frequency": "once"
+          "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "page_only"
+          "level": "page_only",
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
