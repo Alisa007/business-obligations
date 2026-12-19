@@ -413,8 +413,8 @@ export function compactMessagePair(
   const pack = (ids: string[]) => {
     const en = packedMessages(ids.map((id) => english[id]!));
     const es = packedMessages(ids.map((id) => reference[id]?.text ?? null));
-    // Loading Spanish pulls both arrays; prioritize the tighter Spanish bundle.
-    return { ids, en, es, size: gzipSync(en).length + gzipSync(es).length * 3 };
+    // The Spanish entry loads both arrays, so minimize their combined gzip bytes.
+    return { ids, en, es, size: gzipSync(en).length + gzipSync(es).length };
   };
   const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const folded = Object.fromEntries(

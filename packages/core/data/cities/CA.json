@@ -42332,7 +42332,8 @@
         "authority": "City of Porterville",
         "description": "Use Porterville’s city return and remit the tax by the end of the month after each quarter unless the city assigns a shorter reporting period. Use the city tax administrator’s instructions, not a county lodging return.",
         "sources": [
-          "codelibrary-caa6b"
+          "codelibrary-caa6b",
+          "porterville-lodging-penalty-code"
         ],
         "appliesWhen": {
           "any": [
@@ -42359,10 +42360,12 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "10% of late tax, another 10% if it is still unpaid after 30 days, plus 0.5% interest a month. Fraud can add 25%."
         },
         "verified": {
-          "on": "2026-12-11",
+          "on": "2026-12-19",
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
@@ -42456,6 +42459,231 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "porterville-occupancy",
+        "title": "Check Porterville’s certificate of occupancy",
+        "description": "For commercial premises, check allowed use with Planning and ask Building whether a certificate of occupancy or a tenant improvement permit is needed before opening.",
+        "authority": "City of Porterville",
+        "category": "permit",
+        "sources": [
+          "porterville-start-guide"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "all": [
+                {
+                  "field": "homeBased",
+                  "op": "!=",
+                  "value": true
+                },
+                {
+                  "field": "industry",
+                  "op": "!=",
+                  "value": "transportation"
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "porterville-sign",
+        "title": "Check Porterville’s sign permit",
+        "description": "Get Building Division approval before installing or altering a nonexempt sign. Check exemptions and whether the work needs a building permit.",
+        "authority": "City of Porterville",
+        "category": "permit",
+        "sources": [
+          "porterville-sign-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "sign_permit"
+      },
+      {
+        "id": "porterville-row",
+        "title": "Check Porterville’s public right-of-way agreement",
+        "description": "If an awning, sign or fixture projects over the public right-of-way, check whether a City Council encroachment agreement is required before installing it.",
+        "authority": "City of Porterville",
+        "category": "permit",
+        "sources": [
+          "porterville-encroachment-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "right-of-way-work"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "encroachment_permit"
+      },
+      {
+        "id": "porterville-sidewalk",
+        "title": "Check Porterville’s sidewalk vending permit",
+        "description": "Get a city sidewalk vending permit before vending on public sidewalks. Food vendors must also obtain applicable Tulare County mobile food approval.",
+        "authority": "City of Porterville",
+        "category": "permit",
+        "sources": [
+          "porterville-vending-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "sidewalk-vending",
+                "sidewalk-vendor"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "porterville-outdoor-sale",
+        "title": "Check Porterville’s temporary outdoor sale approval",
+        "description": "Ask Planning about a Temporary Use Permit for covered outdoor sales. Ordinary temporary sales have separate limits from seasonal sales and extended events.",
+        "authority": "City of Porterville",
+        "category": "permit",
+        "sources": [
+          "porterville-temporary-use-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "porterville-lodging-registration",
+        "title": "Register for Porterville lodging tax",
+        "description": "Register within 30 days of opening a covered hotel and post the certificate. Collect the tax from the start; the registration window does not delay collection.",
+        "authority": "City of Porterville",
+        "category": "registration",
+        "sources": [
+          "porterville-lodging-registration-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "721110",
+                    "721191"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "hotel",
+                    "motel",
+                    "bed-and-breakfast"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax"
       }
     ]
   },

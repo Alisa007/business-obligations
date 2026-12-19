@@ -3135,12 +3135,15 @@
       {
         "template": "county-ca-building-permit",
         "sources": [
-          "county-bp-glenn"
+          "glenn-building-primary"
         ],
+        "requiresUnincorporatedLocation": true,
         "verified": {
-          "on": "2026-12-17",
-          "level": "search_excerpt"
-        }
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "description": "Check project zoning with Glenn County Planning before submitting a building permit to the County Building Division.",
+        "authority": "Glenn County Building Division"
       }
     ]
   },
@@ -4785,12 +4788,15 @@
       {
         "template": "county-ca-building-permit",
         "sources": [
-          "county-bp-lassen"
+          "lassen-building-primary"
         ],
+        "requiresUnincorporatedLocation": true,
         "verified": {
-          "on": "2026-12-17",
-          "level": "search_excerpt"
-        }
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "description": "Use Lassen County’s online building portal for electrical, mechanical, plumbing or roofing permits. Use the county application instructions for other work.",
+        "authority": "Lassen County Building Division"
       }
     ]
   },
@@ -9290,17 +9296,18 @@
         "id": "local-fire",
         "title": "Check the fire inspection or permit (Plumas County)",
         "category": "permit",
-        "authority": "Eastern Plumas Rural Fire District",
-        "description": "The state's CalGOLD permit database lists a fire inspection or permit for Plumas County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Fire authority serving the project address",
+        "description": "Look up your address or parcel on the Plumas County fire district map. Some properties are outside a district. Confirm the applicable authority before applying.",
         "sources": [
-          "eprfpd-84dd4"
+          "plumas-fire-primary",
+          "plumas-fire-parcel-primary"
         ],
         "schedule": {
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "fire_permit"
       },
