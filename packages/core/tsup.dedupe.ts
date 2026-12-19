@@ -99,6 +99,50 @@ export function orderStringRegistry(values: Record<string, string>): Record<stri
 }
 
 /**
+ * In a large local JSON document, replace its most repeated keys with short tokens
+ * before embedding the JSON string. Expand the keys before parsing so the original
+ * objects, order, and values are restored without a second object traversal.
+ */
+export function compactJsonKeys(doc: unknown, dense: string): string {
+  const marker = /"\$([0-9a-z]+)":/g;
+  const counts = new Map<string, number>();
+  const walk = (value: unknown, key: (name: string) => string): unknown => {
+    if (Array.isArray(value)) {
+      return value.map((entry) => walk(entry, key));
+    }
+    if (value && typeof value === "object") {
+      return Object.fromEntries(Object.entries(value).map(([name, item]) => [key(name), walk(item, key)]));
+    }
+    return value;
+  };
+  walk(doc, (name) => {
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+    return name;
+  });
+  // All alias-like keys in the input, including those in nested objects, are reserved.
+  if ([...counts.keys()].some((name) => /^\$[0-9a-z]+$/.test(name))) {
+    return js(dense);
+  }
+  const keys = [...counts]
+    .filter(([name, count]) => name.length >= 3 && count >= 8)
+    .sort(([a, x], [b, y]) => y - x || (a < b ? -1 : a > b ? 1 : 0))
+    .slice(0, 50)
+    .map(([key]) => key);
+  if (keys.length === 0) {
+    return js(dense);
+  }
+  const aliases = new Map(keys.map((key, i) => [key, `$${i.toString(36)}`]));
+  const packed = JSON.stringify(walk(doc, (key) => aliases.get(key) ?? key));
+  // This exact round trip also handles delimiter-like text inside JSON strings,
+  // integer property ordering, and any future unusual keys conservatively.
+  const keyStrings = keys.map((key) => `${JSON.stringify(key)}:`);
+  const restored = packed.replace(marker, (_, index: string) => keyStrings[parseInt(index, 36)]!);
+  return restored === dense
+    ? `(k=>${js(packed)}.replace(${marker},(_,i)=>k[parseInt(i,36)]))(${js(keyStrings)})`
+    : js(dense);
+}
+
+/**
  * Bundles the local city, county, source and shared template/text data as `hydrate(JSON.parse("..."), table)`, where the table holds the long
  * strings that repeat across those files (fee sentences, filing notes, source links). Each string is then stored once
  * instead of once per place, which shrinks the bundles and the files a consumer downloads.
@@ -146,7 +190,8 @@ export function compactLocalData(root: string): Plugin {
               ? orderStringRegistry(doc as Record<string, string>)
               : undefined;
           const data = encode(registry ?? doc, await load());
-          const payload = js(JSON.stringify(data));
+          const dense = JSON.stringify(data);
+          const payload = js(dense);
           const hydrateImport = `import { hydrate } from ${js(path.join(root, "src/data/hydrate.ts"))};`;
           const original = [
             hydrateImport,
@@ -154,6 +199,16 @@ export function compactLocalData(root: string): Plugin {
             `export default /* @__PURE__ */ hydrate(JSON.parse(${payload}), table);`,
           ].join("\n");
           const candidates = [original];
+          // The extra decoder and replacement pass only pay off for the largest records.
+          if (dense.length >= 1_000_000 && !registry) {
+            candidates.push(
+              [
+                hydrateImport,
+                `import table from ${js(TABLE_MODULE)};`,
+                `export default /* @__PURE__ */ hydrate(JSON.parse(${compactJsonKeys(data, dense)}), table);`,
+              ].join("\n"),
+            );
+          }
           if (sourceFile && registry) {
             candidates.push(
               packedRegistry(registry),

@@ -44175,9 +44175,10 @@
         "title": "Renew a La Mesa business license at the end of its term",
         "category": "payment",
         "authority": "La Mesa local licensing authority",
-        "description": "Renew at 12 months even without notice. Moving or changing offerings needs a new application; in-city commercial moves need Fire and Development approval. Close the account in writing at no charge if you cease business or leave the city.",
+        "description": "Renew at 12 months even without notice. Moving or changing offerings needs a new application; in-city commercial moves need Fire and Development approval. Close the account in writing at no charge if you cease business or leave the city. The term starts on the projected business start date; the notice lists a payment date 30 days after expiration.",
         "sources": [
-          "cityoflamesa-c13ac"
+          "cityoflamesa-c13ac",
+          "la-mesa-application-tips"
         ],
         "schedule": {
           "frequency": "ongoing"
@@ -44186,7 +44187,7 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-18"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license",
         "fee": {
@@ -44351,6 +44352,228 @@
         },
         "verified": {
           "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-mesa-tobacco-retail",
+        "title": "Get a La Mesa tobacco retail license",
+        "category": "license",
+        "authority": "City of La Mesa",
+        "description": "The city license is separate from the state license. Apply to renew 30 days before expiration.",
+        "sources": [
+          "la-mesa-tobacco-app",
+          "la-mesa-tobacco-packet"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "tobacco-retail"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "459991"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 500
+        },
+        "verified": {
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-mesa-solicitor",
+        "title": "Get a La Mesa solicitor license",
+        "category": "license",
+        "authority": "City of La Mesa",
+        "description": "Residential solicitors need the city license and a Police Live Scan. The annual investigation fee is $137 in addition to the base license fee.",
+        "sources": [
+          "la-mesa-solicitor-app"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "solicitor",
+                "door-to-door-sales"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-mesa-outdoor-dining",
+        "title": "Check La Mesa’s outdoor dining permits",
+        "category": "permit",
+        "authority": "City of La Mesa",
+        "description": "For sidewalk dining, use the City permit portal even for former temporary seating. On private property, use the Special Permit route.",
+        "sources": [
+          "la-mesa-dining"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "food-service",
+                    "cafe"
+                  ]
+                },
+                {
+                  "field": "industry",
+                  "op": "==",
+                  "value": "restaurant"
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "72251"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-mesa-cannabis-local",
+        "title": "Check La Mesa’s cannabis business approval",
+        "category": "license",
+        "authority": "City of La Mesa",
+        "description": "Medicinal retail, cultivation and manufacturing require a conditional use permit. Adult-use retail is authorized only at a Measure U retail site and needs separate city licensing.",
+        "sources": [
+          "la-mesa-cannabis-businesses"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "cannabis",
+                    "commercial-cannabis"
+                  ]
+                },
+                {
+                  "field": "industry",
+                  "op": "==",
+                  "value": "cannabis"
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-mesa-cannabis-tax",
+        "title": "Check La Mesa’s cannabis tax form",
+        "category": "filing",
+        "authority": "City of La Mesa",
+        "description": "Use the city form for your activity. Adult-use retail pays 4% of gross receipts; cultivation is assessed by canopy area.",
+        "sources": [
+          "la-mesa-cannabis-tax"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "cannabis",
+                    "commercial-cannabis"
+                  ]
+                },
+                {
+                  "field": "industry",
+                  "op": "==",
+                  "value": "cannabis"
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-19",
           "level": "check"
         },
         "obligationType": "other"
@@ -61162,6 +61385,164 @@
         },
         "verified": {
           "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "lemon-grove-tobacco-retail",
+        "title": "Get a Lemon Grove tobacco retail license",
+        "category": "license",
+        "authority": "City of Lemon Grove",
+        "description": "Get a license for each site, in addition to the business license. Renew 30 to 60 days before expiration; late renewal suspends the license.",
+        "sources": [
+          "lemon-grove-tobacco-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "tobacco-retail"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "459991"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "lemon-grove-cannabis-tax",
+        "title": "File Lemon Grove’s cannabis business tax statement",
+        "category": "filing",
+        "authority": "City of Lemon Grove",
+        "description": "File and pay by the end of the next month, or the next day City Hall is open if month-end is a weekend or city holiday. Retail pays 5% of gross receipts; do not charge it separately.",
+        "sources": [
+          "lemon-grove-cannabis-tax",
+          "lemon-grove-cannabis-ordinance"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "cannabis",
+                    "commercial-cannabis"
+                  ]
+                },
+                {
+                  "field": "industry",
+                  "op": "==",
+                  "value": "cannabis"
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "lemon-grove-temp-use",
+        "title": "Check Lemon Grove’s temporary use permit",
+        "category": "permit",
+        "authority": "City of Lemon Grove",
+        "description": "For a temporary commercial use such as a lot sale, use Planning. More than two events in 12 months may require a minor use permit.",
+        "sources": [
+          "lemon-grove-temp-use-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "lemon-grove-community-event",
+        "title": "Check Lemon Grove’s community event permit",
+        "category": "permit",
+        "authority": "City of Lemon Grove",
+        "description": "For covered events on city streets or city property, apply to Recreation. Other required permits are separate.",
+        "sources": [
+          "lemon-grove-community-event-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "public-event",
+                "event-organizer"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-19",
           "level": "check"
         },
         "obligationType": "other"

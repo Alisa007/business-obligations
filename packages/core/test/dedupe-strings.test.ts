@@ -7,6 +7,7 @@ import { stringsOf, type Translation } from "../src/locales/messages";
 import {
   buildTable,
   compactMessagePair,
+  compactJsonKeys,
   encode,
   MIN_COUNT,
   MIN_LENGTH,
@@ -124,6 +125,26 @@ describe("shared string table for local data", () => {
         }
       }
     }
+  });
+});
+
+describe("compact key aliases", () => {
+  it("restores the exact JSON bytes, including strings that resemble keys", () => {
+    const doc = Array.from({ length: 20 }, (_, i) => ({
+      description: `some "description": text "$0": ${i} and ñ`,
+      condition: { description: "nested", items: [{ description: "more" }] },
+    }));
+    const dense = JSON.stringify(doc);
+    const expression = compactJsonKeys(doc, dense);
+    expect(expression).toContain(".replace(");
+    expect(runInNewContext(expression)).toBe(dense);
+  });
+
+  it("falls back without rewriting reserved keys", () => {
+    const doc = { $0: "literal", list: Array.from({ length: 12 }, () => ({ description: "example" })) };
+    const dense = JSON.stringify(doc);
+    expect(compactJsonKeys(doc, dense)).not.toContain(".replace(");
+    expect(runInNewContext(compactJsonKeys(doc, dense))).toBe(dense);
   });
 });
 
