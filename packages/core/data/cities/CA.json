@@ -263,6 +263,7 @@
         },
         "fee": {
           "basis": "varies",
+          "min": 40,
           "note": "The FY 2026–27 processing fee is $40 for new licenses, renewals and changes, in addition to the applicable tax."
         },
         "penalty": {
@@ -2073,6 +2074,7 @@
         },
         "fee": {
           "basis": "varies",
+          "min": 130.7,
           "note": "FY 2026–27: $130.70 basic annual tax per location for ordinary in-city classes, plus the applicable employee or other levy. Special classes use separate schedules."
         },
         "penalty": {
@@ -3196,7 +3198,12 @@
           "on": "2026-12-17",
           "level": "page_only"
         },
-        "obligationType": "fire_permit"
+        "obligationType": "fire_permit",
+        "fee": {
+          "basis": "varies",
+          "min": 45,
+          "note": "Annual fee by building size: $45 for 1 to 1,000 square feet, $65 for 1,001 to 5,000, $90 for 5,001 to 10,000 and $135 above that."
+        }
       },
       {
         "id": "cv-sign",
@@ -4134,7 +4141,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -4877,7 +4886,12 @@
           "on": "2026-12-17",
           "level": "page_only"
         },
-        "obligationType": "fire_permit"
+        "obligationType": "fire_permit",
+        "fee": {
+          "basis": "varies",
+          "min": 453,
+          "note": "New occupancy or business inspection by size: $453 under 10,000 square feet, $680 for 10,000 to 20,000, $906 for 20,001 to 45,000 and $1,133 above. An annual fire code permit is a flat $264."
+        }
       }
     ]
   },
@@ -6037,7 +6051,12 @@
           "on": "2026-12-17",
           "level": "page_only"
         },
-        "obligationType": "fire_permit"
+        "obligationType": "fire_permit",
+        "fee": {
+          "basis": "varies",
+          "min": 150,
+          "note": "The fee list shows $150 in a column marked current and $349 in a column marked new, with no date for either."
+        }
       },
       {
         "id": "tobacco-retailer-license",
@@ -10866,7 +10885,8 @@
           "finance-d84ed",
           "finance-08765",
           "ca-5014ed",
-          "la-mytaxla-renewal"
+          "la-mytaxla-renewal",
+          "la-avoid-penalties"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
@@ -10877,10 +10897,10 @@
           "note": "A rate per $1,000 of gross receipts set by business type, for example $1.01 for child care; contractors pay $153 on the first $60,000 and $1.01 per $1,000 above it."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
+          "basis": "percent",
+          "rate": 40,
+          "percentPerMonth": 5,
+          "note": "5% of the tax on the first day of each of the first four months late, plus 20% after four months, 40% in all. Interest is charged on the tax; check the current rate."
         },
         "verified": {
           "on": "2026-12-16"
@@ -12041,6 +12061,7 @@
         },
         "fee": {
           "basis": "varies",
+          "min": 66.3,
           "note": "For July 2026 through June 2027 the standard renewal is $66.30 including the state CASp fee. Extra inspections or discounts can change the total."
         },
         "penalty": {
@@ -13596,7 +13617,12 @@
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "flat",
+          "amount": 107.1,
+          "note": "Zoning Clearance for Business License, from the 2026 to 2027 planning fee schedule."
+        }
       },
       {
         "id": "oakland-oakland-new-commercial-location-2027",
@@ -16299,7 +16325,12 @@
           "level": "page_only",
           "on": "2026-12-16"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "percent",
+          "rate": 75,
+          "note": "A new business owes 30% of the tax 60 days after it starts, 50% at 90 days and 75% at 120 days."
+        }
       },
       {
         "id": "business-tax-certificate",
@@ -21144,7 +21175,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -24684,7 +24717,12 @@
           "on": "2026-12-16",
           "level": "check"
         },
-        "obligationType": "fire_permit"
+        "obligationType": "fire_permit",
+        "fee": {
+          "basis": "flat",
+          "amount": 82,
+          "note": "Per operational permit listed in the California Fire Code, per year; no more than three permits per facility."
+        }
       }
     ]
   },
@@ -25832,7 +25870,8 @@
         "description": "For a covered business in a Pasadena residence, obtain the Home Occupation Permit approval through Code Compliance before obtaining the city business license. The city’s Finance instructions also call for signed permission from the property owner.",
         "authority": "City of Pasadena Code Compliance",
         "fee": {
-          "basis": "varies",
+          "basis": "flat",
+          "amount": 28,
           "note": "The FY 2027 schedule lists $28 for the initial home occupation permit and inspection application; the license tax is separate."
         },
         "sources": [
@@ -26913,6 +26952,7 @@
         },
         "fee": {
           "basis": "varies",
+          "min": 50,
           "note": "$50 annual minimum, with rates based on gross receipts for higher-volume businesses."
         },
         "penalty": {
@@ -26973,7 +27013,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -27332,7 +27374,8 @@
         },
         "obligationType": "other",
         "fee": {
-          "basis": "varies",
+          "basis": "flat",
+          "amount": 335,
           "note": "The city fee schedule lists $335 for the special operation application and investigation for cabarets and public dances, separate from business tax. The fee is generally nonrefundable."
         }
       },
@@ -27606,7 +27649,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -28040,6 +28085,7 @@
         },
         "fee": {
           "basis": "varies",
+          "min": 25,
           "note": "A $25 application fee plus an amount by classification and gross receipts set in the municipal code fee schedules."
         },
         "penalty": {
@@ -29474,7 +29520,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 30,
+          "note": "Late payment adds 15% of the unpaid tax, and another 15% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -29689,7 +29737,8 @@
           "santamonica-27275",
           "ca-a4fc13",
           "ca-095bf6",
-          "ca-a8aceb"
+          "ca-a8aceb",
+          "santamonica-fees-2627"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
@@ -29697,9 +29746,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
+          "note": "2026-27 new applicants pay a minimum license tax of $75 ($50 for delivery, $150 for event planners and promoters, $250 for taxis), plus a $4 state CASp fee and a $44.85 processing fee. In-city businesses may also pay a zoning conformance review fee: $75.45 for residential, if applicable, or $125.75 for commercial. Regulatory permits cost extra."
         },
         "penalty": {
           "basis": "not_stated",
@@ -31846,6 +31893,7 @@
         },
         "fee": {
           "basis": "varies",
+          "min": 210.06,
           "note": "The city lists a $210.06 minimum business license fee. A Home Occupation Permit and other approvals are separate."
         },
         "penalty": {
@@ -33558,6 +33606,7 @@
         },
         "fee": {
           "basis": "varies",
+          "min": 90,
           "note": "From July 1, 2026 the full schedule applies: $90 annual registration plus category-specific employee, unit or floor-area charges. Do not use the prior year’s half-rate phase-in."
         },
         "penalty": {
@@ -37847,7 +37896,12 @@
           "on": "2026-12-18",
           "level": "check"
         },
-        "obligationType": "other"
+        "obligationType": "other",
+        "fee": {
+          "basis": "flat",
+          "amount": 60,
+          "note": "Annual administration fee per device, collected through the tester when the result is submitted."
+        }
       }
     ]
   },
@@ -39983,7 +40037,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -42689,7 +42745,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -44908,7 +44966,12 @@
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "flat",
+          "amount": 280.13,
+          "note": "$257 plus a 9% administrative fee, from the city's business license fee list. The list shows no date."
+        }
       }
     ]
   },
@@ -45942,11 +46005,13 @@
         "title": "Obtain a Santee business license or tax certificate",
         "category": "license",
         "authority": "Santee local licensing authority",
-        "description": "Obtain a Santee license before working in the city, even if based outside. Residents operating from home apply for a home occupation license.",
+        "description": "Obtain a Santee license before working in the city, even if based outside. Residents operating from home apply for a home occupation license. The City also lists residential rentals with four or more units. Allow about two weeks for in-city review; complete out-of-city applications can be approved upon receipt. Carry the license when working without fixed premises.",
         "sources": [
           "ca-33a24e",
           "santee-fy27-fees",
-          "ca-bfc7b2"
+          "ca-bfc7b2",
+          "santee-starting-guide",
+          "santee-license-display-code"
         ],
         "schedule": {
           "frequency": "once"
@@ -45956,7 +46021,7 @@
           "note": "Since July 2026: $114 for a new standard license or $61 for home occupation, including the $4 state fee."
         },
         "verified": {
-          "on": "2026-12-18"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license"
       },
@@ -46087,6 +46152,275 @@
         "verified": {
           "level": "check",
           "on": "2026-12-16"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "santee-home-license-paperwork",
+        "title": "Prepare Santee’s home occupation documents",
+        "category": "permit",
+        "authority": "City of Santee",
+        "description": "Include the signed home occupation rules sheet with the city license application. Renters or other nonowners also submit property-owner authorization.",
+        "sources": [
+          "ca-bfc7b2",
+          "santee-home-rules-sheet"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "home_occupation"
+      },
+      {
+        "id": "santee-home-food",
+        "title": "Check Santee’s home food licensing route",
+        "category": "permit",
+        "authority": "City of Santee",
+        "description": "Keep the city home occupation license and apply separately to San Diego County for the applicable cottage food or home kitchen approval.",
+        "sources": [
+          "ca-bfc7b2",
+          "santee-starting-guide"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "cottage-food",
+                "mehko",
+                "home-kitchen"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "santee-sign-permit",
+        "title": "Check Santee’s permanent and temporary sign permits",
+        "category": "permit",
+        "authority": "City of Santee",
+        "description": "New wall or freestanding sign structures also need a building permit. Temporary signs have their own permit and a 90-day annual limit. Certain window signs covering at most 25% are exempt.",
+        "sources": [
+          "santee-starting-guide"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "all": [
+                {
+                  "field": "hasSignage",
+                  "op": "==",
+                  "value": true
+                },
+                {
+                  "field": "homeBased",
+                  "op": "!=",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "santee-tenant-use",
+        "title": "Confirm Santee’s tenant use before leasing",
+        "category": "permit",
+        "authority": "City of Santee",
+        "description": "Ask Planning and Building if the existing suite can be occupied for the proposed use. Tenant work can require a commercial alteration permit, separate from the business license.",
+        "sources": [
+          "santee-starting-guide",
+          "ca-ab405b"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement",
+                "business-relocation"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "santee-fire-operation",
+        "title": "Check Santee’s fire operational permit",
+        "category": "permit",
+        "authority": "City of Santee",
+        "description": "For covered higher-risk activity, Fire gathers operational permit details during inspection and sends billing afterward. This is separate from the business license.",
+        "sources": [
+          "santee-fire-operating-permits"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "hazardous-material-storage"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "8111"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
+      },
+      {
+        "id": "santee-sidewalk-solicitor",
+        "title": "Get Santee’s sidewalk vendor credentials",
+        "category": "permit",
+        "authority": "City of Santee",
+        "description": "Get the city business license, regulatory permit and identification card. Food vendors must also display applicable San Diego County authorization.",
+        "sources": [
+          "santee-solicitors-code",
+          "santee-fy27-fees"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "sidewalk-vending",
+                "sidewalk-vendor"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 225
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "santee-mobile-food-vending",
+        "title": "Check Santee’s food truck vending rules",
+        "category": "license",
+        "authority": "City of Santee",
+        "description": "Get a city business license and visibly display the County operating certificate on the vehicle. Vending in City parks needs a special event permit or other written authorization.",
+        "sources": [
+          "santee-mobile-food-code",
+          "santee-mobile-food-park"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "food-truck",
+                "mobile-food-facility",
+                "mobile-food-vending"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
         },
         "obligationType": "other"
       }
@@ -47887,7 +48221,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -50795,39 +51131,6 @@
         }
       },
       {
-        "id": "local-fire",
-        "title": "Check the Poway fire prevention rules",
-        "category": "permit",
-        "authority": "City of Poway",
-        "description": "For covered commercial premises, Poway Fire performs an initial inspection after the new Business Certificate is issued.",
-        "sources": [
-          "poway-initial-fire-inspection",
-          "ca-92c982"
-        ],
-        "appliesWhen": {
-          "all": [
-            {
-              "field": "inUnincorporatedArea",
-              "op": "!=",
-              "value": true
-            },
-            {
-              "field": "homeBased",
-              "op": "!=",
-              "value": true
-            }
-          ]
-        },
-        "schedule": {
-          "frequency": "once"
-        },
-        "verified": {
-          "on": "2026-12-19",
-          "level": "check"
-        },
-        "obligationType": "fire_permit"
-      },
-      {
         "template": "city-ca-grading-permit",
         "sources": [
           "poway-de2de"
@@ -50922,7 +51225,8 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "$94 city renewal fee plus $4 state fee and, if applicable, $30 SB 205 administration."
+          "min": 94,
+          "note": "Plus $4 state fee and, if applicable, $30 SB 205 administration."
         }
       },
       {
@@ -50953,6 +51257,39 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "local-fire",
+        "title": "Check the Poway fire prevention rules",
+        "category": "permit",
+        "authority": "City of Poway",
+        "description": "For covered commercial premises, Poway Fire performs an initial inspection after the new Business Certificate is issued.",
+        "sources": [
+          "poway-initial-fire-inspection",
+          "ca-92c982"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       },
       {
         "id": "poway-sign-permits",
@@ -53942,7 +54279,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -54311,7 +54650,8 @@
         "category": "permit",
         "authority": "City of Campbell",
         "fee": {
-          "basis": "varies",
+          "basis": "flat",
+          "amount": 84,
           "note": "From July 1, 2026, the Tier 1 home occupation zoning clearance is $84, separate from the business license."
         },
         "sources": [
@@ -57381,6 +57721,7 @@
         },
         "fee": {
           "basis": "varies",
+          "min": 40,
           "note": "The general base tax is $40, with additional employee and business-type charges."
         },
         "penalty": {
@@ -62232,7 +62573,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -63339,6 +63682,7 @@
         },
         "fee": {
           "basis": "varies",
+          "min": 100,
           "note": "The city worksheet lists a $100 base rate plus employee, device, room, or gross-receipts charges by category."
         },
         "penalty": {
@@ -71487,7 +71831,8 @@
         "authority": "City of Claremont Planning Division",
         "description": "Obtain a home occupation permit before starting business at a Claremont residence and renew it annually. Submit the permit and the business tax application; use the city's instructions for the permit's actual renewal date.",
         "fee": {
-          "basis": "varies",
+          "basis": "flat",
+          "amount": 64,
           "note": "The city lists a $64 home occupation permit application charge, separate from the business tax."
         },
         "sources": [
@@ -71531,7 +71876,8 @@
         "authority": "City of Claremont Planning Division",
         "description": "At a commercial location in Claremont, submit the separate Business Permit and Business Tax Application. Check the proposed use with Planning; an operator with no Claremont office uses the business tax application instead.",
         "fee": {
-          "basis": "varies",
+          "basis": "flat",
+          "amount": 93,
           "note": "The city lists $93 for the in-town commercial Business Permit, separate from the business tax."
         },
         "sources": [
@@ -73225,6 +73571,7 @@
         "description": "Obtain a Del Mar business license before conducting covered commercial activity in the City. Del Mar’s guidance includes home-based, mobile and out-of-city businesses that work in the City. Use the City’s licensing pathway; renewal is handled separately.",
         "fee": {
           "basis": "varies",
+          "min": 30,
           "note": "The license is not prorated. Del Mar bases the tax on estimated receipts from the start date through December 31; it lists a $30 minimum."
         },
         "sources": [
@@ -91371,7 +91718,12 @@
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "flat",
+          "amount": 100,
+          "note": "Annual permit fee listed by the city."
+        }
       },
       {
         "id": "restaurant-fats-oils-grease",
@@ -91429,7 +91781,12 @@
           "level": "page_only",
           "on": "2026-12-16"
         },
-        "obligationType": "other"
+        "obligationType": "other",
+        "fee": {
+          "basis": "flat",
+          "amount": 70,
+          "note": "Annual permit fee listed by the city."
+        }
       },
       {
         "id": "food-truck-site-and-vendor-permit",

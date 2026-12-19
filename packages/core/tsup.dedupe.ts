@@ -384,7 +384,24 @@ export function compactMessagePair(
       { text: entry.text.replace(/^(?:el|la|los|las|un|una|unos|unas|the|an|a)\s+/, "") },
     ]),
   );
-  const candidates = [reference, {}, folded, stemmed].map((ordering) =>
+  // Similar-length entries tend to put repeated labels and instructions closer
+  // together. Numerical amounts are not useful sort keys for those clusters.
+  const byLength = Object.fromEntries(
+    Object.keys(english).map((id) => {
+      const text = reference[id]?.text ?? english[id]!;
+      return [
+        id,
+        {
+          text:
+            Math.floor(text.length / 140).toString() +
+            fold(text)
+              .replace(/\d[\d,.]*/g, "#")
+              .replace(/[^a-z#]+/g, " "),
+        },
+      ];
+    }),
+  );
+  const candidates = [reference, {}, folded, stemmed, byLength].map((ordering) =>
     pack(orderMessageIds(english, ordering)),
   );
   return candidates.reduce((best, next) => (next.size < best.size ? next : best));

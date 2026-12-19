@@ -29,8 +29,8 @@ const cases = [
     "Renew the Poway business certificate through city online services",
     false,
     "fee",
-    "$94",
-    "$94",
+    "Plus $4 state fee",
+    "Más $4 de tarifa estatal",
     "Master-Fee-Schedule",
   ],
   [
@@ -112,6 +112,9 @@ it.each(cases)(
     expect([item?.url].flat().some((url) => url?.includes(source))).toBe(true);
     expect(field === "fee" ? item?.cost.note : item?.description).toContain(expected);
     expect(field === "fee" ? localized?.cost.note : localized?.description).toContain(spanish);
+    if (title === "Renew the Poway business certificate through city online services") {
+      expect(item?.cost.min).toBe(94);
+    }
     if (title === "Obtain an Escondido tobacco retail license") {
       expect(item?.cost.amount).toBe(88);
     }

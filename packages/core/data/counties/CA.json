@@ -3623,7 +3623,12 @@
           "level": "page_only",
           "on": "2026-12-17"
         },
-        "obligationType": "fire_permit"
+        "obligationType": "fire_permit",
+        "fee": {
+          "basis": "flat",
+          "amount": 120.45,
+          "note": "Basic Fire Inspection Fee, where applicable, from the county's 2024 business license notice; it comes on top of the license fee."
+        }
       }
     ]
   },
@@ -4741,10 +4746,9 @@
           }
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-county-s-published-pages-for-this-return"
-          }
+          "basis": "percent",
+          "rate": 20,
+          "note": "10% of the unpaid tax, and another 10% if still unpaid after 30 days, plus 1.5% interest a month on the tax."
         },
         "obligationType": "lodging_tax",
         "requiresUnincorporatedLocation": true,
@@ -8626,7 +8630,12 @@
           "on": "2026-12-16"
         },
         "obligationType": "other",
-        "requiresUnincorporatedLocation": true
+        "requiresUnincorporatedLocation": true,
+        "fee": {
+          "basis": "flat",
+          "amount": 25,
+          "note": "Administrative fee listed in the county diversion packet."
+        }
       }
     ]
   },
@@ -9000,7 +9009,12 @@
           "level": "check"
         },
         "obligationType": "zoning",
-        "requiresUnincorporatedLocation": true
+        "requiresUnincorporatedLocation": true,
+        "fee": {
+          "basis": "varies",
+          "min": 304.17,
+          "note": "Application fee from January 1, 2027: $336.59 for a new permit, $304.17 for a renewal; inspections are separate."
+        }
       },
       {
         "template": "county-ca-building-permit",
@@ -11612,7 +11626,12 @@
           "level": "page_only",
           "on": "2026-12-17"
         },
-        "obligationType": "fire_permit"
+        "obligationType": "fire_permit",
+        "fee": {
+          "basis": "flat",
+          "amount": 164,
+          "note": "Per hour of inspection or reinspection time, fiscal year 2026/2027, pro-rated when it takes under an hour."
+        }
       },
       {
         "id": "home-kitchen-mehko",
@@ -11648,7 +11667,8 @@
         },
         "obligationType": "food_permit",
         "fee": {
-          "basis": "varies",
+          "basis": "flat",
+          "amount": 673,
           "note": "$673 initial permit; $335 to renew. An updated procedure review after issuance is billed by the hour."
         }
       },
