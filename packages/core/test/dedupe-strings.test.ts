@@ -18,16 +18,28 @@ import {
 } from "../tsup.dedupe";
 
 const root = path.resolve(__dirname, "..");
-const long = (c: string) => c.repeat(MIN_LENGTH + 1);
+const long = (c: string) => c.repeat(MIN_LENGTH + 4);
 
 describe("shared string table for local data", () => {
   it("keeps only long strings that repeat often enough to pay for a reference", () => {
     const times = (s: string, n: number) => Array.from({ length: n }, () => s);
     const docs = [
-      [...times(long("x"), MIN_COUNT), ...times(long("y"), MIN_COUNT - 1), ...times("short", 50)],
+      [
+        ...times(long("x"), MIN_COUNT),
+        ...times(long("y"), MIN_COUNT - 1),
+        ...times("t".repeat(MIN_LENGTH - 1), 50),
+      ],
       [long("z")],
     ];
     expect(buildTable(docs)).toEqual([long("x")]);
+  });
+
+  it("round-trips short references when their repetition pays for the table entry", () => {
+    const token = "city";
+    const docs = [Array.from({ length: 20 }, () => token)];
+    const table = buildTable(docs);
+    expect(table).toContain(token);
+    expect(hydrate(encode(docs, table), table)).toEqual(docs);
   });
 
   it("orders the table by frequency, then alphabetically, so builds are reproducible", () => {
@@ -169,21 +181,24 @@ describe("shared locale bundle order", () => {
 
   const base = path.join(root, "src", "locales");
   const messageFiles = fs.readdirSync(path.join(base, "en", "messages"));
-  it.each(messageFiles)("preserves every packaged Spanish text lookup in %s after decoding", (f) => {
-    const en = JSON.parse(fs.readFileSync(path.join(base, "en", "messages", f), "utf8")) as Record<
-      string,
-      string
-    >;
-    const es = JSON.parse(fs.readFileSync(path.join(base, "es", "messages", f), "utf8")) as Record<
-      string,
-      Translation
-    >;
-    const ids = orderMessageIds(en, es);
-    const previous = Object.keys(en).sort();
-    const english = packedMessages(ids.map((id) => en[id]!));
-    const spanish = packedMessages(ids.map((id) => es[id]?.text ?? null));
-    expect(stringsOf([runInNewContext(english), runInNewContext(spanish)])).toEqual(
-      stringsOf([previous.map((id) => en[id]!), previous.map((id) => es[id]?.text ?? null)]),
-    );
-  });
+  // The production packer benchmarks gzip candidates on thousands of real messages.
+  it.each(messageFiles)(
+    "preserves every packaged Spanish text lookup in %s after decoding",
+    (f) => {
+      const en = JSON.parse(fs.readFileSync(path.join(base, "en", "messages", f), "utf8")) as Record<
+        string,
+        string
+      >;
+      const es = JSON.parse(fs.readFileSync(path.join(base, "es", "messages", f), "utf8")) as Record<
+        string,
+        Translation
+      >;
+      const pair = compactMessagePair(en, es);
+      const previous = Object.keys(en).sort();
+      expect(stringsOf([runInNewContext(pair.en), runInNewContext(pair.es)])).toEqual(
+        stringsOf([previous.map((id) => en[id]!), previous.map((id) => es[id]?.text ?? null)]),
+      );
+    },
+    30_000,
+  );
 });

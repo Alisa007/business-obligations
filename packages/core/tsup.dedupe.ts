@@ -5,16 +5,16 @@ import { gzipSync } from "node:zlib";
 import type { Plugin } from "esbuild";
 import { MARK, TABLE_INDEX_RADIX } from "./src/data/hydrate";
 
-/** Include recurring references as short as nine characters; keep the occurrence floor to limit shared-table growth. */
-export const MIN_LENGTH = 9;
+/** Include recurring references as short as four characters; keep the occurrence floor to limit shared-table growth. */
+export const MIN_LENGTH = 4;
 /**
  * Strings that occur fewer times than this stay where they are. gzip already squeezes repeats within one file, so a
  * table entry only pays off for strings that recur across many places, and a small table keeps the files for a single
  * state small (each one imports the table).
  */
 export const MIN_COUNT = 4;
-/** Approximate the emitted marker, base-36 index, and JSON quoting in bytes. */
-const REFERENCE_COST = 6;
+/** Estimate the incremental reference cost after excluding the quotes already present on the string. */
+const REFERENCE_COST = 3;
 
 const visit = (node: unknown, onString: (s: string) => void): void => {
   if (typeof node === "string") {
@@ -125,6 +125,17 @@ export function compactLocalData(root: string): Plugin {
         contents: `export default /* @__PURE__ */ ${packedMessages(await load())};`,
         loader: "js",
       }));
+      // Dense JSON avoids generated object-literal overhead without changing values or property order.
+      build.onLoad(
+        { filter: /[\\/]data[\\/](duties|employers|industries)[\\/][A-Z]{2}\.json$/ },
+        async ({ path: file }) => {
+          const data = JSON.parse(await readFile(file, "utf8")) as unknown;
+          return {
+            contents: `export default /* @__PURE__ */ JSON.parse(${js(JSON.stringify(data))});`,
+            loader: "js",
+          };
+        },
+      );
       build.onLoad(
         { filter: /[\\/]data[\\/]((cities|counties|sources)[\\/][A-Z]{2}|templates|texts)\.json$/ },
         async ({ path: file }) => {
@@ -251,6 +262,49 @@ export function packedMessages(texts: readonly (string | null)[]): string {
       }
     }
   }
+  // A second candidate encodes repeated endings as well as starts. Keep this limited to
+  // long catalogs, where a slightly larger decoder pays for repeated procedural wording.
+  if (texts.length >= 3000) {
+    const suffixes = texts.map((text, i) => {
+      const value = text ?? "";
+      const prev = texts[i - 1] ?? "";
+      const limit = Math.min(value.length, prev.length);
+      let suffix = 0;
+      while (suffix < limit && value[value.length - 1 - suffix] === prev[prev.length - 1 - suffix]) {
+        suffix++;
+      }
+      return suffix;
+    });
+    for (const minimumPrefix of [6, 10, 16, 24]) {
+      for (const minimumSuffix of [12, 18, 24, 36, 48]) {
+        const paired = texts.map((text, i) => {
+          const value = text ?? "";
+          const prefix = prefixes[i]! >= minimumPrefix && prefixes[i]! < 1296 ? prefixes[i]! : 0;
+          const maxSuffix = Math.min(value.length, texts[i - 1]?.length ?? 0) - prefix;
+          const tail = Math.min(suffixes[i]!, maxSuffix);
+          const suffix = tail >= minimumSuffix && tail < 1296 ? tail : 0;
+          const middle = value.slice(prefix, value.length - suffix);
+          const start = prefix ? `^${prefix.toString(36).padStart(2, "0")}` : "";
+          const end = suffix ? `@${suffix.toString(36).padStart(2, "0")}` : middle.startsWith("@") ? "@" : "";
+          return start + end + middle;
+        });
+        const packed = `(()=>{let p="";return ${js(paired.join(separator))}.split(${js(separator)}).map(s=>{
+          let a=0,b=0;
+          if(s[0]==="^"){a=parseInt(s.slice(1,3),36);s=s.slice(3);}
+          if(s[0]==="@"){
+            if(s[1]==="@")s=s.slice(1);
+            else {b=parseInt(s.slice(1,3),36);s=s.slice(3);}
+          }
+          return p=p.slice(0,a)+s+(b?p.slice(-b):"");
+        });})()`;
+        const size = gzipSync(packed).length;
+        if (size < bytes) {
+          smallest = packed;
+          bytes = size;
+        }
+      }
+    }
+  }
   return smallest;
 }
 
@@ -268,7 +322,16 @@ export function compactMessagePair(
   const folded = Object.fromEntries(
     Object.keys(english).map((id) => [id, { text: fold(reference[id]?.text ?? english[id]!) }]),
   );
-  const candidates = [reference, {}, folded].map((ordering) => pack(orderMessageIds(english, ordering)));
+  // A lead article can separate otherwise similar phrases in the compressed stream.
+  const stemmed = Object.fromEntries(
+    Object.entries(folded).map(([id, entry]) => [
+      id,
+      { text: entry.text.replace(/^(?:el|la|los|las|un|una|unos|unas|the|an|a)\s+/, "") },
+    ]),
+  );
+  const candidates = [reference, {}, folded, stemmed].map((ordering) =>
+    pack(orderMessageIds(english, ordering)),
+  );
   return candidates.reduce((best, next) => (next.size < best.size ? next : best));
 }
 

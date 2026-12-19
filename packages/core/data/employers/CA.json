@@ -880,5 +880,30 @@
       "on": "2026-12-15",
       "level": "check"
     }
+  },
+  {
+    "id": "cpr-required-naloxone-training",
+    "title": "Check California naloxone training for employees required to get CPR certification",
+    "category": "recordkeeping",
+    "authority": "California Emergency Medical Services Authority",
+    "description": "Starting January 1, 2027, employers that require CPR certification must pay for an approved separate online naloxone training module for those employees. Documented equivalent training recognized by the Emergency Medical Services Authority can satisfy the requirement. This does not create an obligation for employees to administer medication.",
+    "sources": ["ca-ab2150-cpr-naloxone"],
+    "appliesWhen": {
+      "all": [
+        { "group": "employees" },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": ["employer-required-cpr-certification"]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-18",
+      "level": "check"
+    }
   }
 ]
