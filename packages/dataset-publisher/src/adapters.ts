@@ -21,7 +21,11 @@ export async function huggingface(ctx: Context, target: Target<"huggingface">): 
   const repo = repoName(target.repo);
   const token = required(target.token, "Hugging Face token");
   const license = target.license ?? ctx.dataset.license.toLowerCase();
-  const card = `---\nlicense: ${JSON.stringify(license)}\n---\n\n# ${ctx.dataset.title}\n\n${description(ctx.dataset)}\n`;
+  // With the same rows in several formats, tell the Hub to load the Parquet files only.
+  const configs = ctx.files.some((file) => file.name.endsWith(".parquet"))
+    ? `configs:\n  - config_name: default\n    data_files: "*.parquet"\n`
+    : "";
+  const card = `---\nlicense: ${JSON.stringify(license)}\n${configs}---\n\n# ${ctx.dataset.title}\n\n${description(ctx.dataset)}\n`;
   const env = { HF_TOKEN: token };
   if (!target.existing) {
     await ctx.run("hf", ["repos", "create", repo, "--type", "dataset"], env);

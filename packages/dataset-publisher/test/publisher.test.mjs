@@ -295,3 +295,21 @@ test("CLI diagnostics never return raw provider output or secrets", () => {
     "command exited unsuccessfully",
   );
 });
+
+test("Hugging Face card loads only Parquet when it is among the files", async (t) => {
+  const dataset = await fixture(t);
+  const cards = [];
+  const run = async (command, args) => {
+    if (args[0] === "upload") {
+      cards.push(await readFile(join(args[2], "README.md"), "utf8"));
+    }
+  };
+  const options = { platforms: ["huggingface"], targets, execute: true, run };
+  await publishDataset(dataset, options);
+  await publishDataset(
+    { ...dataset, files: [...dataset.files, { path: dataset.files[0], name: "rows.parquet" }] },
+    options,
+  );
+  assert.doesNotMatch(cards[0], /configs:/);
+  assert.match(cards[1], /data_files: "\*\.parquet"/);
+});

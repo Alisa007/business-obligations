@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { columns, californiaRows, serializeRows } from "../scripts/california-export.mjs";
+import { parquetReadObjects } from "hyparquet";
+import { columns, californiaRows, serializeRows, serializeParquet } from "../scripts/california-export.mjs";
 
 const item = {
   id: "oakland.business-license",
@@ -102,4 +103,14 @@ test("CSV and ARFF serialize the same deterministic row table, preserving punctu
   assert.equal(arff.split("@DATA\n")[1].trim().split("\n").length, rows.length);
   assert.equal(arff.match(/^@ATTRIBUTE /gm).length, columns.length);
   assert.deepEqual(serializeRows(californiaRows(data)), { csv, arff });
+});
+test("Parquet round-trips the same rows, storing empty cells as nulls", async () => {
+  const rows = californiaRows(data);
+  const bytes = serializeParquet(rows);
+  const read = await parquetReadObjects({ file: bytes.buffer });
+  assert.deepEqual(
+    read,
+    rows.map((row) => Object.fromEntries(columns.map((name, i) => [name, row[i] || null]))),
+  );
+  assert.deepEqual(serializeParquet(rows), bytes);
 });
