@@ -1233,9 +1233,46 @@
       },
       {
         "template": "county-ca-local-air",
+        "title": "Check stationary-source air permits in Butte County",
+        "authority": "Butte County Air Quality Management District",
+        "description": "Use Form 200 for construction approval, operating permits and changes of ownership. Attach the district’s equipment-specific supplement, such as Form 221 for a spray booth.",
         "sources": [
-          "bcaqmd-e7058"
-        ]
+          "butte-apcd-stationary-forms"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       },
       {
         "template": "county-ca-local-weights-3",
@@ -1472,9 +1509,45 @@
       },
       {
         "template": "county-ca-local-air-2",
+        "title": "Check stationary-source air permits in Calaveras County",
+        "authority": "Calaveras County Air Pollution Control District",
+        "description": "Check construction approval before building or altering a covered facility. The district requires its indemnification agreement before an application is complete unless it finds the project exempt from state environmental review. Check the operating permit separately.",
         "sources": [
           "ca-368c2e"
-        ]
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "issuer": "district"
       },
       {
         "template": "county-ca-local-hazmat-2",
@@ -1685,9 +1758,45 @@
       },
       {
         "template": "county-ca-local-air",
+        "title": "Check stationary-source air permits in Colusa County",
+        "authority": "Colusa County Air Pollution Control District",
+        "description": "Notify the district in writing when ready to start covered equipment. If the approved Authority to Construct permits startup, that authority allows operation for at most 90 days from startup while the district reviews the operating permit.",
         "sources": [
-          "ca-c8df5e"
-        ]
+          "colusa-apcd-permit-forms",
+          "colusa-apcd-atc-form"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       },
       {
         "template": "county-ca-building-permit",
@@ -2579,9 +2688,46 @@
       },
       {
         "template": "county-ca-local-air",
+        "title": "Check stationary-source air permits in El Dorado County",
+        "authority": "El Dorado County Air Quality Management District",
+        "description": "Apply before building or modifying covered equipment and include an equipment supplement for new or replacement units. The construction approval lasts one year and may be renewed once for one more year.",
         "sources": [
-          "edcgov-8af53"
-        ]
+          "el-dorado-aqmd-atc"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       },
       {
         "template": "county-ca-local-weights",
@@ -4592,9 +4738,45 @@
       },
       {
         "template": "county-ca-local-air-2",
+        "title": "Check stationary-source air permits in Lake County",
+        "authority": "Lake County Air Quality Management District",
+        "description": "Under the district’s general rules, the construction or operating permit does not pass to a new owner, location or piece of equipment. A new owner can seek a new permit by demonstrating compliance with the current conditions and applicable district rules.",
         "sources": [
-          "lakecountyca-6850c"
-        ]
+          "lake-aqmd-permit-rules"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "issuer": "district"
       },
       {
         "template": "county-ca-local-weights",
@@ -4757,11 +4939,11 @@
         "id": "local-air-district-permit",
         "title": "Check air permits for a stationary source in Lassen County",
         "category": "permit",
-        "authority": "Lassen County APCD",
-        "description": "CARB identifies Lassen County APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "authority": "Lassen County Air Pollution Control District",
+        "description": "Use the district’s construction or operating permit application. For gasoline dispensing, attach a separate supplemental form for each tank and dispensing system with a different vapor recovery type.",
         "sources": [
-          "ca-52eed3",
-          "ca-3cc860"
+          "lassen-apcd-applications",
+          "lassen-apcd-gasoline-supplement"
         ],
         "appliesWhen": {
           "any": [
@@ -4773,7 +4955,9 @@
                 "32",
                 "33",
                 "8111",
-                "8123"
+                "8123",
+                "4471",
+                "4571"
               ]
             },
             {
@@ -4792,8 +4976,8 @@
           "frequency": "per_event"
         },
         "verified": {
-          "level": "page_only",
-          "on": "2026-12-16"
+          "level": "check",
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -6292,9 +6476,48 @@
       },
       {
         "template": "county-ca-local-air-2",
+        "title": "Check stationary-source air permits in Mariposa County",
+        "authority": "Mariposa County Air Pollution Control District",
+        "description": "Notify the district when covered construction starts and finishes. The district’s application says it issues the operating permit after final inspection and receipt of required test data. Gasoline dispensing has a separate application supplement.",
         "sources": [
-          "ca-1c934d"
-        ]
+          "ca-1c934d",
+          "mariposa-apcd-atc-form"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "issuer": "district"
       },
       {
         "template": "county-ca-local-hazmat-2",
@@ -8853,9 +9076,46 @@
       {
         "template": "county-ca-local-air",
         "id": "placer.local-air",
+        "title": "Check stationary-source air permits in Placer County",
+        "authority": "Placer County Air Pollution Control District",
+        "description": "The district accepts online applications for combustion engines and gasoline dispensing. For other covered equipment, mail or hand-deliver the application package. Check the equipment-specific forms and exemption guidance.",
         "sources": [
-          "placerair-52657"
-        ]
+          "placer-apcd-stationary-applications"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       },
       {
         "id": "cottage-food-application",
@@ -14415,9 +14675,47 @@
       },
       {
         "template": "county-ca-local-air",
+        "title": "Check stationary-source air permits in Shasta County",
+        "authority": "Shasta County Air Quality Management District",
+        "description": "Use a separate application for each emissions unit or multi-component system. Attach a site plan and area map; the form asks for nearby receptors within a quarter mile and school boundaries within 1,000 feet of the unit.",
         "sources": [
-          "shastacounty-16562"
-        ]
+          "shastacounty-16562",
+          "shasta-aqmd-atc-april-2026"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       },
       {
         "id": "shasta-ca.home-occupation",
@@ -16472,9 +16770,46 @@
       },
       {
         "template": "county-ca-local-air",
+        "title": "Check stationary-source air permits in Tehama County",
+        "authority": "Tehama County Air Pollution Control District",
+        "description": "Check the construction and operating permits and the Rule 2.4 exemptions. Pollution-control equipment tied to a source that needs a district permit also needs operating approval.",
         "sources": [
-          "tehcoapcd-78984"
-        ]
+          "tehama-apcd-permits"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       },
       {
         "template": "county-ca-building-permit",
