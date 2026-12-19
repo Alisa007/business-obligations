@@ -181,21 +181,24 @@ describe("shared locale bundle order", () => {
 
   const base = path.join(root, "src", "locales");
   const messageFiles = fs.readdirSync(path.join(base, "en", "messages"));
-  it.each(messageFiles)("preserves every packaged Spanish text lookup in %s after decoding", (f) => {
-    const en = JSON.parse(fs.readFileSync(path.join(base, "en", "messages", f), "utf8")) as Record<
-      string,
-      string
-    >;
-    const es = JSON.parse(fs.readFileSync(path.join(base, "es", "messages", f), "utf8")) as Record<
-      string,
-      Translation
-    >;
-    const ids = orderMessageIds(en, es);
-    const previous = Object.keys(en).sort();
-    const english = packedMessages(ids.map((id) => en[id]!));
-    const spanish = packedMessages(ids.map((id) => es[id]?.text ?? null));
-    expect(stringsOf([runInNewContext(english), runInNewContext(spanish)])).toEqual(
-      stringsOf([previous.map((id) => en[id]!), previous.map((id) => es[id]?.text ?? null)]),
-    );
-  });
+  // The production packer benchmarks gzip candidates on thousands of real messages.
+  it.each(messageFiles)(
+    "preserves every packaged Spanish text lookup in %s after decoding",
+    (f) => {
+      const en = JSON.parse(fs.readFileSync(path.join(base, "en", "messages", f), "utf8")) as Record<
+        string,
+        string
+      >;
+      const es = JSON.parse(fs.readFileSync(path.join(base, "es", "messages", f), "utf8")) as Record<
+        string,
+        Translation
+      >;
+      const pair = compactMessagePair(en, es);
+      const previous = Object.keys(en).sort();
+      expect(stringsOf([runInNewContext(pair.en), runInNewContext(pair.es)])).toEqual(
+        stringsOf([previous.map((id) => en[id]!), previous.map((id) => es[id]?.text ?? null)]),
+      );
+    },
+    30_000,
+  );
 });

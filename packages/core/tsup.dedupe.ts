@@ -262,6 +262,49 @@ export function packedMessages(texts: readonly (string | null)[]): string {
       }
     }
   }
+  // A second candidate encodes repeated endings as well as starts. Keep this limited to
+  // long catalogs, where a slightly larger decoder pays for repeated procedural wording.
+  if (texts.length >= 3000) {
+    const suffixes = texts.map((text, i) => {
+      const value = text ?? "";
+      const prev = texts[i - 1] ?? "";
+      const limit = Math.min(value.length, prev.length);
+      let suffix = 0;
+      while (suffix < limit && value[value.length - 1 - suffix] === prev[prev.length - 1 - suffix]) {
+        suffix++;
+      }
+      return suffix;
+    });
+    for (const minimumPrefix of [6, 10, 16, 24]) {
+      for (const minimumSuffix of [12, 18, 24, 36, 48]) {
+        const paired = texts.map((text, i) => {
+          const value = text ?? "";
+          const prefix = prefixes[i]! >= minimumPrefix && prefixes[i]! < 1296 ? prefixes[i]! : 0;
+          const maxSuffix = Math.min(value.length, texts[i - 1]?.length ?? 0) - prefix;
+          const tail = Math.min(suffixes[i]!, maxSuffix);
+          const suffix = tail >= minimumSuffix && tail < 1296 ? tail : 0;
+          const middle = value.slice(prefix, value.length - suffix);
+          const start = prefix ? `^${prefix.toString(36).padStart(2, "0")}` : "";
+          const end = suffix ? `@${suffix.toString(36).padStart(2, "0")}` : middle.startsWith("@") ? "@" : "";
+          return start + end + middle;
+        });
+        const packed = `(()=>{let p="";return ${js(paired.join(separator))}.split(${js(separator)}).map(s=>{
+          let a=0,b=0;
+          if(s[0]==="^"){a=parseInt(s.slice(1,3),36);s=s.slice(3);}
+          if(s[0]==="@"){
+            if(s[1]==="@")s=s.slice(1);
+            else {b=parseInt(s.slice(1,3),36);s=s.slice(3);}
+          }
+          return p=p.slice(0,a)+s+(b?p.slice(-b):"");
+        });})()`;
+        const size = gzipSync(packed).length;
+        if (size < bytes) {
+          smallest = packed;
+          bytes = size;
+        }
+      }
+    }
+  }
   return smallest;
 }
 

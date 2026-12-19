@@ -44090,12 +44090,13 @@
         "title": "Obtain a La Mesa business license or tax certificate",
         "category": "license",
         "authority": "La Mesa local licensing authority",
-        "description": "Get a license before operating in La Mesa. Home businesses submit a signed home occupation form with the license application for Planning review.",
+        "description": "Get a license before opening or after a change of owner; licenses do not transfer. For in-city commercial applications, schedule a Heartland Fire inspection after filing. For a home business, include the signed home occupation form.",
         "sources": [
           "cityoflamesa-012f4",
           "la-mesa-in-city-license",
           "la-mesa-out-of-city-license",
-          "la-mesa-home-occupation"
+          "la-mesa-home-occupation",
+          "la-mesa-applications"
         ],
         "schedule": {
           "frequency": "once"
@@ -44227,6 +44228,130 @@
         "verified": {
           "level": "check",
           "on": "2026-12-16"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-mesa-sign-permit",
+        "title": "Check La Mesa sign and building permits",
+        "category": "permit",
+        "authority": "City of La Mesa",
+        "description": "Submit a scaled sign design and site plan. Usually obtain a building permit too; exceptions include signs painted on walls or windows, permitted temporary signs and copy-only changes.",
+        "sources": [
+          "la-mesa-sign-form"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-mesa-tenant-permit",
+        "title": "Check La Mesa tenant improvement approval",
+        "category": "permit",
+        "authority": "City of La Mesa",
+        "description": "Restaurants and automotive uses need formal review and a tenant improvement permit even with no construction. For other same-use spaces with no alterations, verify whether a permit is needed.",
+        "sources": [
+          "la-mesa-business-permits"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "tenant-improvement",
+                    "business-relocation"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "72251",
+                    "8111"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-mesa-fog",
+        "title": "Check La Mesa’s grease discharge permit",
+        "category": "permit",
+        "authority": "City of La Mesa",
+        "description": "If you handle unpackaged food, check whether the City requires a fats, oils and grease discharge permit.",
+        "sources": [
+          "la-mesa-fog-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "food-service"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "72251"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
         },
         "obligationType": "other"
       }
@@ -60745,7 +60870,7 @@
         "title": "Obtain and renew a Lemon Grove business license",
         "category": "license",
         "authority": "City of Lemon Grove",
-        "description": "Get a license for city business, including rentals with three or more units. Submit payment with the application for Planning review. It expires December 31; annual tax is due January 1. Renew by January 31 to avoid late charges.",
+        "description": "Get a license for city business, including rentals with three or more units. Submit payment with the application for Planning review. It expires December 31; annual tax is due January 1. Renew by January 31 to avoid late charges. Reapply if ownership or location changes.",
         "sources": [
           "lemongrove-ee59e",
           "lemon-grove-permit-code"
@@ -60897,6 +61022,146 @@
         },
         "verified": {
           "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "lemon-grove-sign-permit",
+        "title": "Check Lemon Grove’s sign permit",
+        "category": "permit",
+        "authority": "City of Lemon Grove",
+        "description": "Get City approval for business signs, including temporary signs. For a new sign, include dimensions and attachment details.",
+        "sources": [
+          "lemongrove-ee59e"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "lemon-grove-tenant-final",
+        "title": "Keep Lemon Grove’s final inspection card",
+        "category": "permit",
+        "authority": "City of Lemon Grove",
+        "description": "For permitted tenant improvements, schedule any required department finals before the Building final. The signed inspection card serves as the certificate of occupancy.",
+        "sources": [
+          "lemon-grove-building-permit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "lemon-grove-home-occupation",
+        "title": "Get a Lemon Grove home occupation permit",
+        "category": "permit",
+        "authority": "City of Lemon Grove",
+        "description": "Get this permit as well as the business license. No on-site employees or signs; business use is limited to 20% of the home.",
+        "sources": [
+          "lemon-grove-home-occupation-form"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "obligationType": "home_occupation"
+      },
+      {
+        "id": "lemon-grove-hosted-rental",
+        "title": "Check Lemon Grove’s hosted rental permit",
+        "category": "permit",
+        "authority": "City of Lemon Grove",
+        "description": "Only hosted stays of 30 days or less at your primary home are allowed. Get the permit and business license, advertise the permit number and renew both annually.",
+        "sources": [
+          "lemon-grove-home-sharing"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "home-sharing",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 79
+        },
+        "verified": {
+          "on": "2026-12-18",
           "level": "check"
         },
         "obligationType": "other"
