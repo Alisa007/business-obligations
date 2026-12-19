@@ -446,16 +446,24 @@ export function compactMessagePair(
       }),
     );
   const orderingChoices = [reference, {}, folded, stemmed, byLength(140)];
-  if (Object.keys(english).length >= 800 && Object.keys(english).length < 3000) {
+  const messageCount = Object.keys(english).length;
+  if (messageCount >= 800 && messageCount < 4000) {
     // Try finer length groups in midsize topics, keeping the smallest paired layout.
     orderingChoices.push(
-      ...(
-        [
-          [30, false],
-          [150, false],
-          [25, true],
-          [30, true],
-        ] as const
+      ...(messageCount < 3000
+        ? ([
+            [30, false],
+            [150, false],
+            [25, true],
+            [30, true],
+            [140, true],
+            [150, true],
+          ] as const)
+        : ([
+            [275, false],
+            [275, true],
+            [290, false],
+          ] as const)
       ).map(([width, both]) =>
         Object.fromEntries(
           Object.keys(english).map((id) => {

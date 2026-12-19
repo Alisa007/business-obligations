@@ -23448,6 +23448,40 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "organizer-special-event-vacaville",
+        "title": "Vacaville event or temporary use permit",
+        "category": "permit",
+        "authority": "City of Vacaville",
+        "description": "Use the city events portal. Concerts on private property and tent sales require a temporary use permit.",
+        "sources": [
+          "vacaville-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -27176,6 +27210,40 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "organizer-special-event-tracy",
+        "title": "Tracy public event permit",
+        "category": "permit",
+        "authority": "City of Tracy",
+        "description": "For city parks, facilities or rights-of-way: check the permit for 50 or more people, publicity, city services or amplified sound.",
+        "sources": [
+          "tracy-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -29321,6 +29389,40 @@
         "verified": {
           "on": "2026-12-18",
           "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "organizer-special-event-folsom",
+        "title": "Folsom city property event permit",
+        "category": "permit",
+        "authority": "City of Folsom",
+        "description": "Apply to Public Works 60 days to 12 months ahead for city-property events affecting streets, paths or parks or requiring safety services.",
+        "sources": [
+          "folsom-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
         },
         "obligationType": "other"
       }
@@ -41408,6 +41510,40 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "organizer-special-event-davis",
+        "title": "Davis park event permit",
+        "category": "permit",
+        "authority": "City of Davis",
+        "description": "Apply 60 days to one year ahead for special events in city parks, greenbelts or pavilions, not ordinary picnics or field rentals.",
+        "sources": [
+          "davis-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -43097,6 +43233,41 @@
         "verified": {
           "on": "2026-12-18",
           "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "organizer-special-event-woodland",
+        "title": "Woodland event notice or permit",
+        "category": "permit",
+        "authority": "City of Woodland",
+        "description": "Some Category One events need notice rather than a permit. The city asks for filings at least 60 days ahead.",
+        "sources": [
+          "woodland-event-path-1",
+          "woodland-event-path-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
         },
         "obligationType": "other"
       }
@@ -48134,6 +48305,41 @@
         },
         "obligationType": "business_license",
         "processingTime": "The background check takes about 2 to 4 weeks on average."
+      },
+      {
+        "id": "organizer-special-event-west-sacramento",
+        "title": "West Sacramento event permit",
+        "category": "permit",
+        "authority": "City of West Sacramento",
+        "description": "File 30, 60 or 180 days ahead for covered events in categories I, II or III, respectively. Check code exceptions.",
+        "sources": [
+          "west-sacramento-event-path-1",
+          "west-sacramento-event-path-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -50782,6 +50988,40 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "organizer-special-event-watsonville",
+        "title": "Watsonville event permit",
+        "category": "permit",
+        "authority": "City of Watsonville",
+        "description": "Check the permit for events open to the public, on city property, with entertainment or amplified sound, or involving parades or traffic impacts.",
+        "sources": [
+          "watsonville-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -75408,6 +75648,40 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "organizer-special-event-dixon",
+        "title": "Dixon special event or closure permit",
+        "category": "permit",
+        "authority": "City of Dixon",
+        "description": "Dixon requires applications 45 days before special events, 14 before block parties and 120 before Highway 113 closures.",
+        "sources": [
+          "dixon-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -86631,6 +86905,40 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "organizer-special-event-placerville",
+        "title": "Placerville street or lot event permit",
+        "category": "permit",
+        "authority": "City of Placerville",
+        "description": "Apply to the Police Chief 30 to 60 days ahead for non-parade events on city streets or in city lots.",
+        "sources": [
+          "placerville-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -94874,6 +95182,40 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "organizer-special-event-winters",
+        "title": "Winters event and street closure",
+        "category": "permit",
+        "authority": "City of Winters",
+        "description": "Apply to the city for a covered event on its property. Get a separate permit to close a street.",
+        "sources": [
+          "winters-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
