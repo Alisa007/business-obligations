@@ -29743,7 +29743,8 @@
           "ca-a4fc13",
           "ca-095bf6",
           "ca-a8aceb",
-          "santamonica-fees-2627"
+          "santamonica-fees-2627",
+          "santa-monica-license-penalty-code"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
@@ -29754,12 +29755,14 @@
           "note": "2026-27 new applicants pay a minimum license tax of $75 ($50 for delivery, $150 for event planners and promoters, $250 for taxis), plus a $4 state CASp fee and a $44.85 processing fee. In-city businesses may also pay a zoning conformance review fee: $75.45 for residential, if applicable, or $125.75 for commercial. Regulatory permits cost extra."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city's page says penalties apply but gives no amount: sources describe a range of 20% to 100%, which could not be confirmed against the city's current schedule."
+          "basis": "percent",
+          "rate": 50,
+          "percentPerMonth": 10,
+          "note": "Late renewal starts at 20% on September 1, then adds 10% per month or partial month, capped at 50% of unpaid tax and applicable assessments."
         },
         "verified": {
-          "on": "2026-12-09",
-          "level": "link_only"
+          "level": "page_only",
+          "on": "2026-12-19"
         },
         "obligationType": "business_license"
       },
@@ -41907,40 +41910,63 @@
       "on": "2026-10-18"
     },
     "sources": [
-      "calosba-1666f"
+      "ca-fa3aaa"
     ],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
     "idPrefix": "laguna-niguel",
     "items": [
       {
-        "id": "local-licenses",
-        "title": "Review applicable local licenses and permits in Laguna Niguel",
-        "category": "license",
-        "authority": "Laguna Niguel local licensing authority",
-        "description": "Laguna Niguel does not require a general business license, but new businesses, changes in ownership or operation, and changes in business name require a Certificate of Occupancy; home-based businesses need a Home Occupation Permit, and sidewalk vendors need a vending permit.",
+        "id": "occupancy",
+        "title": "Get a Laguna Niguel certificate of occupancy",
+        "category": "permit",
+        "authority": "City of Laguna Niguel",
+        "description": "A new brick-and-mortar business or a change in its name, ownership, type or operation needs a city certificate. Obtain any required use permit first. This is not a general business license.",
         "sources": [
+          "laguna-niguel-occupancy-form",
           "ca-fa3aaa"
         ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": false
+        },
         "schedule": {
           "frequency": "once"
         },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
         },
-        "penalty": {
-          "basis": "free",
-          "note": "The city says no general business license is required, so there is no late renewal penalty."
+        "obligationType": "certificate_of_occupancy",
+        "supersedes": [
+          "local.certificate-of-occupancy"
+        ]
+      },
+      {
+        "id": "home",
+        "title": "Apply for the Laguna Niguel home occupation permit",
+        "category": "permit",
+        "authority": "City of Laguna Niguel",
+        "description": "Apply through city Planning before running a covered home business. Follow the residential operating conditions in the application.",
+        "sources": [
+          "laguna-niguel-home-form",
+          "ca-fa3aaa"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
         },
         "verified": {
-          "level": "link_only",
-          "on": "2026-12-16"
+          "level": "page_only",
+          "on": "2026-12-19"
         },
-        "obligationType": "business_license"
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       },
       {
         "template": "city-ca-building-permit-2",
@@ -42033,6 +42059,9 @@
         },
         "obligationType": "business_license"
       }
+    ],
+    "notRequired": [
+      "business_license"
     ]
   },
   {
@@ -48085,6 +48114,32 @@
         "obligationType": "business_license"
       },
       {
+        "id": "home",
+        "title": "Obtain Fountain Valley’s home occupation permit",
+        "category": "permit",
+        "authority": "City of Fountain Valley",
+        "description": "A home business needs the city business license and a separate home occupation permit from Planning.",
+        "sources": [
+          "fountain-valley-home-permit"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
+      },
+      {
         "template": "city-ca-building-permit-2",
         "sources": [
           "ca-f9c28b"
@@ -53320,6 +53375,32 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "sidewalk-vending",
+        "title": "Obtain La Mirada’s sidewalk vending permit",
+        "category": "permit",
+        "authority": "City of La Mirada",
+        "description": "Submit the sidewalk vending packet and obtain a city business license using its out-of-city application. Renew both annually. Check county health and state seller permits for your vending activity.",
+        "sources": [
+          "la-mirada-sidewalk-vending"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "sidewalk-vending",
+            "sidewalk-vendor"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -53333,43 +53414,36 @@
       "on": "2026-10-18"
     },
     "sources": [
-      "calosba-1666f"
+      "cityofrsm-14957"
     ],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
     "idPrefix": "rancho-santa-margarita",
     "items": [
       {
-        "id": "local-licenses",
-        "title": "Review applicable local licenses and permits in Rancho Santa Margarita",
-        "category": "license",
-        "authority": "Rancho Santa Margarita local licensing authority",
-        "description": "Rancho Santa Margarita uses a Certificate of Use and Occupancy for businesses in nonresidential zoning districts, not a general business license. Apply for a new certificate if the business address, name or ownership changes, even if the approved use is unchanged and no tenant improvements are planned. Follow the current application packet for Planning approval and the inspection.",
+        "id": "occupancy",
+        "title": "Get a Rancho Santa Margarita certificate of use and occupancy",
+        "category": "permit",
+        "authority": "City of Rancho Santa Margarita",
+        "description": "Obtain the certificate for a business in a commercial district or the Business Park. Reapply for a change of address, name or ownership, even without construction.",
         "sources": [
           "cityofrsm-14957",
           "ca-22d696"
         ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": false
+        },
         "schedule": {
           "frequency": "once"
         },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "this-entry-covers-the-city-s-local-licenses"
-          }
-        },
         "verified": {
-          "level": "link_only",
-          "on": "2026-12-15"
+          "level": "page_only",
+          "on": "2026-12-19"
         },
-        "obligationType": "business_license"
+        "obligationType": "certificate_of_occupancy",
+        "supersedes": [
+          "local.certificate-of-occupancy"
+        ]
       },
       {
         "template": "city-ca-building-permit-2",
@@ -53378,9 +53452,30 @@
         ]
       },
       {
-        "template": "city-ca-home-occupation-permit",
+        "id": "home",
+        "title": "Follow Rancho Santa Margarita’s home business standards",
+        "category": "permit",
+        "authority": "City of Rancho Santa Margarita",
+        "description": "No city home occupation permit is required. Registration is optional. Follow the city’s residential operating standards.",
         "sources": [
+          "rancho-santa-margarita-home-faq",
           "cityofrsm-80673"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
         ]
       },
       {
@@ -53426,6 +53521,9 @@
         },
         "obligationType": "other"
       }
+    ],
+    "notRequired": [
+      "business_license"
     ]
   },
   {
@@ -53546,11 +53644,12 @@
       {
         "id": "home-occupation-pathway",
         "title": "Obtain Hollister’s Planning permit for a business based at home",
-        "description": "If a covered business is based at a residence inside Hollister, apply to the Planning Division for a Home Occupation Permit as well as using the business license process. For a cottage food business, the city asks for a copy of the applicable food authorization with the home permit application.",
+        "description": "Get Planning approval for a covered home business before obtaining the city business license. For cottage food, include applicable food authorization with the home permit application.",
         "category": "permit",
         "authority": "City of Hollister",
         "sources": [
-          "files-f0524"
+          "files-f0524",
+          "files-16bd9"
         ],
         "appliesWhen": {
           "all": [
@@ -53571,12 +53670,61 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "commercial-zoning",
+        "title": "Get Hollister’s commercial zoning approval",
+        "category": "permit",
+        "authority": "City of Hollister",
+        "description": "Get Planning approval before starting at a commercial site, changing locations or making tenant improvements. Submit a separate city business license application.",
+        "sources": [
+          "hollister-zoning-approval",
+          "hollister-zoning-form"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": false
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "mobile-food",
+        "title": "Apply for Hollister’s mobile food truck permit",
+        "category": "permit",
+        "authority": "City of Hollister",
+        "description": "Choose short-term or long-term street vending or developed private property. A truck permit lasts one year from approval; submit a new application to renew. Sidewalk carts follow different rules.",
+        "sources": [
+          "files-f0524"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "food-truck"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },

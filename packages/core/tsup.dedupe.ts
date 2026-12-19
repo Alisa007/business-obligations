@@ -361,8 +361,7 @@ export function packedMessages(texts: readonly (string | null)[]): string {
     }
   }
   // Use nearby, non-adjacent entries for longer endings that gzip can no longer reach.
-  if (texts.length >= 3000) {
-    const minimum = 48;
+  for (const minimum of texts.length >= 3000 ? [24, 36, 48, 64] : []) {
     const recent = new Map<string, number>();
     const digits = (n: number) => n.toString(36).padStart(2, "0");
     const encoded = texts.map((text, i) => {
@@ -397,14 +396,16 @@ export function packedMessages(texts: readonly (string | null)[]): string {
       }
       out.push((a?out.at(-1).slice(0,a):"")+s+(b?out.at(-d).slice(-b):""));
     }return out;})()`;
-    if (gzipSync(packed).length < bytes) {
+    const size = gzipSync(packed).length;
+    if (size < bytes) {
       smallest = packed;
+      bytes = size;
     }
   }
   return smallest;
 }
 
-/** Pair both bundles under a shared ordering, choosing the smaller compressed English + reference pair. */
+/** Pair both bundles under a shared ordering, choosing a compact ordering for both compressed arrays. */
 export function compactMessagePair(
   english: Readonly<Record<string, string>>,
   reference: Readonly<Record<string, { text: string }>>,
@@ -412,7 +413,8 @@ export function compactMessagePair(
   const pack = (ids: string[]) => {
     const en = packedMessages(ids.map((id) => english[id]!));
     const es = packedMessages(ids.map((id) => reference[id]?.text ?? null));
-    return { ids, en, es, size: gzipSync(en).length + gzipSync(es).length };
+    // Loading Spanish pulls both arrays; prioritize the tighter Spanish bundle.
+    return { ids, en, es, size: gzipSync(en).length + gzipSync(es).length * 3 };
   };
   const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const folded = Object.fromEntries(
@@ -427,24 +429,32 @@ export function compactMessagePair(
   );
   // Similar-length entries tend to put repeated labels and instructions closer
   // together. Numerical amounts are not useful sort keys for those clusters.
-  const byLength = Object.fromEntries(
-    Object.keys(english).map((id) => {
-      const text = reference[id]?.text ?? english[id]!;
-      return [
-        id,
-        {
-          text:
-            Math.floor(text.length / 140).toString() +
-            fold(text)
-              .replace(/\d[\d,.]*/g, "#")
-              .replace(/[^a-z#]+/g, " "),
-        },
-      ];
-    }),
-  );
-  const candidates = [reference, {}, folded, stemmed, byLength].map((ordering) =>
-    pack(orderMessageIds(english, ordering)),
-  );
+  const byLength = (width: number) =>
+    Object.fromEntries(
+      Object.keys(english).map((id) => {
+        const text = reference[id]?.text ?? english[id]!;
+        return [
+          id,
+          {
+            text:
+              Math.floor(text.length / width).toString() +
+              fold(text)
+                .replace(/\d[\d,.]*/g, "#")
+                .replace(/[^a-z#]+/g, " "),
+          },
+        ];
+      }),
+    );
+  const orderingChoices = [reference, {}, folded, stemmed, byLength(140)];
+  if (Object.keys(english).length >= 3000) {
+    orderingChoices.push(...[72, 100, 180, 240].map(byLength));
+    orderingChoices.push(
+      Object.fromEntries(
+        Object.entries(folded).map(([id, { text }]) => [id, { text: Array.from(text).reverse().join("") }]),
+      ),
+    );
+  }
+  const candidates = orderingChoices.map((ordering) => pack(orderMessageIds(english, ordering)));
   return candidates.reduce((best, next) => (next.size < best.size ? next : best));
 }
 
