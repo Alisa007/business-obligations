@@ -73198,7 +73198,7 @@
         "title": "Obtain a Coalinga business license or tax certificate",
         "category": "license",
         "authority": "City of Coalinga Finance Department - Business Licensing",
-        "description": "Obtain the city business tax certificate even if you are based outside Coalinga but work in the city. Ordinary annual certificates follow the calendar year. Use the city’s January 1–March 1 renewal payment window; a first certificate or a special category may follow different rules.",
+        "description": "Get the license for work in Coalinga, even if based elsewhere. The ordinary term is the calendar year; renew January 1 through March 1. For a newly established business, file an amended first-year return by the following March 1 and credit the registration fee against the tax.",
         "sources": [
           "coalinga-f2293",
           "coalinga-d50d3",
@@ -73208,10 +73208,15 @@
           "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
         },
         "verified": {
-          "on": "2026-12-11",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "percent",
+          "rate": 25,
+          "note": "25% if unpaid after March 1 for renewals or after 15 days from starting a new business, plus 1.5% interest per month. The penalty threshold does not authorize operating without a license."
+        }
       },
       {
         "template": "city-ca-building-permit",
@@ -73301,6 +73306,54 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "sign-permit",
+        "title": "Get Coalinga’s sign permit",
+        "category": "permit",
+        "authority": "City of Coalinga",
+        "description": "Apply before displaying a temporary or permanent sign. Signs in the public right-of-way need specific temporary approval.",
+        "sources": [
+          "coalinga-sign-permit-form"
+        ],
+        "appliesWhen": {
+          "field": "hasSignage",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "sign_permit"
+      },
+      {
+        "id": "right-of-way-permit",
+        "title": "Get Coalinga’s encroachment permit",
+        "category": "permit",
+        "authority": "City of Coalinga",
+        "description": "Get Public Works approval before work in streets, alleys or sidewalks. The city’s permit is separate from work wholly on private property.",
+        "sources": [
+          "coalinga-public-works-permits"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "right-of-way-work"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "encroachment_permit"
       }
     ]
   },
@@ -75091,17 +75144,18 @@
         "title": "Obtain a Dos Palos business license or tax certificate",
         "category": "license",
         "authority": "City of Dos Palos Community Development Department - Business Licensing",
-        "description": "Apply for a city business license before operating. Under the municipal code the ordinary annual license tax is due January 1. It treats an unpaid license as delinquent after 30 days; that period does not move the due date.",
+        "description": "Obtain the business license before operating. Contractors must obtain it before or with the building permit application. Annual tax is due January 1 and becomes delinquent after 30 days.",
         "sources": [
           "dospalos-85393",
-          "dospalos-5d6ac"
+          "dospalos-5d6ac",
+          "dos-palos-building-license-order"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
         },
         "verified": {
-          "on": "2026-12-11",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "business_license"
       },
@@ -75139,6 +75193,31 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "event-temporary-use",
+        "title": "Check the Dos Palos temporary event permit",
+        "category": "permit",
+        "authority": "City of Dos Palos",
+        "description": "Event organizers use the city’s temporary-use packet and the events supplement for covered fairs, concerts and similar events. A licensed mobile vendor follows separate rules.",
+        "sources": [
+          "dos-palos-event-temporary-use"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "event-organizer"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -87143,16 +87222,22 @@
         "description": "Obtain the license before doing business. The ordinary annual term is July 1 through June 30 and fees are payable in advance. New businesses starting in a later fiscal quarter may qualify for quarterly proration.",
         "sources": [
           "codelibrary-6622a",
-          "gocodebook-fa471"
+          "gocodebook-fa471",
+          "reedley-license-penalty-code"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
         },
         "verified": {
-          "on": "2026-12-11",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "percent",
+          "rate": 20,
+          "note": "Annual or quarterly licenses: 20% per month on the unpaid balance after 30 days. Daily licenses: 10%. New businesses that operate before paying incur 20% per unpaid month."
+        }
       },
       {
         "id": "reedley-ca.city-lodging-tax-filing",
@@ -87162,7 +87247,8 @@
         "description": "File the city’s quarterly return by the last working day of the month after each quarter. Explain exemptions and report rents charged or chargeable, even if not yet received. If you sell or close, give the tax administrator ten days’ notice and file and pay immediately upon sale or closure.",
         "sources": [
           "codelibrary-c38f8",
-          "codelibrary-3a231"
+          "codelibrary-3a231",
+          "reedley-lodging-penalty-code"
         ],
         "appliesWhen": {
           "any": [
@@ -87189,10 +87275,12 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "10% on late lodging tax and another 10% if unpaid after 30 days, plus 1% monthly interest (including partial months). A fraud finding carries an additional 100%."
         },
         "verified": {
-          "on": "2026-12-11",
+          "on": "2026-12-19",
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
@@ -87231,6 +87319,31 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "right-of-way-permit",
+        "title": "Get Reedley’s encroachment permit",
+        "category": "permit",
+        "authority": "City of Reedley",
+        "description": "Apply to Public Works before encroachment, excavation or improvements in or along a public way. Include the location and any plans the director requires.",
+        "sources": [
+          "reedley-public-way-code"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "right-of-way-work"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "encroachment_permit"
       }
     ]
   },
@@ -89961,16 +90074,22 @@
         "sources": [
           "cityofselma-a8fda",
           "codelibrary-2d310",
-          "codelibrary-7610f"
+          "codelibrary-7610f",
+          "selma-license-penalty-code"
         ],
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-11",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "percent",
+          "rate": 50,
+          "note": "After 45 days unpaid, the annual license penalty is 50% with a $25 minimum. The code measures from the due date; the city’s renewal notice describes billing. Confirm the dates on your notice."
+        }
       },
       {
         "template": "city-ca-local-fire",
