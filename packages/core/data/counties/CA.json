@@ -15091,10 +15091,48 @@
         ]
       },
       {
-        "template": "county-ca-local-air-2",
+        "id": "local-air",
+        "title": "Check Siskiyou’s stationary-source air permits",
+        "category": "permit",
+        "authority": "Siskiyou County Air Pollution Control District",
+        "description": "Use the district’s Authority to Construct and Permit to Operate application for covered stationary equipment. The district lists stationary combustion generators of at least 50 horsepower as an example. This is separate from a burn permit.",
         "sources": [
-          "ca-bd9ba0"
-        ]
+          "siskiyou-apcd-stationary-permits"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
       },
       {
         "template": "county-ca-local-hazmat-2",
