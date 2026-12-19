@@ -133,8 +133,8 @@ export const localPatterns: NonNullable<Catalog["patterns"]> = [
   ],
   ["Check the zoning rules ({1} County)", "Revisar las reglas de zonificación (condado de {1})"],
   [
-    "The website of {1} County has a page about zoning. Confirm whether it applies to your work or premises, and any fee, with the county.",
-    "El sitio web del condado de {1} tiene una página sobre zonificación. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
+    "The website of {1} County has a page about zoning. It covers the unincorporated area; inside a city, ask the city. Confirm whether it applies to your work or premises, and any fee, with the county.",
+    "El sitio web del condado de {1} tiene una página sobre zonificación. Abarca el área no incorporada; dentro de una ciudad, consulte a la ciudad. Confirme si se aplica a su trabajo o local, y la tarifa, con el condado.",
   ],
   [
     "Check the weights and measures rules ({1} County)",

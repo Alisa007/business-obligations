@@ -5,6 +5,12 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+- California county zoning checks no longer appear for businesses inside incorporated cities (#470). The Census place table was rebuilt, so far more cities are recognised as incorporated.
+- Visalia: added the $26.50 business tax application fee, separate from the invoiced business tax (#468).
+- Palo Alto: explained the $54 annual registry fee and exemptions; the first-year charge stays unconfirmed (#469).
+- Added city certificate-of-occupancy guidance for Berkeley, Palo Alto and Carlsbad, and city zoning guidance for San Mateo (#470, #471).
+- Security: rule patches define own properties instead of assigning them, to resolve two CodeQL prototype-pollution alerts.
+
 ## [0.25.0] - 2026-12-18
 
 ### Changed
