@@ -38342,14 +38342,12 @@
     ],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-19"
     },
     "sources": [
-      "calosba-1666f"
+      "turlock-new-business-license",
+      "turlockca-19a08"
     ],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
     "idPrefix": "turlock",
     "items": [
       {
@@ -38357,8 +38355,9 @@
         "title": "Review applicable local licenses and permits in Turlock",
         "category": "license",
         "authority": "Turlock local licensing authority",
-        "description": "Turlock requires all businesses operating in the city to have a business license; some business types require review by Development Services, Fire, Health, or Police, and renewals are sent annually with penalties possible for late payment.",
+        "description": "Get the license before operating. Gross-receipts licenses generally renew July 1 and are late after August 31. Fixed-rate annual licenses renew January 1 and are late after February 15. Term licenses do not renew.",
         "sources": [
+          "turlock-new-business-license",
           "turlockca-19a08"
         ],
         "schedule": {
@@ -38377,8 +38376,7 @@
           }
         },
         "verified": {
-          "level": "link_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license"
       },
@@ -38393,9 +38391,10 @@
         "title": "File Turlock’s city hotel tax return and payment",
         "category": "filing",
         "authority": "City of Turlock",
-        "description": "Report rents and remit the tax to the city Finance Office by the last day of the month after each calendar quarter, unless the Finance Director assigns a shorter period. File and pay immediately when operations stop.",
+        "description": "Collect Turlock’s 9% hotel tax on taxable rents. File and pay by the last day of the month after each calendar quarter, or by the end of a shorter assigned period. File and pay immediately on closure.",
         "sources": [
-          "ca-630795"
+          "ca-630795",
+          "turlock-hotel-tax-rate"
         ],
         "appliesWhen": {
           "any": [
@@ -38426,7 +38425,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "lodging_tax"
       },
@@ -38597,6 +38596,145 @@
         "verified": {
           "level": "check",
           "on": "2026-12-16"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "business-sign-permit",
+        "title": "Check Turlock’s business sign permit",
+        "category": "permit",
+        "authority": "City of Turlock",
+        "description": "Check sign approval before installation, including for banners. The sign code exempts some temporary signs; illuminated or projecting signs may also need a building permit.",
+        "sources": [
+          "turlock-sign-permit",
+          "turlock-private-sign-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "sign_permit",
+        "supersedes": [
+          "local.sign-permit"
+        ]
+      },
+      {
+        "id": "right-of-way-encroachment",
+        "title": "Check Turlock’s right-of-way work permit",
+        "category": "permit",
+        "authority": "City of Turlock",
+        "description": "Ask Engineering about an encroachment permit before work in the public right-of-way. On-site grading follows a separate permit process.",
+        "sources": [
+          "turlock-public-works-inspections"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "right-of-way-work"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "encroachment_permit"
+      },
+      {
+        "id": "public-special-event-permit",
+        "title": "Apply for Turlock’s public special event permit",
+        "category": "permit",
+        "authority": "City of Turlock",
+        "description": "Use the city’s special event packet for events on city streets, in parks or at city facilities. Check the submission deadline for your event type.",
+        "sources": [
+          "turlock-special-events"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "food-event-organizer"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "itinerant-vendor-permit",
+        "title": "Check Turlock’s itinerant vendor permit",
+        "category": "permit",
+        "authority": "City of Turlock",
+        "description": "Use the itinerant vendor application with Police Records for covered itinerant or seasonal sales. The permit lasts one year and is separate from the city business license and sidewalk vendor permit.",
+        "sources": [
+          "turlock-seasonal-sales-permit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "itinerant-merchant"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
         },
         "obligationType": "other"
       }
@@ -39078,9 +39216,10 @@
         "title": "Check Eastvale’s certificate of occupancy for a new commercial use",
         "category": "permit",
         "authority": "City of Eastvale Building & Safety Division",
-        "description": "A new commercial or industrial business, or a change of use, may need a Certificate of Occupancy. The city's opening checklist is no longer online, so ask Building and Safety before opening at the site. A change of business alone may not change the approved use.",
+        "description": "Eastvale requires a certificate for a new commercial or industrial business or a change of use, not for a change of business alone. Check the city’s multi-department approvals and temporary certificate option.",
         "sources": [
-          "ca-566288"
+          "eastvale-grand-opening-checklist",
+          "eastvale-temporary-occupancy-form"
         ],
         "appliesWhen": {
           "all": [
@@ -39100,8 +39239,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-16",
-          "level": "link_only"
+          "level": "page_only",
+          "on": "2026-12-19"
         },
         "obligationType": "certificate_of_occupancy"
       }
@@ -39446,14 +39585,12 @@
     ],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-19"
     },
     "sources": [
-      "calosba-1666f"
+      "lodi-business-registration-ordinance",
+      "lodi-business-license-apply"
     ],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
     "idPrefix": "lodi",
     "items": [
       {
@@ -39461,18 +39598,18 @@
         "title": "Review applicable local licenses and permits in Lodi",
         "category": "license",
         "authority": "Lodi local licensing authority",
-        "description": "Lodi requires businesses operating in the city to register for a business certificate and renew it annually; the city administers applications, renewals, payments, and account changes through its official registration portal.",
+        "description": "Register each fixed business location or mobile business separately. Certificates expire at year-end. The annual fee generally falls due January 1 and is delinquent if unpaid on January 31.",
         "sources": [
+          "lodi-business-registration-ordinance",
+          "lodi-business-license-apply",
           "lodi-a4372"
         ],
         "schedule": {
-          "frequency": "once"
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
         },
         "fee": {
           "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
+          "note": "Check fee exemptions. A qualifying residential home occupation with up to $3,000 in annual gross receipts, or an operator renting no more than four residential units, need not pay the registration fee."
         },
         "penalty": {
           "basis": "not_stated",
@@ -39481,8 +39618,7 @@
           }
         },
         "verified": {
-          "level": "link_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license"
       },
