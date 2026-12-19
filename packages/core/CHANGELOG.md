@@ -5,11 +5,43 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.26.0] - 2026-12-19
+
 - California county zoning checks no longer appear for businesses inside incorporated cities (#470). The Census place table was rebuilt, so far more cities are recognised as incorporated.
 - Visalia: added the $26.50 business tax application fee, separate from the invoiced business tax (#468).
 - Palo Alto: explained the $54 annual registry fee and exemptions; the first-year charge stays unconfirmed (#469).
 - Added city certificate-of-occupancy guidance for Berkeley, Palo Alto and Carlsbad, and city zoning guidance for San Mateo (#470, #471).
 - Security: rule patches define own properties instead of assigning them, to resolve two CodeQL prototype-pollution alerts.
+
+### Added
+
+- **naics:** support valid partial industry codes
+
+### Fixed
+
+- **data:** correct city fees, occupancy sources and county zoning in California
+- **data:** continue California gaps from #269 (confirm Placer building services page)
+- **data:** continue California gaps from #269 (Yuba County home occupation)
+- **data:** verify ten California licensing and renewal requirements
+- **security:** decode NAICS workbook entities exactly once
+- **data:** continue California gaps from #269 (Long Beach license processing time)
+- **data:** continue California gaps from #269 (Sonoma County fire and hazmat permits)
+- **data:** continue California gaps from #269 (San Diego County fire inspections)
+- **data:** continue California gaps from #269 (San Bernardino County fire inspections)
+- **data:** continue California gaps from #269 (Encinitas home occupation regulations)
+- **data:** continue California gaps from #269 (Novato home occupation)
+- **data:** continue California gaps from #269 (Santa Monica home occupation)
+- **data:** continue California gaps from #269 (Gilroy home occupation)
+- **data:** continue California gaps from #269 (Petaluma home occupation)
+- **data:** continue California gaps from #269 (Vacaville home occupation)
+- **data:** continue California gaps from #269 (Huntington Beach home-based license)
+- **data:** continue California gaps from #269 (Carlsbad processing time)
+- **data:** continue California gaps from #269 (Santa Maria home occupation)
+- **data:** continue California gaps from #269 (Lancaster home occupation)
+- **data:** Palmdale home occupation and raise Spanish catalog size budget to 1050 KB (#269)
+- **data:** continue California gaps from #269 (Garden Grove fire services)
+- **data:** continue California gaps from #269 (Clovis fire inspection)
+- **data:** verify ten California fees and licensing requirements
 
 ## [0.25.0] - 2026-12-18
 
