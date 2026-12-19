@@ -46456,14 +46456,12 @@
     ],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-19"
     },
     "sources": [
-      "calosba-1666f"
+      "nationalcity-141a8",
+      "national-city-finance-faq"
     ],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
     "idPrefix": "national-city",
     "items": [
       {
@@ -46471,12 +46469,14 @@
         "title": "Review applicable local licenses and permits in National City",
         "category": "license",
         "authority": "National City local licensing authority",
-        "description": "National City requires businesses operating in the city, including home-based, contractor, nonprofit, and out-of-city businesses, to obtain a business license before operating; applications are due within 30 days of commencement, licenses renew December 31, and taxes and fees are due by the last day of February.",
+        "description": "Get the city license before doing business, including when based elsewhere. Allow six weeks for a new application. Licenses expire December 31. Annual business tax is generally due January 1 and becomes delinquent March 1.",
         "sources": [
-          "nationalcity-141a8"
+          "nationalcity-141a8",
+          "national-city-finance-faq",
+          "national-city-business-tax-code"
         ],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
         },
         "fee": {
           "basis": "varies",
@@ -46485,14 +46485,10 @@
           }
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
+          "basis": "not_stated"
         },
         "verified": {
-          "level": "link_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license"
       },
@@ -46501,8 +46497,9 @@
         "title": "Submit National City’s Home Occupation Permit application",
         "category": "permit",
         "authority": "National City Planning Division",
-        "description": "Submit National City’s Home Occupation Permit application to Planning and describe the activity and what will be kept or used at the home. This Planning approval does not replace the City business license.",
+        "description": "File the Home Occupation Permit application with Planning. A tenant must include the owner’s written permission. The permit does not replace the city business license.",
         "sources": [
+          "national-city-home-occupation-form",
           "ca-efb844"
         ],
         "appliesWhen": {
@@ -46523,8 +46520,7 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-14",
-          "level": "page_only"
+          "on": "2026-12-19"
         },
         "obligationType": "home_occupation",
         "supersedes": [
@@ -46538,51 +46534,117 @@
         ]
       },
       {
-        "template": "city-ca-local-fire",
+        "id": "local-fire",
+        "title": "Schedule a National City business fire inspection",
+        "category": "permit",
+        "authority": "City of National City",
+        "description": "Fire Prevention inspects new commercial businesses and tenant improvements. Request the inspection at least 48 hours ahead.",
         "sources": [
-          "ca-4443b8"
-        ]
+          "national-city-business-inspections",
+          "national-city-license-checklist"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "all": [
+                {
+                  "field": "homeBased",
+                  "op": "==",
+                  "value": false
+                },
+                {
+                  "any": [
+                    {
+                      "field": "buildingUse",
+                      "op": "in",
+                      "value": [
+                        "commercial",
+                        "industrial"
+                      ]
+                    },
+                    {
+                      "field": "activities",
+                      "op": "in",
+                      "value": [
+                        "tenant-improvement",
+                        "retail-tenant-improvement-review"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "fire_permit"
       },
       {
         "id": "national-city-ca.city-lodging-tax-filing",
         "title": "Use National City’s monthly lodging tax return",
         "category": "filing",
         "authority": "City of National City",
-        "description": "Use National City’s own hotel lodging tax return or payment portal. The city form requires the return and payment by the last day of the month after the reporting month; payment becomes delinquent on the first day after that cutoff.",
+        "description": "Collect the city’s 10% lodging tax on taxable rent. File and pay by the last day of the following month, even when it falls on a weekend.",
         "sources": [
           "ca-de9397",
-          "ca-cac678"
+          "ca-cac678",
+          "national-city-lodging-return-portal"
         ],
         "appliesWhen": {
-          "any": [
+          "all": [
             {
-              "field": "naics",
-              "op": "startsWith",
-              "value": [
-                "721110",
-                "721191"
-              ]
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
             },
             {
-              "field": "activities",
-              "op": "in",
-              "value": [
-                "hotel",
-                "motel",
-                "bed-and-breakfast"
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "721110",
+                    "721191"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "hotel",
+                    "motel",
+                    "bed-and-breakfast",
+                    "short-term-rental",
+                    "short-term-residential-rental",
+                    "short-term-vacation-rental",
+                    "vacation-rental",
+                    "airbnb",
+                    "vrbo"
+                  ]
+                }
               ]
             }
           ]
         },
         "schedule": {
-          "frequency": "ongoing"
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
         },
         "penalty": {
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-11",
-          "level": "page_only"
+          "on": "2026-12-19"
         },
         "obligationType": "lodging_tax"
       },
@@ -46649,6 +46711,241 @@
         "verified": {
           "on": "2026-12-16",
           "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "business-clearance",
+        "title": "Submit National City’s business clearance form",
+        "category": "permit",
+        "authority": "City of National City",
+        "description": "For an in-city site, submit the clearance form with the business license application. The city also requires fresh clearance for a move within the city.",
+        "sources": [
+          "national-city-business-clearance",
+          "national-city-license-checklist",
+          "national-city-finance-faq"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "buildingUse",
+                  "op": "in",
+                  "value": [
+                    "commercial",
+                    "industrial"
+                  ]
+                },
+                {
+                  "field": "homeBased",
+                  "op": "==",
+                  "value": true
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "business-relocation",
+                    "tenant-improvement",
+                    "retail-tenant-improvement-review"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "business-sign-permit",
+        "title": "Check National City’s sign permit",
+        "category": "permit",
+        "authority": "City of National City",
+        "description": "Get Planning approval before installing or changing a sign unless the sign is exempt under the city’s sign rules.",
+        "sources": [
+          "ca-efb844"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "sign_permit",
+        "supersedes": [
+          "local.sign-permit"
+        ]
+      },
+      {
+        "id": "short-term-rental-permit",
+        "title": "Check National City’s short-term rental permit",
+        "category": "permit",
+        "authority": "City of National City",
+        "description": "Check Chapter 6.30 and the city’s permit program before offering a short-term rental. A lodging tax account is not a rental permit.",
+        "sources": [
+          "national-city-short-term-rentals"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "right-of-way-permit",
+        "title": "Check National City’s right-of-way permit",
+        "category": "permit",
+        "authority": "City of National City",
+        "description": "Check with Engineering for an encroachment or construction permit before work in a city street, sidewalk or right-of-way.",
+        "sources": [
+          "national-city-engineering-permits"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "right-of-way-work"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "encroachment_permit"
+      },
+      {
+        "id": "event-temporary-use",
+        "title": "Check National City’s event organizer permit",
+        "category": "permit",
+        "authority": "City of National City",
+        "description": "Organized use of public property generally needs a Temporary Use Permit; some private events also qualify. The city lists lead times by class: 45, 15 or 5 working days.",
+        "sources": [
+          "national-city-temporary-use"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "food-event-organizer"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "event-food-vendor",
+        "title": "Check San Diego County food permits for National City events",
+        "category": "permit",
+        "authority": "City of National City",
+        "description": "Food booths at a permitted event need county health clearance before operating. The city’s Temporary Use Permit is separate.",
+        "sources": [
+          "national-city-temporary-use",
+          "san-diego-county-event-vendor"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "temporary-food-vendor",
+                "temporary-food-facility",
+                "community-event-food"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
         },
         "obligationType": "other"
       }
