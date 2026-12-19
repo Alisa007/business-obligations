@@ -17598,13 +17598,15 @@
         "title": "Obtain and renew San Diego Business Tax Certificate",
         "category": "license",
         "authority": "City of San Diego Office of the City Treasurer",
-        "description": "Obtain a City of San Diego Business Tax Certificate for each business location. Tax for a new business is due when business begins; apply and pay promptly to avoid the 15-day late threshold. Annual renewal tax is generally due the first day of the month after certificate expiration. Use the actual expiration and confirm your payment window; a missing city reminder does not extend it. If ownership changes, the new owner must obtain a new certificate. For a corporate or LLC name amendment without a change in ownership, the city instead requests the amended formation documents and proof of the federal employer identification number.",
+        "description": "Get a certificate for each city location. Post it at fixed premises; carry it if mobile. Initial tax is due at start, with a 15-day late threshold. Renew by the first of the month after expiry, even without notice. Buyers need a new certificate. An LLC or corporation renaming without ownership change submits amended formation documents and FEIN proof. Qualifying nonprofits file with exemption proof; the employee fee can still apply.",
         "sources": [
           "sandiego-524fc",
           "docs-c209e",
           "sandiego-e88c2",
           "sandiego-96204",
-          "sandiego-15c6e"
+          "sandiego-15c6e",
+          "sd-olse-nov26",
+          "sd-btax-exemptions"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
@@ -17613,16 +17615,16 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "$34 a year for 12 or fewer employees; $125 plus $5 per employee for 13 or more. A $4 state fee also applies. Since July 1, 2025, businesses with employees working in the city also pay a Minimum Wage Enforcement Fee: the city’s fee page says $2.82 per employee and its how-to-apply page says $1.47, so check the amount on your bill."
+          "note": "$34 annually for up to 12 employees; $125 plus $5 each for 13 or more, and $4 state fee. Since November 1, 2026, add $2.82 per employee working in the city, even for employers based elsewhere; independent contractors are excluded."
         },
         "penalty": {
           "basis": "percent",
           "rate": 10,
           "min": 25,
-          "note": "Late charge is $25 or 10% of tax due, whichever is greater. Check the 15-day late threshold and the additional monthly penalty."
+          "note": "Late charge: greater of $25 or 10%. After one calendar month, add 1% monthly on unpaid tax and late fees. Operating without payment may add $68 (up to 12 employees) or $250 (13+)."
         },
         "verified": {
-          "on": "2026-12-17"
+          "on": "2026-12-18"
         },
         "obligationType": "business_license"
       },
@@ -17926,7 +17928,7 @@
         "title": "Obtain a San Diego sidewalk vending permit and vendor ID",
         "category": "permit",
         "authority": "City of San Diego Business Tax Program",
-        "description": "Get the municipal sidewalk vending permit, city vendor photo ID and Business Tax Certificate. Check the California seller’s permit and the county health and food-handler documents for the items you sell. The vending permit lasts one year from issuance. The city sends renewal with the business tax renewal about 30 days before expiry; this is a notice timetable, not a 30-day advance filing deadline.",
+        "description": "For nonmotorized goods vending on public property, get the city vending permit, photo ID and business tax certificate. This does not cover motorized trucks or protected expressive activity. Check the seller’s permit. Food vendors need the county mobile food permit and food-handler card as applicable; eligible compact displays up to 25 sq ft with only shelf-stable packaged food or whole uncooked produce are exempt from the county permit, not the city permit. City permit lasts one year; the 30-day notice is not a filing deadline.",
         "sources": [
           "sandiego-05aed",
           "sandiego-469cb",
@@ -17948,9 +17950,13 @@
         },
         "verified": {
           "level": "check",
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "$38 annually for the vending permit; $16 for photo ID. Business tax and applicable state or district fees are separate."
+        }
       },
       {
         "id": "hospitality-minimum-wage",
@@ -18233,6 +18239,41 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "san-diego-mobile-truck-site",
+        "title": "Check the San Diego mobile food truck site permit",
+        "category": "permit",
+        "authority": "City of San Diego Development Services",
+        "description": "For covered private sites, submit DS-210 with site plan, county health permit and applicable city business tax certificate. Owner consent is needed on private property even if exempt. Public streets and some private sites are exempt under §141.0612(f), not from other rules. The city site permit expires one year after issue; use its actual date.",
+        "sources": [
+          "sd-truck-ib148",
+          "sd-truck-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "food-truck"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-18"
+        },
+        "obligationType": "other"
       }
     ]
   },
