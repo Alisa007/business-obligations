@@ -1967,6 +1967,43 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "berkeley-certificate-of-occupancy",
+        "title": "Check whether your Berkeley project needs a certificate of occupancy",
+        "authority": "City of Berkeley Building and Safety Division",
+        "description": "Berkeley issues a separate certificate for new buildings and for changes in use or occupancy classification. For other additions and alterations, the approved final inspection on the job card serves as the certificate. A new tenant alone is not listed as a trigger.",
+        "sources": [
+          "berkeley-occupancy-guideline"
+        ],
+        "category": "permit",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "industry",
+              "op": "!=",
+              "value": "transportation"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-18"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -2721,6 +2758,44 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "carlsbad.certificate-of-occupancy",
+        "title": "Check whether your Carlsbad project needs a certificate of occupancy",
+        "authority": "Carlsbad Building Division",
+        "description": "Carlsbad requires a certificate for new buildings and for tenant improvements or additions that change the use or occupancy group. Request it with form B-35 after final inspection; a passed inspection alone is not approval to occupy. Allow two weeks.",
+        "sources": [
+          "carlsbad-occupancy-form",
+          "carlsbad-building-code"
+        ],
+        "category": "permit",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "industry",
+              "op": "!=",
+              "value": "transportation"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-18"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },
@@ -20426,6 +20501,30 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "business-location-zoning",
+        "title": "Confirm zoning for your San Mateo business location",
+        "category": "permit",
+        "authority": "City of San Mateo Planning Division",
+        "description": "Before you sign a lease, confirm that the city's zoning allows your business at the address. Ask the Planning Division to confirm the use and discuss any construction. City zoning applies inside San Mateo, not county zoning.",
+        "sources": [
+          "san-mateo-starting-a-business"
+        ],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once",
+          "text": "Before signing a lease"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-18"
+        },
+        "obligationType": "zoning"
       }
     ]
   },
@@ -24265,7 +24364,8 @@
         "description": "Get the certificate before conducting any business, trade or profession within city limits, including work in the city by a business based elsewhere. It is a tax certificate, so get any zoning or other approval you need first.",
         "sources": [
           "visalia-5ac8a",
-          "visalia-f7012"
+          "visalia-f7012",
+          "ca-497952"
         ],
         "schedule": {
           "frequency": "once",
@@ -24273,12 +24373,39 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "Set in the city's Business Tax brochure by business type."
+          "note": "The business tax depends on the business type and is invoiced after approval. The application fee is separate."
         },
         "verified": {
-          "on": "2026-12-10"
+          "on": "2026-12-18"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "business-tax-application-fee",
+        "title": "Pay the Visalia business tax application fee",
+        "category": "payment",
+        "authority": "City of Visalia Business Tax Division",
+        "description": "Pay this fee when you submit a new application. It is not the full cost of the certificate: the city invoices the business tax after Planning approves the application. The city's brochure also lists a $4 state accessibility fee on applications and renewals; ask whether it is added.",
+        "sources": [
+          "ca-497952"
+        ],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once",
+          "text": "When you submit the application"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 26.5
+        },
+        "verified": {
+          "on": "2026-12-18"
+        },
+        "obligationType": "other"
       },
       {
         "id": "business-tax-certificate",
@@ -40058,9 +40185,10 @@
         "title": "Register for a Palo Alto Business Registry Certificate",
         "category": "license",
         "authority": "City of Palo Alto Business Registry",
-        "description": "Most businesses with fixed commercial premises in Palo Alto must register within 30 days of starting. Some, including transitory or virtual businesses, instead file a no-fee annual exemption. Confirm the first-year charge with the city. This is separate from the quarterly square-footage tax.",
+        "description": "Most businesses with fixed commercial premises in Palo Alto must register within 30 days of starting. The city publishes a $54 annual fee, including a $4 state fee, but does not say whether a first registration is prorated, so confirm the first-year charge. Some businesses, including those with less than one full-time-equivalent employee, file a no-fee exemption each year. This is separate from the quarterly business tax.",
         "sources": [
-          "paloalto-01adc"
+          "paloalto-01adc",
+          "palo-alto-business-registry-faq"
         ],
         "appliesWhen": {
           "field": "homeBased",
@@ -40072,9 +40200,14 @@
           "text": "Within 30 days of starting business"
         },
         "verified": {
-          "on": "2026-12-10"
+          "on": "2026-12-18"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "exemptions": [
+          "Home-based, transitory and virtual businesses",
+          "Businesses and nonprofits with less than one full-time-equivalent employee, including the owner",
+          "Religious organizations with no ancillary business on site"
+        ]
       },
       {
         "id": "business-registry-renewal",
@@ -40103,7 +40236,7 @@
           "note": "$25 after April 30 and another $25 after May 30."
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         },
         "obligationType": "other"
       },
@@ -40454,6 +40587,47 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "palo-alto-use-and-occupancy",
+        "title": "Get a Palo Alto certificate of use and occupancy for a new tenancy",
+        "authority": "Palo Alto Planning and Development Services",
+        "description": "Palo Alto requires a new certificate for each change of occupancy, business name or tenant, even with no building work. Apply with site and floor plans and pay the one-time fee. Code exceptions include work that needs no building permit and unfinished shell space.",
+        "sources": [
+          "palo-alto-use-occupancy-form",
+          "palo-alto-use-occupancy-code"
+        ],
+        "fee": {
+          "basis": "varies"
+        },
+        "category": "permit",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "industry",
+              "op": "!=",
+              "value": "transportation"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-18"
+        },
+        "obligationType": "certificate_of_occupancy"
       }
     ]
   },

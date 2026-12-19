@@ -73,6 +73,7 @@ for (const f of readdirSync(root("../data/counties/"))) {
 }
 // Consolidated governments and renamed places whose Census name differs from the common one.
 const PLACE_ALIASES = {
+  "CA|carmel": "Carmel-by-the-Sea city",
   "CA|ventura": "San Buenaventura (Ventura) city",
   "GA|athens": "Athens-Clarke County unified government (balance)",
   "GA|augusta": "Augusta-Richmond County consolidated government (balance)",
