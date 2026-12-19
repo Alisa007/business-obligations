@@ -73225,10 +73225,27 @@
         ]
       },
       {
-        "template": "city-ca-local-fire",
+        "id": "local-fire",
+        "title": "Plan Coalinga’s business fire inspections",
+        "category": "permit",
+        "authority": "City of Coalinga",
+        "description": "Arrange the initial fire inspection before opening. After clearance, plan for annual inspections; the city lists $109 annually, waived for new businesses in their first year. Confirm the inspection date with Fire.",
         "sources": [
-          "coalinga-12355"
-        ]
+          "coalinga-fire-license-inspection"
+        ],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       },
       {
         "id": "coalinga-ca.city-lodging-tax-filing",
@@ -73237,6 +73254,7 @@
         "authority": "City of Coalinga",
         "description": "For the usual quarterly period, file the city return by the end of the following month. The code makes payment due on the first day of that month and delinquent after the last day. Check for any other reporting period assigned by the city.",
         "sources": [
+          "coalinga-tot-penalty-code",
           "gocodebook-e05ed"
         ],
         "appliesWhen": {
@@ -73264,11 +73282,13 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "10% of late tax, another 10% if it is still unpaid after 30 days, plus 0.5% interest a month. Fraud can add 25%."
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "lodging_tax"
       },
@@ -75148,7 +75168,8 @@
         "sources": [
           "dospalos-85393",
           "dospalos-5d6ac",
-          "dos-palos-building-license-order"
+          "dos-palos-building-license-order",
+          "dos-palos-late-license-code"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
@@ -75157,7 +75178,12 @@
           "on": "2026-12-19",
           "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "percent",
+          "rate": 15,
+          "note": "The city code lists a 15% daily penalty once the license payment is more than 30 days overdue. Confirm the balance with the city."
+        }
       },
       {
         "id": "home-occupation-pathway",
@@ -75218,6 +75244,72 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "temporary-banner-permit",
+        "title": "Check the Dos Palos temporary banner permit",
+        "category": "permit",
+        "authority": "City of Dos Palos",
+        "description": "For temporary commercial signs, submit the temporary use application with Form B. Grand-opening signs can run 30 consecutive days within the first 90 days; list requested dates for up to 30 additional days per calendar year.",
+        "sources": [
+          "dos-palos-banner-form"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "sign_permit"
+      },
+      {
+        "id": "right-of-way-permit",
+        "title": "Get Dos Palos’s encroachment permit",
+        "category": "permit",
+        "authority": "City of Dos Palos",
+        "description": "A licensed contractor must obtain the city permit before altering sidewalks, driveway approaches or other city right-of-way facilities. Submit a diagram or engineered plans, depending on the work.",
+        "sources": [
+          "dos-palos-public-works-permit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "right-of-way-work"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "encroachment_permit"
       }
     ]
   },
@@ -87344,6 +87436,108 @@
           "level": "page_only"
         },
         "obligationType": "encroachment_permit"
+      },
+      {
+        "id": "sign-permit",
+        "title": "Check Reedley’s sign permit",
+        "category": "permit",
+        "authority": "City of Reedley",
+        "description": "Obtain written approval for nonexempt signs, including banners. Permanent sign installations generally also need a building permit; check exceptions for painted, window and temporary signs.",
+        "sources": [
+          "reedley-sign-permit-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "sign_permit"
+      },
+      {
+        "id": "public-park-event",
+        "title": "Check the Reedley public park event permit",
+        "category": "permit",
+        "authority": "City of Reedley",
+        "description": "Get a written city permit before reserving and using a public park or recreation area for an event expected to draw more than 25 people. This is for organizers, not a general food-vendor permit.",
+        "sources": [
+          "reedley-park-event-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "food-event-organizer",
+                "special-event"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "fixed-vending-site-check",
+        "title": "Check Reedley’s requirements for a fixed food truck site",
+        "category": "permit",
+        "authority": "City of Reedley",
+        "description": "If operating at a fixed site on private property, confirm zoning and Site Plan Review. Keep the owner’s written permission in the unit, maintain a city business license, and obtain applicable Fresno County health approval.",
+        "sources": [
+          "reedley-fixed-vending-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "food-truck"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -90105,7 +90299,8 @@
         "description": "Use the City of Selma’s Finance form. Under the regular quarterly schedule, the return is due by the last day of the following month. Payment is due on the first day of that month and becomes delinquent after the last day. Confirm any different period assigned by the city.",
         "sources": [
           "cityofselma-08d8a",
-          "codelibrary-1befb"
+          "codelibrary-1befb",
+          "selma-lodging-penalty-code"
         ],
         "appliesWhen": {
           "any": [
@@ -90132,10 +90327,12 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "10% of late tax, another 10% if it is still unpaid after 30 days, plus 0.5% interest a month. Fraud can add 25%."
         },
         "verified": {
-          "on": "2026-12-11",
+          "on": "2026-12-19",
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
@@ -90209,6 +90406,38 @@
           "on": "2026-12-16"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "sign-permit",
+        "title": "Check Selma’s sign approval",
+        "category": "permit",
+        "authority": "City of Selma",
+        "description": "Get Community Development approval before installing or altering a nonexempt sign. Exempt signs can still need a building or electrical permit; check those requirements before installing.",
+        "sources": [
+          "selma-sign-permit-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "sign_permit"
       }
     ]
   },
