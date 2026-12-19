@@ -99,6 +99,50 @@ export function orderStringRegistry(values: Record<string, string>): Record<stri
 }
 
 /**
+ * In a large local JSON document, replace its most repeated keys with short tokens
+ * before embedding the JSON string. Expand the keys before parsing so the original
+ * objects, order, and values are restored without a second object traversal.
+ */
+export function compactJsonKeys(doc: unknown, dense: string): string {
+  const marker = /"\$([0-9a-z]+)":/g;
+  const counts = new Map<string, number>();
+  const walk = (value: unknown, key: (name: string) => string): unknown => {
+    if (Array.isArray(value)) {
+      return value.map((entry) => walk(entry, key));
+    }
+    if (value && typeof value === "object") {
+      return Object.fromEntries(Object.entries(value).map(([name, item]) => [key(name), walk(item, key)]));
+    }
+    return value;
+  };
+  walk(doc, (name) => {
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+    return name;
+  });
+  // All alias-like keys in the input, including those in nested objects, are reserved.
+  if ([...counts.keys()].some((name) => /^\$[0-9a-z]+$/.test(name))) {
+    return js(dense);
+  }
+  const keys = [...counts]
+    .filter(([name, count]) => name.length >= 3 && count >= 8)
+    .sort(([a, x], [b, y]) => y - x || (a < b ? -1 : a > b ? 1 : 0))
+    .slice(0, 50)
+    .map(([key]) => key);
+  if (keys.length === 0) {
+    return js(dense);
+  }
+  const aliases = new Map(keys.map((key, i) => [key, `$${i.toString(36)}`]));
+  const packed = JSON.stringify(walk(doc, (key) => aliases.get(key) ?? key));
+  // This exact round trip also handles delimiter-like text inside JSON strings,
+  // integer property ordering, and any future unusual keys conservatively.
+  const keyStrings = keys.map((key) => `${JSON.stringify(key)}:`);
+  const restored = packed.replace(marker, (_, index: string) => keyStrings[parseInt(index, 36)]!);
+  return restored === dense
+    ? `(k=>${js(packed)}.replace(${marker},(_,i)=>k[parseInt(i,36)]))(${js(keyStrings)})`
+    : js(dense);
+}
+
+/**
  * Bundles the local city, county, source and shared template/text data as `hydrate(JSON.parse("..."), table)`, where the table holds the long
  * strings that repeat across those files (fee sentences, filing notes, source links). Each string is then stored once
  * instead of once per place, which shrinks the bundles and the files a consumer downloads.
@@ -146,7 +190,8 @@ export function compactLocalData(root: string): Plugin {
               ? orderStringRegistry(doc as Record<string, string>)
               : undefined;
           const data = encode(registry ?? doc, await load());
-          const payload = js(JSON.stringify(data));
+          const dense = JSON.stringify(data);
+          const payload = js(dense);
           const hydrateImport = `import { hydrate } from ${js(path.join(root, "src/data/hydrate.ts"))};`;
           const original = [
             hydrateImport,
@@ -154,6 +199,16 @@ export function compactLocalData(root: string): Plugin {
             `export default /* @__PURE__ */ hydrate(JSON.parse(${payload}), table);`,
           ].join("\n");
           const candidates = [original];
+          // The extra decoder and replacement pass only pay off for the largest records.
+          if (dense.length >= 1_000_000 && !registry) {
+            candidates.push(
+              [
+                hydrateImport,
+                `import table from ${js(TABLE_MODULE)};`,
+                `export default /* @__PURE__ */ hydrate(JSON.parse(${compactJsonKeys(data, dense)}), table);`,
+              ].join("\n"),
+            );
+          }
           if (sourceFile && registry) {
             candidates.push(
               packedRegistry(registry),
@@ -305,10 +360,52 @@ export function packedMessages(texts: readonly (string | null)[]): string {
       }
     }
   }
+  // Use nearby, non-adjacent entries for longer endings that gzip can no longer reach.
+  for (const minimum of texts.length >= 3000 ? [24, 36, 48, 64] : []) {
+    const recent = new Map<string, number>();
+    const digits = (n: number) => n.toString(36).padStart(2, "0");
+    const encoded = texts.map((text, i) => {
+      const value = text ?? "";
+      const prefix = prefixes[i]! >= 8 && prefixes[i]! < 1296 ? prefixes[i]! : 0;
+      const key = value.slice(-minimum);
+      const previousIndex = value.length >= minimum ? recent.get(key) : undefined;
+      if (value.length >= minimum) {
+        recent.set(key, i);
+      }
+      const offset = previousIndex === undefined ? 0 : i - previousIndex;
+      const prior = previousIndex === undefined ? "" : (texts[previousIndex] ?? "");
+      const limit = Math.min(value.length - prefix, prior.length, 1295);
+      let suffix = 0;
+      if (offset > 0 && offset < 1296 && limit >= minimum) {
+        suffix = minimum;
+        while (suffix < limit && value.at(-suffix - 1) === prior.at(-suffix - 1)) {
+          suffix++;
+        }
+      }
+      const middle = value.slice(prefix, value.length - suffix);
+      const front = prefix ? `^${digits(prefix)}` : "";
+      const end = suffix ? `@${digits(offset)}${digits(suffix)}` : middle.startsWith("@") ? "@" : "";
+      return front + end + middle;
+    });
+    const packed = `(()=>{let out=[];for(let s of ${js(encoded.join(separator))}.split(${js(separator)})){
+      let a=0,b=0,d=0;
+      if(s[0]==="^"){a=parseInt(s.slice(1,3),36);s=s.slice(3);}
+      if(s[0]==="@"){
+        if(s[1]==="@")s=s.slice(1);
+        else {d=parseInt(s.slice(1,3),36);b=parseInt(s.slice(3,5),36);s=s.slice(5);}
+      }
+      out.push((a?out.at(-1).slice(0,a):"")+s+(b?out.at(-d).slice(-b):""));
+    }return out;})()`;
+    const size = gzipSync(packed).length;
+    if (size < bytes) {
+      smallest = packed;
+      bytes = size;
+    }
+  }
   return smallest;
 }
 
-/** Pair both bundles under a shared ordering, choosing the smaller compressed English + reference pair. */
+/** Pair both bundles under a shared ordering, choosing a compact ordering for both compressed arrays. */
 export function compactMessagePair(
   english: Readonly<Record<string, string>>,
   reference: Readonly<Record<string, { text: string }>>,
@@ -316,6 +413,7 @@ export function compactMessagePair(
   const pack = (ids: string[]) => {
     const en = packedMessages(ids.map((id) => english[id]!));
     const es = packedMessages(ids.map((id) => reference[id]?.text ?? null));
+    // The Spanish entry loads both arrays, so minimize their combined gzip bytes.
     return { ids, en, es, size: gzipSync(en).length + gzipSync(es).length };
   };
   const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
@@ -329,9 +427,59 @@ export function compactMessagePair(
       { text: entry.text.replace(/^(?:el|la|los|las|un|una|unos|unas|the|an|a)\s+/, "") },
     ]),
   );
-  const candidates = [reference, {}, folded, stemmed].map((ordering) =>
-    pack(orderMessageIds(english, ordering)),
-  );
+  // Similar-length entries tend to put repeated labels and instructions closer
+  // together. Numerical amounts are not useful sort keys for those clusters.
+  const byLength = (width: number) =>
+    Object.fromEntries(
+      Object.keys(english).map((id) => {
+        const text = reference[id]?.text ?? english[id]!;
+        return [
+          id,
+          {
+            text:
+              Math.floor(text.length / width).toString() +
+              fold(text)
+                .replace(/\d[\d,.]*/g, "#")
+                .replace(/[^a-z#]+/g, " "),
+          },
+        ];
+      }),
+    );
+  const orderingChoices = [reference, {}, folded, stemmed, byLength(140)];
+  if (Object.keys(english).length >= 800 && Object.keys(english).length < 3000) {
+    // Try finer length groups in midsize topics, keeping the smallest paired layout.
+    orderingChoices.push(
+      ...(
+        [
+          [30, false],
+          [150, false],
+          [25, true],
+          [30, true],
+        ] as const
+      ).map(([width, both]) =>
+        Object.fromEntries(
+          Object.keys(english).map((id) => {
+            const value = reference[id]?.text ?? english[id]!;
+            const key = fold(value)
+              .replace(/\d[\d,.]*/g, "#")
+              .replace(/[^a-z#]+/g, " ")
+              .trim();
+            const length = both ? (value.length + english[id]!.length) / 2 : value.length;
+            return [id, { text: String(Math.floor(length / width)).padStart(2, "0") + key }];
+          }),
+        ),
+      ),
+    );
+  }
+  if (Object.keys(english).length >= 3000) {
+    orderingChoices.push(...[72, 100, 180, 240].map(byLength));
+    orderingChoices.push(
+      Object.fromEntries(
+        Object.entries(folded).map(([id, { text }]) => [id, { text: Array.from(text).reverse().join("") }]),
+      ),
+    );
+  }
+  const candidates = orderingChoices.map((ordering) => pack(orderMessageIds(english, ordering)));
   return candidates.reduce((best, next) => (next.size < best.size ? next : best));
 }
 
