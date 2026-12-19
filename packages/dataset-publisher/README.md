@@ -100,8 +100,8 @@ calendar anchors/opening windows, additional deadline notes and jurisdiction-lev
 frequency or deadline is not proof that an obligation has no deadline. Consult the source website for personalized
 requirements and schedules. Federal/state-level generated rules, ZIP data, and empty/unresearched jurisdictions are
 excluded. The catalog does not claim that every rule applies to every business. Public metadata attributes the dataset to BusinessObligations; account-level public authorship is controlled by each provider
-and needs verification. The original project data is MIT-licensed per the repository NOTICE. The CSV, equivalent ARFF,
-and license are packaged together. Each provider receives the same files; no provider-specific filtering is performed.
+and needs verification. The original project data is MIT-licensed per the repository NOTICE. The CSV, equivalent ARFF and
+Parquet files, and license are packaged together. Each provider receives the same files; no provider-specific filtering is performed.
 
 ### One-time setup
 

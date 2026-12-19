@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { parquetWriteBuffer } from "hyparquet-writer";
 
 // Export the expanded, published core package, not the compressed source templates.
 // Keep structured fields as JSON cells; absence is an empty / missing value, not zero.
@@ -128,6 +129,19 @@ export function serializeRows(rows, license = "") {
   };
 }
 
+// Same row table as the CSV, as string columns; empty cells are stored as nulls.
+export function serializeParquet(rows) {
+  return new Uint8Array(
+    parquetWriteBuffer({
+      columnData: columns.map((name, i) => ({
+        name,
+        data: rows.map((row) => row[i] || null),
+        type: "STRING",
+      })),
+    }),
+  );
+}
+
 export async function exportCalifornia(data, directory, version, licensePath) {
   const rows = californiaRows(data);
   const license = await readFile(licensePath, "utf8");
@@ -136,9 +150,14 @@ export async function exportCalifornia(data, directory, version, licensePath) {
   const files = [
     "california-business-obligations.csv",
     "california-business-obligations.arff",
+    "california-business-obligations.parquet",
     "DATASET-LICENSE.txt",
   ];
-  await Promise.all([csv, arff, license].map((content, i) => writeFile(join(directory, files[i]), content)));
+  await Promise.all(
+    [csv, arff, serializeParquet(rows), license].map((content, i) =>
+      writeFile(join(directory, files[i]), content),
+    ),
+  );
   const hash = createHash("sha256").update(csv).digest("hex");
   const jurisdictions = new Set(rows.map((row) => JSON.stringify(row.slice(1, 3)))).size;
   return {
@@ -147,7 +166,7 @@ export async function exportCalifornia(data, directory, version, licensePath) {
       description:
         "One row per catalogued California city or county business obligation, including licenses, permits, filings, taxes and other local requirements. Contains jurisdiction, recorded fees, penalties, processing times, frequency and deadline text where available, official source URLs, and individual verification dates and levels. This research catalog omits detailed applicability logic and calendar recurrence rules; use the source website for personalized requirements and current schedules. Derived from the business-obligations npm release " +
         version +
-        ". Coverage is not exhaustive; prompts and partially verified records are retained and are not definitive legal advice. Empty cells indicate missing values; structured fields contain JSON. CSV and ARFF encode the same rows; ARFF uses string attributes and missing values. Original project data is MIT licensed; third-party material retains its own terms. CSV SHA-256: " +
+        ". Coverage is not exhaustive; prompts and partially verified records are retained and are not definitive legal advice. Empty cells indicate missing values; structured fields contain JSON. CSV, ARFF and Parquet encode the same rows; ARFF and Parquet use string fields, with empty cells as missing values. Original project data is MIT licensed; third-party material retains its own terms. CSV SHA-256: " +
         hash +
         ".",
       sourceUrl: "https://businessobligations.com/",
