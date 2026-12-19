@@ -3,6 +3,7 @@
 //   (download: https://www.census.gov/naics/2022NAICS/6-digit_2022_Codes.xlsx; needs the `unzip` command)
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
+import { sharedStringText } from "./naics-xml.mjs";
 
 const file = process.argv[2];
 if (!file) {
@@ -10,16 +11,9 @@ if (!file) {
   process.exit(1);
 }
 const unzip = (part) => execFileSync("unzip", ["-p", file, part], { encoding: "utf8", maxBuffer: 1 << 26 });
-const text = (xml) =>
-  xml
-    .replace(/<[^>]+>/g, "")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;|&#39;/g, "'")
-    .trim();
-const strings = [...unzip("xl/sharedStrings.xml").matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => text(m[1]));
+const strings = [...unzip("xl/sharedStrings.xml").matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) =>
+  sharedStringText(m[1]),
+);
 const sheet = unzip("xl/worksheets/sheet1.xml");
 const cell = (row, col) => {
   const m = row.match(new RegExp(`<c r="${col}\\d+"([^>]*?)>([\\s\\S]*?)</c>`));
