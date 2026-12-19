@@ -279,7 +279,16 @@ export function compactMessagePair(
   const folded = Object.fromEntries(
     Object.keys(english).map((id) => [id, { text: fold(reference[id]?.text ?? english[id]!) }]),
   );
-  const candidates = [reference, {}, folded].map((ordering) => pack(orderMessageIds(english, ordering)));
+  // A lead article can separate otherwise similar phrases in the compressed stream.
+  const stemmed = Object.fromEntries(
+    Object.entries(folded).map(([id, entry]) => [
+      id,
+      { text: entry.text.replace(/^(?:el|la|los|las|un|una|unos|unas|the|an|a)\s+/, "") },
+    ]),
+  );
+  const candidates = [reference, {}, folded, stemmed].map((ordering) =>
+    pack(orderMessageIds(english, ordering)),
+  );
   return candidates.reduce((best, next) => (next.size < best.size ? next : best));
 }
 

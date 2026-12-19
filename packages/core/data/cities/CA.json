@@ -2887,7 +2887,7 @@
         "title": "Apply for a new Chula Vista business license",
         "category": "license",
         "authority": "City of Chula Vista Finance Department",
-        "description": "Apply before conducting covered business in Chula Vista. A new business with a fixed in-city location needs zoning review. The November 2026 schedule lists $110 if the application is filed before establishing a new or changed use and $220 if it is not; the review fee is separate from the business-license tax. Use the separate renewal process after issuance.",
+        "description": "Apply before work, even for out-of-city contractors and deliveries. Buyers need a new license. Fixed sites: zoning review $110 before a new or changed use, $220 after. License tax separate.",
         "fee": {
           "basis": "varies",
           "note": "The city prorates license tax by quarter. Applications processed October–December pay for that quarter and the full next year; check the separate zoning charge."
@@ -2916,17 +2916,19 @@
         "title": "Renew Chula Vista business license",
         "category": "license",
         "authority": "City of Chula Vista Finance Department",
-        "description": "Business licenses expire on December 31 each year and the owner is responsible for renewing; the city's recent notices set a January 31 penalty-free grace date. If you stop conducting business in Chula Vista, use the city’s Close business license option instead of renewing the account.",
+        "description": "Expires December 31; late from February 1. Renew without waiting for notice; close the license if you stop. If subject to the industrial stormwater permit, prove enrollment at filing and renewal; renew by mail or in person, not online.",
         "sources": [
           "ca-88509d",
-          "ca-9e43f4"
+          "ca-9e43f4",
+          "ca-1f7e00",
+          "cv-renew"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
         },
         "fee": {
           "basis": "varies",
-          "note": "Set by the city's business license tax schedule and master fee schedule."
+          "note": "License tax plus $4 state fee at filing and renewal. At covered downtown addresses, businesses not based at home pay $100 for professionals or $50 plus $6 per worker after the first, capped at $100."
         },
         "penalty": {
           "basis": "percent",
@@ -2936,7 +2938,7 @@
         },
         "obligationType": "business_license",
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-18"
         }
       },
       {
@@ -3120,6 +3122,153 @@
           "level": "page_only"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "cv-sign",
+        "title": "Check Chula Vista sign approvals",
+        "category": "permit",
+        "authority": "City of Chula Vista Development Services",
+        "description": "All signs need Planning approval. Check the site sign program. Temporary promotions use the Temporary Sales / Signage / Special Events form.",
+        "sources": [
+          "cv-signs"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-18"
+        },
+        "obligationType": "sign_permit",
+        "supersedes": [
+          "local.sign-permit"
+        ]
+      },
+      {
+        "id": "cv-food-truck",
+        "title": "Get Chula Vista’s vehicle vending permit",
+        "category": "permit",
+        "authority": "City of Chula Vista Development Services",
+        "description": "Apply by vending location with city license, county health permit, insurance and commissary agreement. Check site limits and host permit. Annual fee.",
+        "sources": [
+          "cv-mff",
+          "chula-vista-zoning-review-fy27"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "food-truck"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 149
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-18"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "cv-food-truck-host",
+        "title": "Check Chula Vista’s food truck host permit",
+        "category": "permit",
+        "authority": "City of Chula Vista Development Services",
+        "description": "For a covered truck, the host needs a separate annual permit: site plan, city license and indemnity agreement.",
+        "sources": [
+          "cv-mff",
+          "chula-vista-zoning-review-fy27"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "food-pop-up-host"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 275
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-18"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "cv-tenant-occupancy",
+        "title": "Check Chula Vista tenant improvement and occupancy",
+        "category": "permit",
+        "authority": "City of Chula Vista Development Services",
+        "description": "For covered tenant work, confirm use. Obtain final inspections and Certificate of Occupancy before opening. Food service and body art need county health approval before the building permit.",
+        "sources": [
+          "cv-tenant"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-18"
+        },
+        "obligationType": "other"
       }
     ]
   },
