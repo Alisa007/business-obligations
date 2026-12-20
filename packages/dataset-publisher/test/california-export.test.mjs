@@ -40,18 +40,17 @@ test("exports California local rules without inferring missing fees or applying 
   assert.ok(rows.every((row) => row.length === columns.length && row[0] === "CA"));
   const [city, county] = rows.map((row) => Object.fromEntries(columns.map((name, i) => [name, row[i]])));
   assert.equal(city.jurisdiction, "Oakland");
-  assert.equal(city.verification_level, "page_only");
   assert.equal(city.fee_json, '{"basis":"unknown"}');
   assert.equal(city.requires_unincorporated_location, "");
   assert.equal(county.requires_unincorporated_location, "true");
-  assert.equal(county.verification_level, "check");
-  assert.equal(city.official_source_urls_json, JSON.stringify(item.url));
   assert.equal(city.frequency, "once");
   assert.equal(city.deadline, "Before opening");
   assert.equal(city.processing_json, "14 business days");
-  assert.equal(city.verified_on, item.checkedOn);
+  assert.equal(city.official_source_urls_json, undefined);
+  assert.equal(city.verified_on, undefined);
+  assert.equal(city.verification_level, undefined);
 });
-test("publishes only the approved 20 catalog fields, omitting internal rules and calendar logic", () => {
+test("publishes only the approved 17 catalog fields, omitting internal rules and calendar logic", () => {
   assert.deepEqual(columns, [
     "state",
     "jurisdiction_type",
@@ -70,18 +69,17 @@ test("publishes only the approved 20 catalog fields, omitting internal rules and
     "fee_json",
     "penalty_json",
     "processing_json",
-    "official_source_urls_json",
-    "verified_on",
-    "verification_level",
   ]);
   const { csv, arff } = serializeRows(californiaRows(data));
   for (const output of [csv, arff]) {
-    assert.doesNotMatch(output, /internal-.*-sentinel|FREQ=YEARLY;BYMONTH=3|2026-11-30/);
+    assert.doesNotMatch(
+      output,
+      /internal-.*-sentinel|FREQ=YEARLY;BYMONTH=3|2026-11-30|2026-12-01|oaklandca\.gov/,
+    );
     assert.ok(output.includes("Before opening"));
-    assert.ok(output.includes("2026-12-01"));
   }
 });
-test("rejects non-California data and missing/duplicate sources", () => {
+test("rejects non-California data and duplicate obligations", () => {
   assert.throws(
     () => californiaRows({ ...data, cities: [{ ...data.cities[0], state: "NV" }] }),
     /Unexpected jurisdiction/,
@@ -89,10 +87,6 @@ test("rejects non-California data and missing/duplicate sources", () => {
   assert.throws(
     () => californiaRows({ ...data, cities: [{ ...data.cities[0], items: [item, item] }] }),
     /duplicate obligation/,
-  );
-  assert.throws(
-    () => californiaRows({ ...data, cities: [{ ...data.cities[0], items: [{ ...item, url: [] }] }] }),
-    /official source/,
   );
 });
 test("CSV and ARFF serialize the same deterministic row table, preserving punctuation, newlines and missing fields", () => {
