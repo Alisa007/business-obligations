@@ -23635,7 +23635,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "A late return adds 10% of the tax on the first day late, and another 10% if it is still unpaid by the 15th of the following month."
         },
         "verified": {
           "level": "page_only",
@@ -37186,7 +37188,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "Late payment adds 10% of the tax, plus interest of 0.5% a month. A fraud finding adds a further 100%."
         },
         "verified": {
           "level": "page_only",
@@ -45080,7 +45084,10 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "percentPerMonth": 10,
+          "note": "A renewal submitted after its due date is charged a penalty of 10% for each month it is late. The page states no maximum."
         },
         "verified": {
           "on": "2026-12-19"
@@ -60738,6 +60745,38 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "template": "city-ca-home-occupation-permit-2",
+        "description": "If your business address is a residence, you need a Home Occupation permit as well as the city business license. Use the city's separate home occupation application; it has a $10 application fee.",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "sources": [
+          "carpinteria-home-occupation-2026"
+        ],
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-20"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 10
+        },
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -67587,6 +67626,38 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "template": "city-ca-home-occupation-permit-2",
+        "description": "For a home-based business within city limits, file the Home Occupation Permit application with your business certificate application. The permit is a one-time fee. It is also required when an existing home business moves to a new home address in the city.",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "sources": [
+          "solvang-home-occupation-2026"
+        ],
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-20"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 103
+        },
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -68968,7 +69039,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "Late payment adds 10% of the tax, plus interest of 0.5% a month. A fraud finding adds a further 100%."
         },
         "verified": {
           "level": "page_only",
@@ -76348,7 +76421,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 25,
+          "note": "Late payment adds 25% of the tax. A further 50% applies if the city finds the nonpayment was fraud."
         },
         "verified": {
           "level": "page_only",
@@ -86911,7 +86986,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "Late payment adds 10% of the tax. The city says additional penalties and interest can apply."
         },
         "verified": {
           "level": "page_only",
