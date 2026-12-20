@@ -60744,6 +60744,38 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "template": "city-ca-home-occupation-permit-2",
+        "description": "If your business address is a residence, you need a Home Occupation permit as well as the city business license. Use the city's separate home occupation application; it has a $10 application fee.",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "sources": [
+          "carpinteria-home-occupation-2026"
+        ],
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-20"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 10
+        },
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -67593,6 +67625,38 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "template": "city-ca-home-occupation-permit-2",
+        "description": "For a home-based business within city limits, file the Home Occupation Permit application with your business certificate application. The permit is a one-time fee. It is also required when an existing home business moves to a new home address in the city.",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "sources": [
+          "solvang-home-occupation-2026"
+        ],
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-20"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 103
+        },
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
