@@ -16,6 +16,24 @@ export const MIN_COUNT = 4;
 /** Estimate the incremental reference cost after excluding the quotes already present on the string. */
 const REFERENCE_COST = 3;
 
+const stringifyForInlineJs = (value: unknown): string =>
+  JSON.stringify(value).replace(/[<>/\u2028\u2029]/g, (char) => {
+    switch (char) {
+      case "<":
+        return "\\u003C";
+      case ">":
+        return "\\u003E";
+      case "/":
+        return "\\u002F";
+      case "\u2028":
+        return "\\u2028";
+      case "\u2029":
+        return "\\u2029";
+      default:
+        return char;
+    }
+  });
+
 const visit = (node: unknown, onString: (s: string) => void): void => {
   if (typeof node === "string") {
     onString(node);
@@ -446,7 +464,7 @@ export function packMessagePhrases(texts: readonly (string | null)[], original: 
     }
     phrases.push(phrase);
     if (phrases.length === 24 || phrases.length === 48) {
-      const compact = `(()=>{const d=${JSON.stringify(phrases)},a=${js(alphabet)};return ${packedMessages(encoded)}.map(s=>s.replace(/\\x01([0-9A-Za-z])/g,(_,k)=>d[a.indexOf(k)]));})()`;
+      const compact = `(()=>{const d=${stringifyForInlineJs(phrases)},a=${js(alphabet)};return ${packedMessages(encoded)}.map(s=>s.replace(/\\x01([0-9A-Za-z])/g,(_,k)=>d[a.indexOf(k)]));})()`;
       const size = gzipSync(compact).length;
       if (size < bytes) {
         best = compact;
