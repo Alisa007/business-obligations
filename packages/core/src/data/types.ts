@@ -159,7 +159,14 @@ export type FeeAmount = FeeNote &
         max?: number;
         estimate?: boolean;
       }
-    | { basis: "varies"; amount?: number; min?: number; max?: number; estimate?: boolean }
+    | {
+        basis: "varies";
+        /** The fixed part every applicant pays, on top of what varies. Cost totals count it; the rest stays unknown. */
+        amount?: number;
+        min?: number;
+        max?: number;
+        estimate?: boolean;
+      }
   );
 
 /**

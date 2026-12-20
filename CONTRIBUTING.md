@@ -25,6 +25,7 @@ npm run test:update  # accept intentional snapshot changes, then review the diff
    what numbers cannot say, a short `note` such as `annual tax` or `$0 for nonprofit corporations`. There is no separate fee
    text: it is generated ("$30 online ($45 paper)"), and a test fails if a `note` repeats one of the fee's own numbers.
    `flat` and `none` need an `amount`, `per_partner`/`per_member` a `perUnit`, `percent` a `rate`.
+   A `varies` fee may also carry an `amount`: the fixed part every applicant pays on top of what varies (a registration fee beside a license tax). Cost totals count it and still list the item as unknown.
 4. Write the schedule as one `schedule` object whose `rrule` is an iCalendar recurrence rule (see "Schedules" below); do not also
    write `frequency` or `text` (the deadline words) when they merely repeat it.
 5. Run `npm run test:update` and check the snapshot diff in `test/__snapshots__` shows only what you intended.
