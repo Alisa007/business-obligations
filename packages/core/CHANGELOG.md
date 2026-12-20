@@ -11,6 +11,25 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 - California: clarify eight district air-permit paths, Alameda fire-plan intake, and Coalinga lodging-tax registration.
 
+## [0.26.1] - 2026-12-19
+
+### Fixed
+
+- **data:** record Sonora and St. Helena home occupation fees (#479)
+- **data:** record Exeter home occupation permit fee (#479)
+- **data:** record four more city fees from official pages (#479)
+- **data:** record Temecula home occupation license fee (#479)
+- **data:** record late penalties for Pasadena, Yountville and South San Francisco (#479)
+- **data:** record late penalties for eight more city lodging tax items (#479)
+- **data:** record late penalties for ten city lodging tax items (#479)
+- **data:** record Riverside new-business late penalty (#479)
+- **data:** record Los Angeles business tax renewal late penalty (#479)
+- **data:** record Los Angeles County TOT late penalty (#479)
+- **data:** show stated California minimum and flat fees as amounts (#479)
+- **data:** show stated California fees as amounts (#479)
+- **data:** record Petaluma home occupation fee (#479)
+- **data:** record California fees from official sources as structured fees (#479)
+
 ## [0.26.0] - 2026-12-19
 
 - California county zoning checks no longer appear for businesses inside incorporated cities (#470). The Census place table was rebuilt, so far more cities are recognised as incorporated.
