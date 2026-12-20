@@ -183,7 +183,7 @@ async function main() {
   delete process.env.DATASET_TARGETS_JSON;
   for (const name of Object.keys(process.env)) {
     if (/^DATASET_[A-Z0-9_]+_TARGET_JSON$/.test(name)) {
-      delete process.env[name];
+      Reflect.deleteProperty(process.env, name);
     }
   }
   const checkpointToken = process.env.GITHUB_TOKEN;
