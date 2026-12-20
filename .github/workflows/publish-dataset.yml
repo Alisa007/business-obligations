@@ -71,7 +71,6 @@ jobs:
           DATASET_TARGETS_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_TARGETS_JSON || '' }}
           DATASET_HUGGINGFACE_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_HUGGINGFACE_TARGET_JSON || '' }}
           DATASET_KAGGLE_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_KAGGLE_TARGET_JSON || '' }}
-          DATASET_ZENODO_TARGET_JSON: ${{ env.DATASET_EXECUTE == 'true' && secrets.DATASET_ZENODO_TARGET_JSON || '' }}
           GITHUB_TOKEN: ${{ env.DATASET_EXECUTE == 'true' && github.token || '' }}
         run: |
           if [[ "$DATASET_EXECUTE" != true ]]; then

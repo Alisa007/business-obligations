@@ -26,26 +26,8 @@ async function fixture(t) {
 const targets = {
   huggingface: { repo: "owner/licenses", token: "hf-token" },
   kaggle: { repo: "owner/licenses", username: "owner", key: "kaggle-key", license: "CC-BY-4.0" },
-  zenodo: { token: "zenodo-token" },
 };
 
-function mockFetch(steps) {
-  return async (url, init = {}) => {
-    const expected = steps.shift();
-    assert.ok(expected, `Unexpected request ${url}`);
-    const [method, path, data, verify, status = 200] = expected;
-    assert.equal(init.method ?? "GET", method);
-    assert.equal(url, path);
-    if (verify) {
-      await verify(init);
-    }
-    return new Response(data === undefined ? null : JSON.stringify(data), { status });
-  };
-}
-
-function jsonBody(init) {
-  return JSON.parse(init.body);
-}
 function checkSource(value) {
   assert.match(value, /https:\/\/businessobligations\.com\/datasets/);
 }
@@ -134,10 +116,19 @@ test("Kaggle accepts a recommended API token without a legacy username/key", asy
   assert.equal(result[0].status, "submitted");
 });
 
-test("only Hugging Face, Kaggle and Zenodo are supported dataset publishers", async (t) => {
+test("only Hugging Face and Kaggle are supported dataset publishers", async (t) => {
   const dataset = await fixture(t);
-  assert.deepEqual(platforms, ["huggingface", "kaggle", "zenodo"]);
-  for (const platform of ["github", "figshare", "dataverse", "mendeley", "osf", "openml", "dagshub"]) {
+  assert.deepEqual(platforms, ["huggingface", "kaggle"]);
+  for (const platform of [
+    "zenodo",
+    "github",
+    "figshare",
+    "dataverse",
+    "mendeley",
+    "osf",
+    "openml",
+    "dagshub",
+  ]) {
     await assert.rejects(
       publishDataset(dataset, {
         targets,
@@ -148,65 +139,6 @@ test("only Hugging Face, Kaggle and Zenodo are supported dataset publishers", as
       /supported platforms/,
     );
   }
-});
-
-test("Zenodo initializes metadata, uploads bytes and submits for publication", async (t) => {
-  const dataset = await fixture(t);
-  const base = "https://zenodo.org/api/deposit/depositions";
-  const draft = { id: 12, links: { bucket: "https://zenodo.org/api/files/bucket" } };
-  const steps = [
-    ["POST", base, draft, (init) => checkSource(jsonBody(init).metadata.description)],
-    [
-      "POST",
-      `${base}/12/files`,
-      undefined,
-      async (init) => {
-        assert.equal(init.body.get("name"), "sample.csv");
-        assert.equal(await init.body.get("file").text(), "city,fee\nOakland,10\n");
-      },
-    ],
-    ["PUT", `${base}/12`, draft],
-    ["POST", `${base}/12/actions/publish`, { ...draft, doi: "10.5281/zenodo.12" }, undefined, 202],
-  ];
-  const result = await publishDataset(dataset, {
-    platforms: ["zenodo"],
-    targets,
-    execute: true,
-    fetch: mockFetch(steps),
-  });
-  assert.equal(result[0].status, "submitted");
-  assert.equal(result[0].doi, "10.5281/zenodo.12");
-  assert.equal(steps.length, 0);
-});
-
-test("a failed upload reports the draft checkpoint without stopping other destinations", async (t) => {
-  const dataset = await fixture(t);
-  const checkpoints = [];
-  const base = "https://zenodo.org/api/deposit/depositions";
-  const draft = { id: 12, links: { bucket: "https://zenodo.org/api/files/bucket" } };
-  const steps = [
-    ["POST", base, draft],
-    ["POST", `${base}/12/files`, { secret: "token" }, undefined, 500],
-  ];
-  const result = await publishDataset(dataset, {
-    platforms: ["zenodo", "huggingface"],
-    targets,
-    execute: true,
-    fetch: mockFetch(steps),
-    run: async () => {},
-    onCheckpoint: (platform, id) => checkpoints.push([platform, id]),
-  });
-  assert.deepEqual(
-    result.map((r) => r.status),
-    ["failed", "published"],
-  );
-  assert.equal(result[0].id, "12");
-  assert.doesNotMatch(result[0].error, /token/);
-  assert.deepEqual(checkpoints, [
-    ["zenodo", "12"],
-    ["huggingface", "owner/licenses"],
-  ]);
-  assert.equal(steps.length, 0);
 });
 
 test("existing Hugging Face and Kaggle datasets use update commands", async (t) => {
@@ -232,59 +164,16 @@ test("existing Hugging Face and Kaggle datasets use update commands", async (t) 
   );
 });
 
-test("Zenodo updates a dataset using the latest version draft URL", async (t) => {
-  const dataset = await fixture(t);
-  const base = "https://zenodo.org/api/deposit/depositions";
-  const draft = { id: 19, links: { bucket: "https://zenodo.org/api/files/newbucket" } };
-  const steps = [
-    ["POST", `${base}/12/actions/newversion`, { id: 12, links: { latest_draft: `${base}/19` } }],
-    ["GET", `${base}/19`, draft],
-    ["POST", `${base}/19/files`, undefined],
-    ["PUT", `${base}/19`, draft],
-    ["POST", `${base}/19/actions/publish`, draft, undefined, 202],
-  ];
-  const result = await publishDataset(dataset, {
-    platforms: ["zenodo"],
-    targets: { zenodo: { ...targets.zenodo, previousId: "12" } },
-    execute: true,
-    fetch: mockFetch(steps),
-  });
-  assert.equal(result[0].id, "19");
-  assert.equal(result[0].status, "submitted");
-  assert.equal(steps.length, 0);
-});
-
 test("missing targets are reported independently during planning", async (t) => {
   const dataset = await fixture(t);
   const result = await publishDataset(dataset, {
-    platforms: ["zenodo", "kaggle"],
-    targets: { zenodo: targets.zenodo },
+    platforms: ["huggingface", "kaggle"],
+    targets: { huggingface: targets.huggingface },
   });
   assert.deepEqual(
     result.map(({ status }) => status),
     ["planned", "failed"],
   );
-});
-
-test("resumes an existing Zenodo draft even if bucket link is absent", async (t) => {
-  const dataset = await fixture(t);
-  const base = "https://zenodo.org/api/deposit/depositions";
-  const draft = { id: 12, links: {} };
-  const steps = [
-    ["GET", `${base}/12`, draft],
-    ["POST", `${base}/12/files`, undefined],
-    ["PUT", `${base}/12`, draft],
-    ["POST", `${base}/12/actions/publish`, draft, undefined, 202],
-  ];
-  const result = await publishDataset(dataset, {
-    platforms: ["zenodo"],
-    targets: { zenodo: { ...targets.zenodo, draftId: "12" } },
-    execute: true,
-    fetch: mockFetch(steps),
-  });
-  assert.equal(result[0].id, "12");
-  assert.equal(result[0].status, "submitted");
-  assert.equal(steps.length, 0);
 });
 
 test("CLI diagnostics never return raw provider output or secrets", () => {
@@ -312,4 +201,30 @@ test("Hugging Face card loads only Parquet when it is among the files", async (t
   );
   assert.doesNotMatch(cards[0], /configs:/);
   assert.match(cards[1], /data_files: "\*\.parquet"/);
+});
+
+test("a failed Hugging Face upload reports its checkpoint and still submits to Kaggle", async (t) => {
+  const dataset = await fixture(t);
+  const checkpoints = [];
+  const result = await publishDataset(dataset, {
+    targets,
+    execute: true,
+    onCheckpoint: (platform, id) => checkpoints.push([platform, id]),
+    run: async (command, args) => {
+      if (command === "hf" && args[0] === "upload") {
+        throw new Error("upload failed");
+      }
+    },
+  });
+  assert.deepEqual(checkpoints, [
+    ["huggingface", "owner/licenses"],
+    ["kaggle", "owner/licenses"],
+  ]);
+  assert.deepEqual(
+    result.map(({ platform, status, id }) => [platform, status, id]),
+    [
+      ["huggingface", "failed", "owner/licenses"],
+      ["kaggle", "submitted", "owner/licenses"],
+    ],
+  );
 });

@@ -12,7 +12,6 @@ export interface FileData {
 export interface Context {
   dataset: Dataset;
   files: FileData[];
-  fetch: typeof globalThis.fetch;
   run: CommandRunner;
   checkpoint: (id: string) => void;
 }
@@ -39,14 +38,6 @@ export function description(d: Dataset): string {
   const publishers = d.creators.filter((creator) => creator.organizationName).map(nameOf);
   const attribution = publishers.length ? `\nPublisher: ${publishers.join("; ")}` : "";
   return `${d.description}${attribution}\n\nSource: ${d.sourceUrl}\nDataset version: ${d.version}\nLicense: ${d.license}`;
-}
-
-export function htmlDescription(d: Dataset): string {
-  const escape = (s: string) =>
-    s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-  const publishers = d.creators.filter((creator) => creator.organizationName).map(nameOf);
-  const attribution = publishers.length ? `<p>Publisher: ${escape(publishers.join("; "))}</p>` : "";
-  return `<p>${escape(d.description)}</p>${attribution}<p>Source: <a href="${escape(d.sourceUrl)}">${escape(d.sourceUrl)}</a></p><p>Dataset version: ${escape(d.version)}; license: ${escape(d.license)}</p>`;
 }
 
 export async function prepare(d: Dataset): Promise<FileData[]> {
@@ -146,86 +137,6 @@ export function commandDiagnostic(error: unknown): string {
   return "command exited unsuccessfully";
 }
 
-export function auth(token: string, scheme = "Bearer"): Record<string, string> {
-  return { Authorization: `${scheme} ${required(token, "API token")}` };
-}
-
-export function json(data: unknown): RequestInit {
-  return { headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) };
-}
-
-// The generic declares the expected provider response schema at the call site.
-// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-parameters
-export async function request<T = unknown>(
-  ctx: Context,
-  url: string,
-  init: RequestInit,
-  headers: Record<string, string> = {},
-): Promise<{ data: T; status: number; headers: Headers }> {
-  const parsed = new URL(url);
-  if (parsed.protocol !== "https:" || parsed.username || parsed.password) {
-    throw new Error("API endpoints must use HTTPS without credentials");
-  }
-  const merged = new Headers(headers);
-  new Headers(init.headers).forEach((value, key) => merged.set(key, value));
-  let res: Response;
-  try {
-    res = await ctx.fetch(url, {
-      ...init,
-      headers: merged,
-      redirect: "error",
-      signal: AbortSignal.timeout(120_000),
-    });
-  } catch {
-    throw new Error(`${init.method ?? "GET"} ${parsed.hostname} failed`);
-  }
-  if (!res.ok) {
-    throw new Error(`${init.method ?? "GET"} ${parsed.hostname} returned HTTP ${res.status}`);
-  }
-  const text = await res.text();
-  let data: T;
-  try {
-    data = (text ? JSON.parse(text) : undefined) as T;
-  } catch {
-    throw new Error(`${parsed.hostname} returned an invalid API response`);
-  }
-  return { data, status: res.status, headers: res.headers };
-}
-
-/** Some upload endpoints return non-JSON content. */
-export async function upload(
-  ctx: Context,
-  url: string,
-  init: RequestInit,
-  headers: Record<string, string> = {},
-): Promise<void> {
-  const parsed = new URL(url);
-  if (parsed.protocol !== "https:" || parsed.username || parsed.password) {
-    throw new Error("Upload endpoints must use HTTPS without credentials");
-  }
-  const merged = new Headers(headers);
-  new Headers(init.headers).forEach((value, key) => merged.set(key, value));
-  let res: Response;
-  try {
-    res = await ctx.fetch(url, {
-      ...init,
-      headers: merged,
-      redirect: "error",
-      signal: AbortSignal.timeout(120_000),
-    });
-  } catch {
-    throw new Error(`Upload to ${parsed.hostname} failed`);
-  }
-  if (!res.ok) {
-    throw new Error(`Upload to ${parsed.hostname} returned HTTP ${res.status}`);
-  }
-  await res.body?.cancel();
-}
-
-export function bytes(file: FileData): Uint8Array<ArrayBuffer> {
-  return Uint8Array.from(file.bytes);
-}
-
 export function contextFor(
   dataset: Dataset,
   files: FileData[],
@@ -236,7 +147,6 @@ export function contextFor(
   return {
     dataset,
     files,
-    fetch: options.fetch ?? globalThis.fetch,
     run: options.run ?? runCommand,
     checkpoint: (id) => {
       save(id);

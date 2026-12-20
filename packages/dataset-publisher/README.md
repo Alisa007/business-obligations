@@ -14,7 +14,7 @@ npm test -w business-obligations-dataset-publisher
 ```
 
 Hugging Face and Kaggle use their official `hf` and `kaggle` command-line clients, which must be installed on the
-machine or CI runner. The Zenodo adapter uses native HTTPS requests with no runtime npm dependencies.
+machine or CI runner.
 
 ## Usage
 
@@ -32,10 +32,14 @@ const results = await publishDataset(
     files: ["export/obligations.csv", "export/obligations.json"],
   },
   {
-    platforms: ["huggingface", "zenodo"],
+    platforms: ["huggingface", "kaggle"],
     targets: {
       huggingface: { repo: "my-organization/business-obligations", token: process.env.HF_TOKEN! },
-      zenodo: { token: process.env.ZENODO_TOKEN!, sandbox: true },
+      kaggle: {
+        repo: "my-account/business-obligations",
+        token: process.env.KAGGLE_API_TOKEN!,
+        license: "other",
+      },
     },
     // Explicitly set execute: true only when the filenames, license and destination are approved.
     execute: false,
@@ -47,7 +51,7 @@ console.log(results);
 if (results.some(({ status }) => status === "failed")) process.exitCode = 1;
 ```
 
-Use `platforms: "all"` and configure all three targets to publish everywhere. The default invocation is a dry run:
+Use `platforms: "all"` and configure both targets to publish everywhere. The default invocation is a dry run:
 it validates and reads only the explicitly listed local files, checks that target configuration objects exist, and
 never invokes subprocesses or HTTP. It does not verify credentials or remote validation rules. Results are
 `planned`, `published`, `submitted` (accepted or processing, not independently verified as publicly visible), or
@@ -58,34 +62,31 @@ never invokes subprocesses or HTTP. It does not verify credentials or remote val
 Create accounts and API credentials through the provider first. Use environment secrets in CI rather than committing
 credentials. Set up the proper public repository, account, metadata, category and license before a live publication.
 
-| Target       | Options                                                                           | Version/update strategy                                                                                             |
-| ------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Hugging Face | `token`, `repo` (owner/name), optional `license`                                  | Set `existing: true` to upload to an existing public dataset.                                                       |
-| Kaggle       | `token` (recommended) or legacy `username` and `key`, `repo`, Kaggle `license` ID | Set `existing: true` to create a new version of an existing public dataset.                                         |
-| Zenodo       | `token`, optional `sandbox`, license ID, `previousId` or `draftId`                | `previousId` opens a new version; `draftId` resumes a target draft. Previous files not replaced by name may remain. |
+| Target       | Options                                                                           | Version/update strategy                                                     |
+| ------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Hugging Face | `token`, `repo` (owner/name), optional `license`                                  | Set `existing: true` to upload to an existing public dataset.               |
+| Kaggle       | `token` (recommended) or legacy `username` and `key`, `repo`, Kaggle `license` ID | Set `existing: true` to create a new version of an existing public dataset. |
 
-The callers retain control of remote identifiers and can persist them via `onCheckpoint` immediately after draft
-creation. Do not blindly retry a failed create/publish request: inspect the saved draft ID and remote state first to
-avoid duplicate records. This package does not automatically retry mutating requests or delete old files. Where a
+Callers can persist the target repository ID via `onCheckpoint`. Do not blindly retry a failed create/publish
+request: inspect the saved ID and remote state first to avoid duplicate records.
+This package does not automatically retry mutating requests or delete old files. Where a
 platform does not expose a confirmed public URL immediately, `submitted` can have an absent URL. Check remote status
 before announcing the dataset as live.
 
 Each provider receives the source URL in its description or dataset card, and the original data files are never
 changed. Ensure you have permission to redistribute the dataset, choose the correct license for that dataset, and
 exclude private information. File names are flat, unique and explicit; generated card/metadata names are reserved.
-Uploads are buffered in memory, so use modest-sized datasets. Only HTTPS endpoints are accepted.
+Uploads are buffered in memory, so use modest-sized datasets.
 
 ## API references
 
 - [Hugging Face dataset CLI](https://huggingface.co/docs/datasets/share)
 - [Kaggle CLI datasets](https://github.com/Kaggle/kaggle-cli/blob/main/docs/datasets.md)
-- [Zenodo deposit API](https://developers.zenodo.org/)
 
 ## Verification
 
-Tests use simulated repository responses and injected CLI runners. Authenticated end-to-end publishing has not been
-performed. Validate against sandbox or throwaway public records before enabling automation. This is an initial
-integration package, not a guarantee that every repository will approve a dataset or pass SEO ranking credit.
+Tests use simulated repository responses and injected CLI runners. Validate provider access separately before enabling
+automation. This initial integration package does not guarantee provider approval or search ranking credit.
 
 ## Automatic California publication on npm releases
 
@@ -107,17 +108,16 @@ Parquet files, and license are packaged together. Each provider receives the sam
 
 1. Create public destinations under the BusinessObligations brand where supported. The Hugging Face repository is
    `BusinessObligations/california-business-obligations`; use a fine-grained token scoped to that repository and
-   set `existing: true`. Create the Kaggle destination and Zenodo account/API token. Confirm the licenses are compatible with MIT.
+   set `existing: true`. Create the Kaggle destination. Confirm the licenses are compatible with MIT.
 2. In GitHub Actions, use the `dataset-publishing` environment restricted to the `main` branch. Add one encrypted
    JSON target secret per provider. Individual target secrets take precedence over any legacy
    `DATASET_TARGETS_JSON` map, and unconfigured providers are reported as skipped so rollout can be incremental.
-   The three supported secrets and example values are:
+   The two supported secrets and example values are:
 
    | Environment secret                | JSON value (placeholders only)                                                                                   |
    | --------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
    | `DATASET_HUGGINGFACE_TARGET_JSON` | `{"repo":"BusinessObligations/california-business-obligations","token":"TOKEN","license":"mit","existing":true}` |
    | `DATASET_KAGGLE_TARGET_JSON`      | `{"repo":"alisa007/california-business-obligations","token":"API_TOKEN","license":"other"}`                      |
-   | `DATASET_ZENODO_TARGET_JSON`      | `{"token":"TOKEN","license":"mit"}`                                                                              |
 
    Never commit credential values. GitHub is not a dataset publisher and no personal GitHub token or separate
    dataset repository is required. The workflow uses its short-lived GitHub Actions token only for metadata checkpoints.
@@ -136,15 +136,15 @@ Each npm release uses the npm version label. The workflow retains its CSV hash a
 in `california-publisher-state.json` on the source repository's dedicated `dataset-publishing-state` branch,
 using GitHub's content SHA for guarded writes. It creates the branch on the first live run and never uploads
 dataset files to GitHub. If migrating an existing legacy state file, copy and review it before enabling live publication. Do not edit it during a run.
-Successful or accepted providers are skipped when rerunning a version. Hugging Face, Kaggle, and Zenodo use
-existing records when possible. Archive APIs may retain older files or require moderation;
+Successful or accepted providers are skipped when rerunning a version. Hugging Face and Kaggle use
+existing records when possible.
 `submitted` does not mean verified public visibility. All data is identical at submission, although providers may
 transform tabular files on ingestion.
 
-A failed or interrupted upload is not blindly retried. Inspect the durable state and provider's actual draft or
-public record, clean up or configure the appropriate existing/draft ID if needed, and dispatch the latest version
+A failed or interrupted upload is not blindly retried. Inspect the durable state and the provider's record, configure the
+existing repository if needed, and dispatch the latest version
 with `retry_failed=true`. If the record already succeeded remotely, reconcile its checkpoint instead of creating a
-duplicate. Clear any one-time draft ID from the secret before the following release. Older versions cannot overwrite
+duplicate. Older versions cannot overwrite
 the latest dataset. The workflow reports independent failures and preserves the generated files as a 30-day Actions
 artifact; the npm package itself is already released, regardless of provider outcome. Credentials are used only
 in the dataset job, not by the npm publishing job. Actual provider access, license compatibility and approval still
