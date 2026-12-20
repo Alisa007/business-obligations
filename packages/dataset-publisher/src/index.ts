@@ -47,9 +47,6 @@ export async function publishDataset(dataset: Dataset, options: PublishOptions):
         case "kaggle":
           result = await adapters.kaggle(ctx, target.kaggle!);
           break;
-        case "zenodo":
-          result = await adapters.zenodo(ctx, target.zenodo!);
-          break;
       }
       results.push({ platform, ...result });
     } catch (error) {

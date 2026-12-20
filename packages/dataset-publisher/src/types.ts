@@ -1,4 +1,4 @@
-export const platforms = ["huggingface", "kaggle", "zenodo"] as const;
+export const platforms = ["huggingface", "kaggle"] as const;
 export type Platform = (typeof platforms)[number];
 
 export interface DatasetFile {
@@ -38,7 +38,6 @@ export interface Targets {
   kaggle?: { repo: string; existing?: boolean; license: string } & (
     { token: string } | { username: string; key: string }
   );
-  zenodo?: TokenTarget & { sandbox?: boolean; license?: string; previousId?: string; draftId?: string };
 }
 
 export interface Publication {
@@ -60,6 +59,6 @@ export interface PublishOptions {
   /** Injectable transports for CI and tests. */
   fetch?: typeof globalThis.fetch;
   run?: CommandRunner;
-  /** Called immediately after a remote record is created, for manual recovery. */
+  /** Called with the remote record identifier for manual recovery. */
   onCheckpoint?: (platform: Platform, id: string) => void;
 }

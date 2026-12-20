@@ -12,31 +12,16 @@ const compare = (a, b) => {
 };
 const accepted = (result) => result?.status === "published" || result?.status === "submitted";
 
-// Retrying a reviewed failure for the same version must reuse its existing Zenodo draft.
-export function recoveryTarget(platform, config, existing, previous) {
-  const target = { ...config };
-  if (platform === "huggingface" || platform === "kaggle") {
-    target.existing = target.existing || accepted(previous);
-  }
-  if (platform === "zenodo" && !target.draftId) {
-    if (["failed", "attempting"].includes(existing?.status) && /^\d+$/.test(existing.id ?? "")) {
-      target.draftId = existing.id;
-    } else if (accepted(previous)) {
-      target.previousId = previous.id;
-    }
-  }
-  return target;
+// Previously accepted records are updated instead of created again.
+export function recoveryTarget(config, previous) {
+  return { ...config, existing: config.existing || accepted(previous) };
 }
 
-// Only emit generated diagnostic categories and known host/status strings; never arbitrary provider responses.
+// Only emit fixed CLI diagnostic categories; never arbitrary provider responses.
 function safeDiagnostic(message) {
   const cli =
     /^(?:hf|kaggle) failed \((?:unknown command error|phone verification required|HTTP 401 authentication rejected|HTTP 403 permission denied|HTTP 400 invalid request|HTTP 429 rate limited|unsupported CLI option|CLI dependency unavailable|authentication rejected|command exited unsuccessfully)\)$/;
-  const http =
-    /^(?:(?:GET|POST|PUT|DELETE) (?:sandbox\.)?zenodo\.org|Upload to (?:sandbox\.)?zenodo\.org) (?:returned HTTP [1-5]\d\d|failed)$/;
-  return cli.test(message ?? "") || http.test(message ?? "")
-    ? message
-    : "Provider call failed; inspect the remote record";
+  return cli.test(message ?? "") ? message : "Provider call failed; inspect the remote record";
 }
 
 // Keep a durable, metadata-only checkpoint on a dedicated source-repository branch.
@@ -137,7 +122,6 @@ export function targetsFromEnv(env = process.env) {
   const requiredFields = {
     huggingface: ["token", "repo"],
     kaggle: ["repo", "license"],
-    zenodo: ["token"],
   };
   for (const platform of platforms) {
     if (!(platform in targets)) {
@@ -197,9 +181,11 @@ async function main() {
   const targets = targetsFromEnv();
   // Subprocesses receive only the credentials assigned to their own adapter.
   delete process.env.DATASET_TARGETS_JSON;
-  delete process.env.DATASET_HUGGINGFACE_TARGET_JSON;
-  delete process.env.DATASET_KAGGLE_TARGET_JSON;
-  delete process.env.DATASET_ZENODO_TARGET_JSON;
+  for (const name of Object.keys(process.env)) {
+    if (/^DATASET_[A-Z0-9_]+_TARGET_JSON$/.test(name)) {
+      delete process.env[name];
+    }
+  }
   const checkpointToken = process.env.GITHUB_TOKEN;
   delete process.env.GITHUB_TOKEN;
   const { state, save } = await stateStore(
@@ -243,7 +229,7 @@ async function main() {
       // Record intent BEFORE the mutating call, so a terminated runner cannot blindly duplicate a record on retry.
       record.results[platform] = { status: "attempting", ...(existing?.id ? { id: existing.id } : {}) };
       await save();
-      const target = recoveryTarget(platform, targets[platform], existing, previous);
+      const target = recoveryTarget(targets[platform], previous);
       // Each provider receives identical input files.
       const [publication] = await publishDataset(snapshot.dataset, {
         platforms: [platform],

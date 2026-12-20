@@ -12,10 +12,12 @@ test("individual secrets support incremental rollout and override legacy setting
     targetsFromEnv({
       DATASET_TARGETS_JSON: JSON.stringify({
         github: { token: "obsolete" },
+        zenodo: { token: "obsolete" },
         figshare: { token: "obsolete" },
         huggingface: { token: "old" },
       }),
       DATASET_DAGSHUB_TARGET_JSON: "not-json-ignored",
+      DATASET_ZENODO_TARGET_JSON: "not-json-ignored",
       DATASET_HUGGINGFACE_TARGET_JSON: JSON.stringify(target),
     }),
     { huggingface: target },
@@ -94,18 +96,10 @@ test("checkpoint branch retains only metadata and uses a guarded content SHA", a
   assert.equal(steps.length, 0);
 });
 
-test("retry reuses a failed Zenodo draft for the same release", () => {
-  const config = { token: "example" };
-  assert.deepEqual(
-    recoveryTarget("zenodo", config, { status: "failed", id: "253" }, { status: "submitted", id: "252" }),
-    { token: "example", draftId: "253" },
-  );
-  assert.deepEqual(recoveryTarget("zenodo", config, undefined, { status: "published", id: "252" }), {
-    token: "example",
-    previousId: "252",
-  });
-  assert.deepEqual(recoveryTarget("zenodo", { ...config, draftId: "254" }, { status: "failed", id: "253" }), {
-    ...config,
-    draftId: "254",
-  });
+test("retry targets update previously accepted repositories", () => {
+  const config = { repo: "owner/licenses" };
+  assert.deepEqual(recoveryTarget(config, { status: "published" }), { ...config, existing: true });
+  assert.deepEqual(recoveryTarget(config, { status: "submitted" }), { ...config, existing: true });
+  assert.equal(recoveryTarget(config, { status: "failed" }).existing, false);
+  assert.equal(recoveryTarget({ ...config, existing: true }).existing, true);
 });
