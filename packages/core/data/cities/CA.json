@@ -15769,8 +15769,9 @@
         "title": "Check Rancho Cucamonga’s temporary-use permit for commercial events",
         "category": "permit",
         "authority": "Rancho Cucamonga City Government",
-        "description": "Covered temporary commercial entertainment events, including festivals, need the city’s Temporary Use Permit before operation. If seeking a master permit for repeating events, submit the proposed days and times and keep the operating characteristics identical across occurrences. Ask Planning about activities outside the approved schedule.",
+        "description": "Covered temporary commercial entertainment events, including festivals, need the city’s Temporary Use Permit before operation. File the Planning application at least two weeks before the event. If seeking a master permit for repeating events, submit the proposed days and times and keep the operating characteristics identical across occurrences. Ask Planning about activities outside the approved schedule.",
         "sources": [
+          "rancho-cucamonga-temporary-event-272-application",
           "ca-537527"
         ],
         "appliesWhen": {
@@ -15795,7 +15796,7 @@
         },
         "verified": {
           "level": "check",
-          "on": "2026-12-16"
+          "on": "2026-12-20"
         },
         "obligationType": "other"
       },
@@ -23670,7 +23671,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "A late return adds 10% of the tax on the first day late, and another 10% if it is still unpaid by the 15th of the following month."
         },
         "verified": {
           "level": "page_only",
@@ -24484,6 +24487,42 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "victorville-covered-event-organizer",
+        "title": "Check Victorville special event approval",
+        "category": "permit",
+        "authority": "Victorville Planning",
+        "description": "Apply at least 15 days before covered temporary special events such as parking-lot sales. This approval is separate from a vendor’s business license.",
+        "sources": [
+          "victorville-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -25080,6 +25119,42 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "san-bernardino-covered-event-organizer",
+        "title": "Check San Bernardino special event approval",
+        "category": "permit",
+        "authority": "San Bernardino Planning",
+        "description": "For covered assemblies outside a facility designed for them, check the Temporary Use Permit for up to 100 people and up to 3 days, excluding setup and teardown. Above either limit, check the city’s Special Event Permit.",
+        "sources": [
+          "san-bernardino-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -25285,6 +25360,42 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "fontana-covered-event-organizer",
+        "title": "Check Fontana special event approval",
+        "category": "permit",
+        "authority": "Fontana Community Services",
+        "description": "For a special event on city property or requiring City services, apply no later than 30 days before the event. This application is not a blanket private-event permit.",
+        "sources": [
+          "fontana-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -26571,6 +26682,42 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "rialto-covered-event-organizer",
+        "title": "Check Rialto special event approval",
+        "category": "permit",
+        "authority": "Rialto Planning",
+        "description": "If your event is a covered temporary use, submit Planning’s Temporary Use Permit application at least 30 days ahead.",
+        "sources": [
+          "rialto-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -27031,6 +27178,42 @@
           "on": "2026-12-16"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "hesperia-covered-event-organizer",
+        "title": "Check Hesperia special event approval",
+        "category": "permit",
+        "authority": "Hesperia Planning",
+        "description": "Use Planning form PL07 for covered temporary special events. Normally file 14 days before a minor event or 60 days before a major event. The director may allow less time.",
+        "sources": [
+          "hesperia-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -37330,7 +37513,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "Late payment adds 10% of the tax, plus interest of 0.5% a month. A fraud finding adds a further 100%."
         },
         "verified": {
           "level": "page_only",
@@ -38438,6 +38623,42 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "redlands-covered-event-organizer",
+        "title": "Check Redlands special event approval",
+        "category": "permit",
+        "authority": "Redlands Facilities & Community Services",
+        "description": "If the event has more than 50 attendees, multiple vendors or alcohol, use the city’s Special Event Summary Form or Application. Check with Facilities & Community Services whether City Council approval is needed.",
+        "sources": [
+          "redlands-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -45224,7 +45445,10 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "percentPerMonth": 10,
+          "note": "A renewal submitted after its due date is charged a penalty of 10% for each month it is late. The page states no maximum."
         },
         "verified": {
           "on": "2026-12-19"
@@ -49206,6 +49430,42 @@
           "on": "2026-12-16"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "yucaipa-covered-event-organizer",
+        "title": "Check Yucaipa special event approval",
+        "category": "permit",
+        "authority": "Yucaipa Community Services",
+        "description": "For covered events with 300 or more attendees, amplified sound, a street closure or specified alcohol use on public property or rights-of-way, check exemptions and file with Community Services 90 to 365 days ahead.",
+        "sources": [
+          "yucaipa-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -49788,6 +50048,42 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "colton-covered-event-organizer",
+        "title": "Check Colton special event approval",
+        "category": "permit",
+        "authority": "Colton Community Services",
+        "description": "Submit a complete application for a covered special event to Community Services at least 30 working days before opening. A vendor license or county food permit is separate.",
+        "sources": [
+          "colton-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -60954,6 +61250,38 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "template": "city-ca-home-occupation-permit-2",
+        "description": "If your business address is a residence, you need a Home Occupation permit as well as the city business license. Use the city's separate home occupation application; it has a $10 application fee.",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "sources": [
+          "carpinteria-home-occupation-2026"
+        ],
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-20"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 10
+        },
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -67803,6 +68131,38 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "template": "city-ca-home-occupation-permit-2",
+        "description": "For a home-based business within city limits, file the Home Occupation Permit application with your business certificate application. The permit is a one-time fee. It is also required when an existing home business moves to a new home address in the city.",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "sources": [
+          "solvang-home-occupation-2026"
+        ],
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-20"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 103
+        },
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -69254,7 +69614,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "Late payment adds 10% of the tax, plus interest of 0.5% a month. A fraud finding adds a further 100%."
         },
         "verified": {
           "level": "page_only",
@@ -69361,6 +69723,42 @@
           "on": "2026-12-16"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "adelanto-covered-event-organizer",
+        "title": "Check Adelanto special event approval",
+        "category": "permit",
+        "authority": "Adelanto Planning",
+        "description": "Check §17.75.050 for outdoor events: 200 people per day triggers the special-event category and 5,000 triggers the major category. Temporary events may last up to 10 consecutive days; more than four repetitions per year are not temporary. Check zoning and separate right-of-way approval.",
+        "sources": [
+          "adelanto-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -76634,7 +77032,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 25,
+          "note": "Late payment adds 25% of the tax. A further 50% applies if the city finds the nonpayment was fraud."
         },
         "verified": {
           "level": "page_only",
@@ -87269,7 +87669,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "Late payment adds 10% of the tax. The city says additional penalties and interest can apply."
         },
         "verified": {
           "level": "page_only",
