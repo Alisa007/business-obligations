@@ -23,9 +23,6 @@ export const columns = [
   "fee_json",
   "penalty_json",
   "processing_json",
-  "official_source_urls_json",
-  "verified_on",
-  "verification_level",
 ];
 
 const cell = (value) =>
@@ -51,14 +48,8 @@ export function californiaRows(data) {
       }
       for (const item of place.items) {
         const key = JSON.stringify([kind, place[kind], item.id]);
-        if (
-          !item.id ||
-          ids.has(key) ||
-          !item.title ||
-          !item.url?.length ||
-          item.url.some((url) => !/^https?:\/\//i.test(url))
-        ) {
-          throw new Error("Missing/duplicate obligation or official source in California data: " + key);
+        if (!item.id || ids.has(key) || !item.title) {
+          throw new Error("Missing/duplicate obligation in California data: " + key);
         }
         ids.add(key);
         rows.push(
@@ -80,11 +71,6 @@ export function californiaRows(data) {
             item.feeDetail,
             item.penalty,
             item.processing ?? item.processingTime,
-            item.url,
-            item.checkedOn,
-            item.kind === "prompt"
-              ? "check"
-              : (item.verificationLevel ?? (item.checkedOn ? "confirmed" : "not_recorded")),
           ].map(cell),
         );
       }

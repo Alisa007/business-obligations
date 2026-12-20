@@ -93,10 +93,10 @@ automation. This initial integration package does not guarantee provider approva
 The core release workflow calls **Publish California dataset** after a successful npm publish (or successful recovery
 of an already published but untagged npm version). It installs that exact version from npm, expands its
 `business-obligations/local/CA` data, and exports one row per catalogued city/county obligation, not one row per business.
-The public research catalog has 20 fields: jurisdiction and county coverage, stable rule ID, title, category,
+The public research catalog has 17 fields: jurisdiction and county coverage, stable rule ID, title, category,
 obligation type, issuing authority and level, description, unincorporated-area applicability, recorded frequency
-and deadline text, fees, penalties and processing information, official sources, and individual verification
-dates/levels. It deliberately omits internal applicability predicates, form and supersession IDs, recurrence rules,
+and deadline text, fees, penalties and processing information. It deliberately omits official source links, verification
+dates and levels (they stay in the `business-obligations` package), internal applicability predicates, form and supersession IDs, recurrence rules,
 calendar anchors/opening windows, additional deadline notes and jurisdiction-level verification dates. A missing
 frequency or deadline is not proof that an obligation has no deadline. Consult the source website for personalized
 requirements and schedules. Federal/state-level generated rules, ZIP data, and empty/unresearched jurisdictions are
