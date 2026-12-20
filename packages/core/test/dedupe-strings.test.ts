@@ -7,11 +7,13 @@ import { stringsOf, type Translation } from "../src/locales/messages";
 import {
   buildTable,
   compactMessagePair,
+  compactJsonKeys,
   encode,
   MIN_COUNT,
   MIN_LENGTH,
   orderMessageIds,
   packedMessages,
+  packMessagePhrases,
   packedRegistry,
   plainRegistry,
   orderStringRegistry,
@@ -127,6 +129,26 @@ describe("shared string table for local data", () => {
   });
 });
 
+describe("compact key aliases", () => {
+  it("restores the exact JSON bytes, including strings that resemble keys", () => {
+    const doc = Array.from({ length: 20 }, (_, i) => ({
+      description: `some "description": text "$0": ${i} and ñ`,
+      condition: { description: "nested", items: [{ description: "more" }] },
+    }));
+    const dense = JSON.stringify(doc);
+    const expression = compactJsonKeys(doc, dense);
+    expect(expression).toContain(".replace(");
+    expect(runInNewContext(expression)).toBe(dense);
+  });
+
+  it("falls back without rewriting reserved keys", () => {
+    const doc = { $0: "literal", list: Array.from({ length: 12 }, () => ({ description: "example" })) };
+    const dense = JSON.stringify(doc);
+    expect(compactJsonKeys(doc, dense)).not.toContain(".replace(");
+    expect(runInNewContext(compactJsonKeys(doc, dense))).toBe(dense);
+  });
+});
+
 describe("shared locale bundle order", () => {
   it("preserves duplicate English precedence and missing translations", () => {
     const en = { a: "Same", b: "Prior", c: "Same", d: "Untranslated" };
@@ -150,6 +172,14 @@ describe("shared locale bundle order", () => {
     expect(stringsOf([runInNewContext(pair.en), runInNewContext(pair.es)])).toEqual(stringsOf([en, es]));
   });
 
+  it("keeps a literal phrase-marker byte as text", () => {
+    const texts = Array.from({ length: 800 }, (_, i) => `Consulta de planificación municipal número ${i}`);
+    texts[0] = "Literal \u0001a and café";
+    const original = packedMessages(texts);
+    expect(packMessagePhrases(texts, original)).toBe(original);
+    expect(runInNewContext(original)).toEqual(texts);
+  });
+
   it("keeps delimiter collisions and missing messages intact", () => {
     expect(packedMessages(["a~b", null])).toMatch(/^JSON.parse/);
     expect(packedMessages([])).toMatch(/^JSON.parse/);
@@ -168,6 +198,23 @@ describe("shared locale bundle order", () => {
     const packed = packedMessages(entries);
     expect(packed).toContain(".split(");
     expect(runInNewContext(packed)).toEqual(entries);
+  });
+
+  it("round-trips endings repeated beyond gzip's lookback, including literal markers", () => {
+    let state = 17;
+    const noise = () => {
+      state = (1664525 * state + 1013904223) >>> 0;
+      return state.toString(36);
+    };
+    const endings = Array.from({ length: 900 }, () => Array.from({ length: 18 }, noise).join(""));
+    const entries: (string | null)[] = Array.from({ length: 3600 }, (_, i) => {
+      const label = Array.from({ length: 9 }, noise).join("");
+      const ending = endings[i % endings.length]!;
+      return i % 41 === 0 ? null : (i % 31 === 0 ? "@mañana " : label) + ending;
+    });
+    const packed = packedMessages(entries);
+    expect(packed).toContain("out.at(-d)");
+    expect(runInNewContext(packed)).toEqual(entries.map((entry) => entry ?? ""));
   });
 
   it("round-trips packed URL keys and values, including delimiters and Unicode", () => {

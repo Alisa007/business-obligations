@@ -84,27 +84,49 @@
         "title": "Check the building and construction permit (Alameda County)",
         "category": "permit",
         "authority": "County of Alameda",
-        "description": "The state's CalGOLD permit database lists a building and construction permit for Alameda County. It covers the unincorporated area; inside a city, ask the city.",
+        "description": "Use the county permit portal for covered construction or changes of use at an unincorporated address. Verify the address before applying for building inspection.",
         "sources": [
-          "ca-da7a4f"
+          "alameda-county-building-direct"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "236",
+                "237",
+                "238"
+              ]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": [
+                "new_construction",
+                "addition",
+                "alteration",
+                "demolition"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement"
+              ]
+            }
           ]
         },
         "schedule": {
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "building_permit"
+        "obligationType": "building_permit",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "alameda.local-zoning",
@@ -867,28 +889,42 @@
         "id": "local-air",
         "title": "Check the air quality rules (Amador County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Amador County",
-        "description": "The website of Amador County has a page about air quality. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "authority": "Amador Air District",
+        "description": "Use the district’s construction application for covered installations or modifications. Use its separate transfer form for an active operating permit when ownership or control changes.",
         "sources": [
-          "amadorcounty-cf4cc"
+          "ca-524f9c"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "31",
-            "32",
-            "33",
-            "8111",
-            "8123"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
           ]
         },
         "schedule": {
-          "frequency": "once"
+          "frequency": "per_event"
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -1197,9 +1233,46 @@
       },
       {
         "template": "county-ca-local-air",
+        "title": "Check stationary-source air permits in Butte County",
+        "authority": "Butte County Air Quality Management District",
+        "description": "Use Form 200 for construction approval, operating permits and changes of ownership. Attach the district’s equipment-specific supplement, such as Form 221 for a spray booth.",
         "sources": [
-          "bcaqmd-e7058"
-        ]
+          "butte-apcd-stationary-forms"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       },
       {
         "template": "county-ca-local-weights-3",
@@ -1436,9 +1509,45 @@
       },
       {
         "template": "county-ca-local-air-2",
+        "title": "Check stationary-source air permits in Calaveras County",
+        "authority": "Calaveras County Air Pollution Control District",
+        "description": "Check construction approval before building or altering a covered facility. The district requires its indemnification agreement before an application is complete unless it finds the project exempt from state environmental review. Check the operating permit separately.",
         "sources": [
           "ca-368c2e"
-        ]
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "issuer": "district"
       },
       {
         "template": "county-ca-local-hazmat-2",
@@ -1649,9 +1758,45 @@
       },
       {
         "template": "county-ca-local-air",
+        "title": "Check stationary-source air permits in Colusa County",
+        "authority": "Colusa County Air Pollution Control District",
+        "description": "Notify the district in writing when ready to start covered equipment. If the approved Authority to Construct permits startup, that authority allows operation for at most 90 days from startup while the district reviews the operating permit.",
         "sources": [
-          "ca-c8df5e"
-        ]
+          "colusa-apcd-permit-forms",
+          "colusa-apcd-atc-form"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       },
       {
         "template": "county-ca-building-permit",
@@ -1796,25 +1941,70 @@
         "title": "Check the building and construction permit (Contra Costa County)",
         "category": "permit",
         "authority": "County of Contra Costa",
-        "description": "The state's CalGOLD permit database lists a building and construction permit for Contra Costa County. It covers the unincorporated area; inside a city, ask the city.",
+        "description": "The county handles building permits in unincorporated areas and in Clayton, Hercules, Lafayette, Moraga and Orinda. Those five municipalities handle their own planning approvals.",
         "sources": [
-          "contracosta-b0e9e"
+          "contra-costa-county-building-direct"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "236",
+                    "237",
+                    "238"
+                  ]
+                },
+                {
+                  "field": "projectTypes",
+                  "op": "in",
+                  "value": [
+                    "new_construction",
+                    "addition",
+                    "alteration",
+                    "demolition"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "tenant-improvement"
+                  ]
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "field": "inUnincorporatedArea",
+                  "op": "!=",
+                  "value": false
+                },
+                {
+                  "field": "city",
+                  "op": "in",
+                  "value": [
+                    "Clayton",
+                    "Hercules",
+                    "Lafayette",
+                    "Moraga",
+                    "Orinda"
+                  ]
+                }
+              ]
+            }
           ]
         },
         "schedule": {
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "building_permit"
       },
@@ -1859,17 +2049,18 @@
         "id": "contra-costa.local-fire",
         "title": "Check the fire inspection or permit (Contra Costa County)",
         "category": "permit",
-        "authority": "San Ramon Valley Fire Protection District",
-        "description": "The state's CalGOLD permit database lists a fire inspection or permit for Contra Costa County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Fire authority serving the project address",
+        "description": "Check the fire authority for the project address before applying. San Ramon Valley Fire covers communities including San Ramon and Danville, not all of Contra Costa County.",
         "sources": [
-          "ca-384ecf"
+          "contra-costa-fire-local-directory",
+          "contra-costa-fire-permit-direct"
         ],
         "schedule": {
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "fire_permit"
       },
@@ -2230,10 +2421,10 @@
         "id": "local-air",
         "title": "Check the air district permit (Del Norte County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): North Coast Unified",
-        "description": "The state's CalGOLD permit database lists a air district permit for Del Norte County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "North Coast Unified Air Quality Management District",
+        "description": "Ask the North Coast Unified Air District about permits before installing or modifying covered equipment. Check exemptions and the operating permit separately.",
         "sources": [
-          "ncuaqmd-b505d"
+          "north-coast-air-permit-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -2250,8 +2441,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -2497,9 +2688,46 @@
       },
       {
         "template": "county-ca-local-air",
+        "title": "Check stationary-source air permits in El Dorado County",
+        "authority": "El Dorado County Air Quality Management District",
+        "description": "Apply before building or modifying covered equipment and include an equipment supplement for new or replacement units. The construction approval lasts one year and may be renewed once for one more year.",
         "sources": [
-          "edcgov-8af53"
-        ]
+          "el-dorado-aqmd-atc"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       },
       {
         "template": "county-ca-local-weights",
@@ -3067,12 +3295,15 @@
       {
         "template": "county-ca-building-permit",
         "sources": [
-          "county-bp-glenn"
+          "glenn-building-primary"
         ],
+        "requiresUnincorporatedLocation": true,
         "verified": {
-          "on": "2026-12-17",
-          "level": "search_excerpt"
-        }
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "description": "Check project zoning with Glenn County Planning before submitting a building permit to the County Building Division.",
+        "authority": "Glenn County Building Division"
       }
     ]
   },
@@ -3211,10 +3442,10 @@
         "id": "local-air",
         "title": "Check the air district permit (Humboldt County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): North Coast Unified",
-        "description": "The state's CalGOLD permit database lists a air district permit for Humboldt County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "North Coast Unified Air Quality Management District",
+        "description": "Ask the North Coast Unified Air District about permits before installing or modifying covered equipment. Check exemptions and the operating permit separately.",
         "sources": [
-          "ncuaqmd-b505d"
+          "north-coast-air-permit-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -3231,8 +3462,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -3511,10 +3742,9 @@
         "title": "Check air permits for a stationary source in Imperial County",
         "category": "permit",
         "authority": "Imperial County APCD",
-        "description": "CARB identifies Imperial County APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "Rule 201 requires construction and operating approval for covered equipment. Display the operating permit or accepted identification, or keep it accessible as the rule allows.",
         "sources": [
-          "ca-52eed3",
-          "ca-3cc860"
+          "imperial-air-permit-rule"
         ],
         "appliesWhen": {
           "any": [
@@ -3546,7 +3776,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -3681,10 +3911,10 @@
         "id": "local-air",
         "title": "Check the air district permit (Inyo County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Great Basin Unified",
-        "description": "The state's CalGOLD permit database lists a air district permit for Inyo County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Great Basin Unified Air Pollution Control District",
+        "description": "Check Great Basin’s Authority to Construct and Permit to Operate for covered equipment. The operator applies; review the district’s equipment exemptions.",
         "sources": [
-          "gbuapcd-46a98"
+          "great-basin-air-permit-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -3701,8 +3931,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -4015,10 +4245,10 @@
         "title": "Check air permits for a stationary source in Kern County",
         "category": "permit",
         "authority": "Eastern Kern APCD or San Joaquin Valley APCD",
-        "description": "CARB identifies Eastern Kern APCD or San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "Use the equipment address to choose a district. San Joaquin Valley covers western Kern, including Bakersfield; Eastern Kern covers the eastern area.",
         "sources": [
-          "ca-52eed3",
-          "ca-3cc860"
+          "carb-air-districts-direct",
+          "kern-carb-district-boundary"
         ],
         "appliesWhen": {
           "any": [
@@ -4050,7 +4280,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -4184,27 +4414,49 @@
         "title": "Check the building and construction permit (Kings County)",
         "category": "permit",
         "authority": "County of Kings",
-        "description": "The state's CalGOLD permit database lists a building and construction permit for Kings County. It covers the unincorporated area; inside a city, ask the city.",
+        "description": "For unincorporated addresses, use Kings County’s permit center to check building permit status and arrange inspections. For an incorporated address, check its city’s process.",
         "sources": [
-          "ca-f635f8"
+          "kings-county-building-direct"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "236",
+                "237",
+                "238"
+              ]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": [
+                "new_construction",
+                "addition",
+                "alteration",
+                "demolition"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement"
+              ]
+            }
           ]
         },
         "schedule": {
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "building_permit"
+        "obligationType": "building_permit",
+        "requiresUnincorporatedLocation": true
       },
       {
         "template": "county-ca-local-hazmat",
@@ -4486,9 +4738,45 @@
       },
       {
         "template": "county-ca-local-air-2",
+        "title": "Check stationary-source air permits in Lake County",
+        "authority": "Lake County Air Quality Management District",
+        "description": "Under the district’s general rules, the construction or operating permit does not pass to a new owner, location or piece of equipment. A new owner can seek a new permit by demonstrating compliance with the current conditions and applicable district rules.",
         "sources": [
-          "lakecountyca-6850c"
-        ]
+          "lake-aqmd-permit-rules"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "issuer": "district"
       },
       {
         "template": "county-ca-local-weights",
@@ -4651,11 +4939,11 @@
         "id": "local-air-district-permit",
         "title": "Check air permits for a stationary source in Lassen County",
         "category": "permit",
-        "authority": "Lassen County APCD",
-        "description": "CARB identifies Lassen County APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "authority": "Lassen County Air Pollution Control District",
+        "description": "Use the district’s construction or operating permit application. For gasoline dispensing, attach a separate supplemental form for each tank and dispensing system with a different vapor recovery type.",
         "sources": [
-          "ca-52eed3",
-          "ca-3cc860"
+          "lassen-apcd-applications",
+          "lassen-apcd-gasoline-supplement"
         ],
         "appliesWhen": {
           "any": [
@@ -4667,7 +4955,9 @@
                 "32",
                 "33",
                 "8111",
-                "8123"
+                "8123",
+                "4471",
+                "4571"
               ]
             },
             {
@@ -4686,8 +4976,8 @@
           "frequency": "per_event"
         },
         "verified": {
-          "level": "page_only",
-          "on": "2026-12-16"
+          "level": "check",
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -4695,12 +4985,15 @@
       {
         "template": "county-ca-building-permit",
         "sources": [
-          "county-bp-lassen"
+          "lassen-building-primary"
         ],
+        "requiresUnincorporatedLocation": true,
         "verified": {
-          "on": "2026-12-17",
-          "level": "search_excerpt"
-        }
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "description": "Use Lassen County’s online building portal for electrical, mechanical, plumbing or roofing permits. Use the county application instructions for other work.",
+        "authority": "Lassen County Building Division"
       }
     ]
   },
@@ -4819,11 +5112,11 @@
         "id": "los-angeles.local-air",
         "title": "Check the air district permit (Los Angeles County)",
         "category": "permit",
-        "authority": "South Coast AQMD or Antelope Valley AQMD, by location",
-        "description": "The state's CalGOLD permit database lists a air district permit for Los Angeles County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Applicable local air district",
+        "description": "Check the equipment address: Antelope Valley AQMD covers the northern desert area; South Coast AQMD covers the rest of Los Angeles County. Apply to the correct district before covered work.",
         "sources": [
-          "ca-989b27",
-          "avaqmd-66c13"
+          "la-antelope-air-permit-direct",
+          "la-south-coast-boundary-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -4840,8 +5133,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -6183,9 +6476,48 @@
       },
       {
         "template": "county-ca-local-air-2",
+        "title": "Check stationary-source air permits in Mariposa County",
+        "authority": "Mariposa County Air Pollution Control District",
+        "description": "Notify the district when covered construction starts and finishes. The district’s application says it issues the operating permit after final inspection and receipt of required test data. Gasoline dispensing has a separate application supplement.",
         "sources": [
-          "ca-1c934d"
-        ]
+          "ca-1c934d",
+          "mariposa-apcd-atc-form"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "issuer": "district"
       },
       {
         "template": "county-ca-local-hazmat-2",
@@ -6460,10 +6792,9 @@
         "title": "Check air permits for a stationary source in Mendocino County",
         "category": "permit",
         "authority": "Mendocino County AQMD",
-        "description": "CARB identifies Mendocino County AQMD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "Check with the district before modifying or moving permitted equipment. For new covered operations, secure construction approval before work and show compliance for the operating permit.",
         "sources": [
-          "ca-52eed3",
-          "ca-3cc860"
+          "mendocino-air-permitting"
         ],
         "appliesWhen": {
           "any": [
@@ -6495,7 +6826,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -7379,10 +7710,10 @@
         "id": "monterey.local-air",
         "title": "Check the air district permit (Monterey County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Monterey Bay",
-        "description": "The state's CalGOLD permit database lists a air district permit for Monterey County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Monterey Bay Air Resources District",
+        "description": "Under Monterey Bay’s Rule 200, check construction approval before installing new emitting or pollution-control equipment and the operating permit before using it.",
         "sources": [
-          "mbard-81125"
+          "monterey-bay-air-permit-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -7399,8 +7730,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -8072,10 +8403,10 @@
         "id": "nevada.local-air",
         "title": "Check the air district permit (Nevada County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Northern Sierra",
-        "description": "The state's CalGOLD permit database lists a air district permit for Nevada County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Northern Sierra Air Quality Management District",
+        "description": "Check Northern Sierra Air Quality Management District permits before installing, changing or operating equipment that can emit pollutants. Use the district’s permit and exemption guidance.",
         "sources": [
-          "ncuaqmd-b505d"
+          "northern-sierra-air-permit-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -8092,8 +8423,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -8358,28 +8689,42 @@
         "id": "orange.local-air",
         "title": "Check the air district permit (Orange County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): South Coast",
-        "description": "The state's CalGOLD permit database lists a air district permit for Orange County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "South Coast AQMD",
+        "description": "Check South Coast Rule 219 before installing covered equipment. Even some permit-exempt equipment must be filed under Rule 222.",
         "sources": [
-          "aqmd-c3cc5"
+          "ca-989b27"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "31",
-            "32",
-            "33",
-            "8111",
-            "8123"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
           ]
         },
         "schedule": {
-          "frequency": "once"
+          "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "level": "page_only",
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -8731,9 +9076,46 @@
       {
         "template": "county-ca-local-air",
         "id": "placer.local-air",
+        "title": "Check stationary-source air permits in Placer County",
+        "authority": "Placer County Air Pollution Control District",
+        "description": "The district accepts online applications for combustion engines and gasoline dispensing. For other covered equipment, mail or hand-deliver the application package. Check the equipment-specific forms and exemption guidance.",
         "sources": [
-          "placerair-52657"
-        ]
+          "placer-apcd-stationary-applications"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       },
       {
         "id": "cottage-food-application",
@@ -9170,10 +9552,10 @@
         "id": "local-air",
         "title": "Check the air district permit (Plumas County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Northern Sierra",
-        "description": "The state's CalGOLD permit database lists a air district permit for Plumas County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Northern Sierra Air Quality Management District",
+        "description": "Check Northern Sierra Air Quality Management District permits before installing, changing or operating equipment that can emit pollutants. Use the district’s permit and exemption guidance.",
         "sources": [
-          "ncuaqmd-b505d"
+          "northern-sierra-air-permit-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -9190,8 +9572,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -9200,17 +9582,18 @@
         "id": "local-fire",
         "title": "Check the fire inspection or permit (Plumas County)",
         "category": "permit",
-        "authority": "Eastern Plumas Rural Fire District",
-        "description": "The state's CalGOLD permit database lists a fire inspection or permit for Plumas County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Fire authority serving the project address",
+        "description": "Look up your address or parcel on the Plumas County fire district map. Some properties are outside a district. Confirm the applicable authority before applying.",
         "sources": [
-          "eprfpd-84dd4"
+          "plumas-fire-primary",
+          "plumas-fire-parcel-primary"
         ],
         "schedule": {
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "fire_permit"
       },
@@ -9379,10 +9762,10 @@
         "id": "riverside.local-air",
         "title": "Check the air district permit (Riverside County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): South Coast",
-        "description": "The state's CalGOLD permit database lists a air district permit for Riverside County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Applicable local air district",
+        "description": "Identify the air district for the equipment address before applying. South Coast AQMD and Mojave Desert AQMD cover different parts of these counties; use the state district lookup, not the county name alone.",
         "sources": [
-          "aqmd-c3cc5"
+          "carb-air-districts-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -9399,8 +9782,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -9978,27 +10361,49 @@
         "title": "Check the building and construction permit (Sacramento County)",
         "category": "permit",
         "authority": "County of Sacramento",
-        "description": "The state's CalGOLD permit database lists a building and construction permit for Sacramento County. It covers the unincorporated area; inside a city, ask the city.",
+        "description": "The county Building Division issues permits only in unincorporated areas. Use its online permit portal for covered commercial work, including tenant improvements.",
         "sources": [
-          "planning-3e3f5"
+          "sacramento-county-building-direct"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "236",
+                "237",
+                "238"
+              ]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": [
+                "new_construction",
+                "addition",
+                "alteration",
+                "demolition"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement"
+              ]
+            }
           ]
         },
         "schedule": {
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "building_permit"
+        "obligationType": "building_permit",
+        "requiresUnincorporatedLocation": true
       },
       {
         "template": "county-ca-local-zoning-2",
@@ -10050,10 +10455,10 @@
         "id": "sacramento.local-air",
         "title": "Check the air district permit (Sacramento County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Sacramento Metropolitan",
-        "description": "The state's CalGOLD permit database lists a air district permit for Sacramento County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Sac Metro Air District",
+        "description": "Use Sac Metro Air District’s Rule 201 to check installation and operating permits for new equipment that emits or controls air pollutants. Check whether a registration program applies instead.",
         "sources": [
-          "airquality-66525"
+          "sac-metro-air-permit-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -10070,8 +10475,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -10743,10 +11148,10 @@
         "id": "san-bernardino.local-air",
         "title": "Check the air district permit (San Bernardino County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): South Coast",
-        "description": "The state's CalGOLD permit database lists a air district permit for San Bernardino County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Applicable local air district",
+        "description": "Identify the air district for the equipment address before applying. South Coast AQMD and Mojave Desert AQMD cover different parts of these counties; use the state district lookup, not the county name alone.",
         "sources": [
-          "aqmd-c3cc5"
+          "carb-air-districts-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -10763,8 +11168,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -11501,10 +11906,9 @@
         "title": "Check air permits for a stationary source in San Diego County",
         "category": "permit",
         "authority": "San Diego County APCD",
-        "description": "CARB identifies San Diego County APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "For a new unit built under a valid Authority to Construct, notify the District in writing before operating. Under Rule 24, that authority then serves as a temporary operating permit.",
         "sources": [
-          "ca-52eed3",
-          "ca-3cc860"
+          "san-diego-air-temporary-operation"
         ],
         "appliesWhen": {
           "any": [
@@ -11536,7 +11940,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -11782,17 +12186,17 @@
         "id": "local-zoning",
         "title": "Check the land use and zoning approval (San Francisco County)",
         "category": "permit",
-        "authority": "City & County of San Francisco",
-        "description": "The state's CalGOLD permit database lists a land use and zoning approval for San Francisco County. It covers the unincorporated area; inside a city, ask the city.",
+        "authority": "San Francisco Planning",
+        "description": "Check the proposed business use at the address with San Francisco Planning before signing a lease. A change of use can need approvals even if the space was already a business.",
         "sources": [
-          "sfplanning-56622"
+          "sf-business-zoning-direct"
         ],
         "schedule": {
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "zoning"
       },
@@ -11825,10 +12229,10 @@
         "id": "local-air",
         "title": "Check the air district permit (San Francisco County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Bay Area",
-        "description": "The state's CalGOLD permit database lists a air district permit for San Francisco County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Bay Area Air District",
+        "description": "Check Bay Area Air District approval before construction or equipment installation, and confirm the Permit to Operate or applicable exemption before operating.",
         "sources": [
-          "baaqmd-0f2f8"
+          "sf-bay-air-permit-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -11845,8 +12249,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -11855,25 +12259,38 @@
         "id": "local-weights",
         "title": "Check the weighing and measuring device registration (San Francisco County)",
         "category": "permit",
-        "authority": "City & County of San Francisco",
-        "description": "The state's CalGOLD permit database lists a weighing and measuring device registration for San Francisco County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "San Francisco Department of Public Health",
+        "description": "Register regulated commercial scales, measuring devices and point-of-sale stations with the city. Use a separate form for each location and check the annual fees.",
         "sources": [
-          "sfdph-33c31"
+          "sf-weights-permit-direct"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "44",
-            "45"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "44",
+                "45"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "commercial-scale",
+                "commercial-weighing-device",
+                "fuel-dispenser"
+              ]
+            }
           ]
         },
         "schedule": {
-          "frequency": "once"
+          "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "weights_measures"
       },
@@ -11881,17 +12298,17 @@
         "id": "local-fire",
         "title": "Check the fire inspection or permit (San Francisco County)",
         "category": "permit",
-        "authority": "City & County of San Francisco",
-        "description": "The state's CalGOLD permit database lists a fire inspection or permit for San Francisco County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "San Francisco Fire Department",
+        "description": "For fire-regulated activities, use the Bureau of Fire Prevention’s operational or temporary permit application. Check activity-specific supplements. The fire permit does not replace your business license.",
         "sources": [
-          "ca-5db369"
+          "sf-fire-permit-direct"
         ],
         "schedule": {
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "fire_permit"
       },
@@ -14258,9 +14675,47 @@
       },
       {
         "template": "county-ca-local-air",
+        "title": "Check stationary-source air permits in Shasta County",
+        "authority": "Shasta County Air Quality Management District",
+        "description": "Use a separate application for each emissions unit or multi-component system. Attach a site plan and area map; the form asks for nearby receptors within a quarter mile and school boundaries within 1,000 feet of the unit.",
         "sources": [
-          "shastacounty-16562"
-        ]
+          "shastacounty-16562",
+          "shasta-aqmd-atc-april-2026"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       },
       {
         "id": "shasta-ca.home-occupation",
@@ -14461,10 +14916,10 @@
         "id": "local-air",
         "title": "Check the air district permit (Sierra County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Northern Sierra",
-        "description": "The state's CalGOLD permit database lists a air district permit for Sierra County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Northern Sierra Air Quality Management District",
+        "description": "Check Northern Sierra Air Quality Management District permits before installing, changing or operating equipment that can emit pollutants. Use the district’s permit and exemption guidance.",
         "sources": [
-          "ncuaqmd-b505d"
+          "northern-sierra-air-permit-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -14481,8 +14936,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -14934,10 +15389,48 @@
         ]
       },
       {
-        "template": "county-ca-local-air-2",
+        "id": "local-air",
+        "title": "Check Siskiyou’s stationary-source air permits",
+        "category": "permit",
+        "authority": "Siskiyou County Air Pollution Control District",
+        "description": "Use the district’s Authority to Construct and Permit to Operate application for covered stationary equipment. The district lists stationary combustion generators of at least 50 horsepower as an example. This is separate from a burn permit.",
         "sources": [
-          "ca-bd9ba0"
-        ]
+          "siskiyou-apcd-stationary-permits"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "air_permit",
+        "issuer": "district"
       },
       {
         "template": "county-ca-local-hazmat-2",
@@ -15192,10 +15685,10 @@
         "id": "solano.local-air",
         "title": "Check the air district permit (Solano County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Yolo/Solano",
-        "description": "The state's CalGOLD permit database lists a air district permit for Solano County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Applicable local air district",
+        "description": "Use the equipment address to identify the district. Bay Area AQMD covers western Solano County; Yolo-Solano AQMD covers eastern Solano County. Check the applicable district’s equipment permit rules.",
         "sources": [
-          "ysaqmd-377c8"
+          "carb-air-districts-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -15212,8 +15705,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -16145,10 +16638,10 @@
         "id": "local-air",
         "title": "Check the air district permit (Sutter County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Feather River",
-        "description": "The state's CalGOLD permit database lists a air district permit for Sutter County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Feather River Air Quality Management District",
+        "description": "Apply to Feather River for approval before installing or modifying covered equipment. Check the separate Permit to Operate before operating the equipment.",
         "sources": [
-          "ca-b1874d"
+          "feather-river-air-permit-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -16165,8 +16658,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -16277,9 +16770,46 @@
       },
       {
         "template": "county-ca-local-air",
+        "title": "Check stationary-source air permits in Tehama County",
+        "authority": "Tehama County Air Pollution Control District",
+        "description": "Check the construction and operating permits and the Rule 2.4 exemptions. Pollution-control equipment tied to a source that needs a district permit also needs operating approval.",
         "sources": [
-          "tehcoapcd-78984"
-        ]
+          "tehama-apcd-permits"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       },
       {
         "template": "county-ca-building-permit",
@@ -17065,10 +17595,10 @@
         "id": "local-air",
         "title": "Check the air district permit (Tuolumne County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Tuolomne County",
-        "description": "The state's CalGOLD permit database lists a air district permit for Tuolumne County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Tuolumne County Air Pollution Control District",
+        "description": "Check the county Air District permit for covered stationary equipment or processes. State Air Resources Board rules govern portable and other mobile emission sources separately.",
         "sources": [
-          "ca-b43895"
+          "tuolumne-stationary-air-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -17085,8 +17615,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -17286,27 +17816,49 @@
         "title": "Check the building and construction permit (Ventura County)",
         "category": "permit",
         "authority": "County of Ventura",
-        "description": "The state's CalGOLD permit database lists a building and construction permit for Ventura County. It covers the unincorporated area; inside a city, ask the city.",
+        "description": "Ventura County Building and Safety issues permits for covered work at unincorporated sites. The county also checks required clearances from other agencies before issuing the permit.",
         "sources": [
-          "ca-bf5233"
+          "ventura-county-building-direct"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "236",
+                "237",
+                "238"
+              ]
+            },
+            {
+              "field": "projectTypes",
+              "op": "in",
+              "value": [
+                "new_construction",
+                "addition",
+                "alteration",
+                "demolition"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement"
+              ]
+            }
           ]
         },
         "schedule": {
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "building_permit"
+        "obligationType": "building_permit",
+        "requiresUnincorporatedLocation": true
       },
       {
         "id": "ventura.local-food-health",
@@ -17504,10 +18056,9 @@
         "title": "Check air permits for a stationary source in Ventura County",
         "category": "permit",
         "authority": "Ventura County APCD",
-        "description": "CARB identifies Ventura County APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "Under Rule 10, certain small or medium sources moving equipment no more than five miles within Ventura County, without higher emissions, apply directly for a Permit to Operate.",
         "sources": [
-          "ca-52eed3",
-          "ca-3cc860"
+          "ventura-air-permit-rule"
         ],
         "appliesWhen": {
           "any": [
@@ -17539,7 +18090,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -17711,28 +18262,43 @@
         "id": "local-air",
         "title": "Check the air quality rules (Yolo County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Yolo/Solano",
-        "description": "The website of Yolo County has a page about air quality. Confirm whether it applies to your work or premises, and any fee, with the county.",
+        "authority": "Yolo-Solano AQMD",
+        "description": "Get construction approval first if required. When authorized work is complete, submit the District’s notification card to apply for authority to operate.",
         "sources": [
-          "yolocounty-01299"
+          "yolo-solano-stationary-permits",
+          "yolo-solano-permit-notice"
         ],
         "appliesWhen": {
-          "field": "naics",
-          "op": "startsWith",
-          "value": [
-            "31",
-            "32",
-            "33",
-            "8111",
-            "8123"
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
           ]
         },
         "schedule": {
-          "frequency": "once"
+          "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "page_only"
+          "level": "page_only",
+          "on": "2026-12-19"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -17990,10 +18556,10 @@
         "id": "local-air",
         "title": "Check the air district permit (Yuba County)",
         "category": "permit",
-        "authority": "AQMD (Air Quality Management District): Feather River",
-        "description": "The state's CalGOLD permit database lists a air district permit for Yuba County. Confirm with the agency whether your location and activity are covered.",
+        "authority": "Feather River Air Quality Management District",
+        "description": "Apply to Feather River for approval before installing or modifying covered equipment. Check the separate Permit to Operate before operating the equipment.",
         "sources": [
-          "ca-b1874d"
+          "feather-river-air-permit-direct"
         ],
         "appliesWhen": {
           "field": "naics",
@@ -18010,8 +18576,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-04",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
         "obligationType": "air_permit",
         "issuer": "district"

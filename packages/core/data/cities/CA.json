@@ -2125,6 +2125,7 @@
         "authority": "City of Burbank Building & Safety Division",
         "description": "Burbank issues occupancy certificates after applicable inspection and permit conditions are met. If you need an early temporary certificate, identify the use, such as stocking or training, and describe any partial area in the city application. Wait for the issued approval and follow its stated use and expiration; renew before expiration if continued temporary use is approved.",
         "sources": [
+          "burbank-2026-27-occupancy-certificate-fees",
           "burbankca-2cd47",
           "ca-791852"
         ],
@@ -2133,9 +2134,9 @@
         },
         "fee": {
           "basis": "varies",
-          "note": {
-            "ref": "the-fee-is-set-in-the-city-s"
-          }
+          "min": 469.37,
+          "max": 533.08,
+          "note": "Temporary or standard certificate; temporary approvals also require a bond."
         },
         "penalty": {
           "basis": "not_stated",
@@ -2143,7 +2144,11 @@
             "ref": "no-penalty-amount-for-occupying-without-a"
           }
         },
-        "obligationType": "certificate_of_occupancy"
+        "obligationType": "certificate_of_occupancy",
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        }
       },
       {
         "id": "burbank-ca.lodging-tax-guide",
@@ -7035,6 +7040,7 @@
         "description": "Fresno uses a Home Occupation Zone Clearance form. It asks for the address, hours, the square footage of the home and of the space used for the business, resident and non-resident employees, and customers per day. The form says the business space may not exceed 25% of the home's floor area, that home changes may need other permits, that Health Department approval may be required, and that you must also get a city tax certificate. The form does not state a fee.",
         "authority": "City of Fresno Development and Resource Management Department",
         "sources": [
+          "fresno-planning-zone-clearance-timing",
           "fresno-hop"
         ],
         "appliesWhen": {
@@ -7055,13 +7061,14 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-17",
-          "level": "page_only"
+          "level": "page_only",
+          "on": "2026-12-19"
         },
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "processingTime": "Up to 14 business days from acceptance."
       },
       {
         "template": "city-ca-local-fire",
@@ -16702,9 +16709,10 @@
         "title": "Get Roseville’s Home Occupation Clearance and check visitor rules",
         "category": "permit",
         "authority": "City of Roseville Planning Division",
-        "description": "Submit the city’s Home Occupation Clearance form for Planning review in addition to obtaining the business license from Finance. Check the administrative permit requirement before bringing customers or nonresident employees to the home; qualifying private instruction has separate rules.",
+        "description": "Obtain Planning’s zoning clearance before operating, separately from the business license. Renters must include written owner approval. Check whether visits from customers or nonresident workers require an Administrative Permit; private instruction has separate rules.",
         "sources": [
-          "ca-253ee7"
+          "ca-253ee7",
+          "roseville-fees-july-2026"
         ],
         "appliesWhen": {
           "all": [
@@ -16724,13 +16732,18 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-13",
+          "on": "2026-12-19",
           "level": "page_only"
         },
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "flat",
+          "amount": 53,
+          "note": "Home Occupation Permit base fee, plus a 3% technology charge. An Administrative Permit is separate."
+        }
       },
       {
         "id": "roseville-occupancy-270",
@@ -17294,6 +17307,7 @@
         "authority": "City of Sacramento Special Event Services",
         "description": "File a complete Special Event Permit application at least 60 days before the event and no more than one year ahead. This covers organized gatherings of more than 50 on public streets, sidewalks or alleys, and park events with at least 200 attendees, public admission, alcohol or covered amplified sound. A qualifying residents-only block party uses a different application.",
         "sources": [
+          "sacramento-2026-27-special-event-packet",
           "ca-9ec9ba"
         ],
         "appliesWhen": {
@@ -17332,9 +17346,14 @@
         },
         "verified": {
           "level": "check",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
-        "obligationType": "other"
+        "obligationType": "other",
+        "fee": {
+          "basis": "varies",
+          "min": 55,
+          "note": "Nonrefundable application fee; permit and service charges are separate."
+        }
       },
       {
         "id": "event-waste-diversion-report",
@@ -17378,6 +17397,7 @@
         "authority": "City of Sacramento Revenue and Planning Divisions",
         "description": "Submit the city’s Home Occupation Permit application with the Business Operations Tax Certificate application for a business run from a Sacramento residence. Planning reviews the home permit; the tax certificate is a separate requirement.",
         "sources": [
+          "sacramento-july-2026-administrative-permit-fees",
           "ca-957808",
           "ca-9fd94b"
         ],
@@ -17400,12 +17420,16 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "flat",
+          "amount": 333
+        }
       },
       {
         "id": "truck-vending-local-approval",
@@ -21748,10 +21772,11 @@
         "id": "home-occupation-permit",
         "title": "Find the right Santa Rosa permit for a home business",
         "category": "permit",
-        "description": "Santa Rosa allows small home occupations run by someone who lives in the home. Low-impact ones, such as online or phone businesses or tutoring up to two students at a time, need a Zoning Clearance. A business with client visits or up to two non-resident workers typically needs a Minor Conditional Use Permit decided by the Zoning Administrator. Some businesses, such as auto repair, are not allowed at home. Apply through the Planning Application Portal; the page does not state fees.",
+        "description": "Apply through the Planning Application Portal. Low-impact home businesses run by a resident, such as online work or tutoring up to two students at a time, need a Zoning Clearance. Client visits or up to two nonresident workers typically require a Minor Conditional Use Permit from the Zoning Administrator. Some uses, such as auto repair, are prohibited.",
         "authority": "City of Santa Rosa Planning Division",
         "sources": [
-          "santarosa-home"
+          "santarosa-home",
+          "santa-rosa-planning-fees-2026"
         ],
         "appliesWhen": {
           "all": [
@@ -21771,13 +21796,17 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-17",
+          "on": "2026-12-19",
           "level": "page_only"
         },
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "varies",
+          "note": "Basic home zoning clearance: $386.37 before applicable surcharges. A Minor Conditional Use Permit is priced separately."
+        }
       },
       {
         "id": "santa-rosa-backflow-guidance",
@@ -22749,6 +22778,7 @@
         "authority": "City of Temecula Planning Division",
         "description": "If the business operates from your Temecula residence, complete the Home Occupation Form and submit it with your city business license application. Use the home occupation application packet rather than the commercial site or outside contractor packet.",
         "sources": [
+          "temecula-2026-27-user-fee-schedule",
           "ca-107515"
         ],
         "appliesWhen": {
@@ -22770,7 +22800,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "home_occupation",
         "supersedes": [
@@ -22778,7 +22808,8 @@
         ],
         "fee": {
           "basis": "flat",
-          "amount": 59
+          "amount": 20,
+          "note": "One-time permit; license fees are separate."
         }
       },
       {
@@ -22820,6 +22851,7 @@
         "authority": "Temecula City Government",
         "description": "Temecula Planning classifies covered private-site temporary uses as minor or major. Submit the application packet and supporting documents at least 30 days before the event. Check any separate Riverside County temporary food approval and other permits that may apply.",
         "sources": [
+          "temecula-2026-27-user-fee-schedule",
           "ca-2e521f"
         ],
         "appliesWhen": {
@@ -22844,9 +22876,15 @@
         },
         "verified": {
           "level": "check",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
-        "obligationType": "other"
+        "obligationType": "other",
+        "fee": {
+          "basis": "varies",
+          "min": 78,
+          "max": 316,
+          "note": "Minor or major events; nonprofit rates differ."
+        }
       },
       {
         "id": "temecula-str-restriction",
@@ -23448,6 +23486,40 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "organizer-special-event-vacaville",
+        "title": "Vacaville event or temporary use permit",
+        "category": "permit",
+        "authority": "City of Vacaville",
+        "description": "Use the city events portal. Concerts on private property and tent sales require a temporary use permit.",
+        "sources": [
+          "vacaville-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -27176,6 +27248,40 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "organizer-special-event-tracy",
+        "title": "Tracy public event permit",
+        "category": "permit",
+        "authority": "City of Tracy",
+        "description": "For city parks, facilities or rights-of-way: check the permit for 50 or more people, publicity, city services or amplified sound.",
+        "sources": [
+          "tracy-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -28720,6 +28826,8 @@
         "authority": "City of Redding City Clerk",
         "description": "Redding requires a business license application and payment; home-based businesses also submit a Home Occupation Affidavit. The city application lists an annual base rate of $50 for retail/wholesale/miscellaneous businesses plus employee-based charges, with category-specific fees.",
         "sources": [
+          "files-2267e",
+          "redding-fy-2026-27-master-fees",
           "files-c81f0",
           "ca-d84500"
         ],
@@ -28733,14 +28841,14 @@
           "amount": 50
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
+          "basis": "percent",
+          "rate": 10,
+          "note": "Per month, capped at 50% of the license fee."
         },
         "obligationType": "business_license",
         "verified": {
-          "on": "2026-12-16"
+          "level": "page_only",
+          "on": "2026-12-19"
         }
       },
       {
@@ -29323,6 +29431,40 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "organizer-special-event-folsom",
+        "title": "Folsom city property event permit",
+        "category": "permit",
+        "authority": "City of Folsom",
+        "description": "Apply to Public Works 60 days to 12 months ahead for city-property events affecting streets, paths or parks or requiring safety services.",
+        "sources": [
+          "folsom-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -29743,7 +29885,8 @@
           "ca-a4fc13",
           "ca-095bf6",
           "ca-a8aceb",
-          "santamonica-fees-2627"
+          "santamonica-fees-2627",
+          "santa-monica-license-penalty-code"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1",
@@ -29754,12 +29897,14 @@
           "note": "2026-27 new applicants pay a minimum license tax of $75 ($50 for delivery, $150 for event planners and promoters, $250 for taxis), plus a $4 state CASp fee and a $44.85 processing fee. In-city businesses may also pay a zoning conformance review fee: $75.45 for residential, if applicable, or $125.75 for commercial. Regulatory permits cost extra."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city's page says penalties apply but gives no amount: sources describe a range of 20% to 100%, which could not be confirmed against the city's current schedule."
+          "basis": "percent",
+          "rate": 50,
+          "percentPerMonth": 10,
+          "note": "Late renewal starts at 20% on September 1, then adds 10% per month or partial month, capped at 50% of unpaid tax and applicable assessments."
         },
         "verified": {
-          "on": "2026-12-09",
-          "level": "link_only"
+          "level": "page_only",
+          "on": "2026-12-19"
         },
         "obligationType": "business_license"
       },
@@ -36392,6 +36537,42 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "commercial-fire-plan-check",
+        "title": "Route Alameda fire plans through the Permit Center",
+        "category": "permit",
+        "authority": "City of Alameda Permit Center",
+        "description": "For tenant improvements needing fire plan review, submit fire permits through the city Permit Center. It routes plans for review; the Fire Department handles inspections.",
+        "sources": [
+          "alameda-fire-plan-check",
+          "alamedaca-088a4"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement",
+                "retail-tenant-improvement-review"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "fire_permit"
       }
     ]
   },
@@ -38342,14 +38523,12 @@
     ],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-19"
     },
     "sources": [
-      "calosba-1666f"
+      "turlock-new-business-license",
+      "turlockca-19a08"
     ],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
     "idPrefix": "turlock",
     "items": [
       {
@@ -38357,8 +38536,9 @@
         "title": "Review applicable local licenses and permits in Turlock",
         "category": "license",
         "authority": "Turlock local licensing authority",
-        "description": "Turlock requires all businesses operating in the city to have a business license; some business types require review by Development Services, Fire, Health, or Police, and renewals are sent annually with penalties possible for late payment.",
+        "description": "Get the license before operating. Gross-receipts licenses generally renew July 1 and are late after August 31. Fixed-rate annual licenses renew January 1 and are late after February 15. Term licenses do not renew.",
         "sources": [
+          "turlock-new-business-license",
           "turlockca-19a08"
         ],
         "schedule": {
@@ -38377,8 +38557,7 @@
           }
         },
         "verified": {
-          "level": "link_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license"
       },
@@ -38393,9 +38572,10 @@
         "title": "File Turlock’s city hotel tax return and payment",
         "category": "filing",
         "authority": "City of Turlock",
-        "description": "Report rents and remit the tax to the city Finance Office by the last day of the month after each calendar quarter, unless the Finance Director assigns a shorter period. File and pay immediately when operations stop.",
+        "description": "Collect Turlock’s 9% hotel tax on taxable rents. File and pay by the last day of the month after each calendar quarter, or by the end of a shorter assigned period. File and pay immediately on closure.",
         "sources": [
-          "ca-630795"
+          "ca-630795",
+          "turlock-hotel-tax-rate"
         ],
         "appliesWhen": {
           "any": [
@@ -38426,7 +38606,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "lodging_tax"
       },
@@ -38597,6 +38777,145 @@
         "verified": {
           "level": "check",
           "on": "2026-12-16"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "business-sign-permit",
+        "title": "Check Turlock’s business sign permit",
+        "category": "permit",
+        "authority": "City of Turlock",
+        "description": "Check sign approval before installation, including for banners. The sign code exempts some temporary signs; illuminated or projecting signs may also need a building permit.",
+        "sources": [
+          "turlock-sign-permit",
+          "turlock-private-sign-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "sign_permit",
+        "supersedes": [
+          "local.sign-permit"
+        ]
+      },
+      {
+        "id": "right-of-way-encroachment",
+        "title": "Check Turlock’s right-of-way work permit",
+        "category": "permit",
+        "authority": "City of Turlock",
+        "description": "Ask Engineering about an encroachment permit before work in the public right-of-way. On-site grading follows a separate permit process.",
+        "sources": [
+          "turlock-public-works-inspections"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "right-of-way-work"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "encroachment_permit"
+      },
+      {
+        "id": "public-special-event-permit",
+        "title": "Apply for Turlock’s public special event permit",
+        "category": "permit",
+        "authority": "City of Turlock",
+        "description": "Use the city’s special event packet for events on city streets, in parks or at city facilities. Check the submission deadline for your event type.",
+        "sources": [
+          "turlock-special-events"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "food-event-organizer"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "itinerant-vendor-permit",
+        "title": "Check Turlock’s itinerant vendor permit",
+        "category": "permit",
+        "authority": "City of Turlock",
+        "description": "Use the itinerant vendor application with Police Records for covered itinerant or seasonal sales. The permit lasts one year and is separate from the city business license and sidewalk vendor permit.",
+        "sources": [
+          "turlock-seasonal-sales-permit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "itinerant-merchant"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
         },
         "obligationType": "other"
       }
@@ -39078,9 +39397,10 @@
         "title": "Check Eastvale’s certificate of occupancy for a new commercial use",
         "category": "permit",
         "authority": "City of Eastvale Building & Safety Division",
-        "description": "A new commercial or industrial business, or a change of use, may need a Certificate of Occupancy. The city's opening checklist is no longer online, so ask Building and Safety before opening at the site. A change of business alone may not change the approved use.",
+        "description": "Eastvale requires a certificate for a new commercial or industrial business or a change of use, not for a change of business alone. Check the city’s multi-department approvals and temporary certificate option.",
         "sources": [
-          "ca-566288"
+          "eastvale-grand-opening-checklist",
+          "eastvale-temporary-occupancy-form"
         ],
         "appliesWhen": {
           "all": [
@@ -39100,8 +39420,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-16",
-          "level": "link_only"
+          "level": "page_only",
+          "on": "2026-12-19"
         },
         "obligationType": "certificate_of_occupancy"
       }
@@ -39446,14 +39766,12 @@
     ],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-19"
     },
     "sources": [
-      "calosba-1666f"
+      "lodi-business-registration-ordinance",
+      "lodi-business-license-apply"
     ],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
     "idPrefix": "lodi",
     "items": [
       {
@@ -39461,18 +39779,18 @@
         "title": "Review applicable local licenses and permits in Lodi",
         "category": "license",
         "authority": "Lodi local licensing authority",
-        "description": "Lodi requires businesses operating in the city to register for a business certificate and renew it annually; the city administers applications, renewals, payments, and account changes through its official registration portal.",
+        "description": "Register each fixed business location or mobile business separately. Certificates expire at year-end. The annual fee generally falls due January 1 and is delinquent if unpaid on January 31.",
         "sources": [
+          "lodi-business-registration-ordinance",
+          "lodi-business-license-apply",
           "lodi-a4372"
         ],
         "schedule": {
-          "frequency": "once"
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
         },
         "fee": {
           "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
+          "note": "Check fee exemptions. A qualifying residential home occupation with up to $3,000 in annual gross receipts, or an operator renting no more than four residential units, need not pay the registration fee."
         },
         "penalty": {
           "basis": "not_stated",
@@ -39481,8 +39799,7 @@
           }
         },
         "verified": {
-          "level": "link_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license"
       },
@@ -41233,6 +41550,40 @@
           "level": "page_only"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "organizer-special-event-davis",
+        "title": "Davis park event permit",
+        "category": "permit",
+        "authority": "City of Davis",
+        "description": "Apply 60 days to one year ahead for special events in city parks, greenbelts or pavilions, not ordinary picnics or field rentals.",
+        "sources": [
+          "davis-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -41771,40 +42122,63 @@
       "on": "2026-10-18"
     },
     "sources": [
-      "calosba-1666f"
+      "ca-fa3aaa"
     ],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
     "idPrefix": "laguna-niguel",
     "items": [
       {
-        "id": "local-licenses",
-        "title": "Review applicable local licenses and permits in Laguna Niguel",
-        "category": "license",
-        "authority": "Laguna Niguel local licensing authority",
-        "description": "Laguna Niguel does not require a general business license, but new businesses, changes in ownership or operation, and changes in business name require a Certificate of Occupancy; home-based businesses need a Home Occupation Permit, and sidewalk vendors need a vending permit.",
+        "id": "occupancy",
+        "title": "Get a Laguna Niguel certificate of occupancy",
+        "category": "permit",
+        "authority": "City of Laguna Niguel",
+        "description": "A new brick-and-mortar business or a change in its name, ownership, type or operation needs a city certificate. Obtain any required use permit first. This is not a general business license.",
         "sources": [
+          "laguna-niguel-occupancy-form",
           "ca-fa3aaa"
         ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": false
+        },
         "schedule": {
           "frequency": "once"
         },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
         },
-        "penalty": {
-          "basis": "free",
-          "note": "The city says no general business license is required, so there is no late renewal penalty."
+        "obligationType": "certificate_of_occupancy",
+        "supersedes": [
+          "local.certificate-of-occupancy"
+        ]
+      },
+      {
+        "id": "home",
+        "title": "Apply for the Laguna Niguel home occupation permit",
+        "category": "permit",
+        "authority": "City of Laguna Niguel",
+        "description": "Apply through city Planning before running a covered home business. Follow the residential operating conditions in the application.",
+        "sources": [
+          "laguna-niguel-home-form",
+          "ca-fa3aaa"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
         },
         "verified": {
-          "level": "link_only",
-          "on": "2026-12-16"
+          "level": "page_only",
+          "on": "2026-12-19"
         },
-        "obligationType": "business_license"
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       },
       {
         "template": "city-ca-building-permit-2",
@@ -41897,6 +42271,9 @@
         },
         "obligationType": "business_license"
       }
+    ],
+    "notRequired": [
+      "business_license"
     ]
   },
   {
@@ -42167,7 +42544,8 @@
         "authority": "City of Porterville",
         "description": "Use Porterville’s city return and remit the tax by the end of the month after each quarter unless the city assigns a shorter reporting period. Use the city tax administrator’s instructions, not a county lodging return.",
         "sources": [
-          "codelibrary-caa6b"
+          "codelibrary-caa6b",
+          "porterville-lodging-penalty-code"
         ],
         "appliesWhen": {
           "any": [
@@ -42194,10 +42572,12 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "10% of late tax, another 10% if it is still unpaid after 30 days, plus 0.5% interest a month. Fraud can add 25%."
         },
         "verified": {
-          "on": "2026-12-11",
+          "on": "2026-12-19",
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
@@ -42291,6 +42671,231 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "porterville-occupancy",
+        "title": "Check Porterville’s certificate of occupancy",
+        "description": "For commercial premises, check allowed use with Planning and ask Building whether a certificate of occupancy or a tenant improvement permit is needed before opening.",
+        "authority": "City of Porterville",
+        "category": "permit",
+        "sources": [
+          "porterville-start-guide"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "all": [
+                {
+                  "field": "homeBased",
+                  "op": "!=",
+                  "value": true
+                },
+                {
+                  "field": "industry",
+                  "op": "!=",
+                  "value": "transportation"
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "certificate_of_occupancy"
+      },
+      {
+        "id": "porterville-sign",
+        "title": "Check Porterville’s sign permit",
+        "description": "Get Building Division approval before installing or altering a nonexempt sign. Check exemptions and whether the work needs a building permit.",
+        "authority": "City of Porterville",
+        "category": "permit",
+        "sources": [
+          "porterville-sign-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "sign_permit"
+      },
+      {
+        "id": "porterville-row",
+        "title": "Check Porterville’s public right-of-way agreement",
+        "description": "If an awning, sign or fixture projects over the public right-of-way, check whether a City Council encroachment agreement is required before installing it.",
+        "authority": "City of Porterville",
+        "category": "permit",
+        "sources": [
+          "porterville-encroachment-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "right-of-way-work"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "encroachment_permit"
+      },
+      {
+        "id": "porterville-sidewalk",
+        "title": "Check Porterville’s sidewalk vending permit",
+        "description": "Get a city sidewalk vending permit before vending on public sidewalks. Food vendors must also obtain applicable Tulare County mobile food approval.",
+        "authority": "City of Porterville",
+        "category": "permit",
+        "sources": [
+          "porterville-vending-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "sidewalk-vending",
+                "sidewalk-vendor"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "porterville-outdoor-sale",
+        "title": "Check Porterville’s temporary outdoor sale approval",
+        "description": "Ask Planning about a Temporary Use Permit for covered outdoor sales. Ordinary temporary sales have separate limits from seasonal sales and extended events.",
+        "authority": "City of Porterville",
+        "category": "permit",
+        "sources": [
+          "porterville-temporary-use-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "porterville-lodging-registration",
+        "title": "Register for Porterville lodging tax",
+        "description": "Register within 30 days of opening a covered hotel and post the certificate. Collect the tax from the start; the registration window does not delay collection.",
+        "authority": "City of Porterville",
+        "category": "registration",
+        "sources": [
+          "porterville-lodging-registration-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "721110",
+                    "721191"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "hotel",
+                    "motel",
+                    "bed-and-breakfast"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "lodging_tax"
       }
     ]
   },
@@ -42668,6 +43273,41 @@
         "verified": {
           "on": "2026-12-18",
           "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "organizer-special-event-woodland",
+        "title": "Woodland event notice or permit",
+        "category": "permit",
+        "authority": "City of Woodland",
+        "description": "Some Category One events need notice rather than a permit. The city asks for filings at least 60 days ahead.",
+        "sources": [
+          "woodland-event-path-1",
+          "woodland-event-path-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
         },
         "obligationType": "other"
       }
@@ -44430,9 +45070,10 @@
         "title": "Renew a La Mesa business license at the end of its term",
         "category": "payment",
         "authority": "La Mesa local licensing authority",
-        "description": "Renew at 12 months even without notice. Moving or changing offerings needs a new application; in-city commercial moves need Fire and Development approval. Close the account in writing at no charge if you cease business or leave the city.",
+        "description": "Renew at 12 months even without notice. Moving or changing offerings needs a new application; in-city commercial moves need Fire and Development approval. Close the account in writing at no charge if you cease business or leave the city. The term starts on the projected business start date; the notice lists a payment date 30 days after expiration.",
         "sources": [
-          "cityoflamesa-c13ac"
+          "cityoflamesa-c13ac",
+          "la-mesa-application-tips"
         ],
         "schedule": {
           "frequency": "ongoing"
@@ -44441,7 +45082,7 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-18"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license",
         "fee": {
@@ -44606,6 +45247,228 @@
         },
         "verified": {
           "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-mesa-tobacco-retail",
+        "title": "Get a La Mesa tobacco retail license",
+        "category": "license",
+        "authority": "City of La Mesa",
+        "description": "The city license is separate from the state license. Apply to renew 30 days before expiration.",
+        "sources": [
+          "la-mesa-tobacco-app",
+          "la-mesa-tobacco-packet"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "tobacco-retail"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "459991"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 500
+        },
+        "verified": {
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-mesa-solicitor",
+        "title": "Get a La Mesa solicitor license",
+        "category": "license",
+        "authority": "City of La Mesa",
+        "description": "Residential solicitors need the city license and a Police Live Scan. The annual investigation fee is $137 in addition to the base license fee.",
+        "sources": [
+          "la-mesa-solicitor-app"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "solicitor",
+                "door-to-door-sales"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-mesa-outdoor-dining",
+        "title": "Check La Mesa’s outdoor dining permits",
+        "category": "permit",
+        "authority": "City of La Mesa",
+        "description": "For sidewalk dining, use the City permit portal even for former temporary seating. On private property, use the Special Permit route.",
+        "sources": [
+          "la-mesa-dining"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "food-service",
+                    "cafe"
+                  ]
+                },
+                {
+                  "field": "industry",
+                  "op": "==",
+                  "value": "restaurant"
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "72251"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-mesa-cannabis-local",
+        "title": "Check La Mesa’s cannabis business approval",
+        "category": "license",
+        "authority": "City of La Mesa",
+        "description": "Medicinal retail, cultivation and manufacturing require a conditional use permit. Adult-use retail is authorized only at a Measure U retail site and needs separate city licensing.",
+        "sources": [
+          "la-mesa-cannabis-businesses"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "cannabis",
+                    "commercial-cannabis"
+                  ]
+                },
+                {
+                  "field": "industry",
+                  "op": "==",
+                  "value": "cannabis"
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-mesa-cannabis-tax",
+        "title": "Check La Mesa’s cannabis tax form",
+        "category": "filing",
+        "authority": "City of La Mesa",
+        "description": "Use the city form for your activity. Adult-use retail pays 4% of gross receipts; cultivation is assessed by canopy area.",
+        "sources": [
+          "la-mesa-cannabis-tax"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "cannabis",
+                    "commercial-cannabis"
+                  ]
+                },
+                {
+                  "field": "industry",
+                  "op": "==",
+                  "value": "cannabis"
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-19",
           "level": "check"
         },
         "obligationType": "other"
@@ -45512,6 +46375,39 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "template": "city-ca-home-occupation-permit-2",
+        "description": "File the Home Occupation Permit with the business license application for a covered Gardena residence.",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "sources": [
+          "gardena-adopted-july-2026-user-fees",
+          "gardena-home-occupation-code"
+        ],
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 134
+        },
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -45805,11 +46701,13 @@
         "title": "Obtain a Santee business license or tax certificate",
         "category": "license",
         "authority": "Santee local licensing authority",
-        "description": "Obtain a Santee license before working in the city, even if based outside. Residents operating from home apply for a home occupation license.",
+        "description": "Obtain a Santee license before working in the city, even if based outside. Residents operating from home apply for a home occupation license. The City also lists residential rentals with four or more units. Allow about two weeks for in-city review; complete out-of-city applications can be approved upon receipt. Carry the license when working without fixed premises.",
         "sources": [
           "ca-33a24e",
           "santee-fy27-fees",
-          "ca-bfc7b2"
+          "ca-bfc7b2",
+          "santee-starting-guide",
+          "santee-license-display-code"
         ],
         "schedule": {
           "frequency": "once"
@@ -45819,7 +46717,7 @@
           "note": "Since July 2026: $114 for a new standard license or $61 for home occupation, including the $4 state fee."
         },
         "verified": {
-          "on": "2026-12-18"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license"
       },
@@ -45952,6 +46850,275 @@
           "on": "2026-12-16"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "santee-home-license-paperwork",
+        "title": "Prepare Santee’s home occupation documents",
+        "category": "permit",
+        "authority": "City of Santee",
+        "description": "Include the signed home occupation rules sheet with the city license application. Renters or other nonowners also submit property-owner authorization.",
+        "sources": [
+          "ca-bfc7b2",
+          "santee-home-rules-sheet"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "home_occupation"
+      },
+      {
+        "id": "santee-home-food",
+        "title": "Check Santee’s home food licensing route",
+        "category": "permit",
+        "authority": "City of Santee",
+        "description": "Keep the city home occupation license and apply separately to San Diego County for the applicable cottage food or home kitchen approval.",
+        "sources": [
+          "ca-bfc7b2",
+          "santee-starting-guide"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "cottage-food",
+                "mehko",
+                "home-kitchen"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "santee-sign-permit",
+        "title": "Check Santee’s permanent and temporary sign permits",
+        "category": "permit",
+        "authority": "City of Santee",
+        "description": "New wall or freestanding sign structures also need a building permit. Temporary signs have their own permit and a 90-day annual limit. Certain window signs covering at most 25% are exempt.",
+        "sources": [
+          "santee-starting-guide"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "all": [
+                {
+                  "field": "hasSignage",
+                  "op": "==",
+                  "value": true
+                },
+                {
+                  "field": "homeBased",
+                  "op": "!=",
+                  "value": true
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "santee-tenant-use",
+        "title": "Confirm Santee’s tenant use before leasing",
+        "category": "permit",
+        "authority": "City of Santee",
+        "description": "Ask Planning and Building if the existing suite can be occupied for the proposed use. Tenant work can require a commercial alteration permit, separate from the business license.",
+        "sources": [
+          "santee-starting-guide",
+          "ca-ab405b"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement",
+                "business-relocation"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "santee-fire-operation",
+        "title": "Check Santee’s fire operational permit",
+        "category": "permit",
+        "authority": "City of Santee",
+        "description": "For covered higher-risk activity, Fire gathers operational permit details during inspection and sends billing afterward. This is separate from the business license.",
+        "sources": [
+          "santee-fire-operating-permits"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "hazardous-material-storage"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "8111"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
+      },
+      {
+        "id": "santee-sidewalk-solicitor",
+        "title": "Get Santee’s sidewalk vendor credentials",
+        "category": "permit",
+        "authority": "City of Santee",
+        "description": "Get the city business license, regulatory permit and identification card. Food vendors must also display applicable San Diego County authorization.",
+        "sources": [
+          "santee-solicitors-code",
+          "santee-fy27-fees"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "sidewalk-vending",
+                "sidewalk-vendor"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
+          "basis": "flat",
+          "amount": 225
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "santee-mobile-food-vending",
+        "title": "Check Santee’s food truck vending rules",
+        "category": "license",
+        "authority": "City of Santee",
+        "description": "Get a city business license and visibly display the County operating certificate on the vehicle. Vending in City parks needs a special event permit or other written authorization.",
+        "sources": [
+          "santee-mobile-food-code",
+          "santee-mobile-food-park"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "food-truck",
+                "mobile-food-facility",
+                "mobile-food-vending"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -45962,14 +47129,12 @@
     ],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-19"
     },
     "sources": [
-      "calosba-1666f"
+      "nationalcity-141a8",
+      "national-city-finance-faq"
     ],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
     "idPrefix": "national-city",
     "items": [
       {
@@ -45977,12 +47142,14 @@
         "title": "Review applicable local licenses and permits in National City",
         "category": "license",
         "authority": "National City local licensing authority",
-        "description": "National City requires businesses operating in the city, including home-based, contractor, nonprofit, and out-of-city businesses, to obtain a business license before operating; applications are due within 30 days of commencement, licenses renew December 31, and taxes and fees are due by the last day of February.",
+        "description": "Get the city license before doing business, including when based elsewhere. Allow six weeks for a new application. Licenses expire December 31. Annual business tax is generally due January 1 and becomes delinquent March 1.",
         "sources": [
-          "nationalcity-141a8"
+          "nationalcity-141a8",
+          "national-city-finance-faq",
+          "national-city-business-tax-code"
         ],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
         },
         "fee": {
           "basis": "varies",
@@ -45991,14 +47158,10 @@
           }
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
+          "basis": "not_stated"
         },
         "verified": {
-          "level": "link_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license"
       },
@@ -46007,8 +47170,9 @@
         "title": "Submit National City’s Home Occupation Permit application",
         "category": "permit",
         "authority": "National City Planning Division",
-        "description": "Submit National City’s Home Occupation Permit application to Planning and describe the activity and what will be kept or used at the home. This Planning approval does not replace the City business license.",
+        "description": "File the Home Occupation Permit application with Planning. A tenant must include the owner’s written permission. The permit does not replace the city business license.",
         "sources": [
+          "national-city-home-occupation-form",
           "ca-efb844"
         ],
         "appliesWhen": {
@@ -46029,8 +47193,7 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-14",
-          "level": "page_only"
+          "on": "2026-12-19"
         },
         "obligationType": "home_occupation",
         "supersedes": [
@@ -46044,51 +47207,117 @@
         ]
       },
       {
-        "template": "city-ca-local-fire",
+        "id": "local-fire",
+        "title": "Schedule a National City business fire inspection",
+        "category": "permit",
+        "authority": "City of National City",
+        "description": "Fire Prevention inspects new commercial businesses and tenant improvements. Request the inspection at least 48 hours ahead.",
         "sources": [
-          "ca-4443b8"
-        ]
+          "national-city-business-inspections",
+          "national-city-license-checklist"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "all": [
+                {
+                  "field": "homeBased",
+                  "op": "==",
+                  "value": false
+                },
+                {
+                  "any": [
+                    {
+                      "field": "buildingUse",
+                      "op": "in",
+                      "value": [
+                        "commercial",
+                        "industrial"
+                      ]
+                    },
+                    {
+                      "field": "activities",
+                      "op": "in",
+                      "value": [
+                        "tenant-improvement",
+                        "retail-tenant-improvement-review"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "fire_permit"
       },
       {
         "id": "national-city-ca.city-lodging-tax-filing",
         "title": "Use National City’s monthly lodging tax return",
         "category": "filing",
         "authority": "City of National City",
-        "description": "Use National City’s own hotel lodging tax return or payment portal. The city form requires the return and payment by the last day of the month after the reporting month; payment becomes delinquent on the first day after that cutoff.",
+        "description": "Collect the city’s 10% lodging tax on taxable rent. File and pay by the last day of the following month, even when it falls on a weekend.",
         "sources": [
           "ca-de9397",
-          "ca-cac678"
+          "ca-cac678",
+          "national-city-lodging-return-portal"
         ],
         "appliesWhen": {
-          "any": [
+          "all": [
             {
-              "field": "naics",
-              "op": "startsWith",
-              "value": [
-                "721110",
-                "721191"
-              ]
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
             },
             {
-              "field": "activities",
-              "op": "in",
-              "value": [
-                "hotel",
-                "motel",
-                "bed-and-breakfast"
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "721110",
+                    "721191"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "hotel",
+                    "motel",
+                    "bed-and-breakfast",
+                    "short-term-rental",
+                    "short-term-residential-rental",
+                    "short-term-vacation-rental",
+                    "vacation-rental",
+                    "airbnb",
+                    "vrbo"
+                  ]
+                }
               ]
             }
           ]
         },
         "schedule": {
-          "frequency": "ongoing"
+          "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
         },
         "penalty": {
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-11",
-          "level": "page_only"
+          "on": "2026-12-19"
         },
         "obligationType": "lodging_tax"
       },
@@ -46155,6 +47384,241 @@
         "verified": {
           "on": "2026-12-16",
           "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "business-clearance",
+        "title": "Submit National City’s business clearance form",
+        "category": "permit",
+        "authority": "City of National City",
+        "description": "For an in-city site, submit the clearance form with the business license application. The city also requires fresh clearance for a move within the city.",
+        "sources": [
+          "national-city-business-clearance",
+          "national-city-license-checklist",
+          "national-city-finance-faq"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "buildingUse",
+                  "op": "in",
+                  "value": [
+                    "commercial",
+                    "industrial"
+                  ]
+                },
+                {
+                  "field": "homeBased",
+                  "op": "==",
+                  "value": true
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "business-relocation",
+                    "tenant-improvement",
+                    "retail-tenant-improvement-review"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "business-sign-permit",
+        "title": "Check National City’s sign permit",
+        "category": "permit",
+        "authority": "City of National City",
+        "description": "Get Planning approval before installing or changing a sign unless the sign is exempt under the city’s sign rules.",
+        "sources": [
+          "ca-efb844"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "sign_permit",
+        "supersedes": [
+          "local.sign-permit"
+        ]
+      },
+      {
+        "id": "short-term-rental-permit",
+        "title": "Check National City’s short-term rental permit",
+        "category": "permit",
+        "authority": "City of National City",
+        "description": "Check Chapter 6.30 and the city’s permit program before offering a short-term rental. A lodging tax account is not a rental permit.",
+        "sources": [
+          "national-city-short-term-rentals"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "right-of-way-permit",
+        "title": "Check National City’s right-of-way permit",
+        "category": "permit",
+        "authority": "City of National City",
+        "description": "Check with Engineering for an encroachment or construction permit before work in a city street, sidewalk or right-of-way.",
+        "sources": [
+          "national-city-engineering-permits"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "right-of-way-work"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "encroachment_permit"
+      },
+      {
+        "id": "event-temporary-use",
+        "title": "Check National City’s event organizer permit",
+        "category": "permit",
+        "authority": "City of National City",
+        "description": "Organized use of public property generally needs a Temporary Use Permit; some private events also qualify. The city lists lead times by class: 45, 15 or 5 working days.",
+        "sources": [
+          "national-city-temporary-use"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "food-event-organizer"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "event-food-vendor",
+        "title": "Check San Diego County food permits for National City events",
+        "category": "permit",
+        "authority": "City of National City",
+        "description": "Food booths at a permitted event need county health clearance before operating. The city’s Temporary Use Permit is separate.",
+        "sources": [
+          "national-city-temporary-use",
+          "san-diego-county-event-vendor"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "temporary-food-vendor",
+                "temporary-food-facility",
+                "community-event-food"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
         },
         "obligationType": "other"
       }
@@ -46578,14 +48042,15 @@
         "description": "Get a City of Lincoln business license for covered activity. An ordinary license covers the calendar year and must be renewed in January. Pay within 30 days of the license expiration date to avoid penalties. When a separate city permit is required for your activity, get it approved before submitting it with the license application.",
         "sources": [
           "lincolnca-f3f99",
-          "lincoln-008e3"
+          "lincoln-008e3",
+          "lincoln-finance-fees-aug-2026"
         ],
         "schedule": {
           "frequency": "ongoing"
         },
         "fee": {
           "basis": "varies",
-          "note": "The city lists $21 for an ordinary business license application or renewal plus the $4 state accessibility fee. Activity-specific permits can add charges."
+          "note": "The ordinary application or renewal fee is $30 plus the $4 state accessibility fee. Activity-specific permits can add charges."
         },
         "penalty": {
           "basis": "percent",
@@ -46594,7 +48059,7 @@
           "note": "Delinquent accounts are assessed 10% per month, up to 60% of the license fee."
         },
         "verified": {
-          "on": "2026-12-18"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license"
       },
@@ -46617,7 +48082,8 @@
         "authority": "City of Lincoln Code Enforcement",
         "description": "Use the city business licensing page to find the vending application and ask Code Enforcement for the sidewalk permit process. Lincoln lists both an initial sidewalk vending permit fee and a renewal fee. Verify the actual renewal instructions for the issued permit rather than relying on an ordinary business license date.",
         "sources": [
-          "lincolnca-f3f99"
+          "lincolnca-f3f99",
+          "lincoln-adopted-master-fees-aug-2026"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -46635,9 +48101,14 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "flat",
+          "amount": 180,
+          "note": "The separately listed renewal fee is $90."
+        }
       },
       {
         "id": "home-occupation-clearance",
@@ -46647,7 +48118,8 @@
         "description": "Use Lincoln’s Home Occupation Clearance form for a business based at a city residence. Ask Planning whether a conditional use permit is also needed if customers visit, merchandise is made for sale, or there are at least three home occupations in the dwelling.",
         "sources": [
           "ca-526673",
-          "lincolnca-f3f99"
+          "lincolnca-f3f99",
+          "lincoln-finance-fees-aug-2026"
         ],
         "appliesWhen": {
           "all": [
@@ -46668,12 +48140,16 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "flat",
+          "amount": 125
+        }
       },
       {
         "id": "new-commercial-building-clearances",
@@ -46914,6 +48390,41 @@
         },
         "obligationType": "business_license",
         "processingTime": "The background check takes about 2 to 4 weeks on average."
+      },
+      {
+        "id": "organizer-special-event-west-sacramento",
+        "title": "West Sacramento event permit",
+        "category": "permit",
+        "authority": "City of West Sacramento",
+        "description": "File 30, 60 or 180 days ahead for covered events in categories I, II or III, respectively. Check code exceptions.",
+        "sources": [
+          "west-sacramento-event-path-1",
+          "west-sacramento-event-path-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -47156,6 +48667,32 @@
           "on": "2026-12-16"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "home",
+        "title": "Obtain Fountain Valley’s home occupation permit",
+        "category": "permit",
+        "authority": "City of Fountain Valley",
+        "description": "A home business needs the city business license and a separate home occupation permit from Planning.",
+        "sources": [
+          "fountain-valley-home-permit"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
+        ]
       },
       {
         "template": "city-ca-building-permit-2",
@@ -49536,6 +51073,40 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "organizer-special-event-watsonville",
+        "title": "Watsonville event permit",
+        "category": "permit",
+        "authority": "City of Watsonville",
+        "description": "Check the permit for events open to the public, on city property, with entertainment or amplified sound, or involving parades or traffic impacts.",
+        "sources": [
+          "watsonville-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -50568,18 +52139,20 @@
         "title": "Check the Poway business license rules",
         "category": "license",
         "authority": "Poway local licensing authority",
-        "description": "Commercial premises and contractors working in Poway need a certificate. A home occupation permit substitutes for registration of the home business.",
+        "description": "Commercial premises and contractors working in Poway need a certificate. A home occupation permit substitutes for registration of the home business. Keep the certificate posted or immediately available at fixed premises; keep it immediately available without a fixed site.",
         "sources": [
           "poway-fea95",
           "poway-master-fee-schedule",
-          "poway-home-permit-faq"
+          "poway-home-permit-faq",
+          "poway-certificate-display",
+          "poway-fee-waiver-faq"
         ],
         "schedule": {
           "frequency": "once"
         },
         "fee": {
           "basis": "varies",
-          "note": "$115 for a new certificate; the schedule lists a separate $35.44 SB 205 charge where applicable."
+          "note": "New: $363 in Poway or $309 outside Poway, plus $4 state fee and, if applicable, $30 SB 205 administration. Qualifying in-city businesses can check the one-time waiver."
         },
         "penalty": {
           "basis": "not_stated",
@@ -50588,7 +52161,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-18"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license",
         "appliesWhen": {
@@ -50631,7 +52204,8 @@
         "description": "For a Poway home business, obtain this permit instead of a business certificate. Renew every two years using the expiration shown on your permit.",
         "sources": [
           "poway-cb211",
-          "poway-home-permit-faq"
+          "poway-home-permit-faq",
+          "poway-master-fee-schedule"
         ],
         "appliesWhen": {
           "all": [
@@ -50651,15 +52225,14 @@
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-18"
+          "on": "2026-12-19"
         },
-        "obligationType": "home_occupation"
-      },
-      {
-        "template": "city-ca-local-fire",
-        "sources": [
-          "ca-92c982"
-        ]
+        "obligationType": "home_occupation",
+        "fee": {
+          "basis": "flat",
+          "amount": 163,
+          "note": "Includes the state fee. Renewal every two years costs $39 including the state fee."
+        }
       },
       {
         "template": "city-ca-grading-permit",
@@ -50714,18 +52287,19 @@
         "title": "Renew the Poway business certificate through city online services",
         "category": "filing",
         "authority": "Poway local licensing authority",
-        "description": "For an unchanged business, use the city's online business certificate renewal and check the expiration shown on your certificate. If the ownership, location or type of business changes, verify the right filing with the city. A regulatory license or home occupation permit is separate; check its own requirements.",
+        "description": "For an unchanged business, use the city's online business certificate renewal and check the expiration shown on your certificate. Apply for a new certificate if ownership, location or type of business changes; the new term is at most 24 months. A regulatory license or home occupation permit is separate; check its own requirements.",
         "sources": [
           "poway-01d98",
           "ca-310299",
           "poway-fea95",
-          "poway-master-fee-schedule"
+          "poway-master-fee-schedule",
+          "poway-business-certificate-code"
         ],
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-18"
+          "on": "2026-12-19"
         },
         "obligationType": "business_license",
         "appliesWhen": {
@@ -50755,8 +52329,8 @@
         },
         "fee": {
           "basis": "varies",
-          "min": 20,
-          "note": "$20 city renewal fee; check applicable state charges."
+          "min": 94,
+          "note": "Plus $4 state fee and, if applicable, $30 SB 205 administration."
         }
       },
       {
@@ -50787,6 +52361,216 @@
           "level": "check"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "local-fire",
+        "title": "Check the Poway fire prevention rules",
+        "category": "permit",
+        "authority": "City of Poway",
+        "description": "For covered commercial premises, Poway Fire performs an initial inspection after the new Business Certificate is issued.",
+        "sources": [
+          "poway-initial-fire-inspection",
+          "ca-92c982"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
+      },
+      {
+        "id": "poway-sign-permits",
+        "title": "Check Poway’s sign permits",
+        "category": "permit",
+        "authority": "City of Poway",
+        "description": "Permanent signs need sign and building permits. Most temporary signs need a temporary sign permit; temporary banners are limited to 75 days per calendar year.",
+        "sources": [
+          "poway-compliance"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "poway-tenant-review",
+        "title": "Check Poway tenant improvement review",
+        "category": "permit",
+        "authority": "City of Poway",
+        "description": "Ask Building before tenant work. A change of use can trigger building improvements even if you planned no construction.",
+        "sources": [
+          "poway-compliance"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement",
+                "business-relocation"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "poway-food-discharge",
+        "title": "Check Poway’s food wastewater discharge permit",
+        "category": "permit",
+        "authority": "City of Poway",
+        "description": "Work with Wastewater on a city Food Establishment Wastewater Discharge Permit and periodic inspections. This is separate from County food health approval.",
+        "sources": [
+          "poway-fewd"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "foodService",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "poway-food-truck-license",
+        "title": "Check Poway’s food truck license and staff cards",
+        "category": "license",
+        "authority": "City of Poway",
+        "description": "Ordinary vending requires a solicitor’s license and a card per worker, not a business certificate. Approved City park events use a business certificate and insurance; at private rentals, serve only the rental group. Check the certificate for catering. The County permit is separate.",
+        "sources": [
+          "poway-food-truck-faq",
+          "poway-regulatory-licenses",
+          "poway-master-fee-schedule"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "food-truck"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": "Adopted schedule: license $257 new or $203 renewal; each card $148 new or $121 renewal."
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "poway-event-tup",
+        "title": "Check Poway’s temporary use permit for events",
+        "category": "permit",
+        "authority": "City of Poway",
+        "description": "Food truck event organizers need a Temporary Use Permit. For a business parking-lot event, submit at least 15 days ahead; vendor credentials are separate.",
+        "sources": [
+          "poway-compliance",
+          "poway-food-truck-faq",
+          "poway-temporary-use-form"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "food-event-organizer",
+                "event-organizer",
+                "special-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -52180,6 +53964,32 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "sidewalk-vending",
+        "title": "Obtain La Mirada’s sidewalk vending permit",
+        "category": "permit",
+        "authority": "City of La Mirada",
+        "description": "Submit the sidewalk vending packet and obtain a city business license using its out-of-city application. Renew both annually. Check county health and state seller permits for your vending activity.",
+        "sources": [
+          "la-mirada-sidewalk-vending"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "sidewalk-vending",
+            "sidewalk-vendor"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "business_license"
       }
     ]
   },
@@ -52193,43 +54003,36 @@
       "on": "2026-10-18"
     },
     "sources": [
-      "calosba-1666f"
+      "cityofrsm-14957"
     ],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
     "idPrefix": "rancho-santa-margarita",
     "items": [
       {
-        "id": "local-licenses",
-        "title": "Review applicable local licenses and permits in Rancho Santa Margarita",
-        "category": "license",
-        "authority": "Rancho Santa Margarita local licensing authority",
-        "description": "Rancho Santa Margarita uses a Certificate of Use and Occupancy for businesses in nonresidential zoning districts, not a general business license. Apply for a new certificate if the business address, name or ownership changes, even if the approved use is unchanged and no tenant improvements are planned. Follow the current application packet for Planning approval and the inspection.",
+        "id": "occupancy",
+        "title": "Get a Rancho Santa Margarita certificate of use and occupancy",
+        "category": "permit",
+        "authority": "City of Rancho Santa Margarita",
+        "description": "Obtain the certificate for a business in a commercial district or the Business Park. Reapply for a change of address, name or ownership, even without construction.",
         "sources": [
           "cityofrsm-14957",
           "ca-22d696"
         ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": false
+        },
         "schedule": {
           "frequency": "once"
         },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
-        },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "this-entry-covers-the-city-s-local-licenses"
-          }
-        },
         "verified": {
-          "level": "link_only",
-          "on": "2026-12-15"
+          "level": "page_only",
+          "on": "2026-12-19"
         },
-        "obligationType": "business_license"
+        "obligationType": "certificate_of_occupancy",
+        "supersedes": [
+          "local.certificate-of-occupancy"
+        ]
       },
       {
         "template": "city-ca-building-permit-2",
@@ -52238,9 +54041,30 @@
         ]
       },
       {
-        "template": "city-ca-home-occupation-permit",
+        "id": "home",
+        "title": "Follow Rancho Santa Margarita’s home business standards",
+        "category": "permit",
+        "authority": "City of Rancho Santa Margarita",
+        "description": "No city home occupation permit is required. Registration is optional. Follow the city’s residential operating standards.",
         "sources": [
+          "rancho-santa-margarita-home-faq",
           "cityofrsm-80673"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "home_occupation",
+        "supersedes": [
+          "local.home-occupation"
         ]
       },
       {
@@ -52286,6 +54110,9 @@
         },
         "obligationType": "other"
       }
+    ],
+    "notRequired": [
+      "business_license"
     ]
   },
   {
@@ -52406,11 +54233,12 @@
       {
         "id": "home-occupation-pathway",
         "title": "Obtain Hollister’s Planning permit for a business based at home",
-        "description": "If a covered business is based at a residence inside Hollister, apply to the Planning Division for a Home Occupation Permit as well as using the business license process. For a cottage food business, the city asks for a copy of the applicable food authorization with the home permit application.",
+        "description": "Get Planning approval for a covered home business before obtaining the city business license. For cottage food, include applicable food authorization with the home permit application.",
         "category": "permit",
         "authority": "City of Hollister",
         "sources": [
-          "files-f0524"
+          "files-f0524",
+          "files-16bd9"
         ],
         "appliesWhen": {
           "all": [
@@ -52431,12 +54259,61 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "commercial-zoning",
+        "title": "Get Hollister’s commercial zoning approval",
+        "category": "permit",
+        "authority": "City of Hollister",
+        "description": "Get Planning approval before starting at a commercial site, changing locations or making tenant improvements. Submit a separate city business license application.",
+        "sources": [
+          "hollister-zoning-approval",
+          "hollister-zoning-form"
+        ],
+        "appliesWhen": {
+          "field": "homeBased",
+          "op": "==",
+          "value": false
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "mobile-food",
+        "title": "Apply for Hollister’s mobile food truck permit",
+        "category": "permit",
+        "authority": "City of Hollister",
+        "description": "Choose short-term or long-term street vending or developed private property. A truck permit lasts one year from approval; submit a new application to renew. Sidewalk carts follow different rules.",
+        "sources": [
+          "files-f0524"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "food-truck"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -60333,9 +62210,11 @@
         "title": "Get a Imperial Beach building permit before construction work",
         "category": "permit",
         "authority": "City of Imperial Beach",
-        "description": "Imperial Beach's website states when a building permit is required. Confirm that it covers your work, and the fee, before starting.",
+        "description": "Before leasing, confirm the space is approved for your use. Apply through the city's building portal before regulated work or a change of occupancy.",
         "sources": [
-          "ca-f843ef"
+          "ca-f843ef",
+          "imperial-beach-business-start-guide",
+          "imperial-beach-building-faq"
         ],
         "appliesWhen": {
           "any": [
@@ -60355,6 +62234,14 @@
                 "construction",
                 "remodeling"
               ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "tenant-improvement",
+                "retail-tenant-improvement-review"
+              ]
             }
           ]
         },
@@ -60362,7 +62249,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "building_permit"
       },
@@ -60377,7 +62264,7 @@
         "title": "File Imperial Beach’s monthly city lodging tax return",
         "category": "filing",
         "authority": "City of Imperial Beach",
-        "description": "Use Imperial Beach’s city return for hotels or short-term rentals and follow the city’s separate return submission and payment instructions. The regular cutoff is the last day of the month after the reporting month.",
+        "description": "Collect Imperial Beach’s 14% lodging tax on applicable rent. File the city return and follow its payment instructions. The regular cutoff is the last day of the month after the reporting month.",
         "sources": [
           "ca-2126dc",
           "ca-f779e9"
@@ -60417,7 +62304,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "lodging_tax"
       },
@@ -60426,7 +62313,7 @@
         "title": "Obtain an Imperial Beach sidewalk vendor permit",
         "category": "permit",
         "authority": "City of Imperial Beach Administrative Services",
-        "description": "Before vending on public sidewalks or pedestrian paths, apply for the sidewalk vendor permit through Administrative Services. The city application calls for a California seller’s permit listing Imperial Beach as a location or sublocation. Verify separate county health requirements when selling food.",
+        "description": "Apply for the sidewalk permit with a valid city business license or an application for a peddler business license. A California seller’s permit must list Imperial Beach. Check county health requirements separately for food.",
         "sources": [
           "ca-3dbb77"
         ],
@@ -60445,7 +62332,7 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-12",
+          "on": "2026-12-19",
           "level": "check"
         },
         "obligationType": "business_license"
@@ -60484,6 +62371,252 @@
         "verified": {
           "level": "check",
           "on": "2026-12-16"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-compliance",
+        "title": "Document Imperial Beach home occupation compliance",
+        "category": "permit",
+        "authority": "City of Imperial Beach",
+        "description": "Explain in the city business license application how your home occupation complies with the city’s home occupation standards.",
+        "sources": [
+          "imperial-beach-business-start-guide",
+          "ca-66798f"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "business-sign-approval",
+        "title": "Check Imperial Beach sign permits",
+        "category": "permit",
+        "authority": "City of Imperial Beach",
+        "description": "Submit the sign plan to Planning before installation, including temporary signs of 30 days or less. A separate building permit is generally required for installation after sign-plan approval.",
+        "sources": [
+          "imperial-beach-business-start-guide"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "sign_permit"
+      },
+      {
+        "id": "short-term-rental-zoning",
+        "title": "Confirm Imperial Beach short-term rental zoning",
+        "category": "permit",
+        "authority": "City of Imperial Beach",
+        "description": "For rentals under 30 consecutive days, confirm the address is in an eligible commercial or mixed-use zone, not a residential zone. Check operating standards and obtain homeowners association approval if applicable.",
+        "sources": [
+          "imperial-beach-business-start-guide",
+          "imperial-beach-planning-faq"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "temporary-encroachment-permit",
+        "title": "Get an Imperial Beach right-of-way work permit",
+        "category": "permit",
+        "authority": "City of Imperial Beach",
+        "description": "Get a temporary encroachment permit before working in the city's right-of-way or a city easement. This is separate from the building permit.",
+        "sources": [
+          "imperial-beach-permits-and-licenses"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "right-of-way-work"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "encroachment_permit"
+      },
+      {
+        "id": "coastal-zone-review",
+        "title": "Check Imperial Beach coastal permit applicability",
+        "category": "permit",
+        "authority": "City of Imperial Beach",
+        "description": "Use the city parcel map to confirm whether the site is in the Coastal Zone. A nonexempt project in that zone requires a Coastal Permit.",
+        "sources": [
+          "imperial-beach-planning-faq"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "construction",
+                "remodeling",
+                "tenant-improvement"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "public-special-event-permit",
+        "title": "Check Imperial Beach event organizer permits",
+        "category": "permit",
+        "authority": "City of Imperial Beach",
+        "description": "Check the City special event permit for organized events, including assemblies of 25 or more on City-controlled property. Private events blocking public rights-of-way may also need one. Submit the complete application, layout and fee at least 90 days before the event.",
+        "sources": [
+          "imperial-beach-special-event-permit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "food-event-organizer"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "event-food-vendor-check",
+        "title": "Check Imperial Beach event food vendor paperwork",
+        "category": "permit",
+        "authority": "City of Imperial Beach",
+        "description": "For food at an Imperial Beach permitted event, use the city's Food Vendor Form and meet San Diego County temporary food facility requirements. The City asks for a copy of the receipt.",
+        "sources": [
+          "imperial-beach-special-event-permit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "temporary-food-vendor",
+                "temporary-food-facility",
+                "community-event-food"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
         },
         "obligationType": "other"
       }
@@ -60870,7 +63003,8 @@
         "authority": "City of Larkspur Planning",
         "description": "Complete the City’s Home Occupation Form and pay the home occupation review fee. Upload the completed form with the separate city business license application, including a description of how the business operates from the home.",
         "sources": [
-          "larkspur-096b0"
+          "larkspur-096b0",
+          "larkspur-user-fees-july-2026"
         ],
         "appliesWhen": {
           "all": [
@@ -60891,12 +63025,18 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "varies",
+          "min": 49,
+          "max": 98,
+          "note": "Lower fee for review without inspection; higher fee for a permit with inspection."
+        }
       },
       {
         "template": "city-ca-building-permit",
@@ -61433,6 +63573,164 @@
         },
         "verified": {
           "on": "2026-12-18",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "lemon-grove-tobacco-retail",
+        "title": "Get a Lemon Grove tobacco retail license",
+        "category": "license",
+        "authority": "City of Lemon Grove",
+        "description": "Get a license for each site, in addition to the business license. Renew 30 to 60 days before expiration; late renewal suspends the license.",
+        "sources": [
+          "lemon-grove-tobacco-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "tobacco-retail"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "459991"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "lemon-grove-cannabis-tax",
+        "title": "File Lemon Grove’s cannabis business tax statement",
+        "category": "filing",
+        "authority": "City of Lemon Grove",
+        "description": "File and pay by the end of the next month, or the next day City Hall is open if month-end is a weekend or city holiday. Retail pays 5% of gross receipts; do not charge it separately.",
+        "sources": [
+          "lemon-grove-cannabis-tax",
+          "lemon-grove-cannabis-ordinance"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "cannabis",
+                    "commercial-cannabis"
+                  ]
+                },
+                {
+                  "field": "industry",
+                  "op": "==",
+                  "value": "cannabis"
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "lemon-grove-temp-use",
+        "title": "Check Lemon Grove’s temporary use permit",
+        "category": "permit",
+        "authority": "City of Lemon Grove",
+        "description": "For a temporary commercial use such as a lot sale, use Planning. More than two events in 12 months may require a minor use permit.",
+        "sources": [
+          "lemon-grove-temp-use-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "lemon-grove-community-event",
+        "title": "Check Lemon Grove’s community event permit",
+        "category": "permit",
+        "authority": "City of Lemon Grove",
+        "description": "For covered events on city streets or city property, apply to Recreation. Other required permits are separate.",
+        "sources": [
+          "lemon-grove-community-event-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "public-event",
+                "event-organizer"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-19",
           "level": "check"
         },
         "obligationType": "other"
@@ -62963,6 +65261,7 @@
         "authority": "City of Oroville Planning Division",
         "description": "Use the City’s home occupation application with its Certificate of Occupancy and Business License packet for a business based at an Oroville residence. These are City forms, not the county permit for an unincorporated address.",
         "sources": [
+          "oroville-adopted-2026-27-service-fees",
           "orovilleca-66bc2"
         ],
         "appliesWhen": {
@@ -62981,17 +65280,33 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "varies",
+          "min": 136,
+          "max": 272,
+          "note": "Low impact or moderate impact; technology fee extra."
+        }
       },
       {
         "template": "city-ca-local-fire",
         "sources": [
+          "oroville-adopted-2026-27-service-fees",
           "orovilleca-932a4"
-        ]
+        ],
+        "fee": {
+          "basis": "flat",
+          "amount": 100,
+          "note": "Initial business life-safety inspection; $50 if reinspected."
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        }
       },
       {
         "template": "city-ca-building-permit",
@@ -71496,7 +73811,7 @@
         "title": "Obtain a Coalinga business license or tax certificate",
         "category": "license",
         "authority": "City of Coalinga Finance Department - Business Licensing",
-        "description": "Obtain the city business tax certificate even if you are based outside Coalinga but work in the city. Ordinary annual certificates follow the calendar year. Use the city’s January 1–March 1 renewal payment window; a first certificate or a special category may follow different rules.",
+        "description": "Get the license for work in Coalinga, even if based elsewhere. The ordinary term is the calendar year; renew January 1 through March 1. For a newly established business, file an amended first-year return by the following March 1 and credit the registration fee against the tax.",
         "sources": [
           "coalinga-f2293",
           "coalinga-d50d3",
@@ -71506,10 +73821,15 @@
           "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
         },
         "verified": {
-          "on": "2026-12-11",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "percent",
+          "rate": 25,
+          "note": "25% if unpaid after March 1 for renewals or after 15 days from starting a new business, plus 1.5% interest per month. The penalty threshold does not authorize operating without a license."
+        }
       },
       {
         "template": "city-ca-building-permit",
@@ -71518,10 +73838,27 @@
         ]
       },
       {
-        "template": "city-ca-local-fire",
+        "id": "local-fire",
+        "title": "Plan Coalinga’s business fire inspections",
+        "category": "permit",
+        "authority": "City of Coalinga",
+        "description": "Arrange the initial fire inspection before opening. After clearance, plan for annual inspections; the city lists $109 annually, waived for new businesses in their first year. Confirm the inspection date with Fire.",
         "sources": [
-          "coalinga-12355"
-        ]
+          "coalinga-fire-license-inspection"
+        ],
+        "appliesWhen": {
+          "field": "inUnincorporatedArea",
+          "op": "!=",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "fire_permit"
       },
       {
         "id": "coalinga-ca.city-lodging-tax-filing",
@@ -71530,6 +73867,7 @@
         "authority": "City of Coalinga",
         "description": "For the usual quarterly period, file the city return by the end of the following month. The code makes payment due on the first day of that month and delinquent after the last day. Check for any other reporting period assigned by the city.",
         "sources": [
+          "coalinga-tot-penalty-code",
           "gocodebook-e05ed"
         ],
         "appliesWhen": {
@@ -71557,11 +73895,13 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "10% of late tax, another 10% if it is still unpaid after 30 days, plus 0.5% interest a month. Fraud can add 25%."
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "lodging_tax"
       },
@@ -71599,6 +73939,97 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "sign-permit",
+        "title": "Get Coalinga’s sign permit",
+        "category": "permit",
+        "authority": "City of Coalinga",
+        "description": "Apply before displaying a temporary or permanent sign. Signs in the public right-of-way need specific temporary approval.",
+        "sources": [
+          "coalinga-sign-permit-form"
+        ],
+        "appliesWhen": {
+          "field": "hasSignage",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "sign_permit"
+      },
+      {
+        "id": "right-of-way-permit",
+        "title": "Get Coalinga’s encroachment permit",
+        "category": "permit",
+        "authority": "City of Coalinga",
+        "description": "Get Public Works approval before work in streets, alleys or sidewalks. The city’s permit is separate from work wholly on private property.",
+        "sources": [
+          "coalinga-public-works-permits"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "right-of-way-work"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "encroachment_permit"
+      },
+      {
+        "id": "coalinga-lodging-registration",
+        "title": "Register to collect Coalinga lodging tax",
+        "category": "registration",
+        "authority": "City of Coalinga",
+        "description": "Register with the city tax administrator within 15 days of starting hotel operations. Collect tax on taxable stays from the start.",
+        "sources": [
+          "coalinga-tot-penalty-code",
+          "gocodebook-e05ed"
+        ],
+        "schedule": {
+          "frequency": "once"
+        },
+        "fee": {
+          "basis": "free"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "lodging_tax",
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "721110",
+                "721191"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "hotel",
+                "motel",
+                "bed-and-breakfast"
+              ]
+            }
+          ]
+        }
       }
     ]
   },
@@ -73205,9 +75636,10 @@
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-11"
+          "on": "2026-12-19"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "processingTime": "Finance estimates about 30 days for a new application."
       },
       {
         "template": "city-ca-local-fire",
@@ -73265,7 +75697,8 @@
         "category": "permit",
         "authority": "City of Dixon",
         "sources": [
-          "ca-62be97"
+          "ca-62be97",
+          "dixon-26-090-adopted-fees"
         ],
         "appliesWhen": {
           "all": [
@@ -73286,12 +75719,17 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "flat",
+          "amount": 201,
+          "note": "One-time city base fee, separate from the business license tax; the city’s fee form also lists a state accessibility charge."
+        }
       },
       {
         "id": "dixon-backflow-failed-test",
@@ -73324,6 +75762,40 @@
         "verified": {
           "on": "2026-12-18",
           "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "organizer-special-event-dixon",
+        "title": "Dixon special event or closure permit",
+        "category": "permit",
+        "authority": "City of Dixon",
+        "description": "Dixon requires applications 45 days before special events, 14 before block parties and 120 before Highway 113 closures.",
+        "sources": [
+          "dixon-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
         },
         "obligationType": "other"
       }
@@ -73389,19 +75861,26 @@
         "title": "Obtain a Dos Palos business license or tax certificate",
         "category": "license",
         "authority": "City of Dos Palos Community Development Department - Business Licensing",
-        "description": "Apply for a city business license before operating. Under the municipal code the ordinary annual license tax is due January 1. It treats an unpaid license as delinquent after 30 days; that period does not move the due date.",
+        "description": "Obtain the business license before operating. Contractors must obtain it before or with the building permit application. Annual tax is due January 1 and becomes delinquent after 30 days.",
         "sources": [
           "dospalos-85393",
-          "dospalos-5d6ac"
+          "dospalos-5d6ac",
+          "dos-palos-building-license-order",
+          "dos-palos-late-license-code"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
         },
         "verified": {
-          "on": "2026-12-11",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "percent",
+          "rate": 15,
+          "note": "The city code lists a 15% daily penalty once the license payment is more than 30 days overdue. Confirm the balance with the city."
+        }
       },
       {
         "id": "home-occupation-pathway",
@@ -73437,6 +75916,97 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "event-temporary-use",
+        "title": "Check the Dos Palos temporary event permit",
+        "category": "permit",
+        "authority": "City of Dos Palos",
+        "description": "Event organizers use the city’s temporary-use packet and the events supplement for covered fairs, concerts and similar events. A licensed mobile vendor follows separate rules.",
+        "sources": [
+          "dos-palos-event-temporary-use"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "event-organizer"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "zoning"
+      },
+      {
+        "id": "temporary-banner-permit",
+        "title": "Check the Dos Palos temporary banner permit",
+        "category": "permit",
+        "authority": "City of Dos Palos",
+        "description": "For temporary commercial signs, submit the temporary use application with Form B. Grand-opening signs can run 30 consecutive days within the first 90 days; list requested dates for up to 30 additional days per calendar year.",
+        "sources": [
+          "dos-palos-banner-form"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "sign_permit"
+      },
+      {
+        "id": "right-of-way-permit",
+        "title": "Get Dos Palos’s encroachment permit",
+        "category": "permit",
+        "authority": "City of Dos Palos",
+        "description": "A licensed contractor must obtain the city permit before altering sidewalks, driveway approaches or other city right-of-way facilities. Submit a diagram or engineered plans, depending on the work.",
+        "sources": [
+          "dos-palos-public-works-permit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "right-of-way-work"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "encroachment_permit"
       }
     ]
   },
@@ -84451,6 +87021,40 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "organizer-special-event-placerville",
+        "title": "Placerville street or lot event permit",
+        "category": "permit",
+        "authority": "City of Placerville",
+        "description": "Apply to the Police Chief 30 to 60 days ahead for non-parade events on city streets or in city lots.",
+        "sources": [
+          "placerville-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -85441,16 +88045,22 @@
         "description": "Obtain the license before doing business. The ordinary annual term is July 1 through June 30 and fees are payable in advance. New businesses starting in a later fiscal quarter may qualify for quarterly proration.",
         "sources": [
           "codelibrary-6622a",
-          "gocodebook-fa471"
+          "gocodebook-fa471",
+          "reedley-license-penalty-code"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
         },
         "verified": {
-          "on": "2026-12-11",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "percent",
+          "rate": 20,
+          "note": "Annual or quarterly licenses: 20% per month on the unpaid balance after 30 days. Daily licenses: 10%. New businesses that operate before paying incur 20% per unpaid month."
+        }
       },
       {
         "id": "reedley-ca.city-lodging-tax-filing",
@@ -85460,7 +88070,8 @@
         "description": "File the city’s quarterly return by the last working day of the month after each quarter. Explain exemptions and report rents charged or chargeable, even if not yet received. If you sell or close, give the tax administrator ten days’ notice and file and pay immediately upon sale or closure.",
         "sources": [
           "codelibrary-c38f8",
-          "codelibrary-3a231"
+          "codelibrary-3a231",
+          "reedley-lodging-penalty-code"
         ],
         "appliesWhen": {
           "any": [
@@ -85487,10 +88098,12 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "10% on late lodging tax and another 10% if unpaid after 30 days, plus 1% monthly interest (including partial months). A fraud finding carries an additional 100%."
         },
         "verified": {
-          "on": "2026-12-11",
+          "on": "2026-12-19",
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
@@ -85529,6 +88142,133 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "right-of-way-permit",
+        "title": "Get Reedley’s encroachment permit",
+        "category": "permit",
+        "authority": "City of Reedley",
+        "description": "Apply to Public Works before encroachment, excavation or improvements in or along a public way. Include the location and any plans the director requires.",
+        "sources": [
+          "reedley-public-way-code"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "right-of-way-work"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "page_only"
+        },
+        "obligationType": "encroachment_permit"
+      },
+      {
+        "id": "sign-permit",
+        "title": "Check Reedley’s sign permit",
+        "category": "permit",
+        "authority": "City of Reedley",
+        "description": "Obtain written approval for nonexempt signs, including banners. Permanent sign installations generally also need a building permit; check exceptions for painted, window and temporary signs.",
+        "sources": [
+          "reedley-sign-permit-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "sign_permit"
+      },
+      {
+        "id": "public-park-event",
+        "title": "Check the Reedley public park event permit",
+        "category": "permit",
+        "authority": "City of Reedley",
+        "description": "Get a written city permit before reserving and using a public park or recreation area for an event expected to draw more than 25 people. This is for organizers, not a general food-vendor permit.",
+        "sources": [
+          "reedley-park-event-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "food-event-organizer",
+                "special-event"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "fixed-vending-site-check",
+        "title": "Check Reedley’s requirements for a fixed food truck site",
+        "category": "permit",
+        "authority": "City of Reedley",
+        "description": "If operating at a fixed site on private property, confirm zoning and Site Plan Review. Keep the owner’s written permission in the unit, maintain a city business license, and obtain applicable Fresno County health approval.",
+        "sources": [
+          "reedley-fixed-vending-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "food-truck"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -85972,7 +88712,7 @@
         "title": "Submit Ripon’s Home Occupation Permit application",
         "category": "permit",
         "authority": "City of Ripon Planning Department",
-        "description": "For a business based at a residence within Ripon, submit the city’s Home Occupation Permit application in addition to the city business license application.",
+        "description": "Submit the home occupation form separately from the city business license. This permit runs for two calendar years starting January 1. The city processes complete new applications received after November 30 for the next year.",
         "sources": [
           "ca-47b973",
           "ca-58c36f"
@@ -85996,12 +88736,17 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "flat",
+          "amount": 199,
+          "note": "Published 2027 rate for home occupation permits; new applications are not prorated."
+        }
       },
       {
         "id": "commercial-premises-zoning-fire-review",
@@ -88259,16 +91004,22 @@
         "sources": [
           "cityofselma-a8fda",
           "codelibrary-2d310",
-          "codelibrary-7610f"
+          "codelibrary-7610f",
+          "selma-license-penalty-code"
         ],
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-11",
-          "level": "listing"
+          "on": "2026-12-19",
+          "level": "page_only"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "percent",
+          "rate": 50,
+          "note": "After 45 days unpaid, the annual license penalty is 50% with a $25 minimum. The code measures from the due date; the city’s renewal notice describes billing. Confirm the dates on your notice."
+        }
       },
       {
         "template": "city-ca-local-fire",
@@ -88284,7 +91035,8 @@
         "description": "Use the City of Selma’s Finance form. Under the regular quarterly schedule, the return is due by the last day of the following month. Payment is due on the first day of that month and becomes delinquent after the last day. Confirm any different period assigned by the city.",
         "sources": [
           "cityofselma-08d8a",
-          "codelibrary-1befb"
+          "codelibrary-1befb",
+          "selma-lodging-penalty-code"
         ],
         "appliesWhen": {
           "any": [
@@ -88311,10 +91063,12 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "10% of late tax, another 10% if it is still unpaid after 30 days, plus 0.5% interest a month. Fraud can add 25%."
         },
         "verified": {
-          "on": "2026-12-11",
+          "on": "2026-12-19",
           "level": "page_only"
         },
         "obligationType": "lodging_tax"
@@ -88388,6 +91142,38 @@
           "on": "2026-12-16"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "sign-permit",
+        "title": "Check Selma’s sign approval",
+        "category": "permit",
+        "authority": "City of Selma",
+        "description": "Get Community Development approval before installing or altering a nonexempt sign. Exempt signs can still need a building or electrical permit; check those requirements before installing.",
+        "sources": [
+          "selma-sign-permit-code"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "hasSignage",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "obligationType": "sign_permit"
       }
     ]
   },
@@ -92517,6 +95303,40 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "organizer-special-event-winters",
+        "title": "Winters event and street closure",
+        "category": "permit",
+        "authority": "City of Winters",
+        "description": "Apply to the city for a covered event on its property. Get a separate permit to close a street.",
+        "sources": [
+          "winters-event-path-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "page_only",
+          "on": "2026-12-19"
+        },
+        "obligationType": "other"
       }
     ]
   },
