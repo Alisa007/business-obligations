@@ -133,7 +133,10 @@ export function estimateCosts(items: ComplianceItem[], options: CostOptions = {}
   let annual = 0;
   let oneTime = 0;
   for (const item of items) {
-    const amount = itemAmount(item.cost, options, item.state);
+    // A fee that varies can still carry a fixed part that every applicant pays (`amount`). That part is counted; the item
+    // also stays in `unknown`, because the rest of its fee is not.
+    const fixed = item.cost.basis === "varies" ? item.cost.amount : undefined;
+    const amount = fixed ?? itemAmount(item.cost, options, item.state);
     if (amount === undefined) {
       unknown.push({
         id: item.id,
@@ -152,6 +155,13 @@ export function estimateCosts(items: ComplianceItem[], options: CostOptions = {}
     if (perYear === undefined) {
       unknown.push({ id: item.id, title: item.title, reason: `No fixed period (${item.frequency})` });
       continue;
+    }
+    if (fixed !== undefined) {
+      unknown.push({
+        id: item.id,
+        title: item.title,
+        reason: "Only the fixed part of the fee is counted; the rest varies",
+      });
     }
     if (item.frequency === "once" && item.cost.basis !== "percent") {
       oneTime += amount;

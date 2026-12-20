@@ -16,6 +16,9 @@ function headline(fd: FeeFields, limits: string[]): string {
     case "free":
       return "Free";
     case "varies":
+      if (amount !== undefined) {
+        return `${money(amount)} fixed, plus an amount that varies`;
+      }
       return min !== undefined ? `From ${money(min)}` : "Varies";
     case "percent": {
       if (min !== undefined) {
