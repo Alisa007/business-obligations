@@ -2,6 +2,7 @@ import type { Catalog } from "../../i18n";
 import { stringsOf } from "../messages";
 import labels from "./labels.json";
 import enCaliforniaEmployment from "../en/messages/california-employment.json";
+import enCaliforniaFoothillEvents from "../en/messages/california-foothill-events.json";
 import enCaliforniaFoodAndVending from "../en/messages/california-food-and-vending.json";
 import enCaliforniaLicensing from "../en/messages/california-licensing.json";
 import enCaliforniaPremisesAndRentals from "../en/messages/california-premises-and-rentals.json";
@@ -10,6 +11,7 @@ import enLocal from "../en/messages/local.json";
 import enLodging from "../en/messages/lodging.json";
 import enLouisianaMontana from "../en/messages/louisiana-montana.json";
 import californiaEmployment from "./messages/california-employment.json";
+import californiaFoothillEvents from "./messages/california-foothill-events.json";
 import californiaFoodAndVending from "./messages/california-food-and-vending.json";
 import californiaLicensing from "./messages/california-licensing.json";
 import californiaPremisesAndRentals from "./messages/california-premises-and-rentals.json";
@@ -110,6 +112,7 @@ export const es: Catalog = {
       [enLouisianaMontana, louisianaMontana],
       [enCaliforniaLicensing, californiaLicensing],
       [enCaliforniaFoodAndVending, californiaFoodAndVending],
+      [enCaliforniaFoothillEvents, californiaFoothillEvents],
       [enCaliforniaPremisesAndRentals, californiaPremisesAndRentals],
       [enCaliforniaEmployment, californiaEmployment],
     ),
