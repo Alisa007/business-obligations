@@ -1069,7 +1069,8 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "$25 registration fee and a $4 state fee, plus license tax (a $51 minimum for most businesses)."
+          "amount": 29,
+          "note": "$25 registration fee and $4 state fee; the license tax is on top (a $51 minimum for most businesses)."
         },
         "penalty": {
           "basis": "schedule",
@@ -21605,7 +21606,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-10",
@@ -23042,7 +23045,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -32346,7 +32351,11 @@
         },
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "flat",
+          "amount": 251.04
+        }
       },
       {
         "id": "san-ramon-ca.city-lodging-tax-filing",
@@ -38548,7 +38557,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -50349,6 +50360,93 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "palm-desert-rental-permit-renewal",
+        "title": "Check Palm Desert short-term rental permit renewal",
+        "category": "permit",
+        "authority": "City of Palm Desert",
+        "description": "Renew annually if the property remains eligible. The city advises filing at least 30 days before expiration; the code also requires active operation in the prior calendar year. Renewal does not override the separate HPR restrictions.",
+        "sources": [
+          "palm-desert-rental-permit-renewal-authority-1",
+          "palm-desert-rental-permit-renewal-authority-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "kind": "prompt",
+        "verified": {
+          "on": "2026-12-20",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "palm-desert-rental-new-owner",
+        "title": "Check Palm Desert rental permits after buying a property",
+        "category": "permit",
+        "authority": "City of Palm Desert",
+        "description": "If you buy an eligible property and intend to continue short-term rentals, apply within 30 days after the change of ownership and obtain your own permit before renting. A seller’s permit does not transfer or guarantee eligibility.",
+        "sources": [
+          "palm-desert-rental-new-owner-authority-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "kind": "prompt",
+        "verified": {
+          "on": "2026-12-20",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -50623,6 +50721,49 @@
         },
         "verified": {
           "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "cathedral-city-vacation-rental-inspection",
+        "title": "Prepare for the Cathedral City vacation rental inspection",
+        "category": "permit",
+        "authority": "City of Cathedral City",
+        "description": "For a covered short-term vacation rental, submit the owner’s signed consent to inspection. The city conducts a health and safety inspection before issuing a new permit or renewal, including checking authorized bedrooms and safety equipment.",
+        "sources": [
+          "cathedral-city-vacation-rental-inspection-authority-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "kind": "prompt",
+        "verified": {
+          "on": "2026-12-20",
           "level": "check"
         },
         "obligationType": "other"
@@ -55403,9 +55544,11 @@
         "title": "Check Palm Springs’ neighborhood cap before applying",
         "category": "filing",
         "authority": "City of Palm Springs",
-        "description": "Check the city’s current Organized Neighborhood map. At or above the 20% cap, a new Vacation Rental Registration Certificate application is returned; request the waitlist instead. Existing certificates are not canceled by the cap.",
+        "description": "Check the city’s current Organized Neighborhood map. At the 20% cap, a new regular Vacation Rental Registration Certificate application is returned; check the waitlist. Junior Certificates are not counted against the cap and allow at most six rental contracts per calendar year. The cap does not cancel existing certificates.",
         "sources": [
-          "ca-794a58"
+          "ca-794a58",
+          "palm-springs-rental-cap-junior-authority-1",
+          "palm-springs-rental-cap-junior-authority-2"
         ],
         "appliesWhen": {
           "all": [
@@ -55432,7 +55575,136 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-16",
+          "on": "2026-12-20",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "palm-springs-initial-homeshare-certificate",
+        "title": "Check Palm Springs vacation rental or homeshare registration",
+        "category": "permit",
+        "authority": "City of Palm Springs",
+        "description": "Obtain the city certificate before operating a covered vacation rental or homeshare and renew it annually. Homeshare means the owner remains on the property throughout the guest’s stay. A lodging tax account is not the operating certificate.",
+        "sources": [
+          "palm-springs-initial-homeshare-certificate-authority-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "kind": "prompt",
+        "verified": {
+          "on": "2026-12-20",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "palm-springs-adu-short-stay-limit",
+        "title": "Check the minimum rental term for a Palm Springs ADU",
+        "category": "permit",
+        "authority": "City of Palm Springs",
+        "description": "If the unit is an accessory or junior accessory dwelling unit (ADU or JADU), Palm Springs prohibits rental terms shorter than 30 days, regardless of when it was created. A homeshare registration does not override this zoning rule.",
+        "sources": [
+          "palm-springs-adu-short-stay-limit-authority-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "kind": "prompt",
+        "verified": {
+          "on": "2026-12-20",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "palm-springs-vacation-rental-sale",
+        "title": "Check Palm Springs vacation rental requirements after a sale",
+        "category": "permit",
+        "authority": "City of Palm Springs",
+        "description": "If ownership changes, the vacation rental certificate expires. The buyer must obtain a new certificate before operating; the seller or listing agent must cancel the old certificate within seven days after the sale or disposal.",
+        "sources": [
+          "palm-springs-vacation-rental-sale-authority-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "kind": "prompt",
+        "verified": {
+          "on": "2026-12-20",
           "level": "check"
         },
         "obligationType": "other"
@@ -57723,10 +57995,10 @@
           "note": "Fees depend on business type and the city tax schedule."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-page-does-not-state-one"
-          }
+          "basis": "percent",
+          "rate": 50,
+          "percentPerMonth": 10,
+          "note": "After a 30-day grace period, a late license is charged 10% for each month it is delinquent, up to 50%."
         },
         "verified": {
           "on": "2026-12-11"
@@ -58361,6 +58633,50 @@
         },
         "verified": {
           "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "la-quinta-vacation-rental-renewal",
+        "title": "Check La Quinta vacation rental and business license renewals",
+        "category": "permit",
+        "authority": "City of La Quinta",
+        "description": "If you already hold a vacation rental permit, renew it and the business license annually before they expire. The city opens online renewal 60 days before expiration and says approval can take up to 30 days after submission.",
+        "sources": [
+          "la-quinta-vacation-rental-renewal-authority-1",
+          "la-quinta-vacation-rental-renewal-authority-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "kind": "prompt",
+        "verified": {
+          "on": "2026-12-20",
           "level": "check"
         },
         "obligationType": "other"
@@ -81355,10 +81671,11 @@
         "title": "Check Indian Wells’ lodging tax schedule for your residential rental permit",
         "category": "filing",
         "authority": "City of Indian Wells",
-        "description": "Under the city code, unrestricted permit holders file and pay by the 30th day after each calendar quarter. Under the amended rule for restricted permits, file and pay by the 30th day after each month in which the permit authorized operation under the tournament provision. Zero-balance reporting still applies.",
+        "description": "Unrestricted permit holders file and pay by the 30th day after each calendar quarter. Restricted permit holders file and pay by the 30th day after each month the permit authorized operation under a BNP Paribas or WTA tournament provision. Zero-balance reporting still applies.",
         "sources": [
           "ca-9aa3c0",
-          "ecode360-b52b5"
+          "ecode360-b52b5",
+          "indian-wells-tournament-reporting-authority-1"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -81379,8 +81696,8 @@
           "basis": "not_stated"
         },
         "verified": {
-          "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-20",
+          "level": "check"
         },
         "obligationType": "lodging_tax"
       },
@@ -81418,7 +81735,12 @@
         "obligationType": "home_occupation",
         "supersedes": [
           "local.home-occupation"
-        ]
+        ],
+        "fee": {
+          "basis": "varies",
+          "min": 139.87,
+          "note": "From July 1, 2026: $369.34 to apply and $139.87 to renew, plus a 4.7% city technology fee and the $4 state fee."
+        }
       },
       {
         "id": "indian-wells-landscape-courses",
@@ -81459,9 +81781,10 @@
         "title": "Check Indian Wells’ minimum rental stay",
         "category": "permit",
         "authority": "City of Indian Wells",
-        "description": "New permits generally require 29 nights, with a seven-night minimum during the city’s tennis-tournament window. An approved HOA opt-out affects the stay minimum only; the city license and permit still apply.",
+        "description": "For a restricted permit, the seven-consecutive-night minimum applies only within the authorized BNP Paribas and WTA tournament windows. Do not assume a restricted permit allows rentals outside those windows. Check the applicable permit class, business license, and any HOA provision with the city.",
         "sources": [
-          "ca-9aa3c0"
+          "ca-9aa3c0",
+          "indian-wells-restricted-tournament-window-authority-1"
         ],
         "appliesWhen": {
           "all": [
@@ -81488,7 +81811,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-16",
+          "on": "2026-12-20",
           "level": "check"
         },
         "obligationType": "other"
