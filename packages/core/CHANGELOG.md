@@ -38,6 +38,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: lodging tax late penalties for Pleasanton, Turlock, Dublin and Walnut Creek (10% plus 10% after 30 days), from each city's code (#479).
 - California: lodging tax late penalties for Davis and Yorba Linda (10% plus 10% after 30 days), from each city's code (#479).
 - California: lodging tax late penalties for Encinitas, Pico Rivera, Gardena and Santee (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for San Jacinto, Fountain Valley and Yucaipa (10% plus 10% after 30 days), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
