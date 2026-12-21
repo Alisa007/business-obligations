@@ -198,6 +198,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Visalia's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on American Legal (#479).
 - California: Union City's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on eCode360 (#479).
 - California: Menlo Park's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on eCode360 (#479).
+- California: Beverly Hills' late lodging tax penalty (1% a day in the first month, then 10% a month, up to 50%), from the city's code on American Legal (#479).
 
 ## [0.26.3] - 2026-12-20
 
