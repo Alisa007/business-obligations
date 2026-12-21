@@ -168,6 +168,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Paradise's late lodging tax penalty (10%, then another 10% after 30 days), from the town's code on Municode (#479).
 - California: Tehachapi's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
 - California: El Cerrito's late lodging tax penalty ($50 plus 10%, then $200 plus 1% a month after 30 days), from the city's code on Municode (#479).
+- California: Orinda's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
