@@ -72,6 +72,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Rancho Cucamonga, Vacaville, Roseville and Carson (10%, then another 10% after 30 days) and Moreno Valley (10% plus interest), from each city's code (#479).
 - California: late lodging tax penalties for Hollister, Morro Bay, Richmond and San Rafael (10%, then another 10% after 30 days), Jurupa Valley (10% plus interest) and Camarillo (10% a month, up to 100%), from each city's code (#479).
 - California: late lodging tax penalties for Oxnard (10%, then another 10% after 30 days), Menifee and Murrieta (10% plus interest) and Laguna Niguel (10% per 30 days, up to 50%), from each city's code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Alhambra, Madera, Eureka, Lemoore, Monrovia, San Gabriel, La Mirada and Riverbank, from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
