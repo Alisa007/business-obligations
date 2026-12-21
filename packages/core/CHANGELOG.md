@@ -8,6 +8,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 ### Changed
 
 - California: Turlock home occupation permit fee of $90 ($115 if a police clearance is required), from the city's planning fee schedule effective January 1, 2025 (#479).
+- California: Adelanto business license late penalty, 25% plus another 25% after 60 days and 1.5% monthly interest, from the city code (#479).
 
 ## [0.26.3] - 2026-12-20
 
