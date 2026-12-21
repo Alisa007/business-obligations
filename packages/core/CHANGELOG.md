@@ -163,6 +163,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Banning, Diamond Bar and Novato (10%, then another 10% after 30 days), from each city's code on Municode (#479).
 - California: late lodging tax penalties for Colton and Delano (10%, then another 10% after 30 days), from each city's code on Municode (#479).
 - California: late lodging tax penalties for Newark and Morgan Hill (10%, then another 10% after 30 days) and Los Gatos (10% per 30 days up to 100%), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Duarte and Windsor (10%, then another 10% after 30 days) and La Quinta (10%), from each city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
