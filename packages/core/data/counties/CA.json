@@ -545,6 +545,31 @@
         },
         "obligationType": "other",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "weights-measures-alameda-pos-certificate",
+        "title": "Obtain and post an Alameda County scanner certificate for each location",
+        "category": "registration",
+        "authority": "Alameda County Department of Agriculture / Weights and Measures",
+        "description": "Obtain a separate Alameda County registration certificate for each covered automated point-of-sale location before use. Post it where customers can read it. Certificates run for up to one calendar year and cannot be transferred between people or locations. Reapply for a new operator or site rather than using the previous certificate.",
+        "sources": [
+          "weights-measures-audit-alameda-scanner-ordinance"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "automated-retail-pos"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "weights_measures"
       }
     ]
   },
@@ -6015,6 +6040,31 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "weights-measures-la-automated-pos",
+        "title": "Register automated retail checkout stations in Los Angeles County",
+        "category": "registration",
+        "authority": "Los Angeles County Agricultural Commissioner / Weights and Measures",
+        "description": "Retail locations using scanners, price look-up codes or other automated price retrieval register with county Weights and Measures and pay an annual fee based on the stations at each site. A checkout where staff enter the price manually is exempt from this scanner ordinance. This registration is separate from registering a scale or meter.",
+        "sources": [
+          "weights-measures-audit-la-price-verification"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "automated-retail-pos"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "weights_measures"
       }
     ]
   },
@@ -9445,6 +9495,31 @@
           "amount": 25,
           "note": "Administrative fee listed in the county diversion packet."
         }
+      },
+      {
+        "id": "weights-measures-orange-ev-charging-site",
+        "title": "Use Orange County’s commercial charging equipment location form",
+        "category": "registration",
+        "authority": "Orange County Agricultural Commissioner / Sealer of Weights and Measures",
+        "description": "For a covered commercial EV charging site, use Orange County’s EVSE-only location form WM 1001.EVSE. It covers a new location, ownership changes, closures and equipment changes. List the device model, serial number, charging ports and installation details. This is separate from model approval.",
+        "sources": [
+          "weights-measures-audit-orange-evse"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "commercial-ev-charging"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "weights_measures"
       }
     ]
   },
@@ -12633,6 +12708,36 @@
           "basis": "varies",
           "note": "$376 for 1–4 days; $664 annual. If only permitted mobile vendors participate, $102 single event or $204 annual."
         }
+      },
+      {
+        "id": "weights-measures-sd-device-first-use",
+        "title": "Register and get San Diego County approval before using a commercial scale or meter",
+        "category": "registration",
+        "authority": "San Diego County Department of Agriculture, Weights and Measures",
+        "description": "Use the county’s device application and arrange inspection and registration before placing a commercial scale or meter in service. Renew each year for covered devices. The county no longer provides businesses with copies of device or scanner permits; not receiving a paper permit does not remove the registration requirement.",
+        "sources": [
+          "weights-measures-audit-san-diego-registration"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "commercial-scale",
+            "commercial-weighing-device",
+            "commercial-measuring-device",
+            "fuel-dispenser",
+            "commercial-ev-charging",
+            "commercial-submeter"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "weights_measures"
       }
     ]
   },
@@ -14249,6 +14354,32 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "weights-measures-san-mateo-commercial-submeter",
+        "title": "Arrange San Mateo County testing for commercial submeters",
+        "category": "registration",
+        "authority": "San Mateo County Department of Weights and Measures",
+        "description": "When gas, water or electric submeters are used to charge customers, start with the county’s separate Submeter Testing Submission Form. Provide the property, owner, meter type and count, and service agency or installer details. The submission for testing is separate from annual registration of covered commercial devices.",
+        "sources": [
+          "weights-measures-audit-san-mateo-registration",
+          "weights-measures-audit-san-mateo-submeter-form"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "commercial-submeter"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "weights_measures"
       }
     ]
   },

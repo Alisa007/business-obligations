@@ -7,6 +7,7 @@ import enCaliforniaInlandEvents from "../en/messages/california-inland-events.js
 import enCaliforniaFoodAndVending from "../en/messages/california-food-and-vending.json";
 import enCaliforniaLicensing from "../en/messages/california-licensing.json";
 import enCaliforniaPremisesAndRentals from "../en/messages/california-premises-and-rentals.json";
+import enCaliforniaWeightsAndMeasures from "../en/messages/california-weights-and-measures.json";
 import enCommon from "../en/messages/common.json";
 import enOregonRoutes from "../en/messages/oregon-business-routes.json";
 import oregonRoutes from "./messages/oregon-business-routes.json";
@@ -29,6 +30,7 @@ import californiaLicensing from "./messages/california-licensing.json";
 import californiaPremisesAndRentals from "./messages/california-premises-and-rentals.json";
 import enCaliforniaLocalPermitAudit from "../en/messages/california-local-permit-audit.json";
 import californiaLocalPermitAudit from "./messages/california-local-permit-audit.json";
+import californiaWeightsAndMeasures from "./messages/california-weights-and-measures.json";
 import common from "./messages/common.json";
 import local from "./messages/local.json";
 import lodging from "./messages/lodging.json";
@@ -135,6 +137,7 @@ export const es: Catalog = {
       [enCaliforniaFoothillEvents, californiaFoothillEvents],
       [enCaliforniaInlandEvents, californiaInlandEvents],
       [enCaliforniaPremisesAndRentals, californiaPremisesAndRentals],
+      [enCaliforniaWeightsAndMeasures, californiaWeightsAndMeasures],
       [enCaliforniaEmployment, californiaEmployment],
     ),
     sole_prop: "empresa individual",
