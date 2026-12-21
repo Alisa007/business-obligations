@@ -24844,6 +24844,7 @@
         "authority": "City of Visalia",
         "description": "Remit city lodging tax by the last day of the month following collection. Visalia includes permitted short-term rentals in its hotel definition; use the city form appropriate to your property, and report the Visalia Tourism Marketing District assessment if it applies.",
         "sources": [
+          "codelibrary-f7e18",
           "visalia-c0501",
           "visalia-7b978"
         ],
@@ -24877,7 +24878,9 @@
           "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-10"
