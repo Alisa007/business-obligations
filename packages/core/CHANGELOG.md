@@ -11,6 +11,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Adelanto business license late penalty, 25% plus another 25% after 60 days and 1.5% monthly interest, from the city code (#479).
 - California: late license tax penalties for Santa Maria (10% plus 10% per 30 days, up to 100%), Folsom and Loma Linda (10% a month, up to 50%), from each city's code (#479).
 - California: Laguna Beach late license tax penalty, 10% a month up to 100%, from the city code (#479).
+- California: Chico late license tax penalty, 10% a month up to 50% plus 1% monthly interest, from the city code (#479).
 
 ## [0.26.3] - 2026-12-20
 
