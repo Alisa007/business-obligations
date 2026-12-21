@@ -175,6 +175,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Lathrop (15% or $10, repeated at 30 days) and Twentynine Palms (10%, then another 10% after 30 days), from each city's code (#479).
 - California: Canyon Lake's late lodging tax penalty (10%), from the city's code on American Legal (#479).
 - California: Corte Madera's late lodging tax penalty (10%, then another 10% after 30 days), from the town's code on Municode (#479).
+- California: Sonora's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
