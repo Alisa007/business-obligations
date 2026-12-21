@@ -13079,10 +13079,10 @@
         "title": "Pay at least the Oakland minimum wage",
         "category": "payment",
         "authority": "City of Oakland",
-        "description": "Oakland’s general minimum wage is $17.34 per hour for covered work in 2026, effective January 1, 2026. Beginning January 1, 2027, California’s $17.40 statewide floor is higher than that 2026 city rate. Do not carry forward $17.34; use the higher applicable rate and check the latest Oakland notice and separate hotel wage.",
+        "description": "Oakland’s general minimum wage for covered city work is $17.34 per hour in 2026 and $17.85 per hour starting January 1, 2027. Post the current city notice. Check the separate hotel wage or city-contract living wage where applicable.",
         "sources": [
-          "oaklandca-03372",
-          "dir-f9df9"
+          "oaklandca-cb7a8",
+          "oaklandca-03372"
         ],
         "appliesWhen": {
           "all": [
@@ -13106,7 +13106,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-19"
         },
         "obligationType": "minimum_wage"
       },
@@ -14295,6 +14295,42 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "ontario-organizer-event-route",
+        "title": "Check Ontario temporary event permit",
+        "category": "permit",
+        "authority": "City of Ontario",
+        "description": "Check Planning’s Administrative Use Permit for covered temporary events. For covered amusement, sporting, Ontario Mills or City-property events, file at least 30 days ahead and obtain approvals and pay fees at least 10 days ahead. Ask Recreation about City recreation facilities.",
+        "sources": [
+          "ontario-organizer-event-route-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -15428,6 +15464,42 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "sidewalk-vending-local",
+        "title": "Get and renew a Pomona sidewalk vending permit",
+        "category": "permit",
+        "authority": "City of Pomona Business Licensing",
+        "description": "Before vending on public sidewalks, obtain the city business license and separate sidewalk vending permit. Use the city packet for food or non-food vendors. Food sellers need applicable Los Angeles County health approval. Renew the vending permit before its annual expiration.",
+        "sources": [
+          "ca-pomona-vendor-rules",
+          "ca-pomona-vending-ordinance"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "sidewalk-vending",
+                "sidewalk-vendor"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "other",
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        }
       }
     ]
   },
@@ -15734,8 +15806,9 @@
         "title": "Check Rancho Cucamonga’s temporary-use permit for commercial events",
         "category": "permit",
         "authority": "Rancho Cucamonga City Government",
-        "description": "Covered temporary commercial entertainment events, including festivals, need the city’s Temporary Use Permit before operation. If seeking a master permit for repeating events, submit the proposed days and times and keep the operating characteristics identical across occurrences. Ask Planning about activities outside the approved schedule.",
+        "description": "Covered temporary commercial entertainment events, including festivals, need the city’s Temporary Use Permit before operation. File the Planning application at least two weeks before the event. If seeking a master permit for repeating events, submit the proposed days and times and keep the operating characteristics identical across occurrences. Ask Planning about activities outside the approved schedule.",
         "sources": [
+          "rancho-cucamonga-temporary-event-272-application",
           "ca-537527"
         ],
         "appliesWhen": {
@@ -15760,7 +15833,7 @@
         },
         "verified": {
           "level": "check",
-          "on": "2026-12-16"
+          "on": "2026-12-20"
         },
         "obligationType": "other"
       },
@@ -24455,6 +24528,42 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "victorville-covered-event-organizer",
+        "title": "Check Victorville special event approval",
+        "category": "permit",
+        "authority": "Victorville Planning",
+        "description": "Apply at least 15 days before covered temporary special events such as parking-lot sales. This approval is separate from a vendor’s business license.",
+        "sources": [
+          "victorville-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -25051,6 +25160,42 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "san-bernardino-covered-event-organizer",
+        "title": "Check San Bernardino special event approval",
+        "category": "permit",
+        "authority": "San Bernardino Planning",
+        "description": "For covered assemblies outside a facility designed for them, check the Temporary Use Permit for up to 100 people and up to 3 days, excluding setup and teardown. Above either limit, check the city’s Special Event Permit.",
+        "sources": [
+          "san-bernardino-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -25256,6 +25401,42 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "fontana-covered-event-organizer",
+        "title": "Check Fontana special event approval",
+        "category": "permit",
+        "authority": "Fontana Community Services",
+        "description": "For a special event on city property or requiring City services, apply no later than 30 days before the event. This application is not a blanket private-event permit.",
+        "sources": [
+          "fontana-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -26542,6 +26723,42 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "rialto-covered-event-organizer",
+        "title": "Check Rialto special event approval",
+        "category": "permit",
+        "authority": "Rialto Planning",
+        "description": "If your event is a covered temporary use, submit Planning’s Temporary Use Permit application at least 30 days ahead.",
+        "sources": [
+          "rialto-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -27002,6 +27219,77 @@
           "on": "2026-12-16"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "hesperia-covered-event-organizer",
+        "title": "Check Hesperia special event approval",
+        "category": "permit",
+        "authority": "Hesperia Planning",
+        "description": "Use Planning form PL07 for covered temporary special events. Normally file 14 days before a minor event or 60 days before a major event. The director may allow less time.",
+        "sources": [
+          "hesperia-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "sidewalk-vending-local",
+        "title": "Get a Hesperia sidewalk vending permit",
+        "category": "permit",
+        "authority": "City of Hesperia Planning Division",
+        "description": "Use the city sidewalk vendor application and apply for or renew the business license alongside the vending permit each year. Food vendors also need applicable San Bernardino County health approval. The city has a separate mobile food services application for motorized operations.",
+        "sources": [
+          "ca-hesperia-sidewalk-app"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "sidewalk-vending",
+                "sidewalk-vendor"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "other",
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        }
       }
     ]
   },
@@ -28170,6 +28458,43 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "chino-organizer-event-route",
+        "title": "Check Chino special event permit",
+        "category": "permit",
+        "authority": "City of Chino",
+        "description": "Use the online permit center for covered events. Plan for at least 60 days; covered events of at least three consecutive days excluding setup and cleanup, or at least 5,000 attendees per day, require at least 90 days. A vendor permit is separate.",
+        "sources": [
+          "chino-organizer-event-route-source-1",
+          "chino-organizer-event-route-source-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -30944,6 +31269,76 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-local",
+        "title": "Get the South Gate home occupation permit",
+        "category": "permit",
+        "authority": "City of South Gate Business Licensing",
+        "description": "Apply for the city home occupation permit and attach written owner consent if you rent. Ordinary home occupations do not admit customers. Cottage food operations have separate rules for direct sales and must send the city a copy of the applicable county registration or permit within 15 days of issuance.",
+        "sources": [
+          "ca-south-gate-home-article"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "home_occupation",
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        },
+        "supersedes": [
+          "local.home-occupation"
+        ]
+      },
+      {
+        "id": "parking-lot-event-permit",
+        "title": "Check South Gate's parking lot event permit",
+        "category": "permit",
+        "authority": "City of South Gate Business Licensing",
+        "description": "If you organize a parking lot sale or event, apply through the city licensing portal at least two weeks before the event. Include a site plan and photos. Check whether owner consent or extra reviews are required. This permit is for the event organizer, not a substitute for individual vendor permits.",
+        "sources": [
+          "ca-south-gate-lot-events"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "food-event-organizer"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "obligationType": "other",
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        }
       }
     ]
   },
@@ -35102,6 +35497,42 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "upland-organizer-event-route",
+        "title": "Check Upland special event permit",
+        "category": "permit",
+        "authority": "City of Upland",
+        "description": "Planning’s application requires filing 45 days before covered minor, major or other events, and 14 days for listed seasonal events such as pumpkin patches. Ask Recreation separately about park use.",
+        "sources": [
+          "upland-organizer-event-route-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -36192,6 +36623,42 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "chino-hills-organizer-event-route",
+        "title": "Check Chino Hills special event permit",
+        "category": "permit",
+        "authority": "City of Chino Hills",
+        "description": "For covered temporary use of property for fairs, carnivals or similar events, submit the special event application 30 to 180 days before the event. This is separate from permanent venue approval.",
+        "sources": [
+          "chino-hills-organizer-event-route-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -36745,10 +37212,10 @@
       },
       {
         "id": "commercial-certificate-of-occupancy-check",
-        "title": "Verify the Certificate of Occupancy for a Rocklin commercial building",
+        "title": "Get Rocklin’s commercial Certificate of Occupancy approved",
         "category": "permit",
         "authority": "City of Rocklin Building Department",
-        "description": "The building must have a Certificate of Occupancy if your principal place of business is a commercial building in Rocklin. Ask the Building Department to confirm its status and the approved use before opening; a business license by itself does not establish zoning approval.",
+        "description": "Confirm the approved use before signing a lease. Submit the Certificate of Occupancy application and get city approval before opening or operating. A business license does not substitute for occupancy approval.",
         "sources": [
           "ca-f3fb69",
           "rocklin-64793"
@@ -36771,8 +37238,8 @@
           "frequency": "once"
         },
         "verified": {
-          "on": "2026-12-13",
-          "level": "page_only"
+          "on": "2026-12-19",
+          "level": "check"
         },
         "obligationType": "certificate_of_occupancy"
       }
@@ -38308,6 +38775,42 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "redlands-covered-event-organizer",
+        "title": "Check Redlands special event approval",
+        "category": "permit",
+        "authority": "Redlands Facilities & Community Services",
+        "description": "If the event has more than 50 attendees, multiple vendors or alcohol, use the city’s Special Event Summary Form or Application. Check with Facilities & Community Services whether City Council approval is needed.",
+        "sources": [
+          "redlands-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -42496,6 +42999,41 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-occupation-local",
+        "title": "Get the Lynwood home occupation permit",
+        "category": "permit",
+        "authority": "City of Lynwood Planning Division",
+        "description": "Apply to Planning once for the home occupation permit. Keep the separate city business license current each year; the home permit itself lasts for the activity unless revoked or suspended. Check zoning and the resident-worker and floor-area limits.",
+        "sources": [
+          "ca-lynwood-home-article"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "home_occupation",
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        },
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -47814,6 +48352,42 @@
           "on": "2026-12-16"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "highland-organizer-event-route",
+        "title": "Check Highland special event permit",
+        "category": "permit",
+        "authority": "City of Highland",
+        "description": "Ask Planning about a permit for covered short-term events on private or public property. Events expected to accommodate 2,500 or more people at one time require a City Council hearing and approval.",
+        "sources": [
+          "highland-organizer-event-route-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -49049,6 +49623,42 @@
           "on": "2026-12-16"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "yucaipa-covered-event-organizer",
+        "title": "Check Yucaipa special event approval",
+        "category": "permit",
+        "authority": "Yucaipa Community Services",
+        "description": "For covered events with 300 or more attendees, amplified sound, a street closure or specified alcohol use on public property or rights-of-way, check exemptions and file with Community Services 90 to 365 days ahead.",
+        "sources": [
+          "yucaipa-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -49631,6 +50241,42 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "colton-covered-event-organizer",
+        "title": "Check Colton special event approval",
+        "category": "permit",
+        "authority": "Colton Community Services",
+        "description": "Submit a complete application for a covered special event to Community Services at least 30 working days before opening. A vendor license or county food permit is separate.",
+        "sources": [
+          "colton-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -49893,6 +50539,91 @@
         },
         "verified": {
           "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "palm-desert-rental-permit-renewal",
+        "title": "Check Palm Desert short-term rental permit renewal",
+        "category": "permit",
+        "authority": "City of Palm Desert",
+        "description": "Renew annually if the property remains eligible. The city advises filing at least 30 days before expiration; the code also requires active operation in the prior calendar year. Renewal does not override the separate HPR restrictions.",
+        "sources": [
+          "palm-desert-rental-permit-renewal-authority-1",
+          "palm-desert-rental-permit-renewal-authority-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-20",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "palm-desert-rental-new-owner",
+        "title": "Check Palm Desert rental permits after buying a property",
+        "category": "permit",
+        "authority": "City of Palm Desert",
+        "description": "If you buy an eligible property and intend to continue short-term rentals, apply within 30 days after the change of ownership and obtain your own permit before renting. A seller’s permit does not transfer or guarantee eligibility.",
+        "sources": [
+          "palm-desert-rental-new-owner-authority-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-20",
           "level": "check"
         },
         "obligationType": "other"
@@ -50170,6 +50901,48 @@
         },
         "verified": {
           "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "cathedral-city-vacation-rental-inspection",
+        "title": "Prepare for the Cathedral City vacation rental inspection",
+        "category": "permit",
+        "authority": "City of Cathedral City",
+        "description": "For a covered short-term vacation rental, submit the owner’s signed consent to inspection. The city conducts a health and safety inspection before issuing a new permit or renewal, including checking authorized bedrooms and safety equipment.",
+        "sources": [
+          "cathedral-city-vacation-rental-inspection-authority-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-20",
           "level": "check"
         },
         "obligationType": "other"
@@ -54950,9 +55723,11 @@
         "title": "Check Palm Springs’ neighborhood cap before applying",
         "category": "filing",
         "authority": "City of Palm Springs",
-        "description": "Check the city’s current Organized Neighborhood map. At or above the 20% cap, a new Vacation Rental Registration Certificate application is returned; request the waitlist instead. Existing certificates are not canceled by the cap.",
+        "description": "Check the city’s current Organized Neighborhood map. At the 20% cap, a new regular Vacation Rental Registration Certificate application is returned; check the waitlist. Junior Certificates are not counted against the cap and allow at most six rental contracts per calendar year. The cap does not cancel existing certificates.",
         "sources": [
-          "ca-794a58"
+          "ca-794a58",
+          "palm-springs-rental-cap-junior-authority-1",
+          "palm-springs-rental-cap-junior-authority-2"
         ],
         "appliesWhen": {
           "all": [
@@ -54979,7 +55754,133 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-16",
+          "on": "2026-12-20",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "palm-springs-initial-homeshare-certificate",
+        "title": "Check Palm Springs vacation rental or homeshare registration",
+        "category": "permit",
+        "authority": "City of Palm Springs",
+        "description": "Obtain the city certificate before operating a covered vacation rental or homeshare and renew it annually. Homeshare means the owner remains on the property throughout the guest’s stay. A lodging tax account is not the operating certificate.",
+        "sources": [
+          "palm-springs-initial-homeshare-certificate-authority-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-20",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "palm-springs-adu-short-stay-limit",
+        "title": "Check the minimum rental term for a Palm Springs ADU",
+        "category": "permit",
+        "authority": "City of Palm Springs",
+        "description": "If the unit is an accessory or junior accessory dwelling unit (ADU or JADU), Palm Springs prohibits rental terms shorter than 30 days, regardless of when it was created. A homeshare registration does not override this zoning rule.",
+        "sources": [
+          "palm-springs-adu-short-stay-limit-authority-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-20",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "palm-springs-vacation-rental-sale",
+        "title": "Check Palm Springs vacation rental requirements after a sale",
+        "category": "permit",
+        "authority": "City of Palm Springs",
+        "description": "If ownership changes, the vacation rental certificate expires. The buyer must obtain a new certificate before operating; the seller or listing agent must cancel the old certificate within seven days after the sale or disposal.",
+        "sources": [
+          "palm-springs-vacation-rental-sale-authority-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-20",
           "level": "check"
         },
         "obligationType": "other"
@@ -57911,6 +58812,49 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "la-quinta-vacation-rental-renewal",
+        "title": "Check La Quinta vacation rental and business license renewals",
+        "category": "permit",
+        "authority": "City of La Quinta",
+        "description": "If you already hold a vacation rental permit, renew it and the business license annually before they expire. The city opens online renewal 60 days before expiration and says approval can take up to 30 days after submission.",
+        "sources": [
+          "la-quinta-vacation-rental-renewal-authority-1",
+          "la-quinta-vacation-rental-renewal-authority-2"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "airbnb",
+                "vrbo",
+                "home-sharing",
+                "homestay",
+                "homeshare"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-20",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -58078,6 +59022,42 @@
           "on": "2026-12-16"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "loma-linda-organizer-event-route",
+        "title": "Check Loma Linda temporary event permit",
+        "category": "permit",
+        "authority": "City of Loma Linda",
+        "description": "Submit a Special Event Application at least 30 calendar days before a covered temporary event using a public facility in a specialized or exclusive way, or held on commercial, institutional or industrial property.",
+        "sources": [
+          "loma-linda-organizer-event-route-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -59717,6 +60697,42 @@
           "level": "page_only"
         },
         "obligationType": "business_license"
+      },
+      {
+        "id": "event-organizer-tup",
+        "title": "Apply for Barstow's event temporary use permit",
+        "category": "permit",
+        "authority": "City of Barstow Planning Division",
+        "description": "Barstow’s temporary use permit form says to file at least 20 days before a covered event, but the city’s event page describes the filing window differently. Confirm the timing with Planning before committing to a date. Include the site plan and any vendor list; street use, food and alcohol can need separate approvals.",
+        "sources": [
+          "ca-barstow-event-application",
+          "ca-barstow-event-program-timing"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "food-event-organizer"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "obligationType": "other",
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        }
       }
     ]
   },
@@ -66539,6 +67555,42 @@
           "level": "check"
         },
         "obligationType": "other"
+      },
+      {
+        "id": "home-business-zoning",
+        "title": "Check San Marino home occupation zoning",
+        "category": "permit",
+        "authority": "City of San Marino Planning Division",
+        "description": "Review the permitted residential activities and the 150-square-foot enclosed area limit. The home occupation requires a city business license; the code sets a $50 annual home occupation tax. Cottage food uses have specific exceptions and may need county health approval. Confirm your activity with the city.",
+        "sources": [
+          "ca-san-marino-home-zoning",
+          "ca-san-marino-home-tax"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "home_occupation",
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        },
+        "supersedes": [
+          "local.home-occupation"
+        ]
       }
     ]
   },
@@ -68471,6 +69523,76 @@
           "on": "2026-12-16"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "twentynine-palms-organizer-event-route",
+        "title": "Check Twentynine Palms temporary event permit",
+        "category": "permit",
+        "authority": "City of Twentynine Palms",
+        "description": "For covered temporary events such as outdoor fairs or markets, check Planning’s Temporary Use Permit through CitizenServe. Park reservations, street approvals, and applicable fire and food permits are separate.",
+        "sources": [
+          "twentynine-palms-organizer-event-route-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "twentynine-palms-ancillary-live-entertainment",
+        "title": "Check Twentynine Palms ancillary live entertainment license",
+        "category": "license",
+        "authority": "City of Twentynine Palms",
+        "description": "For ongoing live entertainment ancillary to an existing commercial or industrial use, check the city license under §19.101.032. Renew annually if required. Verify listed exemptions; one-time or seasonal special events follow Chapter 19.34 instead.",
+        "sources": [
+          "twentynine-palms-ancillary-live-entertainment-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "public-entertainment"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -69164,6 +70286,42 @@
           "on": "2026-12-16"
         },
         "obligationType": "zoning"
+      },
+      {
+        "id": "adelanto-covered-event-organizer",
+        "title": "Check Adelanto special event approval",
+        "category": "permit",
+        "authority": "Adelanto Planning",
+        "description": "Check chapter 17.75 of the Adelanto municipal code for outdoor events: 200 people per day triggers the special-event category and 5,000 triggers the major category. Temporary events may last up to 10 consecutive days; more than four repetitions per year are not temporary. Check zoning and separate right-of-way approval.",
+        "sources": [
+          "adelanto-covered-event-organizer-authority"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -70641,6 +71799,41 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "sidewalk-vending-local",
+        "title": "Get Banning's sidewalk vending temporary use permit",
+        "category": "permit",
+        "authority": "City of Banning Planning Division",
+        "description": "Get the city sidewalk vending temporary use permit before selling from a cart or on foot on public pedestrian paths. The business license is separate. Food vendors also need applicable Riverside County health approval. This is not the permit for motorized food trucks.",
+        "sources": [
+          "ca-banning-sidewalk-1554"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "sidewalk-vending",
+                "sidewalk-vendor"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "other",
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        }
       }
     ]
   },
@@ -78866,6 +80059,42 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "grand-terrace-organizer-event-route",
+        "title": "Check Grand Terrace special event permit",
+        "category": "permit",
+        "authority": "City of Grand Terrace",
+        "description": "For special events covered by Chapter 8.50, file at least 30 days before the event for 50 or fewer participants, or 60 days ahead for more than 50. Check exceptions and separate timetables, including for hikes.",
+        "sources": [
+          "grand-terrace-organizer-event-route-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -80724,10 +81953,11 @@
         "title": "Check Indian Wells’ lodging tax schedule for your residential rental permit",
         "category": "filing",
         "authority": "City of Indian Wells",
-        "description": "Under the city code, unrestricted permit holders file and pay by the 30th day after each calendar quarter. Under the amended rule for restricted permits, file and pay by the 30th day after each month in which the permit authorized operation under the tournament provision. Zero-balance reporting still applies.",
+        "description": "Unrestricted permit holders file and pay by the 30th day after each calendar quarter. Restricted permit holders file and pay by the 30th day after each month the permit authorized operation under a BNP Paribas or WTA tournament provision. Zero-balance reporting still applies.",
         "sources": [
           "ca-9aa3c0",
-          "ecode360-b52b5"
+          "ecode360-b52b5",
+          "indian-wells-tournament-reporting-authority-1"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -80748,8 +81978,8 @@
           "basis": "not_stated"
         },
         "verified": {
-          "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-20",
+          "level": "check"
         },
         "obligationType": "lodging_tax"
       },
@@ -80833,9 +82063,10 @@
         "title": "Check Indian Wells’ minimum rental stay",
         "category": "permit",
         "authority": "City of Indian Wells",
-        "description": "New permits generally require 29 nights, with a seven-night minimum during the city’s tennis-tournament window. An approved HOA opt-out affects the stay minimum only; the city license and permit still apply.",
+        "description": "For a restricted permit, the seven-consecutive-night minimum applies only within the authorized BNP Paribas and WTA tournament windows. Do not assume a restricted permit allows rentals outside those windows. Check the applicable permit class, business license, and any HOA provision with the city.",
         "sources": [
-          "ca-9aa3c0"
+          "ca-9aa3c0",
+          "indian-wells-restricted-tournament-window-authority-1"
         ],
         "appliesWhen": {
           "all": [
@@ -80862,7 +82093,7 @@
           "frequency": "per_event"
         },
         "verified": {
-          "on": "2026-12-16",
+          "on": "2026-12-20",
           "level": "check"
         },
         "obligationType": "other"
@@ -84563,6 +85794,42 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "montclair-organizer-event-route",
+        "title": "Check Montclair special outdoor event permit",
+        "category": "permit",
+        "authority": "City of Montclair",
+        "description": "Civic, cultural, charitable or religious organizations planning covered temporary outdoor events must get approval from Community Development. A commercial promotional sale uses a different route.",
+        "sources": [
+          "montclair-organizer-event-route-source-1"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "event-organizer",
+                "special-event",
+                "public-event"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "level": "check",
+          "on": "2026-12-20"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -92960,7 +94227,7 @@
         "title": "Check Temple City’s business license renewal schedule",
         "category": "license",
         "authority": "City of Temple City Planning Department- Business Licenses",
-        "description": "Obtain the city license before starting. The code dates ordinary annual licenses from January 1; quarterly and monthly licenses use other schedules. Check your license and use the city’s separate online renewal process. The courtesy notice is not required for the payment to be due.",
+        "description": "Obtain the city license before starting. The code dates ordinary annual licenses from January 1; quarterly and monthly licenses use other schedules. Check your license. Contractors must contact the city instead of renewing online. Other businesses can use online renewal. The courtesy notice does not change the due date.",
         "sources": [
           "templecityca-b2c13",
           "codelibrary-714f9",
@@ -93063,6 +94330,42 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "sidewalk-cafe-permit",
+        "title": "Check Temple City sidewalk café approval",
+        "category": "permit",
+        "authority": "Temple City Planning and Public Works",
+        "description": "If your restaurant proposes seating on the public sidewalk, check Planning review for a sidewalk café as an accessory to the adjoining restaurant. Public right-of-way use needs the encroachment permit. An indoor-only restaurant does not need these approvals.",
+        "sources": [
+          "ca-temple-sidewalk-dining",
+          "ca-temple-encroachment-apply"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "722511",
+                "722513"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "other",
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        }
       }
     ]
   },

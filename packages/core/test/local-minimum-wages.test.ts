@@ -244,6 +244,18 @@ import { expect, it } from "vitest";
       ["$15.40", "$17.50", "January 2, 2027", "March 1, 2027"],
     ],
     [
+      "CA",
+      "Oakland",
+      "Alameda",
+      "city",
+      "Pay at least the Oakland minimum wage",
+      "Oakland’s general minimum wage for covered city work is $17.34 per hour in 2026 and $17.85 per hour starting January 1, 2027. Post the current city notice. Check the separate hotel wage or city-contract living wage where applicable.",
+      [
+        "https://www.oaklandca.gov/Government/Departments/Workplace-Employment-Standards/Download-Minimum-Wage-and-Hotel-Wage-Posters",
+      ],
+      ["$17.34", "$17.85", "January 1, 2027"],
+    ],
+    [
       "MD",
       "Howard County",
       "Howard",

@@ -51,7 +51,7 @@
           "group": "employees"
         },
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1;X-WEEKEND=NEXT-MONDAY"
         },
         "fee": {
           "basis": "free",
@@ -357,13 +357,13 @@
         "title": "File the Lane Transit District payroll tax with the Oregon Quarterly Tax Report",
         "category": "filing",
         "authority": "Oregon Department of Revenue",
-        "description": "Employers with payroll in the Lane Transit District report and pay the transit payroll tax on Form OQ each quarter, due April 30, July 31, October 31 and January 31 (next business day if a weekend or holiday). The rate is set each year (0.79% in 2024); a late payment adds 5%.",
-        "sources": ["oregon-363b6"],
+        "description": "Employers pay 0.80% on taxable wages for work performed inside the Lane Transit District from 2026 onward. Check the work address, not only the county or the employer's address. Report and pay on Form OQ by the last day of the month after each quarter. Check legal holidays with Oregon DOR; the calendar adjusts weekends only.",
+        "sources": ["oregon-363b6", "oregon-dor-2026-combined-payroll-booklet"],
         "appliesWhen": {
           "group": "employees"
         },
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1;X-WEEKEND=NEXT-MONDAY"
         },
         "fee": {
           "basis": "free",
@@ -512,7 +512,7 @@
           "group": "employees"
         },
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1;X-WEEKEND=NEXT-MONDAY"
         },
         "fee": {
           "basis": "free",
@@ -698,7 +698,9 @@
         "category": "filing",
         "authority": "Washington County Assessment and Taxation",
         "description": "Oregon businesses file a Confidential Personal Property Return with the county assessor by March 15 or the next business day if it falls on a weekend or legal holiday for taxable personal property held on January 1; returns filed after the deadline pay 5% of the tax through June 1, 25% through August 1 and 50% after (ORS 308.296). Washington County listed March 16 as the 2026 deadline.",
-        "sources": ["washingtoncoun-24e9d"],
+        "sources": [
+          "washingtoncoun-24e9d"
+        ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=15;X-WEEKEND=NEXT-MONDAY"
         },
@@ -722,12 +724,14 @@
         "category": "filing",
         "authority": "Oregon Department of Revenue",
         "description": "Employers with payroll in the TriMet district (parts of Multnomah, Washington and Clackamas counties) report and pay the transit payroll tax on Form OQ each quarter, due April 30, July 31, October 31 and January 31 (next business day if a weekend or holiday). The rate is set each year (0.8037% in 2023); a late payment adds 5%.",
-        "sources": ["oregon-43244"],
+        "sources": [
+          "oregon-43244"
+        ],
         "appliesWhen": {
           "group": "employees"
         },
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1;X-WEEKEND=NEXT-MONDAY"
         },
         "fee": {
           "basis": "free",
@@ -747,7 +751,9 @@
         "category": "payment",
         "authority": "Metro / City of Portland Revenue Division",
         "description": "Employers offer withholding of Metro's 1% supportive housing services tax on income above $125,000 (individuals) or $200,000 (joint), with payment due on the same dates as federal and Oregon withholding deposits. Quarterly withholding returns are filed with the City of Portland Revenue Division (no extension). Reported separately from other local taxes. Applies to workers in the Metro district (Multnomah, Washington and Clackamas counties).",
-        "sources": ["portland-cc1c2"],
+        "sources": [
+          "portland-cc1c2"
+        ],
         "appliesWhen": {
           "group": "employees"
         },
@@ -768,6 +774,48 @@
         },
         "verified": {
           "on": "2026-10-18"
+        }
+      },
+      {
+        "id": "lodging-tax",
+        "title": "Check Washington County lodging tax and city returns",
+        "category": "filing",
+        "authority": "Washington County Finance",
+        "description": "The county lodging tax is 9%. Covered city addresses may also have a separate city return with the county, including Beaverton (4%), Hillsboro (3%) and Tigard (2.5%). Check the city table, reporting period and whether a booking platform remits. Oregon lodging tax is separate.",
+        "sources": [
+          "or-washington-lodging-tax"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "hotel",
+                "motel",
+                "lodging",
+                "short-term-rental",
+                "short-term-vacation-rental",
+                "vacation-rental",
+                "home-sharing"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "721110",
+                "721191"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
         }
       }
     ]

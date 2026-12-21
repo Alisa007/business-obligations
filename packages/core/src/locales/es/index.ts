@@ -2,17 +2,27 @@ import type { Catalog } from "../../i18n";
 import { stringsOf } from "../messages";
 import labels from "./labels.json";
 import enCaliforniaEmployment from "../en/messages/california-employment.json";
+import enCaliforniaFoothillEvents from "../en/messages/california-foothill-events.json";
+import enCaliforniaInlandEvents from "../en/messages/california-inland-events.json";
 import enCaliforniaFoodAndVending from "../en/messages/california-food-and-vending.json";
 import enCaliforniaLicensing from "../en/messages/california-licensing.json";
 import enCaliforniaPremisesAndRentals from "../en/messages/california-premises-and-rentals.json";
 import enCommon from "../en/messages/common.json";
+import enOregonRoutes from "../en/messages/oregon-business-routes.json";
+import oregonRoutes from "./messages/oregon-business-routes.json";
+import oregonLocalPermitsAndLodging from "./messages/oregon-local-permits-and-lodging.json";
+import enOregonLocalPermitsAndLodging from "../en/messages/oregon-local-permits-and-lodging.json";
 import enLocal from "../en/messages/local.json";
 import enLodging from "../en/messages/lodging.json";
 import enLouisianaMontana from "../en/messages/louisiana-montana.json";
 import californiaEmployment from "./messages/california-employment.json";
+import californiaFoothillEvents from "./messages/california-foothill-events.json";
+import californiaInlandEvents from "./messages/california-inland-events.json";
 import californiaFoodAndVending from "./messages/california-food-and-vending.json";
 import californiaLicensing from "./messages/california-licensing.json";
 import californiaPremisesAndRentals from "./messages/california-premises-and-rentals.json";
+import enCaliforniaLocalPermitAudit from "../en/messages/california-local-permit-audit.json";
+import californiaLocalPermitAudit from "./messages/california-local-permit-audit.json";
 import common from "./messages/common.json";
 import local from "./messages/local.json";
 import lodging from "./messages/lodging.json";
@@ -106,10 +116,15 @@ export const es: Catalog = {
     ...stringsOf(
       [enCommon, common],
       [enLocal, local],
+      [enCaliforniaLocalPermitAudit, californiaLocalPermitAudit],
+      [enOregonRoutes, oregonRoutes],
+      [enOregonLocalPermitsAndLodging, oregonLocalPermitsAndLodging],
       [enLodging, lodging],
       [enLouisianaMontana, louisianaMontana],
       [enCaliforniaLicensing, californiaLicensing],
       [enCaliforniaFoodAndVending, californiaFoodAndVending],
+      [enCaliforniaFoothillEvents, californiaFoothillEvents],
+      [enCaliforniaInlandEvents, californiaInlandEvents],
       [enCaliforniaPremisesAndRentals, californiaPremisesAndRentals],
       [enCaliforniaEmployment, californiaEmployment],
     ),

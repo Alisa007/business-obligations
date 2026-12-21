@@ -130,6 +130,74 @@ export const californiaLocalFoodRule: Rule = {
   },
 };
 
+const homeKitchenGuidance: Partial<Record<string, { description: string; url: string[] }>> = {
+  "county:alameda": {
+    description:
+      "For a home kitchen in Alameda County outside Berkeley, use the county Environmental Health application and standard operating procedures form. Submit the applicable fees and obtain the permit before serving meals.",
+    url: ["https://health.alamedacountyca.gov/frequently-asked-questions-mehko/"],
+  },
+  "city:berkeley": {
+    description:
+      "Berkeley Environmental Health, not Alameda County, handles the city’s home kitchen permit under Berkeley Municipal Code 11.28.370. Check the city’s application and current fee before serving meals.",
+    url: [
+      "https://berkeleyca.gov/sites/default/files/city-council-meetings/2021-01-19%20Agenda%20Packet%20-%20Council%20-%20WEB.pdf#page=85",
+      "https://berkeleyca.gov/sites/default/files/documents/2020-12-01%20Item%2006%20Amending%20Berkeley%20Municipal%20Code.pdf#page=10",
+    ],
+  },
+  "county:contra costa": {
+    description:
+      "Contra Costa’s permanent program requires a food safety manager certificate, the health permit packet with operating procedures and self-attestation, and a home inspection before issuance. Through December 31, 2026, initial and renewal fees are $772 and $455; starting January 1, 2027, they are $847 and $565.",
+    url: [
+      "https://www.cchealth.org/about-contra-costa-health/divisions/environmental-health/home-kitchens",
+      "https://www.cchealth.org/about-contra-costa-health/divisions/environmental-health/scheduled-fees",
+    ],
+  },
+  "county:imperial": {
+    description:
+      "Imperial County Environmental Health requires the Food Facility Health Permit and home kitchen operating procedures before operation. The county lists a $370 annual health permit; this is separate from its cottage-food registration and permit.",
+    url: [
+      "https://www.icphd.org/environmental-health/environmental-health-forms",
+      "https://www.icphd.org/environmental-health/environmental-health-fees",
+    ],
+  },
+  "county:marin": {
+    description:
+      "Marin County approved a home kitchen permit pilot covering its cities and towns. Launch is expected March 1, 2027; confirm with Environmental Health before applying or selling meals. The county lists $725 to apply and $414 to renew annually, with possible fee relief for eligible applicants.",
+    url: [
+      "https://www.marincounty.gov/departments/board/district-4/district-4-rodoni-reports/2026-district-4-rodoni-reports",
+    ],
+  },
+  "county:san francisco": {
+    description:
+      "San Francisco enacted Ordinance 282-26 to establish a home kitchen permit and annual license fees. Verify when applications open and the current steps with the city’s Department of Public Health before serving meals.",
+    url: [
+      "https://sfgov.legistar.com/LegislationDetail.aspx?GUID=8D7D355A-5E29-40C0-A2F2-0128F4156BAE&ID=8238553&Options=&Search=",
+    ],
+  },
+  "county:san mateo": {
+    description:
+      "Apply for the permanent San Mateo County home kitchen program through MyEHS or use the county’s PDF application if needed. The county’s FO820 permit fee is $1,460 in 2026 and $1,535 starting January 1, 2027. Check for separate city requirements.",
+    url: [
+      "https://www.smchealth.org/node/4020/1000",
+      "https://smchealth.org/division/divisions/environmental-health-services/environmental-health-services-fees/",
+    ],
+  },
+  "county:santa cruz": {
+    description:
+      "Santa Cruz County requires a home evaluation and an Environmental Health permit before a home kitchen can operate. Use the county’s evaluation request and standard operating procedures, then follow its health permit application steps.",
+    url: [
+      "https://scceh.com/NewHome/Programs/ConsumerProtection/Food/MicroenterpriseHomeKitchenOperations%28MEHKO%29.aspx",
+    ],
+  },
+  "county:solano": {
+    description:
+      "Use Solano County Environmental Health’s home kitchen application and standard operating procedures, not its cottage-food application. The county program covers same-day meals eaten on-site or delivered, not catering or sales at another site.",
+    url: [
+      "https://www.solanocounty.gov/government/resource-management/environmental-health/home-based-food-operation",
+    ],
+  },
+};
+
 export const californiaHomeFoodRule: Rule = {
   id: "industry.california-home-food",
   description: "Separate California cottage-food and home-meal permit paths",
@@ -164,6 +232,13 @@ export const californiaHomeFoodRule: Rule = {
             ...(countyRunsMeals ? [COUNTY_MEHKO] : []),
           ],
     };
+    if (!cottage) {
+      const key = isBerkeleyCityFoodLocation(p) ? "city:berkeley" : `county:${normalizeCounty(p.county)}`;
+      const local = homeKitchenGuidance[key];
+      if (local) {
+        return { ...item, ...local };
+      }
+    }
     return !cottage && normalizeCounty(p.county) === "sacramento"
       ? {
           ...item,

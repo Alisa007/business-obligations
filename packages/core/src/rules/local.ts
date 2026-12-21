@@ -1,3 +1,4 @@
+import { oregonBusinessRoutesRule } from "./oregon-business-routes";
 import { countyLabel, placeFacts } from "../jurisdiction";
 import { pennsylvaniaMunicipalFoodOffice } from "./pennsylvania-food";
 import { satisfies, validateCondition } from "../applicability";
@@ -604,6 +605,27 @@ export const localRules: Rule[] = [
           it.supersedes?.includes("local.home-occupation"),
         )),
     items: (p) => {
+      if (
+        p.state === "OR" &&
+        normalizeCity(p.city) === "salem" &&
+        ["marion", "polk"].includes(normalizeCounty(p.county)) &&
+        p.inUnincorporatedArea !== true
+      ) {
+        return {
+          title: "Check Salem’s home occupation standards",
+          description:
+            "A home occupation that meets Salem’s standards does not need special approval or a city business license. Check eligibility and limits under SRC Chapter 700. A Live Work use follows a different path; alterations and separately regulated activities may need other approvals.",
+          category: "permit",
+          jurisdiction: "city",
+          state: p.state,
+          authority: "Salem Planning Division",
+          frequency: "once",
+          kind: "prompt",
+          verificationLevel: "page_only",
+          url: ["https://www.cityofsalem.net/business/business-resources/licenses/start-a-home-business"],
+          reason: "Business is home-based",
+        };
+      }
       const url = stateInfo(p.state).local.url;
       if (p.state === "CA") {
         const city = findCity(p.state, p.city, p.county)?.city;
@@ -735,6 +757,7 @@ export const localRules: Rule[] = [
       };
     },
   },
+  oregonBusinessRoutesRule,
   /* @__PURE__ */ seededCityRule(findCity),
   /* @__PURE__ */ seededCountyRule(findCounty),
 ];
