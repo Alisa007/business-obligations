@@ -14,6 +14,15 @@ const cases = [
   ["Solano", "Vallejo", "same-day meals", "comidas del mismo día", "solanocounty.gov"],
 ] as const;
 
+function hasSourceHostname(urls: readonly string[] | undefined, domain: string): boolean {
+  return (
+    urls?.some((url) => {
+      const hostname = new URL(url).hostname;
+      return hostname === domain || hostname.endsWith(`.${domain}`);
+    }) ?? false
+  );
+}
+
 const title = "Check local licensing for a microenterprise home kitchen";
 function business(county: string, city: string): BusinessProfile {
   return { state: "CA", county, city, entityType: "llc", homeBased: true, activities: ["home-kitchen"] };
@@ -28,7 +37,7 @@ it.each(cases)(
     const translated = localize(plan, es).items.find((item) => item.id === entry?.id);
     expect(entry?.description).toContain(english);
     expect(translated?.description).toContain(spanish);
-    expect([entry?.url].flat().some((url) => url?.includes(host))).toBe(true);
+    expect(hasSourceHostname(entry?.url, host)).toBe(true);
     expect(buildCalendar(profile, { from: "2026-12-19", to: "2027-12-31" }).events).not.toEqual(
       expect.arrayContaining([expect.objectContaining({ title })]),
     );
@@ -47,5 +56,6 @@ it("keeps county and city routing, cottage food, and pre-launch guidance distinc
   );
   expect(sacramento?.description).toContain("Applications are not open");
   const la = evaluate(business("Los Angeles", "Pasadena")).items.find((item) => item.title === title);
-  expect([la?.url].flat().some((url) => url?.includes("lacounty.gov"))).toBe(false);
+  expect(la).toBeDefined();
+  expect(hasSourceHostname(la?.url, "lacounty.gov")).toBe(false);
 });
