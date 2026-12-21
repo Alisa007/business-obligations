@@ -48072,6 +48072,7 @@
         "authority": "City of National City",
         "description": "Collect the city’s 10% lodging tax on taxable rent. File and pay by the last day of the following month, even when it falls on a weekend.",
         "sources": [
+          "library-255d4",
           "ca-de9397",
           "ca-cac678",
           "national-city-lodging-return-portal"
@@ -48116,7 +48117,9 @@
           "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-19"
@@ -55614,6 +55617,7 @@
         "authority": "City of Coachella",
         "description": "Use the city Finance Department’s short-term rental return every quarter, even if no tax is due. The form marks the last day of the month after the reporting period as the delinquency cutoff.",
         "sources": [
+          "library-52602",
           "coachella-ab6bd"
         ],
         "appliesWhen": {
@@ -55632,7 +55636,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-11",
