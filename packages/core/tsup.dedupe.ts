@@ -434,7 +434,7 @@ export function packedMessages(texts: readonly (string | null)[]): string {
 /** Reference recurring phrases across the gzip window; retain the original packing when it is smaller. */
 export function packMessagePhrases(texts: readonly (string | null)[], original: string): string {
   const marker = "\u0001";
-  if (texts.length < 800 || texts.length >= 3000 || texts.some((text) => text?.includes(marker))) {
+  if (texts.length < 800 || texts.length >= 4500 || texts.some((text) => text?.includes(marker))) {
     return original;
   }
   const counts = new Map<string, number>();
