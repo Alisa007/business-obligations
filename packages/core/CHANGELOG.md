@@ -133,6 +133,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Aliso Viejo's late lodging tax penalty (10% of the tax owed), from the city's code on eCode360 (#479).
 - California: late lodging tax penalties for Westlake Village and Fort Bragg (10%, then another 10% after 30 days), from each city's code (#479).
 - California: late lodging tax penalties for Buena Park (10%, then 10% monthly), Bellflower (10%, 10% at 30 days, 20% after the third demand notice) and San Mateo (10%, then 10% every 30 days), from each city's code (#479).
+- California: Redwood City's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
