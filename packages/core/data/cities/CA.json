@@ -651,14 +651,15 @@
         "title": "Renew Antioch business license",
         "category": "license",
         "authority": "City of Antioch Finance Department",
-        "description": "Licenses run one year from issuance. Payment is due 30 days after the expiration date; penalties of 10% to 50% apply for later payment, and the owner must renew even without a notice.",
+        "description": "Renew when the one-year license expires, even without a notice. Antioch lists a separate payment and delinquency timeline: its first penalty band starts 30 days after expiration. Do not treat the payment window as an extension of the license.",
         "sources": [
-          "antiochca-5d8e8"
+          "antiochca-5d8e8",
+          "ca-3197e4"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued",
-          "text": "30 days after the license expires"
+          "text": "Renew on license expiration; payment penalties start 30 days later"
         },
         "fee": {
           "basis": "varies",
@@ -2433,7 +2434,7 @@
         "title": "Renew Carlsbad business license",
         "category": "filing",
         "authority": "City of Carlsbad Finance Department, Business License Office",
-        "description": "The annual tax is due the first day of the anniversary month; penalties apply after 60 and 90 days. A license is not transferable. The seller must notify the city to close the license. For a move by the same owner, verify amendment and zoning.",
+        "description": "The annual tax is due on the first day of the month when the business originally began operating in Carlsbad, not the day the city issued the license. Penalties apply after 60 and 90 days. A license is not transferable. The seller must notify the city to close the license. For a move by the same owner, verify amendment and zoning.",
         "sources": [
           "ca-ee07c4",
           "ca-19984f",
@@ -2444,8 +2445,8 @@
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued",
-          "text": "First day of the anniversary month"
+          "anchor": "assigned",
+          "text": "First day of the original Carlsbad business-start month"
         },
         "fee": {
           "basis": "varies",
@@ -6390,14 +6391,14 @@
         "title": "Renew Fremont business tax certificate",
         "category": "license",
         "authority": "City of Fremont Finance Department, Revenue Division",
-        "description": "Renewal is due by 5:00 p.m. on the last business day of the month after the certificate's expiration date. For annual renewals of certificates that expire December 31, the city's table gives the last business day of February.",
+        "description": "Check the expiration and filing frequency on the account. For a December 31 expiration, annual renewals have a 5 p.m. cutoff on the last business day of February, while quarterly renewals use the last business day of January. Follow the city table for other expiration dates.",
         "sources": [
           "fremont-cd1d1"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued",
-          "text": "Last day of the month after the expiration date"
+          "anchor": "assigned",
+          "text": "Check the city cutoff for the account’s expiration date and filing frequency"
         },
         "fee": {
           "basis": "varies",
@@ -8398,18 +8399,20 @@
         "title": "Renew a Hayward business license",
         "category": "license",
         "authority": "City of Hayward Revenue Division",
-        "description": "Renew a current Hayward business license using the city portal. On January 1, 2027, the voter-approved Measure CC rate schedule applies. The city lists a $60 minimum tax and category- and tier-dependent rates from $0.30 to $3.75 per $1,000 of gross receipts; use the applicable city schedule, not the old rate. If you no longer conduct any business in Hayward, use the city-linked portal’s close-account option rather than leaving the license open or filing a routine renewal.",
+        "description": "After the first year, annual renewal tax is due January 1; it becomes delinquent at 5 p.m. on February 28 if unpaid. Use the voter-approved Measure CC rate schedule starting January 1, 2027. It lists a $60 minimum and gross-receipts rates from $0.30 to $3.75 per $1,000 by category and tier. If you no longer conduct business in Hayward, use the city-linked portal’s close-account option.",
         "sources": [
           "haywardca-04270",
           "ca-9dc8d6",
           "ca-5e2e67",
           "ca-c176ae",
           "ca-29ff4a",
-          "ca-4e8dd8"
+          "ca-4e8dd8",
+          "hayward-measure-cc-certification",
+          "hayward-renewal-cutoff"
         ],
         "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
+          "text": "January 1 for ongoing annual licenses; delinquent February 28 at 5 p.m. local time"
         },
         "fee": {
           "basis": "varies",
@@ -13760,8 +13763,8 @@
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued",
-          "text": "Before opening, then renew by the 20th of the month after the license expires"
+          "anchor": "assigned",
+          "text": "Obtain before operating; renewal payment is due the 20th of the month after the printed expiration date"
         },
         "fee": {
           "basis": "varies",
@@ -14410,15 +14413,16 @@
         "title": "Renew Orange business license",
         "category": "license",
         "authority": "City of Orange Finance Department, Business License Division",
-        "description": "Licenses renew annually on their 12-month anniversary; you have one month from expiration before a 25% late penalty applies, and a $50 fee is added at three months. A change of owner requires a new application. Confirm the correct process with Finance if only the federal tax ID changes. If the same owner moves the business, check whether the existing license can be amended for the new location.",
+        "description": "Renew using the expiration printed on the license. For an out-of-city optional-tax license, the term ends one year from the first day of the month of issue, not the day it was issued. The city gives one month from expiry to renew before late penalties; that is not an extension of the license. A change of owner requires a new application. For a tax ID change or move by the same owner, confirm the correct amendment process with Finance.",
         "sources": [
           "cityoforange-3b52e",
-          "ca-1305aa"
+          "ca-1305aa",
+          "orange-ca-license-terms-code"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued",
-          "text": "One month after the anniversary expiration"
+          "anchor": "assigned",
+          "text": "Use the expiration printed on the license"
         },
         "fee": {
           "basis": "varies",
@@ -22247,14 +22251,15 @@
         "title": "Renew Stockton business license",
         "category": "license",
         "authority": "City of Stockton Revenue Services Division",
-        "description": "Business licenses carry an annual registration tax plus a rate that depends on the activity. Renewal payment is due 30 days after the license expires; penalties accrue after that.",
+        "description": "For an annual license, pay by the first day of the month after the expiration printed on the license. The tax becomes delinquent at 5 p.m. on the last day of that month. Other license terms follow different rules; confirm your term before planning payments.",
         "sources": [
-          "stocktonca-20411"
+          "stocktonca-20411",
+          "stockton-general-license-delinquency-code"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued",
-          "text": "30 days after license expiration"
+          "anchor": "assigned",
+          "text": "First day of the month after the annual license’s printed expiration"
         },
         "fee": {
           "basis": "varies",
@@ -22264,7 +22269,7 @@
           "basis": "percent",
           "rate": 60,
           "percentPerMonth": 15,
-          "note": "15% per month of the tax due after 30 days, up to 60%, plus 25% for engaging in business without a license."
+          "note": "15% when delinquent, plus 15% per later month up to 60%. Operating without a required license carries a separate 25% penalty."
         },
         "obligationType": "business_license",
         "verified": {
@@ -28202,7 +28207,7 @@
         "title": "Obtain and renew the Vista business license",
         "category": "license",
         "authority": "City of Vista Business License Office",
-        "description": "Anyone conducting business in Vista must have a business license; licenses renew annually, tax is calculated from estimated gross receipts, home businesses need a Home Occupation Permit, and a $4 state fee applies to applicants and renewals.",
+        "description": "Anyone conducting business in Vista must have a business license. Licenses renew annually, business tax is based on estimated gross receipts for new businesses, home businesses need a Home Occupation Permit, and the state fee is $4. If your activity is regulated under the Industrial General Permit, submit Vista’s Stormwater Supplemental Questionnaire with both the application and renewal, including your primary SIC code and WDID, NEC or NONA number.",
         "sources": [
           "vista-c5e8a",
           "vista-business-tax-worksheet"
@@ -28761,9 +28766,10 @@
       "on": "2026-10-18"
     },
     "sources": [
-      "sanmarcosca-44c64"
+      "ca-759c3e",
+      "san-marcos-2026-business-license-tax-schedule"
     ],
-    "note": "San Marcos requires businesses to complete applicable zoning, building, fire and health approvals before licensing; the 2025 fee schedule lists a $154 in-city issuance/administrative fee, $60 home-based fee, $16 out-of-city fee, $4 state fee and annual renewal fees of $6 by email or $16 manually.",
+    "note": "Complete applicable zoning, building, fire and health approvals. The city charges an administrative fee plus the applicable license tax. New administrative fees are $154 for in-city businesses, $60 for in-city home businesses and $16 for out-of-city businesses. Renewal administration is $6 automatically or $16 manually. Check the city schedule for exemptions and the $4 state fee.",
     "idPrefix": "san-marcos",
     "items": [
       {
@@ -28771,18 +28777,19 @@
         "title": "Obtain and renew the San Marcos business license",
         "category": "license",
         "authority": "City of San Marcos Finance Department",
-        "description": "San Marcos requires businesses to complete applicable zoning, building, fire and health approvals before licensing; the 2025 fee schedule lists a $154 in-city issuance/administrative fee, $60 home-based fee, $16 out-of-city fee, $4 state fee and annual renewal fees of $6 by email or $16 manually.",
+        "description": "Complete applicable zoning, building, fire and health approvals. The city charges an administrative fee plus the applicable license tax. New administrative fees are $154 for in-city businesses, $60 for in-city home businesses and $16 for out-of-city businesses. Renewal administration is $6 automatically or $16 manually. Check the city schedule for exemptions and the $4 state fee.",
         "sources": [
           "ca-759c3e",
-          "sanmarcosca-44c64"
+          "san-marcos-2026-business-license-tax-schedule"
         ],
         "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
+          "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
+          "anchor": "license_issued",
+          "text": "Renew by the last day of the original issuance month each year"
         },
         "fee": {
           "basis": "varies",
-          "note": "Use the current city schedule for issuance and renewal fees. Online payments add 2% by card or $1 by e-check."
+          "note": "The license tax is separate from administrative and state fees. The schedule uses either employee count (including owners and part-time workers), state contractor class, or an out-of-city activity category. Check the applicable category before budgeting. Online payments add 2% by card or $1 by e-check."
         },
         "penalty": {
           "basis": "percent",
@@ -35103,7 +35110,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -40741,7 +40750,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-11",
@@ -54782,7 +54793,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-11",
@@ -58682,7 +58695,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-11",
@@ -59494,7 +59509,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-11",
@@ -65018,7 +65035,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-11",
@@ -65859,7 +65878,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-11",
@@ -90450,7 +90471,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-12",
