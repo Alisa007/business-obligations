@@ -1,23 +1,36 @@
 [
   {
     "name": "Bend",
-    "counties": ["Deschutes"],
+    "counties": [
+      "Deschutes"
+    ],
     "status": "rules",
     "verified": {
-      "on": "2026-12-17"
+      "on": "2026-12-20"
     },
-    "sources": ["bendoregon-a4c6f"],
+    "sources": [
+      "bendoregon-a4c6f"
+    ],
     "idPrefix": "bend",
     "items": [
       {
         "id": "business-registration",
-        "title": "Hold a Bend business registration",
+        "kind": "prompt",
+        "verified": { "level": "page_only" },
+        "title": "Check whether Bend business registration applies",
+        "description": "Bend generally requires registration for business activity in the city even without local premises. The city describes a limited-activity exemption for under 32 hours per year or under $3,000 gross annual revenue, and separates ordinary shipments from delivery businesses. Confirm coverage before applying. The city lists $121 initially, $94 for annual renewal and a $20 late fee.",
         "category": "registration",
         "authority": "City of Bend Licensing Division",
-        "description": "Register for $121 or renew for $94. Pay before the expiration on your registration notice; the city lists a $20 late fee.",
-        "sources": ["bendoregon-a4c6f"],
+        "sources": [
+          "bendoregon-a4c6f"
+        ],
         "schedule": {
           "frequency": "ongoing"
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
         }
       }
     ]
@@ -258,20 +271,38 @@
   },
   {
     "name": "Albany",
-    "counties": ["Linn"],
+    "counties": [
+      "Linn",
+      "Benton"
+    ],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-20"
     },
-    "sources": ["sos-84134"],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
+    "sources": [
+      "or-albany-specialty-permits-1220"
+    ],
     "idPrefix": "albany-or",
     "items": [
       {
-        "template": "city-local-licenses",
-        "sources": ["sos-84134"]
+        "id": "local-licenses",
+        "kind": "prompt",
+        "verified": { "level": "page_only" },
+        "title": "Check Albany’s activity-specific licenses",
+        "description": "Albany does not require a general city business license. Check activity-specific rules, such as the residential door-to-door solicitor or peddler license and its exceptions. If selling or serving alcohol, confirm Albany’s local review and the separate Oregon liquor license.",
+        "category": "license",
+        "authority": "City of Albany licensing",
+        "sources": [
+          "or-albany-specialty-permits-1220"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        }
       }
     ]
   }

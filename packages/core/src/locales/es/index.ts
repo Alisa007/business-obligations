@@ -8,6 +8,8 @@ import enCaliforniaFoodAndVending from "../en/messages/california-food-and-vendi
 import enCaliforniaLicensing from "../en/messages/california-licensing.json";
 import enCaliforniaPremisesAndRentals from "../en/messages/california-premises-and-rentals.json";
 import enCommon from "../en/messages/common.json";
+import enOregonRoutes from "../en/messages/oregon-business-routes.json";
+import oregonRoutes from "./messages/oregon-business-routes.json";
 import enLocal from "../en/messages/local.json";
 import enLodging from "../en/messages/lodging.json";
 import enLouisianaMontana from "../en/messages/louisiana-montana.json";
@@ -110,6 +112,7 @@ export const es: Catalog = {
     ...stringsOf(
       [enCommon, common],
       [enLocal, local],
+      [enOregonRoutes, oregonRoutes],
       [enLodging, lodging],
       [enLouisianaMontana, louisianaMontana],
       [enCaliforniaLicensing, californiaLicensing],
