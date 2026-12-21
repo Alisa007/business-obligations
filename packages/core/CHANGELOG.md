@@ -5,6 +5,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Changed
+
+- California: Turlock home occupation permit fee of $90 ($115 if a police clearance is required), from the city's planning fee schedule effective January 1, 2025 (#479).
+
 ## [0.26.3] - 2026-12-20
 
 ### Fixed
