@@ -122,6 +122,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Hemet, El Centro and Pacifica (10% of the tax, and another 10% if it is still unpaid 30 days later), from each city's code on Municode (#479).
 - California: late lodging tax penalties for Hayward and Pomona (10% of the tax, and another 10% if it is still unpaid 30 days later), from each city's code on Municode (#479).
 - California: late lodging tax penalties for Lancaster and Sunnyvale (10% of the tax, and another 10% if it is still unpaid 30 days later) and Santa Ana (10%, another 10% at 30 days and a third at 60 days), from each city's code (#479).
+- California: late lodging tax penalties for Livermore (10% of the tax, and another 10% if it is still unpaid 30 days later) and Chino Hills (10% for each month late, up to 100%), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
