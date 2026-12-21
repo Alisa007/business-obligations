@@ -158,6 +158,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Perris (10%, then another 10% after 30 days) and Eastvale (10%), from each city's code on Municode (#479).
 - California: San Marcos' late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
 - California: Rocklin's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
+- California: late lodging tax penalties for Montebello (10%, then another 10% after 30 days) and West Covina (same, with 50% for a repeat delinquency within a year), from each city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
