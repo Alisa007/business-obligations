@@ -172,6 +172,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Lafayette and La Palma (10%, then another 10% after 30 days), from each city's code on Municode (#479).
 - California: Scotts Valley's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
 - California: late lodging tax penalties for Cerritos (25%, then 25% a month later), Burlingame (5% every 15 days) and Rancho Mirage (15%), from each city's code on eCode360 (#479).
+- California: late lodging tax penalties for Lathrop (15% or $10, repeated at 30 days) and Twentynine Palms (10%, then another 10% after 30 days), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
