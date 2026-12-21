@@ -125,6 +125,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Livermore (10% of the tax, and another 10% if it is still unpaid 30 days later) and Chino Hills (10% for each month late, up to 100%), from each city's code (#479).
 - California: Colfax's late lodging tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
 - California: late business license penalties for Sebastopol (25% of the tax on the first day after the due date and 25% each month after, up to 100%) and Jackson (15% of the tax), from each city's code (#479).
+- California: late lodging tax penalties for Newport Beach (10%, then another 10% on the tax plus the first penalty), Napa (10%, then another 10%) and Santa Cruz (10%, then another 15%), from each city's code on eCode360 (#479).
 
 ## [0.26.3] - 2026-12-20
 
