@@ -119,6 +119,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Woodland (2.5% for the first week, 7.5% more by week four, then another 10%) and Los Banos (10%, then another 10% for each further 30 days), from each city's code on eCode360 (#479).
 - California: late lodging tax penalties for Kerman and La Verne (10% of the tax, and another 10% if it is still unpaid 30 days later), San Pablo (10%) and Wildomar (10%, and another 10% on the first of the next month), from each city's code on eCode360 (#479).
 - California: late lodging tax penalties for Signal Hill (1%, then another 1%), Taft (10% or $10, then the same again), Palo Alto (10%, then another 10%) and Tulare (10%, then another 10% by the end of the second month after the quarter), from each city's code on American Legal (#479).
+- California: late lodging tax penalties for Hemet, El Centro and Pacifica (10% of the tax, and another 10% if it is still unpaid 30 days later), from each city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
