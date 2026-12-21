@@ -100,6 +100,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Suisun City's late lodging tax penalty (10% of the tax, at least $100, and another 20% if it is still unpaid 30 days later), from the city's code on Municode (#479).
 - California: Lomita's late lodging tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
 - California: late lodging tax penalties (10% of the tax, and another 10% if it is still unpaid 30 days later) for Rohnert Park, Montclair, Calexico, Ione, Laguna Woods and Williams, from each city's code on Municode (#479).
+- California: late lodging tax penalties (10% of the tax, and another 10% if it is still unpaid 30 days later) for Fontana and Sanger, from each city's code on Municode (#479).
+- California: Hawaiian Gardens's late lodging tax penalty (20% of the tax, and another 20% if it is still unpaid 30 days later), from the city's code on Municode (#479).
+- California: Mendota's late lodging tax penalty (25% of the tax up to 30 days late, 50% from 30 to 60 days, 100% after 60 days, plus interest), from the city's code on Municode (#479).
+- California: Commerce's late hotel visitor tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
