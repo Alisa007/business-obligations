@@ -117,6 +117,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Angels Camp's late lodging tax penalty (10% of the tax), from the city's code on eCode360 (#479).
 - California: late lodging tax penalties for Avalon (10% of the tax, and another 10% if it is still unpaid 30 days later) and Sausalito (5% of the tax or $5, whichever is greater, each month, up to 25% or $25), from each city's code on eCode360 (#479).
 - California: late lodging tax penalties for Woodland (2.5% for the first week, 7.5% more by week four, then another 10%) and Los Banos (10%, then another 10% for each further 30 days), from each city's code on eCode360 (#479).
+- California: late lodging tax penalties for Kerman and La Verne (10% of the tax, and another 10% if it is still unpaid 30 days later), San Pablo (10%) and Wildomar (10%, and another 10% on the first of the next month), from each city's code on eCode360 (#479).
 
 ## [0.26.3] - 2026-12-20
 
