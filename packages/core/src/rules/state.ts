@@ -8,6 +8,7 @@ import { californiaIndustryWageChecks } from "./state-california-industry-wages"
 import { caNonresidentWithholding, employerItems } from "./state-employer";
 import { formationFeeDetails } from "./state-formation-fees";
 import { louisianaIncomeReturns, louisianaSalesTax } from "./state-louisiana";
+import { oregonForeignReport, oregonNonprofitFee, oregonStateChecks } from "./oregon-state-checks";
 import { describeFee, feeCost, penaltyOf } from "../fee";
 import { addDays } from "../iso";
 import { draftSchedule, resolveSchedule } from "../rrule";
@@ -32,13 +33,11 @@ import {
   isUnincorporated,
   sellsGoods,
 } from "../entity";
-
 // The workplace notices and sick-leave pages are the Department of Industrial Relations', not the EDD's.
 const CA_DIR = "California Department of Industrial Relations";
 
 /** Employees or property in the state. */
 const physical = isPhysical;
-
 /** States where the entity physically operates, home state first. */
 const operating = (p: ResolvedProfile) => p.presence.filter(physical);
 
@@ -295,6 +294,9 @@ export const stateRules: Rule[] = [
           const r = reportFor(p, code)!;
           const azLlp = code === "AZ" && p.entityType === "llp";
           const foreign = code !== p.formationState;
+          if (code === "OR" && foreign && p.entityType !== "llp") {
+            return oregonForeignReport(p);
+          }
           const schedule = resolveSchedule(r);
           return {
             title: `${r.title ?? (schedule.frequency === "annual" ? "File Annual Report" : schedule.frequency === "biennial" ? "File Biennial Report" : "File Periodic Report")} (${s.name}${foreign ? ", foreign entity" : ""})`,
@@ -309,6 +311,7 @@ export const stateRules: Rule[] = [
                 : ""),
             ...draftSchedule(r),
             ...feeCost(r),
+            ...(code === "OR" && p.entityType === "nonprofit" ? oregonNonprofitFee : {}),
             ...penaltyOf(r),
             reason: foreign
               ? `Registered as a foreign ${ENTITY_NAMES[p.entityType]} in ${code}`
@@ -353,9 +356,12 @@ export const stateRules: Rule[] = [
             jurisdiction: "state" as const,
             state: x.state,
             authority: s.revenue.name,
-            description: s.entityTaxDetail
-              ? `${s.entityTax}. ${s.entityTaxDetail.summary}. ${entityTaxStatus(p, s.entityTaxDetail)}`
-              : `${s.entityTax}.`,
+            description:
+              x.state === "OR"
+                ? "Check Oregon corporation income or excise tax and use the filing instructions for your tax treatment. Corporate Activity Tax is a separate obligation."
+                : s.entityTaxDetail
+                  ? `${s.entityTax}. ${s.entityTaxDetail.summary}. ${entityTaxStatus(p, s.entityTaxDetail)}`
+                  : `${s.entityTax}.`,
             rrule: "FREQ=YEARLY",
             anchor: "announced",
             cost: VARIES(
@@ -365,7 +371,12 @@ export const stateRules: Rule[] = [
               x.state === "CA" && caEntityTaxReason(p)
                 ? caEntityTaxReason(p)!
                 : `${p.entityType} with ${x.home ? "its principal place of business" : "employees or property"} in ${x.state}`,
-            url: x.state === "CA" ? [...s.links.entityTax, CA_FTB_NEXUS] : s.links.entityTax,
+            url:
+              x.state === "CA"
+                ? [...s.links.entityTax, CA_FTB_NEXUS]
+                : x.state === "OR"
+                  ? ["https://www.oregon.gov/dor/programs/businesses/pages/corp-requirements.aspx"]
+                  : s.links.entityTax,
           },
         ];
       });
@@ -689,6 +700,7 @@ function employerRuleItems(x: Presence, p: ResolvedProfile) {
 }
 
 export const extraStateRules: Rule[] = [
+  oregonStateChecks,
   {
     id: "state.duties",
     description:

@@ -24,6 +24,54 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Susanville late license penalty, 25% that the tax collector may add, from the city code (#479).
 - California: late license penalties for Kerman (10% a month, no maximum stated) and Marysville (10% a month up to 100%), from each city's code (#479).
 - California: Gridley late license penalty, 50% plus 10% per further month up to 100%, from the city code (#479).
+- California: Tulare late license tax penalty, 15% a month up to 90%, from the city code (#479).
+- California: late license penalties for West Covina (up to 100%), Morro Bay (up to 100%) and Corte Madera (up to 50%), from each city's code (#479).
+- California: Yorba Linda late license tax penalty, 10% at 30 days then 10% a month up to 100%, from the city code (#479).
+- California: Placentia late license penalty, 10% then 5% a month up to 50%, from the city code (#479).
+- California: lodging tax late penalties for South Lake Tahoe, Clovis and Costa Mesa (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Elk Grove, Fairfield, Garden Grove and Norwalk (10% plus 10% after 30 days), from each city's code (#479).
+- California: Antioch lodging tax late penalty (10% plus 10% after 30 days), from the city code (#479).
+- California: lodging tax late penalties for Santa Maria, Stockton, Temecula and Torrance (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for El Cajon, Manteca and Folsom (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for South Gate (10% plus 10% per 30 days, no stated maximum) and Lake Forest (same, up to 50%), from each city's code (#479).
+- California: lodging tax late penalties for Upland, Lakewood and Lake Elsinore (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Pleasanton, Turlock, Dublin and Walnut Creek (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Davis and Yorba Linda (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Encinitas, Pico Rivera, Gardena and Santee (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for San Jacinto, Fountain Valley and Yucaipa (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Paramount, Watsonville and Glendora (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Cypress (10% plus 10% after 30 days) and Poway (5% plus 5% by the next month), from each city's code (#479).
+- California: lodging tax late penalties for Lompoc and San Bruno (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Malibu (10% plus 10% after 30 days) and Atascadero ($200 plus 10%, then another 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Carmel-by-the-Sea, Crescent City, Desert Hot Springs and Laguna Beach (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Lawndale, Los Alamitos, Laguna Hills and Lemon Grove, from each city's code (#479).
+- California: Oroville lodging tax late penalty (10% plus 10% after 30 days), from the city code (#479).
+- California: lodging tax late penalties for Susanville, Walnut and Albany (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Bell and Blue Lake (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Calimesa (10% plus 10% after 30 days) and Calistoga (same, plus $20 a month for a late return, up to $100), from each city's code (#479).
+- California: lodging tax late penalties for Dixon, Escalon and Etna (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Fortuna, Foster City and Galt (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Guadalupe, Half Moon Bay and Holtville (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for King City and Lakeport (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Marysville, Millbrae and Mount Shasta (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Oakdale and Pacific Grove (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Rio Dell and Rio Vista (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Sand City, San Dimas and San Juan Bautista (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Trinidad, Waterford and West Hollywood (10% plus 10% after 30 days), from each city's code (#479).
+- California: late license tax penalties for Livermore (25%, 35%, then 50% by month) and Pittsburg (10% a month, up to 50%), from each city's code (#479).
+- California: La Habra late license tax penalty, 10% a month up to 100%, from the city code (#479).
+- California: late license tax penalties for La Puente (25% a month, up to 100%) and Atascadero (50% after a 30-day grace period, then 100%), from each city's code (#479).
+- California: Lemon Grove late business permit tax penalty (25%, then 100% after 60 days), from the city code (#479).
+- California: late license penalties for Angels Camp (10% a month, no stated maximum) and Oakdale (6% after 30 days), from each city's code (#479).
+- California: late license tax penalties for Foster City (10% at 60 days, then 10% a month, up to 100%) and Pacific Grove (25% a month, up to 50%), from each city's code (#479).
+- California: late license tax penalties for Winters (50% at 30 days, then 10% a month, up to 100%) and Signal Hill (10% a month, up to 50%), from each city's code (#479).
+- California: Stanton late business tax penalty (10% a month, up to 50%), from the city code (#479).
+- California: late license penalties for Ukiah (10% a month after 60 days, up to 100%) and Pinole (50%), from each city's fee schedule (#479).
+- California: Mendocino County late business license penalty (50% of the annual fee), from the county code (#479).
+- California: late lodging tax penalties for Huntington Beach, Downey (10%, then another 10% after 30 days) and Burbank (10%, then another 20%), from each city's code (#479).
+- California: late lodging tax penalties for Rancho Cucamonga, Vacaville, Roseville and Carson (10%, then another 10% after 30 days) and Moreno Valley (10% plus interest), from each city's code (#479).
+- California: late lodging tax penalties for Hollister, Morro Bay, Richmond and San Rafael (10%, then another 10% after 30 days), Jurupa Valley (10% plus interest) and Camarillo (10% a month, up to 100%), from each city's code (#479).
+- California: late lodging tax penalties for Oxnard (10%, then another 10% after 30 days), Menifee and Murrieta (10% plus interest) and Laguna Niguel (10% per 30 days, up to 50%), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
