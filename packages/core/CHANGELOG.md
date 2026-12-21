@@ -54,6 +54,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: lodging tax late penalties for Guadalupe, Half Moon Bay and Holtville (10% plus 10% after 30 days), from each city's code (#479).
 - California: lodging tax late penalties for King City and Lakeport (10% plus 10% after 30 days), from each city's code (#479).
 - California: lodging tax late penalties for Marysville, Millbrae and Mount Shasta (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Oakdale and Pacific Grove (10% plus 10% after 30 days), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
