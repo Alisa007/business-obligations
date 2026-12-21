@@ -193,6 +193,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Solana Beach's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Code Publishing (#479).
 - California: late lodging tax penalties for Campbell and Redding (10%, then another 10% after 30 days), from each city's code on Municode (#479).
 - California: Agoura Hills' late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
+- California: late lodging tax penalties for Rosemead and Shasta Lake (10%, then another 10% after 30 days), from each city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
