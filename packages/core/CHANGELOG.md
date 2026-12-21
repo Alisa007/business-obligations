@@ -207,6 +207,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Placentia lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
 - Santa Clara lodging tax now shows its late interest and the 25% penalty for willful or repeated nonpayment, read from the city's code.
 - Palm Desert lodging tax now shows its late penalty (10%) and interest (1% a month) with their caps, read from the city's code.
+- Santa Paula lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
 
 ## [0.26.3] - 2026-12-20
 
