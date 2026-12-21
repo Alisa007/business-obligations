@@ -145,6 +145,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Indio's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on eCode360 (#479).
 - California: Santa Cruz's late business license penalties (new licenses 10% then 20%, renewals 10% after 30 days then 20% after 60), from the city's code on eCode360 (#479).
 - California: Redondo Beach's late business license penalties (20% per 30 days, up to 60% a year), from the city's code on eCode360 (#479).
+- California: Citrus Heights' late business license penalties (50% of the fee for a late application or renewal), from the city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
