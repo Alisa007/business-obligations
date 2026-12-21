@@ -108,6 +108,28 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Kingsburg's late lodging tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
 - California: California City's late lodging tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
 - California: Isleton's late lodging tax penalty (10% of the tax), from the city's code on Municode (#479).
+- California: Pismo Beach's late business tax penalty (5% of the tax on the 15th of each month, up to 50%), from the city's code on American Legal (#479).
+- California: Santa Paula's late business tax penalty (10% of the tax or $10, whichever is greater, then the same each month, up to 50%), from the city's code on American Legal (#479).
+- California: Fairfax's late business license penalty (10% of the fee for each month or part of a month unpaid after 30 days), from the town's code on American Legal (#479).
+- California: Thousand Oaks's late business tax penalty (10% of the tax or $10, whichever is greater, each month, up to the amount of the tax), from the city's code on American Legal (#479).
+- California: late lodging tax penalties for Arroyo Grande and Alturas (10% of the tax, and another 10% if it is still unpaid 30 days later), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Larkspur and Cloverdale (10% of the tax, and another 10% if it is still unpaid 30 days later), Grover Beach (10%, then another 10% for each 30 days unpaid) and Claremont (10% on the first of each month, up to 50%), from each city's code (#479).
+- California: Angels Camp's late lodging tax penalty (10% of the tax), from the city's code on eCode360 (#479).
+- California: late lodging tax penalties for Avalon (10% of the tax, and another 10% if it is still unpaid 30 days later) and Sausalito (5% of the tax or $5, whichever is greater, each month, up to 25% or $25), from each city's code on eCode360 (#479).
+- California: late lodging tax penalties for Woodland (2.5% for the first week, 7.5% more by week four, then another 10%) and Los Banos (10%, then another 10% for each further 30 days), from each city's code on eCode360 (#479).
+- California: late lodging tax penalties for Kerman and La Verne (10% of the tax, and another 10% if it is still unpaid 30 days later), San Pablo (10%) and Wildomar (10%, and another 10% on the first of the next month), from each city's code on eCode360 (#479).
+- California: late lodging tax penalties for Signal Hill (1%, then another 1%), Taft (10% or $10, then the same again), Palo Alto (10%, then another 10%) and Tulare (10%, then another 10% by the end of the second month after the quarter), from each city's code on American Legal (#479).
+- California: late lodging tax penalties for Hemet, El Centro and Pacifica (10% of the tax, and another 10% if it is still unpaid 30 days later), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Hayward and Pomona (10% of the tax, and another 10% if it is still unpaid 30 days later), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Lancaster and Sunnyvale (10% of the tax, and another 10% if it is still unpaid 30 days later) and Santa Ana (10%, another 10% at 30 days and a third at 60 days), from each city's code (#479).
+- California: late lodging tax penalties for Livermore (10% of the tax, and another 10% if it is still unpaid 30 days later) and Chino Hills (10% for each month late, up to 100%), from each city's code (#479).
+- California: Colfax's late lodging tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
+- California: late business license penalties for Sebastopol (25% of the tax on the first day after the due date and 25% each month after, up to 100%) and Jackson (15% of the tax), from each city's code (#479).
+- California: late lodging tax penalties for Newport Beach (10%, then another 10% on the tax plus the first penalty), Napa (10%, then another 10%) and Santa Cruz (10%, then another 15%), from each city's code on eCode360 (#479).
+- California: Ontario's late lodging tax penalty (0.5% of the tax per day for up to 30 days, then another 10%), from the city's code on American Legal (#479).
+- California: San Bernardino's late lodging tax penalty (25% of the tax up to 29 days late, 50% from 30 to 60 days, 100% after 60), from the city's code on American Legal (#479).
+- California: late business license penalties for Alhambra (10% the first month, rising to 100% by the fifth) and South Gate (15%, then 10% every 30 days), from each city's code (#479).
+- California: South Gate's business license note again says opening before a license is issued carries a penalty equal to double the license fees (#479).
 
 ## [0.26.3] - 2026-12-20
 

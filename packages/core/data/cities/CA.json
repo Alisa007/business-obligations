@@ -8561,6 +8561,7 @@
         "authority": "City of Hayward",
         "description": "Use Hayward’s city filing instructions and check your reporting period on the account. The city lists a separate Emergency Services Facilities Tax in addition to transient occupancy tax; use the applicable city instructions for the stay and do not substitute a county return.",
         "sources": [
+          "library-63bf4",
           "haywardca-3df6e"
         ],
         "appliesWhen": {
@@ -8588,7 +8589,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -9729,6 +9732,7 @@
         "authority": "City of Lancaster",
         "description": "Returns are due by the last day of the month after the filing period, and a postmark that day does not count. The city page offers a monthly return but also mentions quarterly filing, and a copy of the city code says quarterly unless a shorter period is set, so check the period on your account. Include the tourism district assessment if the property is in the district.",
         "sources": [
+          "library-f9369",
           "lancaster-b4d30",
           "gocodebook-2ca4c"
         ],
@@ -9757,7 +9761,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-17",
@@ -14144,7 +14150,8 @@
           "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Ontario adds 0.5% of the tax for each day it is late, for up to 30 days, and another 10% of the tax if it is still unpaid after 30 days."
         },
         "verified": {
           "on": "2026-12-10"
@@ -15401,6 +15408,7 @@
         "authority": "City of Pomona",
         "description": "Pomona’s hotel return gives the 20th day of the following month for remitting tax collected that month. Operators of eligible hosted short-term rentals use the city’s separate short-term rental portal for monthly remittances; check the instructions for your operator type.",
         "sources": [
+          "library-3e359",
           "pomonaca-354da",
           "pomonaca-5e78a",
           "pomonaca-34ce8"
@@ -15431,7 +15439,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-12",
@@ -20775,6 +20785,7 @@
         "authority": "City of Santa Ana",
         "description": "For calendar-month reporting, the city Finance Director must receive the city return and payment by the last day of the following month. Report taxable rents and remit the full Hotel Visitors’ Tax collected. This is a Santa Ana city filing, not Orange County’s lodging tax return.",
         "sources": [
+          "library-475f0",
           "corpuslaw-6673d",
           "ccpublicdocs-f08ee"
         ],
@@ -20803,7 +20814,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Santa Ana adds 10% of the unpaid tax when it is late, another 10% if it is still unpaid 30 days later, and a third 10% if it is still unpaid 60 days later."
         },
         "verified": {
           "on": "2026-12-11",
@@ -22614,6 +22626,7 @@
         "authority": "City of Sunnyvale",
         "description": "When you file directly, the city must receive the monthly return and payment by the last day of the following month; a postmark is not enough. File even if no tax is due. The city says Airbnb remits for covered bookings, but hosts using other platforms must handle the city filing.",
         "sources": [
+          "ecode360-9ff05",
           "sunnyvale-1a1a1",
           "sunnyvale-f9eef"
         ],
@@ -22647,7 +22660,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-10",
@@ -23091,10 +23106,11 @@
           "note": "Categories and proration differ; use the current city schedule and the issued certificate."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
+          "basis": "percent",
+          "rate": 10,
+          "percentPerMonth": 10,
+          "min": 10,
+          "note": "Thousand Oaks adds 10% of the business tax or $10, whichever is greater, on the last day of each month after the tax is delinquent, up to the amount of the tax itself."
         },
         "verified": {
           "on": "2026-12-11"
@@ -25065,7 +25081,8 @@
           "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=25"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "San Bernardino adds 25% of the tax if it is paid up to 29 days late, 50% if paid 30 to 60 days late, and 100% if paid after 60 days."
         },
         "verified": {
           "on": "2026-12-10"
@@ -29461,7 +29478,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -31176,8 +31195,8 @@
           "note": "Fees vary by business activity; a gross-receipts tax of $1 per $1,000 above $25,000 applies, capped at $3,000."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city's page says penalties apply but gives no amount: opening before a license is issued carries a penalty equal to double the license fees."
+          "basis": "schedule",
+          "note": "South Gate adds 15% of the license tax on the first day of the month after the due date, and another 10% for every 30 days it stays unpaid after that. Opening before a license is issued carries a penalty equal to double the license fees."
         },
         "verified": {
           "on": "2026-12-11",
@@ -33597,6 +33616,7 @@
         "authority": "City of Livermore",
         "description": "The city FAQ lists quarterly due dates at the end of the following month. Hotels and motels can alternatively remit monthly; the short-term rental portal only accepts quarterly payments. For platform bookings, check the city’s instructions for the host to remit the tax collected.",
         "sources": [
+          "ecode360-00607",
           "livermoreca-5312a"
         ],
         "appliesWhen": {
@@ -33625,7 +33645,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-12",
@@ -34600,7 +34622,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Newport Beach adds 10% of the unpaid tax when it is late, and another 10% of the tax plus that first penalty if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -35005,10 +35028,8 @@
           }
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-page-gives-no-penalty-amount"
-          }
+          "basis": "schedule",
+          "note": "Alhambra adds 10% of the license tax for the first month it is late, then 25%, 50%, 75% and 100% for each month after, with a minimum of $5 or 10%, whichever is greater."
         },
         "verified": {
           "on": "2026-12-10",
@@ -36481,6 +36502,7 @@
         "authority": "City of Chino Hills",
         "description": "Hotels and motels use the city’s monthly assessment return. Use the link on the city tax page to file online, or use one of the other filing methods it lists. Check the reporting period and due date on the city account rather than using a county or Chino form.",
         "sources": [
+          "library-a8ab9",
           "chinohills-42cf5",
           "chinohills-cf726"
         ],
@@ -36509,7 +36531,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Chino Hills adds 10% of the unpaid tax for each month it is late, up to a total of 100% of the tax."
         },
         "verified": {
           "level": "page_only",
@@ -37473,7 +37496,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -38967,6 +38992,7 @@
         "authority": "City of Tulare",
         "description": "File the city return and remit the tax by the last day of the month after each calendar quarter, unless a shorter period is assigned. Use the City of Tulare process, not the county tax form. A final return and payment are due immediately when business ceases.",
         "sources": [
+          "codelibrary-d92b9",
           "codelibrary-83acc",
           "tulare-8eee2"
         ],
@@ -38995,7 +39021,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Tulare adds 10% of the unpaid tax when it is late, and another 10% if it is still unpaid by the last day of the second month after the quarter ends."
         },
         "verified": {
           "on": "2026-12-11",
@@ -41389,7 +41416,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Palo Alto adds 10% of the unpaid tax when it is late, and another 10% of the tax plus that first penalty if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-18",
@@ -43675,7 +43703,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Woodland adds 2.5% of the unpaid tax for the first week it is late and 7.5% more by the fourth week, then another 10% if it is still unpaid after four weeks."
         },
         "verified": {
           "level": "page_only",
@@ -44364,7 +44393,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Santa Cruz adds 10% of the unpaid tax when it is late, and another 15% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-10",
@@ -52550,7 +52580,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Los Banos adds 10% of the unpaid tax when it is late, and another 10% for each further 30 days it stays unpaid."
         },
         "verified": {
           "level": "page_only",
@@ -56265,7 +56296,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -60313,7 +60346,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -62960,8 +62995,8 @@
           "note": "Fees depend on the town business-license tax schedule."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The cited town application does not state one universal late penalty."
+          "basis": "schedule",
+          "note": "Fairfax adds 10% of the license fee for each calendar month, or part of one, that it stays unpaid after the first 30 days."
         },
         "verified": {
           "on": "2026-12-11"
@@ -63378,7 +63413,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Grover Beach adds 10% of the unpaid tax when it is late, and another 10% for each 30 days it stays unpaid after that."
         },
         "verified": {
           "level": "page_only",
@@ -64353,7 +64389,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-11",
@@ -66994,6 +67032,7 @@
         "authority": "City of Pismo Beach Administrative Services Department",
         "description": "Obtain the city business tax certificate for covered work, including temporary activities and contractors based outside the city. A home business must submit its Home Occupation Permit with the application. Annual renewal payment is due October 1; first-year payment is due on the first day you conduct business in the city.",
         "sources": [
+          "codelibrary-7d828",
           "pismobeach-2e3b5",
           "pismobeach-9d1f7",
           "codelibrary-2e042",
@@ -67007,10 +67046,8 @@
           "note": "Fees depend on business type; the city tax period runs October 1 through September 30."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-cited-city-sources-do-not-state"
-          }
+          "basis": "schedule",
+          "note": "Pismo Beach adds 5% of the unpaid license tax on the 15th of each month it stays unpaid, up to a total of 50%."
         },
         "verified": {
           "on": "2026-12-16"
@@ -68072,8 +68109,11 @@
           "note": "The tax varies by business type and applicable city schedule."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city states delinquent payment may apply after January 30 but does not state one universal penalty amount."
+          "basis": "percent",
+          "rate": 10,
+          "percentPerMonth": 10,
+          "min": 10,
+          "note": "Santa Paula adds 10% of the license tax or $10, whichever is greater, when it is over 31 days late, and the same again on the first day of each month after, up to a total of 50% of the tax."
         },
         "verified": {
           "on": "2026-12-16"
@@ -68460,7 +68500,8 @@
           "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=20"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Sausalito adds 5% of the tax or $5, whichever is greater, for the first month it is late and again for each month after, up to 25% of the tax or $25, whichever is greater."
         },
         "verified": {
           "on": "2026-12-10"
@@ -68638,8 +68679,8 @@
           "note": "Fees depend on the applicable business-license classification."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city pages do not state one universal late penalty."
+          "basis": "schedule",
+          "note": "Sebastopol adds 25% of the license tax on the first day after the due date and another 25% each month after, up to a total of 100% of the tax."
         },
         "verified": {
           "on": "2026-12-16"
@@ -70854,7 +70895,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -71376,7 +71419,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10
         },
         "verified": {
           "on": "2026-12-11",
@@ -71759,7 +71803,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -74806,7 +74852,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Claremont adds 10% of the unpaid tax on the first day of each month after the due date, up to a total of 50%."
         },
         "verified": {
           "on": "2026-12-11",
@@ -75287,7 +75334,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-11",
@@ -75615,6 +75664,7 @@
         "authority": "City of Colfax",
         "description": "Collect and remit Colfax’s city lodging tax for taxable hotel or short-term rental stays. Chapter 3.20 also covers booking intermediaries that receive lodging payments. Check the city’s filing instructions and which of your bookings a platform remits; do not use Placer County’s unincorporated return.",
         "sources": [
+          "library-3365e",
           "ca-38c5f0",
           "library-8a334",
           "ca-9be278"
@@ -75645,7 +75695,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -82860,7 +82912,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 15
         },
         "verified": {
           "on": "2026-12-12",
@@ -83011,7 +83064,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -84162,7 +84217,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -87692,7 +87749,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-11",
@@ -92076,7 +92135,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10
         },
         "verified": {
           "level": "page_only",
@@ -93076,7 +93136,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Signal Hill adds 1% of the unpaid tax when it is late, and another 1% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -94444,7 +94505,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Taft adds 10% of the unpaid tax or $10, whichever is greater, when it is late, and the same again if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-11",
@@ -96401,7 +96463,8 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Wildomar adds 10% of the unpaid tax when it is late, and another 10% if it is still unpaid on the first day of the next calendar month."
         },
         "verified": {
           "level": "page_only",
