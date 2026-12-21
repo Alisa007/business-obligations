@@ -1,6 +1,7 @@
 import type { Catalog } from "../../i18n";
 import { stringsOf } from "../messages";
 import labels from "./labels.json";
+import enCaliforniaNotary from "../en/messages/california-notary.json";
 import enCaliforniaSecondhand from "../en/messages/california-secondhand.json";
 import enCaliforniaBodyArt from "../en/messages/california-body-art.json";
 import enCaliforniaSalon from "../en/messages/california-salon.json";
@@ -26,6 +27,7 @@ import oregonBusinessPathways from "./messages/oregon-business-pathways.json";
 import enLocal from "../en/messages/local.json";
 import enLodging from "../en/messages/lodging.json";
 import enLouisianaMontana from "../en/messages/louisiana-montana.json";
+import californiaNotary from "./messages/california-notary.json";
 import californiaSecondhand from "./messages/california-secondhand.json";
 import californiaBodyArt from "./messages/california-body-art.json";
 import californiaSalon from "./messages/california-salon.json";
@@ -149,6 +151,7 @@ export const es: Catalog = {
       [enCaliforniaAutoRepair, californiaAutoRepair],
       [enCaliforniaSalon, californiaSalon],
       [enCaliforniaBodyArt, californiaBodyArt],
+      [enCaliforniaNotary, californiaNotary],
       [enCaliforniaSecondhand, californiaSecondhand],
       [enCaliforniaEmployment, californiaEmployment],
     ),
