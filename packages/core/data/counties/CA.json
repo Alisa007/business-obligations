@@ -3025,8 +3025,9 @@
         "title": "Check air permits for a stationary source in Fresno County",
         "category": "permit",
         "authority": "San Joaquin Valley APCD",
-        "description": "CARB identifies San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "For covered equipment, file the Valley Air District general application and check its list for the applicable equipment forms. Get construction approval before installation or modification. Ask the district about exemptions or registration before choosing a packet.",
         "sources": [
+          "valley-apcd-all-applications",
           "ca-52eed3",
           "ca-3cc860"
         ],
@@ -3040,7 +3041,9 @@
                 "32",
                 "33",
                 "8111",
-                "8123"
+                "8123",
+                "4471",
+                "4571"
               ]
             },
             {
@@ -3059,8 +3062,8 @@
           "frequency": "per_event"
         },
         "verified": {
-          "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19",
+          "level": "check"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -3206,8 +3209,46 @@
       {
         "template": "county-ca-local-air",
         "sources": [
+          "glenn-apcd-application-process",
           "ca-24de5e"
-        ]
+        ],
+        "title": "Check Glenn County’s air permit review and construction authorization",
+        "description": "The district checks completeness within 30 days of receiving the operating permit application and fee. This is not permit approval. Start covered work only with an Authority to Construct, which is valid for two years and can be extended.",
+        "authority": "Glenn County Air Pollution Control District",
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        }
       },
       {
         "id": "local-weights-device-registration",
@@ -4497,8 +4538,46 @@
       {
         "template": "county-ca-local-air-2",
         "sources": [
+          "valley-apcd-all-applications",
           "ca-421bf5"
-        ]
+        ],
+        "description": "For covered equipment, file the Valley Air District general application and check its list for the applicable equipment forms. Get construction approval before installation or modification. Ask the district about exemptions or registration before choosing a packet.",
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "authority": "San Joaquin Valley APCD",
+        "issuer": "district",
+        "schedule": {
+          "frequency": "per_event"
+        }
       },
       {
         "id": "kings-ca.fixed-food-permit",
@@ -5779,8 +5858,9 @@
         "title": "Check air permits for a stationary source in Madera County",
         "category": "permit",
         "authority": "San Joaquin Valley APCD",
-        "description": "CARB identifies San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "For covered equipment, file the Valley Air District general application and check its list for the applicable equipment forms. Get construction approval before installation or modification. Ask the district about exemptions or registration before choosing a packet.",
         "sources": [
+          "valley-apcd-all-applications",
           "ca-52eed3",
           "ca-3cc860"
         ],
@@ -5794,7 +5874,9 @@
                 "32",
                 "33",
                 "8111",
-                "8123"
+                "8123",
+                "4471",
+                "4571"
               ]
             },
             {
@@ -5813,8 +5895,8 @@
           "frequency": "per_event"
         },
         "verified": {
-          "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19",
+          "level": "check"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -6567,11 +6649,13 @@
       },
       {
         "id": "home-occupation",
-        "title": "Check rural home industry rules in unincorporated Mariposa County",
+        "title": "Check which Mariposa County home business rules apply",
         "category": "permit",
         "authority": "Mariposa County Planning Department",
-        "description": "Mariposa County allows a small business on a property through the rural home industry provisions of its zoning ordinance. The owner must live on the property permanently, and special setback and nuisance rules apply. The Planning Department says it cannot formally approve or deny a rural home industry before it is built or operating, but staff can give an opinion on whether a plan would meet the zoning standards. Call Planning to check your property's zoning first. The FAQ does not state a fee.",
+        "description": "Ask Planning which zoning applies. In the Mariposa, Coulterville, Fish Camp and Wawona Town Planning Areas, a home occupation is allowed by permit. Outside those areas, ask whether the parcel qualifies under rural home industry standards; do not use the town pathway by default.",
         "sources": [
+          "mariposa-home-planning-area",
+          "mariposa-town-use-standards",
           "mariposa-faq"
         ],
         "appliesWhen": {
@@ -6586,11 +6670,65 @@
           "basis": "not_stated"
         },
         "verified": {
-          "level": "page_only",
-          "on": "2026-12-17"
+          "on": "2026-12-19",
+          "level": "check"
         },
         "obligationType": "zoning",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "lodging-tax-return",
+        "title": "File Mariposa County lodging tax monthly",
+        "description": "File monthly, even with no rentals. The occupancy tax is 12% for stays under 30 days. The county lists a separate 1.5% tourism assessment for bed-and-breakfasts and hotels or motels; check the county return for your class of lodging.",
+        "category": "filing",
+        "authority": "Mariposa County Tax Collector",
+        "sources": [
+          "mariposa-tax-return-collect"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        }
+      },
+      {
+        "id": "lodging-planning-certificate",
+        "title": "Get Mariposa County’s lodging certificate before renting",
+        "description": "Ask County Planning for the certificate before renting. Vacation rentals and bed-and-breakfasts need an application and inspections. This approval comes before the separate tax return; consult Planning for the correct packet for your type of lodging.",
+        "category": "permit",
+        "authority": "Mariposa County Planning Department",
+        "sources": [
+          "mariposa-lodging-planning",
+          "mariposa-home-planning-area",
+          "mariposa-tax-return-collect"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        }
       }
     ]
   },
@@ -7021,8 +7159,9 @@
         "title": "Check air permits for a stationary source in Merced County",
         "category": "permit",
         "authority": "San Joaquin Valley APCD",
-        "description": "CARB identifies San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "For covered equipment, file the Valley Air District general application and check its list for the applicable equipment forms. Get construction approval before installation or modification. Ask the district about exemptions or registration before choosing a packet.",
         "sources": [
+          "valley-apcd-all-applications",
           "ca-52eed3",
           "ca-3cc860"
         ],
@@ -7036,7 +7175,9 @@
                 "32",
                 "33",
                 "8111",
-                "8123"
+                "8123",
+                "4471",
+                "4571"
               ]
             },
             {
@@ -7055,8 +7196,8 @@
           "frequency": "per_event"
         },
         "verified": {
-          "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19",
+          "level": "check"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -12642,8 +12783,9 @@
         "title": "Check air permits for a stationary source in San Joaquin County",
         "category": "permit",
         "authority": "San Joaquin Valley APCD",
-        "description": "CARB identifies San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "For covered equipment, file the Valley Air District general application and check its list for the applicable equipment forms. Get construction approval before installation or modification. Ask the district about exemptions or registration before choosing a packet.",
         "sources": [
+          "valley-apcd-all-applications",
           "ca-52eed3",
           "ca-3cc860"
         ],
@@ -12657,7 +12799,9 @@
                 "32",
                 "33",
                 "8111",
-                "8123"
+                "8123",
+                "4471",
+                "4571"
               ]
             },
             {
@@ -12676,8 +12820,8 @@
           "frequency": "per_event"
         },
         "verified": {
-          "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19",
+          "level": "check"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -12855,8 +12999,46 @@
         "template": "county-ca-local-air",
         "id": "san-luis-obispo.local-air",
         "sources": [
-          "slocleanair-e5a80"
-        ]
+          "slo-apcd-current-forms",
+          "slo-apcd-current-fees"
+        ],
+        "title": "Use San Luis Obispo County’s combined air permit application",
+        "description": "For covered new or modified equipment, submit the combined construction/operating application and the equipment supplements. The FY 2026–27 filing fee is $421; evaluation and operating fees are separate.",
+        "authority": "San Luis Obispo County Air Pollution Control District",
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        }
       },
       {
         "id": "cottage-food-application",
@@ -13768,8 +13950,46 @@
         "template": "county-ca-local-air",
         "id": "santa-barbara.local-air",
         "sources": [
+          "sb-apcd-application-forms",
           "ourair-9fc0b"
-        ]
+        ],
+        "title": "Use Santa Barbara County’s base air form and equipment supplement",
+        "description": "Start with APCD-01 and the appropriate equipment form. If another agency is leading environmental review, APCD-01 says the district will wait for that agency to deem its application complete before deeming the air application complete.",
+        "authority": "Santa Barbara County Air Pollution Control District",
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        }
       },
       {
         "id": "business-license",
@@ -16115,8 +16335,47 @@
       {
         "template": "county-ca-local-air-2",
         "sources": [
-          "sonomacounty-6b67b"
-        ]
+          "sonoma-air-parcel-district",
+          "sonoma-bay-area-district"
+        ],
+        "title": "Find your Sonoma County air district by address",
+        "description": "Look up the facility address before applying. Northern Sonoma County APCD and the Bay Area Air District cover different parts of Sonoma County; Santa Rosa, Petaluma and Sonoma are in the Bay Area district. Ask the district about stationary equipment and exemptions.",
+        "authority": "Northern Sonoma County APCD or Bay Area Air District",
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "31",
+                "32",
+                "33",
+                "8111",
+                "8123",
+                "4471",
+                "4571"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "stationary-source",
+                "air-emissions",
+                "industrial-manufacturing",
+                "commercial-generator"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        },
+        "issuer": "district"
       },
       {
         "id": "local-cottage-food",
@@ -16481,8 +16740,9 @@
         "title": "Check air permits for a stationary source in Stanislaus County",
         "category": "permit",
         "authority": "San Joaquin Valley APCD",
-        "description": "CARB identifies San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "For covered equipment, file the Valley Air District general application and check its list for the applicable equipment forms. Get construction approval before installation or modification. Ask the district about exemptions or registration before choosing a packet.",
         "sources": [
+          "valley-apcd-all-applications",
           "ca-52eed3",
           "ca-3cc860"
         ],
@@ -16496,7 +16756,9 @@
                 "32",
                 "33",
                 "8111",
-                "8123"
+                "8123",
+                "4471",
+                "4571"
               ]
             },
             {
@@ -16515,8 +16777,8 @@
           "frequency": "per_event"
         },
         "verified": {
-          "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19",
+          "level": "check"
         },
         "obligationType": "air_permit",
         "issuer": "district"
@@ -17094,6 +17356,33 @@
           "on": "2026-12-16"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "lodging-tax-return",
+        "title": "File Trinity County’s quarterly lodging tax return",
+        "description": "File even with zero receipts. The tax is 5%. Unless assigned a different period, file by the last day of the month after each quarter, or the next business day after a weekend or holiday. Use a timely postmark or deliver by 4 p.m.",
+        "category": "filing",
+        "authority": "Trinity County Treasurer-Tax Collector",
+        "sources": [
+          "trinity-current-tot-return",
+          "trinity-current-tot-code"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2026-12-19",
+          "level": "check"
+        }
       }
     ]
   },
@@ -17340,8 +17629,9 @@
         "title": "Check air permits for a stationary source in Tulare County",
         "category": "permit",
         "authority": "San Joaquin Valley APCD",
-        "description": "CARB identifies San Joaquin Valley APCD as serving this county. Before constructing or operating equipment that emits air pollutants, confirm the facility address, district rules, permit exemptions and any Authority to Construct or Permit to Operate. A business industry code alone does not establish a permit obligation.",
+        "description": "For covered equipment, file the Valley Air District general application and check its list for the applicable equipment forms. Get construction approval before installation or modification. Ask the district about exemptions or registration before choosing a packet.",
         "sources": [
+          "valley-apcd-all-applications",
           "ca-52eed3",
           "ca-3cc860"
         ],
@@ -17355,7 +17645,9 @@
                 "32",
                 "33",
                 "8111",
-                "8123"
+                "8123",
+                "4471",
+                "4571"
               ]
             },
             {
@@ -17374,8 +17666,8 @@
           "frequency": "per_event"
         },
         "verified": {
-          "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-19",
+          "level": "check"
         },
         "obligationType": "air_permit",
         "issuer": "district"
