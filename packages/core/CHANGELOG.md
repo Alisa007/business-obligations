@@ -104,6 +104,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Hawaiian Gardens's late lodging tax penalty (20% of the tax, and another 20% if it is still unpaid 30 days later), from the city's code on Municode (#479).
 - California: Mendota's late lodging tax penalty (25% of the tax up to 30 days late, 50% from 30 to 60 days, 100% after 60 days, plus interest), from the city's code on Municode (#479).
 - California: Commerce's late hotel visitor tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
+- California: late lodging tax penalties for Azusa (10% of the tax, and another 10% if it is still unpaid 30 days later) and Gustine (5% of the tax for each month late, up to 25%), from each city's code on Municode (#479).
+- California: Kingsburg's late lodging tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
+- California: California City's late lodging tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
+- California: Isleton's late lodging tax penalty (10% of the tax), from the city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 

@@ -6,10 +6,15 @@
  * Adding a condition on a new activity means adding it here.
  */
 export const ACTIVITIES = [
+  "dre-broker",
+  "dre-corporate-brokerage",
+  "dre-mortgage-origination",
+  "dre-salesperson",
   "garment-brand-guarantor",
   "garment-contractor",
   "garment-manufacturing",
   "notarial-services",
+  "prepaid-rental-listing-service",
   "salon-personal-service-permit",
   "salon-pedicure-equipment",
   "salon-establishment-owner",

@@ -665,7 +665,7 @@ function dutyPlaces(p: ResolvedProfile): Presence[] {
   }
   return states;
 }
-const homeOnlyCA = /^ca\.(?:weights-measures-|bar-|(?:salon|body-art|pawn|notary|cfm|garment)-audit-)/;
+const homeOnlyCA = /^ca\.(?:weights-measures-|bar-|(?:salon|body-art|pawn|notary|cfm|garment|dre)-audit-)/;
 function californiaDutyFilter(it: { id: string }, x: Presence, p: ResolvedProfile): boolean {
   if (x.state !== "CA") {
     return true;
