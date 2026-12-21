@@ -62,6 +62,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: La Habra late license tax penalty, 10% a month up to 100%, from the city code (#479).
 - California: late license tax penalties for La Puente (25% a month, up to 100%) and Atascadero (50% after a 30-day grace period, then 100%), from each city's code (#479).
 - California: Lemon Grove late business permit tax penalty (25%, then 100% after 60 days), from the city code (#479).
+- California: late license penalties for Angels Camp (10% a month, no stated maximum) and Oakdale (6% after 30 days), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
