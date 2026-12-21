@@ -15,6 +15,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late license tax penalties for Desert Hot Springs (10% a month up to 100%) and Mill Valley (10% a month up to 50%), from each city's code (#479).
 - California: late license tax penalties for Clovis (25%), Santa Rosa (15% plus 0.84% monthly interest) and Buena Park (10%, 25%, 50% tiers plus 1% monthly interest), from each city's code (#479).
 - California: late license tax penalties for Newport Beach (25% a month up to 50%) and Bellflower (25% a month up to 100%), from each city's code (#479).
+- California: late license penalties for Lake Elsinore (25% to 100% in monthly steps), Lynwood (10% a month up to 50%) and Pico Rivera (10% per 30 days, no maximum stated), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
