@@ -773,6 +773,67 @@
         },
         "obligationType": "air_permit",
         "issuer": "district"
+      },
+      {
+        "id": "lodging-tot-dec26",
+        "title": "File Alpine County’s quarterly lodging tax",
+        "category": "filing",
+        "authority": "Alpine County Community Development",
+        "description": "File with Community Development by the last day of the month after the quarter, even with no tax due. The tax is 14%. Use the current multi-property worksheet if applicable.",
+        "sources": [
+          "alpine-lodging-tot-dec26-1",
+          "alpine-lodging-tot-dec26-2"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
+      },
+      {
+        "id": "lodging-str-dec26",
+        "title": "Check Alpine County’s residential short-term rental license",
+        "category": "permit",
+        "authority": "Alpine County Community Development",
+        "description": "For covered residential rentals, owners need a separate license for each property before advertising or renting. The rules exempt up to five nights a year or one bedroom in an owner-occupied home for at most three guests; applicable lodging tax still applies.",
+        "sources": [
+          "alpine-lodging-str-dec26-1",
+          "alpine-lodging-str-dec26-2"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       }
     ]
   },
@@ -1891,6 +1952,36 @@
         },
         "obligationType": "zoning",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "lodging-tot-dec26",
+        "title": "File Colusa County’s quarterly lodging tax",
+        "category": "filing",
+        "authority": "Colusa County Tax Collector",
+        "description": "The county ordinance sets a 4% tax. File and remit by month-end after each quarter unless assigned a shorter period. File and pay immediately if the business closes. This is the county rule, not the City of Colusa rule.",
+        "sources": [
+          "colusa-lodging-tot-dec26-1"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       }
     ]
   },
@@ -3345,6 +3436,36 @@
         },
         "description": "Check project zoning with Glenn County Planning before submitting a building permit to the County Building Division.",
         "authority": "Glenn County Building Division"
+      },
+      {
+        "id": "lodging-tot-dec26",
+        "title": "File Glenn County’s quarterly lodging tax",
+        "category": "filing",
+        "authority": "Glenn County Tax Collector",
+        "description": "The county code sets a 5% tax. File and remit by month-end after each calendar quarter unless the Tax Collector assigns a shorter period. The return and payment are due immediately on closure.",
+        "sources": [
+          "glenn-lodging-tot-dec26-1"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       }
     ]
   },
@@ -4889,6 +5010,37 @@
         },
         "obligationType": "zoning",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "lodging-tot-dec26",
+        "title": "File Lake County’s joint lodging tax return",
+        "category": "filing",
+        "authority": "Lake County Treasurer-Tax Collector",
+        "description": "File quarterly even when nothing is due. The joint form lists 9% lodging tax and a separate 2.5% tourism assessment. The form and ordinance describe different due dates; confirm the deadline for your period before filing.",
+        "sources": [
+          "lake-lodging-tot-dec26-1",
+          "lake-lodging-tot-dec26-2"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       }
     ]
   },
@@ -5073,6 +5225,37 @@
         },
         "description": "Use Lassen County’s online building portal for electrical, mechanical, plumbing or roofing permits. Use the county application instructions for other work.",
         "authority": "Lassen County Building Division"
+      },
+      {
+        "id": "lodging-tot-dec26",
+        "title": "File Lassen County’s quarterly lodging tax",
+        "category": "filing",
+        "authority": "Lassen County Tax Collector",
+        "description": "The tax for lodging in unincorporated Lassen is 10%. File and remit by the last day of the month after each calendar quarter. File and pay immediately if the business closes.",
+        "sources": [
+          "lassen-lodging-tot-dec26-1",
+          "lassen-lodging-tot-dec26-2"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       }
     ]
   },
@@ -15271,6 +15454,66 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "lodging-tot-dec26",
+        "title": "File Sierra County’s quarterly lodging tax",
+        "category": "filing",
+        "authority": "Sierra County Treasurer-Tax Collector",
+        "description": "The tax is 12.5% on covered lodging and camping. File quarterly even at zero, usually by month-end after each quarter; follow any different period assigned by the Tax Collector.",
+        "sources": [
+          "sierra-lodging-tot-dec26-1",
+          "sierra-lodging-tot-dec26-2"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
+      },
+      {
+        "id": "lodging-str-dec26",
+        "title": "Check Sierra County’s residential short-term rental permit",
+        "category": "permit",
+        "authority": "Sierra County Planning Department",
+        "description": "Get the permit before listing a covered residential rental. Planning lists $345.50 for a standard initial permit and $183 to renew for three years; extra reviews may cost more. Keep lodging-tax registration and property taxes current. This is not Loyalton’s process.",
+        "sources": [
+          "sierra-lodging-str-dec26-1"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "zoning",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       }
     ]
   },
@@ -17158,6 +17401,36 @@
           "on": "2026-12-16"
         },
         "obligationType": "hazardous_materials"
+      },
+      {
+        "id": "lodging-tot-dec26",
+        "title": "File Tehama County’s quarterly lodging tax online",
+        "category": "filing",
+        "authority": "Tehama County Treasurer-Tax Collector",
+        "description": "The tax is 8% for covered stays of 30 days or less. File a quarterly return in the county portal even if a booking platform remits the tax for you.",
+        "sources": [
+          "tehama-lodging-tot-dec26-1"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       }
     ]
   },
@@ -19119,6 +19392,37 @@
         },
         "obligationType": "zoning",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "lodging-tot-dec26",
+        "title": "File Yuba County’s quarterly lodging tax",
+        "category": "filing",
+        "authority": "Yuba County Treasurer-Tax Collector",
+        "description": "Register annually and file quarterly using the county’s current forms. The tax is 10%; stays of 30 consecutive days or more are exempt. The county says not to collect the separate tourism assessment while it remains inactive.",
+        "sources": [
+          "yuba-lodging-tot-dec26-1",
+          "yuba-lodging-tot-dec26-2"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-19"
+        }
       }
     ]
   }
