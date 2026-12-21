@@ -76,6 +76,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Livingston and Gridley, from each city's code (#479).
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Red Bluff and Fullerton, from each city's code (#479).
 - California: Chico's late lodging tax penalty (10% a month, 15% for a repeat, up to 50%, plus 1% interest a month), from its municipal code (#479).
+- California: Concord's late lodging tax penalty (10%, then another 10% after 30 days), from the city's lodging tax page citing its code (#479).
 
 ## [0.26.3] - 2026-12-20
 
