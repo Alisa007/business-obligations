@@ -235,17 +235,47 @@
           "on": "2026-12-20",
           "level": "page_only"
         }
+      },
+      {
+        "id": "food-cart-site-review",
+        "title": "Check Gresham food cart site approval",
+        "category": "permit",
+        "authority": "City of Gresham Urban Design and Planning",
+        "description": "Gresham’s code requires site approval for food carts staying more than four hours; confirm a stay of exactly four hours with Planning. Type I usually covers one or two carts on a developed site; Type II covers larger pods or new driveways. Fire, business and county health licenses are separate.",
+        "sources": ["or-gresham-cart-code", "or-gresham-cart-zoning"],
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        },
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "food-truck",
+            "food-cart",
+            "mobile-food",
+            "mobile-food-vending",
+            "mobile-food-facility"
+          ]
+        }
       }
     ]
   },
   {
     "name": "Hillsboro",
-    "counties": ["Washington"],
+    "counties": [
+      "Washington"
+    ],
     "status": "rules",
     "verified": {
       "on": "2026-10-18"
     },
-    "sources": ["hillsboroorego-bd571"],
+    "sources": [
+      "hillsboroorego-bd571"
+    ],
     "idPrefix": "hillsboro",
     "items": [
       {
@@ -254,7 +284,9 @@
         "category": "license",
         "authority": "City of Hillsboro Finance Department",
         "description": "A general business license is required for any business operating in Hillsboro; it renews annually on its anniversary with a notice during the month it expires and a 30-day grace period. Renewals are not paid online.",
-        "sources": ["hillsboroorego-bd571"],
+        "sources": [
+          "hillsboroorego-bd571"
+        ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued",
@@ -269,6 +301,33 @@
           "note": {
             "ref": "the-city-s-published-pages-for-this-item"
           }
+        }
+      },
+      {
+        "id": "short-term-rental-approval",
+        "title": "Check Hillsboro short-term rental approval",
+        "category": "permit",
+        "authority": "City of Hillsboro Planning",
+        "description": "For stays of fewer than 31 consecutive days, apply through city planning. Partial-dwelling rentals follow an owner-on-site, primary-residence pathway. Full-dwelling rentals use a different land use approval. The business license and lodging tax are separate.",
+        "sources": [
+          "or-hillsboro-str"
+        ],
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        },
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-vacation-rental",
+            "vacation-rental",
+            "home-sharing"
+          ]
         }
       }
     ]
@@ -366,22 +425,13 @@
     ],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-20"
     },
     "sources": [
-      "sos-84134"
+      "or-beaverton-license"
     ],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
     "idPrefix": "beaverton",
     "items": [
-      {
-        "template": "city-local-licenses",
-        "sources": [
-          "sos-84134"
-        ]
-      },
       {
         "id": "food-cart-approval",
         "title": "Check Beaverton food cart and pod approvals",
@@ -409,25 +459,126 @@
           "on": "2026-12-20",
           "level": "page_only"
         }
+      },
+      {
+        "id": "business-license",
+        "title": "Get and renew the Beaverton business license",
+        "category": "license",
+        "authority": "City of Beaverton Finance",
+        "description": "Get a license if you do business in the city unless exempt. A license expires December 31; the annual license fee is due January 31. The first-year fee is halved for new businesses starting after June 30. Beaverton accepts the Metro construction and landscaping license for eligible work.",
+        "sources": [
+          "or-beaverton-license"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        }
       }
     ]
   },
   {
     "name": "Medford",
-    "counties": ["Jackson"],
+    "counties": [
+      "Jackson"
+    ],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-20"
     },
-    "sources": ["sos-84134"],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
+    "sources": [
+      "or-medford-license",
+      "or-medford-renewal"
+    ],
     "idPrefix": "medford-or",
     "items": [
       {
-        "template": "city-local-licenses",
-        "sources": ["sos-84134"]
+        "id": "business-license",
+        "title": "Get and renew the Medford business license",
+        "category": "license",
+        "authority": "City of Medford Licensing",
+        "description": "Pay by the first day of doing business in Medford. Renew by the first day of that same month each year. The city bases its standard fee on employee count; a separate $100 rate applies to businesses based outside city limits that do business in Medford. Check exemptions and the home-based agreement when your premises are in the city.",
+        "sources": [
+          "or-medford-license",
+          "or-medford-renewal"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        },
+        "unless": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-vacation-rental",
+            "vacation-rental",
+            "home-sharing"
+          ]
+        }
+      },
+      {
+        "id": "lodging-tax",
+        "title": "Check Medford lodging tax registration and monthly returns",
+        "category": "filing",
+        "authority": "City of Medford Finance",
+        "description": "Register within 15 calendar days of starting lodging operations. File and pay by the last day of the following month, even if you had no revenue. Check who collects tax on platform bookings. City filing is separate from Oregon lodging tax.",
+        "sources": [
+          "or-medford-lodging",
+          "or-medford-lodging-register",
+          "or-medford-lodging-return"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        },
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "hotel",
+            "lodging",
+            "short-term-rental",
+            "short-term-vacation-rental",
+            "vacation-rental",
+            "home-sharing"
+          ]
+        }
+      },
+      {
+        "id": "vacation-rental-license",
+        "title": "Get the Medford vacation rental license",
+        "category": "license",
+        "authority": "City of Medford Licensing",
+        "description": "For a short-term rental in Medford, submit the city business license application with the fire safety affidavit and vacation rental agreement. Post the Good Neighbor Guidelines at the property and give them to renters. This is the specialty business license, not a second general license.",
+        "sources": [
+          "or-medford-vacation-rental"
+        ],
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        },
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "short-term-rental",
+            "short-term-vacation-rental",
+            "vacation-rental",
+            "home-sharing"
+          ]
+        }
       }
     ]
   },
@@ -491,22 +642,14 @@
     ],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-20"
     },
     "sources": [
-      "sos-84134"
+      "or-tigard-license",
+      "or-tigard-license-code"
     ],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
     "idPrefix": "tigard",
     "items": [
-      {
-        "template": "city-local-licenses",
-        "sources": [
-          "sos-84134"
-        ]
-      },
       {
         "id": "food-cart-approval",
         "title": "Check Tigard food cart site approval",
@@ -529,6 +672,24 @@
         },
         "schedule": {
           "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-20",
+          "level": "page_only"
+        }
+      },
+      {
+        "id": "business-license",
+        "title": "Get and renew the Tigard business license",
+        "category": "license",
+        "authority": "City of Tigard",
+        "description": "Get a license if you do business in Tigard unless exempt. Apply to renew by December 31 so you may keep operating while the renewal is pending. Renewal fees are due January 1; new businesses starting after January 1 pay the fee within one month of commencing business. A fee waiver is not necessarily a license exemption.",
+        "sources": [
+          "or-tigard-license",
+          "or-tigard-license-code"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
         },
         "verified": {
           "on": "2026-12-20",

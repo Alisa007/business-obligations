@@ -192,8 +192,16 @@ export function compactLocalData(root: string): Plugin {
         { filter: /[\\/]data[\\/](duties|employers|industries)[\\/][A-Z]{2}\.json$/ },
         async ({ path: file }) => {
           const data = JSON.parse(await readFile(file, "utf8")) as unknown;
+          const dense = JSON.stringify(data);
+          const plain = js(dense);
+          // Use the same lossless key packing only for large standalone state tables and only when it reduces gzip.
+          const packed = dense.length >= 120_000 ? compactJsonKeys(data, dense) : plain;
+          const payload =
+            packed !== plain && gzipSync(packed).length < gzipSync(plain).length ? packed : plain;
+          // The packed key-expansion call must be inside the pure boundary, not an argument to it.
+          const decode = payload === plain ? `JSON.parse(${plain})` : `(() => JSON.parse(${payload}))()`;
           return {
-            contents: `export default /* @__PURE__ */ JSON.parse(${js(JSON.stringify(data))});`,
+            contents: `export default /* @__PURE__ */ ${decode};`,
             loader: "js",
           };
         },

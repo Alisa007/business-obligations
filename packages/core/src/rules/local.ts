@@ -652,6 +652,32 @@ export const localRules: Rule[] = [
           reason: "Business is home-based",
         };
       }
+      const oregonHomeCity =
+        p.state === "OR" && unincorporatedLocation(p) !== true
+          ? findCity(p.state, p.city, p.county)
+          : undefined;
+      if (oregonHomeCity?.counties.some((county) => normalizeCounty(county) === normalizeCounty(p.county))) {
+        if (oregonHomeCity.city === "Bend" || oregonHomeCity.city === "Beaverton") {
+          const bend = oregonHomeCity.city === "Bend";
+          return {
+            title: bend ? "Check Bend home business zoning" : "Check Beaverton home business zoning",
+            category: "permit",
+            jurisdiction: "city",
+            state: p.state,
+            authority: "Local planning and zoning department",
+            description: bend
+              ? "Class A home businesses with no on-site staff from outside the home and no customer visits do not need land use approval if they meet the city standards. Class B and C businesses need Type I and II approval, respectively. Those two classes cannot share a site with a Type II short-term rental."
+              : "Check residential zoning and whether you need a home occupation permit. The answer depends on the type of business and activity at the home. This review is separate from the city business license.",
+            frequency: "once",
+            kind: "prompt",
+            verificationLevel: "page_only",
+            url: bend
+              ? ["https://bend.municipal.codes/BDC/3.6.200#N"]
+              : ["https://beavertonoregon.gov/business-licenses"],
+            reason: "Business is home-based",
+          };
+        }
+      }
       const url = stateInfo(p.state).local.url;
       if (p.state === "CA") {
         const city = findCity(p.state, p.city, p.county)?.city;
