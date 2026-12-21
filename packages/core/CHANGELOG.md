@@ -94,6 +94,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Cudahy's late lodging tax penalty (10%, then another 10% after 30 days), read from the city's code on its official code site, which is now cited as a source (#479).
 - California: Hawthorne's late lodging tax penalty (12% a month, plus 0.5% interest a month), as stated on the city's transient occupancy tax FAQ, which is now cited as a source (#479).
 - California: late business tax penalties for Clovis (25% of an unpaid installment, plus interest) and Imperial Beach (25% of the license tax after the 30th day of the month after it is due), from each city's code (#479).
+- California: Whittier's late lodging tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
