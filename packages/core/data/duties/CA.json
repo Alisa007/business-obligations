@@ -5049,5 +5049,203 @@
       "on": "2026-12-21",
       "level": "check"
     }
+  },
+  {
+    "id": "pawn-audit-dealer-license",
+    "title": "Check the California secondhand dealer license with local licensing",
+    "category": "license",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "If your business engages in covered purchases, trades, consignments or auctions of used tangible goods, apply through your local police or sheriff licensing agency. That agency coordinates the state background check and license number. Ordinary resale classification alone does not establish coverage, and taking goods as security for a loan requires the separate pawnbroker license.",
+    "sources": [
+      "pawn-audit-unit"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "secondhand-dealer"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-transaction-filing",
+    "title": "Report covered California secondhand transactions through CAPSS",
+    "category": "filing",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "Report covered ordinary used goods received or purchased through CAPSS daily or by the next business day, excluding weekends and holidays. Check coverage for purchases, trade-ins, pawn, consignment and items accepted for auction. A local license application is not the transaction report.",
+    "sources": [
+      "pawn-audit-report",
+      "pawn-audit-unit"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "secondhand-dealer",
+        "pawnbroker"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-handheld-update",
+    "title": "Complete missing CAPSS identifiers for covered handheld electronics",
+    "category": "filing",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "For a covered handheld electronic device with no required identifier available at the initial reporting deadline, file the initial report on time. Update it with the applicable manufacturer identifier as soon as reasonably possible and no later than 10 working days after receiving or buying the device.",
+    "sources": [
+      "pawn-audit-report"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "secondhand-handheld-electronics"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-report-correction",
+    "title": "Correct a California CAPSS report after an error notice",
+    "category": "filing",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "When the California Department of Justice notifies you of an error or omission in a CAPSS report, use the three-business-day correction period counted from that notice. This is not an extension of the original reporting deadline.",
+    "sources": [
+      "pawn-audit-report"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "secondhand-dealer",
+        "pawnbroker"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-holding",
+    "title": "Check the California hold before disposing of covered secondhand goods",
+    "category": "recordkeeping",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "For covered ordinary secondhand goods, the general seven-day holding period starts when acquisition is reported through CAPSS, not on the purchase date. Keep the items available for inspection and check any applicable statutory exception or separate hold with the licensing authority.",
+    "sources": [
+      "pawn-audit-doj-faq",
+      "pawn-audit-hold"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "secondhand-dealer"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-education",
+    "title": "Complete California pawnbroker education for application or renewal",
+    "category": "license",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "For the requirement effective January 1, 2026, complete at least eight hours of approved prelicensing education or eight hours of continuing education for renewal. Submit the council-issued certificate to the licensing agency. The current law schedules this requirement to end January 1, 2029.",
+    "sources": [
+      "pawn-audit-education"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "pawnbroker"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-bond",
+    "title": "File the separate California pawnbroker license bond",
+    "category": "license",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "For issuance or renewal, file the required two-year nonrevocable $20,000 surety bond with the licensing authority. Use an admitted surety in favor of the State of California. This is different from the separate financial resources test for initial licensure.",
+    "sources": [
+      "pawn-audit-bond",
+      "pawn-audit-doj-faq"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "pawnbroker"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-capital",
+    "title": "Document California pawnbroker financial resources before initial licensure",
+    "category": "license",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "For each proposed licensed business, check Financial Code section 21304. It generally requires proof of $100,000 in available liquid assets, excluding real estate, with a California CPA-reviewed financial statement, or an allowed $100,000 bond or statutory deposit. This requirement is separate from the $20,000 license bond.",
+    "sources": [
+      "pawn-audit-capital",
+      "pawn-audit-doj-faq"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "pawnbroker"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
   }
 ]

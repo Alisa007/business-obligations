@@ -12884,6 +12884,60 @@
           "on": "2026-12-21",
           "level": "check"
         }
+      },
+      {
+        "id": "pawn-audit-sd-fixed-license",
+        "title": "Use the San Diego Sheriff’s dealer license for an unincorporated location",
+        "category": "license",
+        "authority": "San Diego County Sheriff’s License Division",
+        "description": "For a covered business located in unincorporated San Diego County, apply to the Sheriff and show a fixed place of business there. The Sheriff’s current fee schedule lists $697 for a new dealer license and $659 for renewal. An incorporated city location does not use this county route.",
+        "sources": [
+          "pawn-audit-sd-rules",
+          "pawn-audit-sd-permit"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "secondhand-dealer",
+            "pawnbroker"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "pawn-audit-sd-recordkeeping",
+        "title": "Keep three years of San Diego County dealer reports",
+        "category": "recordkeeping",
+        "authority": "San Diego County Sheriff’s License Division",
+        "description": "For covered shops in unincorporated San Diego County, keep a copy of the daily secondhand transaction reports for three years under county section 21.705 and make them available for authorized inspection. Retention is separate from sending the state CAPSS report.",
+        "sources": [
+          "pawn-audit-sd-rules",
+          "pawn-audit-sd-permit"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "secondhand-dealer",
+            "pawnbroker"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "requiresUnincorporatedLocation": true
       }
     ]
   },

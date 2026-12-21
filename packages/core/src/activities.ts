@@ -207,6 +207,8 @@ export const ACTIVITIES = [
   "right-of-way-work",
   "rv-park",
   "sales-commissions",
+  "secondhand-dealer",
+  "secondhand-handheld-electronics",
   "sell-alcohol",
   "serve-alcohol",
   "smog-check-inspector",
