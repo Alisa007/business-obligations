@@ -142,6 +142,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Petaluma's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code (#479).
 - California: late lodging tax penalties for Citrus Heights (10%, then another 10% after 30 days) and La Mesa (10%, then another 10% after 30 days once the city sends notice), from each city's code on Municode (#479).
 - California: Orange's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on eCode360 (#479).
+- California: Indio's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on eCode360 (#479).
 
 ## [0.26.3] - 2026-12-20
 

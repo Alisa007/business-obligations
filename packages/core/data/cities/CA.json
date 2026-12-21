@@ -29031,6 +29031,7 @@
         "authority": "City of Indio",
         "description": "File the city lodging tax return by the last day of the month after the reporting month. Hotels, motels and timeshares use the city’s lodging reporting forms. Short-term rental permit holders use the separate city reporting path and report every month even with no revenue. Check how to report amounts a booking platform already remitted.",
         "sources": [
+          "ecode360-3ef90",
           "indio-d31e0",
           "indio-eac09"
         ],
@@ -29062,7 +29063,9 @@
           "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-10"
