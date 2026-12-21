@@ -50,6 +50,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: lodging tax late penalties for Bell and Blue Lake (10% plus 10% after 30 days), from each city's code (#479).
 - California: lodging tax late penalties for Calimesa (10% plus 10% after 30 days) and Calistoga (same, plus $20 a month for a late return, up to $100), from each city's code (#479).
 - California: lodging tax late penalties for Dixon, Escalon and Etna (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Fortuna, Foster City and Galt (10% plus 10% after 30 days), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
