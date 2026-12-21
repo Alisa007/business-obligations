@@ -17,6 +17,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late license tax penalties for Newport Beach (25% a month up to 50%) and Bellflower (25% a month up to 100%), from each city's code (#479).
 - California: late license penalties for Lake Elsinore (25% to 100% in monthly steps), Lynwood (10% a month up to 50%) and Pico Rivera (10% per 30 days, no maximum stated), from each city's code (#479).
 - California: Norwalk late license tax penalty, 5% a month up to 25% plus 0.5% monthly interest, from the city code (#479).
+- California: late license penalties for Compton, Palm Desert (up to 50%), Huntington Park (10% per 30 days up to 100%) and Paramount, from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
