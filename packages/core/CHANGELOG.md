@@ -151,6 +151,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Anaheim's late lodging tax penalty (10% a month or part of a month, up to 50%), from the city's code on American Legal (#479).
 - California: Riverside's late lodging tax penalty (10% on the first day, 25% on day 30, 50% on day 60), from the city's code on Municode (#479).
 - California: Mission Viejo's late lodging tax penalty (10%, then 10% each further 30 days, up to 50%), from the city's code on Municode (#479).
+- California: Daly City's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
