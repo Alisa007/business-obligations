@@ -130,6 +130,78 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: San Bernardino's late lodging tax penalty (25% of the tax up to 29 days late, 50% from 30 to 60 days, 100% after 60), from the city's code on American Legal (#479).
 - California: late business license penalties for Alhambra (10% the first month, rising to 100% by the fifth) and South Gate (15%, then 10% every 30 days), from each city's code (#479).
 - California: South Gate's business license note again says opening before a license is issued carries a penalty equal to double the license fees (#479).
+- California: Aliso Viejo's late lodging tax penalty (10% of the tax owed), from the city's code on eCode360 (#479).
+- California: late lodging tax penalties for Westlake Village and Fort Bragg (10%, then another 10% after 30 days), from each city's code (#479).
+- California: late lodging tax penalties for Buena Park (10%, then 10% monthly), Bellflower (10%, 10% at 30 days, 20% after the third demand notice) and San Mateo (10%, then 10% every 30 days), from each city's code (#479).
+- California: Redwood City's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
+- California: Santa Barbara's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on eCode360 (#479).
+- California: late lodging tax penalties for Berkeley, Victorville and Oceanside (10%, then another 10% after 30 days), from each city's code (#479).
+- California: late lodging tax penalties for San Jose (10%, then another 10% after 30 days) and Long Beach (25% up to 30 days late, 50% after, then 1% per month), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Carlsbad and Simi Valley (10%, then another 10% after 30 days), from each city's code (#479).
+- California: late lodging tax penalties for San Clemente and South San Francisco (10%, then another 10% after 30 days), from each city's code (#479).
+- California: Petaluma's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code (#479).
+- California: late lodging tax penalties for Citrus Heights (10%, then another 10% after 30 days) and La Mesa (10%, then another 10% after 30 days once the city sends notice), from each city's code on Municode (#479).
+- California: Orange's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on eCode360 (#479).
+- California: Indio's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on eCode360 (#479).
+- California: Santa Cruz's late business license penalties (new licenses 10% then 20%, renewals 10% after 30 days then 20% after 60), from the city's code on eCode360 (#479).
+- California: Redondo Beach's late business license penalties (20% per 30 days, up to 60% a year), from the city's code on eCode360 (#479).
+- California: Citrus Heights' late business license penalties (50% of the fee for a late application or renewal), from the city's code on Municode (#479).
+- California: Escondido's late lodging tax penalty (10%, then 10% a month after 30 days, up to 100%), from the city's code on eCode360 (#479).
+- California: late lodging tax penalties for Fresno and Sacramento (10%, then another 10% after 30 days), from each city's code (#479).
+- California: Anaheim's late lodging tax penalty (10% a month or part of a month, up to 50%), from the city's code on American Legal (#479).
+- California: Riverside's late lodging tax penalty (10% on the first day, 25% on day 30, 50% on day 60), from the city's code on Municode (#479).
+- California: Mission Viejo's late lodging tax penalty (10%, then 10% each further 30 days, up to 50%), from the city's code on Municode (#479).
+- California: Daly City's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
+- California: Milpitas' late lodging tax penalty (25%, then another 25% after 30 days), from the city's code on Municode (#479).
+- California: late lodging tax penalties for Rialto and Chino (10%, then another 10% after 30 days), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Hesperia and Salinas (10%, then another 10% after 30 days), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Perris (10%, then another 10% after 30 days) and Eastvale (10%), from each city's code on Municode (#479).
+- California: San Marcos' late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
+- California: Rocklin's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
+- California: late lodging tax penalties for Montebello (10%, then another 10% after 30 days) and West Covina (same, with 50% for a repeat delinquency within a year), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Coachella and National City (10%, then another 10% after 30 days), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Banning, Diamond Bar and Novato (10%, then another 10% after 30 days), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Colton and Delano (10%, then another 10% after 30 days), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Newark and Morgan Hill (10%, then another 10% after 30 days) and Los Gatos (10% per 30 days up to 100%), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Duarte and Windsor (10%, then another 10% after 30 days) and La Quinta (10%), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Barstow (10% or $10, whichever is more, repeated at 30 days) and Blythe (10%, then another 10% after 30 days), from each city's code on Municode (#479).
+- California: Paradise's late lodging tax penalty (10%, then another 10% after 30 days), from the town's code on Municode (#479).
+- California: Tehachapi's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
+- California: El Cerrito's late lodging tax penalty ($50 plus 10%, then $200 plus 1% a month after 30 days), from the city's code on Municode (#479).
+- California: Orinda's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
+- California: late lodging tax penalties for Lafayette and La Palma (10%, then another 10% after 30 days), from each city's code on Municode (#479).
+- California: Scotts Valley's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
+- California: late lodging tax penalties for Cerritos (25%, then 25% a month later), Burlingame (5% every 15 days) and Rancho Mirage (15%), from each city's code on eCode360 (#479).
+- California: late lodging tax penalties for Lathrop (15% or $10, repeated at 30 days) and Twentynine Palms (10%, then another 10% after 30 days), from each city's code (#479).
+- California: Canyon Lake's late lodging tax penalty (10%), from the city's code on American Legal (#479).
+- California: Corte Madera's late lodging tax penalty (10%, then another 10% after 30 days), from the town's code on Municode (#479).
+- California: Sonora's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
+- California: Truckee's late lodging tax penalty (10% per 30 days, up to 50%), from the town's code on Municode (#479).
+- California: late lodging tax penalties for Rancho Palos Verdes and Yreka (10%, then another 10% after 30 days), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Weed, Portola, Anderson and Dunsmuir (10%, then another 10% after 30 days), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Fowler and Corning (10%, then another 10% after 30 days) and Amador City (25%), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Sutter Creek (10%, then another 10% after 30 days) and Grass Valley (10%, then another 15% after 30 days), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Del Rey Oaks and Ceres (10%, then another 10% after 30 days) and Exeter (10%, then another 10% by the second month after the quarter), from each city's code on Municode (#479).
+- California: Soledad's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
+- California: late business license penalties for Sonora ($20 a month), Tehachapi (10% a month, up to 50%) and Scotts Valley (10% after 60 days, then 10% a month, up to 100%), from each city's code on Municode (#479).
+- California: Exeter's late annual business license penalty (10% after 30 days, another 10% after 60), from the city's code on Municode (#479).
+- California: late business license penalties for Blythe (10% after 30 days, then 10% a month, up to 50%) and Colton (10%), from each city's code on Municode (#479).
+- California: Rancho Palos Verdes' late business license penalty (5% on the delinquency date, repeated per period, up to 50%), from the city's code on Municode (#479).
+- California: late business license penalties for Salinas (10% a month, up to 50%) and Diamond Bar (fee doubles every 30 days, up to $500), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Seaside and Sebastopol (10%, then another 10% after 30 days), from each city's code on eCode360 and municipal.codes (#479).
+- California: Arcata's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Code Publishing (#479).
+- California: Solana Beach's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Code Publishing (#479).
+- California: late lodging tax penalties for Campbell and Redding (10%, then another 10% after 30 days), from each city's code on Municode (#479).
+- California: Agoura Hills' late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
+- California: late lodging tax penalties for Rosemead and Shasta Lake (10%, then another 10% after 30 days), from each city's code on Municode (#479).
+- California: late lodging tax penalties for El Monte and Atwater (10%, then another 10% after 30 days), from each city's code on Municode (#479).
+- California: Visalia's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on American Legal (#479).
+- California: Union City's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on eCode360 (#479).
+- California: Menlo Park's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on eCode360 (#479).
+- California: Beverly Hills' late lodging tax penalty (1% a day in the first month, then 10% a month, up to 50%), from the city's code on American Legal (#479).
+- California: Coronado's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on municipal.codes (#479).
+- California: Indian Wells' late lodging tax penalty (10% of the tax), from the city's code on eCode360 (#479).
+- California: Mountain View's late lodging tax penalty (10%, then another 10% after 30 days), from the city's transient occupancy tax page; the code chapter itself was not compared (#479).
 
 ## [0.26.3] - 2026-12-20
 
