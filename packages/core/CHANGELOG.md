@@ -107,6 +107,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Azusa (10% of the tax, and another 10% if it is still unpaid 30 days later) and Gustine (5% of the tax for each month late, up to 25%), from each city's code on Municode (#479).
 - California: Kingsburg's late lodging tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
 - California: California City's late lodging tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
+- California: Isleton's late lodging tax penalty (10% of the tax), from the city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
