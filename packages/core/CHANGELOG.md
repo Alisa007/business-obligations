@@ -187,6 +187,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Exeter's late annual business license penalty (10% after 30 days, another 10% after 60), from the city's code on Municode (#479).
 - California: late business license penalties for Blythe (10% after 30 days, then 10% a month, up to 50%) and Colton (10%), from each city's code on Municode (#479).
 - California: Rancho Palos Verdes' late business license penalty (5% on the delinquency date, repeated per period, up to 50%), from the city's code on Municode (#479).
+- California: late business license penalties for Salinas (10% a month, up to 50%) and Diamond Bar (fee doubles every 30 days, up to $500), from each city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
