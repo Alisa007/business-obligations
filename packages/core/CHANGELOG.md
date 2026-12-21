@@ -196,6 +196,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Rosemead and Shasta Lake (10%, then another 10% after 30 days), from each city's code on Municode (#479).
 - California: late lodging tax penalties for El Monte and Atwater (10%, then another 10% after 30 days), from each city's code on Municode (#479).
 - California: Visalia's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on American Legal (#479).
+- California: Union City's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on eCode360 (#479).
 
 ## [0.26.3] - 2026-12-20
 
