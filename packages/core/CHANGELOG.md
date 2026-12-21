@@ -110,6 +110,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Isleton's late lodging tax penalty (10% of the tax), from the city's code on Municode (#479).
 - California: Pismo Beach's late business tax penalty (5% of the tax on the 15th of each month, up to 50%), from the city's code on American Legal (#479).
 - California: Santa Paula's late business tax penalty (10% of the tax or $10, whichever is greater, then the same each month, up to 50%), from the city's code on American Legal (#479).
+- California: Fairfax's late business license penalty (10% of the fee for each month or part of a month unpaid after 30 days), from the town's code on American Legal (#479).
 
 ## [0.26.3] - 2026-12-20
 
