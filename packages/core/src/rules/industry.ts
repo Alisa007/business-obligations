@@ -16,6 +16,7 @@ import {
   californiaLocalFoodRule,
   californiaHomeFoodRule,
   californiaCottageFoodSafetyRule,
+  californiaMobileFoodChecks,
   californiaStormwaterLicenseRule,
 } from "./california-permits";
 import { californiaChildCareChecklist, isCaliforniaFamilyChildCareHome } from "./california-local-audit";
@@ -78,6 +79,7 @@ export const industryRules: Rule[] = [
   californiaLocalFoodRule,
   californiaHomeFoodRule,
   californiaCottageFoodSafetyRule,
+  californiaMobileFoodChecks,
   californiaStormwaterLicenseRule,
   {
     id: "industry.food-service",

@@ -90,6 +90,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Belmont, Brisbane and Huron, from each city's code on Municode (#479).
 - California: Fremont's late lodging tax penalty (10% a month, up to 50%), read from the city's code on codepublishing.com, which is now cited as a source (#479).
 - California: Cathedral City's late lodging tax penalty (10%, plus 0.5% interest a month on the unpaid tax and penalty), from the city's code (#479).
+- California: Westminster's late lodging tax penalties (10% for paying late, a separate 10% for filing the return late), from the city's code (#479).
+- California: Cudahy's late lodging tax penalty (10%, then another 10% after 30 days), read from the city's code on its official code site, which is now cited as a source (#479).
 
 ## [0.26.3] - 2026-12-20
 

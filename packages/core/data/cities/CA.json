@@ -10893,6 +10893,56 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "long-beach-ca.motorized-mobile-food-health-audit",
+        "title": "Obtain Long Beach health approval for a motorized food truck",
+        "category": "permit",
+        "authority": "Long Beach Department of Health and Human Services",
+        "description": "For a covered motorized food truck, submit plans to Long Beach’s health department for review before construction, modification or operation as applicable. Obtain the city health permit before operating; do not submit a Los Angeles County application or use the separate nonmotorized sidewalk vending permit in place of this approval.",
+        "sources": [
+          "long-beach-mff-health-audit",
+          "long-beach-mff-code-audit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "722330"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "==",
+                  "value": "food-truck"
+                }
+              ]
+            },
+            {
+              "not": {
+                "field": "activities",
+                "op": "in",
+                "value": [
+                  "food-cart",
+                  "compact-mobile-food",
+                  "cmfo"
+                ]
+              }
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -16724,6 +16774,55 @@
         },
         "verified": {
           "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "riverside-ca.pedestrian-food-vendor-permit-audit",
+        "title": "Use Riverside’s city permit for sidewalk food carts",
+        "category": "permit",
+        "authority": "City of Riverside Finance Department",
+        "description": "Use the City of Riverside’s pedestrian food vendor application before selling food from a cart on city sidewalks. List your carts and routes and check the city business license and any applicable county food approval separately. This is not the county’s unincorporated sidewalk permit or a motorized truck permit.",
+        "sources": [
+          "riverside-pedestrian-food-application-audit",
+          "riverside-pedestrian-food-finance-audit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "sidewalk-vending",
+                "sidewalk-vendor"
+              ]
+            },
+            {
+              "any": [
+                {
+                  "field": "foodService",
+                  "op": "==",
+                  "value": true
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "food-cart",
+                    "compact-mobile-food",
+                    "cmfo"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
           "level": "check"
         },
         "obligationType": "other"
@@ -31618,7 +31717,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 10,
+          "note": "Westminster adds 10% of the tax for paying late, and a separate 10% of the tax for filing the return late."
         },
         "verified": {
           "on": "2026-12-15",
@@ -76509,7 +76610,8 @@
         "authority": "City of Cudahy",
         "description": "File and pay the city by the last day of the month after each calendar quarter, unless the city assigns a different reporting period. Report the total rents and remit the full tax collected with the return.",
         "sources": [
-          "gocodebook-f561f"
+          "gocodebook-f561f",
+          "cudahy-27894"
         ],
         "appliesWhen": {
           "any": [
@@ -76536,7 +76638,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -95237,6 +95341,48 @@
         "sources": [
           "ca-96e7c1"
         ]
+      },
+      {
+        "id": "vernon-ca.mobile-food-health-audit",
+        "title": "Check Vernon’s city health permit for mobile food",
+        "category": "permit",
+        "authority": "Vernon Department of Health and Environmental Control",
+        "description": "Use Vernon’s own health department for applicable mobile food permits, not Los Angeles County. The city code requires an inspection and identifying decal for approved covered units. If a covered unit uses gas-fired equipment, get Vernon Fire Department approval before the city issues the health permit.",
+        "sources": [
+          "vernon-mff-food-code-audit",
+          "vernon-mff-public-health-audit"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "722330"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "food-truck",
+                "food-cart",
+                "mobile-food",
+                "mobile-food-facility",
+                "compact-mobile-food",
+                "cmfo"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },

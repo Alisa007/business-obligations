@@ -1,7 +1,6 @@
 import { normalizeCity, normalizeCounty } from "../data";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
 
-const LA_FOOD_COUNTY = "https://publichealth.lacounty.gov/Eh/business/restaurants-retail-food-stores.htm";
 const COUNTY_MEHKO = "https://publichealth.lacounty.gov/eh/faq/microenterprise-home-kitchen-operation.htm";
 const cityHealthOffices: Partial<Record<string, { authority: string; url: string }>> = {
   "long beach": {
@@ -12,7 +11,10 @@ const cityHealthOffices: Partial<Record<string, { authority: string; url: string
     authority: "Pasadena Public Health Department",
     url: "https://www.cityofpasadena.net/public-health/environmental-health/",
   },
-  vernon: { authority: "Vernon Environmental Health Department", url: LA_FOOD_COUNTY },
+  vernon: {
+    authority: "Vernon Environmental Health Department",
+    url: "https://www.cityofvernonca.gov/government/health-and-environmental-control/permits-and-invoices",
+  },
 };
 
 export function californiaIndependentFoodOffice(p: ResolvedProfile) {
@@ -373,4 +375,46 @@ export const californiaStormwaterLicenseRule: Rule = {
       "https://www.waterboards.ca.gov/water_issues/programs/stormwater/sb_205_business_license_requirements.html",
     ],
   }),
+};
+
+/** The exemption is menu/size-specific; no profile field confirms both facts. */
+const isCompactMobileFood = (p: ResolvedProfile) =>
+  p.activities?.some((a) => a === "compact-mobile-food" || a === "cmfo") === true;
+
+const isCaliforniaFoodVehicle = (p: ResolvedProfile) =>
+  !isCompactMobileFood(p) &&
+  !p.activities?.includes("food-cart") &&
+  (p.naics?.startsWith("722330") === true || p.activities?.includes("food-truck") === true);
+
+export const californiaMobileFoodChecks: Rule = {
+  id: "industry.california-mobile-food-checks",
+  description: "State food safety checks for California compact carts and mobile food vehicles",
+  inputs: ["state", "naics", "activities"],
+  when: (p) => p.state === "CA" && (isCompactMobileFood(p) || isCaliforniaFoodVehicle(p)),
+  items: (p) => {
+    const compact = isCompactMobileFood(p);
+    const source = compact
+      ? "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=114368.1"
+      : "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=114315";
+    return {
+      key: compact ? "compact-exemption" : "vehicle-restroom-access",
+      title: compact
+        ? "Check California’s health permit exemption for small compact food displays"
+        : "Verify restroom access for California food truck stops over one hour",
+      description: compact
+        ? "A compact operation may qualify for a health permit exemption under state law only if its display is 25 square feet or less and it sells only shelf-stable prepackaged food or whole uncooked produce. Food safety duties still apply and inspectors may respond to complaints or other justified concerns. Confirm local sidewalk vending approval separately."
+        : "For a covered food truck stopped to sell for more than one hour, verify an approved, readily available toilet and handwashing facility within 200 feet along the walking route, unless the enforcement agency approves another arrangement. This check is conditional on the planned stop, not a general one-hour operating limit.",
+      category: "permit",
+      obligationType: "food_permit",
+      jurisdiction: "state",
+      state: "CA",
+      authority: "California Retail Food Code",
+      kind: "prompt",
+      verificationLevel: "page_only",
+      frequency: "ongoing",
+      url: [source],
+      provenance: { confidence: "checked", checkedOn: "2026-12-21", sources: [source] },
+      reason: "Business reports a mobile food operation",
+    };
+  },
 };
