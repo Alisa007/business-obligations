@@ -59,6 +59,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: lodging tax late penalties for Sand City, San Dimas and San Juan Bautista (10% plus 10% after 30 days), from each city's code (#479).
 - California: lodging tax late penalties for Trinidad, Waterford and West Hollywood (10% plus 10% after 30 days), from each city's code (#479).
 - California: late license tax penalties for Livermore (25%, 35%, then 50% by month) and Pittsburg (10% a month, up to 50%), from each city's code (#479).
+- California: La Habra late license tax penalty, 10% a month up to 100%, from the city code (#479).
 
 ## [0.26.3] - 2026-12-20
 
