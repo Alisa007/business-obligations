@@ -67,6 +67,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late license tax penalties for Winters (50% at 30 days, then 10% a month, up to 100%) and Signal Hill (10% a month, up to 50%), from each city's code (#479).
 - California: Stanton late business tax penalty (10% a month, up to 50%), from the city code (#479).
 - California: late license penalties for Ukiah (10% a month after 60 days, up to 100%) and Pinole (50%), from each city's fee schedule (#479).
+- California: Mendocino County late business license penalty (50% of the annual fee), from the county code (#479).
 
 ## [0.26.3] - 2026-12-20
 
