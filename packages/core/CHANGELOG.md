@@ -46,6 +46,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: lodging tax late penalties for Carmel-by-the-Sea, Crescent City, Desert Hot Springs and Laguna Beach (10% plus 10% after 30 days), from each city's code (#479).
 - California: lodging tax late penalties for Lawndale, Los Alamitos, Laguna Hills and Lemon Grove, from each city's code (#479).
 - California: Oroville lodging tax late penalty (10% plus 10% after 30 days), from the city code (#479).
+- California: lodging tax late penalties for Susanville, Walnut and Albany (10% plus 10% after 30 days), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
