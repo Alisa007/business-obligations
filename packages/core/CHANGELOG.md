@@ -70,6 +70,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Mendocino County late business license penalty (50% of the annual fee), from the county code (#479).
 - California: late lodging tax penalties for Huntington Beach, Downey (10%, then another 10% after 30 days) and Burbank (10%, then another 20%), from each city's code (#479).
 - California: late lodging tax penalties for Rancho Cucamonga, Vacaville, Roseville and Carson (10%, then another 10% after 30 days) and Moreno Valley (10% plus interest), from each city's code (#479).
+- California: late lodging tax penalties for Hollister, Morro Bay, Richmond and San Rafael (10%, then another 10% after 30 days), Jurupa Valley (10% plus interest) and Camarillo (10% a month, up to 100%), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
