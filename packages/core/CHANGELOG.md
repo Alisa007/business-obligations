@@ -201,6 +201,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Beverly Hills' late lodging tax penalty (1% a day in the first month, then 10% a month, up to 50%), from the city's code on American Legal (#479).
 - California: Coronado's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on municipal.codes (#479).
 - California: Indian Wells' late lodging tax penalty (10% of the tax), from the city's code on eCode360 (#479).
+- California: Mountain View's late lodging tax penalty (10%, then another 10% after 30 days), from the city's transient occupancy tax page; the code chapter itself was not compared (#479).
 
 ## [0.26.3] - 2026-12-20
 
