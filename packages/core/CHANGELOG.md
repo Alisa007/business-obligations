@@ -114,6 +114,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Thousand Oaks's late business tax penalty (10% of the tax or $10, whichever is greater, each month, up to the amount of the tax), from the city's code on American Legal (#479).
 - California: late lodging tax penalties for Arroyo Grande and Alturas (10% of the tax, and another 10% if it is still unpaid 30 days later), from each city's code on Municode (#479).
 - California: late lodging tax penalties for Larkspur and Cloverdale (10% of the tax, and another 10% if it is still unpaid 30 days later), Grover Beach (10%, then another 10% for each 30 days unpaid) and Claremont (10% on the first of each month, up to 50%), from each city's code (#479).
+- California: Angels Camp's late lodging tax penalty (10% of the tax), from the city's code on eCode360 (#479).
 
 ## [0.26.3] - 2026-12-20
 
