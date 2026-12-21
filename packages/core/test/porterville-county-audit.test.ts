@@ -20,6 +20,8 @@ it.each([
   const en = plan(profile(county, city, { inUnincorporatedArea: true }));
   const x = en.items.find((x) => detail.test(x.description ?? ""));
   expect(x?.url?.length).toBeGreaterThan(0);
+  if (county === "Lassen")
+    expect(x?.url).toContain("https://www.lassencounty.gov/337/Applications-Process-Forms");
   expect(plan(profile(county, city)).items.find((x) => detail.test(x.description ?? ""))).toBeUndefined();
   expect(localize(en, es).items.find((i) => i.id === x?.id)?.description).not.toBe(x?.description);
 });

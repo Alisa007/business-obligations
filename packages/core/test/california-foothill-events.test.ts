@@ -11,9 +11,7 @@ const cases = [
       "For covered temporary events such as outdoor fairs or markets, check Planning’s Temporary Use Permit through CitizenServe. Park reservations, street approvals, and applicable fire and food permits are separate.",
     esDescription:
       "Para ferias, mercados u otros eventos temporales sujetos a permiso, consulte el permiso de uso temporal de Planeación en CitizenServe. Las reservas de parques y los permisos de vía pública, bomberos y alimentos son trámites separados.",
-    urls: [
-      "https://www.ci.twentynine-palms.ca.us/vertical/sites/%7BAE145833-008D-4FBA-AEC7-7D0EBD90E334%7D/uploads/UPDATED_Event_Planning__Permitting_Workshop_Handout.pdf",
-    ],
+    urls: ["https://www.ci.twentynine-palms.ca.us/planning-building-safety-forms"],
     activity: "event-organizer",
   },
   {

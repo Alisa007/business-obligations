@@ -94,7 +94,7 @@ const cases = [
     "description",
     "each tobacco-selling location",
     "cada local que venda tabaco",
-    "Ordinance-Number-2020-29-R",
+    "ecode360.com/43258507",
   ],
 ] as const;
 
