@@ -148,6 +148,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Citrus Heights' late business license penalties (50% of the fee for a late application or renewal), from the city's code on Municode (#479).
 - California: Escondido's late lodging tax penalty (10%, then 10% a month after 30 days, up to 100%), from the city's code on eCode360 (#479).
 - California: late lodging tax penalties for Fresno and Sacramento (10%, then another 10% after 30 days), from each city's code (#479).
+- California: Anaheim's late lodging tax penalty (10% a month or part of a month, up to 50%), from the city's code on American Legal (#479).
 
 ## [0.26.3] - 2026-12-20
 
