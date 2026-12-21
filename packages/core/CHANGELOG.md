@@ -79,6 +79,16 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Concord's late lodging tax penalty (10%, then another 10% after 30 days), from the city's lodging tax page citing its code (#479).
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Culver City, La Puente, El Segundo and Pinole, from each city's code (#479).
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Glendale and Inglewood, from each city's code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Redondo Beach, Brentwood, Huntington Park and Covina, from each city's code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Oakley, Brea, Loma Linda, Artesia, Moorpark and San Juan Capistrano, from each city's code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Solvang, Imperial Beach, City of Industry, Ojai, Stanton and Seal Beach, from each city's code (#479).
+- California: late lodging tax penalties for Gonzales and Greenfield (10%, then another 10% after 30 days) and Buellton and Dana Point (10% a month up to 50%), from each city's code (#479).
+- California: late lodging tax penalties for Norco (10%, then another 10% after 30 days) and Jackson (10% plus 2% a month interest on an unpaid penalty), from each city's code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Pittsburg and Highland, from each city's code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Bell Gardens, Benicia, Firebaugh, Patterson and Pleasant Hill, from each city's code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Plymouth, Point Arena, San Carlos, Ukiah and Winters, from each city's code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Belmont, Brisbane and Huron, from each city's code on Municode (#479).
+- California: Fremont's late lodging tax penalty (10% a month, up to 50%), read from the city's code on codepublishing.com, which is now cited as a source (#479).
 
 ## [0.26.3] - 2026-12-20
 
