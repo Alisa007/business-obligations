@@ -128,6 +128,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Newport Beach (10%, then another 10% on the tax plus the first penalty), Napa (10%, then another 10%) and Santa Cruz (10%, then another 15%), from each city's code on eCode360 (#479).
 - California: Ontario's late lodging tax penalty (0.5% of the tax per day for up to 30 days, then another 10%), from the city's code on American Legal (#479).
 - California: San Bernardino's late lodging tax penalty (25% of the tax up to 29 days late, 50% from 30 to 60 days, 100% after 60), from the city's code on American Legal (#479).
+- California: late business license penalties for Alhambra (10% the first month, rising to 100% by the fifth) and South Gate (15%, then 10% every 30 days), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
