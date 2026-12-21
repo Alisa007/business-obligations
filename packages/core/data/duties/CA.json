@@ -5685,5 +5685,208 @@
       "on": "2026-12-21",
       "level": "check"
     }
+  },
+  {
+    "id": "garment-audit-renewal",
+    "title": "Renew a California garment registration before it expires",
+    "category": "registration",
+    "authority": "California Department of Industrial Relations",
+    "description": "The certificate lasts one year from issuance and is nontransferable. Return the renewal package with fees and documents before expiry; DIR accepts applications up to 90 days early.",
+    "sources": [
+      "garment-audit-term",
+      "garment-audit-apply"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-manufacturing",
+        "garment-contractor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-bond",
+    "title": "Check whether a wage violation triggers a garment registration bond",
+    "category": "registration",
+    "authority": "California Department of Industrial Relations",
+    "description": "DIR requires a $5,000 bond for applicants cited or assessed by the federal Labor Department or California DIR for covered wage-law violations. It is not an automatic registration fee.",
+    "sources": [
+      "garment-audit-apply"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-manufacturing",
+        "garment-contractor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-address",
+    "title": "Notify California before moving a registered garment operation",
+    "category": "filing",
+    "authority": "California Department of Industrial Relations",
+    "description": "Notify the Labor Commissioner in writing at least two weeks before an address change. The current certificate is valid only at listed addresses. Request the amended certificate.",
+    "sources": [
+      "garment-audit-move",
+      "garment-audit-term"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-manufacturing",
+        "garment-contractor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-contracts",
+    "title": "Put California garment manufacturing contracts in writing",
+    "category": "recordkeeping",
+    "authority": "California Department of Industrial Relations",
+    "description": "For covered work, maintain written contracts with the parties you hire or work for. Include registration details, garment descriptions, payment terms and required insurance information.",
+    "sources": [
+      "garment-audit-contract"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-manufacturing",
+        "garment-contractor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-records",
+    "title": "Keep California garment records for four years",
+    "category": "recordkeeping",
+    "authority": "California Department of Industrial Relations",
+    "description": "Covered employers retain payroll and production records. A covered brand guarantor must keep contracting records and required counterpart registration copies even without direct garment workers. Keep the applicable records for four years.",
+    "sources": [
+      "garment-audit-records",
+      "garment-audit-faq"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-manufacturing",
+        "garment-contractor",
+        "garment-brand-guarantor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-wage-statement",
+    "title": "Name manufacturers on California garment contractor pay statements",
+    "category": "recordkeeping",
+    "authority": "California Department of Industrial Relations",
+    "description": "On contractor wage statements, list the manufacturers for whom work was performed at that employee’s location during the pay period, in addition to normal wage-statement information.",
+    "sources": [
+      "garment-audit-contract"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-contractor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-piece-rate",
+    "title": "Check California’s garment piece-rate prohibition",
+    "category": "payment",
+    "authority": "California Department of Industrial Relations",
+    "description": "Pay covered garment workers an hourly rate of at least the applicable minimum, not by the piece. A collective bargaining agreement qualifies for an exception only if it meets the statutory conditions.",
+    "sources": [
+      "garment-audit-faq"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-manufacturing",
+        "garment-contractor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-liability",
+    "title": "Check California brand-guarantor responsibility for unpaid wages",
+    "category": "payment",
+    "authority": "California Department of Industrial Relations",
+    "description": "A brand that contracts for covered California garment work can be jointly liable for unpaid labor costs even if it is not the direct employer and the work is subcontracted.",
+    "sources": [
+      "garment-audit-scope",
+      "garment-audit-faq"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-brand-guarantor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
   }
 ]

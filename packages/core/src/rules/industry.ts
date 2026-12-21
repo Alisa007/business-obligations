@@ -41,6 +41,11 @@ const californiaBarLicenseIds = new Set([
   "ca.calgold-smog-check-inspector-and-or-smog-check-repair-technician-license",
 ]);
 
+const californiaGarmentIds = new Set([
+  "ca.calgold-garment-registration-certificate",
+  "ca.calgold-new-garment-manufacturers-and-contractors",
+]);
+
 /** State industry items matched by NAICS or an explicit regulated activity (see data/industries/). */
 const naicsLicences: Rule = {
   id: "industry.naics-licences",
@@ -59,11 +64,21 @@ const naicsLicences: Rule = {
   ],
   when: (p) =>
     applicable(INDUSTRY_ITEMS[p.state] ?? [], p).some(
-      (it) => p.naics || it.id === "ca.alcohol-license" || californiaBarLicenseIds.has(it.id),
+      (it) =>
+        p.naics ||
+        it.id === "ca.alcohol-license" ||
+        californiaBarLicenseIds.has(it.id) ||
+        californiaGarmentIds.has(it.id),
     ),
   items: (p) =>
     applicable(INDUSTRY_ITEMS[p.state] ?? [], p)
-      .filter((it) => p.naics || it.id === "ca.alcohol-license" || californiaBarLicenseIds.has(it.id))
+      .filter(
+        (it) =>
+          p.naics ||
+          it.id === "ca.alcohol-license" ||
+          californiaBarLicenseIds.has(it.id) ||
+          californiaGarmentIds.has(it.id),
+      )
       .map((it) => ({
         title: it.title,
         category: it.category,
@@ -79,7 +94,9 @@ const naicsLicences: Rule = {
             ? `Alcohol activity is ${p.alcoholActivity}`
             : californiaBarLicenseIds.has(it.id) && (!p.naics || !matchedNaicsPrefix(it.appliesWhen, p.naics))
               ? "The business reported a covered automotive activity"
-              : `The business's NAICS code ${p.naics} falls under ${matchedNaicsPrefix(it.appliesWhen, p.naics!) ?? p.naics!}`,
+              : californiaGarmentIds.has(it.id) && (!p.naics || !matchedNaicsPrefix(it.appliesWhen, p.naics))
+                ? "The business reported a covered garment activity"
+                : `The business's NAICS code ${p.naics} falls under ${matchedNaicsPrefix(it.appliesWhen, p.naics!) ?? p.naics!}`,
       })),
 };
 

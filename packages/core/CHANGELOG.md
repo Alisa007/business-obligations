@@ -96,6 +96,14 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late business tax penalties for Clovis (25% of an unpaid installment, plus interest) and Imperial Beach (25% of the license tax after the 30th day of the month after it is due), from each city's code (#479).
 - California: Whittier's late lodging tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
 - California: late lodging tax penalties for Beaumont and South El Monte (10% of the tax, and another 10% if it is still unpaid 30 days later), from each city's code (#479).
+- California: Los Altos's late lodging tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
+- California: Suisun City's late lodging tax penalty (10% of the tax, at least $100, and another 20% if it is still unpaid 30 days later), from the city's code on Municode (#479).
+- California: Lomita's late lodging tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
+- California: late lodging tax penalties (10% of the tax, and another 10% if it is still unpaid 30 days later) for Rohnert Park, Montclair, Calexico, Ione, Laguna Woods and Williams, from each city's code on Municode (#479).
+- California: late lodging tax penalties (10% of the tax, and another 10% if it is still unpaid 30 days later) for Fontana and Sanger, from each city's code on Municode (#479).
+- California: Hawaiian Gardens's late lodging tax penalty (20% of the tax, and another 20% if it is still unpaid 30 days later), from the city's code on Municode (#479).
+- California: Mendota's late lodging tax penalty (25% of the tax up to 30 days late, 50% from 30 to 60 days, 100% after 60 days, plus interest), from the city's code on Municode (#479).
+- California: Commerce's late hotel visitor tax penalty (10% of the tax, and another 10% if it is still unpaid 30 days later), from the city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 

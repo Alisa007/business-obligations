@@ -6,6 +6,9 @@
  * Adding a condition on a new activity means adding it here.
  */
 export const ACTIVITIES = [
+  "garment-brand-guarantor",
+  "garment-contractor",
+  "garment-manufacturing",
   "notarial-services",
   "salon-personal-service-permit",
   "salon-pedicure-equipment",

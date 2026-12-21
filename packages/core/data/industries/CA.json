@@ -1466,52 +1466,75 @@
   },
   {
     "id": "calgold-garment-registration-certificate",
-    "title": "Check whether you need: Garment Registration Certificate",
+    "title": "Check California garment manufacturer or contractor registration",
     "category": "registration",
     "authority": "California Department of Industrial Relations",
-    "description": "The state's CalGOLD permit database lists this for your kind of business: Garment Registration Certificate. Whether it applies depends on your activity; confirm with the agency.",
+    "description": "Register before covered manufacturing or contracting. Choose the category that matches the operations you perform. Ordinary apparel retail, without covered operations, does not itself require this registration.",
     "sources": [
-      "dir-9e6c4"
+      "garment-audit-scope",
+      "garment-audit-apply"
     ],
     "appliesWhen": {
-      "field": "naics",
-      "op": "startsWith",
-      "value": [
-        "315",
-        "339"
+      "any": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": [
+            "315"
+          ]
+        },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "garment-manufacturing",
+            "garment-contractor"
+          ]
+        }
       ]
     },
     "schedule": {
       "frequency": "once"
     },
     "verified": {
-      "on": "2026-12-04",
-      "level": "listing"
+      "on": "2026-12-21",
+      "level": "check"
     }
   },
   {
     "id": "calgold-new-garment-manufacturers-and-contractors",
-    "title": "Check whether you need: New Garment Manufacturers (and Contractors)",
+    "title": "Check the California garment registration exam",
     "category": "registration",
     "authority": "California Department of Industrial Relations",
-    "description": "The state's CalGOLD permit database lists this for your kind of business: New Garment Manufacturers (and Contractors). Whether it applies depends on your activity; confirm with the agency.",
+    "description": "For a new covered business, at least one qualified person from the firm must pass the Labor Commissioner’s garment registration exam. This is part of registration, not a separate contractor license.",
     "sources": [
-      "dir-35230"
+      "garment-audit-apply"
     ],
     "appliesWhen": {
-      "field": "naics",
-      "op": "startsWith",
-      "value": [
-        "315",
-        "339"
+      "any": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": [
+            "315"
+          ]
+        },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "garment-manufacturing",
+            "garment-contractor"
+          ]
+        }
       ]
     },
     "schedule": {
       "frequency": "once"
     },
     "verified": {
-      "on": "2026-12-04",
-      "level": "listing"
+      "on": "2026-12-21",
+      "level": "check"
     }
   },
   {
