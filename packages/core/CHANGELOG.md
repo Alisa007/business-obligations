@@ -30,6 +30,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Placentia late license penalty, 10% then 5% a month up to 50%, from the city code (#479).
 - California: lodging tax late penalties for South Lake Tahoe, Clovis and Costa Mesa (10% plus 10% after 30 days), from each city's code (#479).
 - California: lodging tax late penalties for Elk Grove, Fairfield, Garden Grove and Norwalk (10% plus 10% after 30 days), from each city's code (#479).
+- California: Antioch lodging tax late penalty (10% plus 10% after 30 days), from the city code (#479).
 
 ## [0.26.3] - 2026-12-20
 
