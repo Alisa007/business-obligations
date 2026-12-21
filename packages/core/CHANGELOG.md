@@ -87,6 +87,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Pittsburg and Highland, from each city's code (#479).
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Bell Gardens, Benicia, Firebaugh, Patterson and Pleasant Hill, from each city's code (#479).
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Plymouth, Point Arena, San Carlos, Ukiah and Winters, from each city's code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Belmont, Brisbane and Huron, from each city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
