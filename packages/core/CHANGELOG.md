@@ -34,6 +34,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: lodging tax late penalties for Santa Maria, Stockton, Temecula and Torrance (10% plus 10% after 30 days), from each city's code (#479).
 - California: lodging tax late penalties for El Cajon, Manteca and Folsom (10% plus 10% after 30 days), from each city's code (#479).
 - California: lodging tax late penalties for South Gate (10% plus 10% per 30 days, no stated maximum) and Lake Forest (same, up to 50%), from each city's code (#479).
+- California: lodging tax late penalties for Upland, Lakewood and Lake Elsinore (10% plus 10% after 30 days), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
