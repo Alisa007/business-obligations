@@ -677,7 +677,7 @@ function californiaDutyFilter(it: { id: string }, x: Presence, p: ResolvedProfil
     return physical(x) && p.californiaIndependentContractorReportRequired === undefined;
   }
   if (physical(x)) {
-    return !it.id.startsWith("ca.weights-measures-") || x.home;
+    return x.home || !["ca.weights-measures-", "ca.bar-"].some((prefix) => it.id.startsWith(prefix));
   }
   // On a synthetic California presence, don't ascribe additional workplace or contractor obligations.
   if (it.id === "ca.independent-contractor-report" || it.id === "ca.data-breach-notification") {

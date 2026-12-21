@@ -4485,5 +4485,191 @@
       "level": "check"
     },
     "obligationType": "weights_measures"
+  },
+  {
+    "id": "bar-mobile-vehicle-registration",
+    "title": "Register each mobile automotive repair vehicle with BAR",
+    "category": "registration",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "Obtain a unique BAR registration number for each vehicle used for covered mobile auto repairs. Mark each vehicle with the registered business name, its registration number and the registered phone number. Give each customer a copy of the official BAR sign with the work order.",
+    "sources": [
+      "bar-audit-mobile-regulations",
+      "bar-audit-licensee-signs"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "mobile-automotive-repair"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "bar-ard-renewal",
+    "title": "Renew California automotive repair dealer registration annually",
+    "category": "license",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "Renew by the expiration date printed on each registration, even if no courtesy notice arrives. BAR lists a $200 annual fee and allows business renewals up to 90 days before expiration. Ownership changes require a new application, not transfer of the existing registration.",
+    "sources": [
+      "bar-audit-renew"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "automotive-repair",
+        "mobile-automotive-repair",
+        "paid-automotive-repair-referral",
+        "smog-check-station"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "bar-ard-changes",
+    "title": "Report California automotive repair business license changes",
+    "category": "filing",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "Report a change to the business or mailing address within 14 days. Report other material changes to the business license, such as a change in the controlling individuals, within 30 days. If ownership changes, check BAR’s separate new application process.",
+    "sources": [
+      "bar-audit-update"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "automotive-repair",
+        "mobile-automotive-repair",
+        "paid-automotive-repair-referral",
+        "smog-check-station"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "bar-repair-estimate-authorization",
+    "title": "Provide a repair estimate and document customer authorization",
+    "category": "recordkeeping",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "Give the customer a written or electronic estimate and record authorization before repairs begin. If additional work or charges are needed, document the revised estimate and obtain authorization before doing that work. Give the customer a copy when they sign any document that requires their signature.",
+    "sources": [
+      "bar-audit-repair-transactions"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "automotive-repair",
+        "mobile-automotive-repair",
+        "smog-check-station"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "bar-repair-itemized-invoice",
+    "title": "Give each California auto repair customer an itemized final invoice",
+    "category": "recordkeeping",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "After the job, give the customer a paper or electronic invoice itemizing services, repairs and charges. Mobile repair invoices use the registration number of the vehicle that did the work and include the service location when a physical address is available.",
+    "sources": [
+      "bar-audit-repair-transactions",
+      "bar-audit-mobile-regulations"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "automotive-repair",
+        "mobile-automotive-repair",
+        "smog-check-station"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "bar-repair-record-retention",
+    "title": "Keep California automotive repair records for at least three years",
+    "category": "recordkeeping",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "Keep invoices, estimates, work orders and related customer authorizations for at least three years. Use a unique identifier to link all records for each transaction and make them available for reasonable BAR inspection during business hours.",
+    "sources": [
+      "bar-audit-repair-transactions"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "automotive-repair",
+        "mobile-automotive-repair",
+        "smog-check-station"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "bar-internet-advertising",
+    "title": "Identify the California automotive repair dealer in online ads",
+    "category": "recordkeeping",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "For covered online ads, show the business name, registration number and phone number registered with BAR. Include the information for each advertised location. A company-wide ad that does not list locations can link to the business website when the site clearly shows those details for each location.",
+    "sources": [
+      "bar-audit-licensee-signs",
+      "bar-audit-mobile-regulations"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "automotive-repair",
+        "mobile-automotive-repair",
+        "paid-automotive-repair-referral",
+        "smog-check-station"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
   }
 ]

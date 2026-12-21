@@ -1,6 +1,7 @@
 import type { Catalog } from "../../i18n";
 import { stringsOf } from "../messages";
 import labels from "./labels.json";
+import enCaliforniaAutoRepair from "../en/messages/california-auto-repair.json";
 import enCaliforniaEmployment from "../en/messages/california-employment.json";
 import enCaliforniaFoothillEvents from "../en/messages/california-foothill-events.json";
 import enCaliforniaInlandEvents from "../en/messages/california-inland-events.json";
@@ -22,6 +23,7 @@ import oregonBusinessPathways from "./messages/oregon-business-pathways.json";
 import enLocal from "../en/messages/local.json";
 import enLodging from "../en/messages/lodging.json";
 import enLouisianaMontana from "../en/messages/louisiana-montana.json";
+import californiaAutoRepair from "./messages/california-auto-repair.json";
 import californiaEmployment from "./messages/california-employment.json";
 import californiaFoothillEvents from "./messages/california-foothill-events.json";
 import californiaInlandEvents from "./messages/california-inland-events.json";
@@ -138,6 +140,7 @@ export const es: Catalog = {
       [enCaliforniaInlandEvents, californiaInlandEvents],
       [enCaliforniaPremisesAndRentals, californiaPremisesAndRentals],
       [enCaliforniaWeightsAndMeasures, californiaWeightsAndMeasures],
+      [enCaliforniaAutoRepair, californiaAutoRepair],
       [enCaliforniaEmployment, californiaEmployment],
     ),
     sole_prop: "empresa individual",
