@@ -19,6 +19,8 @@ import californiaInlandEvents from "./messages/california-inland-events.json";
 import californiaFoodAndVending from "./messages/california-food-and-vending.json";
 import californiaLicensing from "./messages/california-licensing.json";
 import californiaPremisesAndRentals from "./messages/california-premises-and-rentals.json";
+import enCaliforniaLocalPermitAudit from "../en/messages/california-local-permit-audit.json";
+import californiaLocalPermitAudit from "./messages/california-local-permit-audit.json";
 import common from "./messages/common.json";
 import local from "./messages/local.json";
 import lodging from "./messages/lodging.json";
@@ -112,6 +114,7 @@ export const es: Catalog = {
     ...stringsOf(
       [enCommon, common],
       [enLocal, local],
+      [enCaliforniaLocalPermitAudit, californiaLocalPermitAudit],
       [enOregonRoutes, oregonRoutes],
       [enLodging, lodging],
       [enLouisianaMontana, louisianaMontana],
