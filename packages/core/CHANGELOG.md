@@ -121,6 +121,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Signal Hill (1%, then another 1%), Taft (10% or $10, then the same again), Palo Alto (10%, then another 10%) and Tulare (10%, then another 10% by the end of the second month after the quarter), from each city's code on American Legal (#479).
 - California: late lodging tax penalties for Hemet, El Centro and Pacifica (10% of the tax, and another 10% if it is still unpaid 30 days later), from each city's code on Municode (#479).
 - California: late lodging tax penalties for Hayward and Pomona (10% of the tax, and another 10% if it is still unpaid 30 days later), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Lancaster and Sunnyvale (10% of the tax, and another 10% if it is still unpaid 30 days later) and Santa Ana (10%, another 10% at 30 days and a third at 60 days), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
