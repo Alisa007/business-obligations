@@ -27,6 +27,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Tulare late license tax penalty, 15% a month up to 90%, from the city code (#479).
 - California: late license penalties for West Covina (up to 100%), Morro Bay (up to 100%) and Corte Madera (up to 50%), from each city's code (#479).
 - California: Yorba Linda late license tax penalty, 10% at 30 days then 10% a month up to 100%, from the city code (#479).
+- California: Placentia late license penalty, 10% then 5% a month up to 50%, from the city code (#479).
 
 ## [0.26.3] - 2026-12-20
 
