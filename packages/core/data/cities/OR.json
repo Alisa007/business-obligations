@@ -452,20 +452,35 @@
   },
   {
     "name": "Springfield",
-    "counties": ["Lane"],
+    "counties": [
+      "Lane"
+    ],
     "status": "rules",
     "verified": {
-      "on": "2026-10-18"
+      "on": "2026-12-20"
     },
-    "sources": ["sos-84134"],
-    "note": {
-      "ref": "city-license-unconfirmed"
-    },
+    "sources": [
+      "springfield-specialty-licenses-1220"
+    ],
     "idPrefix": "springfield-or",
     "items": [
       {
-        "template": "city-local-licenses",
-        "sources": ["sos-84134"]
+        "id": "local-licenses",
+        "title": "Check Springfield’s activity-specific licenses",
+        "description": "Springfield licenses specific activities, not every business. Check the city code and fee schedule for your activity, such as secondhand merchandise or a specially licensed event. Public passenger licensing is administered through Eugene; an Oregon business registration is separate.",
+        "category": "license",
+        "authority": "City of Springfield licensing",
+        "sources": [
+          "springfield-specialty-licenses-1220"
+        ],
+        "schedule": {
+          "frequency": "once"
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        }
       }
     ]
   },

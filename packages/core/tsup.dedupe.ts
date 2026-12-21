@@ -217,8 +217,8 @@ export function compactLocalData(root: string): Plugin {
             `export default /* @__PURE__ */ hydrate(JSON.parse(${payload}), table);`,
           ].join("\n");
           const candidates = [original];
-          // The extra decoder and replacement pass only pay off for the largest records.
-          if (dense.length >= 1_000_000 && !registry) {
+          // The extra decoder and replacement pass are only worth testing for sizable records.
+          if (dense.length >= 300_000 && !registry) {
             candidates.push(
               [
                 hydrateImport,

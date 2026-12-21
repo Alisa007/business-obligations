@@ -1,4 +1,5 @@
 import { oregonBusinessRoutesRule } from "./oregon-business-routes";
+import { oregonLaneRule } from "./oregon-lane";
 import { countyLabel, placeFacts } from "../jurisdiction";
 import { pennsylvaniaMunicipalFoodOffice } from "./pennsylvania-food";
 import { satisfies, validateCondition } from "../applicability";
@@ -26,6 +27,12 @@ import {
 } from "./restaurant-permit-office";
 import { matchesCaliforniaCountyServiceArea } from "./california-county-service-areas";
 import { isIncorporatedAlamedaCity, stableWorksiteItemKey } from "./california-worksite";
+
+const isEugeneCity = (p: ResolvedProfile) =>
+  p.state === "OR" &&
+  normalizeCounty(p.county) === "lane" &&
+  normalizeCity(p.city) === "eugene" &&
+  p.inUnincorporatedArea !== true;
 
 /** The seed items that apply to this business: those whose `appliesWhen` the profile satisfies and whose `unless` it does not. */
 export function applicable(items: LocalItem[], p: ResolvedProfile): LocalItem[] {
@@ -154,6 +161,9 @@ export function seededCityRule(lookup: CityLookup, id = "local.seeded-city"): Ru
             ...(it.id === BERKELEY_FIXED_FOOD_PERMIT ? { frequency: "ongoing" as const } : draftSchedule(it)),
             url: it.url ? [...it.url] : undefined,
             ...extras(it, j.checkedOn, p),
+            ...(p.state === "OR" && it.id === "springfield-or.local-licenses"
+              ? { kind: "prompt" as const, verificationLevel: "page_only" as const }
+              : {}),
             reason: `Business is located in ${j.city}, ${j.state}`,
           }))
       );
@@ -626,6 +636,22 @@ export const localRules: Rule[] = [
           reason: "Business is home-based",
         };
       }
+      if (isEugeneCity(p)) {
+        return {
+          title: "Check zoning for your Eugene home business",
+          description:
+            "Eugene does not require a permit for a qualifying home business use under EC 9.5350. Check the zoning standards for residents, employees, deliveries and outdoor activity. Alterations and regulated activities may still require separate approvals.",
+          category: "permit",
+          jurisdiction: "city",
+          state: p.state,
+          authority: "Eugene Building and Permit Services",
+          frequency: "once",
+          kind: "prompt",
+          verificationLevel: "page_only",
+          url: ["https://www.eugene-or.gov/DocumentCenter/View/4520/Home-Occupation-Standards"],
+          reason: "Business is home-based",
+        };
+      }
       const url = stateInfo(p.state).local.url;
       if (p.state === "CA") {
         const city = findCity(p.state, p.city, p.county)?.city;
@@ -688,6 +714,22 @@ export const localRules: Rule[] = [
           it.supersedes?.includes("local.certificate-of-occupancy"),
         )),
     items: (p) => {
+      if (isEugeneCity(p)) {
+        return {
+          title: "Check approved use and occupancy for your Eugene premises",
+          description:
+            "Before leasing or opening, check the legally established occupancy and allowed zoning use with Eugene Building and Permit Services. Construction, tenant improvements or changes in use or occupancy may require permits. Do not assume every new tenant needs a new certificate.",
+          category: "permit",
+          jurisdiction: "city",
+          state: p.state,
+          authority: "Eugene Building and Permit Services",
+          frequency: "once",
+          kind: "prompt",
+          verificationLevel: "page_only",
+          url: ["https://www.eugene-or.gov/1159/Locating-Your-Business"],
+          reason: "Business operates from commercial premises",
+        };
+      }
       const irving =
         p.state === "TX" && !p.inUnincorporatedArea && findCity("TX", p.city, p.county)?.city === "Irving";
       const greenBay =
@@ -758,6 +800,7 @@ export const localRules: Rule[] = [
     },
   },
   oregonBusinessRoutesRule,
+  oregonLaneRule,
   /* @__PURE__ */ seededCityRule(findCity),
   /* @__PURE__ */ seededCountyRule(findCounty),
 ];

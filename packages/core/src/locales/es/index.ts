@@ -12,6 +12,8 @@ import enOregonRoutes from "../en/messages/oregon-business-routes.json";
 import oregonRoutes from "./messages/oregon-business-routes.json";
 import oregonLocalPermitsAndLodging from "./messages/oregon-local-permits-and-lodging.json";
 import enOregonLocalPermitsAndLodging from "../en/messages/oregon-local-permits-and-lodging.json";
+import enOregonLane from "../en/messages/oregon-lane.json";
+import oregonLane from "./messages/oregon-lane.json";
 import enLocal from "../en/messages/local.json";
 import enLodging from "../en/messages/lodging.json";
 import enLouisianaMontana from "../en/messages/louisiana-montana.json";
@@ -119,6 +121,7 @@ export const es: Catalog = {
       [enCaliforniaLocalPermitAudit, californiaLocalPermitAudit],
       [enOregonRoutes, oregonRoutes],
       [enOregonLocalPermitsAndLodging, oregonLocalPermitsAndLodging],
+      [enOregonLane, oregonLane],
       [enLodging, lodging],
       [enLouisianaMontana, louisianaMontana],
       [enCaliforniaLicensing, californiaLicensing],
