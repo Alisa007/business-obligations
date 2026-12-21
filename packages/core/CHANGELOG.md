@@ -22,6 +22,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late license penalties for Oakley (25% plus 1.5% monthly interest), Palm Springs (renewals, up to 50%) and Lompoc (10% a month up to 50%), from each city's code (#479).
 - California: Oroville late license penalty, 15% plus 15% a month up to 60%, from the city code (#479).
 - California: Susanville late license penalty, 25% that the tax collector may add, from the city code (#479).
+- California: late license penalties for Kerman (10% a month, no maximum stated) and Marysville (10% a month up to 100%), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
