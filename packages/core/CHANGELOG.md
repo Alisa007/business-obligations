@@ -180,6 +180,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Rancho Palos Verdes and Yreka (10%, then another 10% after 30 days), from each city's code on Municode (#479).
 - California: late lodging tax penalties for Weed, Portola, Anderson and Dunsmuir (10%, then another 10% after 30 days), from each city's code on Municode (#479).
 - California: late lodging tax penalties for Fowler and Corning (10%, then another 10% after 30 days) and Amador City (25%), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Sutter Creek (10%, then another 10% after 30 days) and Grass Valley (10%, then another 15% after 30 days), from each city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
