@@ -130,6 +130,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: San Bernardino's late lodging tax penalty (25% of the tax up to 29 days late, 50% from 30 to 60 days, 100% after 60), from the city's code on American Legal (#479).
 - California: late business license penalties for Alhambra (10% the first month, rising to 100% by the fifth) and South Gate (15%, then 10% every 30 days), from each city's code (#479).
 - California: South Gate's business license note again says opening before a license is issued carries a penalty equal to double the license fees (#479).
+- California: Aliso Viejo's late lodging tax penalty (10% of the tax owed), from the city's code on eCode360 (#479).
 
 ## [0.26.3] - 2026-12-20
 
