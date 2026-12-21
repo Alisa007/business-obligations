@@ -205,6 +205,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Pismo Beach lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the chapter 3.20 copy on the city's website.
 - Tustin lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
 - Placentia lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
+- Santa Clara lodging tax now shows its late interest and the 25% penalty for willful or repeated nonpayment, read from the city's code.
 
 ## [0.26.3] - 2026-12-20
 
