@@ -170,6 +170,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: El Cerrito's late lodging tax penalty ($50 plus 10%, then $200 plus 1% a month after 30 days), from the city's code on Municode (#479).
 - California: Orinda's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
 - California: late lodging tax penalties for Lafayette and La Palma (10%, then another 10% after 30 days), from each city's code on Municode (#479).
+- California: Scotts Valley's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
