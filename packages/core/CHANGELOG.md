@@ -5,6 +5,18 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.26.3] - 2026-12-20
+
+### Fixed
+
+- **data:** record Thousand Oaks, Redlands and Auburn late penalties (#479)
+- **data:** record Santa Rosa lodging tax late penalty (#479)
+- **data:** count the fixed part of a fee that varies, for Berkeley's license
+- **data:** record San Ramon and Indian Wells home occupation fees (#479)
+- **data:** add home occupation items for Solvang and Carpinteria (#479)
+- **data:** record Apple Valley, Adelanto and Placerville lodging tax penalties (#479)
+- **data:** record Vallejo, East Palo Alto and La Mesa penalties (#479)
+
 ## [0.26.2] - 2026-12-20
 
 - California: verify permit fees, Redding late charges and Fresno home zoning turnaround.
