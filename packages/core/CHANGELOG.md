@@ -139,6 +139,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for San Jose (10%, then another 10% after 30 days) and Long Beach (25% up to 30 days late, 50% after, then 1% per month), from each city's code on Municode (#479).
 - California: late lodging tax penalties for Carlsbad and Simi Valley (10%, then another 10% after 30 days), from each city's code (#479).
 - California: late lodging tax penalties for San Clemente and South San Francisco (10%, then another 10% after 30 days), from each city's code (#479).
+- California: Petaluma's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
