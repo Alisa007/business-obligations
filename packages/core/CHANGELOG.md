@@ -57,6 +57,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: lodging tax late penalties for Oakdale and Pacific Grove (10% plus 10% after 30 days), from each city's code (#479).
 - California: lodging tax late penalties for Rio Dell and Rio Vista (10% plus 10% after 30 days), from each city's code (#479).
 - California: lodging tax late penalties for Sand City, San Dimas and San Juan Bautista (10% plus 10% after 30 days), from each city's code (#479).
+- California: lodging tax late penalties for Trinidad, Waterford and West Hollywood (10% plus 10% after 30 days), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
