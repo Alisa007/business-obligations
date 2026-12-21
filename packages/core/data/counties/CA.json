@@ -5855,10 +5855,12 @@
         "id": "local-cottage-food-registration",
         "title": "Check local cottage food registration or permit in Los Angeles County",
         "category": "permit",
-        "authority": "Local environmental health agency",
-        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "authority": "Los Angeles County Environmental Health",
+        "description": "For homes served by Los Angeles County Environmental Health, use Class A registration for direct sales or a Class B permit for authorized indirect sales as well. The FY 2026–27 schedule lists $118 for Class A and $292 for Class B. Separate fees apply to Class B with compact mobile food storage or a Class A complaint inspection. These county fees do not apply in Long Beach, Pasadena or Vernon.",
         "sources": [
-          "cdph-666a9"
+          "la-cottage-food-fees-audit",
+          "cdph-666a9",
+          "la-cottage-food-districts-audit"
         ],
         "appliesWhen": {
           "all": [
@@ -5873,6 +5875,13 @@
               "value": [
                 "cottage-food"
               ]
+            },
+            {
+              "not": {
+                "field": "place.ownHealthDepartment",
+                "op": "==",
+                "value": true
+              }
             }
           ]
         },
@@ -5880,8 +5889,8 @@
           "frequency": "once"
         },
         "verified": {
-          "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-21",
+          "level": "check"
         },
         "obligationType": "food_permit"
       },
@@ -9368,9 +9377,10 @@
         "id": "local-cottage-food-registration",
         "title": "Check local cottage food registration or permit in Orange County",
         "category": "permit",
-        "authority": "Local environmental health agency",
-        "description": "CDPH sets cottage food eligibility and food safety requirements, but the local environmental health agency issues registrations and permits. Class A requires registration for direct sales; Class B requires a permit for authorized direct and indirect sales. Confirm the agency serving your home, approved products, local application, fees and current sales limit. This is not a commercial retail food permit or a home-meal restaurant permit.",
+        "authority": "Orange County Environmental Health",
+        "description": "Orange County issues a Class A registration for direct sales or a Class B permit for authorized indirect sales as well. Both are valid for one year at the approved residence and require renewal. Return the county renewal form and pay the fee; Class B requires a yearly inspection. Contact the county before operating at a new address because the approval does not transfer.",
         "sources": [
+          "orange-cottage-food-renewal-audit",
           "cdph-666a9"
         ],
         "appliesWhen": {
@@ -9393,8 +9403,8 @@
           "frequency": "once"
         },
         "verified": {
-          "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-21",
+          "level": "check"
         },
         "obligationType": "food_permit"
       },
@@ -10910,11 +10920,39 @@
         "obligationType": "food_permit"
       },
       {
-        "template": "county-ca-local-cottage-food",
         "id": "sacramento.local-cottage-food",
         "sources": [
+          "sacramento-cottage-food-change-audit",
           "emd-564e1"
-        ]
+        ],
+        "title": "Use Sacramento County’s cottage food application and change process",
+        "description": "Use Sacramento County’s My Health Department portal to apply or renew. A move requires new approval for the new address before resuming operations; changing from Class A to Class B also requires a new permit. For product changes before annual renewal, submit a change request. The county lists a $120 fee per submission, not per item.",
+        "category": "permit",
+        "authority": "Sacramento County Environmental Management Department",
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "cottage-food"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "food_permit"
       },
       {
         "template": "county-ca-local-hazmat",
@@ -13866,23 +13904,24 @@
         "title": "Apply for San Mateo County cottage food approval through MyEHS",
         "category": "permit",
         "authority": "San Mateo County Health Environmental Health Services",
-        "description": "Start with the county Cottage Food Operation application for the appropriate direct or indirect sales class. San Mateo County allows filing and management through MyEHS. Use this program rather than the ordinary food facility or the mobile food permit application.",
+        "description": "Apply through MyEHS with the nonrefundable application fee, product and process descriptions, and a sample label for each product. Renewals use the labels actually in use. The initial review covers up to five products and two review hours before additional charges. The county says initial reviews and revisions may take up to 30 business days each; the initial clock starts when the fee is paid.",
         "sources": [
+          "san-mateo-cottage-food-intake-audit",
           "smchealth-c5cb8"
         ],
         "appliesWhen": {
           "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
             {
               "field": "activities",
               "op": "in",
               "value": [
                 "cottage-food"
               ]
-            },
-            {
-              "field": "homeBased",
-              "op": "==",
-              "value": true
             }
           ]
         },
@@ -13893,7 +13932,8 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-21",
+          "level": "check"
         },
         "obligationType": "food_permit"
       },
