@@ -6065,6 +6065,79 @@
           "level": "check"
         },
         "obligationType": "weights_measures"
+      },
+      {
+        "id": "body-art-audit-la-organizer",
+        "title": "Get the Los Angeles County body art event organizer permit",
+        "category": "permit",
+        "authority": "Los Angeles County Public Health, Environmental Health",
+        "description": "For a temporary body art event in areas served by Los Angeles County Environmental Health, use the organizer application and obtain county approval. The organizer permit does not cover the participating booths; the county must approve the organizer before issuing their booth permits.",
+        "sources": [
+          "body-art-audit-la-program",
+          "body-art-audit-la-event",
+          "body-art-audit-la-jurisdiction"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "body-art-event-organizer"
+              ]
+            },
+            {
+              "not": {
+                "field": "place.ownHealthDepartment",
+                "op": "==",
+                "value": true
+              }
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        }
+      },
+      {
+        "id": "body-art-audit-la-booth",
+        "title": "Apply at least 30 days ahead for a Los Angeles County body art booth",
+        "category": "permit",
+        "authority": "Los Angeles County Public Health, Environmental Health",
+        "description": "Submit the temporary booth application and supporting documents at least 30 days before the event in the county health jurisdiction. Only one practitioner may work per booth. The booth permit is separate from practitioner registration and from the organizer’s approval.",
+        "sources": [
+          "body-art-audit-la-event",
+          "body-art-audit-la-jurisdiction"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "body-art-event-booth"
+              ]
+            },
+            {
+              "not": {
+                "field": "place.ownHealthDepartment",
+                "op": "==",
+                "value": true
+              }
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        }
       }
     ]
   },
@@ -9520,6 +9593,30 @@
           "level": "check"
         },
         "obligationType": "weights_measures"
+      },
+      {
+        "id": "body-art-audit-oc-training",
+        "title": "Register Orange County body art trainees who work on live models",
+        "category": "registration",
+        "authority": "Orange County Health Care Agency, Environmental Health",
+        "description": "Orange County requires each trainee working on a live model to be registered in advance. Conduct the training at a permitted body art facility or permitted temporary event. Use the training-event practitioner process and provide government identification and training proof from a provider approved by Orange or Los Angeles County.",
+        "sources": [
+          "body-art-audit-oc-program"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "body-art-training-live-model"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        }
       }
     ]
   },
@@ -12738,6 +12835,55 @@
           "level": "check"
         },
         "obligationType": "weights_measures"
+      },
+      {
+        "id": "body-art-audit-sd-plans",
+        "title": "Follow San Diego County plan check before opening a body art facility",
+        "category": "permit",
+        "authority": "San Diego County Department of Environmental Health and Quality",
+        "description": "For a facility requiring plan review, obtain plan approval before construction. Schedule the mid-inspection at 50–80% completion, then apply for the operating health permit. Submit the required prevention plan before the final inspection and obtain the applicable local building and fire approvals.",
+        "sources": [
+          "body-art-audit-sd-plan",
+          "body-art-audit-sd-program"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "body-art-permanent-facility"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        }
+      },
+      {
+        "id": "body-art-audit-sd-renewal",
+        "title": "Renew San Diego County body art registration with the location agreement",
+        "category": "registration",
+        "authority": "San Diego County Department of Environmental Health and Quality",
+        "description": "Renew annually with the current approved training certificate and a signed Practitioner Location of Operation Agreement. If the practitioner’s details have changed, resubmit the practitioner application. The facility permit is a separate credential.",
+        "sources": [
+          "body-art-audit-sd-program"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "body-art-practitioner"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        }
       }
     ]
   },
@@ -14380,6 +14526,54 @@
           "level": "check"
         },
         "obligationType": "weights_measures"
+      },
+      {
+        "id": "body-art-audit-sm-first-inspection",
+        "title": "Arrange the first San Mateo County body art practitioner inspection",
+        "category": "registration",
+        "authority": "San Mateo County Health, Environmental Health Services",
+        "description": "If you have never registered in San Mateo County, apply through MyEHS and pass the on-site registration inspection. After issuance, post the registration next to the facility’s permit in a visible location.",
+        "sources": [
+          "body-art-audit-sm-program"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "body-art-practitioner"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        }
+      },
+      {
+        "id": "body-art-audit-sm-renewal",
+        "title": "Renew San Mateo County body art registration 30 days before expiration",
+        "category": "registration",
+        "authority": "San Mateo County Health, Environmental Health Services",
+        "description": "Renew at least 30 days before the registration expires. Pay the renewal invoice through MyEHS and submit current approved training documentation to the district inspector. Use the actual registration expiry, not a calendar-year deadline.",
+        "sources": [
+          "body-art-audit-sm-program"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "body-art-practitioner"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        }
       }
     ]
   },

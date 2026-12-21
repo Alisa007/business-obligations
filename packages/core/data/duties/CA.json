@@ -4976,5 +4976,78 @@
       "on": "2026-12-21",
       "level": "check"
     }
+  },
+  {
+    "id": "body-art-audit-state-registration",
+    "title": "Register the California body art practitioner separately from the facility",
+    "category": "registration",
+    "authority": "Local California body art enforcement agency",
+    "description": "Practitioners of covered tattooing, body piercing, branding and permanent cosmetics must register with the local enforcement agency and renew annually. Submit evidence of age, required training and qualifying hepatitis B documentation. Display your registration where the public can see it at the permitted facility.",
+    "sources": [
+      "body-art-audit-state"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "body-art-practitioner"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "body-art-audit-state-facility",
+    "title": "Check the California health permit for a permanent body art facility",
+    "category": "permit",
+    "authority": "Local California body art enforcement agency",
+    "description": "Obtain the permanent facility permit from the local enforcement agency before operating. The shop’s permit is separate from the practitioner’s registration. Confirm the agency’s plan review and inspection requirements before construction or opening. A general city business license or a cosmetology license is not a substitute.",
+    "sources": [
+      "body-art-audit-state-act",
+      "body-art-audit-state"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "body-art-permanent-facility"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "body-art-audit-state-visiting",
+    "title": "Check how long a visiting California body art registration is valid",
+    "category": "registration",
+    "authority": "Local California body art enforcement agency",
+    "description": "An active registration from another California jurisdiction is valid for up to five consecutive days or 15 days total in a calendar year. Confirm any host-jurisdiction permit or notice and work only at a permitted facility or event. The visiting rule is not an exemption from separate event approvals.",
+    "sources": [
+      "body-art-audit-state"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "body-art-visiting-practitioner"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
   }
 ]
