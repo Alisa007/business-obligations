@@ -53,10 +53,10 @@ jobs:
         run: |
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           npm ci --ignore-scripts
-          # The registry can take a few minutes to serve a version that was just published (ETARGET), so retry.
-          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+          # The registry can take 5 minutes or more to serve a version that was just published (ETARGET), so retry.
+          for attempt in $(seq 1 40); do
             npm install --prefix "$RUNNER_TEMP/released-core" --ignore-scripts --no-package-lock --no-audit --no-fund "business-obligations@$VERSION" && break
-            [ "$attempt" -lt 10 ] || { echo "business-obligations@$VERSION is not available on npm after 10 tries" >&2; exit 1; }
+            [ "$attempt" -lt 40 ] || { echo "business-obligations@$VERSION is not available on npm after 40 tries (about 20 minutes)" >&2; exit 1; }
             echo "business-obligations@$VERSION is not available yet; retrying in 30 seconds"
             sleep 30
           done
