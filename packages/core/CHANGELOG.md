@@ -74,6 +74,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Oxnard (10%, then another 10% after 30 days), Menifee and Murrieta (10% plus interest) and Laguna Niguel (10% per 30 days, up to 50%), from each city's code (#479).
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Alhambra, Madera, Eureka, Lemoore, Monrovia, San Gabriel, La Mirada and Riverbank, from each city's code (#479).
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Livingston and Gridley, from each city's code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Red Bluff and Fullerton, from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
