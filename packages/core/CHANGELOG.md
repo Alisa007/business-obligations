@@ -82,6 +82,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Redondo Beach, Brentwood, Huntington Park and Covina, from each city's code (#479).
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Oakley, Brea, Loma Linda, Artesia, Moorpark and San Juan Capistrano, from each city's code (#479).
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Solvang, Imperial Beach, City of Industry, Ojai, Stanton and Seal Beach, from each city's code (#479).
+- California: late lodging tax penalties for Gonzales and Greenfield (10%, then another 10% after 30 days) and Buellton and Dana Point (10% a month up to 50%), from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
