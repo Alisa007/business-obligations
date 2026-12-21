@@ -73,6 +73,12 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: late lodging tax penalties for Hollister, Morro Bay, Richmond and San Rafael (10%, then another 10% after 30 days), Jurupa Valley (10% plus interest) and Camarillo (10% a month, up to 100%), from each city's code (#479).
 - California: late lodging tax penalties for Oxnard (10%, then another 10% after 30 days), Menifee and Murrieta (10% plus interest) and Laguna Niguel (10% per 30 days, up to 50%), from each city's code (#479).
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Alhambra, Madera, Eureka, Lemoore, Monrovia, San Gabriel, La Mirada and Riverbank, from each city's code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Livingston and Gridley, from each city's code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Red Bluff and Fullerton, from each city's code (#479).
+- California: Chico's late lodging tax penalty (10% a month, 15% for a repeat, up to 50%, plus 1% interest a month), from its municipal code (#479).
+- California: Concord's late lodging tax penalty (10%, then another 10% after 30 days), from the city's lodging tax page citing its code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Culver City, La Puente, El Segundo and Pinole, from each city's code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Glendale and Inglewood, from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 

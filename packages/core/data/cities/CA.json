@@ -597,6 +597,35 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "measure-l-wage",
+        "title": "Check whether Anaheim Measure L applies",
+        "description": "Anaheim Measure L is not a citywide wage. Check coverage if the employer has more than 25 employees and operates a covered hotel, motel or theme park, or qualifying retail, restaurant or food or beverage venue within or next to one of those sites, in the Anaheim Resort District. Coverage also requires entitlement to a city tax rebate or a qualifying contracting, tenancy or affiliation relationship with an entity entitled to a rebate. The covered rate is $21.13 per hour in 2026 and $22.00 from January 1, 2027.",
+        "category": "payment",
+        "authority": "City of Anaheim",
+        "sources": [
+          "anaheim-measure-l"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        }
       }
     ]
   },
@@ -2916,7 +2945,8 @@
           "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=-1"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "Chico adds 10% of the unpaid tax for each month it stays unpaid (15% for a repeat late payment within six months), up to a total of 50% of the tax, plus 1% interest a month."
         },
         "verified": {
           "on": "2026-12-10"
@@ -3753,7 +3783,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -6480,8 +6512,9 @@
         "title": "Pay at least the Fremont minimum wage",
         "category": "payment",
         "authority": "City of Fremont",
-        "description": "Starting July 1, 2026, the Fremont minimum wage for covered hours worked in the city is $18.05 per hour. Post the official city wage bulletin at each worksite. Check the annual July 1 adjustment before assuming the same rate for the next period.",
+        "description": "The Fremont minimum wage is $18.05 per hour starting July 1, 2026 for covered employees working at least two hours in the city in a week. The city exempts employees of nonprofit corporations from this local ordinance, not from other applicable wage laws. Covered employers post the city bulletin and give new hires their name, address and telephone number in writing. Check the next July 1 adjustment.",
         "sources": [
+          "fremont-wage-coverage",
           "fremont-7948c",
           "fremont-6e5fb"
         ],
@@ -6507,7 +6540,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         },
         "obligationType": "minimum_wage"
       },
@@ -7298,7 +7331,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-10",
@@ -7721,10 +7756,11 @@
       {
         "id": "hotel-worker-safety",
         "title": "Check Garden Grove hotel worker safety requirements",
-        "description": "From January 1, 2027, covered hotels must provide free devices to workers assigned alone in guest rooms or restrooms, keep trained responders available, and give guest notices and paid worker training. Check the city’s coverage and extension rules.",
+        "description": "From January 1, 2027, covered hotels must provide free devices to workers assigned alone in guest rooms or restrooms, keep trained responders available, and give guest notices and paid training. After a worker reports violent or threatening conduct, provide sufficient paid time, up to eight hours on the incident date, to report to law enforcement and consult a counselor or adviser of their choice. Provide reasonable accommodations on request and do not retaliate. Confirm coverage and any approved extension with the city.",
         "category": "recordkeeping",
         "authority": "City of Garden Grove",
         "sources": [
+          "garden-grove-hotel-reporting",
           "garden-grove-hotel-worker"
         ],
         "appliesWhen": {
@@ -7761,7 +7797,7 @@
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-17",
+          "on": "2026-12-21",
           "level": "check"
         }
       },
@@ -7916,7 +7952,9 @@
           "rrule": "FREQ=YEARLY;BYMONTH=1,2,3,4,5,6,7,8,9,10,11,12;BYMONTHDAY=25"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-10"
@@ -9125,7 +9163,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-10",
@@ -16001,8 +16041,9 @@
         "title": "Pay at least the Richmond minimum wage",
         "category": "payment",
         "authority": "City of Richmond",
-        "description": "For covered work within Richmond city limits, the general local minimum wage is $19.18 per hour in 2026 and $19.61 per hour starting January 1, 2027. Use the current Richmond notice at the workplace or job site. The city rate is for covered work within the city, not throughout Contra Costa County.",
+        "description": "The general Richmond rate is $19.18 per hour in 2026 and $19.61 from January 1, 2027 for covered employees working at least two hours in the city in a week. Richmond allows an hourly credit of up to $1.50 only for a qualifying medical benefits plan. Confirm plan and city requirements before applying any credit and comply with any higher applicable state or industry floor. Post the current Richmond notice at the worksite.",
         "sources": [
+          "richmond-medical-credit",
           "richmondca-3687e"
         ],
         "appliesWhen": {
@@ -16027,7 +16068,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         },
         "obligationType": "minimum_wage"
       },
@@ -18301,20 +18342,30 @@
         "title": "Check San Diego's paid sick leave rules",
         "category": "recordkeeping",
         "authority": "City of San Diego",
-        "description": "For covered San Diego work, accrue at least one hour per 30 hours worked or use lawful frontloading; keep the more protective state or local benefit. Since November 29, 2026, local rules include leave for a designated person and generally restore unused leave on rehire within one year. Check when unused leave must carry over and when caps apply.",
+        "description": "For covered San Diego work, accrue at least one hour per 30 hours worked or use lawful frontloading; keep the more protective state or local benefit. Give new hires written notice with the employer name and any DBA, address, telephone number and earned sick leave accrual and use rights. This is separate from posting the workplace notice. Since November 29, 2026, local rules include leave for a designated person and generally restore unused leave on rehire within one year. Check carryover and applicable caps.",
         "sources": [
+          "san-diego-sick-leave-hire",
           "sandiego-7fd6f",
           "sd-sick-o22151"
         ],
         "appliesWhen": {
-          "group": "employees"
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
         },
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         }
       },
       {
@@ -26636,6 +26687,36 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "minimum-wage",
+        "title": "Check the Pasadena minimum wage",
+        "description": "The Pasadena minimum wage is $18.57 per hour from July 1, 2026 through June 30, 2027 for employees who work at least two hours in the city in a week. The rate applies regardless of employer size; tips do not count toward it. Check for a higher applicable industry minimum and the next city notice.",
+        "category": "payment",
+        "authority": "City of Pasadena",
+        "sources": [
+          "pasadena-local-wage"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "minimum_wage"
       }
     ]
   },
@@ -57535,7 +57616,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-10",
@@ -57909,7 +57992,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -59397,6 +59482,36 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "minimum-wage",
+        "title": "Check the Malibu minimum wage",
+        "description": "The Malibu minimum wage is $17.91 per hour starting July 1, 2026 for employees who work at least two hours in the city in a particular week. Use the city notice in the primary language used to communicate with employees, and check the next July 1 adjustment. This is not the unincorporated Los Angeles County rate.",
+        "category": "payment",
+        "authority": "City of Malibu",
+        "sources": [
+          "malibu-local-wage"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "minimum_wage"
       }
     ]
   },
@@ -78265,7 +78380,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-10",
@@ -79621,8 +79738,9 @@
         "title": "Pay at least the Foster City minimum wage",
         "category": "payment",
         "authority": "City of Foster City",
-        "description": "Foster City’s minimum is $17.85 per hour in 2026 and $18.36 beginning January 1, 2027. Covered employers are subject to the city business license tax or maintain a city facility; covered employees work at least two hours per week within city limits. Use the city notice, not the unincorporated county rate.",
+        "description": "Foster City’s minimum is $17.85 per hour in 2026 and $18.36 beginning January 1, 2027. Covered employers are subject to the city business license tax or maintain a city facility; covered employees work at least two hours per week within city limits. For learners meeting the state definition, including no prior similar or related work, the city permits at least 85% of the applicable local rate only during the first 160 hours of employment. Check the applicable wage order and any higher binding minimum before using this exception.",
         "sources": [
+          "foster-city-learner",
           "fostercity-01643"
         ],
         "appliesWhen": {
@@ -79647,7 +79765,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         },
         "obligationType": "minimum_wage"
       },
@@ -80518,7 +80636,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-12",
@@ -84370,7 +84490,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-11",
@@ -88327,7 +88449,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "level": "page_only",
@@ -89566,7 +89690,9 @@
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 20,
+          "note": "Late payment adds 10% of the unpaid tax, and another 10% if it is still unpaid 30 days later."
         },
         "verified": {
           "on": "2026-12-11",
@@ -91064,8 +91190,9 @@
         "title": "Pay at least the San Carlos minimum wage",
         "category": "payment",
         "authority": "City of San Carlos",
-        "description": "The San Carlos minimum wage for covered hours worked in the city is $17.75 per hour in 2026 and $18.35 starting January 1, 2027. Use the applicable official city notice; this is not the unincorporated county rate.",
+        "description": "The San Carlos minimum wage is $17.75 per hour in 2026 and $18.35 starting January 1, 2027. Check coverage when an employer is subject to the city business registration tax or maintains a facility in the city, and an employee works at least two hours in San Carlos in a workweek. Use the official city notice, not the unincorporated county rate.",
         "sources": [
+          "san-carlos-wage-coverage",
           "ca-39433c"
         ],
         "appliesWhen": {
@@ -91090,7 +91217,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         },
         "obligationType": "minimum_wage"
       },
@@ -95628,18 +95755,28 @@
         "title": "Check West Hollywood employee leave",
         "category": "payment",
         "authority": "City of West Hollywood",
-        "description": "For covered city work, full-time employees receive at least 96 paid hours annually for illness, vacation or personal needs and 80 additional unpaid sick hours after paid leave is exhausted. Check part-time accrual and approved waivers.",
+        "description": "For covered city work, full-time employees receive at least 96 paid hours per year, with at least 48 for vacation or personal necessity unless state law provides otherwise. The city also requires 80 unpaid hours for an employee’s or qualifying family member’s illness after paid leave is exhausted or unavailable to the employee. Prorate both benefits for part-time employees and follow more protective state requirements and any approved waiver.",
         "sources": [
+          "weho-leave-administration",
           "weho-leave"
         ],
         "appliesWhen": {
-          "group": "employees"
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
         },
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-16",
+          "on": "2026-12-21",
           "level": "check"
         }
       },
