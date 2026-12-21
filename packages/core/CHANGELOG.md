@@ -79,6 +79,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Concord's late lodging tax penalty (10%, then another 10% after 30 days), from the city's lodging tax page citing its code (#479).
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Culver City, La Puente, El Segundo and Pinole, from each city's code (#479).
 - California: late lodging tax penalties (10%, then another 10% after 30 days) for Glendale and Inglewood, from each city's code (#479).
+- California: late lodging tax penalties (10%, then another 10% after 30 days) for Redondo Beach, Brentwood, Huntington Park and Covina, from each city's code (#479).
 
 ## [0.26.3] - 2026-12-20
 
