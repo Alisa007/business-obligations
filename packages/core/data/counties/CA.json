@@ -12938,6 +12938,31 @@
           "level": "check"
         },
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "cfm-audit-sd-land",
+        "title": "Get site approval for an unincorporated San Diego farmers’ market",
+        "category": "permit",
+        "authority": "San Diego County Planning & Development Services",
+        "description": "Before operating in unincorporated San Diego County, check zoning, hours and parking and obtain County Planning & Development Services approval. An incorporated location uses its city planning route.",
+        "sources": [
+          "cfm-audit-sd"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "certified-farmers-market-operator"
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "requiresUnincorporatedLocation": true
       }
     ]
   },
