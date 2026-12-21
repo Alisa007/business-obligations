@@ -178,6 +178,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Sonora's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on Municode (#479).
 - California: Truckee's late lodging tax penalty (10% per 30 days, up to 50%), from the town's code on Municode (#479).
 - California: late lodging tax penalties for Rancho Palos Verdes and Yreka (10%, then another 10% after 30 days), from each city's code on Municode (#479).
+- California: late lodging tax penalties for Weed, Portola, Anderson and Dunsmuir (10%, then another 10% after 30 days), from each city's code on Municode (#479).
 
 ## [0.26.3] - 2026-12-20
 
