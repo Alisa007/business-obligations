@@ -220,6 +220,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Fremont and Concord now show their late business tax and license penalties, read from each city's code.
 - Sunnyvale and Garden Grove now show their late business tax penalties, read from each city's code.
 - Hayward now shows its late business license penalty, read from the city's code.
+- Murrieta now shows its late business license penalty (25%), read from the city's code.
 
 ## [0.26.3] - 2026-12-20
 
