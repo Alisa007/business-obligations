@@ -202,6 +202,79 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - California: Coronado's late lodging tax penalty (10%, then another 10% after 30 days), from the city's code on municipal.codes (#479).
 - California: Indian Wells' late lodging tax penalty (10% of the tax), from the city's code on eCode360 (#479).
 - California: Mountain View's late lodging tax penalty (10%, then another 10% after 30 days), from the city's transient occupancy tax page; the code chapter itself was not compared (#479).
+- Pismo Beach lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the chapter 3.20 copy on the city's website.
+- Tustin lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
+- Placentia lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
+- Santa Clara lodging tax now shows its late interest and the 25% penalty for willful or repeated nonpayment, read from the city's code.
+- Palm Desert lodging tax now shows its late penalty (10%) and interest (1% a month) with their caps, read from the city's code.
+- Santa Paula lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
+- Fillmore lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
+- Martinez lodging tax now shows its late penalty (10%, and a second 10% for continued delinquency), read from the city's code.
+- Yucca Valley lodging tax now shows its late penalty (10%), read from the town's code.
+- Big Bear Lake lodging tax now shows its late penalty (10%) and interest (1% a month), read from the city's code.
+- Del Mar lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
+- Wasco lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
+- Bishop lodging tax now shows its late penalty (10%), read from the city's code.
+- Monterey Park lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
+- Hercules lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
+- Fremont and Concord now show their late business tax and license penalties, read from each city's code.
+- Sunnyvale and Garden Grove now show their late business tax penalties, read from each city's code.
+- Hayward now shows its late business license penalty, read from the city's code.
+- Murrieta now shows its late business license penalty (25%), read from the city's code.
+- Simi Valley now shows its late business tax penalty, read from the city's code.
+- Rancho Cucamonga now shows its late business license penalty (50% after 30 days), read from the city's code.
+- Pomona now shows its penalty for running a business without a license, read from the city's code.
+- Moreno Valley and Redlands now show their late business license penalties, read from each city's code.
+- Turlock now shows its late business license penalty, read from the city's code.
+- Chino Hills now shows its late business license penalty, read from the city's code.
+- Gardena and San Rafael now show their late business license penalties, read from each city's code.
+- Cypress and Ceres now show their late business tax and license penalties, read from each city's code.
+- Rohnert Park and La Mesa now show their late business license penalties, read from each city's code.
+- Walnut, Goleta and Hollister now show their late business license penalties, read from each city's code.
+- South Pasadena now shows its late business license penalty, read from the city's code.
+- Sausalito and Los Alamitos now show their late business license penalties, read from each city's code.
+- San Juan Capistrano now shows its late business license penalty, read from the city's code.
+- South Lake Tahoe now shows its late business tax penalty, read from the city's code.
+- Downey and Redwood City now show their late business license penalties, read from each city's code.
+- Tracy now shows its late business tax penalty, read from the city's code.
+- Union City and Perris now show their late business license penalties, read from each city's code.
+- Camarillo now shows its late business tax penalty, read from the city's code.
+- Mountain View now shows its late business license penalty on the license and renewal items, read from the city's code.
+- Napa now shows its possible late business license penalty, read from the city's code.
+- Vernon, West Hollywood, Rio Dell and Newman now show their late business license penalties, read from each city's code.
+- Campbell and Cudahy now show their late business license penalties, read from each city's code.
+- Yountville now shows its late business license penalty, read from the town's code.
+- Mount Shasta now shows its late business license penalty, read from the city's code.
+- Beaumont now shows its late business license penalty, read from the city's code.
+- Merced now shows its late business license penalty, read from the city's code.
+- Richmond now shows its late business license penalty, read from the city's code.
+- Palmdale and Inglewood now show their late business license penalties, read from each city's code.
+- Cathedral City and Beverly Hills now show their late business license penalties, read from each city's code.
+- Arcadia now shows its late business license penalty, read from the city's code.
+- Los Banos now shows its late business license fee, read from the city's code.
+- El Centro now shows its late business license penalty, read from the city's code.
+- Sand City now shows its late business license penalty, read from the city's code.
+- Bradbury now shows its late business license penalty, read from the city's code.
+- Livermore now shows its late business license penalty, read from the city's code.
+- Newark now shows its late business license penalty, read from the city's code.
+- Barstow now shows its late business license penalty, read from the city's code.
+- Emeryville now shows its late business tax penalty, read from the city's code.
+- La Cañada Flintridge now shows its late business license penalty, read from the city's code.
+- San Marino now shows its late business license penalty, read from the city's code.
+- Carmel-by-the-Sea now shows its late business license penalty, read from the city's code.
+- Monterey Park now shows its late business license penalty, read from the city's code.
+- Palm Springs now shows its late lodging tax penalty, read from the city's code.
+- Bakersfield now shows its late business tax penalty, read from the city's code.
+- Fontana now shows its late business license penalty, read from the city's code.
+- Rialto now shows its late business license penalty, read from the city's code.
+- Corona now shows its late business license penalty, read from the city's code.
+- La Habra now shows its late business license penalty, read from the city's code.
+- Hidden Hills now shows its late business license penalty, read from the city's code.
+- Coronado now shows its late business license penalty, read from the city's code.
+- West Sacramento and Sonoma now show their late lodging tax penalty, read from each city's code.
+- Yuba City now shows its penalty for operating without a business license, read from the city's code.
+- Danville now shows its late business license penalty and Gilroy its late lodging tax penalty, read from each city's own page or form.
+- Irvine now shows its late lodging tax penalty, read from the city's own FAQ.
 
 ## [0.26.3] - 2026-12-20
 

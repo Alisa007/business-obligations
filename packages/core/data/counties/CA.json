@@ -819,7 +819,8 @@
         "description": "File with Community Development by the last day of the month after the quarter, even with no tax due. The tax is 14%. Use the current multi-property worksheet if applicable.",
         "sources": [
           "alpine-lodging-tot-dec26-1",
-          "alpine-lodging-tot-dec26-2"
+          "alpine-lodging-tot-dec26-2",
+          "ca-audit-alpine-lodging-penalty"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -840,6 +841,10 @@
         "verified": {
           "level": "check",
           "on": "2026-12-19"
+        },
+        "penalty": {
+          "basis": "schedule",
+          "note": "Late tax: 10%, plus 10% of the original tax for each additional 30 days, up to 50%. Interest: 1.5% per month or fraction on tax only from delinquency."
         }
       },
       {
@@ -2013,7 +2018,8 @@
         "authority": "Colusa County Tax Collector",
         "description": "The county ordinance sets a 4% tax. File and remit by month-end after each quarter unless assigned a shorter period. File and pay immediately if the business closes. This is the county rule, not the City of Colusa rule.",
         "sources": [
-          "colusa-lodging-tot-dec26-1"
+          "colusa-lodging-tot-dec26-1",
+          "ca-audit-colusa-lodging-penalty"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -2034,6 +2040,10 @@
         "verified": {
           "level": "check",
           "on": "2026-12-19"
+        },
+        "penalty": {
+          "basis": "schedule",
+          "note": "Late tax: 10%, plus 10% of the original tax after 30 days. Interest from delinquency: 0.5% of tax per month or fraction."
         }
       }
     ]
@@ -5337,7 +5347,8 @@
         "description": "The tax for lodging in unincorporated Lassen is 10%. File and remit by the last day of the month after each calendar quarter. File and pay immediately if the business closes.",
         "sources": [
           "lassen-lodging-tot-dec26-1",
-          "lassen-lodging-tot-dec26-2"
+          "lassen-lodging-tot-dec26-2",
+          "ca-audit-lassen-lodging-penalty"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -5358,6 +5369,10 @@
         "verified": {
           "level": "check",
           "on": "2026-12-19"
+        },
+        "penalty": {
+          "basis": "schedule",
+          "note": "Late tax: 10%, plus 10% of the original tax after 30 days. Interest from delinquency: 1% of tax per month or fraction."
         }
       }
     ]
@@ -7100,7 +7115,8 @@
         "category": "filing",
         "authority": "Mariposa County Tax Collector",
         "sources": [
-          "mariposa-tax-return-collect"
+          "mariposa-tax-return-collect",
+          "ca-audit-mariposa-lodging-penalty"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -7117,6 +7133,10 @@
         "verified": {
           "on": "2026-12-19",
           "level": "check"
+        },
+        "penalty": {
+          "basis": "schedule",
+          "note": "Late tax: 10%. If unpaid by 5 p.m. or later close of business on the last day of the second month after delinquency began, add 1.5% monthly and actual collection costs."
         }
       },
       {
@@ -10160,7 +10180,8 @@
         "authority": "Plumas County",
         "description": "File even at zero. The tax is 9%; use the county form with the extra 3% tourism assessment only if applicable. Check your period and due date; weekends and county holidays roll forward.",
         "sources": [
-          "plumas-lodging-tax"
+          "plumas-lodging-tax",
+          "ca-audit-plumas-lodging-penalty"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -10181,7 +10202,11 @@
           "level": "page_only"
         },
         "obligationType": "lodging_tax",
-        "requiresUnincorporatedLocation": true
+        "requiresUnincorporatedLocation": true,
+        "penalty": {
+          "basis": "schedule",
+          "note": "Late tax: 10%, plus 10% of the original tax after 30 days. Interest: 1% on tax only, charged on the first day of the month of delinquency and each following month."
+        }
       },
       {
         "template": "county-ca-business-personal-property",
@@ -16122,7 +16147,8 @@
         "description": "The tax is 12.5% on covered lodging and camping. File quarterly even at zero, usually by month-end after each quarter; follow any different period assigned by the Tax Collector.",
         "sources": [
           "sierra-lodging-tot-dec26-1",
-          "sierra-lodging-tot-dec26-2"
+          "sierra-lodging-tot-dec26-2",
+          "ca-audit-sierra-lodging-penalty"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -16143,6 +16169,10 @@
         "verified": {
           "level": "check",
           "on": "2026-12-19"
+        },
+        "penalty": {
+          "basis": "schedule",
+          "note": "Late tax: 10%, plus 10% of the original tax after 30 days. Interest from delinquency: 1% of tax per month or fraction."
         }
       },
       {
@@ -18091,7 +18121,8 @@
         "authority": "Tehama County Treasurer-Tax Collector",
         "description": "The tax is 8% for covered stays of 30 days or less. File a quarterly return in the county portal even if a booking platform remits the tax for you.",
         "sources": [
-          "tehama-lodging-tot-dec26-1"
+          "tehama-lodging-tot-dec26-1",
+          "ca-audit-tehama-lodging-penalty"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -18112,6 +18143,10 @@
         "verified": {
           "level": "check",
           "on": "2026-12-19"
+        },
+        "penalty": {
+          "basis": "schedule",
+          "note": "Late tax: 10%, plus 10% of the original tax after 30 days. Interest from delinquency: 0.5% of tax per month."
         }
       }
     ]
@@ -18324,7 +18359,8 @@
         "authority": "Trinity County Treasurer-Tax Collector",
         "sources": [
           "trinity-current-tot-return",
-          "trinity-current-tot-code"
+          "trinity-current-tot-code",
+          "ca-audit-trinity-lodging-penalty"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -18341,6 +18377,10 @@
         "verified": {
           "on": "2026-12-19",
           "level": "check"
+        },
+        "penalty": {
+          "basis": "schedule",
+          "note": "Late tax: 10%, plus 10% of the original tax after 30 days. Interest from delinquency: 0.5% of tax per month or fraction."
         }
       }
     ]
@@ -18809,7 +18849,8 @@
         "authority": "Tuolumne County",
         "description": "Remit 12% for covered lodging. File quarterly by April 30, July 31, October 31 and January 31; do not tax Airbnb-collected rents again.",
         "sources": [
-          "tuolumne-lodging-tax"
+          "tuolumne-lodging-tax",
+          "ca-audit-tuolumne-lodging-penalty"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -18830,7 +18871,11 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax",
-        "requiresUnincorporatedLocation": true
+        "requiresUnincorporatedLocation": true,
+        "penalty": {
+          "basis": "schedule",
+          "note": "Late tax: 10%, plus 10% of the original tax after 30 days. Interest from delinquency: 0.5% of tax per month or fraction."
+        }
       },
       {
         "template": "county-ca-business-personal-property",
@@ -20111,7 +20156,8 @@
         "description": "Register annually and file quarterly using the county’s current forms. The tax is 10%; stays of 30 consecutive days or more are exempt. The county says not to collect the separate tourism assessment while it remains inactive.",
         "sources": [
           "yuba-lodging-tot-dec26-1",
-          "yuba-lodging-tot-dec26-2"
+          "yuba-lodging-tot-dec26-2",
+          "ca-audit-yuba-lodging-penalty"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -20132,6 +20178,10 @@
         "verified": {
           "level": "check",
           "on": "2026-12-19"
+        },
+        "penalty": {
+          "basis": "schedule",
+          "note": "Late tax: 10%, plus 10% of the original tax after 30 days. Interest from delinquency: 1.5% per month on the unpaid balance including penalties."
         }
       }
     ]
