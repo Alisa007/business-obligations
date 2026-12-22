@@ -270,6 +270,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Corona now shows its late business license penalty, read from the city's code.
 - La Habra now shows its late business license penalty, read from the city's code.
 - Hidden Hills now shows its late business license penalty, read from the city's code.
+- Coronado now shows its late business license penalty, read from the city's code.
 
 ## [0.26.3] - 2026-12-20
 
