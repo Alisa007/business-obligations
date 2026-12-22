@@ -210,6 +210,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Santa Paula lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
 - Fillmore lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
 - Martinez lodging tax now shows its late penalty (10%, and a second 10% for continued delinquency), read from the city's code.
+- Yucca Valley lodging tax now shows its late penalty (10%), read from the town's code.
 
 ## [0.26.3] - 2026-12-20
 
