@@ -231,6 +231,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Cypress and Ceres now show their late business tax and license penalties, read from each city's code.
 - Rohnert Park and La Mesa now show their late business license penalties, read from each city's code.
 - Walnut, Goleta and Hollister now show their late business license penalties, read from each city's code.
+- South Pasadena now shows its late business license penalty, read from the city's code.
 
 ## [0.26.3] - 2026-12-20
 
