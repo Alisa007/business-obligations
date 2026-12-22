@@ -265,6 +265,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Monterey Park now shows its late business license penalty, read from the city's code.
 - Palm Springs now shows its late lodging tax penalty, read from the city's code.
 - Bakersfield now shows its late business tax penalty, read from the city's code.
+- Fontana now shows its late business license penalty, read from the city's code.
 
 ## [0.26.3] - 2026-12-20
 
