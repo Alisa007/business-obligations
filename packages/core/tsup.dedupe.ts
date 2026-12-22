@@ -471,14 +471,14 @@ export function packMessagePhrases(texts: readonly (string | null)[], original: 
       encoded[i] = encoded[i]!.replace(pattern, () => token);
     }
     phrases.push(phrase);
-    if (phrases.length === 24 || phrases.length === 48) {
+    if ([6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 62].includes(phrases.length)) {
       const compact = `(()=>{const d=${stringifyForInlineJs(phrases)},a=${js(alphabet)};return ${packedMessages(encoded)}.map(s=>s.replace(/\\x01([0-9A-Za-z])/g,(_,k)=>d[a.indexOf(k)]));})()`;
       const size = gzipSync(compact).length;
       if (size < bytes) {
         best = compact;
         bytes = size;
       }
-      if (phrases.length === 48) {
+      if (phrases.length === 62) {
         break;
       }
     }

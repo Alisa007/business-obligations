@@ -195,6 +195,10 @@
           "basis": "flat",
           "amount": 20,
           "note": "$20 plus a $4 state fee. A new business registers within 15 days of starting to avoid a penalty."
+        },
+        "penalty": {
+          "basis": "schedule",
+          "note": "Annual tax: 10% if unpaid after March 1. If unpaid at 5 p.m. March 31, add 1.5% of the original tax on each month’s first day from April 1 until payment or judgment."
         }
       },
       {
@@ -15375,7 +15379,8 @@
         "description": "Applies to hotels, motels and short-term rentals in the unincorporated area. The tax is 12% for hotels and motels and 14% for vacation rentals. Returns are quarterly: April 30, July 31, October 31 and January 31. Register within 30 days of starting. Airbnb and VRBO remit for bookings made through them. The Tourism Marketing District assessment is separate.",
         "sources": [
           "ca-40a917",
-          "ca-74b09d"
+          "ca-74b09d",
+          "santa-cruz-code-424130"
         ],
         "appliesWhen": {
           "field": "activities",
@@ -15394,10 +15399,8 @@
           }
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-county-s-published-pages-for-this-return"
-          }
+          "basis": "schedule",
+          "note": "Unpaid tax incurs 10%, plus another 15% if still unpaid after 30 days of delinquency. Interest is 1.5% of the unpaid tax per month or fraction from delinquency until payment."
         },
         "obligationType": "lodging_tax",
         "requiresUnincorporatedLocation": true,

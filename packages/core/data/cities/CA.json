@@ -5222,10 +5222,12 @@
         "title": "Renew El Monte business license",
         "category": "license",
         "authority": "City of El Monte Business License Division",
-        "description": "Business tax renewals for existing businesses are due and payable at the beginning of each calendar year; penalties for noncompliance can reach 100%.",
+        "description": "Annual renewal is due January 1. The annual payment becomes delinquent after 4:30 p.m. on the 30th day, counting the due date.",
         "sources": [
           "elmonteca-05feb",
-          "ca-dd34b3"
+          "ca-dd34b3",
+          "el-monte-code-504250",
+          "ca-dsa-accessibility-fee"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
@@ -5233,12 +5235,11 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "The tax depends on the type of business and gross annual receipts under the municipal code, plus a minimum processing fee and a $1 state fee."
+          "note": "Tax varies by business type and annual gross receipts, plus a processing fee and a $4 state fee."
         },
         "penalty": {
-          "basis": "percent",
-          "rate": 100,
-          "note": "Penalties for noncompliance can reach 100%."
+          "basis": "schedule",
+          "note": "For delinquent months or portions 1–5, use the greater of $15 or 10%, $20 or 25%, $25 or 50%, $30 or 75%, and $35 or 100%, respectively."
         },
         "obligationType": "business_license",
         "verified": {
@@ -30205,7 +30206,8 @@
         "description": "The ordinary annual renewal is due on the first day of the twelfth calendar month after the month your business started in Carson, not the exact anniversary of the first day worked. Check a different schedule if your license category has one.",
         "sources": [
           "carsonca-0ce57",
-          "ca-6190b0"
+          "ca-6190b0",
+          "carson-code-6326"
         ],
         "schedule": {
           "frequency": "ongoing"
@@ -30217,9 +30219,8 @@
           }
         },
         "penalty": {
-          "basis": "percent",
-          "rate": 25,
-          "note": "25% when renewal payment is more than two months late."
+          "basis": "schedule",
+          "note": "Annual fee: add 25% if unpaid at 5 p.m. on the second business day of the second month after the due month. Add another 25% at the same cutoff in the third month, for 50% total."
         },
         "verified": {
           "on": "2026-12-10",
@@ -52724,16 +52725,15 @@
         "sources": [
           "ca-efef4f",
           "glendora-8cc12",
-          "ca-263b4d"
+          "ca-263b4d",
+          "glendora-508030"
         ],
         "schedule": {
           "frequency": "ongoing"
         },
         "fee": {
           "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
+          "note": "Tax varies by business type. If the annual tax exceeds $250, Finance can arrange equal quarterly installments for an additional 10% of the annual tax."
         },
         "penalty": {
           "basis": "percent",
@@ -55029,16 +55029,18 @@
         "title": "Pay and renew an existing Cerritos business license in the city portal",
         "category": "payment",
         "authority": "Cerritos local licensing authority",
-        "description": "Use Cerritos's current business license portal and the instructions on your renewal notice. The city normally sends notices 45 days before expiration. Treat that as a reminder, not the due date, and use the term and payment amount for your own license category.",
+        "description": "Pay ordinary annual tax when the current license expires. The 45-day notice is a reminder; check your own license and use the city portal.",
         "sources": [
           "cerritos-ddbf9",
-          "ca-b6ebcb"
+          "ca-b6ebcb",
+          "cerritos-code-504240"
         ],
         "schedule": {
           "frequency": "ongoing"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "schedule",
+          "note": "10% of the tax on the first day of each month after it is due, up to 100%."
         },
         "verified": {
           "level": "page_only",
@@ -60786,22 +60788,22 @@
         "title": "Obtain and renew an Artesia business license",
         "category": "license",
         "authority": "City of Artesia",
-        "description": "All businesses operating in Artesia must obtain a city business license and renew it annually before the end of the calendar year.",
+        "description": "Get licensed before operating. Ordinary annual tax is due January 1 at 5 p.m., or the next working day if the city is closed. Special license terms may differ.",
         "sources": [
           "ca-b260cf",
-          "ca-4cb5e4"
+          "ca-4cb5e4",
+          "artesia-code-31202"
         ],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
         },
         "fee": {
           "basis": "varies",
           "note": "Fees are determined by business type and gross annual receipts."
         },
         "penalty": {
-          "basis": "percent",
-          "rate": 15,
-          "note": "A 15% penalty applies after January 31, followed by an additional 10% each month."
+          "basis": "schedule",
+          "note": "15% after January 31, plus 10% on the tax or unpaid balance for each additional 30 days."
         },
         "obligationType": "business_license",
         "verified": {
@@ -83101,11 +83103,12 @@
         "title": "Check Irwindale’s occupancy permit before licensing",
         "category": "license",
         "authority": "City of Irwindale",
-        "description": "If the business is based in Irwindale, the city’s application portal directs you to obtain an occupancy permit before the business license. If you only enter Irwindale for work, check the appropriate license path for an out-of-city business instead.",
+        "description": "City premises need an occupancy permit before licensing; out-of-city businesses use the applicable application. The license year is July 1–June 30, fees are prorated quarterly, and notices go out 45 days before expiration.",
         "sources": [
           "irwindaleca-35a5f",
           "www2-23e77",
-          "irwindaleca-2f09d"
+          "irwindaleca-2f09d",
+          "irwindale-renewal-portal"
         ],
         "schedule": {
           "frequency": "ongoing"
@@ -84669,7 +84672,11 @@
         "verified": {
           "on": "2026-12-10"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "schedule",
+          "note": "10% when delinquent, plus 5% at each subsequent month-end, capped at 50% of the tax."
+        }
       },
       {
         "template": "city-ca-local-fire",
@@ -92078,7 +92085,11 @@
         "verified": {
           "on": "2026-12-10"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "schedule",
+          "note": "10% of the ordinary license fee for every 30 days it remains unpaid after the due date."
+        }
       },
       {
         "template": "city-ca-building-permit-2",
