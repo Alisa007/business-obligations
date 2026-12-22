@@ -252,6 +252,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Cathedral City and Beverly Hills now show their late business license penalties, read from each city's code.
 - Arcadia now shows its late business license penalty, read from the city's code.
 - Los Banos now shows its late business license fee, read from the city's code.
+- El Centro now shows its late business license penalty, read from the city's code.
 
 ## [0.26.3] - 2026-12-20
 
