@@ -242,6 +242,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Mountain View now shows its late business license penalty on the license and renewal items, read from the city's code.
 - Napa now shows its possible late business license penalty, read from the city's code.
 - Vernon, West Hollywood, Rio Dell and Newman now show their late business license penalties, read from each city's code.
+- Campbell and Cudahy now show their late business license penalties, read from each city's code.
 
 ## [0.26.3] - 2026-12-20
 
