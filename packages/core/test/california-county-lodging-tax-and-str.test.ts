@@ -88,3 +88,45 @@ it.each(cases)(
     expect(toICS(calendar.events)).toContain("BEGIN:VCALENDAR");
   },
 );
+
+it.each([
+  ["Del Norte", "Gasquet", "10%", "último día hábil", "10.5%"],
+  ["Glenn", "Hamilton City", "5%", "período menor", "0.5%"],
+  ["Humboldt", "McKinleyville", "12%", "campamentos privados", "10.5%"],
+  ["Inyo", "Lone Pine", "12%", "período menor", "1%"],
+  ["Kern", "Rosamond", "6%", "certificado", "1.5%"],
+  ["Lake", "Kelseyville", "9%", "plazos distintos", "0.5%"],
+  ["Mendocino", "Mendocino", "10%", "sin saldo", "1.5%"],
+  ["Merced", "Delhi", "10%", "primer día", "1.5%"],
+  ["Mono", "Lee Vining", "15%", "30 días", undefined],
+  ["San Benito", "Tres Pinos", "12%", "último día hábil", "1%"],
+] as const)(
+  "keeps the scoped %s lodging return, bilingual filing terms and unassigned calendar",
+  (county, city, rate, phrase, interest) => {
+    const profile: BusinessProfile = { ...base, county, city, activities: ["lodging"], naics: "721110" };
+    const isReturn = (entry: ReturnType<typeof evaluate>["items"][number]) =>
+      entry.obligationType === "lodging_tax" && entry.category === "filing";
+    const plan = evaluate(profile, { asOf });
+    const returns = plan.items.filter(isReturn);
+    expect(returns).toHaveLength(1);
+    const [item] = returns;
+    expect(item?.description).toContain(rate);
+    const esItem = localize(plan, es).items.find((entry) => entry.id === item?.id);
+    expect(esItem?.description).toContain(phrase);
+    expect(item?.url?.length).toBeGreaterThan(0);
+    if (interest) {
+      expect(item?.penalty?.note).toContain(interest);
+      expect(esItem?.penalty?.note).toContain(interest);
+    }
+    expect(
+      evaluate({ ...profile, inUnincorporatedArea: false }, { asOf }).items.some((x) => x.id === item?.id),
+    ).toBe(false);
+    expect(
+      evaluate({ ...profile, activities: [], naics: "541511" }, { asOf }).items.some(
+        (x) => x.id === item?.id,
+      ),
+    ).toBe(false);
+    const calendar = buildCalendar(profile, { from: "2027-01-01", to: "2027-12-31" });
+    expect(calendar.events.some((event) => event.title === item?.title)).toBe(false);
+  },
+);

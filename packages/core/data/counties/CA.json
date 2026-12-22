@@ -2690,6 +2690,41 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "lodging-tax-return",
+        "title": "File the Del Norte County lodging tax return",
+        "category": "filing",
+        "authority": "Del Norte County Treasurer-Tax Collector",
+        "description": "Collect 10% on covered lodging; the county lists 2% for RV park stays of 30 days or less. The quarterly return is required even at zero; payment must reach the county by the last business day of the following month, not merely be postmarked.",
+        "sources": [
+          "ca-tot-audit-del-norte-1"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-22"
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 10.5,
+          "note": "Late-payment charges are cumulative: 10.5% in each of the first two delinquent months, then 0.5% each additional month."
+        }
       }
     ]
   },
@@ -3548,7 +3583,12 @@
         "requiresUnincorporatedLocation": true,
         "verified": {
           "level": "check",
-          "on": "2026-12-19"
+          "on": "2026-12-22"
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 10,
+          "note": "Late tax: 10%, plus 10% of the original tax after 30 days. Interest from delinquency: 0.5% of tax per month or fraction."
         }
       }
     ]
@@ -3817,6 +3857,42 @@
           "local.home-occupation"
         ],
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "lodging-tax-return",
+        "title": "File the Humboldt County lodging tax return",
+        "category": "filing",
+        "authority": "Humboldt County Treasurer-Tax Collector",
+        "description": "The county lodging tax is 12%, including on covered private campgrounds and overnight RV parks. File and remit by the end of the month after each quarter. Check any tourism assessment separately.",
+        "sources": [
+          "ca-tot-audit-humboldt-1",
+          "ca-tot-audit-humboldt-2"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-22"
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 10.5,
+          "note": "Late-payment charges are cumulative: 10.5% in each of the first two delinquent months, then 0.5% each additional month."
+        }
       }
     ]
   },
@@ -4282,6 +4358,42 @@
           "on": "2026-12-16"
         },
         "obligationType": "food_permit"
+      },
+      {
+        "id": "lodging-tax-return",
+        "title": "File the Inyo County lodging tax return",
+        "category": "filing",
+        "authority": "Inyo County Treasurer-Tax Collector",
+        "description": "Collect Inyo County’s 12% lodging tax and remit by month-end after each calendar quarter unless the Tax Collector assigns a shorter reporting period. File and pay immediately when closing.",
+        "sources": [
+          "ca-tot-audit-inyo-1",
+          "ca-tot-audit-inyo-2"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-22"
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 10,
+          "note": "Late tax: 10%, plus 10% of the original tax after 30 days. Interest from delinquency: 1% of tax per month or fraction."
+        }
       }
     ]
   },
@@ -4291,7 +4403,6 @@
     "verified": {
       "on": "2026-10-16"
     },
-    "note": "Unincorporated Kern County requires a transient occupancy tax certificate for each rental unit (a third-party guide says 6%), but no official due date was found.",
     "idPrefix": "kern-ca",
     "items": [
       {
@@ -4652,6 +4763,42 @@
           "on": "2026-12-17"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "lodging-tax-return",
+        "title": "File the Kern County lodging tax return",
+        "category": "filing",
+        "authority": "Kern County Treasurer-Tax Collector",
+        "description": "Register for a county transient occupancy tax certificate. Collect the 6% lodging tax and normally file and remit by the last day of the month after each calendar quarter.",
+        "sources": [
+          "ca-tot-audit-kern-1",
+          "ca-tot-audit-kern-2"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-22"
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 10,
+          "note": "Late tax: 10%, plus 10% of the original tax if unpaid by the last day of the second calendar month after quarter-end. Interest from delinquency: 1.5% of tax per month or fraction."
+        }
       }
     ]
   },
@@ -5147,7 +5294,12 @@
         "requiresUnincorporatedLocation": true,
         "verified": {
           "level": "check",
-          "on": "2026-12-19"
+          "on": "2026-12-22"
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 10,
+          "note": "Late tax: 10%, plus 10% of the original tax after 30 days. Interest from delinquency: 0.5% of tax per month or fraction."
         }
       }
     ]
@@ -7411,6 +7563,41 @@
         },
         "obligationType": "air_permit",
         "issuer": "district"
+      },
+      {
+        "id": "lodging-tax-return",
+        "title": "File the Mendocino County lodging tax return",
+        "category": "filing",
+        "authority": "Mendocino County Treasurer-Tax Collector",
+        "description": "Use the county’s 10% lodging tax return by the last day of the month after the reporting period, including periods with no tax due. Handle any separate tourism district assessment on the applicable form.",
+        "sources": [
+          "ca-tot-audit-mendocino-1"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-22"
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 10,
+          "note": "Late tax: 10%, plus another 10% of the original tax after 30 days. Interest: 1.5% of the original tax per month from delinquency."
+        }
       }
     ]
   },
@@ -7713,6 +7900,42 @@
           "on": "2026-12-17"
         },
         "obligationType": "fire_permit"
+      },
+      {
+        "id": "lodging-tax-return",
+        "title": "File the Merced County lodging tax return",
+        "category": "filing",
+        "authority": "Merced County Treasurer-Tax Collector",
+        "description": "Register within 30 days of starting lodging operations. Collect 10% and file quarterly; payment is due the first day after quarter-end and becomes delinquent after the last day of that month. Follow any shorter period assigned by the county.",
+        "sources": [
+          "ca-tot-audit-merced-1",
+          "ca-tot-audit-merced-2"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-22"
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 10,
+          "note": "Late tax: 10%, plus 10% of the original tax after 30 days. Interest from delinquency: 1.5% of tax per month or fraction."
+        }
       }
     ]
   },
@@ -8143,6 +8366,37 @@
         },
         "obligationType": "zoning",
         "requiresUnincorporatedLocation": true
+      },
+      {
+        "id": "lodging-tax-return",
+        "title": "File the Mono County lodging tax return",
+        "category": "filing",
+        "authority": "Mono County Treasurer-Tax Collector",
+        "description": "Collect the county’s 15% lodging tax. Obtain a current business license before the tax registration certificate, post the certificate, and file and remit within 30 days after the end of the reporting period. Mammoth Lakes administers its own tax.",
+        "sources": [
+          "ca-tot-audit-mono-1",
+          "ca-tot-audit-mono-2"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-22"
+        }
       }
     ]
   },
@@ -11731,6 +11985,42 @@
         "verified": {
           "on": "2026-12-17",
           "level": "page_only"
+        }
+      },
+      {
+        "id": "lodging-tax-return",
+        "title": "File the San Benito County lodging tax return",
+        "category": "filing",
+        "authority": "San Benito County Auditor-Controller",
+        "description": "Collect the county’s 12% lodging tax. The quarterly return is required even at zero and the return and payment must reach the Auditor by the last working day of the month after quarter-end.",
+        "sources": [
+          "ca-tot-audit-san-benito-1",
+          "ca-tot-audit-san-benito-2"
+        ],
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "lodging",
+            "short-term-rental",
+            "short-term-residential-rental",
+            "short-term-vacation-rental",
+            "vacation-rental"
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "lodging_tax",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "level": "check",
+          "on": "2026-12-22"
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 10,
+          "note": "Late tax: 10% plus monthly interest of 1%; add another 10% of the tax if it remains unpaid after 30 days."
         }
       }
     ]
