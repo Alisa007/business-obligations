@@ -100,6 +100,16 @@ it.each([
   ["Merced", "Delhi", "10%", "primer día", "1.5%"],
   ["Mono", "Lee Vining", "15%", "30 días", undefined],
   ["San Benito", "Tres Pinos", "12%", "último día hábil", "1%"],
+  ["Amador", "Pioneer", "10%", "aun sin saldo", undefined],
+  ["Calaveras", "Arnold", "12%", "período menor", undefined],
+  ["Contra Costa", "Kensington", "10%", "administrador fiscal", undefined],
+  ["El Dorado", "Pollock Pines", "10%", "solo en la zona no incorporada de Tahoe", undefined],
+  ["Napa", "Angwin", "13%", "cargo turístico separado de 2%", undefined],
+  ["Nevada", "Penn Valley", "10%", "cargos no reembolsables", undefined],
+  ["San Luis Obispo", "Cambria", "9%", "dentro de los tres días", undefined],
+  ["San Mateo", "Pescadero", "10%", "antes del último día", undefined],
+  ["Shasta", "Burney", "10%", "copia impresa", "1.5%"],
+  ["Sutter", "Sutter", "10%", "30 días", undefined],
 ] as const)(
   "keeps the scoped %s lodging return, bilingual filing terms and unassigned calendar",
   (county, city, rate, phrase, interest) => {
@@ -130,3 +140,15 @@ it.each([
     expect(calendar.events.some((event) => event.title === item?.title)).toBe(false);
   },
 );
+
+it("keeps Napa’s prohibited residential rental path separate from approved lodging tax", () => {
+  const profile: BusinessProfile = {
+    ...base,
+    county: "Napa",
+    city: "Angwin",
+    activities: ["short-term-residential-rental"],
+  };
+  const plan = evaluate(profile, { asOf });
+  expect(plan.items.some((entry) => entry.title.includes("residential rental prohibition"))).toBe(true);
+  expect(plan.items.some((entry) => entry.title === "File the Napa County lodging tax return")).toBe(false);
+});
