@@ -238,6 +238,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Downey and Redwood City now show their late business license penalties, read from each city's code.
 - Tracy now shows its late business tax penalty, read from the city's code.
 - Union City and Perris now show their late business license penalties, read from each city's code.
+- Camarillo now shows its late business tax penalty, read from the city's code.
 
 ## [0.26.3] - 2026-12-20
 
