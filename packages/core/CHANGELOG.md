@@ -224,6 +224,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Simi Valley now shows its late business tax penalty, read from the city's code.
 - Rancho Cucamonga now shows its late business license penalty (50% after 30 days), read from the city's code.
 - Pomona now shows its penalty for running a business without a license, read from the city's code.
+- Moreno Valley and Redlands now show their late business license penalties, read from each city's code.
 
 ## [0.26.3] - 2026-12-20
 
