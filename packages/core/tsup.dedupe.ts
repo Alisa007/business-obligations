@@ -192,8 +192,16 @@ export function compactLocalData(root: string): Plugin {
         { filter: /[\\/]data[\\/](duties|employers|industries)[\\/][A-Z]{2}\.json$/ },
         async ({ path: file }) => {
           const data = JSON.parse(await readFile(file, "utf8")) as unknown;
+          const dense = JSON.stringify(data);
+          const plain = js(dense);
+          // Use the same lossless key packing only for large standalone state tables and only when it reduces gzip.
+          const packed = dense.length >= 120_000 ? compactJsonKeys(data, dense) : plain;
+          const payload =
+            packed !== plain && gzipSync(packed).length < gzipSync(plain).length ? packed : plain;
+          // The packed key-expansion call must be inside the pure boundary, not an argument to it.
+          const decode = payload === plain ? `JSON.parse(${plain})` : `(() => JSON.parse(${payload}))()`;
           return {
-            contents: `export default /* @__PURE__ */ JSON.parse(${js(JSON.stringify(data))});`,
+            contents: `export default /* @__PURE__ */ ${decode};`,
             loader: "js",
           };
         },
@@ -217,8 +225,8 @@ export function compactLocalData(root: string): Plugin {
             `export default /* @__PURE__ */ hydrate(JSON.parse(${payload}), table);`,
           ].join("\n");
           const candidates = [original];
-          // The extra decoder and replacement pass only pay off for the largest records.
-          if (dense.length >= 1_000_000 && !registry) {
+          // The extra decoder and replacement pass are only worth testing for sizable records.
+          if (dense.length >= 300_000 && !registry) {
             candidates.push(
               [
                 hydrateImport,
@@ -426,7 +434,7 @@ export function packedMessages(texts: readonly (string | null)[]): string {
 /** Reference recurring phrases across the gzip window; retain the original packing when it is smaller. */
 export function packMessagePhrases(texts: readonly (string | null)[], original: string): string {
   const marker = "\u0001";
-  if (texts.length < 800 || texts.length >= 3000 || texts.some((text) => text?.includes(marker))) {
+  if (texts.length < 800 || texts.length >= 4500 || texts.some((text) => text?.includes(marker))) {
     return original;
   }
   const counts = new Map<string, number>();

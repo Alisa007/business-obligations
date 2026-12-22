@@ -16,6 +16,7 @@ import {
   californiaLocalFoodRule,
   californiaHomeFoodRule,
   californiaCottageFoodSafetyRule,
+  californiaMobileFoodChecks,
   californiaStormwaterLicenseRule,
 } from "./california-permits";
 import { californiaChildCareChecklist, isCaliforniaFamilyChildCareHome } from "./california-local-audit";
@@ -34,10 +35,21 @@ const auth = industryAuthorities;
 
 const statePermitLinks = (state: string) => stateInfo(state).local.url;
 
-/** Items a state requires of the business's NAICS code (see data/industries/). */
+const californiaBarLicenseIds = new Set([
+  "ca.calgold-automotive-repair-dealer-registration",
+  "ca.calgold-smog-check-station-license-application",
+  "ca.calgold-smog-check-inspector-and-or-smog-check-repair-technician-license",
+]);
+
+const californiaGarmentIds = new Set([
+  "ca.calgold-garment-registration-certificate",
+  "ca.calgold-new-garment-manufacturers-and-contractors",
+]);
+
+/** State industry items matched by NAICS or an explicit regulated activity (see data/industries/). */
 const naicsLicences: Rule = {
   id: "industry.naics-licences",
-  description: "State licenses, permits and registrations that depend on the business's NAICS code",
+  description: "State licenses, permits and registrations that depend on industry or regulated activity",
   inputs: [
     "naics",
     "industry",
@@ -51,10 +63,22 @@ const naicsLicences: Rule = {
     "homeBased",
   ],
   when: (p) =>
-    applicable(INDUSTRY_ITEMS[p.state] ?? [], p).some((it) => p.naics || it.id === "ca.alcohol-license"),
+    applicable(INDUSTRY_ITEMS[p.state] ?? [], p).some(
+      (it) =>
+        p.naics ||
+        it.id === "ca.alcohol-license" ||
+        californiaBarLicenseIds.has(it.id) ||
+        californiaGarmentIds.has(it.id),
+    ),
   items: (p) =>
     applicable(INDUSTRY_ITEMS[p.state] ?? [], p)
-      .filter((it) => p.naics || it.id === "ca.alcohol-license")
+      .filter(
+        (it) =>
+          p.naics ||
+          it.id === "ca.alcohol-license" ||
+          californiaBarLicenseIds.has(it.id) ||
+          californiaGarmentIds.has(it.id),
+      )
       .map((it) => ({
         title: it.title,
         category: it.category,
@@ -68,7 +92,11 @@ const naicsLicences: Rule = {
         reason:
           it.id === "ca.alcohol-license"
             ? `Alcohol activity is ${p.alcoholActivity}`
-            : `The business's NAICS code ${p.naics} falls under ${matchedNaicsPrefix(it.appliesWhen, p.naics!) ?? p.naics!}`,
+            : californiaBarLicenseIds.has(it.id) && (!p.naics || !matchedNaicsPrefix(it.appliesWhen, p.naics))
+              ? "The business reported a covered automotive activity"
+              : californiaGarmentIds.has(it.id) && (!p.naics || !matchedNaicsPrefix(it.appliesWhen, p.naics))
+                ? "The business reported a covered garment activity"
+                : `The business's NAICS code ${p.naics} falls under ${matchedNaicsPrefix(it.appliesWhen, p.naics!) ?? p.naics!}`,
       })),
 };
 
@@ -78,6 +106,7 @@ export const industryRules: Rule[] = [
   californiaLocalFoodRule,
   californiaHomeFoodRule,
   californiaCottageFoodSafetyRule,
+  californiaMobileFoodChecks,
   californiaStormwaterLicenseRule,
   {
     id: "industry.food-service",

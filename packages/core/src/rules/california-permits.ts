@@ -1,7 +1,6 @@
 import { normalizeCity, normalizeCounty } from "../data";
 import type { ItemDraft, ResolvedProfile, Rule } from "../types";
 
-const LA_FOOD_COUNTY = "https://publichealth.lacounty.gov/Eh/business/restaurants-retail-food-stores.htm";
 const COUNTY_MEHKO = "https://publichealth.lacounty.gov/eh/faq/microenterprise-home-kitchen-operation.htm";
 const cityHealthOffices: Partial<Record<string, { authority: string; url: string }>> = {
   "long beach": {
@@ -12,7 +11,10 @@ const cityHealthOffices: Partial<Record<string, { authority: string; url: string
     authority: "Pasadena Public Health Department",
     url: "https://www.cityofpasadena.net/public-health/environmental-health/",
   },
-  vernon: { authority: "Vernon Environmental Health Department", url: LA_FOOD_COUNTY },
+  vernon: {
+    authority: "Vernon Environmental Health Department",
+    url: "https://www.cityofvernonca.gov/government/health-and-environmental-control/permits-and-invoices",
+  },
 };
 
 export function californiaIndependentFoodOffice(p: ResolvedProfile) {
@@ -279,10 +281,70 @@ export const californiaCottageFoodSafetyRule: Rule = {
       state: "CA",
       authority: "California Department of Public Health",
       description:
-        "Cottage food products must carry labels that comply with state and federal labeling rules.",
+        "Include the applicable home-kitchen statement in 12-point type on the principal display panel, the product and operator names, the registration or permit number, and the issuing agency’s county. List ingredients in descending weight order where required. Use CDPH’s checklist for allergens, net quantity and other applicable federal and state label requirements.",
       frequency: "ongoing",
       url: [
-        "https://www.cdph.ca.gov/Programs/CEH/DFDCS/Pages/FDBPrograms/FoodSafetyProgram/CottageFoodOperations.aspx",
+        "https://www.cdph.ca.gov/Programs/CEH/DFDCS/CDPH%20Document%20Library/FDB/FoodSafetyProgram/CottageFood/CFLabelingReq.pdf",
+      ],
+      reason: "Business reports operating a cottage food business from home",
+    },
+    {
+      key: "sales-limit",
+      title: "Check the cottage food sales limit",
+      description:
+        "CDPH lists 2026 gross annual sales limits of $88,878 for Class A and $177,756 for Class B. The limits are adjusted annually. Use the amount published for your sales year, not the unadjusted amounts in the statute or the 2026 limits for a later year.",
+      category: "recordkeeping",
+      jurisdiction: "state",
+      state: "CA",
+      authority: "California Department of Public Health",
+      frequency: "ongoing",
+      url: [
+        "https://www.cdph.ca.gov/documents/ceh/dfdcs/fdb/foodsafetyprogram/cottagefood/cfoadjustedgrossannualsaleslimit2026.pdf",
+      ],
+      reason: "Business reports operating a cottage food business from home",
+    },
+    {
+      key: "staffing",
+      title: "Check cottage food staffing eligibility",
+      description:
+        "The operator must live in the private home where the cottage foods are prepared or packaged. The operation is limited to the operator plus one full-time-equivalent cottage food employee, excluding members of the operator’s family or household.",
+      category: "recordkeeping",
+      jurisdiction: "state",
+      state: "CA",
+      authority: "California Department of Public Health",
+      frequency: "ongoing",
+      url: [
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=113758",
+      ],
+      reason: "Business reports operating a cottage food business from home",
+    },
+    {
+      key: "potable-water",
+      title: "Use potable water for cottage food preparation and cleaning",
+      description:
+        "Use water that meets potable standards or the local authority’s requirements for ingredients, handwashing and washing or sanitizing equipment. California does not require an indirect sewer connection for a cottage food operation. Check what proof the local office needs for a private well.",
+      category: "recordkeeping",
+      jurisdiction: "state",
+      state: "CA",
+      authority: "California Department of Public Health",
+      frequency: "ongoing",
+      url: [
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=114365.2",
+      ],
+      reason: "Business reports operating a cottage food business from home",
+    },
+    {
+      key: "advertising",
+      title: "Disclose cottage food registration in public advertising",
+      description:
+        "If you advertise to the public, including on a website or social media, include the county of approval, the registration or permit number, and the applicable statement: “Made in a Home Kitchen” or “Repackaged in a Home Kitchen.” This is separate from the package label.",
+      category: "recordkeeping",
+      jurisdiction: "state",
+      state: "CA",
+      authority: "California Department of Public Health",
+      frequency: "ongoing",
+      url: [
+        "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=114365.2",
       ],
       reason: "Business reports operating a cottage food business from home",
     },
@@ -313,4 +375,46 @@ export const californiaStormwaterLicenseRule: Rule = {
       "https://www.waterboards.ca.gov/water_issues/programs/stormwater/sb_205_business_license_requirements.html",
     ],
   }),
+};
+
+/** The exemption is menu/size-specific; no profile field confirms both facts. */
+const isCompactMobileFood = (p: ResolvedProfile) =>
+  p.activities?.some((a) => a === "compact-mobile-food" || a === "cmfo") === true;
+
+const isCaliforniaFoodVehicle = (p: ResolvedProfile) =>
+  !isCompactMobileFood(p) &&
+  !p.activities?.includes("food-cart") &&
+  (p.naics?.startsWith("722330") === true || p.activities?.includes("food-truck") === true);
+
+export const californiaMobileFoodChecks: Rule = {
+  id: "industry.california-mobile-food-checks",
+  description: "State food safety checks for California compact carts and mobile food vehicles",
+  inputs: ["state", "naics", "activities"],
+  when: (p) => p.state === "CA" && (isCompactMobileFood(p) || isCaliforniaFoodVehicle(p)),
+  items: (p) => {
+    const compact = isCompactMobileFood(p);
+    const source = compact
+      ? "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=114368.1"
+      : "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=114315";
+    return {
+      key: compact ? "compact-exemption" : "vehicle-restroom-access",
+      title: compact
+        ? "Check California’s health permit exemption for small compact food displays"
+        : "Verify restroom access for California food truck stops over one hour",
+      description: compact
+        ? "A compact operation may qualify for a health permit exemption under state law only if its display is 25 square feet or less and it sells only shelf-stable prepackaged food or whole uncooked produce. Food safety duties still apply and inspectors may respond to complaints or other justified concerns. Confirm local sidewalk vending approval separately."
+        : "For a covered food truck stopped to sell for more than one hour, verify an approved, readily available toilet and handwashing facility within 200 feet along the walking route, unless the enforcement agency approves another arrangement. This check is conditional on the planned stop, not a general one-hour operating limit.",
+      category: "permit",
+      obligationType: "food_permit",
+      jurisdiction: "state",
+      state: "CA",
+      authority: "California Retail Food Code",
+      kind: "prompt",
+      verificationLevel: "page_only",
+      frequency: "ongoing",
+      url: [source],
+      provenance: { confidence: "checked", checkedOn: "2026-12-21", sources: [source] },
+      reason: "Business reports a mobile food operation",
+    };
+  },
 };

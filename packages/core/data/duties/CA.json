@@ -4352,5 +4352,1790 @@
       "on": "2026-12-18",
       "level": "check"
     }
+  },
+  {
+    "id": "weights-measures-ca-approved-model",
+    "title": "Use an approved model for California commercial weighing or measuring",
+    "category": "registration",
+    "authority": "California Division of Measurement Standards",
+    "description": "Before purchasing or putting a commercial weighing or measuring device into use, check that the exact model is approved for its intended use. Look for the applicable California Certificate of Approval or national NTEP Certificate of Conformance. Approval of a model is separate from county registration, testing and inspection.",
+    "sources": [
+      "weights-measures-audit-type-approval"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "commercial-scale",
+        "commercial-weighing-device",
+        "commercial-measuring-device",
+        "fuel-dispenser",
+        "commercial-ev-charging",
+        "commercial-submeter"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    },
+    "obligationType": "weights_measures"
+  },
+  {
+    "id": "weights-measures-ca-service-licensing",
+    "title": "Register a commercial measurement service agency and license its agents",
+    "category": "license",
+    "authority": "California Division of Measurement Standards",
+    "description": "A business that repairs commercial weighing or measuring devices for payment should use CDFA’s Registered Service Agency process. Agency registration and an individual service agent license are separate. Use the state portal to check the registration, agent exam and license steps before offering covered service; ordinary owners registering their own device use the county process.",
+    "sources": [
+      "weights-measures-audit-service-agency"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "commercial-measurement-service"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    },
+    "obligationType": "weights_measures"
+  },
+  {
+    "id": "weights-measures-ca-service-notice",
+    "title": "Notify the county sealer after covered commercial device work",
+    "category": "filing",
+    "authority": "California Division of Measurement Standards",
+    "description": "A registered service agency must notify the county sealer in writing after covered repair or placing a device into service. Section 4085 generally specifies 24 hours following repair, subject to the statutory exception. Include the site, agent, work date and device identifiers; use the state’s report template. This is the service agency’s notice, not the owner’s annual registration.",
+    "sources": [
+      "weights-measures-audit-repair-notice",
+      "weights-measures-audit-service-agency"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "commercial-measurement-service"
+      ]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    },
+    "obligationType": "weights_measures"
+  },
+  {
+    "id": "weights-measures-ca-weighmaster-license",
+    "title": "Maintain California weighmaster licensing for certified bulk measurements",
+    "category": "license",
+    "authority": "California Division of Measurement Standards",
+    "description": "If the business weighs or measures bulk commodities and issues a Weighmaster Certificate, use CDFA’s weighmaster license process. Renew annually and keep the license’s active deputies and locations current. It is not the same as county registration of a trade scale.",
+    "sources": [
+      "weights-measures-audit-weighmaster-program",
+      "weights-measures-audit-weighmaster-licensing",
+      "weights-measures-audit-weighmaster-certificates"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "certified-weighmaster"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    },
+    "obligationType": "weights_measures"
+  },
+  {
+    "id": "weights-measures-ca-weighmaster-records",
+    "title": "Keep California weighmaster certificates and correction records",
+    "category": "recordkeeping",
+    "authority": "California Division of Measurement Standards",
+    "description": "Keep true copies of issued weighmaster certificates, all copies of voided certificates and related records and worksheets for four years. If a certificate reports an incorrect gross, tare or net weight, void it and issue a correction certificate; do not overwrite the recorded weight.",
+    "sources": [
+      "weights-measures-audit-weighmaster-certificates"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "certified-weighmaster"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    },
+    "obligationType": "weights_measures"
+  },
+  {
+    "id": "bar-mobile-vehicle-registration",
+    "title": "Register each mobile automotive repair vehicle with BAR",
+    "category": "registration",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "Obtain a unique BAR registration number for each vehicle used for covered mobile auto repairs. Mark each vehicle with the registered business name, its registration number and the registered phone number. Give each customer a copy of the official BAR sign with the work order.",
+    "sources": [
+      "bar-audit-mobile-regulations",
+      "bar-audit-licensee-signs"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "mobile-automotive-repair"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "bar-ard-renewal",
+    "title": "Renew California automotive repair dealer registration annually",
+    "category": "license",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "Renew by the expiration date printed on each registration, even if no courtesy notice arrives. BAR lists a $200 annual fee and allows business renewals up to 90 days before expiration. Ownership changes require a new application, not transfer of the existing registration.",
+    "sources": [
+      "bar-audit-renew"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "automotive-repair",
+        "mobile-automotive-repair",
+        "paid-automotive-repair-referral",
+        "smog-check-station"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "bar-ard-changes",
+    "title": "Report California automotive repair business license changes",
+    "category": "filing",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "Report a change to the business or mailing address within 14 days. Report other material changes to the business license, such as a change in the controlling individuals, within 30 days. If ownership changes, check BAR’s separate new application process.",
+    "sources": [
+      "bar-audit-update"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "automotive-repair",
+        "mobile-automotive-repair",
+        "paid-automotive-repair-referral",
+        "smog-check-station"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "bar-repair-estimate-authorization",
+    "title": "Provide a repair estimate and document customer authorization",
+    "category": "recordkeeping",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "Give the customer a written or electronic estimate and record authorization before repairs begin. If additional work or charges are needed, document the revised estimate and obtain authorization before doing that work. Give the customer a copy when they sign any document that requires their signature.",
+    "sources": [
+      "bar-audit-repair-transactions"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "automotive-repair",
+        "mobile-automotive-repair",
+        "smog-check-station"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "bar-repair-itemized-invoice",
+    "title": "Give each California auto repair customer an itemized final invoice",
+    "category": "recordkeeping",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "After the job, give the customer a paper or electronic invoice itemizing services, repairs and charges. Mobile repair invoices use the registration number of the vehicle that did the work and include the service location when a physical address is available.",
+    "sources": [
+      "bar-audit-repair-transactions",
+      "bar-audit-mobile-regulations"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "automotive-repair",
+        "mobile-automotive-repair",
+        "smog-check-station"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "bar-repair-record-retention",
+    "title": "Keep California automotive repair records for at least three years",
+    "category": "recordkeeping",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "Keep invoices, estimates, work orders and related customer authorizations for at least three years. Use a unique identifier to link all records for each transaction and make them available for reasonable BAR inspection during business hours.",
+    "sources": [
+      "bar-audit-repair-transactions"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "automotive-repair",
+        "mobile-automotive-repair",
+        "smog-check-station"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "bar-internet-advertising",
+    "title": "Identify the California automotive repair dealer in online ads",
+    "category": "recordkeeping",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "For covered online ads, show the business name, registration number and phone number registered with BAR. Include the information for each advertised location. A company-wide ad that does not list locations can link to the business website when the site clearly shows those details for each location.",
+    "sources": [
+      "bar-audit-licensee-signs",
+      "bar-audit-mobile-regulations"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "automotive-repair",
+        "mobile-automotive-repair",
+        "paid-automotive-repair-referral",
+        "smog-check-station"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "salon-audit-establishment",
+    "title": "Check the establishment license for a California salon or barbershop",
+    "category": "license",
+    "authority": "California Board of Barbering and Cosmetology",
+    "description": "If you operate a covered salon, barbershop or nail salon, apply to the Board for the location’s establishment license before opening. The initial application and license fee is $50. The location license is distinct from each practitioner’s license and local business approvals.",
+    "sources": [
+      "salon-audit-application",
+      "salon-audit-fee"
+    ],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "salon-establishment-owner",
+            "home-salon",
+            "salon-establishment-change"
+          ]
+        },
+        {
+          "all": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "812111",
+                "812112",
+                "812113"
+              ]
+            },
+            {
+              "not": {
+                "field": "activities",
+                "op": "in",
+                "value": [
+                  "salon-booth-renter",
+                  "mobile-salon-unit",
+                  "salon-personal-service-permit"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "salon-audit-booth-rental",
+    "title": "Check your individual license when renting a salon booth",
+    "category": "license",
+    "authority": "California Board of Barbering and Cosmetology",
+    "description": "A booth renter working inside an already licensed establishment does not apply for a separate establishment license for that booth. Verify the location’s license and hold your own valid practitioner license for the services you provide.",
+    "sources": [
+      "salon-audit-faq",
+      "salon-audit-psp"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "salon-booth-renter"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "salon-audit-ownership-location",
+    "title": "Apply again when a California salon changes owners or location",
+    "category": "license",
+    "authority": "California Board of Barbering and Cosmetology",
+    "description": "A location license does not transfer to a buyer or another address, including a different suite. Submit a new establishment application for a move or ownership change, including adding or removing a partner. When taking over a salon, the Board also directs the former owner to file the closure form.",
+    "sources": [
+      "salon-audit-faq",
+      "salon-audit-owner"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "salon-establishment-change"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "salon-audit-home-entrance",
+    "title": "Check the separate entrance and local approvals for a California home salon",
+    "category": "permit",
+    "authority": "California Board of Barbering and Cosmetology",
+    "description": "A home salon needs a Board establishment license and a direct entrance separate from entrances connected to the private living quarters. Verify city or county zoning and permit requirements separately. A permit for appointments at a client’s location is not a home salon license.",
+    "sources": [
+      "salon-audit-home"
+    ],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "home-salon"
+          ]
+        },
+        {
+          "all": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "812111",
+                "812112",
+                "812113"
+              ]
+            },
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "salon-audit-mobile-unit",
+    "title": "License a California mobile salon unit and verify its service area",
+    "category": "license",
+    "authority": "California Board of Barbering and Cosmetology",
+    "description": "Use the Board’s mobile unit application for service inside a vehicle. Arrange the required final inspection within seven calendar days after receiving notice of a complete application. Operate only in locally permitted cities and counties within 50 miles of the permanent base. The fee schedule lists $50 to apply and $100 for initial inspection and licensing.",
+    "sources": [
+      "salon-audit-mobile",
+      "salon-audit-fee"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "mobile-salon-unit"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "salon-audit-offsite-permit",
+    "title": "Check California’s Personal Service Permit for appointments outside a salon",
+    "category": "permit",
+    "authority": "California Board of Barbering and Cosmetology",
+    "description": "For eligible limited services outside a licensed establishment, check the separate Personal Service Permit. The regulations require qualifying licensure, Live Scan and at least $1 million of current liability insurance. The permit does not authorize every service a practitioner can perform inside a salon; for example, it does not authorize off-site hair dyeing.",
+    "sources": [
+      "salon-audit-psp",
+      "salon-audit-psp-receipt"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "salon-personal-service-permit"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "salon-audit-offsite-receipts",
+    "title": "Give the off-site service notice and keep signed receipts for five years",
+    "category": "recordkeeping",
+    "authority": "California Board of Barbering and Cosmetology",
+    "description": "After a Personal Service Permit appointment, provide the Board’s consumer notice, obtain a signed and dated receipt acknowledging it and listing the services, and give the client a copy. Keep receipts for five years from service. Notice and receipts may be electronic.",
+    "sources": [
+      "salon-audit-psp-receipt",
+      "salon-audit-psp"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "salon-personal-service-permit"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "salon-audit-renewal",
+    "title": "Renew the California salon license or off-site permit by its printed expiration",
+    "category": "license",
+    "authority": "California Board of Barbering and Cosmetology",
+    "description": "The Board lists a two-year renewal cycle: $40 for an establishment or mobile unit and $10 for a Personal Service Permit. Use the expiration on each credential. Establishment owners must report at renewal whether independent contractors operate there.",
+    "sources": [
+      "salon-audit-renew",
+      "salon-audit-psp"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "salon-establishment-owner",
+        "home-salon",
+        "mobile-salon-unit",
+        "salon-personal-service-permit"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "salon-audit-credentials-display",
+    "title": "Display current California salon and practitioner licenses",
+    "category": "recordkeeping",
+    "authority": "California Board of Barbering and Cosmetology",
+    "description": "Post the current establishment license conspicuously in the reception area and each practitioner’s current license at their primary workstation. Do not display an expired or invalid license.",
+    "sources": [
+      "salon-audit-psp",
+      "salon-audit-faq"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "salon-establishment-owner",
+        "home-salon",
+        "salon-booth-renter"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "salon-audit-pedicure-log",
+    "title": "Keep a California pedicure equipment-cleaning log",
+    "category": "recordkeeping",
+    "authority": "California Board of Barbering and Cosmetology",
+    "description": "For covered foot spas and basins, record each required cleaning with the date, time and person’s initials. Identify the applicable interval: after a client, end of day or weekly, depending on equipment. Make the log available to clients or the Board. For covered out-of-service equipment, follow the sign and log requirements.",
+    "sources": [
+      "salon-audit-fee"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "salon-pedicure-equipment"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "body-art-audit-state-registration",
+    "title": "Register the California body art practitioner separately from the facility",
+    "category": "registration",
+    "authority": "Local California body art enforcement agency",
+    "description": "Practitioners of covered tattooing, body piercing, branding and permanent cosmetics must register with the local enforcement agency and renew annually. Submit evidence of age, required training and qualifying hepatitis B documentation. Display your registration where the public can see it at the permitted facility.",
+    "sources": [
+      "body-art-audit-state"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "body-art-practitioner"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "body-art-audit-state-facility",
+    "title": "Check the California health permit for a permanent body art facility",
+    "category": "permit",
+    "authority": "Local California body art enforcement agency",
+    "description": "Obtain the permanent facility permit from the local enforcement agency before operating. The shop’s permit is separate from the practitioner’s registration. Confirm the agency’s plan review and inspection requirements before construction or opening. A general city business license or a cosmetology license is not a substitute.",
+    "sources": [
+      "body-art-audit-state-act",
+      "body-art-audit-state"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "body-art-permanent-facility"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "body-art-audit-state-visiting",
+    "title": "Check how long a visiting California body art registration is valid",
+    "category": "registration",
+    "authority": "Local California body art enforcement agency",
+    "description": "An active registration from another California jurisdiction is valid for up to five consecutive days or 15 days total in a calendar year. Confirm any host-jurisdiction permit or notice and work only at a permitted facility or event. The visiting rule is not an exemption from separate event approvals.",
+    "sources": [
+      "body-art-audit-state"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "body-art-visiting-practitioner"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-dealer-license",
+    "title": "Check the California secondhand dealer license with local licensing",
+    "category": "license",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "If your business engages in covered purchases, trades, consignments or auctions of used tangible goods, apply through your local police or sheriff licensing agency. That agency coordinates the state background check and license number. Ordinary resale classification alone does not establish coverage, and taking goods as security for a loan requires the separate pawnbroker license.",
+    "sources": [
+      "pawn-audit-unit"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "secondhand-dealer"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-transaction-filing",
+    "title": "Report covered California secondhand transactions through CAPSS",
+    "category": "filing",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "Report covered ordinary used goods received or purchased through CAPSS daily or by the next business day, excluding weekends and holidays. Check coverage for purchases, trade-ins, pawn, consignment and items accepted for auction. A local license application is not the transaction report.",
+    "sources": [
+      "pawn-audit-report",
+      "pawn-audit-unit"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "secondhand-dealer",
+        "pawnbroker"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-handheld-update",
+    "title": "Complete missing CAPSS identifiers for covered handheld electronics",
+    "category": "filing",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "For a covered handheld electronic device with no required identifier available at the initial reporting deadline, file the initial report on time. Update it with the applicable manufacturer identifier as soon as reasonably possible and no later than 10 working days after receiving or buying the device.",
+    "sources": [
+      "pawn-audit-report"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "secondhand-handheld-electronics"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-report-correction",
+    "title": "Correct a California CAPSS report after an error notice",
+    "category": "filing",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "When the California Department of Justice notifies you of an error or omission in a CAPSS report, use the three-business-day correction period counted from that notice. This is not an extension of the original reporting deadline.",
+    "sources": [
+      "pawn-audit-report"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "secondhand-dealer",
+        "pawnbroker"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-holding",
+    "title": "Check the California hold before disposing of covered secondhand goods",
+    "category": "recordkeeping",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "For covered ordinary secondhand goods, the general seven-day holding period starts when acquisition is reported through CAPSS, not on the purchase date. Keep the items available for inspection and check any applicable statutory exception or separate hold with the licensing authority.",
+    "sources": [
+      "pawn-audit-doj-faq",
+      "pawn-audit-hold"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "secondhand-dealer"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-education",
+    "title": "Complete California pawnbroker education for application or renewal",
+    "category": "license",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "For the requirement effective January 1, 2026, complete at least eight hours of approved prelicensing education or eight hours of continuing education for renewal. Submit the council-issued certificate to the licensing agency. The current law schedules this requirement to end January 1, 2029.",
+    "sources": [
+      "pawn-audit-education"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "pawnbroker"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-bond",
+    "title": "File the separate California pawnbroker license bond",
+    "category": "license",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "For issuance or renewal, file the required two-year nonrevocable $20,000 surety bond with the licensing authority. Use an admitted surety in favor of the State of California. This is different from the separate financial resources test for initial licensure.",
+    "sources": [
+      "pawn-audit-bond",
+      "pawn-audit-doj-faq"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "pawnbroker"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "pawn-audit-capital",
+    "title": "Document California pawnbroker financial resources before initial licensure",
+    "category": "license",
+    "authority": "California Department of Justice / local licensing agency",
+    "description": "For each proposed licensed business, check Financial Code section 21304. It generally requires proof of $100,000 in available liquid assets, excluding real estate, with a California CPA-reviewed financial statement, or an allowed $100,000 bond or statutory deposit. This requirement is separate from the $20,000 license bond.",
+    "sources": [
+      "pawn-audit-capital",
+      "pawn-audit-doj-faq"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "pawnbroker"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "notary-audit-education",
+    "title": "Complete California notary education before the exam",
+    "category": "registration",
+    "authority": "California Secretary of State",
+    "description": "Take an approved six-hour course for a first commission or after expiration. The three-hour refresher is only for a current commission holder who already took the approved six-hour course.",
+    "sources": [
+      "notary-audit-education"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "notarial-services"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "notary-audit-fingerprints",
+    "title": "Submit Live Scan fingerprints for each California notary commission",
+    "category": "registration",
+    "authority": "California Secretary of State",
+    "description": "California requires a new set of qualifying fingerprints for every commission term, including reappointment. After passing the exam, use the Secretary of State’s notary Live Scan instructions.",
+    "sources": [
+      "notary-audit-fingerprints"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "notarial-services"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "notary-audit-oath",
+    "title": "File the California notary oath and $15,000 bond",
+    "category": "filing",
+    "authority": "California Secretary of State",
+    "description": "File both with the clerk of the county of your principal place of business no later than 30 calendar days after the commission start date. There is no extension; the commission does not take effect if you miss it.",
+    "sources": [
+      "notary-audit-bond",
+      "notary-audit-materials"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "notarial-services"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "notary-audit-journal",
+    "title": "Keep one active California notary journal",
+    "category": "recordkeeping",
+    "authority": "California Secretary of State",
+    "description": "Keep one active sequential journal for all notarial acts, secured under your direct and exclusive control. Your employer does not own the journal.",
+    "sources": [
+      "notary-audit-materials"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "notarial-services"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "notary-audit-fees",
+    "title": "Check California notarial fee caps by service date",
+    "category": "recordkeeping",
+    "authority": "California Secretary of State",
+    "description": "Through December 31, 2026, the acknowledgment cap is $15 per signature. From January 1, 2027 it is $20 per signature, and ordinary jurats and individual oaths also rise from $15 to $20. Other acts and statutory exceptions have separate caps.",
+    "sources": [
+      "notary-audit-news"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "notarial-services"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "notary-audit-advertising",
+    "title": "Check California rules for non-English notary advertising",
+    "category": "recordkeeping",
+    "authority": "California Secretary of State",
+    "description": "A non-attorney who advertises notarial services in writing in another language generally must display the statutory disclaimer and fee notice in English and that language. Do not use “notario” or “notario público” to translate the title.",
+    "sources": [
+      "notary-audit-advertising"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "notarial-services"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "notary-audit-address",
+    "title": "Report changes to a California notary business address",
+    "category": "filing",
+    "authority": "California Secretary of State",
+    "description": "Send a business-address change to the Secretary of State within 30 days using certified mail or another physical delivery method that provides a receipt. A move does not restrict the statewide commission to the new county.",
+    "sources": [
+      "notary-audit-faq"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "notarial-services"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "notary-audit-name",
+    "title": "File a new California notary oath and bond amendment after a name change",
+    "category": "filing",
+    "authority": "California Secretary of State",
+    "description": "After the Secretary of State issues the amended commission, file a new oath and amendment to the bond with the appropriate county clerk within 30 days. Updating your business name or address alone does not amend the commissioned name.",
+    "sources": [
+      "notary-audit-faq"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "notarial-services"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "notary-audit-close",
+    "title": "Turn in California notary records when a commission ends",
+    "category": "filing",
+    "authority": "California Secretary of State",
+    "description": "If you resign, are removed or disqualified, or let the commission expire without timely reappointment, follow the 30-day rule for turning in records to the clerk of the county holding your oath, and destroy your seal.",
+    "sources": [
+      "notary-audit-faq"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "notarial-services"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "cfm-audit-operator",
+    "title": "Get the county certificate to operate a California certified farmers’ market",
+    "category": "registration",
+    "authority": "County Agricultural Commissioner",
+    "description": "Apply through the county where the market is located. Give the planned site, schedule and agent for service of process. Renew before the certificate expires; it is valid for up to 12 months.",
+    "sources": [
+      "cfm-audit-law"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "certified-farmers-market-operator"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "cfm-audit-producer",
+    "title": "Get a California certified producer’s certificate before selling",
+    "category": "registration",
+    "authority": "County Agricultural Commissioner",
+    "description": "Apply in the county where your production land or facility is located, even if the market is elsewhere. A new applicant must have an on-site inspection. The certificate lasts up to 12 months.",
+    "sources": [
+      "cfm-audit-law"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "certified-farmers-market-producer"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "cfm-audit-crop",
+    "title": "Report intended crops for California producer certification",
+    "category": "filing",
+    "authority": "County Agricultural Commissioner",
+    "description": "Fruit, vegetable, nut, herb and similar crop producers submit crop details annually with certification or renewal. Keep the certificate current for products offered in the certified area.",
+    "sources": [
+      "cfm-audit-law",
+      "cfm-audit-reg"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "certified-farmers-market-producer"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "cfm-audit-remittance",
+    "title": "File the quarterly California farmers’ market vendor report",
+    "category": "filing",
+    "authority": "California Department of Food and Agriculture",
+    "description": "File with CDFA even in a nonoperating quarter. Remit $2 per vendor offering goods per market day, including covered sellers outside the certified section. Send within 30 days after quarter-end; the form lists delinquency dates, not due dates.",
+    "sources": [
+      "cfm-audit-quarter",
+      "cfm-audit-remit"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "certified-farmers-market-operator"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "cfm-audit-lists",
+    "title": "Keep itemized California farmers’ market sales lists",
+    "category": "recordkeeping",
+    "authority": "California Department of Food and Agriculture",
+    "description": "Collect covered producers’ itemized sales lists within 48 hours after each market day. Retain them at least 18 months and provide the list within 72 hours of an enforcement officer’s request.",
+    "sources": [
+      "cfm-audit-reg"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "certified-farmers-market-operator"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "cfm-audit-banner",
+    "title": "Post producer identification at a California certified farmers’ market",
+    "category": "recordkeeping",
+    "authority": "California Department of Food and Agriculture",
+    "description": "At the stall, display the farm or ranch name, county of production and a “We Grow What We Sell” statement or equivalent. Post the valid producer certificate where customers can see it.",
+    "sources": [
+      "cfm-audit-banner",
+      "cfm-audit-reg"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "certified-farmers-market-producer"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "cfm-audit-represent",
+    "title": "Check the rules before selling for another certified California producer",
+    "category": "recordkeeping",
+    "authority": "California Department of Food and Agriculture",
+    "description": "If the market allows it, a producer generally may represent up to two other certified producers in a 12-month period. Follow the mutual certificate listing, separate display and other sales limits in section 1392.4.",
+    "sources": [
+      "cfm-audit-reg"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "certified-farmers-market-producer"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "cfm-audit-mobile",
+    "title": "Register a California certified mobile farmers’ market with CDFA",
+    "category": "registration",
+    "authority": "California Department of Food and Agriculture",
+    "description": "Register annually and submit the sales-stop schedule. Declare sources: agricultural goods must come from a certified farmers’ market or a producer holding a valid certificate. This is not the county certificate for a fixed market.",
+    "sources": [
+      "cfm-audit-mobile-law",
+      "cfm-audit-mobile"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "certified-mobile-farmers-market"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "cfm-audit-mobile-health",
+    "title": "Get mobile food approval for a California certified mobile farmers’ market",
+    "category": "permit",
+    "authority": "Local environmental health department",
+    "description": "Check local environmental health permits for each county of operation. The state registration asks for each county’s current mobile food facility permit number; registration does not replace that permit.",
+    "sources": [
+      "cfm-audit-mobile",
+      "cfm-audit-mobile-form"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "certified-mobile-farmers-market"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-renewal",
+    "title": "Renew a California garment registration before it expires",
+    "category": "registration",
+    "authority": "California Department of Industrial Relations",
+    "description": "The certificate lasts one year from issuance and is nontransferable. Return the renewal package with fees and documents before expiry; DIR accepts applications up to 90 days early.",
+    "sources": [
+      "garment-audit-term",
+      "garment-audit-apply"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-manufacturing",
+        "garment-contractor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-bond",
+    "title": "Check whether a wage violation triggers a garment registration bond",
+    "category": "registration",
+    "authority": "California Department of Industrial Relations",
+    "description": "DIR requires a $5,000 bond for applicants cited or assessed by the federal Labor Department or California DIR for covered wage-law violations. It is not an automatic registration fee.",
+    "sources": [
+      "garment-audit-apply"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-manufacturing",
+        "garment-contractor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-address",
+    "title": "Notify California before moving a registered garment operation",
+    "category": "filing",
+    "authority": "California Department of Industrial Relations",
+    "description": "Notify the Labor Commissioner in writing at least two weeks before an address change. The current certificate is valid only at listed addresses. Request the amended certificate.",
+    "sources": [
+      "garment-audit-move",
+      "garment-audit-term"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-manufacturing",
+        "garment-contractor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-contracts",
+    "title": "Put California garment manufacturing contracts in writing",
+    "category": "recordkeeping",
+    "authority": "California Department of Industrial Relations",
+    "description": "For covered work, maintain written contracts with the parties you hire or work for. Include registration details, garment descriptions, payment terms and required insurance information.",
+    "sources": [
+      "garment-audit-contract"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-manufacturing",
+        "garment-contractor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-records",
+    "title": "Keep California garment records for four years",
+    "category": "recordkeeping",
+    "authority": "California Department of Industrial Relations",
+    "description": "Covered employers retain payroll and production records. A covered brand guarantor must keep contracting records and required counterpart registration copies even without direct garment workers. Keep the applicable records for four years.",
+    "sources": [
+      "garment-audit-records",
+      "garment-audit-faq"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-manufacturing",
+        "garment-contractor",
+        "garment-brand-guarantor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-wage-statement",
+    "title": "Name manufacturers on California garment contractor pay statements",
+    "category": "recordkeeping",
+    "authority": "California Department of Industrial Relations",
+    "description": "On contractor wage statements, list the manufacturers for whom work was performed at that employee’s location during the pay period, in addition to normal wage-statement information.",
+    "sources": [
+      "garment-audit-contract"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-contractor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-piece-rate",
+    "title": "Check California’s garment piece-rate prohibition",
+    "category": "payment",
+    "authority": "California Department of Industrial Relations",
+    "description": "Pay covered garment workers an hourly rate of at least the applicable minimum, not by the piece. A collective bargaining agreement qualifies for an exception only if it meets the statutory conditions.",
+    "sources": [
+      "garment-audit-faq"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-manufacturing",
+        "garment-contractor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "garment-audit-liability",
+    "title": "Check California brand-guarantor responsibility for unpaid wages",
+    "category": "payment",
+    "authority": "California Department of Industrial Relations",
+    "description": "A brand that contracts for covered California garment work can be jointly liable for unpaid labor costs even if it is not the direct employer and the work is subcontracted.",
+    "sources": [
+      "garment-audit-scope",
+      "garment-audit-faq"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "garment-brand-guarantor"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "dre-audit-salesperson",
+    "title": "Get a California real estate salesperson license",
+    "category": "license",
+    "authority": "California Department of Real Estate",
+    "description": "The exam and original license cost $450 combined, before fingerprints. A license alone does not authorize work without a responsible broker.",
+    "sources": [
+      "dre-audit-sales",
+      "dre-audit-fees"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "dre-salesperson"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "dre-audit-broker",
+    "title": "Get a California real estate broker license",
+    "category": "license",
+    "authority": "California Department of Real Estate",
+    "description": "Check the experience and education rules before applying. DRE charges $600 for the combined broker exam and first license, before fingerprints.",
+    "sources": [
+      "dre-audit-broker",
+      "dre-audit-fees"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "dre-broker"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "dre-audit-corporation",
+    "title": "License the California real estate brokerage corporation",
+    "category": "license",
+    "authority": "California Department of Real Estate",
+    "description": "The corporation needs its own $450 DRE license and a designated licensed broker-officer. An officer’s personal license alone does not license the corporation.",
+    "sources": [
+      "dre-audit-corporation",
+      "dre-audit-fees"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "dre-corporate-brokerage"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "dre-audit-delegation",
+    "title": "File a California brokerage supervision delegation",
+    "category": "filing",
+    "authority": "California Department of Real Estate",
+    "description": "If the designated officer delegates supervision to other licensed broker-officers, send DRE the certified resolution and RE 210 within five days of adoption or modification.",
+    "sources": [
+      "dre-audit-corporation"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "dre-corporate-brokerage"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "dre-audit-fingerprints",
+    "title": "Submit fingerprints for an original California real estate license",
+    "category": "registration",
+    "authority": "California Department of Real Estate",
+    "description": "The $49 fingerprint processing charge is separate from exam and license fees. California residents pay it through the Live Scan provider; use the DRE’s process if out of state.",
+    "sources": [
+      "dre-audit-fees"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "dre-salesperson",
+        "dre-broker"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "dre-audit-renewal",
+    "title": "Renew a California real estate license before expiration",
+    "category": "registration",
+    "authority": "California Department of Real Estate",
+    "description": "On-time renewal is $350 for a salesperson or $450 for a broker. Late renewal is available for two years at $525 or $675, respectively; do not perform licensed work while expired.",
+    "sources": [
+      "dre-audit-renew",
+      "dre-audit-fees"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "dre-salesperson",
+        "dre-broker"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "dre-audit-education",
+    "title": "Check California real estate continuing education for renewal",
+    "category": "recordkeeping",
+    "authority": "California Department of Real Estate",
+    "description": "Normally complete 45 hours approved by DRE. Required subjects differ by license and first versus later renewal; verify any exemption or extension separately.",
+    "sources": [
+      "dre-audit-ce"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "dre-salesperson",
+        "dre-broker"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "dre-audit-prls",
+    "title": "Check California prepaid rental listing licensing",
+    "category": "license",
+    "authority": "California Department of Real Estate",
+    "description": "Charging consumers for residential listings at or before delivery generally requires a $175 PRLS license for the first location. A licensed broker may offer this at its licensed locations without a separate PRLS license.",
+    "sources": [
+      "dre-audit-prls",
+      "dre-audit-prls-fees"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "prepaid-rental-listing-service"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "dre-audit-prls-location",
+    "title": "Register an additional California prepaid rental listing location",
+    "category": "license",
+    "authority": "California Department of Real Estate",
+    "description": "If you hold a PRLS license and add a location, file RE 274, provide a bond or cash deposit for that site, and pay the $90 location fee.",
+    "sources": [
+      "dre-audit-prls",
+      "dre-audit-prls-fees"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "prepaid-rental-listing-service"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
+  },
+  {
+    "id": "dre-audit-mlo",
+    "title": "Check the California DRE mortgage originator endorsement",
+    "category": "license",
+    "authority": "California Department of Real Estate",
+    "description": "A DRE licensee originating covered one-to-four-unit residential loans for personal, family or household use needs the MLO endorsement. Apply through NMLS; a base real estate license is not enough.",
+    "sources": [
+      "dre-audit-mlo"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "dre-mortgage-origination"
+      ]
+    },
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2026-12-21",
+      "level": "check"
+    }
   }
 ]

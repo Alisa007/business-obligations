@@ -41,7 +41,12 @@ const cases = [
     "más de 50 asistentes",
     "https://www.redlands.gov/special-events-2/",
   ],
-  ["Fontana", "30 days", "30 días", "https://www.fontanaca.gov/DocumentCenter/View/43756#page=2"],
+  [
+    "Fontana",
+    "Apply at least 90 days ahead",
+    "solicite con al menos 90 días",
+    "https://www.fontanaca.gov/DocumentCenter/View/47342/Special-Event-ApplicationNEW10-2025?bidId=#page=1",
+  ],
   [
     "San Bernardino",
     "up to 100 people",
