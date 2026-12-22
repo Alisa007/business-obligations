@@ -90,7 +90,7 @@ const cases = [
     "description",
     "still return the renewal form",
     "https://www.manhattanbeach.gov/home/showdocument?id=56577&t=638811839321770000#page=3",
-    "El año fiscal abarca de marzo a febrero; la renovación queda en mora desde el 1 de mayo. Los negocios exentos aún presentan el formulario de renovación. Cambiar de titular o mudarse dentro de la ciudad requiere una nueva solicitud y revisión urbanística.",
+    "El año de licencia comienza el 1 de marzo; el pago anual vence el 30 de abril. Los negocios exentos aún presentan el formulario de renovación. Cambiar de titular o mudarse dentro de la ciudad requiere una nueva solicitud y revisión urbanística.",
   ],
   [
     "Manhattan Beach",
@@ -100,7 +100,7 @@ const cases = [
     "description",
     "in-city move needs a new application",
     "https://www.manhattanbeach.gov/home/showdocument?id=56577&t=638811839321770000#page=3",
-    "El año fiscal abarca de marzo a febrero; la renovación queda en mora desde el 1 de mayo. Los negocios exentos aún presentan el formulario de renovación. Cambiar de titular o mudarse dentro de la ciudad requiere una nueva solicitud y revisión urbanística.",
+    "El año de licencia comienza el 1 de marzo; el pago anual vence el 30 de abril. Los negocios exentos aún presentan el formulario de renovación. Cambiar de titular o mudarse dentro de la ciudad requiere una nueva solicitud y revisión urbanística.",
   ],
 ] as const;
 function textFor(item: ComplianceItem | undefined, field: "fee" | "penalty" | "description") {
