@@ -259,6 +259,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Newark now shows its late business license penalty, read from the city's code.
 - Barstow now shows its late business license penalty, read from the city's code.
 - Emeryville now shows its late business tax penalty, read from the city's code.
+- La Cañada Flintridge now shows its late business license penalty, read from the city's code.
 
 ## [0.26.3] - 2026-12-20
 
