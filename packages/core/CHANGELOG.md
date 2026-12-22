@@ -247,6 +247,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Mount Shasta now shows its late business license penalty, read from the city's code.
 - Beaumont now shows its late business license penalty, read from the city's code.
 - Merced now shows its late business license penalty, read from the city's code.
+- Richmond now shows its late business license penalty, read from the city's code.
 
 ## [0.26.3] - 2026-12-20
 
