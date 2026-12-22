@@ -59,11 +59,13 @@ it("exports Lodi's ordinary renewal date and distinguishes registration from fee
   expect(toICS(events)).toContain("DTSTART;VALUE=DATE:20270101");
 });
 
-it("links to Eastvale's opening checklist and distinguishes use changes from business changes", () => {
+it("links to Eastvale's building permit service and distinguishes use changes from business changes", () => {
   const p: BusinessProfile = { ...profile, city: "Eastvale", county: "Riverside", buildingUse: "commercial" };
   const item = evaluate(p, opts).items.find((x) =>
     x.title.includes("Check Eastvale’s certificate of occupancy"),
   );
   expect(item?.description).toContain("not for a change of business alone");
-  expect(item?.url).toContain("https://www.eastvaleca.gov/business/grand-opening-checklist");
+  expect(item?.url).toContain(
+    "https://aca-prod.accela.com/EASTVALE/Cap/CapHome.aspx?IsToShowInspection=yes&module=Permits&TabName=Permits",
+  );
 });

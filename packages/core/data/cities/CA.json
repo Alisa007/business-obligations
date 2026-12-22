@@ -599,6 +599,35 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "measure-l-wage",
+        "title": "Check whether Anaheim Measure L applies",
+        "description": "Anaheim Measure L is not a citywide wage. Check coverage if the employer has more than 25 employees and operates a covered hotel, motel or theme park, or qualifying retail, restaurant or food or beverage venue within or next to one of those sites, in the Anaheim Resort District. Coverage also requires entitlement to a city tax rebate or a qualifying contracting, tenancy or affiliation relationship with an entity entitled to a rebate. The covered rate is $21.13 per hour in 2026 and $22.00 from January 1, 2027.",
+        "category": "payment",
+        "authority": "City of Anaheim",
+        "sources": [
+          "anaheim-measure-l"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        }
       }
     ]
   },
@@ -653,14 +682,15 @@
         "title": "Renew Antioch business license",
         "category": "license",
         "authority": "City of Antioch Finance Department",
-        "description": "Licenses run one year from issuance. Payment is due 30 days after the expiration date; penalties of 10% to 50% apply for later payment, and the owner must renew even without a notice.",
+        "description": "Renew when the one-year license expires, even without a notice. Antioch lists a separate payment and delinquency timeline: its first penalty band starts 30 days after expiration. Do not treat the payment window as an extension of the license.",
         "sources": [
-          "antiochca-5d8e8"
+          "antiochca-5d8e8",
+          "ca-3197e4"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued",
-          "text": "30 days after the license expires"
+          "text": "Renew on license expiration; payment penalties start 30 days later"
         },
         "fee": {
           "basis": "varies",
@@ -2438,7 +2468,7 @@
         "title": "Renew Carlsbad business license",
         "category": "filing",
         "authority": "City of Carlsbad Finance Department, Business License Office",
-        "description": "The annual tax is due the first day of the anniversary month; penalties apply after 60 and 90 days. A license is not transferable. The seller must notify the city to close the license. For a move by the same owner, verify amendment and zoning.",
+        "description": "The annual tax is due on the first day of the month when the business originally began operating in Carlsbad, not the day the city issued the license. Penalties apply after 60 and 90 days. A license is not transferable. The seller must notify the city to close the license. For a move by the same owner, verify amendment and zoning.",
         "sources": [
           "ca-ee07c4",
           "ca-19984f",
@@ -2449,8 +2479,8 @@
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued",
-          "text": "First day of the anniversary month"
+          "anchor": "assigned",
+          "text": "First day of the original Carlsbad business-start month"
         },
         "fee": {
           "basis": "varies",
@@ -6411,14 +6441,14 @@
         "title": "Renew Fremont business tax certificate",
         "category": "license",
         "authority": "City of Fremont Finance Department, Revenue Division",
-        "description": "Renewal is due by 5:00 p.m. on the last business day of the month after the certificate's expiration date. For annual renewals of certificates that expire December 31, the city's table gives the last business day of February.",
+        "description": "Check the expiration and filing frequency on the account. For a December 31 expiration, annual renewals have a 5 p.m. cutoff on the last business day of February, while quarterly renewals use the last business day of January. Follow the city table for other expiration dates.",
         "sources": [
           "fremont-cd1d1"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued",
-          "text": "Last day of the month after the expiration date"
+          "anchor": "assigned",
+          "text": "Check the city cutoff for the account’s expiration date and filing frequency"
         },
         "fee": {
           "basis": "varies",
@@ -6500,8 +6530,9 @@
         "title": "Pay at least the Fremont minimum wage",
         "category": "payment",
         "authority": "City of Fremont",
-        "description": "Starting July 1, 2026, the Fremont minimum wage for covered hours worked in the city is $18.05 per hour. Post the official city wage bulletin at each worksite. Check the annual July 1 adjustment before assuming the same rate for the next period.",
+        "description": "The Fremont minimum wage is $18.05 per hour starting July 1, 2026 for covered employees working at least two hours in the city in a week. The city exempts employees of nonprofit corporations from this local ordinance, not from other applicable wage laws. Covered employers post the city bulletin and give new hires their name, address and telephone number in writing. Check the next July 1 adjustment.",
         "sources": [
+          "fremont-wage-coverage",
           "fremont-7948c",
           "fremont-6e5fb"
         ],
@@ -6527,7 +6558,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         },
         "obligationType": "minimum_wage"
       },
@@ -7749,10 +7780,11 @@
       {
         "id": "hotel-worker-safety",
         "title": "Check Garden Grove hotel worker safety requirements",
-        "description": "From January 1, 2027, covered hotels must provide free devices to workers assigned alone in guest rooms or restrooms, keep trained responders available, and give guest notices and paid worker training. Check the city’s coverage and extension rules.",
+        "description": "From January 1, 2027, covered hotels must provide free devices to workers assigned alone in guest rooms or restrooms, keep trained responders available, and give guest notices and paid training. After a worker reports violent or threatening conduct, provide sufficient paid time, up to eight hours on the incident date, to report to law enforcement and consult a counselor or adviser of their choice. Provide reasonable accommodations on request and do not retaliate. Confirm coverage and any approved extension with the city.",
         "category": "recordkeeping",
         "authority": "City of Garden Grove",
         "sources": [
+          "garden-grove-hotel-reporting",
           "garden-grove-hotel-worker"
         ],
         "appliesWhen": {
@@ -7789,7 +7821,7 @@
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-17",
+          "on": "2026-12-21",
           "level": "check"
         }
       },
@@ -8429,18 +8461,20 @@
         "title": "Renew a Hayward business license",
         "category": "license",
         "authority": "City of Hayward Revenue Division",
-        "description": "Renew a current Hayward business license using the city portal. On January 1, 2027, the voter-approved Measure CC rate schedule applies. The city lists a $60 minimum tax and category- and tier-dependent rates from $0.30 to $3.75 per $1,000 of gross receipts; use the applicable city schedule, not the old rate. If you no longer conduct any business in Hayward, use the city-linked portal’s close-account option rather than leaving the license open or filing a routine renewal.",
+        "description": "After the first year, annual renewal tax is due January 1; it becomes delinquent at 5 p.m. on February 28 if unpaid. Use the voter-approved Measure CC rate schedule starting January 1, 2027. It lists a $60 minimum and gross-receipts rates from $0.30 to $3.75 per $1,000 by category and tier. If you no longer conduct business in Hayward, use the city-linked portal’s close-account option.",
         "sources": [
           "haywardca-04270",
           "ca-9dc8d6",
           "ca-5e2e67",
           "ca-c176ae",
           "ca-29ff4a",
-          "ca-4e8dd8"
+          "ca-4e8dd8",
+          "hayward-measure-cc-certification",
+          "hayward-renewal-cutoff"
         ],
         "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1",
+          "text": "January 1 for ongoing annual licenses; delinquent February 28 at 5 p.m. local time"
         },
         "fee": {
           "basis": "varies",
@@ -10888,6 +10922,56 @@
         "supersedes": [
           "local.home-occupation"
         ]
+      },
+      {
+        "id": "long-beach-ca.motorized-mobile-food-health-audit",
+        "title": "Obtain Long Beach health approval for a motorized food truck",
+        "category": "permit",
+        "authority": "Long Beach Department of Health and Human Services",
+        "description": "For a covered motorized food truck, submit plans to Long Beach’s health department for review before construction, modification or operation as applicable. Obtain the city health permit before operating; do not submit a Los Angeles County application or use the separate nonmotorized sidewalk vending permit in place of this approval.",
+        "sources": [
+          "long-beach-mff-health-audit",
+          "long-beach-mff-code-audit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "722330"
+                  ]
+                },
+                {
+                  "field": "activities",
+                  "op": "==",
+                  "value": "food-truck"
+                }
+              ]
+            },
+            {
+              "not": {
+                "field": "activities",
+                "op": "in",
+                "value": [
+                  "food-cart",
+                  "compact-mobile-food",
+                  "cmfo"
+                ]
+              }
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -13801,8 +13885,8 @@
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued",
-          "text": "Before opening, then renew by the 20th of the month after the license expires"
+          "anchor": "assigned",
+          "text": "Obtain before operating; renewal payment is due the 20th of the month after the printed expiration date"
         },
         "fee": {
           "basis": "varies",
@@ -14455,15 +14539,16 @@
         "title": "Renew Orange business license",
         "category": "license",
         "authority": "City of Orange Finance Department, Business License Division",
-        "description": "Licenses renew annually on their 12-month anniversary; you have one month from expiration before a 25% late penalty applies, and a $50 fee is added at three months. A change of owner requires a new application. Confirm the correct process with Finance if only the federal tax ID changes. If the same owner moves the business, check whether the existing license can be amended for the new location.",
+        "description": "Renew using the expiration printed on the license. For an out-of-city optional-tax license, the term ends one year from the first day of the month of issue, not the day it was issued. The city gives one month from expiry to renew before late penalties; that is not an extension of the license. A change of owner requires a new application. For a tax ID change or move by the same owner, confirm the correct amendment process with Finance.",
         "sources": [
           "cityoforange-3b52e",
-          "ca-1305aa"
+          "ca-1305aa",
+          "orange-ca-license-terms-code"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued",
-          "text": "One month after the anniversary expiration"
+          "anchor": "assigned",
+          "text": "Use the expiration printed on the license"
         },
         "fee": {
           "basis": "varies",
@@ -16048,8 +16133,9 @@
         "title": "Pay at least the Richmond minimum wage",
         "category": "payment",
         "authority": "City of Richmond",
-        "description": "For covered work within Richmond city limits, the general local minimum wage is $19.18 per hour in 2026 and $19.61 per hour starting January 1, 2027. Use the current Richmond notice at the workplace or job site. The city rate is for covered work within the city, not throughout Contra Costa County.",
+        "description": "The general Richmond rate is $19.18 per hour in 2026 and $19.61 from January 1, 2027 for covered employees working at least two hours in the city in a week. Richmond allows an hourly credit of up to $1.50 only for a qualifying medical benefits plan. Confirm plan and city requirements before applying any credit and comply with any higher applicable state or industry floor. Post the current Richmond notice at the worksite.",
         "sources": [
+          "richmond-medical-credit",
           "richmondca-3687e"
         ],
         "appliesWhen": {
@@ -16074,7 +16160,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         },
         "obligationType": "minimum_wage"
       },
@@ -16729,6 +16815,55 @@
         },
         "verified": {
           "on": "2026-12-16",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "riverside-ca.pedestrian-food-vendor-permit-audit",
+        "title": "Use Riverside’s city permit for sidewalk food carts",
+        "category": "permit",
+        "authority": "City of Riverside Finance Department",
+        "description": "Use the City of Riverside’s pedestrian food vendor application before selling food from a cart on city sidewalks. List your carts and routes and check the city business license and any applicable county food approval separately. This is not the county’s unincorporated sidewalk permit or a motorized truck permit.",
+        "sources": [
+          "riverside-pedestrian-food-application-audit",
+          "riverside-pedestrian-food-finance-audit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "sidewalk-vending",
+                "sidewalk-vendor"
+              ]
+            },
+            {
+              "any": [
+                {
+                  "field": "foodService",
+                  "op": "==",
+                  "value": true
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "food-cart",
+                    "compact-mobile-food",
+                    "cmfo"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
           "level": "check"
         },
         "obligationType": "other"
@@ -18355,20 +18490,30 @@
         "title": "Check San Diego's paid sick leave rules",
         "category": "recordkeeping",
         "authority": "City of San Diego",
-        "description": "For covered San Diego work, accrue at least one hour per 30 hours worked or use lawful frontloading; keep the more protective state or local benefit. Since November 29, 2026, local rules include leave for a designated person and generally restore unused leave on rehire within one year. Check when unused leave must carry over and when caps apply.",
+        "description": "For covered San Diego work, accrue at least one hour per 30 hours worked or use lawful frontloading; keep the more protective state or local benefit. Give new hires written notice with the employer name and any DBA, address, telephone number and earned sick leave accrual and use rights. This is separate from posting the workplace notice. Since November 29, 2026, local rules include leave for a designated person and generally restore unused leave on rehire within one year. Check carryover and applicable caps.",
         "sources": [
+          "san-diego-sick-leave-hire",
           "sandiego-7fd6f",
           "sd-sick-o22151"
         ],
         "appliesWhen": {
-          "group": "employees"
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
         },
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         }
       },
       {
@@ -22314,14 +22459,15 @@
         "title": "Renew Stockton business license",
         "category": "license",
         "authority": "City of Stockton Revenue Services Division",
-        "description": "Business licenses carry an annual registration tax plus a rate that depends on the activity. Renewal payment is due 30 days after the license expires; penalties accrue after that.",
+        "description": "For an annual license, pay by the first day of the month after the expiration printed on the license. The tax becomes delinquent at 5 p.m. on the last day of that month. Other license terms follow different rules; confirm your term before planning payments.",
         "sources": [
-          "stocktonca-20411"
+          "stocktonca-20411",
+          "stockton-general-license-delinquency-code"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued",
-          "text": "30 days after license expiration"
+          "anchor": "assigned",
+          "text": "First day of the month after the annual license’s printed expiration"
         },
         "fee": {
           "basis": "varies",
@@ -22331,7 +22477,7 @@
           "basis": "percent",
           "rate": 60,
           "percentPerMonth": 15,
-          "note": "15% per month of the tax due after 30 days, up to 60%, plus 25% for engaging in business without a license."
+          "note": "15% when delinquent, plus 15% per later month up to 60%. Operating without a required license carries a separate 25% penalty."
         },
         "obligationType": "business_license",
         "verified": {
@@ -25534,7 +25680,7 @@
         "title": "Check Fontana special event approval",
         "category": "permit",
         "authority": "Fontana Community Services",
-        "description": "For a special event on city property or requiring City services, apply no later than 30 days before the event. This application is not a blanket private-event permit.",
+        "description": "Apply at least 90 days ahead for covered events on City property. Pay the balance and submit required proof of insurance at least 30 days ahead.",
         "sources": [
           "fontana-covered-event-organizer-authority"
         ],
@@ -26712,6 +26858,75 @@
           "on": "2026-12-17",
           "level": "page_only"
         }
+      },
+      {
+        "id": "minimum-wage",
+        "title": "Check the Pasadena minimum wage",
+        "description": "The Pasadena minimum wage is $18.57 per hour from July 1, 2026 through June 30, 2027 for employees who work at least two hours in the city in a week. The rate applies regardless of employer size; tips do not count toward it. Check for a higher applicable industry minimum and the next city notice.",
+        "category": "payment",
+        "authority": "City of Pasadena",
+        "sources": [
+          "pasadena-local-wage"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "minimum_wage"
+      },
+      {
+        "id": "pasadena-cottage-food",
+        "title": "Apply for cottage food approval from Pasadena Public Health",
+        "description": "Submit the cottage food application to Pasadena Public Health after obtaining the city Home Occupation Permit. Include proof of Pasadena residency, sample labels and a Food Handler Card. Class A registers for direct sales; Class B can also sell through permitted retailers after an initial city kitchen inspection and approval.",
+        "category": "permit",
+        "authority": "Pasadena Public Health Department",
+        "sources": [
+          "pasadena-cottage-food-audit"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "homeBased",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "cottage-food"
+              ]
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -28121,10 +28336,11 @@
         "title": "Renew a City of Merced business license in Civic Access",
         "category": "payment",
         "authority": "City of Merced Finance Department",
-        "description": "Link the existing city license to your Civic Access account, then renew from your dashboard. Follow the term shown on the account. For accounts billed quarterly, payments are due in advance on December 31, March 31, June 30 or September 30 for the next quarter. Do not use Merced County’s separate anniversary schedule for a city license.",
+        "description": "Link the city license in Civic Access and follow its term. Quarterly payments are due in advance on December 31, March 31, June 30 or September 30. County anniversary renewals are separate.",
         "sources": [
           "cityofmerced-41ae7",
-          "cityofmerced-de899"
+          "cityofmerced-de899",
+          "merced-5-04-240"
         ],
         "schedule": {
           "frequency": "ongoing"
@@ -28133,10 +28349,12 @@
           "basis": "varies"
         },
         "penalty": {
-          "basis": "not_stated"
+          "basis": "percent",
+          "rate": 25,
+          "note": "Generally 25% if unpaid within 30 days of the due date; daily licenses have separate rules."
         },
         "verified": {
-          "on": "2026-12-12",
+          "on": "2026-12-21",
           "level": "page_only"
         },
         "obligationType": "business_license"
@@ -28291,7 +28509,7 @@
         "title": "Obtain and renew the Vista business license",
         "category": "license",
         "authority": "City of Vista Business License Office",
-        "description": "Anyone conducting business in Vista must have a business license; licenses renew annually, tax is calculated from estimated gross receipts, home businesses need a Home Occupation Permit, and a $4 state fee applies to applicants and renewals.",
+        "description": "Anyone conducting business in Vista must have a business license. Licenses renew annually, business tax is based on estimated gross receipts for new businesses, home businesses need a Home Occupation Permit, and the state fee is $4. If your activity is regulated under the Industrial General Permit, submit Vista’s Stormwater Supplemental Questionnaire with both the application and renewal, including your primary SIC code and WDID, NEC or NONA number.",
         "sources": [
           "vista-c5e8a",
           "vista-business-tax-worksheet"
@@ -28853,9 +29071,10 @@
       "on": "2026-10-18"
     },
     "sources": [
-      "sanmarcosca-44c64"
+      "ca-759c3e",
+      "san-marcos-2026-business-license-tax-schedule"
     ],
-    "note": "San Marcos requires businesses to complete applicable zoning, building, fire and health approvals before licensing; the 2025 fee schedule lists a $154 in-city issuance/administrative fee, $60 home-based fee, $16 out-of-city fee, $4 state fee and annual renewal fees of $6 by email or $16 manually.",
+    "note": "Complete applicable zoning, building, fire and health approvals. The city charges an administrative fee plus the applicable license tax. New administrative fees are $154 for in-city businesses, $60 for in-city home businesses and $16 for out-of-city businesses. Renewal administration is $6 automatically or $16 manually. Check the city schedule for exemptions and the $4 state fee.",
     "idPrefix": "san-marcos",
     "items": [
       {
@@ -28863,18 +29082,19 @@
         "title": "Obtain and renew the San Marcos business license",
         "category": "license",
         "authority": "City of San Marcos Finance Department",
-        "description": "San Marcos requires businesses to complete applicable zoning, building, fire and health approvals before licensing; the 2025 fee schedule lists a $154 in-city issuance/administrative fee, $60 home-based fee, $16 out-of-city fee, $4 state fee and annual renewal fees of $6 by email or $16 manually.",
+        "description": "Complete applicable zoning, building, fire and health approvals. The city charges an administrative fee plus the applicable license tax. New administrative fees are $154 for in-city businesses, $60 for in-city home businesses and $16 for out-of-city businesses. Renewal administration is $6 automatically or $16 manually. Check the city schedule for exemptions and the $4 state fee.",
         "sources": [
           "ca-759c3e",
-          "sanmarcosca-44c64"
+          "san-marcos-2026-business-license-tax-schedule"
         ],
         "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
+          "rrule": "FREQ=YEARLY;BYMONTHDAY=-1",
+          "anchor": "license_issued",
+          "text": "Renew by the last day of the original issuance month each year"
         },
         "fee": {
           "basis": "varies",
-          "note": "Use the current city schedule for issuance and renewal fees. Online payments add 2% by card or $1 by e-check."
+          "note": "The license tax is separate from administrative and state fees. The schedule uses either employee count (including owners and part-time workers), state contractor class, or an out-of-city activity category. Check the applicable category before budgeting. Online payments add 2% by card or $1 by e-check."
         },
         "penalty": {
           "basis": "percent",
@@ -40131,8 +40351,7 @@
         "authority": "City of Eastvale Building & Safety Division",
         "description": "Eastvale requires a certificate for a new commercial or industrial business or a change of use, not for a change of business alone. Check the city’s multi-department approvals and temporary certificate option.",
         "sources": [
-          "eastvale-grand-opening-checklist",
-          "eastvale-temporary-occupancy-form"
+          "eastvale-occupancy-building-portal"
         ],
         "appliesWhen": {
           "all": [
@@ -59630,6 +59849,36 @@
           "on": "2026-12-16"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "minimum-wage",
+        "title": "Check the Malibu minimum wage",
+        "description": "The Malibu minimum wage is $17.91 per hour starting July 1, 2026 for employees who work at least two hours in the city in a particular week. Use the city notice in the primary language used to communicate with employees, and check the next July 1 adjustment. This is not the unincorporated Los Angeles County rate.",
+        "category": "payment",
+        "authority": "City of Malibu",
+        "sources": [
+          "malibu-local-wage"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "minimum_wage"
       }
     ]
   },
@@ -61129,14 +61378,14 @@
         "title": "Obtain and renew a Bishop business license",
         "category": "license",
         "authority": "City of Bishop",
-        "description": "Businesses operating in Bishop must obtain the applicable city business license and renew it annually; the city fee schedule varies by business type and employee count.",
+        "description": "Obtain a city business license. Annual renewal is due December 31, regardless of issue date; mail must be postmarked by then. Initial tax may be prorated.",
         "sources": [
           "cityofbishop-19127",
-          "bishopca-565cf"
+          "bishopca-565cf",
+          "bishop-5-08-020"
         ],
         "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
+          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
         },
         "fee": {
           "basis": "varies",
@@ -61150,7 +61399,7 @@
         },
         "obligationType": "business_license",
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         }
       },
       {
@@ -64631,26 +64880,26 @@
         "title": "Obtain and renew a Lawndale business license",
         "category": "license",
         "authority": "City of Lawndale",
-        "description": "Every person engaged in business within Lawndale must obtain the city business tax certificate; certificates are issued for the calendar year and expire December 31.",
+        "description": "Get a city certificate for business in Lawndale. It expires December 31; renewal payment is due January 1.",
         "sources": [
-          "lawndale-5cb76"
+          "lawndale-5cb76",
+          "lawndale-5-07-030",
+          "lawndale-2027-notice"
         ],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
+          "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1"
         },
         "fee": {
           "basis": "varies",
           "note": "Fees depend on the city business-tax schedule."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-page-does-not-state-one"
-          }
+          "basis": "schedule",
+          "note": "From February 1, the greater of 25% of the license tax or $10 per overdue month, capped at 200%."
         },
         "obligationType": "business_license",
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         }
       },
       {
@@ -65457,25 +65706,26 @@
         "title": "Obtain and renew a Manhattan Beach business license",
         "category": "license",
         "authority": "City of Manhattan Beach Revenue Services",
-        "description": "The tax year is March through February; renewal is delinquent from May 1. Tax-exempt businesses still return the renewal form. A change of ownership or in-city move needs a new application and Planning review.",
+        "description": "The March–February license year starts March 1; annual payment is due April 30. Tax-exempt businesses still return the renewal form. A change of ownership or in-city move needs a new application and Planning review.",
         "sources": [
           "ca-f751b8",
-          "manhattan-beach-license-renewal-form"
+          "manhattan-beach-license-renewal-form",
+          "mb-26-0005"
         ],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=30"
         },
         "fee": {
           "basis": "varies",
           "note": "Most taxes use gross receipts; new-business taxes may be prorated quarterly."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": "The city identifies delinquency after May 1 but does not state one universal penalty amount."
+          "basis": "schedule",
+          "note": "From May 1, 10% of tax due plus 10% of unpaid tax for each additional month or part thereof."
         },
         "obligationType": "business_license",
         "verified": {
-          "on": "2026-12-18"
+          "on": "2026-12-21"
         }
       },
       {
@@ -67510,10 +67760,11 @@
         "title": "Obtain and renew a Ridgecrest business license",
         "category": "license",
         "authority": "City of Ridgecrest",
-        "description": "Businesses physically located in Ridgecrest or conducting business within the city must obtain a city business license; licenses expire December 31 and renew annually.",
+        "description": "Get a license for work in Ridgecrest. The city lists December 31 for renewal; the code sets January 1 for ordinary annual tax. New operations pay before starting.",
         "sources": [
           "ridgecrestca-aaf57",
-          "ridgecrestca-41338"
+          "ridgecrestca-41338",
+          "ridgecrest-9-201"
         ],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=12;BYMONTHDAY=31"
@@ -67523,12 +67774,13 @@
           "note": "Fees vary by license classification and may be prorated quarterly; the application lists a $25 processing fee and $4 state fee."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-page-does-not-state-one"
-          }
+          "basis": "schedule",
+          "note": "After the tax-due month, 10% on the first day of the next month and another 90% on the first day of the following month, up to 100%."
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2026-12-21"
+        }
       },
       {
         "id": "ridgecrest-ca.city-lodging-tax-filing",
@@ -71825,19 +72077,25 @@
         "title": "Obtain a Atwater business license or tax certificate",
         "category": "license",
         "authority": "City of Atwater Planning Department - Business Licensing",
-        "description": "Obtain a city business license for work in Atwater and check the city tax classification. The contractor category covers contractors, subcontractors and specialty contractors. Its ordinary annual license renews July 1, requires proof of an active state contractor license, and has a separate 90-day option for limited work.",
+        "description": "Obtain a city license. Ordinary annual tax is due July 1; initial tax may be prorated. Contractors need an active state license, and shorter periods can apply, including a 90-day contractor option.",
         "sources": [
           "library-e8768",
           "atwater-4586d",
-          "atwater-7ead5"
+          "atwater-7ead5",
+          "atwater-cs1042"
         ],
         "schedule": {
-          "frequency": "ongoing"
+          "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=1"
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         },
-        "obligationType": "business_license"
+        "obligationType": "business_license",
+        "penalty": {
+          "basis": "percent",
+          "rate": 15,
+          "note": "Annual tax: one 15% penalty from 9 a.m. August 1."
+        }
       },
       {
         "template": "city-ca-building-permit-2",
@@ -77429,6 +77687,7 @@
       {
         "template": "city-ca-building-permit-2",
         "sources": [
+          "dixon-building-civic-access-audit",
           "ca-20829a"
         ]
       },
@@ -79992,8 +80251,9 @@
         "title": "Pay at least the Foster City minimum wage",
         "category": "payment",
         "authority": "City of Foster City",
-        "description": "Foster City’s minimum is $17.85 per hour in 2026 and $18.36 beginning January 1, 2027. Covered employers are subject to the city business license tax or maintain a city facility; covered employees work at least two hours per week within city limits. Use the city notice, not the unincorporated county rate.",
+        "description": "Foster City’s minimum is $17.85 per hour in 2026 and $18.36 beginning January 1, 2027. Covered employers are subject to the city business license tax or maintain a city facility; covered employees work at least two hours per week within city limits. For learners meeting the state definition, including no prior similar or related work, the city permits at least 85% of the applicable local rate only during the first 160 hours of employment. Check the applicable wage order and any higher binding minimum before using this exception.",
         "sources": [
+          "foster-city-learner",
           "fostercity-01643"
         ],
         "appliesWhen": {
@@ -80018,7 +80278,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         },
         "obligationType": "minimum_wage"
       },
@@ -84737,16 +84997,17 @@
         "title": "Obtain and renew a Livingston business license",
         "category": "license",
         "authority": "City of Livingston",
-        "description": "Apply for a Livingston city license for covered activity, including home-based and commercial businesses, mobile food vendors and solicitors. Annual licenses follow the July 1 through June 30 fiscal year. For ordinary annual renewals, July 1 is the payment due date and unpaid licenses become delinquent after July 15. Other license classes can have different schedules.",
+        "description": "The ordinary annual city license runs July–June; pay by July 1. Finance guidance and the code list different delinquency dates, so check the notice if late. Some classes renew more often.",
         "sources": [
           "livingston-39784",
-          "codelibrary-edf70"
+          "codelibrary-edf70",
+          "livingston-3-1-27"
         ],
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         },
         "obligationType": "business_license"
       },
@@ -88722,6 +88983,7 @@
       {
         "template": "city-ca-building-permit-3",
         "sources": [
+          "pinole-building-etrakit-audit",
           "pinole-eeb92"
         ]
       },
@@ -88775,7 +89037,7 @@
         "title": "Update Pinole rental enrollment and keep the inspection certificate current",
         "category": "recordkeeping",
         "authority": "City of Pinole Residential Health and Safety Rental Inspection Program",
-        "description": "Use the city's rental inspection platform to update enrollment within 30 days of changes such as a new tenant, rent change or vacancy. The city typically inspects once every three years even though program fees are billed annually. Keep the Certificate of Compliance current and meet the December 31 enrollment and payment requirements; check the city's transition instructions for your certificate category.",
+        "description": "Report tenant, rent or vacancy changes to the city within 30 days. Give tenants copies of submitted or updated enrollment and any applicable balcony report within five business days. Keep the compliance certificate current; inspections are typically triennial, fees and enrollment are due December 31. Check transition rules for your certificate.",
         "sources": [
           "ca-9882da"
         ],
@@ -88814,7 +89076,7 @@
         },
         "verified": {
           "level": "check",
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         },
         "obligationType": "other"
       },
@@ -89874,11 +90136,12 @@
         "title": "Confirm the city filing period for Rancho Palos Verdes hotel lodging tax",
         "category": "filing",
         "authority": "City of Rancho Palos Verdes",
-        "description": "The city’s ordinance describes a quarterly return unless a shorter period is assigned, and its hotel return form calls for monthly filing by the last day of the next month. Confirm the schedule for your city tax account rather than assuming the quarterly schedule applies.",
+        "description": "Hotel and motel tax rises from 10% to 13% on December 25, 2026. The code generally calls for quarterly returns; the hotel form calls for month-end filing for the preceding month. Confirm your assigned schedule.",
         "sources": [
           "library-70d9a",
           "rpvca-781fd",
-          "rpvca-7099d"
+          "rpvca-7099d",
+          "rpv-2026-lodging-rate"
         ],
         "appliesWhen": {
           "any": [
@@ -89911,7 +90174,7 @@
         },
         "verified": {
           "level": "page_only",
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         },
         "obligationType": "lodging_tax"
       },
@@ -91516,8 +91779,9 @@
         "title": "Pay at least the San Carlos minimum wage",
         "category": "payment",
         "authority": "City of San Carlos",
-        "description": "The San Carlos minimum wage for covered hours worked in the city is $17.75 per hour in 2026 and $18.35 starting January 1, 2027. Use the applicable official city notice; this is not the unincorporated county rate.",
+        "description": "The San Carlos minimum wage is $17.75 per hour in 2026 and $18.35 starting January 1, 2027. Check coverage when an employer is subject to the city business registration tax or maintains a facility in the city, and an employee works at least two hours in San Carlos in a workweek. Use the official city notice, not the unincorporated county rate.",
         "sources": [
+          "san-carlos-wage-coverage",
           "ca-39433c"
         ],
         "appliesWhen": {
@@ -91542,7 +91806,7 @@
           }
         },
         "verified": {
-          "on": "2026-12-16"
+          "on": "2026-12-21"
         },
         "obligationType": "minimum_wage"
       },
@@ -95482,6 +95746,48 @@
         "sources": [
           "ca-96e7c1"
         ]
+      },
+      {
+        "id": "vernon-ca.mobile-food-health-audit",
+        "title": "Check Vernon’s city health permit for mobile food",
+        "category": "permit",
+        "authority": "Vernon Department of Health and Environmental Control",
+        "description": "Use Vernon’s own health department for applicable mobile food permits, not Los Angeles County. The city code requires an inspection and identifying decal for approved covered units. If a covered unit uses gas-fired equipment, get Vernon Fire Department approval before the city issues the health permit.",
+        "sources": [
+          "vernon-mff-food-code-audit",
+          "vernon-mff-public-health-audit"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": [
+                "722330"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "food-truck",
+                "food-cart",
+                "mobile-food",
+                "mobile-food-facility",
+                "compact-mobile-food",
+                "cmfo"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2026-12-21",
+          "level": "check"
+        },
+        "obligationType": "food_permit"
       }
     ]
   },
@@ -96119,18 +96425,28 @@
         "title": "Check West Hollywood employee leave",
         "category": "payment",
         "authority": "City of West Hollywood",
-        "description": "For covered city work, full-time employees receive at least 96 paid hours annually for illness, vacation or personal needs and 80 additional unpaid sick hours after paid leave is exhausted. Check part-time accrual and approved waivers.",
+        "description": "For covered city work, full-time employees receive at least 96 paid hours per year, with at least 48 for vacation or personal necessity unless state law provides otherwise. The city also requires 80 unpaid hours for an employee’s or qualifying family member’s illness after paid leave is exhausted or unavailable to the employee. Prorate both benefits for part-time employees and follow more protective state requirements and any approved waiver.",
         "sources": [
+          "weho-leave-administration",
           "weho-leave"
         ],
         "appliesWhen": {
-          "group": "employees"
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
         },
         "schedule": {
           "frequency": "ongoing"
         },
         "verified": {
-          "on": "2026-12-16",
+          "on": "2026-12-21",
           "level": "check"
         }
       },

@@ -366,11 +366,12 @@
   },
   {
     "id": "calgold-notary-public-commission",
-    "title": "Check whether you need: Notary Public Commission",
+    "title": "Check who needs an individual California notary commission",
     "category": "registration",
     "authority": "California Secretary of State (SOS)",
-    "description": "The state's CalGOLD permit database lists this for your kind of business: Notary Public Commission. Whether it applies depends on your activity; confirm with the agency.",
+    "description": "California commissions individuals who perform notarial acts, not their business entities. A related NAICS code does not by itself require every worker to hold a commission. Start with the Secretary of State’s application and exam if you will perform notarial acts.",
     "sources": [
+      "notary-audit-sos",
       "notary-f8e35"
     ],
     "appliesWhen": {
@@ -389,8 +390,8 @@
       "frequency": "once"
     },
     "verified": {
-      "on": "2026-12-04",
-      "level": "listing"
+      "on": "2026-12-21",
+      "level": "check"
     }
   },
   {
@@ -624,28 +625,43 @@
   },
   {
     "id": "calgold-automotive-repair-dealer-registration",
-    "title": "Check whether you need: Automotive Repair Dealer Registration",
+    "title": "Check California automotive repair dealer registration",
     "category": "registration",
-    "authority": "California Department of Consumer Affairs",
-    "description": "The state's CalGOLD permit database lists this for your kind of business: Automotive Repair Dealer Registration. Whether it applies depends on your activity; confirm with the agency.",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "Register with BAR before providing covered vehicle diagnosis or repair for compensation. Paid referral and sublet services may also be covered. BAR lists a $200 application fee, and exemptions for businesses servicing only non-passenger vehicles, fleets repairing only their own vehicles, and certain machine shops. Ordinary mechanics do not need individual BAR licenses solely to do general auto repair.",
     "sources": [
-      "autorepair-965f2"
+      "bar-audit-apply"
     ],
     "appliesWhen": {
-      "field": "naics",
-      "op": "startsWith",
-      "value": [
-        "811121",
-        "811122",
-        "811191"
+      "any": [
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "automotive-repair",
+            "mobile-automotive-repair",
+            "paid-automotive-repair-referral",
+            "smog-check-station"
+          ]
+        },
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": [
+            "811111",
+            "811121",
+            "811122",
+            "811191"
+          ]
+        }
       ]
     },
     "schedule": {
       "frequency": "once"
     },
     "verified": {
-      "on": "2026-12-04",
-      "level": "listing"
+      "on": "2026-12-21",
+      "level": "check"
     }
   },
   {
@@ -827,50 +843,53 @@
   },
   {
     "id": "calgold-smog-check-inspector-and-or-smog-check-repair-technician-license",
-    "title": "Check whether you need: Smog Check Inspector and/or Smog Check Repair Technician License",
+    "title": "Check individual California Smog Check licenses by role",
     "category": "license",
-    "authority": "California Department of Consumer Affairs",
-    "description": "The state's CalGOLD permit database lists this for your kind of business: Smog Check Inspector and/or Smog Check Repair Technician License. Whether it applies depends on your activity; confirm with the agency.",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "An inspector license authorizes testing and certification, not diagnosis or repairs. A repair technician license authorizes emissions diagnosis, adjustments and repairs, not inspections. For each applicable role, check the qualifications and exam. BAR lists $20 to apply and $20 to renew every two years per license.",
     "sources": [
-      "bar-ef865"
+      "bar-audit-apply"
     ],
     "appliesWhen": {
-      "field": "naics",
-      "op": "startsWith",
+      "field": "activities",
+      "op": "in",
       "value": [
-        "811121"
+        "smog-check-station",
+        "smog-check-inspector",
+        "smog-check-repair-technician"
       ]
     },
     "schedule": {
       "frequency": "once"
     },
     "verified": {
-      "on": "2026-12-04",
-      "level": "listing"
+      "on": "2026-12-21",
+      "level": "check"
     }
   },
   {
     "id": "calgold-smog-check-station-license-application",
-    "title": "Check whether you need: Smog Check Station License Application",
+    "title": "License the California Smog Check station separately",
     "category": "license",
-    "authority": "California Department of Consumer Affairs",
-    "description": "The state's CalGOLD permit database lists this for your kind of business: Smog Check Station License Application. Whether it applies depends on your activity; confirm with the agency.",
+    "authority": "California Bureau of Automotive Repair",
+    "description": "For official Smog Check services, obtain BAR automotive repair dealer registration and the separate station license. Choose test-only, repair-only or test-and-repair. The station license costs $100 to apply and $100 to renew annually. Directed vehicles require STAR certification at an eligible testing station.",
     "sources": [
-      "bar-3b215"
+      "bar-audit-apply",
+      "bar-audit-smog-checklist"
     ],
     "appliesWhen": {
-      "field": "naics",
-      "op": "startsWith",
+      "field": "activities",
+      "op": "in",
       "value": [
-        "811121"
+        "smog-check-station"
       ]
     },
     "schedule": {
       "frequency": "once"
     },
     "verified": {
-      "on": "2026-12-04",
-      "level": "listing"
+      "on": "2026-12-21",
+      "level": "check"
     }
   },
   {
@@ -1447,52 +1466,75 @@
   },
   {
     "id": "calgold-garment-registration-certificate",
-    "title": "Check whether you need: Garment Registration Certificate",
+    "title": "Check California garment manufacturer or contractor registration",
     "category": "registration",
     "authority": "California Department of Industrial Relations",
-    "description": "The state's CalGOLD permit database lists this for your kind of business: Garment Registration Certificate. Whether it applies depends on your activity; confirm with the agency.",
+    "description": "Register before covered manufacturing or contracting. Choose the category that matches the operations you perform. Ordinary apparel retail, without covered operations, does not itself require this registration.",
     "sources": [
-      "dir-9e6c4"
+      "garment-audit-scope",
+      "garment-audit-apply"
     ],
     "appliesWhen": {
-      "field": "naics",
-      "op": "startsWith",
-      "value": [
-        "315",
-        "339"
+      "any": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": [
+            "315"
+          ]
+        },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "garment-manufacturing",
+            "garment-contractor"
+          ]
+        }
       ]
     },
     "schedule": {
       "frequency": "once"
     },
     "verified": {
-      "on": "2026-12-04",
-      "level": "listing"
+      "on": "2026-12-21",
+      "level": "check"
     }
   },
   {
     "id": "calgold-new-garment-manufacturers-and-contractors",
-    "title": "Check whether you need: New Garment Manufacturers (and Contractors)",
+    "title": "Check the California garment registration exam",
     "category": "registration",
     "authority": "California Department of Industrial Relations",
-    "description": "The state's CalGOLD permit database lists this for your kind of business: New Garment Manufacturers (and Contractors). Whether it applies depends on your activity; confirm with the agency.",
+    "description": "For a new covered business, at least one qualified person from the firm must pass the Labor Commissioner’s garment registration exam. This is part of registration, not a separate contractor license.",
     "sources": [
-      "dir-35230"
+      "garment-audit-apply"
     ],
     "appliesWhen": {
-      "field": "naics",
-      "op": "startsWith",
-      "value": [
-        "315",
-        "339"
+      "any": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": [
+            "315"
+          ]
+        },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "garment-manufacturing",
+            "garment-contractor"
+          ]
+        }
       ]
     },
     "schedule": {
       "frequency": "once"
     },
     "verified": {
-      "on": "2026-12-04",
-      "level": "listing"
+      "on": "2026-12-21",
+      "level": "check"
     }
   },
   {

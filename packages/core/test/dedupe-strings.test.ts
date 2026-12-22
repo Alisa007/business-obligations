@@ -228,7 +228,7 @@ describe("shared locale bundle order", () => {
 
   const base = path.join(root, "src", "locales");
   const messageFiles = fs.readdirSync(path.join(base, "en", "messages"));
-  // The production packer benchmarks gzip candidates on thousands of real messages.
+  // The production packer benchmarks gzip and phrase candidates over thousands of real messages.
   it.each(messageFiles)(
     "preserves every packaged Spanish text lookup in %s after decoding",
     (f) => {
@@ -246,6 +246,6 @@ describe("shared locale bundle order", () => {
         stringsOf([previous.map((id) => en[id]!), previous.map((id) => es[id]?.text ?? null)]),
       );
     },
-    30_000,
+    90_000,
   );
 });

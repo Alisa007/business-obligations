@@ -1,20 +1,43 @@
 import type { Catalog } from "../../i18n";
 import { stringsOf } from "../messages";
 import labels from "./labels.json";
+import enCaliforniaFarmMarkets from "../en/messages/california-farm-markets.json";
+import enCaliforniaDre from "../en/messages/california-dre.json";
+import enCaliforniaGarment from "../en/messages/california-garment.json";
+import enCaliforniaNotary from "../en/messages/california-notary.json";
+import enCaliforniaSecondhand from "../en/messages/california-secondhand.json";
+import enCaliforniaBodyArt from "../en/messages/california-body-art.json";
+import enCaliforniaSalon from "../en/messages/california-salon.json";
+import enCaliforniaAutoRepair from "../en/messages/california-auto-repair.json";
 import enCaliforniaEmployment from "../en/messages/california-employment.json";
 import enCaliforniaFoothillEvents from "../en/messages/california-foothill-events.json";
 import enCaliforniaInlandEvents from "../en/messages/california-inland-events.json";
 import enCaliforniaFoodAndVending from "../en/messages/california-food-and-vending.json";
 import enCaliforniaLicensing from "../en/messages/california-licensing.json";
 import enCaliforniaPremisesAndRentals from "../en/messages/california-premises-and-rentals.json";
+import enCaliforniaWeightsAndMeasures from "../en/messages/california-weights-and-measures.json";
 import enCommon from "../en/messages/common.json";
 import enOregonRoutes from "../en/messages/oregon-business-routes.json";
 import oregonRoutes from "./messages/oregon-business-routes.json";
 import oregonLocalPermitsAndLodging from "./messages/oregon-local-permits-and-lodging.json";
 import enOregonLocalPermitsAndLodging from "../en/messages/oregon-local-permits-and-lodging.json";
+import enOregonLane from "../en/messages/oregon-lane.json";
+import oregonLane from "./messages/oregon-lane.json";
+import enOregonStatewideChecks from "../en/messages/oregon-statewide-checks.json";
+import oregonStatewideChecks from "./messages/oregon-statewide-checks.json";
+import enOregonBusinessPathways from "../en/messages/oregon-business-pathways.json";
+import oregonBusinessPathways from "./messages/oregon-business-pathways.json";
 import enLocal from "../en/messages/local.json";
 import enLodging from "../en/messages/lodging.json";
 import enLouisianaMontana from "../en/messages/louisiana-montana.json";
+import californiaFarmMarkets from "./messages/california-farm-markets.json";
+import californiaDre from "./messages/california-dre.json";
+import californiaGarment from "./messages/california-garment.json";
+import californiaNotary from "./messages/california-notary.json";
+import californiaSecondhand from "./messages/california-secondhand.json";
+import californiaBodyArt from "./messages/california-body-art.json";
+import californiaSalon from "./messages/california-salon.json";
+import californiaAutoRepair from "./messages/california-auto-repair.json";
 import californiaEmployment from "./messages/california-employment.json";
 import californiaFoothillEvents from "./messages/california-foothill-events.json";
 import californiaInlandEvents from "./messages/california-inland-events.json";
@@ -23,6 +46,7 @@ import californiaLicensing from "./messages/california-licensing.json";
 import californiaPremisesAndRentals from "./messages/california-premises-and-rentals.json";
 import enCaliforniaLocalPermitAudit from "../en/messages/california-local-permit-audit.json";
 import californiaLocalPermitAudit from "./messages/california-local-permit-audit.json";
+import californiaWeightsAndMeasures from "./messages/california-weights-and-measures.json";
 import common from "./messages/common.json";
 import local from "./messages/local.json";
 import lodging from "./messages/lodging.json";
@@ -119,6 +143,9 @@ export const es: Catalog = {
       [enCaliforniaLocalPermitAudit, californiaLocalPermitAudit],
       [enOregonRoutes, oregonRoutes],
       [enOregonLocalPermitsAndLodging, oregonLocalPermitsAndLodging],
+      [enOregonLane, oregonLane],
+      [enOregonStatewideChecks, oregonStatewideChecks],
+      [enOregonBusinessPathways, oregonBusinessPathways],
       [enLodging, lodging],
       [enLouisianaMontana, louisianaMontana],
       [enCaliforniaLicensing, californiaLicensing],
@@ -126,6 +153,15 @@ export const es: Catalog = {
       [enCaliforniaFoothillEvents, californiaFoothillEvents],
       [enCaliforniaInlandEvents, californiaInlandEvents],
       [enCaliforniaPremisesAndRentals, californiaPremisesAndRentals],
+      [enCaliforniaWeightsAndMeasures, californiaWeightsAndMeasures],
+      [enCaliforniaAutoRepair, californiaAutoRepair],
+      [enCaliforniaSalon, californiaSalon],
+      [enCaliforniaBodyArt, californiaBodyArt],
+      [enCaliforniaFarmMarkets, californiaFarmMarkets],
+      [enCaliforniaDre, californiaDre],
+      [enCaliforniaGarment, californiaGarment],
+      [enCaliforniaNotary, californiaNotary],
+      [enCaliforniaSecondhand, californiaSecondhand],
       [enCaliforniaEmployment, californiaEmployment],
     ),
     sole_prop: "empresa individual",

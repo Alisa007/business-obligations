@@ -100,7 +100,7 @@ const cases = [
     "fee",
     "2% by card",
     "https://www.sanmarcosca.gov/City-Government/Finance/Business-Licenses",
-    "Consulte la tabla municipal vigente para las tarifas de emisión y renovación. El pago en línea añade 2% con tarjeta o $1 por cheque electrónico.",
+    "El impuesto de licencia es independiente de las tarifas administrativas y estatales. La tabla se basa en el número de empleados (incluidos propietarios y personal a tiempo parcial), la clase de contratista estatal o la actividad fuera de la ciudad. Confirme la categoría aplicable al presupuestar. El pago en línea añade un 2% con tarjeta o $1 con cheque electrónico.",
   ],
 ] as const;
 function textFor(item: ComplianceItem | undefined, field: "fee" | "penalty" | "description") {
