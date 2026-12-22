@@ -214,6 +214,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Big Bear Lake lodging tax now shows its late penalty (10%) and interest (1% a month), read from the city's code.
 - Del Mar lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
 - Wasco lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
+- Bishop lodging tax now shows its late penalty (10%), read from the city's code.
 
 ## [0.26.3] - 2026-12-20
 
