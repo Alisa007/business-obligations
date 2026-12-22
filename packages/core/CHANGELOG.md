@@ -271,6 +271,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - La Habra now shows its late business license penalty, read from the city's code.
 - Hidden Hills now shows its late business license penalty, read from the city's code.
 - Coronado now shows its late business license penalty, read from the city's code.
+- West Sacramento and Sonoma now show their late lodging tax penalty, read from each city's code.
 
 ## [0.26.3] - 2026-12-20
 
