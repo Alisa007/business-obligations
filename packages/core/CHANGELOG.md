@@ -216,6 +216,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Wasco lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
 - Bishop lodging tax now shows its late penalty (10%), read from the city's code.
 - Monterey Park lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
+- Hercules lodging tax now shows its late penalty (10%, and another 10% after 30 days), read from the city's code.
 
 ## [0.26.3] - 2026-12-20
 
