@@ -262,6 +262,7 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - La Cañada Flintridge now shows its late business license penalty, read from the city's code.
 - San Marino now shows its late business license penalty, read from the city's code.
 - Carmel-by-the-Sea now shows its late business license penalty, read from the city's code.
+- Monterey Park now shows its late business license penalty, read from the city's code.
 
 ## [0.26.3] - 2026-12-20
 
