@@ -5,6 +5,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Added
+
+- Florida: Panama City occupational local business tax receipt and 1% merchant fee on retail sales, from the city's code and business services pages (Bethesda, Maryland, skipped as an unincorporated community).
+
 ## [0.26.4] - 2026-12-23
 
 ### Changed
