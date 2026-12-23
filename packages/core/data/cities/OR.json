@@ -1,16 +1,12 @@
 [
   {
     "name": "Bend",
-    "counties": [
-      "Deschutes"
-    ],
+    "counties": ["Deschutes"],
     "status": "rules",
     "verified": {
       "on": "2026-12-20"
     },
-    "sources": [
-      "bendoregon-a4c6f"
-    ],
+    "sources": ["bendoregon-a4c6f"],
     "idPrefix": "bend",
     "items": [
       {
@@ -20,9 +16,7 @@
         "description": "Bend generally requires registration for business activity in the city even without local premises. The city describes a limited-activity exemption for under 32 hours per year or under $3,000 gross annual revenue, and separates ordinary shipments from delivery businesses. Confirm coverage before applying. The city lists $121 initially, $94 for annual renewal and a $20 late fee.",
         "category": "registration",
         "authority": "City of Bend Licensing Division",
-        "sources": [
-          "bendoregon-a4c6f"
-        ],
+        "sources": ["bendoregon-a4c6f"],
         "schedule": {
           "frequency": "ongoing"
         },
@@ -53,16 +47,12 @@
   },
   {
     "name": "Gresham",
-    "counties": [
-      "Multnomah"
-    ],
+    "counties": ["Multnomah"],
     "status": "rules",
     "verified": {
       "on": "2026-10-18"
     },
-    "sources": [
-      "greshamoregon-109fa"
-    ],
+    "sources": ["greshamoregon-109fa"],
     "idPrefix": "gresham",
     "items": [
       {
@@ -71,10 +61,7 @@
         "category": "license",
         "authority": "City of Gresham Business License Section",
         "description": "Most businesses need a city license before operating. Covered residential rentals use a separate rental housing license fee in lieu of the annual business license fee for that activity. Commercial, home-based, food cart and outside-city operators use different applications.",
-        "sources": [
-          "greshamoregon-109fa",
-          "or-gresham-residential-rental"
-        ],
+        "sources": ["greshamoregon-109fa", "or-gresham-residential-rental"],
         "schedule": {
           "frequency": "ongoing"
         },
@@ -95,18 +82,11 @@
         "category": "registration",
         "authority": "City of Gresham Rental Housing Program",
         "description": "Register each residential rental location used for stays of up to 30 consecutive nights. Hosted homes are self-inspected; vacation homes need a city inspection. Post your certificate, put its number in ads and renew the one-year registration. Lodging tax is separate.",
-        "sources": [
-          "or-gresham-str"
-        ],
+        "sources": ["or-gresham-str"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
-          "value": [
-            "short-term-rental",
-            "short-term-vacation-rental",
-            "vacation-rental",
-            "home-sharing"
-          ]
+          "value": ["short-term-rental", "short-term-vacation-rental", "vacation-rental", "home-sharing"]
         },
         "schedule": {
           "frequency": "ongoing"
@@ -122,9 +102,7 @@
         "category": "license",
         "authority": "City of Gresham Rental Housing Program",
         "description": "For covered residential rental units, obtain a rental housing license. The city charges a per-unit fee in lieu of the annual general business license fee for the rental activity. The city can inspect properties. Short stays have a separate registration program.",
-        "sources": [
-          "or-gresham-residential-rental"
-        ],
+        "sources": ["or-gresham-residential-rental"],
         "appliesWhen": {
           "all": [
             {
@@ -132,9 +110,7 @@
                 {
                   "field": "naics",
                   "op": "startsWith",
-                  "value": [
-                    "531110"
-                  ]
+                  "value": ["531110"]
                 },
                 {
                   "field": "activities",
@@ -175,9 +151,7 @@
         "category": "filing",
         "authority": "City of Gresham Finance",
         "description": "Register with the lodging tax program within 15 days of operation. If you collect the tax, file and remit by the last day of the month after each quarter. Check whether your booking intermediary remits in full. The city tax is separate from Oregon tax and short-term rental registration.",
-        "sources": [
-          "or-gresham-lodging-tax"
-        ],
+        "sources": ["or-gresham-lodging-tax"],
         "appliesWhen": {
           "any": [
             {
@@ -196,10 +170,7 @@
             {
               "field": "naics",
               "op": "startsWith",
-              "value": [
-                "721110",
-                "721191"
-              ]
+              "value": ["721110", "721191"]
             }
           ]
         },
@@ -217,16 +188,11 @@
         "category": "permit",
         "authority": "City of Gresham Permit Services",
         "description": "Get a city Street and Sidewalk Vendor permit before selling on city streets or sidewalks. The application asks for a city business license and applicable health permits. City parks, open spaces, trails and facilities use a separate permit process.",
-        "sources": [
-          "or-gresham-vendor-code"
-        ],
+        "sources": ["or-gresham-vendor-code"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
-          "value": [
-            "sidewalk-vending",
-            "sidewalk-vendor"
-          ]
+          "value": ["sidewalk-vending", "sidewalk-vendor"]
         },
         "schedule": {
           "frequency": "once"
@@ -253,29 +219,19 @@
         "appliesWhen": {
           "field": "activities",
           "op": "in",
-          "value": [
-            "food-truck",
-            "food-cart",
-            "mobile-food",
-            "mobile-food-vending",
-            "mobile-food-facility"
-          ]
+          "value": ["food-truck", "food-cart", "mobile-food", "mobile-food-vending", "mobile-food-facility"]
         }
       }
     ]
   },
   {
     "name": "Hillsboro",
-    "counties": [
-      "Washington"
-    ],
+    "counties": ["Washington"],
     "status": "rules",
     "verified": {
       "on": "2026-10-18"
     },
-    "sources": [
-      "hillsboroorego-bd571"
-    ],
+    "sources": ["hillsboroorego-bd571"],
     "idPrefix": "hillsboro",
     "items": [
       {
@@ -284,9 +240,7 @@
         "category": "license",
         "authority": "City of Hillsboro Finance Department",
         "description": "A general business license is required for any business operating in Hillsboro; it renews annually on its anniversary with a notice during the month it expires and a 30-day grace period. Renewals are not paid online.",
-        "sources": [
-          "hillsboroorego-bd571"
-        ],
+        "sources": ["hillsboroorego-bd571"],
         "schedule": {
           "rrule": "FREQ=YEARLY",
           "anchor": "license_issued",
@@ -309,9 +263,7 @@
         "category": "permit",
         "authority": "City of Hillsboro Planning",
         "description": "For stays of fewer than 31 consecutive days, apply through city planning. Partial-dwelling rentals follow an owner-on-site, primary-residence pathway. Full-dwelling rentals use a different land use approval. The business license and lodging tax are separate.",
-        "sources": [
-          "or-hillsboro-str"
-        ],
+        "sources": ["or-hillsboro-str"],
         "schedule": {
           "frequency": "once"
         },
@@ -322,12 +274,7 @@
         "appliesWhen": {
           "field": "activities",
           "op": "in",
-          "value": [
-            "short-term-rental",
-            "short-term-vacation-rental",
-            "vacation-rental",
-            "home-sharing"
-          ]
+          "value": ["short-term-rental", "short-term-vacation-rental", "vacation-rental", "home-sharing"]
         }
       }
     ]
@@ -370,26 +317,17 @@
   },
   {
     "name": "Salem",
-    "counties": [
-      "Marion",
-      "Polk"
-    ],
+    "counties": ["Marion", "Polk"],
     "status": "rules",
     "verified": {
       "on": "2026-12-17"
     },
-    "sources": [
-      "or-salem-which-license",
-      "cityofsalem-6f41a"
-    ],
+    "sources": ["or-salem-which-license", "cityofsalem-6f41a"],
     "idPrefix": "salem-or",
     "items": [
       {
         "template": "city-local-licenses-2",
-        "sources": [
-          "or-salem-which-license",
-          "cityofsalem-6f41a"
-        ],
+        "sources": ["or-salem-which-license", "cityofsalem-6f41a"],
         "description": "Salem licenses specific activities, not every business. If licensed, renew before your license expires; the city lists December 31 for calendar-year licenses."
       },
       {
@@ -398,15 +336,11 @@
         "category": "license",
         "authority": "City of Salem Permit Application Center",
         "description": "Taxi, wheelchair coach and transportation network companies serving nonfixed routes for a fee need a city license. Limousine and ambulance services do not need this license. The city must approve renewal before the license expires December 31.",
-        "sources": [
-          "or-salem-vehicle-for-hire"
-        ],
+        "sources": ["or-salem-vehicle-for-hire"],
         "appliesWhen": {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "485310"
-          ]
+          "value": ["485310"]
         },
         "schedule": {
           "frequency": "ongoing"
@@ -420,16 +354,12 @@
   },
   {
     "name": "Beaverton",
-    "counties": [
-      "Washington"
-    ],
+    "counties": ["Washington"],
     "status": "rules",
     "verified": {
       "on": "2026-12-20"
     },
-    "sources": [
-      "or-beaverton-license"
-    ],
+    "sources": ["or-beaverton-license"],
     "idPrefix": "beaverton",
     "items": [
       {
@@ -438,19 +368,11 @@
         "category": "permit",
         "authority": "City of Beaverton Community Development",
         "description": "Check the temporary mobile sales permit for a single cart or truck and the separate food-cart pod approval for a pod site. The city business license and Washington County mobile food unit license are separate.",
-        "sources": [
-          "or-beaverton-food-carts"
-        ],
+        "sources": ["or-beaverton-food-carts"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
-          "value": [
-            "food-truck",
-            "food-cart",
-            "mobile-food",
-            "mobile-food-vending",
-            "mobile-food-facility"
-          ]
+          "value": ["food-truck", "food-cart", "mobile-food", "mobile-food-vending", "mobile-food-facility"]
         },
         "schedule": {
           "frequency": "once"
@@ -466,9 +388,7 @@
         "category": "license",
         "authority": "City of Beaverton Finance",
         "description": "Get a license if you do business in the city unless exempt. A license expires December 31; the annual license fee is due January 31. The first-year fee is halved for new businesses starting after June 30. Beaverton accepts the Metro construction and landscaping license for eligible work.",
-        "sources": [
-          "or-beaverton-license"
-        ],
+        "sources": ["or-beaverton-license"],
         "schedule": {
           "frequency": "ongoing"
         },
@@ -481,17 +401,12 @@
   },
   {
     "name": "Medford",
-    "counties": [
-      "Jackson"
-    ],
+    "counties": ["Jackson"],
     "status": "rules",
     "verified": {
       "on": "2026-12-20"
     },
-    "sources": [
-      "or-medford-license",
-      "or-medford-renewal"
-    ],
+    "sources": ["or-medford-license", "or-medford-renewal"],
     "idPrefix": "medford-or",
     "items": [
       {
@@ -500,10 +415,7 @@
         "category": "license",
         "authority": "City of Medford Licensing",
         "description": "Pay by the first day of doing business in Medford. Renew by the first day of that same month each year. The city bases its standard fee on employee count; a separate $100 rate applies to businesses based outside city limits that do business in Medford. Check exemptions and the home-based agreement when your premises are in the city.",
-        "sources": [
-          "or-medford-license",
-          "or-medford-renewal"
-        ],
+        "sources": ["or-medford-license", "or-medford-renewal"],
         "schedule": {
           "frequency": "ongoing"
         },
@@ -514,12 +426,7 @@
         "unless": {
           "field": "activities",
           "op": "in",
-          "value": [
-            "short-term-rental",
-            "short-term-vacation-rental",
-            "vacation-rental",
-            "home-sharing"
-          ]
+          "value": ["short-term-rental", "short-term-vacation-rental", "vacation-rental", "home-sharing"]
         }
       },
       {
@@ -528,11 +435,7 @@
         "category": "filing",
         "authority": "City of Medford Finance",
         "description": "Register within 15 calendar days of starting lodging operations. File and pay by the last day of the following month, even if you had no revenue. Check who collects tax on platform bookings. City filing is separate from Oregon lodging tax.",
-        "sources": [
-          "or-medford-lodging",
-          "or-medford-lodging-register",
-          "or-medford-lodging-return"
-        ],
+        "sources": ["or-medford-lodging", "or-medford-lodging-register", "or-medford-lodging-return"],
         "schedule": {
           "frequency": "ongoing"
         },
@@ -559,9 +462,7 @@
         "category": "license",
         "authority": "City of Medford Licensing",
         "description": "For a short-term rental in Medford, submit the city business license application with the fire safety affidavit and vacation rental agreement. Post the Good Neighbor Guidelines at the property and give them to renters. This is the specialty business license, not a second general license.",
-        "sources": [
-          "or-medford-vacation-rental"
-        ],
+        "sources": ["or-medford-vacation-rental"],
         "schedule": {
           "frequency": "once"
         },
@@ -572,12 +473,7 @@
         "appliesWhen": {
           "field": "activities",
           "op": "in",
-          "value": [
-            "short-term-rental",
-            "short-term-vacation-rental",
-            "vacation-rental",
-            "home-sharing"
-          ]
+          "value": ["short-term-rental", "short-term-vacation-rental", "vacation-rental", "home-sharing"]
         }
       }
     ]
@@ -603,16 +499,12 @@
   },
   {
     "name": "Springfield",
-    "counties": [
-      "Lane"
-    ],
+    "counties": ["Lane"],
     "status": "rules",
     "verified": {
       "on": "2026-12-20"
     },
-    "sources": [
-      "springfield-specialty-licenses-1220"
-    ],
+    "sources": ["springfield-specialty-licenses-1220"],
     "idPrefix": "springfield-or",
     "items": [
       {
@@ -621,9 +513,7 @@
         "description": "Springfield licenses specific activities, not every business. Check the city code and fee schedule for your activity, such as secondhand merchandise or a specially licensed event. Public passenger licensing is administered through Eugene; an Oregon business registration is separate.",
         "category": "license",
         "authority": "City of Springfield licensing",
-        "sources": [
-          "springfield-specialty-licenses-1220"
-        ],
+        "sources": ["springfield-specialty-licenses-1220"],
         "schedule": {
           "frequency": "once"
         },
@@ -637,17 +527,12 @@
   },
   {
     "name": "Tigard",
-    "counties": [
-      "Washington"
-    ],
+    "counties": ["Washington"],
     "status": "rules",
     "verified": {
       "on": "2026-12-20"
     },
-    "sources": [
-      "or-tigard-license",
-      "or-tigard-license-code"
-    ],
+    "sources": ["or-tigard-license", "or-tigard-license-code"],
     "idPrefix": "tigard",
     "items": [
       {
@@ -656,19 +541,11 @@
         "category": "permit",
         "authority": "City of Tigard Planning",
         "description": "New food carts outside an approved pod generally need city site approval. Carts in approved pod stalls do not need a separate land use approval. Temporary food truck uses are outside this chapter; check other applicable permits. A city business license and Washington County health approval are separate.",
-        "sources": [
-          "or-tigard-cart-code"
-        ],
+        "sources": ["or-tigard-cart-code"],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
-          "value": [
-            "food-truck",
-            "food-cart",
-            "mobile-food",
-            "mobile-food-vending",
-            "mobile-food-facility"
-          ]
+          "value": ["food-truck", "food-cart", "mobile-food", "mobile-food-vending", "mobile-food-facility"]
         },
         "schedule": {
           "frequency": "once"
@@ -684,10 +561,7 @@
         "category": "license",
         "authority": "City of Tigard",
         "description": "Get a license if you do business in Tigard unless exempt. Apply to renew by December 31 so you may keep operating while the renewal is pending. Renewal fees are due January 1; new businesses starting after January 1 pay the fee within one month of commencing business. A fee waiver is not necessarily a license exemption.",
-        "sources": [
-          "or-tigard-license",
-          "or-tigard-license-code"
-        ],
+        "sources": ["or-tigard-license", "or-tigard-license-code"],
         "schedule": {
           "frequency": "ongoing"
         },
@@ -700,17 +574,12 @@
   },
   {
     "name": "Albany",
-    "counties": [
-      "Linn",
-      "Benton"
-    ],
+    "counties": ["Linn", "Benton"],
     "status": "rules",
     "verified": {
       "on": "2026-12-20"
     },
-    "sources": [
-      "or-albany-specialty-permits-1220"
-    ],
+    "sources": ["or-albany-specialty-permits-1220"],
     "idPrefix": "albany-or",
     "items": [
       {
@@ -722,9 +591,7 @@
         "description": "Albany does not require a general city business license. Check activity-specific rules, such as the residential door-to-door solicitor or peddler license and its exceptions. If selling or serving alcohol, confirm Albany’s local review and the separate Oregon liquor license.",
         "category": "license",
         "authority": "City of Albany licensing",
-        "sources": [
-          "or-albany-specialty-permits-1220"
-        ],
+        "sources": ["or-albany-specialty-permits-1220"],
         "schedule": {
           "frequency": "ongoing"
         },
@@ -740,11 +607,7 @@
         "category": "filing",
         "authority": "City of Albany Finance",
         "description": "Covered lodging providers register within 15 calendar days of starting. Collectors file and pay the city-administered tax by the 15th of the following month. Albany collects 9% for the city and 3% for the applicable county. Check exemptions and whether a booking platform remits for you; Oregon tax is separate.",
-        "sources": [
-          "or-albany-lodging-tax",
-          "or-albany-tlt-code",
-          "or-albany-tlt-registration"
-        ],
+        "sources": ["or-albany-lodging-tax", "or-albany-tlt-code", "or-albany-tlt-registration"],
         "appliesWhen": {
           "any": [
             {
@@ -763,10 +626,7 @@
             {
               "field": "naics",
               "op": "startsWith",
-              "value": [
-                "721110",
-                "721191"
-              ]
+              "value": ["721110", "721191"]
             }
           ]
         },

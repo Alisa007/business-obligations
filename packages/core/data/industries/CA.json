@@ -40,9 +40,7 @@
     "category": "registration",
     "authority": "California Department of Tax and Fee Administration",
     "description": "A business selling or leasing tangible personal property in California may need a seller's permit and must register with CDTFA; the permit itself has no fee, although CDTFA may require a security deposit and the account may have filing obligations based on the business activity.",
-    "sources": [
-      "cdtfa-5d5f6"
-    ],
+    "sources": ["cdtfa-5d5f6"],
     "appliesWhen": {
       "all": [
         {
@@ -51,13 +49,7 @@
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "31",
-            "32",
-            "33",
-            "44",
-            "45"
-          ]
+          "value": ["31", "32", "33", "44", "45"]
         }
       ]
     },
@@ -74,11 +66,7 @@
     "category": "license",
     "authority": "California Department of Alcoholic Beverage Control",
     "description": "Businesses manufacturing, distributing or selling alcoholic beverages need the applicable ABC license. Application and annual fees depend on license type. From January 1, 2027 they rise 3.31%: for example, the application fee for many non-priority general licenses goes from $1,135 to $1,170, plus an annual fee. Renewal is due by the expiration date. A 50% penalty applies through 60 days after expiration and a 100% penalty applies during the following 30-day reactivation period.",
-    "sources": [
-      "abc-6d09f",
-      "ca-b07caf",
-      "ca-16725e"
-    ],
+    "sources": ["abc-6d09f", "ca-b07caf", "ca-16725e"],
     "processingTime": "Often over 90 days, and longer if the application is protested or incomplete (ABC form ABC-520)",
     "processing": {
       "days": 90,
@@ -92,12 +80,7 @@
           {
             "field": "activities",
             "op": "in",
-            "value": [
-              "alcohol",
-              "alcohol-sales",
-              "sell-alcohol",
-              "serve-alcohol"
-            ]
+            "value": ["alcohol", "alcohol-sales", "sell-alcohol", "serve-alcohol"]
           }
         ]
       }
@@ -132,17 +115,11 @@
     "category": "license",
     "authority": "California Department of Cannabis Control",
     "description": "California cannabis businesses need the applicable Department of Cannabis Control license and must pay an application fee when applying and an annual license fee before issuance or renewal. Application fees for many annual retailer, distributor, testing laboratory, microbusiness and manufacturing licenses are $1,000; annual fees vary by license type and gross annual revenue, and inaccurate reporting can trigger a 50% fee penalty.",
-    "sources": [
-      "cannabis-65612"
-    ],
+    "sources": ["cannabis-65612"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "1114",
-        "424590",
-        "459999"
-      ]
+      "value": ["1114", "424590", "459999"]
     },
     "schedule": {
       "rrule": "FREQ=YEARLY",
@@ -159,15 +136,11 @@
     "category": "registration",
     "authority": "California Department of Industrial Relations",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Amusement Rides and Tramways. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dir-0f26a"
-    ],
+    "sources": ["dir-0f26a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "713"
-      ]
+      "value": ["713"]
     },
     "schedule": {
       "frequency": "once"
@@ -183,20 +156,11 @@
     "category": "license",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Clinic License. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "pharmacy-c2d05"
-    ],
+    "sources": ["pharmacy-c2d05"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "6211",
-        "6212",
-        "62131",
-        "62132",
-        "621399",
-        "623"
-      ]
+      "value": ["6211", "6212", "62131", "62132", "621399", "623"]
     },
     "schedule": {
       "frequency": "once"
@@ -212,19 +176,11 @@
     "category": "permit",
     "authority": "Local air district",
     "description": "Check with your local air district before agricultural burning.",
-    "sources": [
-      "agcomm-91fcc"
-    ],
+    "sources": ["agcomm-91fcc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "111",
-        "112",
-        "1125",
-        "113",
-        "115113"
-      ]
+      "value": ["111", "112", "1125", "113", "115113"]
     },
     "schedule": {
       "frequency": "once"
@@ -240,16 +196,11 @@
     "category": "license",
     "authority": "California Department of Food and Agriculture",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Milk Handler License. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "cdfa-c61e0"
-    ],
+    "sources": ["cdfa-c61e0"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "112",
-        "311"
-      ]
+      "value": ["112", "311"]
     },
     "schedule": {
       "frequency": "once"
@@ -265,16 +216,11 @@
     "category": "license",
     "authority": "California Department of Food and Agriculture",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Milk and Dairy Food Safety Licenses. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "cdfa-3200d"
-    ],
+    "sources": ["cdfa-3200d"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "112",
-        "311"
-      ]
+      "value": ["112", "311"]
     },
     "schedule": {
       "frequency": "once"
@@ -290,19 +236,11 @@
     "category": "license",
     "authority": "California Department of Pesticide Regulation",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Pesticide Licensing and Certification. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "cdpr-882ac"
-    ],
+    "sources": ["cdpr-882ac"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "111",
-        "112",
-        "115113",
-        "339",
-        "44523"
-      ]
+      "value": ["111", "112", "115113", "339", "44523"]
     },
     "schedule": {
       "frequency": "once"
@@ -318,19 +256,11 @@
     "category": "registration",
     "authority": "California Department of Pesticide Regulation",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Pesticide Product Registration. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "cdpr-82785"
-    ],
+    "sources": ["cdpr-82785"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "111",
-        "112",
-        "115113",
-        "339",
-        "44523"
-      ]
+      "value": ["111", "112", "115113", "339", "44523"]
     },
     "schedule": {
       "frequency": "once"
@@ -346,15 +276,11 @@
     "category": "license",
     "authority": "State Bar of California",
     "description": "The state's CalGOLD permit database lists this for your kind of business: License to Practice Law. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "calbar-cafce"
-    ],
+    "sources": ["calbar-cafce"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "5411"
-      ]
+      "value": ["5411"]
     },
     "schedule": {
       "frequency": "once"
@@ -370,21 +296,11 @@
     "category": "registration",
     "authority": "California Secretary of State (SOS)",
     "description": "California commissions individuals who perform notarial acts, not their business entities. A related NAICS code does not by itself require every worker to hold a commission. Start with the Secretary of State’s application and exam if you will perform notarial acts.",
-    "sources": [
-      "notary-audit-sos",
-      "notary-f8e35"
-    ],
+    "sources": ["notary-audit-sos", "notary-f8e35"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "5221",
-        "531",
-        "5411",
-        "541213",
-        "5416",
-        "561611"
-      ]
+      "value": ["5221", "531", "5411", "541213", "5416", "561611"]
     },
     "schedule": {
       "frequency": "once"
@@ -400,16 +316,11 @@
     "category": "registration",
     "authority": "California Department of Fish and Wildlife (CDFW)",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Lease of State Water Bottom, Fish and Game Code. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "ca-8b98a9"
-    ],
+    "sources": ["ca-8b98a9"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "1125",
-        "114"
-      ]
+      "value": ["1125", "114"]
     },
     "schedule": {
       "frequency": "once"
@@ -425,16 +336,11 @@
     "category": "registration",
     "authority": "California Department of Fish and Wildlife (CDFW)",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Marine Life Protection Act. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "wildlife-6e763"
-    ],
+    "sources": ["wildlife-6e763"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "1125",
-        "114"
-      ]
+      "value": ["1125", "114"]
     },
     "schedule": {
       "frequency": "once"
@@ -450,16 +356,11 @@
     "category": "registration",
     "authority": "California Department of Fish and Wildlife (CDFW)",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Aquaculture Registration. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "wildlife-784fe"
-    ],
+    "sources": ["wildlife-784fe"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "1125",
-        "114"
-      ]
+      "value": ["1125", "114"]
     },
     "schedule": {
       "frequency": "once"
@@ -479,16 +380,11 @@
     "category": "license",
     "authority": "California Department of Fish and Wildlife (CDFW)",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Commercial Fishing License. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "wildlife-5477d"
-    ],
+    "sources": ["wildlife-5477d"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "1125",
-        "114"
-      ]
+      "value": ["1125", "114"]
     },
     "schedule": {
       "frequency": "once"
@@ -504,16 +400,11 @@
     "category": "permit",
     "authority": "California Department of Fish and Wildlife (CDFW)",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Permit to Take Inland or Freshwater Fish Application. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "nrm-261b4"
-    ],
+    "sources": ["nrm-261b4"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "1125",
-        "114"
-      ]
+      "value": ["1125", "114"]
     },
     "schedule": {
       "frequency": "once"
@@ -529,16 +420,11 @@
     "category": "permit",
     "authority": "California Department of Fish and Wildlife (CDFW)",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Special Permits (Fees and Descriptions). Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "wildlife-d6f34"
-    ],
+    "sources": ["wildlife-d6f34"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "1125",
-        "114"
-      ]
+      "value": ["1125", "114"]
     },
     "schedule": {
       "frequency": "once"
@@ -554,16 +440,11 @@
     "category": "permit",
     "authority": "California Department of Fish and Wildlife (CDFW)",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Wild Broodstock Collection Permit. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "nrm-4606c"
-    ],
+    "sources": ["nrm-4606c"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "1125",
-        "114"
-      ]
+      "value": ["1125", "114"]
     },
     "schedule": {
       "frequency": "once"
@@ -579,16 +460,11 @@
     "category": "registration",
     "authority": "California Fish and Game Commission",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Lease of State Water Bottom, Fish and Game Code. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "nrm-50cb0"
-    ],
+    "sources": ["nrm-50cb0"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "1125",
-        "114"
-      ]
+      "value": ["1125", "114"]
     },
     "schedule": {
       "frequency": "once"
@@ -604,16 +480,11 @@
     "category": "registration",
     "authority": "National Oceanic and Atmospheric Administration",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Fishery Conservation and Management Act (Magnuson- Stevens Act). Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "fisheries-0091e"
-    ],
+    "sources": ["fisheries-0091e"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "1125",
-        "114"
-      ]
+      "value": ["1125", "114"]
     },
     "schedule": {
       "frequency": "once"
@@ -629,9 +500,7 @@
     "category": "registration",
     "authority": "California Bureau of Automotive Repair",
     "description": "Register with BAR before providing covered vehicle diagnosis or repair for compensation. Paid referral and sublet services may also be covered. BAR lists a $200 application fee, and exemptions for businesses servicing only non-passenger vehicles, fleets repairing only their own vehicles, and certain machine shops. Ordinary mechanics do not need individual BAR licenses solely to do general auto repair.",
-    "sources": [
-      "bar-audit-apply"
-    ],
+    "sources": ["bar-audit-apply"],
     "appliesWhen": {
       "any": [
         {
@@ -647,12 +516,7 @@
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "811111",
-            "811121",
-            "811122",
-            "811191"
-          ]
+          "value": ["811111", "811121", "811122", "811191"]
         }
       ]
     },
@@ -670,18 +534,11 @@
     "category": "registration",
     "authority": "U.S. Environmental Protection Agency",
     "description": "The state's CalGOLD permit database lists this for your kind of business: CFC Technician Certification. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "epa-b05b4"
-    ],
+    "sources": ["epa-b05b4"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "339",
-        "811121",
-        "811122",
-        "811191"
-      ]
+      "value": ["339", "811121", "811122", "811191"]
     },
     "schedule": {
       "frequency": "once"
@@ -697,16 +554,11 @@
     "category": "license",
     "authority": "California Department of Motor Vehicles",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Department of Motor Vehicles Occupational Licensing. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dmv-fd8f7"
-    ],
+    "sources": ["dmv-fd8f7"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "4411",
-        "4412"
-      ]
+      "value": ["4411", "4412"]
     },
     "schedule": {
       "frequency": "once"
@@ -722,16 +574,11 @@
     "category": "license",
     "authority": "California Department of Motor Vehicles",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Vehicle Dealer License. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dmv-ec59f"
-    ],
+    "sources": ["dmv-ec59f"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "4411",
-        "4412"
-      ]
+      "value": ["4411", "4412"]
     },
     "schedule": {
       "frequency": "once"
@@ -747,16 +594,11 @@
     "category": "license",
     "authority": "California Department of Motor Vehicles",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Vehicle Salesperson License. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dmv-3243a"
-    ],
+    "sources": ["dmv-3243a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "4411",
-        "4412"
-      ]
+      "value": ["4411", "4412"]
     },
     "schedule": {
       "frequency": "once"
@@ -772,16 +614,11 @@
     "category": "registration",
     "authority": "California Department of Motor Vehicles",
     "description": "The state's CalGOLD permit database lists this for your kind of business: D.M.V. Pull Notice Program. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dmv-e4c1e"
-    ],
+    "sources": ["dmv-e4c1e"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "484",
-        "485"
-      ]
+      "value": ["484", "485"]
     },
     "schedule": {
       "frequency": "once"
@@ -797,16 +634,11 @@
     "category": "permit",
     "authority": "California Department of Motor Vehicles",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Motor Carrier Permit. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dmv-05ba8"
-    ],
+    "sources": ["dmv-05ba8"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "484",
-        "485"
-      ]
+      "value": ["484", "485"]
     },
     "schedule": {
       "frequency": "once"
@@ -822,16 +654,11 @@
     "category": "registration",
     "authority": "California Highway Patrol",
     "description": "The state's CalGOLD permit database lists this for your kind of business: California Identification Number (CA#). Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "chp-a02be"
-    ],
+    "sources": ["chp-a02be"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "484",
-        "485"
-      ]
+      "value": ["484", "485"]
     },
     "schedule": {
       "frequency": "once"
@@ -847,17 +674,11 @@
     "category": "license",
     "authority": "California Bureau of Automotive Repair",
     "description": "An inspector license authorizes testing and certification, not diagnosis or repairs. A repair technician license authorizes emissions diagnosis, adjustments and repairs, not inspections. For each applicable role, check the qualifications and exam. BAR lists $20 to apply and $20 to renew every two years per license.",
-    "sources": [
-      "bar-audit-apply"
-    ],
+    "sources": ["bar-audit-apply"],
     "appliesWhen": {
       "field": "activities",
       "op": "in",
-      "value": [
-        "smog-check-station",
-        "smog-check-inspector",
-        "smog-check-repair-technician"
-      ]
+      "value": ["smog-check-station", "smog-check-inspector", "smog-check-repair-technician"]
     },
     "schedule": {
       "frequency": "once"
@@ -873,16 +694,11 @@
     "category": "license",
     "authority": "California Bureau of Automotive Repair",
     "description": "For official Smog Check services, obtain BAR automotive repair dealer registration and the separate station license. Choose test-only, repair-only or test-and-repair. The station license costs $100 to apply and $100 to renew annually. Directed vehicles require STAR certification at an eligible testing station.",
-    "sources": [
-      "bar-audit-apply",
-      "bar-audit-smog-checklist"
-    ],
+    "sources": ["bar-audit-apply", "bar-audit-smog-checklist"],
     "appliesWhen": {
       "field": "activities",
       "op": "in",
-      "value": [
-        "smog-check-station"
-      ]
+      "value": ["smog-check-station"]
     },
     "schedule": {
       "frequency": "once"
@@ -898,15 +714,11 @@
     "category": "registration",
     "authority": "California Department of Industrial Relations",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Car Washing and Polishing Registration. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dir-680d9"
-    ],
+    "sources": ["dir-680d9"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "811192"
-      ]
+      "value": ["811192"]
     },
     "schedule": {
       "frequency": "once"
@@ -922,20 +734,11 @@
     "category": "registration",
     "authority": "U.S. Customs and Border Protection",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Importing/Exporting Information. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "cbp-6054b"
-    ],
+    "sources": ["cbp-6054b"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "425",
-        "5416",
-        "811121",
-        "81121",
-        "81141",
-        "81142"
-      ]
+      "value": ["425", "5416", "811121", "81121", "81141", "81142"]
     },
     "schedule": {
       "frequency": "once"
@@ -951,19 +754,11 @@
     "category": "registration",
     "authority": "California Department of Resources Recycling and Recovery (CalRecycle)",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Beverage Container Recycling Operator Certification. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "calrecycle-8cc5d"
-    ],
+    "sources": ["calrecycle-8cc5d"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "311",
-        "3121",
-        "4453",
-        "455",
-        "7224"
-      ]
+      "value": ["311", "3121", "4453", "455", "7224"]
     },
     "schedule": {
       "frequency": "once"
@@ -979,21 +774,11 @@
     "category": "registration",
     "authority": "California Department of Tax and Fee Administration (CDTFA)",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Alcoholic Beverage Tax. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "boe-71b43"
-    ],
+    "sources": ["boe-71b43"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "31212",
-        "31213",
-        "31214",
-        "455",
-        "45911",
-        "72232",
-        "7225"
-      ]
+      "value": ["31212", "31213", "31214", "455", "45911", "72232", "7225"]
     },
     "schedule": {
       "frequency": "once"
@@ -1009,9 +794,7 @@
     "category": "registration",
     "authority": "California State Water Resources Control Board",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Water Quality Certification. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "waterboards-d2b66"
-    ],
+    "sources": ["waterboards-d2b66"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
@@ -1047,17 +830,11 @@
     "category": "license",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Thermal Insulation License Application. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "bhgs-5401e"
-    ],
+    "sources": ["bhgs-5401e"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238",
-        "23831",
-        "339"
-      ]
+      "value": ["238", "23831", "339"]
     },
     "schedule": {
       "frequency": "once"
@@ -1073,15 +850,11 @@
     "category": "license",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: License to Practice Chiropractic. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "chiro-ff742"
-    ],
+    "sources": ["chiro-ff742"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "62131"
-      ]
+      "value": ["62131"]
     },
     "schedule": {
       "frequency": "once"
@@ -1097,17 +870,11 @@
     "category": "registration",
     "authority": "U.S. Food and Drug Administration",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Establishment Registration. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "fda-a8fb7"
-    ],
+    "sources": ["fda-a8fb7"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "33911",
-        "334510",
-        "334517"
-      ]
+      "value": ["33911", "334510", "334517"]
     },
     "schedule": {
       "frequency": "once"
@@ -1123,17 +890,11 @@
     "category": "registration",
     "authority": "California Department of Food and Agriculture",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Organic Registration Program. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "organic-97145"
-    ],
+    "sources": ["organic-97145"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "111",
-        "112",
-        "311"
-      ]
+      "value": ["111", "112", "311"]
     },
     "schedule": {
       "frequency": "once"
@@ -1149,15 +910,11 @@
     "category": "registration",
     "authority": "California Air Resources Board (CARB)",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Dry Cleaning Environmental Training Program. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "ca-831181"
-    ],
+    "sources": ["ca-831181"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "8123"
-      ]
+      "value": ["8123"]
     },
     "schedule": {
       "frequency": "once"
@@ -1173,15 +930,11 @@
     "category": "permit",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Additional Office Permit. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dbc-9abb7"
-    ],
+    "sources": ["dbc-9abb7"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "6212"
-      ]
+      "value": ["6212"]
     },
     "schedule": {
       "frequency": "once"
@@ -1197,15 +950,11 @@
     "category": "permit",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Fictitious Name Permit. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dbc-ce3fb"
-    ],
+    "sources": ["dbc-ce3fb"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "6212"
-      ]
+      "value": ["6212"]
     },
     "schedule": {
       "frequency": "once"
@@ -1221,15 +970,11 @@
     "category": "license",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Licensure by Credential. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dbc-0ea27"
-    ],
+    "sources": ["dbc-0ea27"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "6212"
-      ]
+      "value": ["6212"]
     },
     "schedule": {
       "frequency": "once"
@@ -1245,15 +990,11 @@
     "category": "permit",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Mobile Dental Clinic Permit. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dbc-2a217"
-    ],
+    "sources": ["dbc-2a217"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "6212"
-      ]
+      "value": ["6212"]
     },
     "schedule": {
       "frequency": "once"
@@ -1269,15 +1010,11 @@
     "category": "permit",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Oral and Maxillofacial Surgery Permit. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dbc-5af3c"
-    ],
+    "sources": ["dbc-5af3c"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "6212"
-      ]
+      "value": ["6212"]
     },
     "schedule": {
       "frequency": "once"
@@ -1293,15 +1030,11 @@
     "category": "license",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Practice Dental Hygiene through Licensure by Credential. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dhbc-62117"
-    ],
+    "sources": ["dhbc-62117"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "6212"
-      ]
+      "value": ["6212"]
     },
     "schedule": {
       "frequency": "once"
@@ -1317,15 +1050,11 @@
     "category": "registration",
     "authority": "California Department of Food and Agriculture",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Authorization to Sell Seed. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "cdfa-0997b"
-    ],
+    "sources": ["cdfa-0997b"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "111"
-      ]
+      "value": ["111"]
     },
     "schedule": {
       "frequency": "once"
@@ -1341,15 +1070,11 @@
     "category": "registration",
     "authority": "California Department of Food and Agriculture",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Shipping Point Inspections. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "cdfa-68cb9"
-    ],
+    "sources": ["cdfa-68cb9"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "111"
-      ]
+      "value": ["111"]
     },
     "schedule": {
       "frequency": "once"
@@ -1365,17 +1090,11 @@
     "category": "registration",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Electronic and Appliance Repair Service Dealer. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "bhgs-29630"
-    ],
+    "sources": ["bhgs-29630"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "81121",
-        "81141",
-        "81142"
-      ]
+      "value": ["81121", "81141", "81142"]
     },
     "schedule": {
       "frequency": "once"
@@ -1391,17 +1110,11 @@
     "category": "registration",
     "authority": "California Department of Industrial Relations",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Online Electrician Certification and Trainee Registration or Renewal. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dir-24d1a"
-    ],
+    "sources": ["dir-24d1a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "81121",
-        "81141",
-        "81142"
-      ]
+      "value": ["81121", "81141", "81142"]
     },
     "schedule": {
       "frequency": "once"
@@ -1417,20 +1130,11 @@
     "category": "license",
     "authority": "U.S. Department of Justice",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Federal Firearms License. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "ca-8cfdd8"
-    ],
+    "sources": ["ca-8cfdd8"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "339",
-        "455",
-        "45911",
-        "81121",
-        "81141",
-        "81142"
-      ]
+      "value": ["339", "455", "45911", "81121", "81141", "81142"]
     },
     "schedule": {
       "frequency": "once"
@@ -1446,15 +1150,11 @@
     "category": "registration",
     "authority": "U.S. Department of Agriculture",
     "description": "The state's CalGOLD permit database lists this for your kind of business: United States Department of Agriculture Inspection Services. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "ca-a27c46"
-    ],
+    "sources": ["ca-a27c46"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "311"
-      ]
+      "value": ["311"]
     },
     "schedule": {
       "frequency": "once"
@@ -1470,26 +1170,18 @@
     "category": "registration",
     "authority": "California Department of Industrial Relations",
     "description": "Register before covered manufacturing or contracting. Choose the category that matches the operations you perform. Ordinary apparel retail, without covered operations, does not itself require this registration.",
-    "sources": [
-      "garment-audit-scope",
-      "garment-audit-apply"
-    ],
+    "sources": ["garment-audit-scope", "garment-audit-apply"],
     "appliesWhen": {
       "any": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "315"
-          ]
+          "value": ["315"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "garment-manufacturing",
-            "garment-contractor"
-          ]
+          "value": ["garment-manufacturing", "garment-contractor"]
         }
       ]
     },
@@ -1507,25 +1199,18 @@
     "category": "registration",
     "authority": "California Department of Industrial Relations",
     "description": "For a new covered business, at least one qualified person from the firm must pass the Labor Commissioner’s garment registration exam. This is part of registration, not a separate contractor license.",
-    "sources": [
-      "garment-audit-apply"
-    ],
+    "sources": ["garment-audit-apply"],
     "appliesWhen": {
       "any": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "315"
-          ]
+          "value": ["315"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "garment-manufacturing",
-            "garment-contractor"
-          ]
+          "value": ["garment-manufacturing", "garment-contractor"]
         }
       ]
     },
@@ -1543,16 +1228,11 @@
     "category": "license",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Application for Importer's License. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "bhgs-4edd5"
-    ],
+    "sources": ["bhgs-4edd5"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "33711",
-        "339"
-      ]
+      "value": ["33711", "339"]
     },
     "schedule": {
       "frequency": "once"
@@ -1568,16 +1248,11 @@
     "category": "permit",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Firearms Permit - Initial Application. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "bsis-ffb14"
-    ],
+    "sources": ["bsis-ffb14"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "339",
-        "45911"
-      ]
+      "value": ["339", "45911"]
     },
     "schedule": {
       "frequency": "once"
@@ -1593,16 +1268,11 @@
     "category": "registration",
     "authority": "California Department of Justice",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Certificate of Eligibility. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "ca-0602e6"
-    ],
+    "sources": ["ca-0602e6"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "339",
-        "45911"
-      ]
+      "value": ["339", "45911"]
     },
     "schedule": {
       "frequency": "once"
@@ -1618,15 +1288,11 @@
     "category": "registration",
     "authority": "California Environmental Protection Agency (Cal EPA)",
     "description": "The state's CalGOLD permit database lists this for your kind of business: CFC Technician Training. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "epa-8afe9"
-    ],
+    "sources": ["epa-8afe9"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "339"
-      ]
+      "value": ["339"]
     },
     "schedule": {
       "frequency": "once"
@@ -1642,16 +1308,11 @@
     "category": "registration",
     "authority": "U.S. Food and Drug Administration",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Medical Device Listing. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "fda-ee7ff"
-    ],
+    "sources": ["fda-ee7ff"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "339",
-        "33911"
-      ]
+      "value": ["339", "33911"]
     },
     "schedule": {
       "frequency": "once"
@@ -1667,18 +1328,11 @@
     "category": "permit",
     "authority": "AQMD (Air Quality Management District): Sacramento Metropolitan",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Authority to Construct/Permit to Operate. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "airquality-66525"
-    ],
+    "sources": ["airquality-66525"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236",
-        "33711",
-        "56172",
-        "56173"
-      ]
+      "value": ["236", "33711", "56172", "56173"]
     },
     "schedule": {
       "frequency": "once"
@@ -1694,18 +1348,11 @@
     "category": "registration",
     "authority": "U.S. Army Corps of Engineers",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Rivers and Harbors Act. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "spk-e1500"
-    ],
+    "sources": ["spk-e1500"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236",
-        "33711",
-        "56172",
-        "56173"
-      ]
+      "value": ["236", "33711", "56172", "56173"]
     },
     "schedule": {
       "frequency": "once"
@@ -1721,18 +1368,11 @@
     "category": "permit",
     "authority": "California Department of Industrial Relations",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Construction Activities Permits. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dir-6218f"
-    ],
+    "sources": ["dir-6218f"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236",
-        "33711",
-        "56172",
-        "56173"
-      ]
+      "value": ["236", "33711", "56172", "56173"]
     },
     "schedule": {
       "frequency": "once"
@@ -1748,15 +1388,11 @@
     "category": "license",
     "authority": "Bureau of Security and Investigative Services",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Private Investigator License. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "bsis-80cea"
-    ],
+    "sources": ["bsis-80cea"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "561611"
-      ]
+      "value": ["561611"]
     },
     "schedule": {
       "frequency": "once"
@@ -1772,16 +1408,11 @@
     "category": "license",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Security Licenses. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "ca-c6e329"
-    ],
+    "sources": ["ca-c6e329"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "561611",
-        "561612"
-      ]
+      "value": ["561611", "561612"]
     },
     "schedule": {
       "frequency": "once"
@@ -1797,15 +1428,11 @@
     "category": "permit",
     "authority": "California Film Commission",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Photography/Motion Picture Permit. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "film-3bd3d"
-    ],
+    "sources": ["film-3bd3d"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "512"
-      ]
+      "value": ["512"]
     },
     "schedule": {
       "frequency": "once"
@@ -1821,15 +1448,11 @@
     "category": "license",
     "authority": "California Department of Social Services",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Community Care Facilities License. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "cdss-6fcdc"
-    ],
+    "sources": ["cdss-6fcdc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "623"
-      ]
+      "value": ["623"]
     },
     "schedule": {
       "frequency": "once"
@@ -1845,17 +1468,11 @@
     "category": "permit",
     "authority": "California Department of Resources Recycling and Recovery (CalRecycle)",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Solid Waste Permit. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "calrecycle-8ec7e"
-    ],
+    "sources": ["calrecycle-8ec7e"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "22111",
-        "423930",
-        "562920"
-      ]
+      "value": ["22111", "423930", "562920"]
     },
     "schedule": {
       "frequency": "once"
@@ -1871,15 +1488,11 @@
     "category": "registration",
     "authority": "California Department of Fish and Wildlife (CDFW)",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Lake or Stream Bed Alteration Agreement. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "wildlife-da1f8"
-    ],
+    "sources": ["wildlife-da1f8"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "22111"
-      ]
+      "value": ["22111"]
     },
     "schedule": {
       "frequency": "once"
@@ -1895,15 +1508,11 @@
     "category": "permit",
     "authority": "California Department of Transportation",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Encroachment Permit. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dot-67dfd"
-    ],
+    "sources": ["dot-67dfd"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "22111"
-      ]
+      "value": ["22111"]
     },
     "schedule": {
       "frequency": "once"
@@ -1919,15 +1528,11 @@
     "category": "license",
     "authority": "California Energy Commission",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Energy Facilities Siting and Licensing Process. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "energy-14ac2"
-    ],
+    "sources": ["energy-14ac2"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "22111"
-      ]
+      "value": ["22111"]
     },
     "schedule": {
       "frequency": "once"
@@ -1943,16 +1548,11 @@
     "category": "license",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Veterinary Food-Animal Drug Retailer License. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "pharmacy-a7fa5"
-    ],
+    "sources": ["pharmacy-a7fa5"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "455",
-        "54194"
-      ]
+      "value": ["455", "54194"]
     },
     "schedule": {
       "frequency": "once"
@@ -1968,16 +1568,11 @@
     "category": "registration",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Application for Registration. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "bhgs-29630"
-    ],
+    "sources": ["bhgs-29630"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "81121",
-        "81141"
-      ]
+      "value": ["81121", "81141"]
     },
     "schedule": {
       "frequency": "once"
@@ -1993,17 +1588,11 @@
     "category": "registration",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Application for Approval to Operate an Accredited Institution. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "bppe-2af71"
-    ],
+    "sources": ["bppe-2af71"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "6113",
-        "6114",
-        "6115"
-      ]
+      "value": ["6113", "6114", "6115"]
     },
     "schedule": {
       "frequency": "once"
@@ -2019,17 +1608,11 @@
     "category": "registration",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Application for Approval to Operate an Institution Non Accredited. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "bppe-847d8"
-    ],
+    "sources": ["bppe-847d8"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "6113",
-        "6114",
-        "6115"
-      ]
+      "value": ["6113", "6114", "6115"]
     },
     "schedule": {
       "frequency": "once"
@@ -2045,15 +1628,11 @@
     "category": "registration",
     "authority": "California Public Utlilities Commission (CPUC)",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Authority For Charter of Passenger for Compensation. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "ca-81709b"
-    ],
+    "sources": ["ca-81709b"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "485"
-      ]
+      "value": ["485"]
     },
     "schedule": {
       "frequency": "once"
@@ -2069,15 +1648,11 @@
     "category": "registration",
     "authority": "California Office of the Attorney General",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Seller of Travel Registration. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "oag-8fd32"
-    ],
+    "sources": ["oag-8fd32"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "56151"
-      ]
+      "value": ["56151"]
     },
     "schedule": {
       "frequency": "once"
@@ -2093,15 +1668,11 @@
     "category": "registration",
     "authority": "California Department of Justice",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Seller of Travel Registration. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "oag-8fd32"
-    ],
+    "sources": ["oag-8fd32"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "56151"
-      ]
+      "value": ["56151"]
     },
     "schedule": {
       "frequency": "once"
@@ -2117,15 +1688,11 @@
     "category": "registration",
     "authority": "California Department of Consumer Affairs",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Household Movers. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "bhgs-26c8d"
-    ],
+    "sources": ["bhgs-26c8d"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "484"
-      ]
+      "value": ["484"]
     },
     "schedule": {
       "frequency": "once"
@@ -2141,15 +1708,11 @@
     "category": "registration",
     "authority": "California Department of Toxic Substances Control",
     "description": "The state's CalGOLD permit database lists this for your kind of business: State EPA IdentificationNumber. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dtsc-9db32"
-    ],
+    "sources": ["dtsc-9db32"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "484"
-      ]
+      "value": ["484"]
     },
     "schedule": {
       "frequency": "once"
@@ -2165,15 +1728,11 @@
     "category": "permit",
     "authority": "California Department of Toxic Substances Control",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Hazardous Waste Facility Permit. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dtsc-66daa"
-    ],
+    "sources": ["dtsc-66daa"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "484"
-      ]
+      "value": ["484"]
     },
     "schedule": {
       "frequency": "once"
@@ -2189,15 +1748,11 @@
     "category": "registration",
     "authority": "California Department of Toxic Substances Control",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Unified Hazardous Waste/Materials Management Regulatory Program (Unified Program). Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "calepa-e4fd6"
-    ],
+    "sources": ["calepa-e4fd6"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "484"
-      ]
+      "value": ["484"]
     },
     "schedule": {
       "frequency": "once"
@@ -2213,15 +1768,11 @@
     "category": "permit",
     "authority": "California Department of Toxic Substances Control",
     "description": "The state's CalGOLD permit database lists this for your kind of business: Hazardous Waste Transporters Permit. Whether it applies depends on your activity; confirm with the agency.",
-    "sources": [
-      "dtsc-27e1c"
-    ],
+    "sources": ["dtsc-27e1c"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "484"
-      ]
+      "value": ["484"]
     },
     "schedule": {
       "frequency": "once"
@@ -2237,15 +1788,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification A (General Engineering Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "237"
-      ]
+      "value": ["237"]
     },
     "schedule": {
       "frequency": "once"
@@ -2261,15 +1808,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification B (General Building Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236"
-      ]
+      "value": ["236"]
     },
     "schedule": {
       "frequency": "once"
@@ -2285,15 +1828,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification B-2 (Residential Remodeling Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236118"
-      ]
+      "value": ["236118"]
     },
     "schedule": {
       "frequency": "once"
@@ -2309,15 +1848,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-2 (Insulation and Acoustical Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238310"
-      ]
+      "value": ["238310"]
     },
     "schedule": {
       "frequency": "once"
@@ -2333,15 +1868,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-4 (Boiler, Hot Water Heating and Steam Fitting Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238220"
-      ]
+      "value": ["238220"]
     },
     "schedule": {
       "frequency": "once"
@@ -2357,15 +1888,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-5 (Framing and Rough Carpentry Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238130"
-      ]
+      "value": ["238130"]
     },
     "schedule": {
       "frequency": "once"
@@ -2381,15 +1908,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-6 (Cabinet, Millwork and Finish Carpentry Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238350"
-      ]
+      "value": ["238350"]
     },
     "schedule": {
       "frequency": "once"
@@ -2405,15 +1928,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-7 (Low Voltage Systems Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238210"
-      ]
+      "value": ["238210"]
     },
     "schedule": {
       "frequency": "once"
@@ -2429,15 +1948,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-8 (Concrete Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238110"
-      ]
+      "value": ["238110"]
     },
     "schedule": {
       "frequency": "once"
@@ -2453,15 +1968,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-9 (Drywall Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238310"
-      ]
+      "value": ["238310"]
     },
     "schedule": {
       "frequency": "once"
@@ -2477,15 +1988,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-10 (Electrical Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238210"
-      ]
+      "value": ["238210"]
     },
     "schedule": {
       "frequency": "once"
@@ -2501,15 +2008,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-11 (Elevator Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238290"
-      ]
+      "value": ["238290"]
     },
     "schedule": {
       "frequency": "once"
@@ -2525,15 +2028,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-12 (Earthwork and Paving Contractors). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238910"
-      ]
+      "value": ["238910"]
     },
     "schedule": {
       "frequency": "once"
@@ -2549,15 +2048,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-13 (Fencing Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -2573,15 +2068,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-15 (Flooring and Floor Covering Contractors). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238330"
-      ]
+      "value": ["238330"]
     },
     "schedule": {
       "frequency": "once"
@@ -2597,15 +2088,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-16 (Fire Protection Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238220"
-      ]
+      "value": ["238220"]
     },
     "schedule": {
       "frequency": "once"
@@ -2621,15 +2108,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-17 (Glazing Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238150"
-      ]
+      "value": ["238150"]
     },
     "schedule": {
       "frequency": "once"
@@ -2645,15 +2128,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-20 (Warm-Air Heating, Ventilating and Air-Conditioning Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238220"
-      ]
+      "value": ["238220"]
     },
     "schedule": {
       "frequency": "once"
@@ -2669,15 +2148,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-21 (Building Moving/Demolition Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238910"
-      ]
+      "value": ["238910"]
     },
     "schedule": {
       "frequency": "once"
@@ -2693,16 +2168,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-22 (Asbestos Abatement Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "562910",
-        "238990"
-      ]
+      "value": ["562910", "238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -2718,15 +2188,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-23 (Ornamental Metal Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238190"
-      ]
+      "value": ["238190"]
     },
     "schedule": {
       "frequency": "once"
@@ -2742,15 +2208,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-27 (Landscaping Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "561730"
-      ]
+      "value": ["561730"]
     },
     "schedule": {
       "frequency": "once"
@@ -2766,17 +2228,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-28 (Lock and Security Equipment Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "561621",
-        "238290",
-        "561622"
-      ]
+      "value": ["561621", "238290", "561622"]
     },
     "schedule": {
       "frequency": "once"
@@ -2792,15 +2248,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-29 (Masonry Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238140"
-      ]
+      "value": ["238140"]
     },
     "schedule": {
       "frequency": "once"
@@ -2816,16 +2268,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-31 (Construction Zone Traffic Control Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "237310",
-        "238990"
-      ]
+      "value": ["237310", "238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -2841,16 +2288,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-32 (Parking and Highway Improvement Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "237310",
-        "238990"
-      ]
+      "value": ["237310", "238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -2866,15 +2308,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-33 (Painting and Decorating Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238320"
-      ]
+      "value": ["238320"]
     },
     "schedule": {
       "frequency": "once"
@@ -2890,15 +2328,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-34 (Pipeline Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "237120"
-      ]
+      "value": ["237120"]
     },
     "schedule": {
       "frequency": "once"
@@ -2914,15 +2348,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-35 (Lathing and Plastering Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238310"
-      ]
+      "value": ["238310"]
     },
     "schedule": {
       "frequency": "once"
@@ -2938,15 +2368,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-36 (Plumbing Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238220"
-      ]
+      "value": ["238220"]
     },
     "schedule": {
       "frequency": "once"
@@ -2962,15 +2388,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-38 (Refrigeration Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238220"
-      ]
+      "value": ["238220"]
     },
     "schedule": {
       "frequency": "once"
@@ -2986,15 +2408,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-39 (Roofing Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238160"
-      ]
+      "value": ["238160"]
     },
     "schedule": {
       "frequency": "once"
@@ -3010,16 +2428,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-42 (Sanitation System Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238910",
-        "238220"
-      ]
+      "value": ["238910", "238220"]
     },
     "schedule": {
       "frequency": "once"
@@ -3035,16 +2448,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-43 (Sheet Metal Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238170",
-        "238220"
-      ]
+      "value": ["238170", "238220"]
     },
     "schedule": {
       "frequency": "once"
@@ -3060,15 +2468,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-45 (Sign Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3084,16 +2488,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-46 (Solar Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238210",
-        "238220"
-      ]
+      "value": ["238210", "238220"]
     },
     "schedule": {
       "frequency": "once"
@@ -3109,15 +2508,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-47 (General Manufactured Housing Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3133,16 +2528,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "For covered tree and palm contracting, use CSLB’s C-49 classification. New applications use C-49 rather than D-49. Incidental pruning by a gardener and the specified incidental pruning or guying by a nurseryperson have a narrow exception; do not treat every landscaping business as a tree contractor.",
-    "sources": [
-      "cslb-19ccd",
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-19ccd", "cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "561730"
-      ]
+      "value": ["561730"]
     },
     "schedule": {
       "frequency": "once"
@@ -3159,15 +2549,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-50 (Reinforcing Steel Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238120"
-      ]
+      "value": ["238120"]
     },
     "schedule": {
       "frequency": "once"
@@ -3183,15 +2569,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-51 (Structural Steel Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238120"
-      ]
+      "value": ["238120"]
     },
     "schedule": {
       "frequency": "once"
@@ -3207,15 +2589,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-53 (Swimming Pool Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3231,15 +2609,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-54 (Ceramic and Mosaic Tile Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238340"
-      ]
+      "value": ["238340"]
     },
     "schedule": {
       "frequency": "once"
@@ -3255,15 +2629,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-55 (Water Conditioning Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238220"
-      ]
+      "value": ["238220"]
     },
     "schedule": {
       "frequency": "once"
@@ -3279,15 +2649,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-57 (Well Drilling Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "237110"
-      ]
+      "value": ["237110"]
     },
     "schedule": {
       "frequency": "once"
@@ -3303,15 +2669,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-60 (Welding Contractor). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238190"
-      ]
+      "value": ["238190"]
     },
     "schedule": {
       "frequency": "once"
@@ -3327,15 +2689,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB classification C-61 (Limited Specialty). Subcontractors have no separate license: they need the CSLB classification that covers their own work. Compare the classification description with the work you do.",
-    "sources": [
-      "cslb-5a8cc"
-    ],
+    "sources": ["cslb-5a8cc"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3351,17 +2709,11 @@
     "category": "insurance",
     "authority": "California Contractors State License Board",
     "description": "A contractor license requires a $25,000 contractor's bond from a surety licensed through the California Department of Insurance, in the license's business name and number. A qualifying individual may need a separate $25,000 bond.",
-    "sources": [
-      "cslb-64628"
-    ],
+    "sources": ["cslb-64628"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236",
-        "237",
-        "238"
-      ]
+      "value": ["236", "237", "238"]
     },
     "schedule": {
       "frequency": "ongoing"
@@ -3376,27 +2728,18 @@
     "category": "registration",
     "authority": "California Contractors State License Board",
     "description": "A person who solicits, sells, negotiates or executes home improvement contracts for a licensed contractor generally needs their own CSLB registration, subject to statutory exceptions. Initial registration expires two years after the last day of its issue month. Use the registration’s own expiration, not the employing contractor’s license date.",
-    "sources": [
-      "cslb-552e7",
-      "cslb-3a15e",
-      "cslb-1bdac"
-    ],
+    "sources": ["cslb-552e7", "cslb-3a15e", "cslb-1bdac"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236118",
-            "238"
-          ]
+          "value": ["236118", "238"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "home-improvement-salesperson"
-          ]
+          "value": ["home-improvement-salesperson"]
         }
       ]
     },
@@ -3418,29 +2761,18 @@
     "category": "registration",
     "authority": "California Department of Industrial Relations",
     "description": "Before bidding or working on covered public works, register with DIR. DIR identifies construction projects over $25,000 and maintenance projects over $15,000 for the registration rule. Registration can cover one, two or three years; check the June 30 expiration for the term you actually purchased. The small-project exemption does not by itself waive prevailing wage or payroll recordkeeping.",
-    "sources": [
-      "dir-ca-gov-pw",
-      "dir-a14a6"
-    ],
+    "sources": ["dir-ca-gov-pw", "dir-a14a6"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "public-works",
-            "public-works-construction",
-            "public-works-maintenance"
-          ]
+          "value": ["public-works", "public-works-construction", "public-works-maintenance"]
         }
       ]
     },
@@ -3458,17 +2790,11 @@
     "category": "permit",
     "authority": "California Division of Occupational Safety and Health",
     "description": "A Cal/OSHA permit is required for trenches or excavations 5 feet or deeper into which a person has to descend. Exceptions are listed in title 8, section 341.",
-    "sources": [
-      "ca-385d24"
-    ],
+    "sources": ["ca-385d24"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236",
-        "237",
-        "238"
-      ]
+      "value": ["236", "237", "238"]
     },
     "schedule": {
       "frequency": "per_event"
@@ -3483,17 +2809,11 @@
     "category": "permit",
     "authority": "California Division of Occupational Safety and Health",
     "description": "Building or demolishing structures, and erecting scaffolding, shoring or falsework, more than 36 feet high can require Cal/OSHA project and annual permits under title 8, section 341.",
-    "sources": [
-      "ca-385d24"
-    ],
+    "sources": ["ca-385d24"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236",
-        "237",
-        "238"
-      ]
+      "value": ["236", "237", "238"]
     },
     "schedule": {
       "frequency": "per_event"
@@ -3508,17 +2828,11 @@
     "category": "permit",
     "authority": "California State Water Resources Control Board",
     "description": "Projects disturbing one acre or more of soil, or part of a larger common plan that does, need coverage under the Construction General Permit.",
-    "sources": [
-      "waterboards-673d7"
-    ],
+    "sources": ["waterboards-673d7"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236",
-        "237",
-        "238"
-      ]
+      "value": ["236", "237", "238"]
     },
     "schedule": {
       "frequency": "per_event"
@@ -3533,15 +2847,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-3 (Awnings), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3558,15 +2868,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-4 (Central Vacuum Systems), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3583,16 +2889,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-6 (Concrete Related Services), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990",
-        "238110"
-      ]
+      "value": ["238990", "238110"]
     },
     "schedule": {
       "frequency": "once"
@@ -3609,16 +2910,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-9 (Drilling, Blasting and Oil Field Work), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990",
-        "238910"
-      ]
+      "value": ["238990", "238910"]
     },
     "schedule": {
       "frequency": "once"
@@ -3635,15 +2931,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-10 (Elevated Floors), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3660,15 +2952,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-12 (Synthetic Products), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3685,17 +2973,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-16 (Hardware, Locks and Safes), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990",
-        "561622",
-        "238350"
-      ]
+      "value": ["238990", "561622", "238350"]
     },
     "schedule": {
       "frequency": "once"
@@ -3712,15 +2994,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-21 (Machinery and Pumps), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3737,16 +3015,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-24 (Metal Products), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990",
-        "238190"
-      ]
+      "value": ["238990", "238190"]
     },
     "schedule": {
       "frequency": "once"
@@ -3763,16 +3036,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-28 (Doors, Gates and Activating Devices), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990",
-        "238350"
-      ]
+      "value": ["238990", "238350"]
     },
     "schedule": {
       "frequency": "once"
@@ -3789,16 +3057,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-29 (Paperhanging), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990",
-        "238320"
-      ]
+      "value": ["238990", "238320"]
     },
     "schedule": {
       "frequency": "once"
@@ -3815,16 +3078,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-30 (Pile Driving and Pressure Foundation Jacking), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990",
-        "238910"
-      ]
+      "value": ["238990", "238910"]
     },
     "schedule": {
       "frequency": "once"
@@ -3841,15 +3099,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-31 (Pole Installation and Maintenance), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3866,15 +3120,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-34 (Prefabricated Equipment), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3891,15 +3141,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-35 (Pool and Spa Maintenance), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3916,15 +3162,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-38 (Sand and Water Blasting), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3941,15 +3183,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-39 (Scaffolding), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3966,15 +3204,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-40 (Service Station Equipment and Maintenance), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -3991,16 +3225,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-41 (Siding and Decking), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990",
-        "238170"
-      ]
+      "value": ["238990", "238170"]
     },
     "schedule": {
       "frequency": "once"
@@ -4017,15 +3246,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-42 (Non-Electrical Sign Installation), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -4042,16 +3267,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-50 (Suspended Ceilings), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990",
-        "238310"
-      ]
+      "value": ["238990", "238310"]
     },
     "schedule": {
       "frequency": "once"
@@ -4068,16 +3288,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-52 (Window Coverings), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990",
-        "238390"
-      ]
+      "value": ["238990", "238390"]
     },
     "schedule": {
       "frequency": "once"
@@ -4094,15 +3309,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-53 (Wood Tanks), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -4119,16 +3330,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-56 (Trenching Only), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990",
-        "238910"
-      ]
+      "value": ["238990", "238910"]
     },
     "schedule": {
       "frequency": "once"
@@ -4145,16 +3351,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-59 (Hydroseed Spraying), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990",
-        "561730"
-      ]
+      "value": ["238990", "561730"]
     },
     "schedule": {
       "frequency": "once"
@@ -4171,15 +3372,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-62 (Air and Water Balancing), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -4196,15 +3393,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-63 (Construction Clean-up), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -4221,15 +3414,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-64 (Non-specialized), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990"
-      ]
+      "value": ["238990"]
     },
     "schedule": {
       "frequency": "once"
@@ -4246,16 +3435,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "CSLB limited specialty subcategory D-65 (Weatherization and Energy Conservation), licensed under C-61. Compare its description with the work you do.",
-    "sources": [
-      "cslb-b532a"
-    ],
+    "sources": ["cslb-b532a"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "238990",
-        "238310"
-      ]
+      "value": ["238990", "238310"]
     },
     "schedule": {
       "frequency": "once"
@@ -4272,18 +3456,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "A contractor may not do asbestos-related work involving 100 square feet or more of asbestos containing material without a C-22 classification or a qualifier who passed the asbestos certification exam (Business and Professions Code 7058.5).",
-    "sources": [
-      "cslb-a116c"
-    ],
+    "sources": ["cslb-a116c"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236",
-        "237",
-        "238",
-        "562910"
-      ]
+      "value": ["236", "237", "238", "562910"]
     },
     "schedule": {
       "frequency": "once"
@@ -4299,18 +3476,11 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "A contractor may not do removal or remedial action on hazardous substances unless the license qualifier has passed an approved hazardous substance certification exam (Business and Professions Code 7058.7).",
-    "sources": [
-      "cslb-5bc89"
-    ],
+    "sources": ["cslb-5bc89"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236",
-        "237",
-        "238",
-        "562910"
-      ]
+      "value": ["236", "237", "238", "562910"]
     },
     "schedule": {
       "frequency": "once"
@@ -4326,15 +3496,11 @@
     "category": "permit",
     "authority": "Dental Board of California",
     "description": "Dentists need a Dental Board permit to administer or order deep sedation or general anesthesia. Applications are filed through BreEZe or on form GAP-1.",
-    "sources": [
-      "dbc-aacce"
-    ],
+    "sources": ["dbc-aacce"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "6212"
-      ]
+      "value": ["6212"]
     },
     "schedule": {
       "frequency": "once"
@@ -4355,16 +3521,11 @@
     "category": "license",
     "authority": "California Department of Public Health",
     "description": "A home medical device retail facility or warehouse needs its own CDPH license for each premises before operating. The license is renewed annually and cannot be transferred.",
-    "sources": [
-      "cdph-dde01"
-    ],
+    "sources": ["cdph-dde01"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "4561",
-        "532283"
-      ]
+      "value": ["4561", "532283"]
     },
     "schedule": {
       "frequency": "once"
@@ -4380,15 +3541,11 @@
     "category": "license",
     "authority": "California Department of Public Health",
     "description": "Health and Safety Code section 111615 requires medical device manufacturers to be licensed by the CDPH Food and Drug Branch.",
-    "sources": [
-      "cdph-8f121"
-    ],
+    "sources": ["cdph-8f121"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "3391"
-      ]
+      "value": ["3391"]
     },
     "schedule": {
       "frequency": "once"
@@ -4404,16 +3561,11 @@
     "category": "registration",
     "authority": "California Department of Public Health or local enforcement agency",
     "description": "Businesses that produce medical waste are generators under the Medical Waste Management Act. Registration or permit duties depend on the amount and on-site treatment, and many counties run their own program.",
-    "sources": [
-      "cdph-ee9fa"
-    ],
+    "sources": ["cdph-ee9fa"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "621",
-        "54194"
-      ]
+      "value": ["621", "54194"]
     },
     "schedule": {
       "frequency": "once"
@@ -4429,16 +3581,11 @@
     "category": "license",
     "authority": "California Department of Public Health",
     "description": "Wholesale firms that own, buy or distribute raw molluscan shellfish need this certificate, even with a Processed Food Registration.",
-    "sources": [
-      "cdph-10b30"
-    ],
+    "sources": ["cdph-10b30"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "42446",
-        "3117"
-      ]
+      "value": ["42446", "3117"]
     },
     "schedule": {
       "frequency": "once"
@@ -4454,15 +3601,11 @@
     "category": "registration",
     "authority": "California Department of Justice",
     "description": "Firearms dealers need a federal firearms license, a listing on the DOJ Centralized List and a seller's permit. The listing is renewed by January 31 each year.",
-    "sources": [
-      "oag-48bb7"
-    ],
+    "sources": ["oag-48bb7"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "459110"
-      ]
+      "value": ["459110"]
     },
     "schedule": {
       "frequency": "once"
@@ -4478,15 +3621,11 @@
     "category": "registration",
     "authority": "California Tax Education Council",
     "description": "People who prepare tax returns for a fee register with CTEC unless exempt. It takes a 60-hour course, a $5,000 bond and a PTIN, with yearly continuing education.",
-    "sources": [
-      "ftb-d0c70"
-    ],
+    "sources": ["ftb-d0c70"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "541213"
-      ]
+      "value": ["541213"]
     },
     "schedule": {
       "frequency": "once"
@@ -4509,17 +3648,11 @@
     "category": "permit",
     "authority": "California State Lands Commission",
     "description": "Using state lands under the Commission's jurisdiction needs a lease or permit. Applications carry a filing fee and expense deposit and can take months to years.",
-    "sources": [
-      "slc-195ff"
-    ],
+    "sources": ["slc-195ff"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "237990",
-        "713930",
-        "1125"
-      ]
+      "value": ["237990", "713930", "1125"]
     },
     "schedule": {
       "frequency": "once"
@@ -4535,15 +3668,11 @@
     "category": "registration",
     "authority": "U.S. Environmental Protection Agency",
     "description": "Pesticide products are registered with EPA before they are sold or distributed.",
-    "sources": [
-      "epa-db853"
-    ],
+    "sources": ["epa-db853"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "325320"
-      ]
+      "value": ["325320"]
     },
     "schedule": {
       "frequency": "once"
@@ -4559,18 +3688,11 @@
     "category": "permit",
     "authority": "Alcohol and Tobacco Tax and Trade Bureau",
     "description": "Alcohol producers qualify with TTB (a permit, brewer's notice or bonded winery registration, depending on the product) before starting.",
-    "sources": [
-      "ttb-1c92d",
-      "ca-f61cd6"
-    ],
+    "sources": ["ttb-1c92d", "ca-f61cd6"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "31212",
-        "31213",
-        "31214"
-      ]
+      "value": ["31212", "31213", "31214"]
     },
     "schedule": {
       "frequency": "once"
@@ -4585,11 +3707,7 @@
       "appliesWhen": {
         "field": "naics",
         "op": "startsWith",
-        "value": [
-          "31212",
-          "31213",
-          "31214"
-        ]
+        "value": ["31212", "31213", "31214"]
       }
     }
   },
@@ -4599,18 +3717,11 @@
     "category": "registration",
     "authority": "U.S. Drug Enforcement Administration",
     "description": "Businesses and practitioners that handle controlled substances register with the DEA.",
-    "sources": [
-      "deadiversion-f2ae1"
-    ],
+    "sources": ["deadiversion-f2ae1"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "6211",
-        "6212",
-        "45611",
-        "54194"
-      ]
+      "value": ["6211", "6212", "45611", "54194"]
     },
     "schedule": {
       "frequency": "once"
@@ -4626,19 +3737,13 @@
     "category": "insurance",
     "authority": "California Contractors State License Board",
     "description": "Keep a $100,000 employee and worker surety bond on file in addition to the $25,000 contractor bond while the LLC license is active. The employee and worker bond does not apply while an existing license is officially inactive; check the filing requirement before reactivation.",
-    "sources": [
-      "cslb-6c3b1"
-    ],
+    "sources": ["cslb-6c3b1"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "entityType",
@@ -4660,19 +3765,13 @@
     "category": "insurance",
     "authority": "California Contractors State License Board",
     "description": "LLC contractor licenses need at least $1 million of liability insurance for five or fewer personnel of record, plus $100,000 for each additional person, up to $5 million (Business and Professions Code 7071.19).",
-    "sources": [
-      "cslb-6c3b1"
-    ],
+    "sources": ["cslb-6c3b1"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "entityType",
@@ -4694,17 +3793,11 @@
     "category": "recordkeeping",
     "authority": "California Contractors State License Board",
     "description": "For California home improvement projects over $500 in combined labor and materials, use a written contract and written change orders. Identify who will obtain permits, include a completion date, and include a payment schedule if the agreement provides for progress payments. The usual down payment cap is the lesser of $1,000 or 10% of the price, excluding finance charges. See CSLB for the qualifying bond exception.",
-    "sources": [
-      "cslb-92970",
-      "cslb-29d7b"
-    ],
+    "sources": ["cslb-92970", "cslb-29d7b"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236118",
-        "238"
-      ]
+      "value": ["236118", "238"]
     },
     "schedule": {
       "frequency": "per_event"
@@ -4719,9 +3812,7 @@
     "category": "recordkeeping",
     "authority": "California Division of Occupational Safety and Health",
     "description": "Construction employers must adopt a written Code of Safe Practices and post it at each job site office or give it to each supervisor. Under title 8, section 1509, supervisors also hold safety meetings with crews at least every 10 working days. This is in addition to maintaining an Injury and Illness Prevention Program.",
-    "sources": [
-      "ca-06a03c"
-    ],
+    "sources": ["ca-06a03c"],
     "appliesWhen": {
       "all": [
         {
@@ -4730,11 +3821,7 @@
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         }
       ]
     },
@@ -4751,19 +3838,11 @@
     "category": "license",
     "authority": "U.S. Environmental Protection Agency",
     "description": "EPA firm certification for covered paid renovation in pre-1978 housing and child-occupied facilities lasts five years. Submit a complete recertification application at least 90 days before expiration. A firm's certification is separate from individual renovator training and certification.",
-    "sources": [
-      "epa-a661c"
-    ],
+    "sources": ["epa-a661c"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236118",
-        "238150",
-        "238310",
-        "238320",
-        "238350"
-      ]
+      "value": ["236118", "238150", "238310", "238320", "238350"]
     },
     "schedule": {
       "frequency": "ongoing",
@@ -4779,20 +3858,11 @@
     "category": "registration",
     "authority": "California Division of Occupational Safety and Health",
     "description": "Register with Cal/OSHA before covered asbestos work involving at least 100 square feet of material with more than 0.1% asbestos. Registration is separate from notice to the nearest Cal/OSHA district office before each covered job or phase. Cal/OSHA directs registered contractors to give at least 24 hours' notice before work at temporary sites; consult its emergency procedure if applicable.",
-    "sources": [
-      "dir-b65e8",
-      "dir-e2afa",
-      "ca-66c30f"
-    ],
+    "sources": ["dir-b65e8", "dir-e2afa", "ca-66c30f"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236",
-        "237",
-        "238",
-        "562910"
-      ]
+      "value": ["236", "237", "238", "562910"]
     },
     "schedule": {
       "frequency": "ongoing"
@@ -4807,17 +3877,11 @@
     "category": "permit",
     "authority": "California Building Standards (CALGreen), enforced by the local building department",
     "description": "For covered permitted construction, demolition and certain additions and alterations, use the applicable CALGreen or stricter local diversion standard. The baseline is generally at least 65% of nonhazardous debris recycled or salvaged. Ask the permitting agency whether an approved alternative compliance method applies and what records it requires.",
-    "sources": [
-      "calrecycle-40c96"
-    ],
+    "sources": ["calrecycle-40c96"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "236",
-        "237",
-        "238"
-      ]
+      "value": ["236", "237", "238"]
     },
     "schedule": {
       "frequency": "per_event"
@@ -4832,27 +3896,18 @@
     "category": "license",
     "authority": "California Contractors State License Board",
     "description": "A renewed inactive contractor license has a four-year term. Use the expiration shown on the license record and file the proper renewal. An inactive license is not authority to bid or contract; apply to reactivate before returning to covered work.",
-    "sources": [
-      "cslb-71fa3",
-      "cslb-1fe5b"
-    ],
+    "sources": ["cslb-71fa3", "cslb-1fe5b"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "cslb-inactive-license"
-          ]
+          "value": ["cslb-inactive-license"]
         }
       ]
     },
@@ -4870,28 +3925,18 @@
     "category": "insurance",
     "authority": "California Contractors State License Board",
     "description": "A responsible managing employee who qualifies an active contractor license needs a separate $25,000 qualifying individual bond. Other qualifying officers or LLC qualifiers can have this requirement too; check the applicable 10% ownership exception and file the required certification rather than assuming it applies. This is separate from the business’s contractor bond and any LLC worker bond.",
-    "sources": [
-      "cslb-4e48b",
-      "cslb-1452d"
-    ],
+    "sources": ["cslb-4e48b", "cslb-1452d"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "cslb-qualifying-individual",
-            "cslb-responsible-managing-employee"
-          ]
+          "value": ["cslb-qualifying-individual", "cslb-responsible-managing-employee"]
         }
       ]
     },
@@ -4909,26 +3954,18 @@
     "category": "filing",
     "authority": "California Contractors State License Board",
     "description": "When a qualifying individual leaves, notify CSLB in writing and arrange replacement within 90 days of the actual disassociation date. Without replacement, the license can be suspended or the affected classification removed. An extension is not automatic; consult the Board’s extension process if needed.",
-    "sources": [
-      "cslb-943e1"
-    ],
+    "sources": ["cslb-943e1"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "cslb-qualifier-disassociation"
-          ]
+          "value": ["cslb-qualifier-disassociation"]
         }
       ]
     },
@@ -4946,27 +3983,18 @@
     "category": "filing",
     "authority": "California Contractors State License Board",
     "description": "Report a change to the licensed business name or address to CSLB within 90 days of the change. Use the applicable name-change form or address-change procedure; changing the legal entity itself can require a different license action.",
-    "sources": [
-      "www2-f5e3a"
-    ],
+    "sources": ["www2-f5e3a"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "cslb-business-name-change",
-            "cslb-business-address-change"
-          ]
+          "value": ["cslb-business-name-change", "cslb-business-address-change"]
         }
       ]
     },
@@ -4984,27 +4012,18 @@
     "category": "filing",
     "authority": "California Contractors State License Board",
     "description": "As the licensed contractor, notify CSLB before a registered home improvement salesperson begins working for you. If the salesperson leaves, file written notice within 90 days of the end of employment. This notice does not replace the salesperson’s individual registration.",
-    "sources": [
-      "www2-0c9f2",
-      "cslb-7c80a"
-    ],
+    "sources": ["www2-0c9f2", "cslb-7c80a"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "employs-home-improvement-salesperson"
-          ]
+          "value": ["employs-home-improvement-salesperson"]
         }
       ]
     },
@@ -5022,28 +4041,18 @@
     "category": "filing",
     "authority": "California Department of Industrial Relations",
     "description": "Contractors and subcontractors on covered public works submit their own certified payroll through the DIR portal at least monthly, within one month after the payroll period ends, or earlier if the awarding contract requires it. Check project exemptions from electronic filing separately; on covered work, continue keeping the required payroll records even if electronic filing is exempt.",
-    "sources": [
-      "dir-a14a6"
-    ],
+    "sources": ["dir-a14a6"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "public-works",
-            "public-works-construction",
-            "public-works-maintenance"
-          ]
+          "value": ["public-works", "public-works-construction", "public-works-maintenance"]
         }
       ]
     },
@@ -5061,21 +4070,13 @@
     "category": "insurance",
     "authority": "California Contractors State License Board",
     "description": "For active licenses, employers and licenses with a responsible managing employee generally need proof of workers’ compensation insurance or self-insurance. C-8, C-20, C-22, C-39 and C-61/D-49 generally need proof even without employees. Other eligible no-employee licensees file an exemption certification. CSLB has a separate printable exemption process, with home-state proof of coverage, for qualifying out-of-state licensees whose employees do not reside in California. Confirm eligibility before using it. Inactive licenses do not require these filings.",
-    "sources": [
-      "ca-0d840b",
-      "cslb-7a897",
-      "cslb-1fe5b"
-    ],
+    "sources": ["ca-0d840b", "cslb-7a897", "cslb-1fe5b"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
@@ -5098,27 +4099,18 @@
     "category": "recordkeeping",
     "authority": "California Contractors State License Board",
     "description": "A residential service-and-repair agreement under Business and Professions Code section 7159.10 must be for $750 or less, initiated by the buyer, and limited to reasonably necessary repairs. Do not require or take payment before completion. If the conditions are not met, use the applicable regular home improvement contract rules rather than relying on the special agreement.",
-    "sources": [
-      "cslb-1f127",
-      "cslb-ef5b9"
-    ],
+    "sources": ["cslb-1f127", "cslb-ef5b9"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "home-improvement-service-repair"
-          ]
+          "value": ["home-improvement-service-repair"]
         }
       ]
     },
@@ -5136,20 +4128,13 @@
     "category": "filing",
     "authority": "California Department of Industrial Relations",
     "description": "On covered public work using an apprenticeable craft, send contract award information within 10 days of signing, and no later than your workers’ first day on the project. An approved trainer sends it to the appropriate approving committee; other contractors send it to all applicable programs for the trade and project area. Check the project-level $30,000 threshold and exemptions; a small subcontract alone does not exempt the contractor.",
-    "sources": [
-      "dir-87344",
-      "dir-19b72"
-    ],
+    "sources": ["dir-87344", "dir-19b72"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
@@ -5177,20 +4162,13 @@
     "category": "filing",
     "authority": "California Department of Industrial Relations",
     "description": "If your own apprentices do not meet the applicable ratio on a covered public works craft, send DAS 142 to the applicable apprenticeship program at least three business days before you need apprentices. Check the trade and any exemptions; DIR generally describes one apprentice hour per five journeyworker hours, subject to applicable program standards. An award notice on DAS 140 is not a dispatch request.",
-    "sources": [
-      "dir-87344",
-      "ca-29c2fe"
-    ],
+    "sources": ["dir-87344", "ca-29c2fe"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
@@ -5218,20 +4196,13 @@
     "category": "payment",
     "authority": "California Department of Industrial Relations",
     "description": "For covered apprenticeable work, check the training amount in the project’s prevailing wage determination and pay the designated apprenticeship committee or California Apprenticeship Council, as applicable. Contributions to the Council are due on the 15th of the following month for work performed in the prior month. They are separate from apprentice dispatch and payroll reporting.",
-    "sources": [
-      "ca-a13657",
-      "dir-87344"
-    ],
+    "sources": ["ca-a13657", "dir-87344"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
@@ -5259,29 +4230,18 @@
     "category": "payment",
     "authority": "California Department of Industrial Relations",
     "description": "For covered public works over $1,000, pay the applicable prevailing rates for the work classification and locality, including applicable overtime and holidays. The exemption from contractor registration or electronic payroll reporting for certain small projects does not itself remove the prevailing wage or payroll record duties.",
-    "sources": [
-      "dir-1533b",
-      "dir-a14a6"
-    ],
+    "sources": ["dir-1533b", "dir-a14a6"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "public-works",
-            "public-works-construction",
-            "public-works-maintenance"
-          ]
+          "value": ["public-works", "public-works-construction", "public-works-maintenance"]
         }
       ]
     },
@@ -5299,28 +4259,18 @@
     "category": "recordkeeping",
     "authority": "California Contractors State License Board",
     "description": "For covered contractor advertising, include your CSLB license number on digital listings, ads, proposals and other covered advertising. Use the correct licensed business identity and advertise only work covered by your classifications. Do not treat an unlicensed-ad disclosure as permission to perform work that requires a license.",
-    "sources": [
-      "cslb-a7f95",
-      "cslb-47363"
-    ],
+    "sources": ["cslb-a7f95", "cslb-47363"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238",
-            "561730"
-          ]
+          "value": ["236", "237", "238", "561730"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "contractor-advertising"
-          ]
+          "value": ["contractor-advertising"]
         }
       ]
     },
@@ -5338,26 +4288,18 @@
     "category": "recordkeeping",
     "authority": "California Contractors State License Board",
     "description": "A commercially registered vehicle used in a licensed construction business must display the business name and license number conspicuously in at least 72-point type or lettering at least three-quarters of an inch high and wide. C-36, C-45 and C-57 instead use the special rule: name, permanent business address and license number on both sides, characters at least 1½ inches high; check the well-drill rig rule too.",
-    "sources": [
-      "cslb-7dc8e"
-    ],
+    "sources": ["cslb-7dc8e"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "contractor-commercial-vehicle"
-          ]
+          "value": ["contractor-commercial-vehicle"]
         }
       ]
     },
@@ -5375,28 +4317,18 @@
     "category": "recordkeeping",
     "authority": "California Contractors State License Board",
     "description": "For covered California home improvement contracts, give the statutory cancellation notice and use the applicable period. The usual covered notice gives three business days; a buyer age 65 or older generally has five business days. Covered residential repair or restoration following a declared emergency can require a seven-business-day notice. Do not substitute the service-and-repair exception without checking its conditions.",
-    "sources": [
-      "cslb-d069f",
-      "cslb-e4470"
-    ],
+    "sources": ["cslb-d069f", "cslb-e4470"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238"
-          ]
+          "value": ["236", "237", "238"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "home-improvement-contract",
-            "residential-disaster-restoration"
-          ]
+          "value": ["home-improvement-contract", "residential-disaster-restoration"]
         }
       ]
     },
@@ -5414,30 +4346,18 @@
     "category": "filing",
     "authority": "California Contractors State License Board",
     "description": "For a private-project subcontractor or supplier who needs to preserve lien rights, serve the preliminary notice within 20 days after first furnishing labor or materials. Serve the owner, direct contractor and construction lender where applicable. Late service generally limits coverage to work or materials furnished within 20 days before service and thereafter. This notice is not a recorded lien.",
-    "sources": [
-      "cslb-41043",
-      "cslb-1c629"
-    ],
+    "sources": ["cslb-41043", "cslb-1c629"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238",
-            "4233",
-            "444"
-          ]
+          "value": ["236", "237", "238", "4233", "444"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "private-project-subcontractor",
-            "private-project-material-supplier"
-          ]
+          "value": ["private-project-subcontractor", "private-project-material-supplier"]
         }
       ]
     },
@@ -5455,28 +4375,18 @@
     "category": "filing",
     "authority": "California Contractors State License Board",
     "description": "If pursuing a mechanics lien for unpaid qualifying private work, verify and serve the required documents and record the claim with the county recorder. The outside window is generally 90 days after completion. A qualifying notice of completion or cessation may end it sooner: 60 days after the notice is recorded for a direct contractor, or 30 days after recording for other claimants. Confirm the applicable trigger and any notice exception before acting; a preliminary notice does not record a lien.",
-    "sources": [
-      "cslb-71be2"
-    ],
+    "sources": ["cslb-71be2"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "236",
-            "237",
-            "238",
-            "4233",
-            "444"
-          ]
+          "value": ["236", "237", "238", "4233", "444"]
         },
         {
           "field": "activities",
           "op": "in",
-          "value": [
-            "unpaid-private-construction-lien"
-          ]
+          "value": ["unpaid-private-construction-lien"]
         }
       ]
     },
@@ -5494,16 +4404,11 @@
     "category": "registration",
     "authority": "California Architects Board",
     "description": "An individual seeking a first architect license applies for Eligibility Evaluation through the Board’s Connect portal for test authorization and establishes an NCARB record with California as the testing jurisdiction. The application fee is $100 for an applicant without a license in any jurisdiction. Already licensed architects use the applicable reciprocity process. This is an individual licensing step, not an annual business registration.",
-    "sources": [
-      "ca-258515",
-      "cab-fees-269"
-    ],
+    "sources": ["ca-258515", "cab-fees-269"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "541310"
-      ]
+      "value": ["541310"]
     },
     "schedule": {
       "frequency": "once"
@@ -5519,17 +4424,13 @@
     "category": "recordkeeping",
     "authority": "California Department of Public Health Food and Drug Branch",
     "description": "California’s Food and Drug Branch publishes the general food labeling guide and federal labeling regulations for food processors. Review the required product identification, ingredient and allergen declarations, net quantity, responsible firm information and nutrition labeling or applicable exemptions before selling packaged products. Different rules may apply to cottage foods, specialized products and unpackaged restaurant meals.",
-    "sources": [
-      "cdph-ab298"
-    ],
+    "sources": ["cdph-ab298"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "311"
-          ]
+          "value": ["311"]
         },
         {
           "field": "homeBased",
@@ -5552,17 +4453,13 @@
     "category": "permit",
     "authority": "California Department of Public Health and your local environmental health department",
     "description": "A cottage food business registers or gets a permit from the local environmental health department. Class A sells directly to customers, with a gross annual sales limit of $75,000; Class B may also sell indirectly, with a limit of $150,000. Only approved foods are allowed, labels must meet state and federal rules, and operator training is due within three months of registration or permit. Check the current limits and food list before you start.",
-    "sources": [
-      "ca-da1de0"
-    ],
+    "sources": ["ca-da1de0"],
     "appliesWhen": {
       "all": [
         {
           "field": "naics",
           "op": "startsWith",
-          "value": [
-            "311"
-          ]
+          "value": ["311"]
         },
         {
           "field": "homeBased",
@@ -5585,20 +4482,11 @@
     "category": "permit",
     "authority": "U.S. Fish and Wildlife Service",
     "description": "If otherwise lawful work on your land or project may harm an endangered or threatened species, check whether you need an incidental take permit. The application must include a habitat conservation plan. California has separate state rules for protected species.",
-    "sources": [
-      "ca-d61164"
-    ],
+    "sources": ["ca-d61164"],
     "appliesWhen": {
       "field": "naics",
       "op": "startsWith",
-      "value": [
-        "111",
-        "112",
-        "113",
-        "212",
-        "236",
-        "237"
-      ]
+      "value": ["111", "112", "113", "212", "236", "237"]
     },
     "schedule": {
       "frequency": "once"
