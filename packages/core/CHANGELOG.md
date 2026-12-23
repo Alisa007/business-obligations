@@ -5,6 +5,8 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+## [0.26.4] - 2026-12-23
+
 ### Changed
 
 - California: Turlock home occupation permit fee of $90 ($115 if a police clearance is required), from the city's planning fee schedule effective January 1, 2025 (#479).
@@ -275,6 +277,39 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 - Yuba City now shows its penalty for operating without a business license, read from the city's code.
 - Danville now shows its late business license penalty and Gilroy its late lodging tax penalty, read from each city's own page or form.
 - Irvine now shows its late lodging tax penalty, read from the city's own FAQ.
+
+### Fixed
+
+- **data:** verify ten California local payment rules
+- **data:** record late fees and penalties from official city codes for many California cities (#479)
+- **data:** verify one hundred ninety Oregon and California business requirements
+- **data:** record late lodging tax and license penalties for California cities from their codes (#479)
+- **data:** record Pismo Beach's late business tax penalty from the city's code (#479)
+- **data:** record Isleton's late lodging tax penalty from the city's code (#479)
+- **data:** record late lodging tax penalties for Azusa and Gustine from their codes (#479)
+- **data:** record late lodging tax penalties for Fontana and Sanger from their codes (#479)
+- **data:** record Los Altos's late lodging tax penalty from the city's code (#479)
+- **data:** record Whittier's late lodging tax penalty from the city's code (#479)
+- **data:** record late business tax penalties for Clovis and Imperial Beach (#479)
+- **data:** record Hawthorne's late lodging tax penalty from the city's own page (#479)
+- **data:** record Cudahy's late lodging tax penalty from the city's official code (#479)
+- **data:** record Westminster's late lodging tax penalties (#479)
+- **data:** record Cathedral City's late lodging tax penalty (#479)
+- **data:** record late lodging tax penalties for four more cities (#479)
+- **data:** record late lodging tax penalties for Glendale and Inglewood (#479)
+- **data:** record late lodging tax penalties for four more cities (#479)
+- **data:** record Concord's late lodging tax penalty (#479)
+- **data:** record Chico's late lodging tax penalty (#479)
+- **data:** record late lodging tax penalties for Red Bluff and Fullerton (#479)
+- **data:** record late lodging tax penalties for Livingston and Gridley (#479)
+- **data:** record late lodging tax penalties for eight more California cities (#479)
+- **data:** record late lodging tax penalties for four more California cities (#479)
+- **data:** record late lodging tax penalties for six more California cities (#479)
+- **data:** record late lodging tax penalties for eight California cities (#479)
+- **data:** record late license and lodging tax penalties for 103 California cities and Mendocino County (#479)
+- **data:** record late license penalties for thirty-two California cities (#479)
+- **data:** verify 90 California and Oregon requirements
+- **data:** record Turlock home occupation permit fee (#479)
 
 ## [0.26.3] - 2026-12-20
 
