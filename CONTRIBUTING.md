@@ -322,6 +322,39 @@ number, the fee schedule or the council minutes that adopted it. The weekly cove
 lists what it tried in its pull request, and also re-researches the oldest `unverified` entries
 (`node packages/core/scripts/missing-local.mjs --revisit 5` lists them).
 
+### Faster parallel source review (Claude, Codex and humans)
+
+After search identifies specific official pages or PDFs, fetch several independent sources in one command:
+
+```sh
+node packages/core/scripts/research-sources.mjs \
+  --find "annual tax" --find "exemption" --find "renewal" \
+  https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html \
+  https://cdtfa.ca.gov/industry/temporary-sellers/
+```
+
+Requires Python 3.9+ and Poppler's `pdftotext` for PDFs. No API key, subscription, npm dependency, or stored
+documents. Download and extraction stay in memory; output is JSON Lines on stdout, one record as each source
+finishes. Defaults: four parallel hosts (one URL at a time per host), 20-second total limit per source,
+12 MiB input limit, two context lines around matching literal phrases, and 3,500 excerpt characters per source.
+Use `--jobs 4`, `--context 4`, or `--limit 6000` to tune the batch. If your agent is in an environment with
+an explicitly trusted, outbound-filtering HTTPS proxy, add `--trusted-proxy`; this mode is limited to government
+hostnames and recognized code publishers. Otherwise the script validates and pins public addresses directly.
+
+- `matches`: original and final URLs, focused passages, and PDF page numbers (HTML has no page number).
+  Check jurisdiction, effective date, exceptions and the exact fee/deadline in context.
+- `no_match` / `unreachable`: use the supplied search queries with Claude WebSearch, Codex web search or your
+  usual search tool. Do not treat search snippets as proof. Open the replacement official page, try alternative
+  wording, or inspect the PDF/ordinance manually if text is sparse or scanned.
+- `truncated`: rerun with narrower terms, more context or a higher limit, or read the full original. Never
+  treat a truncated excerpt as an exhaustive statement of the rule.
+
+This is a retrieval aid, not a legal determination. Verify the official source before changing data and
+follow the existing source registry, verification and test requirements. Do not save or commit raw HTML, PDF
+files, extracted text or responses. No engine or published package code is involved. Run the offline helper
+tests from the repository root with `python3 -B -m unittest discover -s scripts/research -v` (the PDF test
+is skipped if Poppler is absent).
+
 ## Coverage
 
 There is no generated report to refresh: the JSON in `data/` is the record, and `COVERAGE.md` only says where to look.
