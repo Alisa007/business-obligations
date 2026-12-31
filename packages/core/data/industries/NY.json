@@ -3103,25 +3103,205 @@
     "id": "mass-gathering-permit",
     "title": "Get a mass gathering permit from the Department of Health",
     "category": "permit",
-    "authority": "NYS Department of Health, State district office",
-    "description": "A gathering expected to draw 5,000 or more people over 24 hours or longer needs a permit before it is advertised or held (DOH-3915). Business Express lists a $500 fee.",
-    "sources": ["businessexpres-48d24"],
+    "authority": "Health authority with jurisdiction (New York)",
+    "description": "New York Subpart 7-4 requires a permit before promoting or holding a gathering likely to attract at least 5,000 people and continue for at least 24 continuous hours, excluding a permitted temporary residence operating within its normal scope. Apply to the health authority with jurisdiction on DOH-3915 at least 15 days before advertising and 45 days before the gathering; local requirements may be earlier (Dutchess County requires 60 days before the event; Clinton County requires 90 days before both advertising and the gathering). Confirm the fee with the issuing authority. For the same event subject to Part 7, a separate Part 18 permit is not required, but applicable Part 18 health duties remain.",
+    "sources": [
+      "ny-mass-law",
+      "ny-mass-training",
+      "ny-mass-form",
+      "ny-mass-dutchess",
+      "ny-part18",
+      "ny-mass-reg",
+      "ny-mass-clinton"
+    ],
     "appliesWhen": {
-      "field": "naics",
-      "op": "startsWith",
-      "value": ["711310", "711320", "713990"]
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-mass-gathering-organizer", "ny-part18-part7-same-event-organizer"]
     },
     "schedule": {
       "frequency": "per_event"
     },
-    "fee": {
-      "basis": "flat",
-      "amount": 500
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-permit",
+    "title": "Get the New York Part 18 public-function permit",
+    "category": "permit",
+    "authority": "New York State Department of Health",
+    "description": "For a scheduled or advertised event open to the public likely to attract at least 5,000 people at any one time, the owner or lessor and the promoter or holder must apply jointly to the competent permit official (NYSDOH or the designated local health authority) before advertising or holding it. A day of a planned multi-day series below that threshold is excluded. Section 18.3(b) requires filing at least 5 days before advertising and 30 days before the first event day; DOH-44 says 15 days before the event, so use the stricter 30-day rule and confirm with NYSDOH. Local deadlines can be earlier; Clinton County requires 60 days before both advertising and the event. Submit an EMS operational plan and requested supplemental materials, plus the crowd-control plan if required by Chapter 288 of 1988. Post the issued permit in the medical unit or function office and observe its specified validity. No separate permit for the same event subject to Part 7.",
+    "sources": [
+      "ny-part18",
+      "ny-part18-forms",
+      "ny-part18-application",
+      "ny-mass-dutchess",
+      "ny-mass-clinton"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part18-public-function-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
     },
     "verified": {
-      "on": "2026-10-16"
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-medical-staffing",
+    "title": "Arrange the required on-site emergency medical staffing",
+    "category": "recordkeeping",
+    "authority": "New York State Department of Health",
+    "description": "Under 18.4(a), 5,000–15,000 attendees require one staffed medical facility, at least two EMTs, one ambulance with at least one EMT and a physician available within 15 minutes; 15,001–30,000 require two facilities each with two EMTs, one staffed ambulance and a physician available within 15 minutes. For 30,001–50,000, two such facilities and two staffed ambulances are required, plus an onsite physician; over 50,000 require three staffed ambulances, with two facilities and onsite physician. Provide written notification to local police, fire, municipal and EMS officials for the first three tiers; over 50,000 requires the written public-safety/EMS impact statement with relevant officials' comments. Approved changes are separate.",
+    "sources": ["ny-part18"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part18-public-function-organizer", "ny-part18-part7-same-event-organizer"]
     },
-    "exemptions": ["Events under 5,000 people or shorter than 24 hours"]
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-medical-facility",
+    "title": "Equip and identify the event emergency health care facility",
+    "category": "recordkeeping",
+    "authority": "New York State Department of Health",
+    "description": "Each required medical facility must meet 18.2: shelter, suitable lighting, cots or litters, specified patient transfer, resuscitation, oxygen, suction, immobilization and dressing supplies, potable water and two-way radio or telephone to an outside medical facility. Consult the complete official inventory with the EMS provider. Identify it with a visible sign and maintain a safe temperature. A certified, equipped ambulance used as the facility must stay onsite except during patient transport.",
+    "sources": ["ny-part18"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part18-public-function-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-medical-adjustments",
+    "title": "Obtain approval for changes to event medical arrangements",
+    "category": "permit",
+    "authority": "New York State Department of Health",
+    "description": "Under 18.4(b), staffing or facility changes and substitution for the first-tier onsite ambulance require the permit official's approval. Advanced life support may substitute for a physician only with approval and qualifying service under 18.4(e); confirm the currently accepted service level with NYSDOH. Supply additional EMS personnel, ambulances, equipment and supplies when required for the event's setting, access or conditions under 18.4(c). Do not self-authorize a reduction.",
+    "sources": ["ny-part18"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part18-public-function-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-incident-records",
+    "title": "Keep event medical incident records for seven years",
+    "category": "recordkeeping",
+    "authority": "New York State Department of Health",
+    "description": "Section 18.4(d) requires a chronological medical incident log and an individual record for every patient receiving emergency treatment on the prescribed forms (see DOH-2342 and current EMS forms). The function sponsor must retain the log and copies of reports for seven years and make them available to NYSDOH on request.",
+    "sources": ["ny-part18", "ny-part18-forms"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part18-public-function-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-event-report",
+    "title": "Complete the required post-event medical report",
+    "category": "filing",
+    "authority": "New York State Department of Health",
+    "description": "An operator holding a Part 18 permit must send DOH-2332 to the Department of Health regional EMS office within five days after each event, including every individual event under a seasonal permit. For an event covered solely under a Part 7 permit, confirm the post-event report required by its authority; Section 18.4(f) requires reports as directed. Do not assume a universal calendar date.",
+    "sources": ["ny-part18", "ny-part18-report"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part18-public-function-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-unexpected-attendance",
+    "title": "Increase health resources when attendance exceeds estimates",
+    "category": "recordkeeping",
+    "authority": "New York State Department of Health",
+    "description": "Under 18.6, if actual attendance is more than 20% above the estimate used to determine supplies, equipment and staffing, the permit holder must immediately provide the additional sanitary facilities, medical equipment, supplies and staff required. Plan for this contingency with the issuing authority.",
+    "sources": ["ny-part18"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part18-public-function-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "mass-gathering-health-plans",
+    "title": "Submit mass-gathering health and engineering plans",
+    "category": "recordkeeping",
+    "authority": "Health authority with jurisdiction (New York)",
+    "description": "Under Subpart 7-4, submit the plans, reports and specifications required by the permit official, including the engineering report and arrangements for potable water, sanitation, drainage, toilets, refuse, sleeping areas, food, medical facilities and fire protection. Construct and make water and sewage facilities operational at least 48 hours before the first gathering day. Confirm local submission and approval procedures with the health authority.",
+    "sources": ["ny-mass-dutchess", "ny-mass-training", "ny-mass-reg", "ny-mass-engineering"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-mass-gathering-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-crowd-control",
+    "title": "File the crowd-control plan for a covered assembly venue",
+    "category": "filing",
+    "authority": "New York State Emergency Management Office and local authorities",
+    "description": "Labor Law 475 applies to specified venues with occupancy capacity at least 5,000: sporting venues and defined live amplified rock or rap concert venues, excluding the listed religious, association, library and school facilities. The operator (primary tenant or responsible manager, owner if none ascertainable) must prepare and file the statutory plan, including applicable alcohol-control programs. For a new venue or existing venue first used for a covered event, file with the State Emergency Management Office 30 days before it, and also file with local police/fire and the responsible state or county law-enforcement agency; governmental own-service cases have a consultation rule. This is not a crowd plan requirement for every event or merely a general attendance threshold.",
+    "sources": ["ny-crowd-law"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-labor-475-covered-assembly-operator"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
   },
   {
     "id": "nyc-doh-barber-shop-permit",

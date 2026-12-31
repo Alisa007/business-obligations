@@ -46,6 +46,8 @@ const californiaGarmentIds = new Set([
   "ca.calgold-new-garment-manufacturers-and-contractors",
 ]);
 
+const isNewYorkPublicEventDuty = (id: string) => /^(?:ny\.mass-gathering-|ny\.public-function-)/.test(id);
+
 const isNewYorkTemporaryResidenceDuty = (id: string) => id.startsWith("ny.temporary-residence-");
 
 /** State industry items matched by NAICS or an explicit regulated activity (see data/industries/). */
@@ -71,7 +73,8 @@ const naicsLicences: Rule = {
         it.id === "ca.alcohol-license" ||
         californiaBarLicenseIds.has(it.id) ||
         californiaGarmentIds.has(it.id) ||
-        isNewYorkTemporaryResidenceDuty(it.id),
+        isNewYorkTemporaryResidenceDuty(it.id) ||
+        isNewYorkPublicEventDuty(it.id),
     ),
   items: (p) =>
     applicable(INDUSTRY_ITEMS[p.state] ?? [], p)
@@ -81,7 +84,8 @@ const naicsLicences: Rule = {
           it.id === "ca.alcohol-license" ||
           californiaBarLicenseIds.has(it.id) ||
           californiaGarmentIds.has(it.id) ||
-          isNewYorkTemporaryResidenceDuty(it.id),
+          isNewYorkTemporaryResidenceDuty(it.id) ||
+          isNewYorkPublicEventDuty(it.id),
       )
       .map((it) => ({
         title: it.title,
@@ -93,8 +97,9 @@ const naicsLicences: Rule = {
         ...draftSchedule(it),
         url: it.url ? [...it.url] : undefined,
         ...extras(it, undefined, p),
-        reason:
-          it.id === "ny.temporary-residence-eligibility-check"
+        reason: isNewYorkPublicEventDuty(it.id)
+          ? "The business reported a covered New York event or assembly role"
+          : it.id === "ny.temporary-residence-eligibility-check"
             ? "The business reported a lodging activity or classification"
             : isNewYorkTemporaryResidenceDuty(it.id)
               ? "The business reported a confirmed covered New York temporary residence role"
