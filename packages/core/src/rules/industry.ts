@@ -46,6 +46,8 @@ const californiaGarmentIds = new Set([
   "ca.calgold-new-garment-manufacturers-and-contractors",
 ]);
 
+const isNewYorkTemporaryResidenceDuty = (id: string) => id.startsWith("ny.temporary-residence-");
+
 /** State industry items matched by NAICS or an explicit regulated activity (see data/industries/). */
 const naicsLicences: Rule = {
   id: "industry.naics-licences",
@@ -68,7 +70,8 @@ const naicsLicences: Rule = {
         p.naics ||
         it.id === "ca.alcohol-license" ||
         californiaBarLicenseIds.has(it.id) ||
-        californiaGarmentIds.has(it.id),
+        californiaGarmentIds.has(it.id) ||
+        isNewYorkTemporaryResidenceDuty(it.id),
     ),
   items: (p) =>
     applicable(INDUSTRY_ITEMS[p.state] ?? [], p)
@@ -77,7 +80,8 @@ const naicsLicences: Rule = {
           p.naics ||
           it.id === "ca.alcohol-license" ||
           californiaBarLicenseIds.has(it.id) ||
-          californiaGarmentIds.has(it.id),
+          californiaGarmentIds.has(it.id) ||
+          isNewYorkTemporaryResidenceDuty(it.id),
       )
       .map((it) => ({
         title: it.title,
@@ -90,13 +94,19 @@ const naicsLicences: Rule = {
         url: it.url ? [...it.url] : undefined,
         ...extras(it, undefined, p),
         reason:
-          it.id === "ca.alcohol-license"
-            ? `Alcohol activity is ${p.alcoholActivity}`
-            : californiaBarLicenseIds.has(it.id) && (!p.naics || !matchedNaicsPrefix(it.appliesWhen, p.naics))
-              ? "The business reported a covered automotive activity"
-              : californiaGarmentIds.has(it.id) && (!p.naics || !matchedNaicsPrefix(it.appliesWhen, p.naics))
-                ? "The business reported a covered garment activity"
-                : `The business's NAICS code ${p.naics} falls under ${matchedNaicsPrefix(it.appliesWhen, p.naics!) ?? p.naics!}`,
+          it.id === "ny.temporary-residence-eligibility-check"
+            ? "The business reported a lodging activity or classification"
+            : isNewYorkTemporaryResidenceDuty(it.id)
+              ? "The business reported a confirmed covered New York temporary residence role"
+              : it.id === "ca.alcohol-license"
+                ? `Alcohol activity is ${p.alcoholActivity}`
+                : californiaBarLicenseIds.has(it.id) &&
+                    (!p.naics || !matchedNaicsPrefix(it.appliesWhen, p.naics))
+                  ? "The business reported a covered automotive activity"
+                  : californiaGarmentIds.has(it.id) &&
+                      (!p.naics || !matchedNaicsPrefix(it.appliesWhen, p.naics))
+                    ? "The business reported a covered garment activity"
+                    : `The business's NAICS code ${p.naics} falls under ${matchedNaicsPrefix(it.appliesWhen, p.naics!) ?? p.naics!}`,
       })),
 };
 
@@ -176,6 +186,7 @@ export const industryRules: Rule[] = [
             ...(californiaIndependentFoodOffice(p) ||
             (isBerkeleyCityFoodLocation(p) && matchesCaliforniaFixedFoodProfile(p)) ||
             pennsylvaniaMunicipalFoodOffice(p) ||
+            (p.state === "NY" && p.activities?.includes("ny-part7-1-confirmed-integrated-food-only")) ||
             hasMichiganCountyLicense
               ? []
               : [

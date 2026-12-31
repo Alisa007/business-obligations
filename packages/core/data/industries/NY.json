@@ -6366,20 +6366,272 @@
     "title": "Obtain a permit to operate a New York hotel, motel or cabin colony",
     "category": "permit",
     "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
-    "description": "A hotel, motel or cabin colony needs a permit from the permit-issuing health official for up to three years. It cannot be transferred and expires when the operator changes, and must be posted. The regulation asks for the application 60 days before operation while the state form says 30, so confirm the lead time locally.",
-    "sources": ["regs-5a920"],
+    "description": "For a confirmed covered temporary residence under 10 NYCRR 7-1.2, apply on the department form to the permit official at least 60 days before starting operations, existing permit expiry, or changing name, owner or operator. DOH-3915 says 30 days; follow the stricter regulation and confirm local rules. New construction requires the local certificate of occupancy. Permit duration is at most three years, not transferable; it expires on operator change or specified expiry. Post it conspicuously and allow health inspection access. Apply anew before reopening after revocation.",
+    "sources": [
+      "ny-temp-residence-sanitary-code",
+      "regs-5a920",
+      "ny-temp-residence-application",
+      "ny-temp-residence-saratoga"
+    ],
     "appliesWhen": {
-      "field": "naics",
-      "op": "startsWith",
-      "value": ["721110", "721191", "721199", "721310"]
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ny-part7-1-confirmed-temporary-residence",
+        "ny-part7-1-confirmed-integrated-amenities",
+        "ny-part7-1-confirmed-construction",
+        "ny-part7-1-confirmed-noncontinuous-water",
+        "ny-part7-1-confirmed-integrated-food-only"
+      ]
     },
     "schedule": {
       "frequency": "ongoing"
     },
     "verified": {
-      "on": "2026-10-16"
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-eligibility-check",
+    "title": "Check whether the New York temporary-residence health permit applies",
+    "category": "permit",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Section 7-1.2 generally covers overnight facilities occupied by or maintained for at least 11 people. Exclusions include portions used as the same person's domicile for over 180 consecutive days (except worker housing); hotels/motels in a city of at least 125,000 with all public water and public sewer; single unaffiliated unit rented in its entirety for common group use; owner/family-occupied portions; under 60 cumulative hours in a year; specified care, school, shelter and hospice facilities; and Commissioner determinations. Children's camps, campgrounds, mass gatherings, migrant farmworker housing and mobile-home parks have separate rules. Confirm the actual occupancy, utilities, municipality and exclusions. A different local threshold may apply (Niagara County's current page states 10 or more and a 30-day application; state rules say 11 and 60). Do not infer coverage from NAICS. For a covered facility, allow the state's 60-day application period and confirm local timing.",
+    "sources": [
+      "ny-temp-residence-sanitary-code",
+      "ny-temp-residence-saratoga",
+      "ny-temp-residence-dataset",
+      "ny-temp-residence-niagara",
+      "ny-temp-residence-application"
+    ],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["721110", "721191", "721199", "721310"]
+        },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": ["hotel", "commercial-lodging", "lodging"]
+        }
+      ]
     },
-    "renewal": "At least every three years"
+    "unless": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ny-part7-1-confirmed-temporary-residence",
+        "ny-part7-1-confirmed-integrated-amenities",
+        "ny-part7-1-confirmed-construction",
+        "ny-part7-1-confirmed-noncontinuous-water",
+        "ny-part7-1-confirmed-excluded-residence",
+        "ny-part7-1-confirmed-integrated-food-only"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31",
+      "level": "check"
+    }
+  },
+  {
+    "id": "temporary-residence-integrated-permit",
+    "title": "Confirm included lodging food and recreational facilities",
+    "category": "permit",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.3(h), a swimming pool, bathing beach, recreational spray ground or food service establishment operated as part of a permitted temporary residence does not require a separate health permit under this Subpart; applicable operating standards and inspections still apply. A children's camp requires its own permit. Confirm the local health authority's integrated permit and any separately regulated or independent operation; do not assume all business licenses are waived.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-integrated-amenities", "ny-part7-1-confirmed-integrated-food-only"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-manager",
+    "title": "Designate the responsible lodging facility manager",
+    "category": "recordkeeping",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.5(a)–(b), appoint an individual acceptable to the permit official to maintain the property and respond to life, safety and health matters. The person must be onsite or available whenever occupied or open for occupancy. Post their telephone number or other contact method where occupants can readily access it.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ny-part7-1-confirmed-temporary-residence",
+        "ny-part7-1-confirmed-integrated-amenities",
+        "ny-part7-1-confirmed-construction",
+        "ny-part7-1-confirmed-noncontinuous-water",
+        "ny-part7-1-confirmed-integrated-food-only"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-health-incidents",
+    "title": "Report specified lodging incidents within 24 hours",
+    "category": "filing",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.5(c), notify the permit official within 24 hours after learning of covered aquatic-facility injuries or illnesses, suspected potable-water quantity or quality hazards, suspected food- or water-borne illness originating at the residence, carbon monoxide-related illness, or fires reported or called in to a fire or police department. Observe any additional shorter deadlines under other applicable laws.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ny-part7-1-confirmed-temporary-residence",
+        "ny-part7-1-confirmed-integrated-amenities",
+        "ny-part7-1-confirmed-construction",
+        "ny-part7-1-confirmed-noncontinuous-water",
+        "ny-part7-1-confirmed-integrated-food-only"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-construction-notice",
+    "title": "Notify the health authority 60 days before lodging construction",
+    "category": "filing",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.7(a), notify the permit official at least 60 days before starting construction to modify a covered temporary residence or develop or convert a property into one. Use the acceptable notice form, supplying property name/address, brief project description and notifier contact details. This is separate from the 60-day operating-permit application.",
+    "sources": ["ny-temp-residence-sanitary-code", "ny-temp-residence-nassau"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-construction"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-construction-compliance",
+    "title": "Keep lodging construction approvals available for health review",
+    "category": "recordkeeping",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.7(b), new construction, alterations, additions, improvements and occupancy changes must meet applicable building requirements. Keep building permits, certificate of occupancy or compliance, and approved plans available for the health official. If required, submit the fire-safety construction compliance certificate signed by a New York licensed engineer or registered architect before permit issuance or occupancy of the new or modified facilities.",
+    "sources": ["ny-temp-residence-sanitary-code", "ny-temp-residence-nassau"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-construction"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-health-hazard-closure",
+    "title": "Respect lodging public-health closure notices and appeal rights",
+    "category": "recordkeeping",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.4, do not operate a facility ordered closed or use a portion placarded for a public-health hazard until cleared. Do not conceal, alter or remove a placard without authorization. The authority must afford an opportunity to be heard within 15 days after placarding; notify it when the hazard is corrected for inspection within two working days of notice. Only the authority's verification clears the placard. Under 7-1.3(d), permit denial, suspension or revocation has appeal rights, with temporary suspension possible for a hazard pending hearing.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ny-part7-1-confirmed-temporary-residence",
+        "ny-part7-1-confirmed-integrated-amenities",
+        "ny-part7-1-confirmed-construction",
+        "ny-part7-1-confirmed-noncontinuous-water",
+        "ny-part7-1-confirmed-integrated-food-only"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-variance-waiver",
+    "title": "Request any lodging sanitation variance or waiver in writing",
+    "category": "permit",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.6, request a variance in writing for an identified rule if immediate compliance presents practical hardship and public health remains protected; approval is discretionary for at most one year. A waiver for alternative arrangements must demonstrate equivalent health and safety protection and follows NYSDOH recommendation; it lasts until revoked or operator change. Follow all approval conditions, and do not assume approval before it is granted.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ny-part7-1-confirmed-temporary-residence",
+        "ny-part7-1-confirmed-integrated-amenities",
+        "ny-part7-1-confirmed-construction",
+        "ny-part7-1-confirmed-noncontinuous-water",
+        "ny-part7-1-confirmed-integrated-food-only"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-seasonal-water-startup",
+    "title": "Complete lodging water-system startup before seasonal occupancy",
+    "category": "recordkeeping",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.9(b), at least 15 days before the yearly occupancy using a non-continuously used onsite potable-water system or a non-continuously used distribution system supplied by an offsite public system, arrange the required main disinfection, flushing, residual checks and bacteriological sampling from each source at representative points, using a NYSDOH-certified laboratory. Have the water system serviced by qualified personnel under the official requirements and obtain authorization for any alternative disinfection method.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-noncontinuous-water"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-water-results",
+    "title": "Submit lodging water analysis and urgent positive results",
+    "category": "filing",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.9(b)(4), promptly report a positive total-coliform or E. coli result to the permit official no later than 24 hours after laboratory notification. Submit pre-operational water test reports before permit issuance and other required or ordered reports within 10 days after the end of a quarter in which samples were taken. The actual sampling/reporting dates depend on the water system and tests; confirm all applicable public-water obligations.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-noncontinuous-water"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
   },
   {
     "id": "omh-operating-certificate",
