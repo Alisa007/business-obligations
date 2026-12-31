@@ -186,7 +186,9 @@ export const industryRules: Rule[] = [
             ...(californiaIndependentFoodOffice(p) ||
             (isBerkeleyCityFoodLocation(p) && matchesCaliforniaFixedFoodProfile(p)) ||
             pennsylvaniaMunicipalFoodOffice(p) ||
-            (p.state === "NY" && p.activities?.includes("ny-part7-1-confirmed-integrated-food-only")) ||
+            (p.state === "NY" &&
+              (p.activities?.includes("ny-part7-1-confirmed-integrated-food-only") ||
+                p.activities?.includes("ny-part7-1-confirmed-independent-food-vendor"))) ||
             hasMichiganCountyLicense
               ? []
               : [
