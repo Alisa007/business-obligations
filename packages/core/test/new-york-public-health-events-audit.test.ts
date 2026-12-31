@@ -90,6 +90,86 @@ const cases = [
     "La Ley Laboral 475 se aplica a determinados recintos con capacidad de al menos 5.000 personas: recintos deportivos y recintos definidos de conciertos en directo de rock o rap amplificado, salvo las instalaciones religiosas, de asociaciones, bibliotecas y escuelas enumeradas. El operador (arrendatario principal o responsable de gestión, o propietario si no se identifica operador) debe preparar y presentar el plan legal, incluidos los programas aplicables de control de alcohol. Para un recinto nuevo o usado por primera vez para un evento cubierto, preséntalo a la Oficina Estatal de Gestión de Emergencias 30 días antes, y también a la policía y bomberos locales y a la autoridad policial estatal o del condado responsable; los organismos públicos con servicios propios tienen una regla de consulta. No es un requisito de plan para cualquier evento ni un mero umbral de asistencia.",
     ["venue"],
   ],
+  [
+    "mass-gathering-child-supervision",
+    "Arrange onsite adult supervision for unaccompanied children",
+    "Organiza supervisión adulta presencial para menores no acompañados",
+    "Section 7-4.3(b) requires competent, adequate adult supervision for children under 16 who attend a covered mass gathering without an adult. Provide supervisors physically present at the property whenever such children attend.",
+    "La sección 7-4.3(b) exige supervisión adulta competente y suficiente para menores de 16 años que asistan a una concentración masiva cubierta sin un adulto. Proporciona supervisores físicamente presentes en el recinto cuando asistan dichos menores.",
+    ["mass", "both"],
+  ],
+  [
+    "mass-gathering-general-medical-care",
+    "Arrange medical and nursing care for the mass gathering",
+    "Organiza atención médica y de enfermería para la concentración masiva",
+    "Under Subpart 7-4.3(c) and (n), arrange adequate medical and nursing care onsite or readily available, even when the event is not separately a Part 18 public function. Apply the Part 18 medical rules where applicable; local rules can also extend them (Clinton County requires Part 18 compliance for its mass gatherings). Confirm the actual local EMS arrangements; do not treat a Part 7 permit as a medical coverage exemption.",
+    "Según la Subparte 7-4.3(c) y (n), organiza atención médica y de enfermería suficiente en el lugar o fácilmente disponible, aunque el evento no sea por separado una función pública de la Parte 18. Aplica las reglas médicas de la Parte 18 cuando correspondan; la normativa local también puede ampliarlas (el condado de Clinton exige cumplir la Parte 18 en sus concentraciones masivas). Confirma los servicios locales de emergencia que correspondan; un permiso de la Parte 7 no exime de la cobertura médica.",
+    ["mass"],
+  ],
+  [
+    "mass-gathering-responsible-manager",
+    "Designate a mass-gathering facility manager",
+    "Designa una persona responsable de las instalaciones de la concentración",
+    "Under 7-4.3(d), the permit holder must appoint an individual acceptable to the issuing official to maintain the facilities and respond adequately to life, safety and health issues. The person must be at or available to the property whenever it is occupied or open for occupancy.",
+    "Según 7-4.3(d), el titular del permiso debe designar a una persona aceptada por la autoridad emisora para mantener las instalaciones y responder adecuadamente ante problemas de vida, seguridad y salud. Debe estar en el recinto o disponible para él siempre que esté ocupado o abierto a la ocupación.",
+    ["mass", "both"],
+  ],
+  [
+    "mass-gathering-site-directory",
+    "Provide each attendee a site directory and facility signs",
+    "Proporciona a cada asistente un mapa del recinto y señales de las instalaciones",
+    "Section 7-4.3(g) requires providing every attendee a site map identifying all facilities, and adequate signs directing people to those facilities. This is an ongoing site operation requirement, separate from the engineering plan submitted for approval.",
+    "La sección 7-4.3(g) exige proporcionar a cada asistente un mapa del recinto que identifique todas las instalaciones, así como señales adecuadas para localizarlas. Es un requisito operativo del recinto, separado del plano de ingeniería presentado para aprobación.",
+    ["mass", "both"],
+  ],
+  [
+    "mass-gathering-area-lighting",
+    "Light sanitary facilities and pedestrian service areas",
+    "Ilumina las instalaciones sanitarias y zonas peatonales de servicio",
+    "Provide sufficient lighting in toilet areas, service areas and walkways throughout the covered gathering under 7-4.3(i); confirm lighting arrangements with the local health authority.",
+    "Proporciona iluminación suficiente en las zonas de aseos, áreas de servicio y vías peatonales durante toda la concentración cubierta conforme a 7-4.3(i); confirma las condiciones de iluminación con la autoridad sanitaria local.",
+    ["mass", "both"],
+  ],
+  [
+    "mass-gathering-maintenance-staff",
+    "Provide approved maintenance and internal security staffing",
+    "Proporciona personal aprobado de mantenimiento y seguridad interna",
+    "Section 7-4.3(j) requires maintenance and internal security personnel acceptable to the permit official to ensure facilities operate properly. Follow the approved attendance-control and security plan rather than admitting more people than approved, and provide the personnel specified by the authority.",
+    "La sección 7-4.3(j) exige personal de mantenimiento y seguridad interna aceptado por la autoridad emisora para asegurar el funcionamiento adecuado de las instalaciones. Cumple el plan aprobado de control de asistencia y seguridad sin admitir más personas de las autorizadas y proporciona el personal especificado por la autoridad.",
+    ["mass", "both"],
+  ],
+  [
+    "mass-gathering-area-capacity",
+    "Calculate the mass-gathering capacity and separate camping area",
+    "Calcula la capacidad de la concentración y el área de acampada separada",
+    "The engineering report under 7-4.7 must identify total permissible people (including performers, staff and audience) based on at least 50 square feet of usable net assembly area per person, plus separate camping space of at least 50 square feet per person for half of the population. Section 7-4.3(h) requires separate overnight camping areas. Obtain the authority's approval and comply with any lower applicable occupancy limit.",
+    "El informe de ingeniería según 7-4.7 debe identificar el total de personas permitido (incluidos artistas, personal y público), sobre la base de al menos 50 pies cuadrados de área neta utilizable por persona, más una zona de acampada separada de al menos 50 pies cuadrados por persona para la mitad de la población. La sección 7-4.3(h) exige zonas de acampada nocturna separadas. Obtén la aprobación de la autoridad y cumple cualquier límite de ocupación aplicable más bajo.",
+    ["mass", "both"],
+  ],
+  [
+    "mass-gathering-material-storage",
+    "Prevent prohibited flammable-material storage at the gathering",
+    "Evita el almacenamiento prohibido de materiales inflamables en la concentración",
+    "Under 7-4.3(l), the organizer must arrange that no flammable or volatile liquids or materials are stored in or next to the gathering area, and that adequate firefighting equipment is available. Confirm approved operational arrangements with the permit authority and fire officials; other fire-code obligations remain separate.",
+    "Según 7-4.3(l), el organizador debe disponer que no se almacenen líquidos o materiales inflamables o volátiles en el área de concentración ni junto a ella y que haya equipo suficiente de extinción de incendios. Confirma las condiciones operativas aprobadas con la autoridad emisora y los bomberos; otras obligaciones del código de incendios son independientes.",
+    ["mass", "both"],
+  ],
+  [
+    "mass-gathering-permit-availability",
+    "Keep the mass-gathering permit accessible and comply with inspections",
+    "Mantén accesible el permiso de la concentración y permite inspecciones",
+    "Post the Part 7 permit or retain it on file and provide it when requested under 7-4.2(e). Comply with all conditions and allow the issuing official or representative reasonable-time entry to verify compliance under 7-4.3(e). These post-issuance duties apply to the operator, separate from the original application.",
+    "Exhibe el permiso de la Parte 7 o consérvalo archivado y facilítalo cuando se solicite conforme a 7-4.2(e). Cumple todas las condiciones y permite el acceso de la autoridad emisora o su representante en horas razonables para verificar el cumplimiento según 7-4.3(e). Estas obligaciones posteriores a la emisión corresponden al operador y son independientes de la solicitud inicial.",
+    ["mass", "both"],
+  ],
+  [
+    "mass-gathering-toilet-capacity",
+    "Size toilets and handwashing facilities for the gathering",
+    "Dimensiona los aseos y lavamanos para la concentración",
+    "The engineering report under 7-4.7(e) must document toilet and handwashing locations and facilities adequate for anticipated demand: no more than 100 people per toilet seat and 750 per handwashing facility, with half of the male toilets urinals. Include rental and servicing contracts and evidence of protection of surface and groundwater; confirm any stricter local rule or approved alternative.",
+    "El informe de ingeniería según 7-4.7(e) debe documentar ubicación e instalaciones de aseos y lavamanos suficientes para la demanda prevista: no más de 100 personas por asiento de inodoro y 750 por lavamanos, y la mitad de los aseos masculinos deben ser urinarios. Incluye contratos de alquiler y mantenimiento y pruebas de protección del agua superficial y subterránea; confirma cualquier regla local más estricta o alternativa aprobada.",
+    ["mass", "both"],
+  ],
 ] as const;
 const titles = cases.map((r) => r[1]);
 const profile = (...roles: Role[]): BusinessProfile => ({
@@ -152,7 +232,7 @@ it("uses separate event roles; same event does not duplicate the Part 18 permit"
       .map((r) => r[1])
       .sort(),
   );
-  expect(matching(profile("public", "mass"))).toHaveLength(9);
+  expect(matching(profile("public", "mass"))).toHaveLength(19);
   expect(matching(profile("venue"))).toHaveLength(1);
   expect(matching(profile())).toHaveLength(0);
   expect(matching({ ...profile(), naics: "711320", activities: ["event-organizer"] })).toHaveLength(0);
@@ -168,13 +248,13 @@ it("uses separate event roles; same event does not duplicate the Part 18 permit"
       multistate: [{ state: "NY", salesUsd: 500000 }],
     }),
   ).toHaveLength(0);
-  expect(matching({ ...profile("both"), city: "New York", county: "New York" })).toHaveLength(8);
+  expect(matching({ ...profile("both"), city: "New York", county: "New York" })).toHaveLength(17);
   expect(matching({ ...profile("public"), city: "Buffalo", county: "Erie" })).toHaveLength(7);
 });
 
 it("does not turn event-relative deadlines into dated calendar entries", () => {
   const ids = new Set(matching(profile("public", "mass", "venue")).map((i) => i.id));
-  expect(ids.size).toBe(10);
+  expect(ids.size).toBe(20);
   const cal = buildCalendar(profile("public", "mass", "venue"), {
     from: "2026-12-31",
     to: "2030-12-31",
