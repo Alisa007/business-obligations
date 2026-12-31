@@ -641,7 +641,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "Fees vary by operation category; the county packet shows a mobile license at $161 for low risk and $294 for high risk."
+          "note": "The 2025 mobile packet lists $161 low risk and $294 high risk; confirm 2027 fees."
         },
         "penalty": {
           "basis": "percent",
@@ -649,7 +649,7 @@
           "note": "Ohio law requires a 25% penalty of the renewal fee when operating after the deadline."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -731,7 +731,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "The 2026 schedule lists totals of $257-$661 for commercial facilities under 25,000 square feet, $361-$1,357 for larger commercial facilities, $118-$208 for mobiles, and $85 for temporary events.",
+          "note": "2026 commercial <25,000 sq.ft. $257–$661, >25,000 sq.ft. $361–$1,357; mobile $118–$208, temporary $85/event, vending $29; plan review $225–$450 (+$250–$500 expedited).",
           "min": 29,
           "max": 1357
         },
@@ -741,7 +741,7 @@
           "note": "Ohio law requires a 25% penalty of the renewal fee when the fee is late or the operation continues after the deadline."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -776,7 +776,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "2026 mobile fees total $103.06 for low risk or $178.12 for regular mobile; other categories vary.",
+          "note": "2026 mobile $103.06 low risk/$178.12 regular; other license fees vary. New/remodel plan review 30% of local fee.",
           "min": 36.33,
           "max": 1269.52
         },
@@ -788,7 +788,7 @@
           }
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -1319,19 +1319,15 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "The published Greene County schedule lists risk- and facility-size-based license fees of $253-$1,334, plus a $350 commercial plan-review fee where applicable.",
-          "min": 253,
-          "max": 1334
+          "note": "Older guide: license $253–$1,334; confirm current fees. Commercial fixed plan review $400; mobile review free."
         },
         "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
+          "basis": "percent",
+          "rate": 25,
+          "note": "25% of the local fee for late renewal."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -2326,7 +2322,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "2026 mobile fees total $118 for low risk or $208 for high risk; other categories vary.",
+          "note": "2026 mobile fees total $118 for low risk or $208 for high risk; other fees vary. Plan review 50% of local fee new/25% remodel.",
           "min": 24.81,
           "max": 923
         },
@@ -2336,7 +2332,7 @@
           "note": "25% of the local fee for late renewal."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -2418,17 +2414,15 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "Miami County license fees vary by Ohio risk category and operation type; plan review is 50% of the county license fee. A mandatory 25% penalty applies to renewal fees after the deadline."
+          "note": "2026 fixed $239–$1,249; separate plan review $100–$500 by size/risk, not annual. 25% local late fee."
         },
         "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
+          "basis": "percent",
+          "rate": 25,
+          "note": "25% of the local fee for late renewal."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -3372,12 +3366,32 @@
         "title": "Obtain and renew a Trumbull County food license",
         "category": "license",
         "authority": "Trumbull County Combined Health District",
-        "description": "Food businesses operating in Trumbull County must obtain the applicable food service or retail food establishment license before operating; the local health district issues the license under Ohio food-safety rules.",
+        "description": "Outside the city of Warren, obtain the Trumbull County food service or retail food license before operating.",
         "sources": ["tcchd-1e58e", "codes-4969d", "oh-food-service-renewal", "oh-retail-food-renewal"],
         "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food-service"]
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-service"]
+            },
+            {
+              "not": {
+                "all": [
+                  {
+                    "field": "city",
+                    "op": "==",
+                    "value": "Warren"
+                  },
+                  {
+                    "field": "inUnincorporatedArea",
+                    "op": "!=",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          ]
         },
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
@@ -3387,14 +3401,12 @@
           "note": "Fees depend on the food operation and risk category."
         },
         "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
+          "basis": "percent",
+          "rate": 25,
+          "note": "25% of the local fee for late renewal."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -3413,7 +3425,13 @@
         "category": "license",
         "authority": "Tuscarawas County Health Department",
         "description": "Food service operations and retail food establishments operating in Tuscarawas County must obtain the applicable annual license before operating and renew it by March 1 or before seasonal/mobile operations begin.",
-        "sources": ["tchdnow-92d75", "codes-4969d", "oh-food-service-renewal", "oh-retail-food-renewal"],
+        "sources": [
+          "tchdnow-92d75",
+          "tchdnow-2027-food-fees",
+          "codes-4969d",
+          "oh-food-service-renewal",
+          "oh-retail-food-renewal"
+        ],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
@@ -3424,9 +3442,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "2026 fees vary by risk level, square footage, mobile/temporary status, and plan review.",
-          "min": 26.58,
-          "max": 1543
+          "note": "2027 local fixed $295–$1,764; mobile $150–$300, vending $21, plus applicable state fees; temporary $60–$120/event; review $500–$750 (+$1,000 expedited)."
         },
         "penalty": {
           "basis": "percent",
@@ -3434,7 +3450,7 @@
           "note": "25% of the local fee for late renewal."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -3590,7 +3606,7 @@
         "title": "Obtain and renew a Warren County food license",
         "category": "license",
         "authority": "Warren County Health District",
-        "description": "Food service operations in Warren County must obtain the applicable annual license; the county publishes risk-based fees and assesses a late fee of 25% of the local fee after March 1.",
+        "description": "Food service and retail food businesses in Warren County need the annual license; 2027 risk-based fees apply, with a 25% local late fee after March 1.",
         "sources": ["warrencohealth-61063", "oh-food-service-renewal", "oh-retail-food-renewal"],
         "appliesWhen": {
           "field": "activities",
@@ -3602,8 +3618,8 @@
         },
         "fee": {
           "basis": "varies",
-          "min": 17.65,
-          "max": 1203
+          "min": 17.95,
+          "max": 1328
         },
         "penalty": {
           "basis": "percent",
@@ -3611,7 +3627,7 @@
           "note": "25% of the local fee for applications and payment postmarked after March 1."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -3629,34 +3645,55 @@
         "title": "Obtain and renew a Washington County food license",
         "category": "license",
         "authority": "Washington County Health Department",
-        "description": "Food service operations and retail food establishments operating in Washington County must obtain the applicable Ohio food license and comply with county health department application, inspection, and fee requirements.",
+        "description": "Outside the cities of Marietta and Belpre, obtain the county food license and comply with application, inspection and fee requirements.",
         "sources": [
           "washingtongov-org-677-forms",
+          "washington-food-service-district",
           "codes-4969d",
           "oh-food-service-renewal",
           "oh-retail-food-renewal"
         ],
         "appliesWhen": {
-          "field": "activities",
-          "op": "in",
-          "value": ["food-service"]
+          "all": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["food-service"]
+            },
+            {
+              "not": {
+                "all": [
+                  {
+                    "field": "city",
+                    "op": "in",
+                    "value": ["Marietta", "Belpre"]
+                  },
+                  {
+                    "field": "inUnincorporatedArea",
+                    "op": "!=",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          ]
         },
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=3;BYMONTHDAY=1"
         },
         "fee": {
           "basis": "varies",
-          "note": "Fees vary by operation category and are published in the county environmental fee schedule."
+          "note": "2026 fixed $265–$1,421; $40/day temporary, mobile $112–$196, vending $53.77; fixed plan review $150.",
+          "min": 40,
+          "max": 1421
         },
         "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
+          "basis": "percent",
+          "rate": 25,
+          "note": "25% of the local fee for late renewal."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
