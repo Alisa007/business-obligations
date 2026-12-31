@@ -1029,23 +1029,18 @@
     "counties": ["Rapides"],
     "status": "rules",
     "verified": {
-      "on": "2026-12-10"
+      "on": "2026-12-31"
     },
-    "sources": [
-      "thecityofpinev-94eca",
-      "thecityofpinev-64c41",
-      "thecityofpinev-7ef2c",
-      "thecityofpinev-792ee"
-    ],
+    "sources": ["lataonline-8b554", "la-olt-payment"],
     "idPrefix": "pineville-la",
     "items": [
       {
         "id": "business-license",
         "title": "Obtain the City of Pineville business license",
         "category": "license",
-        "authority": "City of Pineville",
-        "description": "Confirm the work or business address is physically inside the city; a Pineville mailing address alone is not enough. Use the city business-license application and its fee schedule. The city form says licenses are for the calendar year and are purchased annually by January 31; the fee varies with the business and any existing contract.",
-        "sources": ["thecityofpinev-94eca", "thecityofpinev-64c41"],
+        "authority": "Rapides Parish Sales and Use Tax Department",
+        "description": "Confirm the business address is inside Pineville, Louisiana. File the applicable occupational license with the Rapides Parish Sales and Use Tax Department at commencement. Annual licenses are due January 1 and delinquent March 1; use the collector's class-based fee instructions.",
+        "sources": ["lataonline-8b554", "la-olt-payment"],
         "schedule": {
           "frequency": "once"
         },
@@ -1053,57 +1048,10 @@
           "basis": "not_stated"
         },
         "verified": {
-          "on": "2026-12-10"
+          "on": "2026-12-31"
         },
         "obligationType": "business_license",
         "supersedes": ["local.business-license"]
-      },
-      {
-        "id": "employee-license-fee",
-        "title": "Withhold and report the Pineville employee license fee",
-        "category": "filing",
-        "authority": "City of Pineville",
-        "description": "The city’s return applies a 1.5% employee license fee to covered wages for work inside the city. Use the assigned monthly or quarterly reporting period and the city reconciliation form, filed with the fourth-quarter return by January 31 where applicable. This is separate from state withholding and the city business license. Check whether employee work locations and exemptions apply.",
-        "sources": ["thecityofpinev-94eca", "thecityofpinev-7ef2c", "thecityofpinev-c3b4d"],
-        "appliesWhen": {
-          "field": "employeeCount",
-          "op": ">",
-          "value": 0
-        },
-        "schedule": {
-          "frequency": "ongoing"
-        },
-        "penalty": {
-          "basis": "not_stated"
-        },
-        "verified": {
-          "on": "2026-12-10",
-          "level": "page_only"
-        }
-      },
-      {
-        "id": "net-profit-return",
-        "title": "Check the Pineville annual net-profit return",
-        "category": "filing",
-        "authority": "City of Pineville",
-        "description": "Pineville directs for-profit businesses remitting its occupational taxes to also submit an annual net-profit return. The city’s form applies a 1.5% license fee to adjusted net business income allocable to Pineville. Confirm the city allocation, exemptions and applicable due date rather than treating the employee wage return or parish sales return as a substitute.",
-        "sources": ["thecityofpinev-94eca", "thecityofpinev-7ef2c", "thecityofpinev-792ee"],
-        "appliesWhen": {
-          "field": "entityType",
-          "op": "!=",
-          "value": "nonprofit"
-        },
-        "schedule": {
-          "frequency": "ongoing"
-        },
-        "penalty": {
-          "basis": "not_stated"
-        },
-        "verified": {
-          "on": "2026-12-10",
-          "level": "page_only"
-        },
-        "formId": "Pineville Net Profit Return"
       }
     ]
   },
