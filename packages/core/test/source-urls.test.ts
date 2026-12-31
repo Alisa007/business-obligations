@@ -20,7 +20,6 @@ const runTogether = (url: string) => {
 
 // No working replacement was found for these yet; remove each from the list as it is fixed.
 const KNOWN: string[] = [
-  "https://stax.latax.la.gov/API//v1/UploadDocuments/853",
   "https://tax.utah.gov/business/corporate-income-tax/c-corp-tax//business/withholding-overview/withholding/",
   "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration//office/taxes/excise-tax-administration/sales-use-tax/sales-and-use-tax-faqs/",
   "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration//office/taxes/income-tax-administration/withholding-tax-branch/",
