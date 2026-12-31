@@ -217,14 +217,12 @@
           "note": "Fees vary by operation category and the local health department schedule."
         },
         "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
+          "basis": "percent",
+          "rate": 25,
+          "note": "25% of the local fee for late renewal."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -470,19 +468,13 @@
     "name": "Carroll",
     "status": "rules",
     "verified": {
-      "on": "2026-10-19"
+      "on": "2026-12-31"
     },
     "idPrefix": "carroll-oh",
     "items": [
       {
         "template": "county-oh-food-license",
-        "sources": [
-          "adamscountyhea-ecac2",
-          "adamscountyhea-a268a",
-          "codes-4969d",
-          "oh-food-service-renewal",
-          "oh-retail-food-renewal"
-        ]
+        "sources": ["carroll-food", "codes-4969d", "oh-food-service-renewal", "oh-retail-food-renewal"]
       }
     ]
   },
@@ -963,9 +955,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "Published plan-review fees are $300-$900; expedited review adds $1,000 plus the applicable plan-review fee, while license fees vary by operation type.",
-          "min": 300,
-          "max": 1000
+          "note": "Published plan-review fees are $300-$900; expedited review adds $1,000 plus the applicable plan-review fee, while license fees vary by operation type."
         },
         "penalty": {
           "basis": "percent",
@@ -975,7 +965,7 @@
           }
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -1044,6 +1034,7 @@
         "description": "Food service operations and retail food establishments operating in Fairfield County must obtain the applicable Ohio food license and renew it by March 1 each year.",
         "sources": [
           "fairfieldhealt-58a96",
+          "fairfield-2027-fees",
           "fairfieldhealt-f22df",
           "fairfieldhealt-c58ff",
           "oh-food-service-renewal",
@@ -1059,19 +1050,15 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "Current county and state totals range from $30 temporary per day to $1,207 for a level-4 facility at least 25,000 square feet; a 25% late fee applies after the renewal deadline.",
-          "min": 30,
-          "max": 1207
+          "note": "2026 licenses $28–$1,207; from January 1, 2027, $30–$1,266 (temporary per day to large level 4)."
         },
         "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
+          "basis": "percent",
+          "rate": 25,
+          "note": "25% of the local fee for late renewal."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -1080,19 +1067,13 @@
     "name": "Fayette",
     "status": "rules",
     "verified": {
-      "on": "2026-10-19"
+      "on": "2026-12-31"
     },
     "idPrefix": "fayette-oh",
     "items": [
       {
         "template": "county-oh-food-license",
-        "sources": [
-          "adamscountyhea-ecac2",
-          "adamscountyhea-a268a",
-          "codes-4969d",
-          "oh-food-service-renewal",
-          "oh-retail-food-renewal"
-        ]
+        "sources": ["fayette-food", "codes-4969d", "oh-food-service-renewal", "oh-retail-food-renewal"]
       }
     ]
   },
@@ -1141,7 +1122,7 @@
         "title": "Obtain and renew a Franklin County food license",
         "category": "license",
         "authority": "Franklin County Public Health",
-        "description": "Food businesses operating outside Columbus and Worthington in Franklin County must obtain and renew the applicable food license; licenses expire March 1 and renewals on or after March 1 incur a 20% late fee.",
+        "description": "Food businesses outside Columbus and Worthington in Franklin County must obtain the applicable food license; ordinary renewal is due by March 1.",
         "sources": [
           "myfcph-org-food-safety",
           "myfcph-org-fiscal-services",
@@ -1160,13 +1141,12 @@
           "basis": "varies"
         },
         "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "percentPerMonth": 20,
-          "note": "20% late fee for renewal on or after March 1."
+          "basis": "percent",
+          "rate": 25,
+          "note": "State law: 25% of the local renewal fee; county webpage says 20%. Confirm the amount; not a monthly charge."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -1457,10 +1437,9 @@
         "title": "Obtain and renew a Hancock County food license",
         "category": "license",
         "authority": "Hancock Public Health",
-        "description": "Retail food stores operating in Hancock County must obtain and renew the county health department permit before operating.",
+        "description": "Obtain and renew the applicable county food license before operating a food service or retail food establishment in Hancock County.",
         "sources": [
           "hancockph-com-food-safety",
-          "hancockph-fd1ac",
           "codelibrary-a75ad",
           "codes-4969d",
           "oh-food-service-renewal",
@@ -1476,15 +1455,17 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "The county health department maintains the approved annual fee schedule for retail food permits."
+          "note": "2026 fixed commercial $223–$999; vending $21.21, temporary $47/day, plan review $250; confirm low-risk mobile total.",
+          "min": 21.21,
+          "max": 999
         },
         "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": "Fees due between November 1 and December 31 become delinquent; the delinquent fee equals the original permit fee."
+          "basis": "percent",
+          "rate": 25,
+          "note": "25% of the local fee for late renewal."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -1622,19 +1603,13 @@
     "name": "Highland",
     "status": "rules",
     "verified": {
-      "on": "2026-10-19"
+      "on": "2026-12-31"
     },
     "idPrefix": "highland-oh",
     "items": [
       {
         "template": "county-oh-food-license",
-        "sources": [
-          "adamscountyhea-ecac2",
-          "adamscountyhea-a268a",
-          "codes-4969d",
-          "oh-food-service-renewal",
-          "oh-retail-food-renewal"
-        ]
+        "sources": ["highland-food", "codes-4969d", "oh-food-service-renewal", "oh-retail-food-renewal"]
       }
     ]
   },
@@ -1775,19 +1750,13 @@
     "name": "Jackson",
     "status": "rules",
     "verified": {
-      "on": "2026-10-19"
+      "on": "2026-12-31"
     },
     "idPrefix": "jackson-oh",
     "items": [
       {
         "template": "county-oh-food-license",
-        "sources": [
-          "adamscountyhea-ecac2",
-          "adamscountyhea-a268a",
-          "codes-4969d",
-          "oh-food-service-renewal",
-          "oh-retail-food-renewal"
-        ]
+        "sources": ["jackson-food", "codes-4969d", "oh-food-service-renewal", "oh-retail-food-renewal"]
       }
     ]
   },
@@ -2104,7 +2073,7 @@
         "title": "Obtain and renew a Lorain County food license",
         "category": "license",
         "authority": "Lorain County Public Health",
-        "description": "Food service operations and retail food establishments in Lorain County must obtain the applicable annual license; the 2025 schedule sets risk-based fees and a late fee of 25% of the local fee.",
+        "description": "Food service operations and retail food establishments in Lorain County must obtain the applicable annual license.",
         "sources": ["loraincountyhe-a883e", "oh-food-service-renewal", "oh-retail-food-renewal"],
         "appliesWhen": {
           "field": "activities",
@@ -2116,16 +2085,15 @@
         },
         "fee": {
           "basis": "varies",
-          "min": 13.75,
-          "max": 942
+          "note": "2025 fees ranged from $13.75/day temporary to $942 fixed; see the current 2026 fee schedule."
         },
         "penalty": {
           "basis": "percent",
           "rate": 25,
-          "note": "25% of the local fee; does not apply to mobile and seasonal operations."
+          "note": "25% of local fee if late; mobile/seasonal renew before operation in the new licensing period."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -2202,19 +2170,13 @@
     "name": "Madison",
     "status": "rules",
     "verified": {
-      "on": "2026-10-19"
+      "on": "2026-12-31"
     },
     "idPrefix": "madison-oh",
     "items": [
       {
         "template": "county-oh-food-license",
-        "sources": [
-          "adamscountyhea-ecac2",
-          "adamscountyhea-a268a",
-          "codes-4969d",
-          "oh-food-service-renewal",
-          "oh-retail-food-renewal"
-        ]
+        "sources": ["madison-food", "codes-4969d", "oh-food-service-renewal", "oh-retail-food-renewal"]
       }
     ]
   },
@@ -2325,19 +2287,15 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "Temporary food licenses cost $80 per event, or $40 for qualifying nonprofits; other operation fees vary by license category.",
-          "min": 40,
-          "max": 80
+          "note": "Temporary food licenses cost $80 per event, or $40 for qualifying nonprofits; other operation fees vary by license category."
         },
         "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "note": {
-            "ref": "late-penalties-and-enforcement-fines-vary-by"
-          }
+          "basis": "percent",
+          "rate": 25,
+          "note": "25% of the local fee for late renewal."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -2569,19 +2527,13 @@
     "name": "Morgan",
     "status": "rules",
     "verified": {
-      "on": "2026-10-19"
+      "on": "2026-12-31"
     },
     "idPrefix": "morgan-oh",
     "items": [
       {
         "template": "county-oh-food-license",
-        "sources": [
-          "adamscountyhea-ecac2",
-          "adamscountyhea-a268a",
-          "codes-4969d",
-          "oh-food-service-renewal",
-          "oh-retail-food-renewal"
-        ]
+        "sources": ["morgan-food", "codes-4969d", "oh-food-service-renewal", "oh-retail-food-renewal"]
       }
     ]
   },
@@ -2683,19 +2635,13 @@
     "name": "Noble",
     "status": "rules",
     "verified": {
-      "on": "2026-10-19"
+      "on": "2026-12-31"
     },
     "idPrefix": "noble-oh",
     "items": [
       {
         "template": "county-oh-food-license",
-        "sources": [
-          "adamscountyhea-ecac2",
-          "adamscountyhea-a268a",
-          "codes-4969d",
-          "oh-food-service-renewal",
-          "oh-retail-food-renewal"
-        ]
+        "sources": ["noble-food", "codes-4969d", "oh-food-service-renewal", "oh-retail-food-renewal"]
       }
     ]
   },
@@ -2776,9 +2722,7 @@
         },
         "fee": {
           "basis": "varies",
-          "note": "Published fees include $55 per temporary event and $200 for new-facility or ownership-change plan review; remodel plan review is $150 and license fees vary by risk level.",
-          "min": 55,
-          "max": 200
+          "note": "Published fees include $55 per temporary event and $200 for new-facility or ownership-change plan review; remodel plan review is $150 and license fees vary by risk level."
         },
         "penalty": {
           "basis": "percent",
@@ -2788,7 +2732,7 @@
           }
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
@@ -3603,19 +3547,13 @@
     "name": "Vinton",
     "status": "rules",
     "verified": {
-      "on": "2026-10-19"
+      "on": "2026-12-31"
     },
     "idPrefix": "vinton-oh",
     "items": [
       {
         "template": "county-oh-food-license",
-        "sources": [
-          "adamscountyhea-ecac2",
-          "adamscountyhea-a268a",
-          "codes-4969d",
-          "oh-food-service-renewal",
-          "oh-retail-food-renewal"
-        ]
+        "sources": ["vinton-food", "codes-4969d", "oh-food-service-renewal", "oh-retail-food-renewal"]
       }
     ]
   },
@@ -3767,13 +3705,12 @@
           "note": "Fees vary by Ohio risk classification and operation type."
         },
         "penalty": {
-          "basis": "flat",
-          "amount": 0,
-          "percentPerMonth": 100,
-          "note": "Annual applications after February 1 are subject to a delinquency fee equal to double the regular fee."
+          "basis": "percent",
+          "rate": 25,
+          "note": "25% of the local fee for late renewal."
         },
         "verified": {
-          "on": "2026-10-19"
+          "on": "2026-12-31"
         }
       }
     ]
