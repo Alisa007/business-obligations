@@ -61,7 +61,7 @@ jobs:
             sleep 30
           done
           npm run build -w business-obligations-dataset-publisher
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         if: env.DATASET_EXECUTE == 'true'
         with:
           python-version: "3.12"
