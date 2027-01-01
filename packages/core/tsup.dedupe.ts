@@ -161,6 +161,33 @@ export function compactJsonKeys(doc: unknown, dense: string): string {
 }
 
 /**
+ * The shared table removes repeated values across states. In a large shard, even unique long text is
+ * cheaper when similar text is adjacent in the compressed stream, rather than scattered among fields.
+ * Append a shard's own long strings to the existing table, reusing hydrate and keeping other states'
+ * imports unchanged. Both orderings are deterministic; the caller measures gzip before choosing.
+ */
+export function* localStringPools(
+  encoded: unknown,
+  shared: readonly string[],
+): Generator<{ data: unknown; strings: string[] }> {
+  const values = new Set<string>();
+  visit(encoded, (s) => {
+    if (s.length >= 48 && !s.startsWith(MARK)) {
+      values.add(s);
+    }
+  });
+  if (values.size === 0) {
+    return;
+  }
+  const sorted = [...values].sort();
+  const byLength = [...sorted].sort((a, b) => Math.floor(a.length / 40) - Math.floor(b.length / 40));
+  // Only keep one candidate object tree alive at a time.
+  for (const strings of [sorted, byLength]) {
+    yield { data: encode(encoded, [...shared, ...strings]), strings };
+  }
+}
+
+/**
  * Bundles the local city, county, source and shared template/text data as `hydrate(JSON.parse("..."), table)`, where the table holds the long
  * strings that repeat across those files (fee sentences, filing notes, source links). Each string is then stored once
  * instead of once per place, which shrinks the bundles and the files a consumer downloads.
@@ -215,7 +242,8 @@ export function compactLocalData(root: string): Plugin {
             sourceFile || path.basename(file) === "texts.json"
               ? orderStringRegistry(doc as Record<string, string>)
               : undefined;
-          const data = encode(registry ?? doc, await load());
+          const shared = await load();
+          const data = encode(registry ?? doc, shared);
           const dense = JSON.stringify(data);
           const payload = js(dense);
           const hydrateImport = `import { hydrate } from ${js(path.join(root, "src/data/hydrate.ts"))};`;
@@ -224,10 +252,19 @@ export function compactLocalData(root: string): Plugin {
             `import table from ${js(TABLE_MODULE)};`,
             `export default /* @__PURE__ */ hydrate(JSON.parse(${payload}), table);`,
           ].join("\n");
-          const candidates = [original];
+          // Compare candidates as they are generated instead of retaining large copies of the whole shard.
+          let best = original;
+          let bestSize = gzipSync(best).length;
+          const consider = (candidate: string): void => {
+            const size = gzipSync(candidate).length;
+            if (size < bestSize) {
+              best = candidate;
+              bestSize = size;
+            }
+          };
           // The extra decoder and replacement pass are only worth testing for sizable records.
           if (dense.length >= 300_000 && !registry) {
-            candidates.push(
+            consider(
               [
                 hydrateImport,
                 `import table from ${js(TABLE_MODULE)};`,
@@ -235,17 +272,33 @@ export function compactLocalData(root: string): Plugin {
               ].join("\n"),
             );
           }
+          // A large shard also benefits from grouping its long, otherwise unshared strings.
+          // Keep all decoding inside a pure call so date-only consumers can tree-shake the entire shard.
+          if (dense.length >= 300_000 && !registry) {
+            for (const pool of localStringPools(data, shared)) {
+              const packed = JSON.stringify(pool.data);
+              const plain = `JSON.parse(${js(JSON.stringify(pool.strings))})`;
+              const payloads = [js(packed), compactJsonKeys(pool.data, packed)];
+              for (const strings of [plain, packedMessages(pool.strings)]) {
+                for (const payload of payloads) {
+                  consider(
+                    [
+                      hydrateImport,
+                      `import table from ${js(TABLE_MODULE)};`,
+                      `export default /* @__PURE__ */ (()=>hydrate(JSON.parse(${payload}),table.concat(${strings})))();`,
+                    ].join("\n"),
+                  );
+                }
+              }
+            }
+          }
           if (sourceFile && registry) {
-            candidates.push(
-              packedRegistry(registry),
-              plainRegistry(registry),
-              plainRegistry(doc as Record<string, string>),
-            );
+            consider(packedRegistry(registry));
+            consider(plainRegistry(registry));
+            consider(plainRegistry(doc as Record<string, string>));
           }
           return {
-            contents: candidates.reduce((best, current) =>
-              gzipSync(current).length < gzipSync(best).length ? current : best,
-            ),
+            contents: best,
             loader: "js",
           };
         },

@@ -5,6 +5,10 @@ project follows [Semantic Versioning](https://semver.org/) with the data-aware p
 
 ## [Unreleased]
 
+### Changed
+
+- Reduce large city and county bundles by grouping long strings in shard-local tables, without changing any data or public API.
+
 ## [0.26.4] - 2026-12-23
 
 ### Changed
