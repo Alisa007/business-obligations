@@ -2877,5 +2877,86 @@
         }
       }
     ]
+  },
+  {
+    "name": "Panama City",
+    "counties": ["Bay"],
+    "status": "rules",
+    "verified": {
+      "on": "2026-12-23"
+    },
+    "sources": [
+      "panamacity-gov-780-occupational-license",
+      "panamacity-gov-779-merchant-license-and-1-fee",
+      "panamacity-gov-781-home-occupational-license",
+      "panamacity-7c245",
+      "municode-faa09"
+    ],
+    "idPrefix": "panamacity",
+    "items": [
+      {
+        "id": "occupational-business-tax-receipt",
+        "title": "Renew the Panama City occupational local business tax receipt",
+        "category": "license",
+        "authority": "City of Panama City Business Services Department",
+        "obligationType": "business_license",
+        "description": "A business inside the city limits that provides a service needs an annual occupational local business tax receipt for the October 1 to September 30 receipt year, applied for or renewed through the city's GovOS portal. A regulated occupation must also show its current state license. A home-based service business needs a home occupational receipt on the same annual fee range.",
+        "sources": [
+          "panamacity-gov-780-occupational-license",
+          "panamacity-7c245",
+          "panamacity-gov-781-home-occupational-license",
+          "municode-faa09"
+        ],
+        "appliesWhen": {
+          "not": {
+            "group": "sells_goods"
+          }
+        },
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=10;BYMONTHDAY=1",
+          "note": "due by October 1 each year"
+        },
+        "fee": {
+          "basis": "varies",
+          "min": 25,
+          "max": 2500,
+          "note": "set by the occupation or service type under City Code Sec. 7-53; prorated for a receipt issued mid-year"
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 25,
+          "note": "10% in October, then 5% a month until 25%; the license is revoked after 90 days of delinquency"
+        },
+        "exemptions": [
+          "A fee exemption can be requested under Florida Statutes 205.162 or 205.055; it covers only the occupational and home occupational fees"
+        ]
+      },
+      {
+        "id": "merchant-fee-remittance",
+        "title": "Remit the Panama City 1% merchant fee on retail sales",
+        "category": "payment",
+        "authority": "City of Panama City Business Services Department",
+        "obligationType": "business_license",
+        "description": "A business making retail or wholesale sales from a location in the city holds a merchant local business tax receipt and remits a 1% merchant fee on its gross sales each month through the city's GovOS portal. The city says the fee is not a tax, and it also applies to hotel and short-term rental stays, in addition to Bay County's tourist tax.",
+        "sources": ["panamacity-gov-779-merchant-license-and-1-fee", "municode-faa09"],
+        "appliesWhen": {
+          "group": "sells_goods"
+        },
+        "schedule": {
+          "rrule": "FREQ=MONTHLY;BYMONTHDAY=-1",
+          "note": "due by the last day of the month after the sales month"
+        },
+        "fee": {
+          "basis": "percent",
+          "rate": 1,
+          "note": "of gross retail sales, charged only on the first $5,000 collected for any single item; a $1.50 minimum monthly payment keeps a no-sales return active"
+        },
+        "penalty": {
+          "basis": "percent",
+          "rate": 24,
+          "note": "8% for up to 30 days late, 16% for 31 to 60 days and 24% after 60 days; a sticker can be posted after 60 days and the receipt can be revoked"
+        }
+      }
+    ]
   }
 ]
