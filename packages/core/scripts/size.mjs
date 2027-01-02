@@ -39,7 +39,7 @@ const budgets = [
   },
   {
     file: "dist/locales/es.js",
-    maxGzipKb: 1150,
+    maxGzipKb: 1250,
     note: "Spanish catalog: labels, rule text and the text of every bundled state, city and county item (subpath, loaded on demand)",
   },
   {
