@@ -8,6 +8,7 @@ import { californiaIndustryWageChecks } from "./state-california-industry-wages"
 import { caNonresidentWithholding, employerItems } from "./state-employer";
 import { formationFeeDetails } from "./state-formation-fees";
 import { louisianaIncomeReturns, louisianaSalesTax } from "./state-louisiana";
+import { isNevadaTaxCheck, nevadaSalesPathway, nevadaTaxChecks } from "./nevada-tax-checks";
 import { addOregonDutyPresence, oregonDutyFilter } from "./oregon-duty-routing";
 import { oregonForeignReport, oregonNonprofitFee, oregonStateChecks } from "./oregon-state-checks";
 import { describeFee, feeCost, penaltyOf } from "../fee";
@@ -330,7 +331,7 @@ export const stateRules: Rule[] = [
     ],
     when: (p) => p.isFormed && !isSoleProprietorship(p),
     items: (p) => {
-      const states = operating(p);
+      const states = operating(p).filter((x) => x.state !== "NV");
       if (isSeparateEntity(p) && caEntityTaxReason(p) && !states.some((x) => x.state === "CA")) {
         states.push({ state: "CA", home: false, hasProperty: false, employeeCount: 0 });
       }
@@ -401,7 +402,7 @@ export const stateRules: Rule[] = [
   {
     id: "state.sales-tax",
     description: "Sales tax registration and returns, including economic nexus",
-    inputs: ["sellsTaxableGoods", "industry", "multistate", "californiaMarketplaceOnly"],
+    inputs: ["sellsTaxableGoods", "industry", "multistate", "californiaMarketplaceOnly", "activities"],
     when: (p) => salesStates(p).length > 0,
     items: (p) =>
       salesStates(p).flatMap(({ x, reason }): ItemDraft[] => {
@@ -585,7 +586,10 @@ export const stateRules: Rule[] = [
 export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }[] {
   const out: { x: Presence; reason: string }[] = [];
   for (const x of p.presence) {
-    if (x.state === "CA" && p.californiaMarketplaceOnly === true) {
+    if (
+      (x.state === "CA" && p.californiaMarketplaceOnly === true) ||
+      (x.state === "NV" && !nevadaSalesPathway(p, x))
+    ) {
       continue;
     }
     if (x.home) {
@@ -602,7 +606,7 @@ export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }
       threshold !== null &&
       (x.state === "LA"
         ? !physical(x) && sales > threshold
-        : x.state === "CA"
+        : x.state === "CA" || x.state === "NV"
           ? sales > threshold
           : sales >= threshold)
     ) {
@@ -688,6 +692,7 @@ function employerRuleItems(x: Presence, p: ResolvedProfile) {
 
 export const extraStateRules: Rule[] = [
   oregonStateChecks,
+  nevadaTaxChecks,
   {
     id: "state.duties",
     description:
@@ -712,6 +717,9 @@ export const extraStateRules: Rule[] = [
       dutyPlaces(p).flatMap((x) =>
         applicable(
           (DUTY_ITEMS[x.state] ?? []).filter((it) => {
+            if (isNevadaTaxCheck(it.id)) {
+              return false;
+            }
             if (x.state === "OR") {
               return oregonDutyFilter(it.id, x, p);
             }
