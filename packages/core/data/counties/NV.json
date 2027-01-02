@@ -118,6 +118,374 @@
             "ref": "late-penalties-and-enforcement-fines-vary-by"
           }
         }
+      },
+      {
+        "id": "str-license",
+        "title": "Obtain and renew the unincorporated Clark County short-term rental license",
+        "category": "license",
+        "authority": "Clark County Business License Department",
+        "description": "Before advertising or operating, obtain a separate license for each eligible residential unit and renew annually before expiration; approval and renewal are not guaranteed. Pay the $45 nonrefundable application fee at intake; after approval and before issuance pay the annual fee based on assessor bedrooms plus the $150 inspection fee. A license is not a substitute for state licensing or lodging tax registration. Renewal includes updated insurance and owner/representative contacts, outstanding fines and fees, and a $150 inspection if required.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-application", "clark-str-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": "$750 annually for up to three bedrooms or $1,500 for four or more; first-year total $945 or $1,695 including application and inspection. Additional inspection fees may apply."
+        },
+        "penalty": {
+          "basis": "schedule",
+          "note": "Unlicensed operation, including advertising, may incur $1,000–$10,000 per day; other violations per day $500 first and $1,000 subsequent or the nightly rate, whichever is greater, plus suspension or revocation."
+        }
+      },
+      {
+        "id": "str-intake",
+        "title": "Submit a complete Clark County short-term rental application at intake",
+        "category": "filing",
+        "authority": "Clark County Business License Department",
+        "description": "New year-round intake appointments begin January 5, 2027; this is an opening date, not a filing deadline. Submit the current signed owner declaration, state business license, sewer bill, ownership information and applicable supporting documents; no notarization, platform list or insurance certificate is required at intake. Informational appointments give no priority. The county reviews complete paid applications in receipt order; final decisions may be out of order except for units subject to the 1,000-foot separation requirement; video intake is limited to disability accommodation or nonresident applicants without an available local representative. Signed Ordinance 5427 is effective November 18, 2026 (the licensing guide says November 17); earlier complete pending applications retain prior eligibility and random-drawing order but follow the new review procedures. Prior code-enforcement history is no longer a separate review criterion.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-application", "clark-str-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-eligibility",
+        "title": "Verify unincorporated Clark County property and zoning eligibility",
+        "category": "permit",
+        "authority": "Clark County Business License Department",
+        "description": "For rental or occupancy of a dwelling or room by any guest for 30 consecutive calendar days or less, verify the actual parcel jurisdiction and eligibility, not a Las Vegas mailing address. The countywide cap is 1% of unincorporated housing units. Generally maintain 1,000 feet from other short-term rentals (exception for individually mapped ownership units within multifamily dwellings) and 2,500 feet from resort hotels or approved resort-hotel sites; measure between nearest property lines. In CG, CC, CU and CR districts only qualifying mixed-use multifamily or legal nonconforming dwellings are allowed. Municipal sewer is required; no Mt. Charleston town, Moapa, Moapa Valley, Mesquite or Bunkerville townships, timeshares and RVs, mobile/manufactured homes, apartment buildings, income-restricted or unsafe units, or multifamily licensing exceeding 10% or a stricter owner limit. Applicant must be at least 18, owner of record; generally only one licensed residential unit or ownership interest per person/entity.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-guide", "clark-str-boundary"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-cic",
+        "title": "Check express authorization in Clark County association governing documents",
+        "category": "recordkeeping",
+        "authority": "Clark County Business License Department",
+        "description": "If the property is in a common-interest community such as an HOA, its governing documents must expressly permit transient lodging; silence or no express prohibition is insufficient. Include a complete copy of the applicable documents and the county Governing Document Cover Sheet identifying the authorizing provision by section and page. Confirm continued eligibility before renewal.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-application"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-inspection",
+        "title": "Respond to Clark County information requests and pass the fire inspection",
+        "category": "permit",
+        "authority": "Clark County Business License Department",
+        "description": "Respond to further-information and inspection-scheduling requests within 14 calendar days or the application may be denied. Make the unit available and pass Fire Prevention inspection before license issuance; renewal or subsequent inspections may also be required. Allow inspection on 48-hour notice (owner-occupied units: guest-used areas only). The county decision period is 45 business days from a complete application, paused for requested information, required inspection or an earlier complete application within 1,000 feet awaiting final decision including timely administrative appeal; court review does not extend the pause. No approval is implied by intake.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-insurance",
+        "title": "Maintain and document Clark County short-term rental liability coverage",
+        "category": "insurance",
+        "authority": "Clark County Business License Department",
+        "description": "Maintain at least $500,000 general liability insurance per occurrence; excess or umbrella coverage can supplement it. The certificate must identify the unit as transient lodging and be filed with Business License before operations under signed Ordinance 5427. The current application checklist asks for it before license issuance, although the signed ordinance and application form say before operations. Plan to provide it before issuance; it is not an intake attachment.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-application"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-representative",
+        "title": "Designate a responsive Clark County local representative",
+        "category": "recordkeeping",
+        "authority": "Clark County Business License Department",
+        "description": "Designate a local representative able to respond at the unit within 30 minutes whenever rented or used for transient lodging. Give their name and contact details to the department and interested persons on request; provide a local 24-hour phone number capable of producing a complaint response by the licensee or representative within 30 minutes. Provide property manager information if used. Provide updated required information, including contact changes, within seven days.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-application"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-guest-rules",
+        "title": "Enforce Clark County booking, occupancy and neighborhood rules",
+        "category": "recordkeeping",
+        "authority": "Clark County Business License Department",
+        "description": "Accept only one booking for the same period, require at least two nights, and limit occupancy to two guests per assessor-recorded bedroom or ten guests, whichever is less. No rental-related parties (private unrelated guests of an owner residing in the unit are excepted); amplified sound only indoors. From 10 p.m. to 7 a.m., prohibit use of pools, spas, barbecues, fire pits and rear or side yard lighting except motion-sensitive security lights. Use on-site parking before street parking and keep trash out of public view except on collection day.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-noise-monitor",
+        "title": "Install and maintain Clark County short-term rental noise monitors",
+        "category": "recordkeeping",
+        "authority": "Clark County Business License Department",
+        "description": "Install privacy-compliant noise monitors along each property line in front and rear yards and near any outdoor pool or spa. Devices must measure decibels and send real-time excess-noise alerts; operate continuously only while rented and keep noise data at least 60 days. Exception: multifamily units with common entrances under surveillance or monitoring. The 2026 ordinance removed the former 48-hour requested noise-data delivery clause.",
+        "sources": ["clark-str-ord5427", "clark-str-program"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-advertising",
+        "title": "Include required rental license information in Clark County ads and guest materials",
+        "category": "recordkeeping",
+        "authority": "Clark County Business License Department",
+        "description": "In every advertisement include county short-term rental and state business license numbers, permitted maximum occupancy, minimum nights and no-party warning. Do not post exterior advertising signs or use misleading ads. Give the county educational pamphlet at booking and check-in, retain a copy in the unit, and prominently post occupancy limits, emergency and 24-hour contact numbers, safety, trash, parking and noise rules. The old separate monthly operating-statistics report was repealed; lodging tax returns are separate.",
+        "sources": ["clark-str-ord5427", "clark-str-program"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
       }
     ]
   },
