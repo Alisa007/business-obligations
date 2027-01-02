@@ -9,6 +9,7 @@ import {
   compactMessagePair,
   compactJsonKeys,
   encode,
+  localStringPools,
   MIN_COUNT,
   MIN_LENGTH,
   orderMessageIds,
@@ -86,6 +87,34 @@ describe("shared string table for local data", () => {
     expect(hydrate(structuredClone(encoded), table)).toEqual(doc);
   });
 
+  it("appends a deterministic shard-local pool without modifying the shared table or data", () => {
+    const shared = Array.from({ length: 1296 }, (_, i) => `shared-${i}`);
+    const raw = {
+      descriptions: [
+        'A long statement with "quoted text" and an emoji 🌻; keep exactly.',
+        "A long statement with accented text mañana; keep exactly.",
+        'A long statement with "quoted text" and an emoji 🌻; keep exactly.',
+      ],
+      nested: { ref: shared[1295], condition: [true, null, 4, "short"], literal: "@not a reference" },
+    };
+    const encoded = encode(raw, shared);
+    const before = JSON.stringify(encoded);
+    const pools = [...localStringPools(encoded, shared)];
+    expect(pools).toEqual([...localStringPools(encoded, shared)]);
+    expect(pools).toHaveLength(2);
+    for (const { data, strings } of pools) {
+      expect(strings).toHaveLength(2);
+      // The first local string crosses the base-36 reference width boundary.
+      expect(JSON.stringify(data)).toContain(`${MARK}100`);
+      expect(JSON.stringify(hydrate(structuredClone(data), [...shared, ...strings]))).toBe(
+        JSON.stringify(raw),
+      );
+    }
+    expect(JSON.stringify(encoded)).toBe(before);
+    expect(shared).toHaveLength(1296);
+    expect([...localStringPools({ text: "short" }, shared)]).toEqual([]);
+  });
+
   it("groups registry URLs with deterministic ties without changing any lookup", () => {
     const sources = {
       east: "https://z.example.gov/license",
@@ -117,7 +146,17 @@ describe("shared string table for local data", () => {
     for (const { dir, data } of docs) {
       const ordered =
         dir === "sources" || dir === "texts" ? orderStringRegistry(data as Record<string, string>) : data;
-      expect(hydrate(structuredClone(encode(ordered, table)), table)).toEqual(data);
+      const encoded = encode(ordered, table);
+      expect(hydrate(structuredClone(encoded), table)).toEqual(data);
+      if (dir !== "sources" && dir !== "texts" && JSON.stringify(encoded).length >= 300_000) {
+        for (const pool of localStringPools(encoded, table)) {
+          const packed = JSON.stringify(pool.data);
+          const decoded = JSON.parse(runInNewContext(compactJsonKeys(pool.data, packed))) as unknown;
+          const restoredStrings = runInNewContext(packedMessages(pool.strings)) as string[];
+          expect(restoredStrings).toEqual(pool.strings);
+          expect(JSON.stringify(hydrate(decoded, [...table, ...restoredStrings]))).toBe(JSON.stringify(data));
+        }
+      }
       if (dir === "sources") {
         for (const pack of [packedRegistry, plainRegistry]) {
           expect(
@@ -126,7 +165,7 @@ describe("shared string table for local data", () => {
         }
       }
     }
-  });
+  }, 30_000);
 });
 
 describe("compact key aliases", () => {
