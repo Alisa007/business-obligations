@@ -33,7 +33,7 @@ it("adds exactly ten to an existing city seed, retaining its baseline income tax
   ).toBe(true);
   expect(
     evaluate(base, { asOf }).items.some(
-      (i) => i.title === "File Portland and Multnomah County business income taxes",
+      (i) => i.title === "File Portland and Multnomah County business income taxes where applicable",
     ),
   ).toBe(true);
   expect(found({ ...base, activities: [parking, dealer] })).toHaveLength(10);

@@ -70,13 +70,17 @@
         "title": "Withhold the Metro Supportive Housing Services income tax for high earners",
         "category": "payment",
         "authority": "Metro / City of Portland Revenue Division",
-        "description": "Metro employers must withhold SHS for employees over $200,000 in annual wages or who opt in, subject to applicable opt-outs. Employee income-tax thresholds vary by year and filing status. Deposit on the federal/Oregon withholding schedule; file quarterly with Portland. If you withhold SHS, file WSHS-AR by January 31, or within 30 days of final payroll if operations or withholding end.",
-        "sources": ["or-portland-shs-reconciliation", "or-portland-shs-ar-instructions"],
+        "description": "Employers with a location inside Metro must withhold SHS for employees who work within Metro and earn $200,000 or more in annual wages, or who elect to opt in. A Clackamas, Multnomah or Washington County address alone does not establish Metro coverage; verify actual work location. Withhold 1% of subject wages above the $200,000 exemption using the current Metro calculation, including applicable Oregon deductions, not total payroll. Honor the employee OPT form to opt in/out or change the amount. Remit on federal/Oregon withholding deposit schedule; quarterly and annual reconciliation filings are separate. If you withhold SHS, file WSHS-AR by January 31, or within 30 days of final payroll if operations or withholding end.",
+        "sources": [
+          "or-portland-shs-reconciliation",
+          "or-portland-shs-ar-instructions",
+          "or-metro-withholding-handbook"
+        ],
         "appliesWhen": {
           "group": "employees"
         },
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+          "frequency": "ongoing"
         },
         "fee": {
           "basis": "free",
@@ -91,7 +95,248 @@
           }
         },
         "verified": {
-          "on": "2026-10-18"
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "tax-audit-registration",
+        "title": "Register for Portland or Multnomah business tax",
+        "category": "registration",
+        "authority": "City of Portland Revenue Division",
+        "description": "If operating within incorporated Portland and/or Multnomah County, including services, rentals or other genuine profit-seeking activity, register for the Revenue Division business tax account within 60 days. Confirm each actual jurisdiction at the business address; county-only businesses do not automatically owe Portland city tax. A disregarded single-member LLC generally files through its federal tax owner rather than separately at LLC level. A change of tax entity, such as sole proprietor to S corporation, requires registration and a new tax account number.",
+        "sources": [
+          "portland-ca0c1",
+          "or-pdx-return-code",
+          "or-multnomah-business-code"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "city",
+              "op": "==",
+              "value": "Portland"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-metro-business",
+        "title": "Check Metro SHS business income tax",
+        "category": "filing",
+        "authority": "Metro / City of Portland Revenue Division",
+        "description": "If actually doing business within the Metro boundary and worldwide gross receipts exceed $5 million, register and file Metro SHS business income tax at 1% of net taxable business income, not gross receipts or only the excess over $5 million. Verify the actual work address with Metro; a county location alone is not proof. Gross receipts of $5 million or less are exempt and no Metro business return is required. Sole proprietors and disregarded entities subject to the personal SHS tax do not file the Metro business tax; other exemptions may apply. The ordinary annual return and payment are due on the 15th day of the fourth month following fiscal year-end.",
+        "sources": [
+          "portland-ca0c1",
+          "or-metro-shs-tax",
+          "or-metro-tax-faq",
+          "or-pdx-return-policy"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "or-metro-business-taxpayer"
+                  ]
+                },
+                {
+                  "field": "annualRevenue",
+                  "op": ">",
+                  "value": 5000000
+                }
+              ]
+            },
+            {
+              "field": "entityType",
+              "op": "!=",
+              "value": "sole_proprietorship"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-estimates",
+        "title": "Check local quarterly business income tax estimates",
+        "category": "payment",
+        "authority": "City of Portland Revenue Division",
+        "description": "For each applicable business tax separately, quarterly estimates are required only if both current and prior-year liability are at least $1,000 for Portland or Multnomah County, or at least $5,000 for Metro SHS from tax year 2026 ($1,000 through 2025). Each installment is at least 25% of estimated current liability. Calendar-year dates are April 15, June 15, September 15, December 15; fiscal-year dates are the 15th day of months 4, 6, 9 and 12, not the following January 15. Underpayment interest is 10% annualized where required payments do not reach 100% of prior or 90% of current liability by the fourth payment. Confirm actual jurisdiction and each program liability before scheduling.",
+        "sources": [
+          "portland-ca0c1",
+          "or-metro-shs-tax",
+          "or-multnomah-business-code"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "any": [
+            {
+              "all": [
+                {
+                  "field": "city",
+                  "op": "==",
+                  "value": "Portland"
+                },
+                {
+                  "field": "inUnincorporatedArea",
+                  "op": "!=",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "field": "activities",
+                      "op": "in",
+                      "value": [
+                        "or-metro-business-taxpayer"
+                      ]
+                    },
+                    {
+                      "field": "annualRevenue",
+                      "op": ">",
+                      "value": 5000000
+                    }
+                  ]
+                },
+                {
+                  "field": "entityType",
+                  "op": "!=",
+                  "value": "sole_proprietorship"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-w2",
+        "title": "Submit applicable Metro SHS and Multnomah PFA W-2 information",
+        "category": "filing",
+        "authority": "City of Portland Revenue Division",
+        "description": "For the actual Metro or Multnomah jurisdiction, official WSHS-AR and WPFA-AR instructions require W-2 submissions from employers withholding the tax and separately from employers located there with employees earning $200,000 or more of that jurisdiction’s wages, including employees who opt out. The regular submission deadline is January 31 of the following year, no extension; confirm weekend/holiday adjustment. File separately from annual reconciliation in EFW2 through Portland Revenue Online; W-2C corrections use online manual entry. Alternate filing needs permission. Failure costs $50 per missing W-2 up to $2,500 per jurisdiction.",
+        "sources": [
+          "portland-cc1c2",
+          "or-portland-shs-ar-instructions",
+          "or-pfa-ar-instructions",
+          "or-pdx-wit-returns"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "or-metro-shs-withholding-employer",
+            "or-metro-shs-w2-employer"
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-reconciliation",
+        "title": "File applicable Metro SHS and Multnomah PFA withholding returns",
+        "category": "filing",
+        "authority": "City of Portland Revenue Division",
+        "description": "For each local tax actually withheld, file quarterly WSHS-QR or WPFA-QR with Portland by April 30, July 31, October 31 and January 31 of the next year, and file the separate annual reconciliation WSHS-AR or WPFA-AR by January 31 (next business day if weekend or holiday). No extensions; the annual late penalty is $100 per jurisdiction. When operations or covered payroll end, the annual reconciliation is due within 30 days of final payroll. This filing schedule is separate from remittance on federal/Oregon withholding deposit dates and separate from W-2 submission.",
+        "sources": [
+          "portland-cc1c2",
+          "or-portland-shs-ar-instructions",
+          "or-pfa-ar-instructions",
+          "or-metro-withholding-handbook",
+          "or-pfa-withholding-handbook"
+        ],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1;X-WEEKEND=NEXT-MONDAY",
+          "note": "confirm any holiday or final-payroll adjustment"
+        },
+        "verified": {
+          "on": "2027-01-02"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "or-metro-shs-withholding-employer"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-reconciliation-final-payroll",
+        "title": "File applicable Metro SHS and Multnomah PFA withholding returns",
+        "category": "filing",
+        "authority": "City of Portland Revenue Division",
+        "description": "For each local tax actually withheld, file quarterly WSHS-QR or WPFA-QR with Portland by April 30, July 31, October 31 and January 31 of the next year, and file the separate annual reconciliation WSHS-AR or WPFA-AR by January 31 (next business day if weekend or holiday). No extensions; the annual late penalty is $100 per jurisdiction. When operations or covered payroll end, the annual reconciliation is due within 30 days of final payroll. This filing schedule is separate from remittance on federal/Oregon withholding deposit dates and separate from W-2 submission.",
+        "sources": [
+          "portland-cc1c2",
+          "or-portland-shs-ar-instructions",
+          "or-pfa-ar-instructions",
+          "or-metro-withholding-handbook",
+          "or-pfa-withholding-handbook"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "not": {
+                "group": "employees"
+              }
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "or-metro-shs-withholding-employer"
+              ]
+            }
+          ]
         }
       }
     ]
@@ -531,13 +776,17 @@
         "title": "Withhold the Metro Supportive Housing Services income tax for high earners",
         "category": "payment",
         "authority": "Metro / City of Portland Revenue Division",
-        "description": "Metro employers must withhold SHS for employees over $200,000 in annual wages or who opt in, subject to applicable opt-outs. Employee income-tax thresholds vary by year and filing status. Deposit on the federal/Oregon withholding schedule; file quarterly with Portland. If you withhold SHS, file WSHS-AR by January 31, or within 30 days of final payroll if operations or withholding end.",
-        "sources": ["or-portland-shs-reconciliation", "or-portland-shs-ar-instructions"],
+        "description": "Employers with a location inside Metro must withhold SHS for employees who work within Metro and earn $200,000 or more in annual wages, or who elect to opt in. A Clackamas, Multnomah or Washington County address alone does not establish Metro coverage; verify actual work location. Withhold 1% of subject wages above the $200,000 exemption using the current Metro calculation, including applicable Oregon deductions, not total payroll. Honor the employee OPT form to opt in/out or change the amount. Remit on federal/Oregon withholding deposit schedule; quarterly and annual reconciliation filings are separate. If you withhold SHS, file WSHS-AR by January 31, or within 30 days of final payroll if operations or withholding end.",
+        "sources": [
+          "or-portland-shs-reconciliation",
+          "or-portland-shs-ar-instructions",
+          "or-metro-withholding-handbook"
+        ],
         "appliesWhen": {
           "group": "employees"
         },
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+          "frequency": "ongoing"
         },
         "fee": {
           "basis": "free",
@@ -552,7 +801,8 @@
           }
         },
         "verified": {
-          "on": "2026-10-18"
+          "on": "2027-01-02",
+          "level": "check"
         }
       },
       {
@@ -560,13 +810,17 @@
         "title": "Withhold the Multnomah County Preschool for All tax from high earners",
         "category": "payment",
         "authority": "Multnomah County / City of Portland Revenue Division",
-        "description": "Withhold PFA for covered county employees earning at least $200,000 or opting in. The planned increase is delayed to January 1, 2028. Use Portland’s current calculator and quarterly and annual forms.",
-        "sources": ["portland-cc1c2", "or-pfa-delay-2028"],
+        "description": "Employers with a Multnomah County location must withhold PFA from employees working within the county with annual wages of at least $200,000 or who opt in. Use the current PFA calculator: 1.5% on subject income above $200,000 and 3% on subject income above $400,000; the planned 0.8 percentage-point rate increase is delayed to January 1, 2028, not 2027. Honor opt-in/out or designated amount; remit using the federal/Oregon deposit schedule. Payroll withholding thresholds are not the individual’s final personal tax brackets.",
+        "sources": [
+          "portland-cc1c2",
+          "or-pfa-delay-2028",
+          "or-pfa-withholding-program"
+        ],
         "appliesWhen": {
           "group": "employees"
         },
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+          "frequency": "ongoing"
         },
         "fee": {
           "basis": "free",
@@ -581,7 +835,291 @@
           }
         },
         "verified": {
-          "on": "2026-10-18"
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "tax-audit-county-return",
+        "title": "File Multnomah County business income tax return",
+        "category": "filing",
+        "authority": "Multnomah County / City of Portland Revenue Division",
+        "description": "Businesses doing business in Multnomah County, including Gresham or unincorporated areas, are subject to the county income tax of 2% of net business income unless exempt. Worldwide gross receipts strictly below $100,000 exempt payment, not the annual filing with supporting tax pages. Individuals exclusively renting/leasing fewer than ten total residential dwelling units may qualify for the separate county exemption (count units everywhere). Portland city tax applies only to business activity there. Ordinary return/payment: 15th day of fourth month after year-end; some nonprofit/cooperative or federal/Oregon dates differ. A six-month filing extension does not postpone payment.",
+        "sources": [
+          "portland-ca0c1",
+          "or-multnomah-business-code",
+          "or-pdx-return-policy"
+        ],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15;X-WEEKEND=NEXT-MONDAY",
+          "note": "calendar-year ordinary filers; confirm any federal or Oregon due-date change"
+        },
+        "verified": {
+          "on": "2027-01-02"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "fiscalYearEndMonth",
+              "op": "==",
+              "value": 12
+            },
+            {
+              "field": "entityType",
+              "op": "!=",
+              "value": "nonprofit"
+            }
+          ]
+        },
+        "unless": {
+          "all": [
+            {
+              "field": "city",
+              "op": "==",
+              "value": "Portland"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-county-return-nonstandard-fiscal",
+        "title": "File Multnomah County business income tax return",
+        "category": "filing",
+        "authority": "Multnomah County / City of Portland Revenue Division",
+        "description": "Businesses doing business in Multnomah County, including Gresham or unincorporated areas, are subject to the county income tax of 2% of net business income unless exempt. Worldwide gross receipts strictly below $100,000 exempt payment, not the annual filing with supporting tax pages. Individuals exclusively renting/leasing fewer than ten total residential dwelling units may qualify for the separate county exemption (count units everywhere). Portland city tax applies only to business activity there. Ordinary return/payment: 15th day of fourth month after year-end; some nonprofit/cooperative or federal/Oregon dates differ. A six-month filing extension does not postpone payment.",
+        "sources": [
+          "portland-ca0c1",
+          "or-multnomah-business-code",
+          "or-pdx-return-policy"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "not": {
+            "all": [
+              {
+                "field": "fiscalYearEndMonth",
+                "op": "==",
+                "value": 12
+              },
+              {
+                "field": "entityType",
+                "op": "!=",
+                "value": "nonprofit"
+              }
+            ]
+          }
+        },
+        "unless": {
+          "all": [
+            {
+              "field": "city",
+              "op": "==",
+              "value": "Portland"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-registration",
+        "title": "Register for Portland or Multnomah business tax",
+        "category": "registration",
+        "authority": "City of Portland Revenue Division",
+        "description": "If operating within incorporated Portland and/or Multnomah County, including services, rentals or other genuine profit-seeking activity, register for the Revenue Division business tax account within 60 days. Confirm each actual jurisdiction at the business address; county-only businesses do not automatically owe Portland city tax. A disregarded single-member LLC generally files through its federal tax owner rather than separately at LLC level. A change of tax entity, such as sole proprietor to S corporation, requires registration and a new tax account number.",
+        "sources": [
+          "portland-ca0c1",
+          "or-pdx-return-code",
+          "or-multnomah-business-code"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "tax-audit-metro-business",
+        "title": "Check Metro SHS business income tax",
+        "category": "filing",
+        "authority": "Metro / City of Portland Revenue Division",
+        "description": "If actually doing business within the Metro boundary and worldwide gross receipts exceed $5 million, register and file Metro SHS business income tax at 1% of net taxable business income, not gross receipts or only the excess over $5 million. Verify the actual work address with Metro; a county location alone is not proof. Gross receipts of $5 million or less are exempt and no Metro business return is required. Sole proprietors and disregarded entities subject to the personal SHS tax do not file the Metro business tax; other exemptions may apply. The ordinary annual return and payment are due on the 15th day of the fourth month following fiscal year-end.",
+        "sources": [
+          "portland-ca0c1",
+          "or-metro-shs-tax",
+          "or-metro-tax-faq",
+          "or-pdx-return-policy"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "or-metro-business-taxpayer"
+                  ]
+                },
+                {
+                  "field": "annualRevenue",
+                  "op": ">",
+                  "value": 5000000
+                }
+              ]
+            },
+            {
+              "field": "entityType",
+              "op": "!=",
+              "value": "sole_proprietorship"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-estimates",
+        "title": "Check local quarterly business income tax estimates",
+        "category": "payment",
+        "authority": "City of Portland Revenue Division",
+        "description": "For each applicable business tax separately, quarterly estimates are required only if both current and prior-year liability are at least $1,000 for Portland or Multnomah County, or at least $5,000 for Metro SHS from tax year 2026 ($1,000 through 2025). Each installment is at least 25% of estimated current liability. Calendar-year dates are April 15, June 15, September 15, December 15; fiscal-year dates are the 15th day of months 4, 6, 9 and 12, not the following January 15. Underpayment interest is 10% annualized where required payments do not reach 100% of prior or 90% of current liability by the fourth payment. Confirm actual jurisdiction and each program liability before scheduling.",
+        "sources": [
+          "portland-ca0c1",
+          "or-metro-shs-tax",
+          "or-multnomah-business-code"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "tax-audit-w2",
+        "title": "Submit applicable Metro SHS and Multnomah PFA W-2 information",
+        "category": "filing",
+        "authority": "City of Portland Revenue Division",
+        "description": "For the actual Metro or Multnomah jurisdiction, official WSHS-AR and WPFA-AR instructions require W-2 submissions from employers withholding the tax and separately from employers located there with employees earning $200,000 or more of that jurisdiction’s wages, including employees who opt out. The regular submission deadline is January 31 of the following year, no extension; confirm weekend/holiday adjustment. File separately from annual reconciliation in EFW2 through Portland Revenue Online; W-2C corrections use online manual entry. Alternate filing needs permission. Failure costs $50 per missing W-2 up to $2,500 per jurisdiction.",
+        "sources": [
+          "portland-cc1c2",
+          "or-portland-shs-ar-instructions",
+          "or-pfa-ar-instructions",
+          "or-pdx-wit-returns"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "or-metro-shs-withholding-employer",
+            "or-metro-shs-w2-employer",
+            "or-multnomah-pfa-withholding-employer",
+            "or-multnomah-pfa-w2-employer"
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-reconciliation",
+        "title": "File applicable Metro SHS and Multnomah PFA withholding returns",
+        "category": "filing",
+        "authority": "City of Portland Revenue Division",
+        "description": "For each local tax actually withheld, file quarterly WSHS-QR or WPFA-QR with Portland by April 30, July 31, October 31 and January 31 of the next year, and file the separate annual reconciliation WSHS-AR or WPFA-AR by January 31 (next business day if weekend or holiday). No extensions; the annual late penalty is $100 per jurisdiction. When operations or covered payroll end, the annual reconciliation is due within 30 days of final payroll. This filing schedule is separate from remittance on federal/Oregon withholding deposit dates and separate from W-2 submission.",
+        "sources": [
+          "portland-cc1c2",
+          "or-portland-shs-ar-instructions",
+          "or-pfa-ar-instructions",
+          "or-metro-withholding-handbook",
+          "or-pfa-withholding-handbook"
+        ],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1;X-WEEKEND=NEXT-MONDAY",
+          "note": "confirm any holiday or final-payroll adjustment"
+        },
+        "verified": {
+          "on": "2027-01-02"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "or-metro-shs-withholding-employer",
+                "or-multnomah-pfa-withholding-employer"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-reconciliation-final-payroll",
+        "title": "File applicable Metro SHS and Multnomah PFA withholding returns",
+        "category": "filing",
+        "authority": "City of Portland Revenue Division",
+        "description": "For each local tax actually withheld, file quarterly WSHS-QR or WPFA-QR with Portland by April 30, July 31, October 31 and January 31 of the next year, and file the separate annual reconciliation WSHS-AR or WPFA-AR by January 31 (next business day if weekend or holiday). No extensions; the annual late penalty is $100 per jurisdiction. When operations or covered payroll end, the annual reconciliation is due within 30 days of final payroll. This filing schedule is separate from remittance on federal/Oregon withholding deposit dates and separate from W-2 submission.",
+        "sources": [
+          "portland-cc1c2",
+          "or-portland-shs-ar-instructions",
+          "or-pfa-ar-instructions",
+          "or-metro-withholding-handbook",
+          "or-pfa-withholding-handbook"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "not": {
+                "group": "employees"
+              }
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "or-metro-shs-withholding-employer",
+                "or-multnomah-pfa-withholding-employer"
+              ]
+            }
+          ]
         }
       }
     ]
@@ -746,13 +1284,17 @@
         "title": "Withhold the Metro Supportive Housing Services income tax for high earners",
         "category": "payment",
         "authority": "Metro / City of Portland Revenue Division",
-        "description": "Metro employers must withhold SHS for employees over $200,000 in annual wages or who opt in, subject to applicable opt-outs. Employee income-tax thresholds vary by year and filing status. Deposit on the federal/Oregon withholding schedule; file quarterly with Portland. If you withhold SHS, file WSHS-AR by January 31, or within 30 days of final payroll if operations or withholding end.",
-        "sources": ["or-portland-shs-reconciliation", "or-portland-shs-ar-instructions"],
+        "description": "Employers with a location inside Metro must withhold SHS for employees who work within Metro and earn $200,000 or more in annual wages, or who elect to opt in. A Clackamas, Multnomah or Washington County address alone does not establish Metro coverage; verify actual work location. Withhold 1% of subject wages above the $200,000 exemption using the current Metro calculation, including applicable Oregon deductions, not total payroll. Honor the employee OPT form to opt in/out or change the amount. Remit on federal/Oregon withholding deposit schedule; quarterly and annual reconciliation filings are separate. If you withhold SHS, file WSHS-AR by January 31, or within 30 days of final payroll if operations or withholding end.",
+        "sources": [
+          "or-portland-shs-reconciliation",
+          "or-portland-shs-ar-instructions",
+          "or-metro-withholding-handbook"
+        ],
         "appliesWhen": {
           "group": "employees"
         },
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1"
+          "frequency": "ongoing"
         },
         "fee": {
           "basis": "free",
@@ -767,7 +1309,8 @@
           }
         },
         "verified": {
-          "on": "2026-10-18"
+          "on": "2027-01-02",
+          "level": "check"
         }
       },
       {
@@ -805,6 +1348,246 @@
         "verified": {
           "on": "2027-01-02",
           "level": "page_only"
+        }
+      },
+      {
+        "id": "tax-audit-registration",
+        "title": "Register for Portland or Multnomah business tax",
+        "category": "registration",
+        "authority": "City of Portland Revenue Division",
+        "description": "If operating within incorporated Portland and/or Multnomah County, including services, rentals or other genuine profit-seeking activity, register for the Revenue Division business tax account within 60 days. Confirm each actual jurisdiction at the business address; county-only businesses do not automatically owe Portland city tax. A disregarded single-member LLC generally files through its federal tax owner rather than separately at LLC level. A change of tax entity, such as sole proprietor to S corporation, requires registration and a new tax account number.",
+        "sources": [
+          "portland-ca0c1",
+          "or-pdx-return-code",
+          "or-multnomah-business-code"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "city",
+              "op": "==",
+              "value": "Portland"
+            },
+            {
+              "field": "inUnincorporatedArea",
+              "op": "!=",
+              "value": true
+            }
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-metro-business",
+        "title": "Check Metro SHS business income tax",
+        "category": "filing",
+        "authority": "Metro / City of Portland Revenue Division",
+        "description": "If actually doing business within the Metro boundary and worldwide gross receipts exceed $5 million, register and file Metro SHS business income tax at 1% of net taxable business income, not gross receipts or only the excess over $5 million. Verify the actual work address with Metro; a county location alone is not proof. Gross receipts of $5 million or less are exempt and no Metro business return is required. Sole proprietors and disregarded entities subject to the personal SHS tax do not file the Metro business tax; other exemptions may apply. The ordinary annual return and payment are due on the 15th day of the fourth month following fiscal year-end.",
+        "sources": [
+          "portland-ca0c1",
+          "or-metro-shs-tax",
+          "or-metro-tax-faq",
+          "or-pdx-return-policy"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "or-metro-business-taxpayer"
+                  ]
+                },
+                {
+                  "field": "annualRevenue",
+                  "op": ">",
+                  "value": 5000000
+                }
+              ]
+            },
+            {
+              "field": "entityType",
+              "op": "!=",
+              "value": "sole_proprietorship"
+            }
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-estimates",
+        "title": "Check local quarterly business income tax estimates",
+        "category": "payment",
+        "authority": "City of Portland Revenue Division",
+        "description": "For each applicable business tax separately, quarterly estimates are required only if both current and prior-year liability are at least $1,000 for Portland or Multnomah County, or at least $5,000 for Metro SHS from tax year 2026 ($1,000 through 2025). Each installment is at least 25% of estimated current liability. Calendar-year dates are April 15, June 15, September 15, December 15; fiscal-year dates are the 15th day of months 4, 6, 9 and 12, not the following January 15. Underpayment interest is 10% annualized where required payments do not reach 100% of prior or 90% of current liability by the fourth payment. Confirm actual jurisdiction and each program liability before scheduling.",
+        "sources": [
+          "portland-ca0c1",
+          "or-metro-shs-tax",
+          "or-multnomah-business-code"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "any": [
+            {
+              "all": [
+                {
+                  "field": "city",
+                  "op": "==",
+                  "value": "Portland"
+                },
+                {
+                  "field": "inUnincorporatedArea",
+                  "op": "!=",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "field": "activities",
+                      "op": "in",
+                      "value": [
+                        "or-metro-business-taxpayer"
+                      ]
+                    },
+                    {
+                      "field": "annualRevenue",
+                      "op": ">",
+                      "value": 5000000
+                    }
+                  ]
+                },
+                {
+                  "field": "entityType",
+                  "op": "!=",
+                  "value": "sole_proprietorship"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-w2",
+        "title": "Submit applicable Metro SHS and Multnomah PFA W-2 information",
+        "category": "filing",
+        "authority": "City of Portland Revenue Division",
+        "description": "For the actual Metro or Multnomah jurisdiction, official WSHS-AR and WPFA-AR instructions require W-2 submissions from employers withholding the tax and separately from employers located there with employees earning $200,000 or more of that jurisdiction’s wages, including employees who opt out. The regular submission deadline is January 31 of the following year, no extension; confirm weekend/holiday adjustment. File separately from annual reconciliation in EFW2 through Portland Revenue Online; W-2C corrections use online manual entry. Alternate filing needs permission. Failure costs $50 per missing W-2 up to $2,500 per jurisdiction.",
+        "sources": [
+          "portland-cc1c2",
+          "or-portland-shs-ar-instructions",
+          "or-pfa-ar-instructions",
+          "or-pdx-wit-returns"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "or-metro-shs-withholding-employer",
+            "or-metro-shs-w2-employer"
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-reconciliation",
+        "title": "File applicable Metro SHS and Multnomah PFA withholding returns",
+        "category": "filing",
+        "authority": "City of Portland Revenue Division",
+        "description": "For each local tax actually withheld, file quarterly WSHS-QR or WPFA-QR with Portland by April 30, July 31, October 31 and January 31 of the next year, and file the separate annual reconciliation WSHS-AR or WPFA-AR by January 31 (next business day if weekend or holiday). No extensions; the annual late penalty is $100 per jurisdiction. When operations or covered payroll end, the annual reconciliation is due within 30 days of final payroll. This filing schedule is separate from remittance on federal/Oregon withholding deposit dates and separate from W-2 submission.",
+        "sources": [
+          "portland-cc1c2",
+          "or-portland-shs-ar-instructions",
+          "or-pfa-ar-instructions",
+          "or-metro-withholding-handbook",
+          "or-pfa-withholding-handbook"
+        ],
+        "schedule": {
+          "rrule": "FREQ=YEARLY;BYMONTH=1,4,7,10;BYMONTHDAY=-1;X-WEEKEND=NEXT-MONDAY",
+          "note": "confirm any holiday or final-payroll adjustment"
+        },
+        "verified": {
+          "on": "2027-01-02"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "group": "employees"
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "or-metro-shs-withholding-employer"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "tax-audit-reconciliation-final-payroll",
+        "title": "File applicable Metro SHS and Multnomah PFA withholding returns",
+        "category": "filing",
+        "authority": "City of Portland Revenue Division",
+        "description": "For each local tax actually withheld, file quarterly WSHS-QR or WPFA-QR with Portland by April 30, July 31, October 31 and January 31 of the next year, and file the separate annual reconciliation WSHS-AR or WPFA-AR by January 31 (next business day if weekend or holiday). No extensions; the annual late penalty is $100 per jurisdiction. When operations or covered payroll end, the annual reconciliation is due within 30 days of final payroll. This filing schedule is separate from remittance on federal/Oregon withholding deposit dates and separate from W-2 submission.",
+        "sources": [
+          "portland-cc1c2",
+          "or-portland-shs-ar-instructions",
+          "or-pfa-ar-instructions",
+          "or-metro-withholding-handbook",
+          "or-pfa-withholding-handbook"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "not": {
+                "group": "employees"
+              }
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "or-metro-shs-withholding-employer"
+              ]
+            }
+          ]
         }
       }
     ]

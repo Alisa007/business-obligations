@@ -101,6 +101,7 @@ const INPUTS = [
   "activities",
   "annualPayroll",
   "annualRevenue",
+  "fiscalYearEndMonth",
   "businessPropertyValueUsd",
   "quarterlyPayrollUsd",
   "businessAgeYears",

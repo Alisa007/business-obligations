@@ -344,14 +344,20 @@
     "items": [
       {
         "id": "business-income-taxes",
-        "title": "File Portland and Multnomah County business income taxes",
+        "title": "File Portland and Multnomah County business income taxes where applicable",
         "category": "filing",
         "authority": "City of Portland Revenue Division",
-        "description": "File to claim the Portland exemption below $75,000 in 2026 or below $100,000 from 2027, or Multnomah’s separate $100,000 exemption. Check Metro SHS business tax and separate personal taxes.",
-        "sources": ["portland-ca0c1", "or-pdx-business-exemption"],
+        "description": "For business activity in incorporated Portland, the city tax is 2.6% of net business income; the worldwide gross-receipts exemption is strictly below $75,000 in 2026 and below $100,000 from 2027 (based on when the tax year begins). Claim the exemption annually by filing a return with supporting tax pages. A separate 2% Multnomah County tax applies only if doing business in that county; its worldwide gross receipts exemption is strictly below $100,000. The ordinary return and tax are due on the 15th day of the fourth month after year-end; some nonprofits/cooperatives or federal/Oregon due-date changes differ. A six-month extension is to file only, not pay; attach an accepted federal or Oregon extension to the return. Metro business tax is separate.",
+        "sources": [
+          "portland-ca0c1",
+          "or-pdx-business-exemption",
+          "or-pdx-return-code",
+          "or-pdx-return-policy",
+          "or-multnomah-business-code"
+        ],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-          "note": "calendar-year filers; the extension to October 15 is to file only, not to pay"
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15;X-WEEKEND=NEXT-MONDAY",
+          "note": "calendar-year ordinary filers; confirm any federal or Oregon due-date change"
         },
         "fee": {
           "basis": "varies",
@@ -364,6 +370,108 @@
           "note": {
             "ref": "the-state-page-this-entry-cites-gives"
           }
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "all": [
+                {
+                  "field": "fiscalYearEndMonth",
+                  "op": "==",
+                  "value": 12
+                },
+                {
+                  "field": "entityType",
+                  "op": "!=",
+                  "value": "nonprofit"
+                }
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "verified": {
+          "on": "2027-01-02"
+        }
+      },
+      {
+        "id": "business-income-taxes-nonstandard-fiscal",
+        "title": "File Portland and Multnomah County business income taxes where applicable",
+        "category": "filing",
+        "authority": "City of Portland Revenue Division",
+        "description": "For business activity in incorporated Portland, the city tax is 2.6% of net business income; the worldwide gross-receipts exemption is strictly below $75,000 in 2026 and below $100,000 from 2027 (based on when the tax year begins). Claim the exemption annually by filing a return with supporting tax pages. A separate 2% Multnomah County tax applies only if doing business in that county; its worldwide gross receipts exemption is strictly below $100,000. The ordinary return and tax are due on the 15th day of the fourth month after year-end; some nonprofits/cooperatives or federal/Oregon due-date changes differ. A six-month extension is to file only, not pay; attach an accepted federal or Oregon extension to the return. Metro business tax is separate.",
+        "sources": [
+          "portland-ca0c1",
+          "or-pdx-business-exemption",
+          "or-pdx-return-code",
+          "or-pdx-return-policy",
+          "or-multnomah-business-code"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-state-page-this-entry-cites-does"
+          }
+        },
+        "penalty": {
+          "basis": "not_stated",
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "not": {
+                "all": [
+                  {
+                    "field": "fiscalYearEndMonth",
+                    "op": "==",
+                    "value": 12
+                  },
+                  {
+                    "field": "entityType",
+                    "op": "!=",
+                    "value": "nonprofit"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
         }
       },
       {
@@ -853,6 +961,50 @@
         "verified": {
           "on": "2027-01-02",
           "level": "check"
+        }
+      },
+      {
+        "id": "tax-audit-tuf",
+        "title": "Pay Portland nonresidential transportation utility fee",
+        "category": "payment",
+        "authority": "City of Portland Revenue Division",
+        "description": "From January 1, 2027, actual nonresidential City of Portland utility account holders owe a transportation fee equal to 4.3% of the sewer, stormwater and water charges on their bill, including applicable base charges but excluding Portland Harbor Superfund and Flood Safety charges. This is not a percentage of business gross receipts. Pay on the actual utility billing schedule; no universal monthly due date. The proposed future trip-based calculation is not operative. Tenants without a city utility account should check their lease rather than assume a separate city bill.",
+        "sources": [
+          "or-pdx-utility-fee",
+          "or-pdx-utility-ordinance",
+          "or-pdx-utility-nonresidential"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "portland-nonresidential-utility-account-holder"
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
         }
       }
     ]
