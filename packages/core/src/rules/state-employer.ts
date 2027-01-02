@@ -1,4 +1,6 @@
 import { stateInfo as info } from "../data";
+import { EMPLOYER_ITEMS } from "../data/employers";
+import { applicable } from "./local";
 import { penaltyOf } from "../fee";
 import { addDays } from "../iso";
 import { stateNewHire } from "./state-new-hire";
@@ -18,6 +20,19 @@ const BUSINESS_DAY_DEADLINE =
 const CONFIRM_HOLIDAYS =
   "Confirm legal holidays with the filing agency; calendar dates adjust weekends only.";
 const CA_EDD_REG = "https://edd.ca.gov/en/payroll_taxes/step-1-register-as-an-employer/";
+
+export function employerRuleItems(x: Presence, p: ResolvedProfile) {
+  const total = p.presence.reduce((count, at) => count + at.employeeCount, 0);
+  return (EMPLOYER_ITEMS[x.state] ?? []).flatMap((it) => {
+    const employeeCount =
+      it.id === "ca.harassment-prevention-training"
+        ? (p.californiaHarassmentCoveredWorkerCount ?? total)
+        : it.id === "ca.job-posting-pay-scale"
+          ? total
+          : x.employeeCount;
+    return applicable([it], { ...p, state: x.state, employeeCount });
+  });
+}
 
 export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
   const s = info(x.state);
@@ -43,12 +58,32 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       jurisdiction: "state",
       state: x.state,
       authority: s.labor.name,
-      description: "Employer account for state unemployment insurance contributions.",
+      description:
+        x.state === "NV"
+          ? "Generally register with Nevada Employment Security Division when you employ at least one covered worker and pay or owe $225 or more in wages in a calendar quarter. Acquisitions, continuing liability, FUTA and elective coverage have separate rules. Private household service has a $1,000 cash-wage threshold in a quarter of the current or prior calendar year; agricultural labor generally requires $20,000 cash wages in a quarter or 10 workers in 20 different weeks in the current or prior calendar year; qualifying nonprofits, certain family employment and other exclusions have special rules. Verify actual Nevada covered wages, not business-wide payroll or headcount alone."
+          : "Employer account for state unemployment insurance contributions.",
+      ...(x.state === "NV"
+        ? {
+            kind: "prompt" as const,
+            verificationLevel: "requirement" as const,
+            provenance: {
+              confidence: "checked" as const,
+              checkedOn: "2027-01-02",
+              sources: [
+                ...s.links.uiRegistration,
+                "https://www.leg.state.nv.us/NRS/NRS-612.html#NRS612Sec055",
+              ],
+            },
+          }
+        : {}),
       cost: FREE("There is no fee to register; the tax is paid with the wage reports."),
-      ...penaltyOf({ penalty: s.penalties.unemployment }),
+      ...(x.state === "NV" ? {} : penaltyOf({ penalty: s.penalties.unemployment })),
       frequency: "once",
       reason,
-      url: s.links.uiRegistration,
+      url:
+        x.state === "NV"
+          ? [...s.links.uiRegistration, "https://www.leg.state.nv.us/NRS/NRS-612.html#NRS612Sec055"]
+          : s.links.uiRegistration,
     },
     {
       title: `File wage reports and pay unemployment insurance contributions (${s.name})`,

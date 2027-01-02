@@ -128,8 +128,11 @@ export const quarterlyPayrollReports: Partial<Record<Presence["state"], Quarterl
   },
   NV: {
     description:
-      "Use Nevada’s Employer Self Service in NUI to submit your quarterly Contribution and Wage Report and pay unemployment tax due. Submit the online report even if you had no wages and owe no tax.",
-    url: ["https://detr.nv.gov/Page/NUI_View_Quarterly_Reporting_Info"],
+      "Use Nevada’s Employer Self Service in NUI to submit your quarterly Contribution and Wage Report and pay unemployment tax due. Submit the online report even if you had no wages and owe no tax while the account remains active. Report every covered employee’s name, Social Security number, total gross wages including wages above the taxable cap, and tips separately (also included in gross wages). Enter the full- and part-time covered worker count for the pay period containing the 12th of each month. If employees cease or the business closes, notify the Division immediately in ESS; continue reports until the account is suspended or closed.",
+    url: [
+      "https://detr.nv.gov/Page/NUI_View_Quarterly_Reporting_Info",
+      "https://www.leg.state.nv.us/NRS/NRS-612.html#NRS612Sec620",
+    ],
     weekendRollForward: true,
   },
   NY: {

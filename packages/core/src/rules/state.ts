@@ -5,10 +5,11 @@ import { CA_FTB_NEXUS, caEntityTaxReason, californiaEntityTax } from "./state-ca
 import { capitalized, ENTITY_NAMES } from "../entity-names";
 import { californiaFictitiousName } from "./state-california-fictitious-name";
 import { californiaIndustryWageChecks } from "./state-california-industry-wages";
-import { caNonresidentWithholding, employerItems } from "./state-employer";
+import { caNonresidentWithholding, employerItems, employerRuleItems } from "./state-employer";
 import { formationFeeDetails } from "./state-formation-fees";
 import { louisianaIncomeReturns, louisianaSalesTax } from "./state-louisiana";
 import { isNevadaTaxCheck, nevadaSalesPathway, nevadaTaxChecks } from "./nevada-tax-checks";
+import { nevadaUiChecks } from "./nevada-ui-checks";
 import { addOregonDutyPresence, oregonDutyFilter } from "./oregon-duty-routing";
 import { oregonForeignReport, oregonNonprofitFee, oregonStateChecks } from "./oregon-state-checks";
 import { describeFee, feeCost, penaltyOf } from "../fee";
@@ -677,22 +678,10 @@ function californiaDutyFilter(it: { id: string }, x: Presence, p: ResolvedProfil
   return it.id !== "ca.unclaimed-property-report" && it.id.includes("unclaimed-property");
 }
 
-function employerRuleItems(x: Presence, p: ResolvedProfile) {
-  const total = p.presence.reduce((count, at) => count + at.employeeCount, 0);
-  return (EMPLOYER_ITEMS[x.state] ?? []).flatMap((it) => {
-    const employeeCount =
-      it.id === "ca.harassment-prevention-training"
-        ? (p.californiaHarassmentCoveredWorkerCount ?? total)
-        : it.id === "ca.job-posting-pay-scale"
-          ? total
-          : x.employeeCount;
-    return applicable([it], { ...p, state: x.state, employeeCount });
-  });
-}
-
 export const extraStateRules: Rule[] = [
   oregonStateChecks,
   nevadaTaxChecks,
+  nevadaUiChecks,
   {
     id: "state.duties",
     description:
