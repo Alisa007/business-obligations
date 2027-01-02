@@ -15,7 +15,7 @@
         "description": {
           "ref": "nevada-business-personal-property-declarations-a"
         },
-        "sources": ["clarkcountynv-d3a1b"],
+        "sources": ["nv-state-bpp"],
         "schedule": {
           "rrule": "FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=31"
         },
@@ -45,7 +45,7 @@
     "items": [
       {
         "template": "county-nv-business-personal-property",
-        "sources": ["clarkcountynv-d3a1b"]
+        "sources": ["nv-state-bpp"]
       }
     ]
   },
@@ -118,6 +118,374 @@
             "ref": "late-penalties-and-enforcement-fines-vary-by"
           }
         }
+      },
+      {
+        "id": "str-license",
+        "title": "Obtain and renew the unincorporated Clark County short-term rental license",
+        "category": "license",
+        "authority": "Clark County Business License Department",
+        "description": "Before advertising or operating, obtain a separate license for each eligible residential unit and renew annually before expiration; approval and renewal are not guaranteed. Pay the $45 nonrefundable application fee at intake; after approval and before issuance pay the annual fee based on assessor bedrooms plus the $150 inspection fee. A license is not a substitute for state licensing or lodging tax registration. Renewal includes updated insurance and owner/representative contacts, outstanding fines and fees, and a $150 inspection if required.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-application", "clark-str-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": "$750 annually for up to three bedrooms or $1,500 for four or more; first-year total $945 or $1,695 including application and inspection. Additional inspection fees may apply."
+        },
+        "penalty": {
+          "basis": "schedule",
+          "note": "Unlicensed operation, including advertising, may incur $1,000–$10,000 per day; other violations per day $500 first and $1,000 subsequent or the nightly rate, whichever is greater, plus suspension or revocation."
+        }
+      },
+      {
+        "id": "str-intake",
+        "title": "Submit a complete Clark County short-term rental application at intake",
+        "category": "filing",
+        "authority": "Clark County Business License Department",
+        "description": "New year-round intake appointments begin January 5, 2027; this is an opening date, not a filing deadline. Submit the current signed owner declaration, state business license, sewer bill, ownership information and applicable supporting documents; no notarization, platform list or insurance certificate is required at intake. Informational appointments give no priority. The county reviews complete paid applications in receipt order; final decisions may be out of order except for units subject to the 1,000-foot separation requirement; video intake is limited to disability accommodation or nonresident applicants without an available local representative. Signed Ordinance 5427 is effective November 18, 2026 (the licensing guide says November 17); earlier complete pending applications retain prior eligibility and random-drawing order but follow the new review procedures. Prior code-enforcement history is no longer a separate review criterion.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-application", "clark-str-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-eligibility",
+        "title": "Verify unincorporated Clark County property and zoning eligibility",
+        "category": "permit",
+        "authority": "Clark County Business License Department",
+        "description": "For rental or occupancy of a dwelling or room by any guest for 30 consecutive calendar days or less, verify the actual parcel jurisdiction and eligibility, not a Las Vegas mailing address. The countywide cap is 1% of unincorporated housing units. Generally maintain 1,000 feet from other short-term rentals (exception for individually mapped ownership units within multifamily dwellings) and 2,500 feet from resort hotels or approved resort-hotel sites; measure between nearest property lines. In CG, CC, CU and CR districts only qualifying mixed-use multifamily or legal nonconforming dwellings are allowed. Municipal sewer is required; no Mt. Charleston town, Moapa, Moapa Valley, Mesquite or Bunkerville townships, timeshares and RVs, mobile/manufactured homes, apartment buildings, income-restricted or unsafe units, or multifamily licensing exceeding 10% or a stricter owner limit. Applicant must be at least 18, owner of record; generally only one licensed residential unit or ownership interest per person/entity.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-guide", "clark-str-boundary"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-cic",
+        "title": "Check express authorization in Clark County association governing documents",
+        "category": "recordkeeping",
+        "authority": "Clark County Business License Department",
+        "description": "If the property is in a common-interest community such as an HOA, its governing documents must expressly permit transient lodging; silence or no express prohibition is insufficient. Include a complete copy of the applicable documents and the county Governing Document Cover Sheet identifying the authorizing provision by section and page. Confirm continued eligibility before renewal.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-application"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-inspection",
+        "title": "Respond to Clark County information requests and pass the fire inspection",
+        "category": "permit",
+        "authority": "Clark County Business License Department",
+        "description": "Respond to further-information and inspection-scheduling requests within 14 calendar days or the application may be denied. Make the unit available and pass Fire Prevention inspection before license issuance; renewal or subsequent inspections may also be required. Allow inspection on 48-hour notice (owner-occupied units: guest-used areas only). The county decision period is 45 business days from a complete application, paused for requested information, required inspection or an earlier complete application within 1,000 feet awaiting final decision including timely administrative appeal; court review does not extend the pause. No approval is implied by intake.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-insurance",
+        "title": "Maintain and document Clark County short-term rental liability coverage",
+        "category": "insurance",
+        "authority": "Clark County Business License Department",
+        "description": "Maintain at least $500,000 general liability insurance per occurrence; excess or umbrella coverage can supplement it. The certificate must identify the unit as transient lodging and be filed with Business License before operations under signed Ordinance 5427. The current application checklist asks for it before license issuance, although the signed ordinance and application form say before operations. Plan to provide it before issuance; it is not an intake attachment.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-application"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-representative",
+        "title": "Designate a responsive Clark County local representative",
+        "category": "recordkeeping",
+        "authority": "Clark County Business License Department",
+        "description": "Designate a local representative able to respond at the unit within 30 minutes whenever rented or used for transient lodging. Give their name and contact details to the department and interested persons on request; provide a local 24-hour phone number capable of producing a complaint response by the licensee or representative within 30 minutes. Provide property manager information if used. Provide updated required information, including contact changes, within seven days.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-application"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-guest-rules",
+        "title": "Enforce Clark County booking, occupancy and neighborhood rules",
+        "category": "recordkeeping",
+        "authority": "Clark County Business License Department",
+        "description": "Accept only one booking for the same period, require at least two nights, and limit occupancy to two guests per assessor-recorded bedroom or ten guests, whichever is less. No rental-related parties (private unrelated guests of an owner residing in the unit are excepted); amplified sound only indoors. From 10 p.m. to 7 a.m., prohibit use of pools, spas, barbecues, fire pits and rear or side yard lighting except motion-sensitive security lights. Use on-site parking before street parking and keep trash out of public view except on collection day.",
+        "sources": ["clark-str-ord5427", "clark-str-program", "clark-str-guide"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-noise-monitor",
+        "title": "Install and maintain Clark County short-term rental noise monitors",
+        "category": "recordkeeping",
+        "authority": "Clark County Business License Department",
+        "description": "Install privacy-compliant noise monitors along each property line in front and rear yards and near any outdoor pool or spa. Devices must measure decibels and send real-time excess-noise alerts; operate continuously only while rented and keep noise data at least 60 days. Exception: multifamily units with common entrances under surveillance or monitoring. The 2026 ordinance removed the former 48-hour requested noise-data delivery clause.",
+        "sources": ["clark-str-ord5427", "clark-str-program"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "str-advertising",
+        "title": "Include required rental license information in Clark County ads and guest materials",
+        "category": "recordkeeping",
+        "authority": "Clark County Business License Department",
+        "description": "In every advertisement include county short-term rental and state business license numbers, permitted maximum occupancy, minimum nights and no-party warning. Do not post exterior advertising signs or use misleading ads. Give the county educational pamphlet at booking and check-in, retain a copy in the unit, and prominently post occupancy limits, emergency and 24-hour contact numbers, safety, trash, parking and noise rules. The old separate monthly operating-statistics report was repealed; lodging tax returns are separate.",
+        "sources": ["clark-str-ord5427", "clark-str-program"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "obligationType": "other",
+        "requiresUnincorporatedLocation": true,
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
       }
     ]
   },
@@ -131,7 +499,7 @@
     "items": [
       {
         "template": "county-nv-business-personal-property",
-        "sources": ["clarkcountynv-d3a1b"]
+        "sources": ["nv-state-bpp"]
       }
     ]
   },
@@ -145,7 +513,7 @@
     "items": [
       {
         "template": "county-nv-business-personal-property",
-        "sources": ["clarkcountynv-d3a1b"]
+        "sources": ["nv-state-bpp"]
       }
     ]
   },
@@ -159,7 +527,7 @@
     "items": [
       {
         "template": "county-nv-business-personal-property",
-        "sources": ["clarkcountynv-d3a1b"]
+        "sources": ["nv-state-bpp"]
       }
     ]
   },
@@ -173,7 +541,7 @@
     "items": [
       {
         "template": "county-nv-business-personal-property",
-        "sources": ["clarkcountynv-d3a1b"]
+        "sources": ["nv-state-bpp"]
       }
     ]
   },
@@ -187,7 +555,7 @@
     "items": [
       {
         "template": "county-nv-business-personal-property",
-        "sources": ["clarkcountynv-d3a1b"]
+        "sources": ["nv-state-bpp"]
       }
     ]
   },
@@ -201,7 +569,7 @@
     "items": [
       {
         "template": "county-nv-business-personal-property",
-        "sources": ["clarkcountynv-d3a1b"]
+        "sources": ["nv-state-bpp"]
       }
     ]
   },
@@ -215,7 +583,7 @@
     "items": [
       {
         "template": "county-nv-business-personal-property",
-        "sources": ["clarkcountynv-d3a1b"]
+        "sources": ["nv-state-bpp"]
       }
     ]
   },
@@ -229,7 +597,7 @@
     "items": [
       {
         "template": "county-nv-business-personal-property",
-        "sources": ["clarkcountynv-d3a1b"]
+        "sources": ["nv-state-bpp"]
       }
     ]
   },
@@ -243,7 +611,7 @@
     "items": [
       {
         "template": "county-nv-business-personal-property",
-        "sources": ["clarkcountynv-d3a1b"]
+        "sources": ["nv-state-bpp"]
       }
     ]
   },
@@ -257,7 +625,7 @@
     "items": [
       {
         "template": "county-nv-business-personal-property",
-        "sources": ["clarkcountynv-d3a1b"]
+        "sources": ["nv-state-bpp"]
       }
     ]
   },
@@ -271,7 +639,7 @@
     "items": [
       {
         "template": "county-nv-business-personal-property",
-        "sources": ["clarkcountynv-d3a1b"]
+        "sources": ["nv-state-bpp"]
       }
     ]
   },
@@ -285,7 +653,7 @@
     "items": [
       {
         "template": "county-nv-business-personal-property",
-        "sources": ["clarkcountynv-d3a1b"]
+        "sources": ["nv-state-bpp"]
       }
     ]
   },
@@ -295,7 +663,7 @@
     "verified": {
       "on": "2026-10-16"
     },
-    "note": "Washoe County's transient lodging tax is 3% of gross receipts under a 1999 act of the legislature, but its return due date and registration steps were not found.",
+    "note": "Reno-Sparks Convention & Visitors Authority administers combined transient lodging taxes in Reno, Sparks and unincorporated Washoe County. The 3% state-mandated amount is only one component; use the property’s actual district and operator classification.",
     "idPrefix": "washoe-nv",
     "items": [
       {
@@ -321,6 +689,724 @@
             "ref": "20-of-the-tax-for-each-year"
           }
         }
+      },
+      {
+        "id": "rscva-room-tax-license",
+        "title": "Check the RSCVA room-tax license before operating",
+        "category": "registration",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "Operators of paid transient lodging in Washoe County, including Reno and Sparks, generally need the free room-tax license before operating and must renew in January of every fourth year (2026, 2030, etc.), even for a newer license; update an application when required details change. The RSCVA may charge $250 per day of unlicensed operation. Its linked homeowner FAQs exempt owners renting exclusively through a property manager or exclusively through Airbnb from an individual license; self-booking or other non-collected rentals must be checked separately. Do not assume another marketplace collects. For a room within a private dwelling where its permanent or principal owner also resides and occupies, the owner must establish the statutory exclusion. County residential STRs need a separate permit before advertising or operating in unincorporated Washoe, not an ordinary county business license; check the applicable RSCVA number for the permit (the county says Airbnb general number is Tahoe Basin only).",
+        "sources": [
+          "nv-rscva-regulations",
+          "nv-rscva-room-license",
+          "nv-rscva-homeowner-faq",
+          "nv-rscva-airbnb-faq",
+          "nv-washoe-str-faq"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax",
+        "fee": {
+          "basis": "free",
+          "note": "RSCVA room-tax license has no charge."
+        }
+      },
+      {
+        "id": "rscva-operator-change",
+        "title": "Check the RSCVA room-tax license when the operator or owner changes",
+        "category": "registration",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "The transient lodging tax license is nontransferable. Before an ownership or operator change, the outgoing owner/operator must notify the RSCVA in writing and the incoming owner/operator must obtain a new license and account number for the property. Failure to obtain the new license beforehand can trigger unlicensed-operation liability and make the new owner/operator liable for outstanding taxes on the property. This is distinct from any local STR or business permit transfer.",
+        "sources": ["nv-rscva-regulations", "nv-rscva-room-license"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax"
+      },
+      {
+        "id": "rscva-district-rate",
+        "title": "Confirm the property’s RSCVA lodging-tax district and rate",
+        "category": "payment",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "The combined tax under the RSCVA rules is 13% in Reno district B and unincorporated Washoe districts A and B (including Incline Village/Crystal Bay); 13.5% in Reno districts D and E and the City of Sparks. The additional state-mandated 3% is not the combined rate. Confirm the property’s actual district with the RSCVA; a postal Reno/Sparks address is not enough. Separate nightly hotel surcharges are district- and classification-specific: $3 for covered downtown properties with nonrestricted gaming licenses and $2 for other qualifying hotels in the applicable surcharge districts. The surcharge is not a tax and generally still applies to qualifying exempt guests; do not add it indiscriminately to every lodging property.",
+        "sources": [
+          "nv-rscva-regulations",
+          "nv-rscva-finance",
+          "nv-rscva-return13",
+          "nv-rscva-return135",
+          "nv-dor-lodging-tax"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax",
+        "fee": {
+          "basis": "varies",
+          "note": "13% or 13.5% of taxable room receipts, according to actual tax district; separate qualifying hotel surcharge."
+        }
+      },
+      {
+        "id": "rscva-taxable-receipts",
+        "title": "Calculate RSCVA taxable room receipts and documented exclusions",
+        "category": "payment",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "Use gross receipts associated with the lodging rental, including room charges, booking/processing fees, mandatory and extra cleaning charges, applicable resort and pet fees, and retained nonrefundable/no-show deposits. Returned deposits are not taxable; retained security/damage deposits are normally taxable unless used for documented exceptional room damage. Individual guest cancellation fees are taxable, but contracted group cancellation/attrition fees are excluded. Maintain support for any refunds, exemptions or adjustments; do not deduct arbitrary charges from taxable room revenue.",
+        "sources": [
+          "nv-rscva-regulations",
+          "nv-rscva-homeowner-faq",
+          "nv-rscva-return13",
+          "nv-rscva-return135"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax"
+      },
+      {
+        "id": "rscva-guest-disclosure",
+        "title": "Disclose RSCVA room tax and show it separately on guest records",
+        "category": "recordkeeping",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "Display the actual lodging tax rate and applicable surcharge prominently in guest rooms/suites or near the registration desk. Show tax and surcharge separately from the accommodation price on guest registration records and receipts or folios unless the authorized package rules apply; otherwise tax can be computed on all collected amounts. The lodging operator is liable even if the tax or surcharge was not collected from the guest; check platform-remitted amounts separately rather than double charging.",
+        "sources": ["nv-rscva-regulations", "nv-rscva-finance"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax"
+      },
+      {
+        "id": "rscva-filing-period",
+        "title": "Confirm the RSCVA lodging-tax reporting period and payment date",
+        "category": "filing",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "Operators normally report monthly; RSCVA-classified Homeowner Rental properties report quarterly for periods ending March, June, September and December. This classification covers a home rented directly by the homeowner or internet site, not every short-term property; a property rented through a management service is separately classified. Taxes and surcharges are due on the first of the following month, but delinquent only after the 15th (next regular business day if weekend or federal holiday). The official USPS postmark determines mailed timeliness; retain postal proof or time-stamped receipt. Verify your assigned reporting classification and actual filing dates; no single calendar cycle applies to all lodging.",
+        "sources": [
+          "nv-rscva-regulations",
+          "nv-rscva-homeowner-faq",
+          "nv-rscva-return13",
+          "nv-rscva-return135"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax"
+      },
+      {
+        "id": "rscva-zero-return",
+        "title": "File signed RSCVA lodging returns even when no tax is owed",
+        "category": "filing",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "Every licensed lodging operator must file a properly signed return for each assigned reporting period even if no tax is owed or there were no guests. The agency provides paper and electronic returns; not receiving the reminder or form does not excuse filing or payment. Report occupancy, receipts, supported adjustments and applicable surcharge using the form for the actual property rate. Do not assume an exclusive platform or manager exception eliminates a return for an account that remains licensed.",
+        "sources": [
+          "nv-rscva-regulations",
+          "nv-rscva-finance",
+          "nv-rscva-homeowner-faq",
+          "nv-rscva-return13",
+          "nv-rscva-return135"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax"
+      },
+      {
+        "id": "rscva-late-returns",
+        "title": "Check RSCVA lodging-tax late and erroneous return penalties",
+        "category": "payment",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "For delinquent returns, the penalty is the greater of $100 or 10% of tax and surcharge due. Unpaid delinquent tax, surcharge and penalties are subject to 1.5% monthly interest if not paid with the following period’s return. Timely filing requires full payment and honored funds. Erroneous returns involving underpayment also incur the greater of $100 or 10% of underpaid tax and surcharge; the regulation states error assessments are not appealable. These are separate from any license or permit penalty.",
+        "sources": ["nv-rscva-regulations", "nv-rscva-return13", "nv-rscva-return135"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax",
+        "penalty": {
+          "basis": "schedule",
+          "note": "Greater of $100 or 10%; conditional monthly interest 1.5% if still unpaid with the next return."
+        }
+      },
+      {
+        "id": "rscva-long-stay-exemption",
+        "title": "Document the RSCVA 28-day lodging-tax exemption and narrow 10-day alternative",
+        "category": "recordkeeping",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "The standard tax exemption requires at least 28 consecutive days paid in advance and continuous occupancy without termination or advance-rent refund. An operator may instead use a written agreement for a natural person’s stay of at least 28 days; if the guest leaves sooner, the operator owes tax for actual occupancy. Only an RSCVA-classified 28-day rental deriving at least one-third of annual gross income from such exempt stays may use the optional 10-day permanent-residency affidavit for a Nevada-resident natural person, with Nevada photographic ID and at least 10 continuous days; early departure creates operator tax liability. Qualifying hotel surcharge may still apply despite lodging-tax exemption.",
+        "sources": ["nv-rscva-regulations", "nv-rscva-finance"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax"
+      },
+      {
+        "id": "rscva-records",
+        "title": "Maintain RSCVA daily lodging-tax records and audit evidence",
+        "category": "recordkeeping",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "Maintain daily rooms available/occupied, guest receipts and folios, gross receipts, exempt/non-revenue/complimentary stays, collected tax and surcharge, package details and return-support documentation. Retain the records at least four years from the close of the accounting year; at least eight years if the operator did not obtain the RSCVA room-tax license or maintain the applicable local business license. Make audit records available within ten business days after written notification unless arrangements are made, or on demand when required.",
+        "sources": ["nv-rscva-regulations", "nv-rscva-finance"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax"
+      },
+      {
+        "id": "washoe-unincorporated-license",
+        "title": "Check the unincorporated Washoe County business license",
+        "category": "license",
+        "authority": "Washoe County Business License Division",
+        "description": "For an activity subject to ordinary business licensing, obtain a county license before conducting business in unincorporated Washoe County, including a home or commercial base or an outside business physically working there. A Reno/Sparks mailing address or a city license is not proof of the actual jurisdiction. Exceptions include home childcare for six or fewer children, employees telecommuting from a business based elsewhere, casual work by minors and qualifying limited garage sales. Ordinary annual licenses expire at the end of the anniversary month of issuance or the date printed on the license; special and quarterly licenses differ. Residential short-term rental of a private home for less than 28 days instead requires the separate county STR permit before advertising or operating, not an ordinary business license for that residential activity. Check any separate commercial activity and state licensing.",
+        "sources": [
+          "nv-washoe-business-license",
+          "nv-washoe-business-code",
+          "nv-washoe-business-faq",
+          "nv-washoe-str-faq"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["unincorporated-washoe-site"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing",
+          "text": "Use the actual expiration; ordinary annual licenses expire on the last day of the anniversary month"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "washoe-license-application",
+        "title": "Prepare the Washoe County business license application and D-25 affirmation",
+        "category": "filing",
+        "authority": "Washoe County Business License Division",
+        "description": "If an ordinary county business license is required for the actual activity (not a residential STR operating under its separate permit), before issuance, submit the county form and applicable fees, physical business address and signed truthful declaration; provide Nevada state business registration or exemption, applicable tax documentation and the industrial insurance affirmation (D-25) even without employees. Supply applicable fictitious name filing, zoning/site documentation and state specialty licenses, and obtain required health or other approvals. A mobile operator or contractor uses the declared office address; actual unincorporated activity determines county licensing.",
+        "sources": ["nv-washoe-business-code", "nv-washoe-business-faq", "nv-washoe-str-faq"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["unincorporated-washoe-site"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "washoe-gross-receipts-fee",
+        "title": "Calculate the Washoe County annual business license fee",
+        "category": "payment",
+        "authority": "Washoe County Business License Division",
+        "description": "For an activity requiring an ordinary county business license, an ordinary new business that has not completed its first fiscal year pays $77.75 including regional technology. Renewal uses annual gross receipts from actual activity in unincorporated Washoe County for the prior fiscal year, not all Nevada receipts; submit the financial data in the required form. Use the adopted master fee schedule, not the general renewal webpage’s inconsistent $10 per $25,000 description. Specific rental and other business categories may have different fees. Do not use these fees for the separate residential STR permit.",
+        "sources": [
+          "nv-washoe-business-code",
+          "nv-washoe-master-fees",
+          "nv-washoe-renew-fees",
+          "nv-washoe-business-faq",
+          "nv-washoe-str-faq"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["unincorporated-washoe-site"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "fee": {
+          "basis": "varies",
+          "note": "Ordinary business license only (not residential STR permit). Adopted annual tiers (includes $2.75 technology): ≤$25,000 $57.75; $25,001–$50,000 $67.75; $50,001–$100,000 $117.75; $100,001–$300,000 $142.75; $300,001–$500,000 $237.75; $500,001–$1m $347.75; $1,000,001–$2.5m $602.75; $2,500,001–$5m $632.75; $5,000,001+ $657.75."
+        }
+      },
+      {
+        "id": "washoe-rental-license-fee",
+        "title": "Check the Washoe County property rental license and special fee",
+        "category": "license",
+        "authority": "Washoe County Business License Division",
+        "description": "For ordinary rental business (not residential short-term rental regulated by the separate STR permit), renting, leasing or subleasing commercial or industrial property or three or more residential dwellings on one parcel in unincorporated Washoe County requires a county business license. The first-year fee is $77.75 ($75 plus regional technology); after the first year the statutory minimum renewal fee is $57.75 if gross receipts are below $100,000. At exactly $100,000 or more use the ordinary adopted gross-receipts schedule under the code, not the renewal webpage’s inconsistent threshold. Renting fewer residential units does not alone establish this duty; other business and lodging rules may apply separately. The county treats residential STR as residential use, not an ordinary business-license activity.",
+        "sources": [
+          "nv-washoe-business-code",
+          "nv-washoe-master-fees",
+          "nv-washoe-renew-fees",
+          "nv-washoe-business-faq",
+          "nv-washoe-str-faq"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "inUnincorporatedArea",
+                  "op": "==",
+                  "value": true
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["unincorporated-washoe-site"]
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "long-term-residential-rental",
+                    "residential-rental",
+                    "residential-rental-property",
+                    "short-term-residential-rental",
+                    "short-term-rental",
+                    "vacation-rental",
+                    "short-term-vacation-rental"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["531110", "531120"]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "washoe-renewal-penalty",
+        "title": "Renew the Washoe County business license before expiration",
+        "category": "filing",
+        "authority": "Washoe County Business License Division",
+        "description": "For an existing ordinary county business license (not the separate residential STR permit), submit the completed renewal and payment for receipt by the office before expiration. There is no permission to continue operations after expiration and a postmark is not receipt. For ordinary licenses renewed after expiration, the code allows penalty-free renewal within 30 days, then charges 25% for receipt on days 31–60 and 50% on days 61–90. Generally no renewal after day 90; if a completed form and correct fee arrive on days 76–90 without the penalty, the statutory notice allows 15 days from its mailing to submit all amounts. A new application may be required after lapse. Operating without a license or continuing after the maximum renewal period can trigger a separate 100% license-fee charge, subject to the statutory exception.",
+        "sources": ["nv-washoe-business-code", "nv-washoe-business-faq", "nv-washoe-str-faq"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["unincorporated-washoe-site"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -334,7 +1420,7 @@
     "items": [
       {
         "template": "county-nv-business-personal-property",
-        "sources": ["clarkcountynv-d3a1b"]
+        "sources": ["nv-state-bpp"]
       }
     ]
   }

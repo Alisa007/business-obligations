@@ -344,14 +344,20 @@
     "items": [
       {
         "id": "business-income-taxes",
-        "title": "File Portland and Multnomah County business income taxes",
+        "title": "File Portland and Multnomah County business income taxes where applicable",
         "category": "filing",
         "authority": "City of Portland Revenue Division",
-        "description": "File to claim the Portland exemption below $75,000 in 2026 or below $100,000 from 2027, or Multnomah’s separate $100,000 exemption. Check Metro SHS business tax and separate personal taxes.",
-        "sources": ["portland-ca0c1", "or-pdx-business-exemption"],
+        "description": "For business activity in incorporated Portland, the city tax is 2.6% of net business income; the worldwide gross-receipts exemption is strictly below $75,000 in 2026 and below $100,000 from 2027 (based on when the tax year begins). Claim the exemption annually by filing a return with supporting tax pages. A separate 2% Multnomah County tax applies only if doing business in that county; its worldwide gross receipts exemption is strictly below $100,000. The ordinary return and tax are due on the 15th day of the fourth month after year-end; some nonprofits/cooperatives or federal/Oregon due-date changes differ. A six-month extension is to file only, not pay; attach an accepted federal or Oregon extension to the return. Metro business tax is separate.",
+        "sources": [
+          "portland-ca0c1",
+          "or-pdx-business-exemption",
+          "or-pdx-return-code",
+          "or-pdx-return-policy",
+          "or-multnomah-business-code"
+        ],
         "schedule": {
-          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15",
-          "note": "calendar-year filers; the extension to October 15 is to file only, not to pay"
+          "rrule": "FREQ=YEARLY;BYMONTH=4;BYMONTHDAY=15;X-WEEKEND=NEXT-MONDAY",
+          "note": "calendar-year ordinary filers; confirm any federal or Oregon due-date change"
         },
         "fee": {
           "basis": "varies",
@@ -364,6 +370,641 @@
           "note": {
             "ref": "the-state-page-this-entry-cites-gives"
           }
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "all": [
+                {
+                  "field": "fiscalYearEndMonth",
+                  "op": "==",
+                  "value": 12
+                },
+                {
+                  "field": "entityType",
+                  "op": "!=",
+                  "value": "nonprofit"
+                }
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "verified": {
+          "on": "2027-01-02"
+        }
+      },
+      {
+        "id": "business-income-taxes-nonstandard-fiscal",
+        "title": "File Portland and Multnomah County business income taxes where applicable",
+        "category": "filing",
+        "authority": "City of Portland Revenue Division",
+        "description": "For business activity in incorporated Portland, the city tax is 2.6% of net business income; the worldwide gross-receipts exemption is strictly below $75,000 in 2026 and below $100,000 from 2027 (based on when the tax year begins). Claim the exemption annually by filing a return with supporting tax pages. A separate 2% Multnomah County tax applies only if doing business in that county; its worldwide gross receipts exemption is strictly below $100,000. The ordinary return and tax are due on the 15th day of the fourth month after year-end; some nonprofits/cooperatives or federal/Oregon due-date changes differ. A six-month extension is to file only, not pay; attach an accepted federal or Oregon extension to the return. Metro business tax is separate.",
+        "sources": [
+          "portland-ca0c1",
+          "or-pdx-business-exemption",
+          "or-pdx-return-code",
+          "or-pdx-return-policy",
+          "or-multnomah-business-code"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": {
+            "ref": "the-state-page-this-entry-cites-does"
+          }
+        },
+        "penalty": {
+          "basis": "not_stated",
+          "note": {
+            "ref": "the-state-page-this-entry-cites-gives"
+          }
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "not": {
+                "all": [
+                  {
+                    "field": "fiscalYearEndMonth",
+                    "op": "==",
+                    "value": 12
+                  },
+                  {
+                    "field": "entityType",
+                    "op": "!=",
+                    "value": "nonprofit"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "regulatory-audit-parking-operator",
+        "title": "Check Portland private parking operator registration",
+        "category": "registration",
+        "authority": "City of Portland Revenue Division",
+        "description": "Ordinance 192238 took effect January 1, 2027. A business assessing and collecting penalties at public-access paid or restricted free parking facilities must register before assessing penalties. Government property enforced directly by the agency is excluded; contracted enforcement is covered. The one-time nonrefundable operator application is $400 in 2027, separate from facility fees. Submit proof of insurance, proposed notices and payment letters for approval, operator contact, and any collection-agency details; obtain approval before changing those notices. Fees may be indexed after 2027.",
+        "sources": [
+          "or-pdx-parking-chapter",
+          "or-pdx-parking-ordinance",
+          "or-pdx-parking-exhibit",
+          "or-pdx-parking-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "portland-private-parking-penalty-operator",
+                    "paid-parking-lot-operation"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "812930"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "regulatory-audit-parking-facility",
+        "title": "Register each Portland private parking facility",
+        "category": "registration",
+        "authority": "City of Portland Revenue Division",
+        "description": "A covered penalty operator must register each facility before issuing penalties. Section 060 of Chapter 7.25 requires a nonrefundable annual $400 per facility in 2027, a site drawing, inspection and business-tax-law compliance. Separate lots when access requires a public right-of-way, designated access/fire/service/emergency lane or leaving for another entrance. Registration expires at the end of the issuance month in the following year, not universally January 1. It is nontransferable; notify the city before operator contact or insurance changes and arrange reinspection of facilities changed in ways affecting parkers before issuing more notices.",
+        "sources": [
+          "or-pdx-parking-chapter",
+          "or-pdx-parking-ordinance",
+          "or-pdx-parking-exhibit",
+          "or-pdx-parking-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "portland-private-parking-penalty-operator"
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "regulatory-audit-parking-signs",
+        "title": "Post Portland private parking restrictions and payment signs",
+        "category": "recordkeeping",
+        "authority": "City of Portland Revenue Division",
+        "description": "Covered facilities must comply with Section 080 of Chapter 7.25. Signs must be visible, reflectorized and unobstructed; entrance signs within 10 feet of entrances and 2 feet of the property line, centered at least 4 feet above ground, unless previously approved in writing. Paid sites need entrance hours, payment location, fees, proof-of-payment and machine-failure warning; restricted free sites need authorized users, limits, hours and penalty/towing warning. Mixed paid/free facilities need both types and clear boundary signs; assigned shared spaces must be marked. Check the code for minimum lettering and any site-specific requirements.",
+        "sources": [
+          "or-pdx-parking-chapter",
+          "or-pdx-parking-ordinance",
+          "or-pdx-parking-exhibit",
+          "or-pdx-parking-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "portland-private-parking-penalty-operator"
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "regulatory-audit-parking-photo",
+        "title": "Document Portland private parking penalties",
+        "category": "recordkeeping",
+        "authority": "City of Portland Revenue Division",
+        "description": "From January 1, 2027, covered penalty operators issuing notices must obtain the photo evidence specified in Section 100 of Chapter 7.25: the license plate or evidence it is missing, vehicle make/model, VIN or evidence it is not visible, and the notice as affixed or delivered to the parker. Affix or give a copy and retain notice records at least one year; make them available on request. Section 140 of Chapter 7.25 also requires one year of related collection, warning, towing and complaint records and a report within 10 days of a written city request.",
+        "sources": [
+          "or-pdx-parking-chapter",
+          "or-pdx-parking-ordinance",
+          "or-pdx-parking-exhibit",
+          "or-pdx-parking-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "portland-private-parking-penalty-operator"
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "regulatory-audit-parking-complaints",
+        "title": "Resolve Portland private parking penalty complaints",
+        "category": "recordkeeping",
+        "authority": "City of Portland Revenue Division",
+        "description": "Covered operators must return voicemail by the end of the next business day and respond in writing within 10 days to written complaints and city inquiries. Suspend collection and penalty increases while a complaint is pending; refund amounts paid if the city directs cancellation. From January 1, 2027, dismiss a notice on clear proof that payment occurred no more than five minutes AFTER the notice was issued; validation counts as payment. This is not a blanket five-minute parking exemption: a vehicle is parked when the driver exits the facility or it stands for more than five minutes.",
+        "sources": [
+          "or-pdx-parking-chapter",
+          "or-pdx-parking-ordinance",
+          "or-pdx-parking-exhibit",
+          "or-pdx-parking-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "portland-private-parking-penalty-operator"
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "regulatory-audit-secondhand-permit",
+        "title": "Check Portland secondhand dealer permit and renewal",
+        "category": "permit",
+        "authority": "City of Portland Revenue Division",
+        "description": "Under Chapter 14B.90 as amended January 1, 2027, dealers acquiring or offering regulated goods in Portland (including pawnbrokers) need a valid city permit and fixed registered business location. Ordinary secondhand retail is not automatically covered: donations or purchases exclusively from 501(c)(3) organizations, personal property sales, qualifying event-only activity under 14 days per calendar year, and yard/garage/estate sales lasting no more than 72 consecutive hours and no more than four at the same location in 12 months are exempt. The former occasional dealer category is gone; older application forms may still show it. Initial application $500 nonrefundable, annual renewal $450 per location in 2027; permits expire on first issuance anniversary, nontransferable; additional location permits expire with the initial permit. Maintain City business-tax compliance. Address changes require written approval request at least 14 days beforehand.",
+        "sources": [
+          "or-pdx-secondhand-chapter",
+          "or-pdx-secondhand-ordinance",
+          "or-pdx-secondhand-exhibit",
+          "or-pdx-secondhand-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "portland-regulated-secondhand-dealer",
+                    "secondhand-dealer",
+                    "secondhand-handheld-electronics",
+                    "pawnbroker"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": [
+                    "459510",
+                    "453310"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "regulatory-audit-secondhand-personnel",
+        "title": "Clear Portland secondhand dealer principals and employees",
+        "category": "recordkeeping",
+        "authority": "City of Portland Revenue Division",
+        "description": "For covered dealers, submit the personal-history form for every principal and every employee working in Portland (including new hires), and report changes to required information within 10 business days. All principals and employees authorized to pay for and receive regulated property need the background check; the fee is $25 per check from January 1, 2027. Employees may not acquire regulated property until the required information is approved and they are notified of passing. A failed employee may work at the location but cannot acquire or participate in acquiring regulated property.",
+        "sources": [
+          "or-pdx-secondhand-chapter",
+          "or-pdx-secondhand-ordinance",
+          "or-pdx-secondhand-exhibit",
+          "or-pdx-secondhand-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "portland-regulated-secondhand-dealer",
+                "secondhand-dealer",
+                "secondhand-handheld-electronics",
+                "pawnbroker"
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "regulatory-audit-secondhand-reporting",
+        "title": "Report Portland regulated secondhand acquisitions",
+        "category": "filing",
+        "authority": "City of Portland Revenue Division",
+        "description": "Covered dealers must report each regulated-property transaction other than sales to Portland Police in its required system and include any applicable proof-of-ownership declaration. Approved dealers acquiring fewer than 25 regulated items per year may use police-provided forms; this is not a permit exemption. Pawnbrokers report new transactions, not loan renewals. If police change the computerized reporting format, dealers receive at least 60 days to comply and must request an extension in writing before the deadline if unable to comply.",
+        "sources": [
+          "or-pdx-secondhand-chapter",
+          "or-pdx-secondhand-ordinance",
+          "or-pdx-secondhand-exhibit",
+          "or-pdx-secondhand-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "portland-regulated-secondhand-dealer",
+                "secondhand-dealer",
+                "secondhand-handheld-electronics",
+                "pawnbroker"
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "regulatory-audit-secondhand-hold",
+        "title": "Observe Portland regulated secondhand property holding period",
+        "category": "recordkeeping",
+        "authority": "City of Portland Revenue Division",
+        "description": "Covered dealers generally must hold acquired regulated property for 30 full days at the business location, separate from other inventory and in the form received; do not sell or dismantle during the hold. Approved special transaction types may have different periods under administrative rules. Pawnbroker loan transactions are exempt from this general hold, but conversion to a purchase within 30 days credits the elapsed time since the pawn; other holding requirements remain. A specific police hold or other lawful restriction overrides ordinary release.",
+        "sources": [
+          "or-pdx-secondhand-chapter",
+          "or-pdx-secondhand-ordinance",
+          "or-pdx-secondhand-exhibit",
+          "or-pdx-secondhand-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "portland-regulated-secondhand-dealer",
+                "secondhand-dealer",
+                "secondhand-handheld-electronics",
+                "pawnbroker"
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "regulatory-audit-secondhand-tags",
+        "title": "Identify Portland regulated secondhand inventory and permit inspection",
+        "category": "recordkeeping",
+        "authority": "City of Portland Revenue Division",
+        "description": "Covered dealers must affix a unique legible reference tag to every regulated item, linked to its transaction report, and keep the number identifiable until sale after the hold. The code gives narrow post-hold exceptions for hand tools, items sold with like items without identifiable marks and remanufactured items. Permit authorized city or police inspectors with official identification to inspect the premises, regulated goods and related records during normal business hours, unless mutually agreed or authorized by court order.",
+        "sources": [
+          "or-pdx-secondhand-chapter",
+          "or-pdx-secondhand-ordinance",
+          "or-pdx-secondhand-exhibit",
+          "or-pdx-secondhand-program"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "portland-regulated-secondhand-dealer",
+                "secondhand-dealer",
+                "secondhand-handheld-electronics",
+                "pawnbroker"
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        }
+      },
+      {
+        "id": "tax-audit-tuf",
+        "title": "Pay Portland nonresidential transportation utility fee",
+        "category": "payment",
+        "authority": "City of Portland Revenue Division",
+        "description": "From January 1, 2027, actual nonresidential City of Portland utility account holders owe a transportation fee equal to 4.3% of the sewer, stormwater and water charges on their bill, including applicable base charges but excluding Portland Harbor Superfund and Flood Safety charges. This is not a percentage of business gross receipts. Pay on the actual utility billing schedule; no universal monthly due date. The proposed future trip-based calculation is not operative. Tenants without a city utility account should check their lease rather than assume a separate city bill.",
+        "sources": [
+          "or-pdx-utility-fee",
+          "or-pdx-utility-ordinance",
+          "or-pdx-utility-nonresidential"
+        ],
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": [
+                "Multnomah",
+                "Washington",
+                "Clackamas"
+              ]
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "portland-nonresidential-utility-account-holder"
+              ]
+            }
+          ]
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
         }
       }
     ]

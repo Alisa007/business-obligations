@@ -1,4 +1,6 @@
 import { stateInfo as info } from "../data";
+import { EMPLOYER_ITEMS } from "../data/employers";
+import { applicable } from "./local";
 import { penaltyOf } from "../fee";
 import { addDays } from "../iso";
 import { stateNewHire } from "./state-new-hire";
@@ -18,6 +20,19 @@ const BUSINESS_DAY_DEADLINE =
 const CONFIRM_HOLIDAYS =
   "Confirm legal holidays with the filing agency; calendar dates adjust weekends only.";
 const CA_EDD_REG = "https://edd.ca.gov/en/payroll_taxes/step-1-register-as-an-employer/";
+
+export function employerRuleItems(x: Presence, p: ResolvedProfile) {
+  const total = p.presence.reduce((count, at) => count + at.employeeCount, 0);
+  return (EMPLOYER_ITEMS[x.state] ?? []).flatMap((it) => {
+    const employeeCount =
+      it.id === "ca.harassment-prevention-training"
+        ? (p.californiaHarassmentCoveredWorkerCount ?? total)
+        : it.id === "ca.job-posting-pay-scale"
+          ? total
+          : x.employeeCount;
+    return applicable([it], { ...p, state: x.state, employeeCount });
+  });
+}
 
 export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
   const s = info(x.state);
@@ -43,12 +58,32 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       jurisdiction: "state",
       state: x.state,
       authority: s.labor.name,
-      description: "Employer account for state unemployment insurance contributions.",
+      description:
+        x.state === "NV"
+          ? "Generally register with Nevada Employment Security Division when you employ at least one covered worker and pay or owe $225 or more in wages in a calendar quarter. Acquisitions, continuing liability, FUTA and elective coverage have separate rules. Private household service has a $1,000 cash-wage threshold in a quarter of the current or prior calendar year; agricultural labor generally requires $20,000 cash wages in a quarter or 10 workers in 20 different weeks in the current or prior calendar year; qualifying nonprofits, certain family employment and other exclusions have special rules. Verify actual Nevada covered wages, not business-wide payroll or headcount alone."
+          : "Employer account for state unemployment insurance contributions.",
+      ...(x.state === "NV"
+        ? {
+            kind: "prompt" as const,
+            verificationLevel: "requirement" as const,
+            provenance: {
+              confidence: "checked" as const,
+              checkedOn: "2027-01-02",
+              sources: [
+                ...s.links.uiRegistration,
+                "https://www.leg.state.nv.us/NRS/NRS-612.html#NRS612Sec055",
+              ],
+            },
+          }
+        : {}),
       cost: FREE("There is no fee to register; the tax is paid with the wage reports."),
-      ...penaltyOf({ penalty: s.penalties.unemployment }),
+      ...(x.state === "NV" ? {} : penaltyOf({ penalty: s.penalties.unemployment })),
       frequency: "once",
       reason,
-      url: s.links.uiRegistration,
+      url:
+        x.state === "NV"
+          ? [...s.links.uiRegistration, "https://www.leg.state.nv.us/NRS/NRS-612.html#NRS612Sec055"]
+          : s.links.uiRegistration,
     },
     {
       title: `File wage reports and pay unemployment insurance contributions (${s.name})`,
@@ -176,11 +211,20 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       description:
         x.state === "NY"
           ? "Withhold applicable New York, New York City and Yonkers tax. Report it on the quarterly NYS-45 and use the New York withholding deposit instructions for remittance between returns."
-          : "Withhold state income tax from wages and remit on the assigned deposit schedule; file annual reconciliation and W-2s.",
+          : x.state === "OR"
+            ? "Register the Oregon payroll account (BIN) and withhold applicable Oregon income tax each pay period. Provide Form OR-W-4 for Oregon withholding allowances, or use a valid existing Oregon-only federal W-4 if still applicable; federal W-4 alone may not establish Oregon allowances. If no valid withholding statement or exemption certificate was provided, withhold 8% of employee wages under HB 2119. Use DOR’s withholding tax tables/formulas effective January 1, 2027 for 2027 pay, and the formula when state and federal allowances differ. Employees claiming exemption must renew their certificate before February 15 each applicable year; if renewal arrives late apply it prospectively, not by refunding withholding already remitted. Nonresident Oregon-work wages are generally subject, with the annual standard-deduction exception; verify the actual payee and work location. Remit on the assigned deposit schedule."
+            : "Withhold state income tax from wages and remit on the assigned deposit schedule; file annual reconciliation and W-2s.",
       frequency: "once",
       cost: FREE("There is no fee to register; the tax withheld is remitted on the deposit schedule."),
       reason: `${s.name} levies income tax on wages; ${reason}`,
-      url: s.links.withholding,
+      url:
+        x.state === "OR"
+          ? [
+              ...s.links.withholding,
+              "https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-tables_206-430_2027.pdf",
+              "https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2027.pdf",
+            ]
+          : s.links.withholding,
     });
   }
 
@@ -244,7 +288,7 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
       description:
         paidLeaveFiling?.description ??
         (x.state === "OR"
-          ? "Report Paid Leave on Form OQ, not a separate return. For 2027: 1% up to $192,300 per employee; workers pay 60% and employers averaging 25 or more pay 40%. Check grant and equivalent-plan rules."
+          ? "Report Paid Leave on Form OQ, not a separate return. The state-plan rate is 1% up to $184,500 per employee per employer in 2026 and $192,300 in 2027; workers pay 60% and employers averaging 25 or more pay 40%. Determine average size from the previous calendar year’s monthly in-state and out-of-state employee counts, excluding temporary replacements for eligible employees on Paid Leave; use OED’s assigned treatment if newly established. Small employers still withhold and remit the employee share; they owe the employer share if they received an assistance grant within the last two years. An approved equivalent plan changes state-plan contributions; confirm its effective quarter. File quarterly in Frances Online; make timely payments through Revenue Online and late payments through Frances Online. Do not wait for the employee to claim benefits before remitting."
           : x.state === "WA"
             ? "Submit one quarterly report for Paid Leave and WA Cares; pay each premium separately. In 2027, Paid Leave is 1.20% of wages excluding tips up to $192,300; employers classified under 50 employees need not pay the employer share. WA Cares is generally 0.58% of gross wages. Confirm legal holidays with the filing agency; calendar dates adjust weekends only."
             : s.paidLeave.description),
@@ -277,6 +321,9 @@ export function employerItems(x: Presence, p: ResolvedProfile): ItemDraft[] {
             ? [
                 "https://www.oregon.gov/employ/businesses/pages/current-tax-rate.aspx",
                 "https://paidleave.oregon.gov/employers/",
+                "https://paidleave.oregon.gov/employers/what-employers-need-to-do.html",
+                "https://paidleave.oregon.gov/employers-overview/",
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors657B.html?ID=18350",
               ]
             : x.state === "WA"
               ? [

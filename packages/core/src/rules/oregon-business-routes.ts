@@ -11,6 +11,7 @@ export const oregonBusinessRoutesRule: Rule = {
     const county = normalizeCounty(p.county);
     const inCity = p.inUnincorporatedArea !== true;
     const salem = city === "salem" && ["marion", "polk"].includes(county) && inCity;
+    const bandon = city === "bandon" && county === "coos" && inCity;
     const bend = city === "bend" && county === "deschutes" && inCity;
     const activity = (...tags: string[]) => p.activities?.some((value) => tags.includes(value)) === true;
     const deschutes =
@@ -96,6 +97,28 @@ export const oregonBusinessRoutesRule: Rule = {
         frequency: "ongoing",
         kind: "prompt",
         verificationLevel: "page_only",
+        reason: "Check location and business activity",
+      });
+    }
+    if (bandon && lodging) {
+      items.push({
+        key: "bandon-lodging",
+        authority: "City of Bandon Finance",
+        title: "Check Bandon city lodging tax and quarterly return",
+        description:
+          "For lodging at an incorporated Bandon address, Ordinance 1682 was adopted August 3, 2026 contingent on voter approval; certified Measure 6-231 passed 942–780. The city lodging tax increases from 9.5% through 2026 to 12% (6% base plus 6% enhanced) January 1, 2027. The city’s old 9.5% form is stale for 2027 stays; confirm the updated form with the city. Report quarterly by the 25th day of the month following the quarter, subject to actual collection responsibility. City tax is separate from state tax and does not apply to unincorporated Coos County.",
+        url: [
+          "https://www.bandon-or.gov/AgendaCenter/ViewFile/Minutes/_08032026-83",
+          "https://www.bandon-or.gov/AgendaCenter/ViewFile/Item/80?fileID=603",
+          "https://co.coos.or.us/files/66c5a984a/Certified%2B-%2BFinal%2BOfficial%2BTotals%2BReport%2Bwith%2BAbstracts.pdf",
+          "https://www.bandon-or.gov/1399/Transient-Occupancy-Tax",
+        ],
+        category: "filing",
+        jurisdiction: "city",
+        state: p.state,
+        frequency: "ongoing",
+        kind: "prompt",
+        verificationLevel: "requirement",
         reason: "Check location and business activity",
       });
     }

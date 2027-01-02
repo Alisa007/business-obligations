@@ -7,7 +7,6 @@
       "on": "2026-10-18"
     },
     "sources": ["cityofhenderso-adbd2"],
-    "note": "The renewal term and due date were not confirmed from the city's own pages.",
     "idPrefix": "henderson",
     "items": [
       {
@@ -15,19 +14,29 @@
         "title": "Obtain and renew a City of Henderson business license",
         "category": "license",
         "authority": "City of Henderson Business Licensing",
-        "description": "Any business activity in the city needs a city business license, even if the business is located outside the city limits or holds a license from another city, in addition to the Nevada state business license. The fee depends on the classification, of which there are nearly 100. Food businesses also need a Southern Nevada Health District permit before they start, and privileged licenses need City Council approval before issue. A renewal received after its due date carries a 10% penalty, whether or not the reminder arrived.",
-        "sources": ["cityofhenderso-adbd2"],
+        "description": "Business activity in Henderson generally needs a city business license, including an outside business working inside the city, in addition to the state license. Food businesses need the applicable health permit and privileged licenses require Council approval. Generally a license is active when issued; the semiannual renewal period starts on the first day of the following month, and renewal is due on the last day of the assigned period. Special categories differ. Renew by paying and submitting the renewal; no new application is ordinarily required. The city must receive payment by due date (next business day for office closures); postmark alone is insufficient. A late renewal carries a 10% penalty even if no notice arrives.",
+        "sources": ["cityofhenderso-adbd2", "nv-henderson-3290", "nv-henderson-license-fees"],
         "schedule": {
           "frequency": "ongoing",
-          "text": "Before operating; renew on or before the due date"
+          "text": "Renew on the last day of the assigned licensing period; generally semiannual"
         },
         "fee": {
           "basis": "varies",
-          "note": "The city sets the fee by business classification; it advises confirming the amount for a specific classification."
+          "note": "For gross-revenue classifications, the city packet lists $25 through $12,000 semiannual gross revenue; $35 for $12,001–$18,000, rising to $670 for $1,140,001–$1,200,000; above $1,200,000 multiply gross revenue by 0.00056 (use the complete table). Initial estimate uses first five months; second renewal uses first five full months plus the initial partial month and any underpayment; later periods use the preceding six months. Other categories have separate fees."
         },
         "penalty": {
           "basis": "percent",
           "rate": 10
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "supersedes": ["local.business-license"],
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2027-01-02"
         }
       }
     ]
@@ -46,26 +55,36 @@
         "id": "business-license",
         "title": "Obtain City of Las Vegas business license",
         "category": "license",
-        "authority": "City of Las Vegas Business Licensing (with Clark County for unincorporated areas)",
-        "description": "A business with its address inside the City of Las Vegas needs a city business license, after the state business license and zoning and certificate-of-occupancy checks. General licenses are applied for online; privilege licenses need an appointment. A business outside city limits is licensed by Clark County, North Las Vegas or Henderson.",
-        "sources": ["lasvegasnevada-ac8ce"],
+        "authority": "City of Las Vegas Business Licensing",
+        "description": "Business activity within the City of Las Vegas generally requires a city business license after state registration, zoning and applicable occupancy checks. Verify the actual city boundary, not the mailing address; an outside business working inside the city may also need a license. General licenses use the online process; privileged licenses need an appointment. Gross-sales licenses renew semiannually in advance, using the preceding period’s certified gross sales. Fixed fees are generally annual in advance unless a category specifies another term; the renewal due date is the first day of the first month of the assigned licensing period, not universally the anniversary date.",
+        "sources": [
+          "lasvegasnevada-ac8ce",
+          "nv-vegas-license-code",
+          "nv-vegas-license-renew",
+          "nv-vegas-license-classes"
+        ],
         "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued"
+          "frequency": "ongoing",
+          "text": "Renew on the first day of the assigned licensing period; gross-sales generally semiannual, fixed generally annual"
         },
         "fee": {
           "basis": "varies",
-          "note": "depends on the license category"
+          "note": "The initial gross-sales fee is the greater of $100 or the city-determined industry average for a six-month period; subsequent fees use prior sales. Fixed fees and permitted elections vary by classification."
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-published-pages-for-this-item"
-          }
+          "basis": "schedule",
+          "note": "For license fees other than gaming or alcoholic beverages, 15% of the whole fee if unpaid within 15 days after due date; if day 15 falls on a city closure, receipt before midnight next open day avoids this charge. Generally expired after 60 days unpaid; $50 reinstatement plus arrears, with special exceptions for ice cream truck and cannabis licenses."
         },
         "verified": {
-          "on": "2026-10-18"
-        }
+          "on": "2027-01-02"
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "supersedes": ["local.business-license"],
+        "obligationType": "business_license"
       },
       {
         "id": "fictitious-firm-name",
@@ -88,6 +107,27 @@
         "verified": {
           "on": "2026-10-18"
         }
+      },
+      {
+        "id": "vegas-license-processing",
+        "title": "Budget the Las Vegas business license processing fee",
+        "authority": "City of Las Vegas Business Licensing",
+        "category": "filing",
+        "description": "For a new application, ownership change, corporate officer change, relocation, business name change or charitable solicitation permit, the general code requires a nonrefundable $50 processing fee before review, in addition to the applicable license fee. The August 2026 classification list specifies additional or higher application charges for certain categories; use the actual classification and any approved waiver.",
+        "sources": ["nv-vegas-license-code", "nv-vegas-license-classes"],
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -99,7 +139,6 @@
       "on": "2026-10-18"
     },
     "sources": ["cityofnorthlas-c1e34"],
-    "note": "The license term and fees were not confirmed from the city's own pages.",
     "idPrefix": "northlasvegas",
     "items": [
       {
@@ -107,17 +146,34 @@
         "title": "Obtain and renew a North Las Vegas business license",
         "category": "license",
         "authority": "City of North Las Vegas Business License Division",
-        "description": "Anyone who conducts business in the city, or runs a business based in the city, needs a city business license before operations begin, with a separate license for each branch, establishment or location. Renewal opens 30 days before the license expires and fees must be paid before the expiration date to avoid a penalty, whether or not a notice arrived. A license that stays unpaid for 60 days after it expires is revoked.",
-        "sources": ["cityofnorthlas-c1e34"],
+        "description": "Business in North Las Vegas generally requires a city business license before operation, with separate licenses for each branch or location. Gross-sales or gross-revenue licenses are ordinarily paid semiannually in advance, calculated for the periods ending June and December and due July 31 and January 31 respectively (next workday if weekend, holiday or department closure). Fixed-fee or special classifications may differ. Renewal opens 30 days before expiration; pay by the applicable due date even without a reminder. Missed payments are subject to the statutory delinquency and reinstatement rules.",
+        "sources": [
+          "cityofnorthlas-c1e34",
+          "nv-nlv-license-gross",
+          "nv-nlv-license-late",
+          "nv-nlv-license-renew"
+        ],
         "schedule": {
           "frequency": "ongoing",
-          "text": "Before operating; renew before the license expires (renewal opens 30 days before)"
+          "text": "Use the assigned due date; gross-revenue licenses are due January 31 and July 31 (next workday on closure)"
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-city-s-published-pages-for-this-item"
-          }
+          "basis": "schedule",
+          "note": "Except gaming and alcohol license fees, if full payment is not received within 15 days after the due date, pay 15% of the entire license fee in addition; when day 15 is an office closure, pay before 5 p.m. next open day to avoid it. Assessed penalties due within 30 days after the due date. Unpaid fees and penalties after 60 days cause expiration; reinstatement within six months requires arrears, $50 reinstatement and any collection costs."
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "supersedes": ["local.business-license"],
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2027-01-02"
+        },
+        "fee": {
+          "basis": "varies",
+          "note": "Gross-revenue semiannual fee: $25 for up to $12,000; $30 for $12,001–$18,000, rising to $670 for $1,140,001–$1,200,000; above $1,200,000 multiply gross revenue by 0.0005555 (see complete municipal table). Fixed-fee classifications are separate; keep their accounts separate from gross-sales classes."
         }
       }
     ]
@@ -130,7 +186,6 @@
       "on": "2026-10-18"
     },
     "sources": ["reno-2b6ee"],
-    "note": "The current fee schedule was not confirmed from the city's own pages.",
     "idPrefix": "reno",
     "items": [
       {
@@ -138,22 +193,91 @@
         "title": "Obtain and renew a City of Reno business license",
         "category": "license",
         "authority": "City of Reno Business Licensing",
-        "description": "Businesses in the city need a city business license in addition to the Nevada state business license. A general license runs 12 months from the first day of the month the business starts and is renewed each year online through the regional onenv.us portal. A late renewal carries a 50% penalty, and so does starting before the license is issued. Liquor and gaming licenses follow a quarterly cycle.",
-        "sources": ["reno-19258"],
+        "description": "Businesses conducting activity in the incorporated City of Reno generally need a city business license, even if based outside the city, in addition to the Nevada state license. A general license is valid for 12 months from the first day of the month business commences, not the day the license was issued. Renew by its actual expiration using the regional onenv.us portal. Most privileged and certain special licenses differ; liquor and gaming licenses renew on the first day of calendar quarters. Late renewal carries 50%; use the specific license and printed due date. The city discontinued paper privileged renewal notices June 30, 2026 and announces annual renewal notices will end June 30, 2027; track the expiration yourself.",
+        "sources": ["reno-19258", "reno-2b6ee", "nv-reno-fees-fy27", "nv-reno-adopted-fees-fy27"],
         "schedule": {
-          "rrule": "FREQ=YEARLY",
-          "anchor": "license_issued",
-          "text": "Renew each year, by the end of the 12-month license term"
+          "frequency": "ongoing",
+          "text": "Renew by the actual license expiration; ordinary license term starts on the first day of the business commencement month"
         },
         "fee": {
           "basis": "varies",
-          "note": "The city says the fee is based on the license classification, of which there are over 100."
+          "note": "Adopted FY 2026/2027 general annual Reno gross-receipts fee: $70 through $20,000; $150 for $20,001–$100,000; $150 plus 0.00085 of the amount over $100,000 through $5 million; above $5 million, $4,315 plus 0.00065 of the excess. Other classifications may differ. Application processing is separate: $25 home-based general or $40 commercial general; applicable reviews and inspections are extra."
         },
         "penalty": {
           "basis": "percent",
           "rate": 50,
           "note": "50% for a late renewal or for starting before the license is issued."
+        },
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "supersedes": ["local.business-license"],
+        "obligationType": "business_license",
+        "verified": {
+          "on": "2027-01-02"
         }
+      },
+      {
+        "id": "reno-industrial-license-fee",
+        "title": "Calculate the Reno distribution, manufacturing or warehouse license fee",
+        "authority": "City of Reno Business Licensing",
+        "category": "payment",
+        "description": "If the primary use is distribution, manufacturing or warehousing, pay the higher of the local annual gross-receipts fee or the interior square-footage fee in the adopted FY 2026/2027 table. Include offices, bathrooms and mezzanines, not outdoor yards; for leased suites supply the lease area at renewal. Qualifying branches aggregate interior area and Reno receipts at the primary location, with minimum annual fees for separately registered secondary locations. Confirm the city classification before using either formula.",
+        "sources": ["reno-2b6ee", "nv-reno-fees-fy27"],
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["warehouse-distribution", "industrial-manufacturing"]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["31", "32", "33", "493"]
+            }
+          ]
+        },
+        "fee": {
+          "basis": "varies",
+          "note": "Interior area (all rates per square foot): through 5,000 sq ft $0.10/sq ft (minimum $70); 5,001–10,000 $0.09/sq ft + $50; 10,001–30,000 $0.08 + $150; 30,001–50,000 $0.07 + $450; 50,001–100,000 $0.06 + $950; 100,001–200,000 $0.05 + $1,950; 200,001–500,000 $0.04 + $3,950; over 500,000 $0.03 + $8,950. Use total interior area and compare to gross-receipts fee."
+        }
+      },
+      {
+        "id": "reno-license-ownership",
+        "title": "Check Reno licensing when buying an existing business",
+        "authority": "City of Reno Business Licensing",
+        "category": "registration",
+        "description": "Reno licenses are not transferable. A buyer may continue operations while the new application is pending only if all required existing licenses are current, the buyer has filed a complete new application with all fees, and the outgoing owner agrees to be accountable and liable for violations under the existing licenses for the first 60 days after ownership changes. Otherwise obtain the new required approvals before operations.",
+        "sources": ["reno-2b6ee"],
+        "unless": {
+          "field": "inUnincorporatedArea",
+          "op": "==",
+          "value": true
+        },
+        "schedule": {
+          "frequency": "per_event"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -168,9 +292,125 @@
     "idPrefix": "sparks",
     "items": [
       {
-        "template": "city-local-licenses-2",
-        "sources": ["portal-9335b"],
-        "description": "Use the city application process. Commercial premises need approved supplemental zoning before applying; home operators submit the home occupation application."
+        "id": "local-licenses",
+        "title": "Review applicable local licenses and permits in Sparks",
+        "category": "license",
+        "authority": "City of Sparks Business Licensing",
+        "description": "Obtain the Sparks license before actual business activity within municipal limits, including operating from a local home or commercial premises, traveling into the city to work, or delivery not via common carrier. Commercial or industrial rental and more than ten separate residential units count as business. The city page quotes a definition of four or more residential units under one roof but its later bullet says more than four; verify exactly four with licensing before relying on the exemption. Hobby or supplemental-income activities with gross receipts not exceeding $1,000 per year are excluded from the cited general business definition; check any separate permit. Renew through the city portal and use the actual license expiration and classification. Actual fees depend on classification and required reviews; the city directs applicants to obtain a quote.",
+        "sources": ["nv-sparks-business-process", "nv-sparks-business-forms", "nv-sparks-code-title5"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "==",
+              "value": "Washoe"
+            },
+            {
+              "any": [
+                {
+                  "field": "inUnincorporatedArea",
+                  "op": "!=",
+                  "value": true
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["sparks-city-worksite"]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "Use the actual city classification and fee quote; application and department review fees vary."
+        }
+      },
+      {
+        "id": "sparks-license-application-docs",
+        "title": "Prepare Sparks license application documents and approvals",
+        "category": "filing",
+        "authority": "City of Sparks Business Licensing",
+        "description": "Submit state business registration or exemption evidence, Nevada Taxation compliance document, and industrial insurance evidence or the completed Nevada affirmation even with no employees. If applicable, include fictitious name filing, approved commercial supplemental zoning before filing, or home occupation permit application. Planning, Fire, Environmental Control and health reviews are required; arrange any required inspections and separate health permits before approval. Privileged activity may require background checks and Council approval where prescribed.",
+        "sources": ["nv-sparks-business-process"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "==",
+              "value": "Washoe"
+            },
+            {
+              "any": [
+                {
+                  "field": "inUnincorporatedArea",
+                  "op": "!=",
+                  "value": true
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["sparks-city-worksite"]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "sparks-other-jurisdiction-proof",
+        "title": "Provide the prior Reno or Washoe license when applying to work in Sparks",
+        "category": "registration",
+        "authority": "City of Sparks Business Licensing",
+        "description": "If the business is physically based in Reno or unincorporated Washoe County but conducts business inside Sparks, the City requires a valid license from that home jurisdiction before it issues the Sparks license. A state license or license for another city is not a substitute for the required Sparks license. Verify actual work location rather than relying on the postal city.",
+        "sources": ["nv-sparks-business-process"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "==",
+              "value": "Washoe"
+            },
+            {
+              "any": [
+                {
+                  "field": "inUnincorporatedArea",
+                  "op": "!=",
+                  "value": true
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["sparks-city-worksite"]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -189,24 +429,78 @@
         "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Carson",
         "category": "license",
-        "authority": "Carson local licensing authority",
-        "description": "Carson City requires every person or company conducting business in the city, including outside businesses physically working there, to obtain and maintain a local business license before starting; applicants must first obtain the Nevada state business license, and the city states a typical 14–21 business-day approval period when a complete application is submitted.",
-        "sources": ["carsoncity-1bb46"],
+        "authority": "Carson City Business License Division",
+        "description": "Obtain the applicable Carson City business license before conducting or advertising business within the consolidated municipality, including outside businesses physically working there. Obtain the state business license first; complete applications generally take 14–21 business days. Ordinary, home, contractor and other listed annual license categories renew through the city portal according to the actual license period; short-term and special categories differ. The definition of business excludes rental of three or fewer residential units; check separately if other activity or permits apply.",
+        "sources": [
+          "carsoncity-1bb46",
+          "nv-carson-business-info",
+          "nv-carson-adopted-fees",
+          "nv-carson-code-fees"
+        ],
+        "appliesWhen": {
+          "field": "county",
+          "op": "in",
+          "value": ["Carson City (city)", "Carson City"]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "Adopted schedule under Carson City Title 4 license-fee schedule: one-time nonrefundable $25 application; ordinary or home $63.85 per year, independent contractor $42.60, out-of-town $79.90, contractor $78.75, contract office $95.90, hobby/supplemental $26.60. Short-term $22.70/day or $113.50/month; other classifications and applicable additional fees differ."
+        }
+      },
+      {
+        "id": "carson-rental-license-scope",
+        "title": "Check Carson City residential rental license applicability",
+        "category": "registration",
+        "authority": "Carson City Business License Division",
+        "description": "Under the city’s stated business definition, renting three or fewer residential units is excluded from the ordinary city business-license requirement. If renting more units or carrying on a separate business, confirm the applicable licensing classification. Do not confuse this exclusion with lodging-tax registration, zoning, short-term rental or other permit rules.",
+        "sources": ["carsoncity-1bb46", "nv-carson-business-info"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": ["Carson City (city)", "Carson City"]
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "long-term-residential-rental",
+                    "residential-rental",
+                    "residential-rental-property",
+                    "short-term-residential-rental",
+                    "short-term-rental",
+                    "vacation-rental",
+                    "short-term-vacation-rental"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["531110", "531120"]
+                }
+              ]
+            }
+          ]
+        },
         "schedule": {
           "frequency": "once"
         },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
         },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "this-entry-covers-the-city-s-local-licenses"
-          }
-        }
+        "obligationType": "other"
       }
     ]
   }

@@ -1070,10 +1070,9 @@
           }
         },
         "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "the-county-s-published-pages-for-this-return"
-          }
+          "basis": "percent",
+          "rate": 5,
+          "note": "5% penalty; interest of 1% a month starts after 30 days."
         },
         "exemptions": ["Permanent residents occupying a room for at least 30 consecutive days"]
       }
@@ -2237,15 +2236,22 @@
     "items": [
       {
         "id": "occupancy-tax",
-        "title": "Collect and remit the Orleans County occupancy tax",
+        "title": "Confirm and remit the Orleans County occupancy tax",
         "category": "filing",
         "authority": "Orleans County Treasurer",
-        "description": "Lodging establishments in Orleans County collect the 4% county bed tax on stays of fewer than 30 consecutive days; the county uses the revenue for tourism promotion.",
-        "sources": ["orleanscountyt-e562f"],
+        "description": "Collect and remit the county's 4% occupancy tax. Local Law 6 of 2026 extends the tax from January 1, 2027 through December 31, 2029. Local Law 5 includes paid short-term lodging that is not a landlord-tenant relationship. The county's separate short-term rental registry opt-out does not waive tax registration or collection. Confirm your filing period with the County Treasurer.",
+        "sources": [
+          "orleans-local-law-6-2026",
+          "orleans-local-law-5-2026",
+          "orleans-local-law-4-2026",
+          "orleans-local-law-4-2003",
+          "orleans-tax-authority",
+          "orleanscountyt-e562f"
+        ],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
-          "value": ["lodging"]
+          "value": ["lodging", "hotel", "motel", "bed-and-breakfast", "short-term-rental", "vacation-rental"]
         },
         "schedule": {
           "frequency": "ongoing"
@@ -2262,7 +2268,13 @@
             "ref": "the-county-s-published-pages-for-this-item"
           }
         },
-        "exemptions": ["Permanent residents staying at least 30 consecutive days"]
+        "exemptions": [
+          "Permanent residents staying more than 30 consecutive days; qualifying organizations and specified emergency or social-service housing may also be exempt."
+        ],
+        "verified": {
+          "on": "2027-01-01",
+          "level": "check"
+        }
       }
     ]
   },

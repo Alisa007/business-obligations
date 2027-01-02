@@ -29,7 +29,7 @@ const budgets = [
     file: "dist/index.js",
     // Local data grows with every county and city researched, so the budget leaves room for it. If the data outgrows
     // this, load it per state through `business-obligations/local/*`, like the ZIP lookup.
-    maxGzipKb: 1250,
+    maxGzipKb: 1500,
     note: "core engine with all 51 jurisdictions' data and the seeded cities and counties",
   },
   {
@@ -39,7 +39,7 @@ const budgets = [
   },
   {
     file: "dist/locales/es.js",
-    maxGzipKb: 1150,
+    maxGzipKb: 1250,
     note: "Spanish catalog: labels, rule text and the text of every bundled state, city and county item (subpath, loaded on demand)",
   },
   {

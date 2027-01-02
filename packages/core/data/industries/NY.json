@@ -3103,25 +3103,395 @@
     "id": "mass-gathering-permit",
     "title": "Get a mass gathering permit from the Department of Health",
     "category": "permit",
-    "authority": "NYS Department of Health, State district office",
-    "description": "A gathering expected to draw 5,000 or more people over 24 hours or longer needs a permit before it is advertised or held (DOH-3915). Business Express lists a $500 fee.",
-    "sources": ["businessexpres-48d24"],
+    "authority": "Health authority with jurisdiction (New York)",
+    "description": "New York Subpart 7-4 requires a permit before promoting or holding a gathering likely to attract at least 5,000 people and continue for at least 24 continuous hours, excluding a permitted temporary residence operating within its normal scope. Apply to the health authority with jurisdiction on DOH-3915 at least 15 days before advertising and 45 days before the gathering; local requirements may be earlier (Dutchess County requires 60 days before the event; Clinton County requires 90 days before both advertising and the gathering). Confirm the fee with the issuing authority. For the same event subject to Part 7, a separate Part 18 permit is not required, but applicable Part 18 health duties remain.",
+    "sources": [
+      "ny-mass-law",
+      "ny-mass-training",
+      "ny-mass-form",
+      "ny-mass-dutchess",
+      "ny-part18",
+      "ny-mass-reg",
+      "ny-mass-clinton"
+    ],
     "appliesWhen": {
-      "field": "naics",
-      "op": "startsWith",
-      "value": ["711310", "711320", "713990"]
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-mass-gathering-organizer", "ny-part18-part7-same-event-organizer"]
     },
     "schedule": {
       "frequency": "per_event"
     },
-    "fee": {
-      "basis": "flat",
-      "amount": 500
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-permit",
+    "title": "Get the New York Part 18 public-function permit",
+    "category": "permit",
+    "authority": "New York State Department of Health",
+    "description": "For a scheduled or advertised event open to the public likely to attract at least 5,000 people at any one time, the owner or lessor and the promoter or holder must apply jointly to the competent permit official (NYSDOH or the designated local health authority) before advertising or holding it. A day of a planned multi-day series below that threshold is excluded. Section 18.3(b) requires filing at least 5 days before advertising and 30 days before the first event day; DOH-44 says 15 days before the event, so use the stricter 30-day rule and confirm with NYSDOH. Local deadlines can be earlier; Clinton County requires 60 days before both advertising and the event. Submit an EMS operational plan and requested supplemental materials, plus the crowd-control plan if required by Chapter 288 of 1988. Post the issued permit in the medical unit or function office and observe its specified validity. No separate permit for the same event subject to Part 7.",
+    "sources": [
+      "ny-part18",
+      "ny-part18-forms",
+      "ny-part18-application",
+      "ny-mass-dutchess",
+      "ny-mass-clinton"
+    ],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part18-public-function-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
     },
     "verified": {
-      "on": "2026-10-16"
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-medical-staffing",
+    "title": "Arrange the required on-site emergency medical staffing",
+    "category": "recordkeeping",
+    "authority": "New York State Department of Health",
+    "description": "Under 18.4(a), 5,000–15,000 attendees require one staffed medical facility, at least two EMTs, one ambulance with at least one EMT and a physician available within 15 minutes; 15,001–30,000 require two facilities each with two EMTs, one staffed ambulance and a physician available within 15 minutes. For 30,001–50,000, two such facilities and two staffed ambulances are required, plus an onsite physician; over 50,000 require three staffed ambulances, with two facilities and onsite physician. Provide written notification to local police, fire, municipal and EMS officials for the first three tiers; over 50,000 requires the written public-safety/EMS impact statement with relevant officials' comments. Approved changes are separate.",
+    "sources": ["ny-part18"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part18-public-function-organizer", "ny-part18-part7-same-event-organizer"]
     },
-    "exemptions": ["Events under 5,000 people or shorter than 24 hours"]
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-medical-facility",
+    "title": "Equip and identify the event emergency health care facility",
+    "category": "recordkeeping",
+    "authority": "New York State Department of Health",
+    "description": "Each required medical facility must meet 18.2: shelter, suitable lighting, cots or litters, specified patient transfer, resuscitation, oxygen, suction, immobilization and dressing supplies, potable water and two-way radio or telephone to an outside medical facility. Consult the complete official inventory with the EMS provider. Identify it with a visible sign and maintain a safe temperature. A certified, equipped ambulance used as the facility must stay onsite except during patient transport.",
+    "sources": ["ny-part18"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part18-public-function-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-medical-adjustments",
+    "title": "Obtain approval for changes to event medical arrangements",
+    "category": "permit",
+    "authority": "New York State Department of Health",
+    "description": "Under 18.4(b), staffing or facility changes and substitution for the first-tier onsite ambulance require the permit official's approval. Advanced life support may substitute for a physician only with approval and qualifying service under 18.4(e); confirm the currently accepted service level with NYSDOH. Supply additional EMS personnel, ambulances, equipment and supplies when required for the event's setting, access or conditions under 18.4(c). Do not self-authorize a reduction.",
+    "sources": ["ny-part18"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part18-public-function-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-incident-records",
+    "title": "Keep event medical incident records for seven years",
+    "category": "recordkeeping",
+    "authority": "New York State Department of Health",
+    "description": "Section 18.4(d) requires a chronological medical incident log and an individual record for every patient receiving emergency treatment on the prescribed forms (see DOH-2342 and current EMS forms). The function sponsor must retain the log and copies of reports for seven years and make them available to NYSDOH on request.",
+    "sources": ["ny-part18", "ny-part18-forms"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part18-public-function-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-event-report",
+    "title": "Complete the required post-event medical report",
+    "category": "filing",
+    "authority": "New York State Department of Health",
+    "description": "An operator holding a Part 18 permit must send DOH-2332 to the Department of Health regional EMS office within five days after each event, including every individual event under a seasonal permit. For an event covered solely under a Part 7 permit, confirm the post-event report required by its authority; Section 18.4(f) requires reports as directed. Do not assume a universal calendar date.",
+    "sources": ["ny-part18", "ny-part18-report"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part18-public-function-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-unexpected-attendance",
+    "title": "Increase health resources when attendance exceeds estimates",
+    "category": "recordkeeping",
+    "authority": "New York State Department of Health",
+    "description": "Under 18.6, if actual attendance is more than 20% above the estimate used to determine supplies, equipment and staffing, the permit holder must immediately provide the additional sanitary facilities, medical equipment, supplies and staff required. Plan for this contingency with the issuing authority.",
+    "sources": ["ny-part18"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part18-public-function-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "mass-gathering-health-plans",
+    "title": "Submit mass-gathering health and engineering plans",
+    "category": "recordkeeping",
+    "authority": "Health authority with jurisdiction (New York)",
+    "description": "Under Subpart 7-4, submit the plans, reports and specifications required by the permit official, including the engineering report and arrangements for potable water, sanitation, drainage, toilets, refuse, sleeping areas, food, medical facilities and fire protection. Construct and make water and sewage facilities operational at least 48 hours before the first gathering day. Confirm local submission and approval procedures with the health authority.",
+    "sources": ["ny-mass-dutchess", "ny-mass-training", "ny-mass-reg", "ny-mass-engineering"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-mass-gathering-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "public-function-crowd-control",
+    "title": "File the crowd-control plan for a covered assembly venue",
+    "category": "filing",
+    "authority": "New York State Emergency Management Office and local authorities",
+    "description": "Labor Law 475 applies to specified venues with occupancy capacity at least 5,000: sporting venues and defined live amplified rock or rap concert venues, excluding the listed religious, association, library and school facilities. The operator (primary tenant or responsible manager, owner if none ascertainable) must prepare and file the statutory plan, including applicable alcohol-control programs. For a new venue or existing venue first used for a covered event, file with the State Emergency Management Office 30 days before it, and also file with local police/fire and the responsible state or county law-enforcement agency; governmental own-service cases have a consultation rule. This is not a crowd plan requirement for every event or merely a general attendance threshold.",
+    "sources": ["ny-crowd-law"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-labor-475-covered-assembly-operator"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "mass-gathering-child-supervision",
+    "title": "Arrange onsite adult supervision for unaccompanied children",
+    "category": "recordkeeping",
+    "authority": "Health authority with jurisdiction (New York)",
+    "description": "Section 7-4.3(b) requires competent, adequate adult supervision for children under 16 who attend a covered mass gathering without an adult. Provide supervisors physically present at the property whenever such children attend.",
+    "sources": ["ny-mass-dutchess"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-mass-gathering-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "mass-gathering-general-medical-care",
+    "title": "Arrange medical and nursing care for the mass gathering",
+    "category": "recordkeeping",
+    "authority": "Health authority with jurisdiction (New York)",
+    "description": "Under Subpart 7-4.3(c) and (n), arrange adequate medical and nursing care onsite or readily available, even when the event is not separately a Part 18 public function. Apply the Part 18 medical rules where applicable; local rules can also extend them (Clinton County requires Part 18 compliance for its mass gatherings). Confirm the actual local EMS arrangements; do not treat a Part 7 permit as a medical coverage exemption.",
+    "sources": ["ny-mass-dutchess", "ny-mass-clinton", "ny-part18"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-mass-gathering-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "mass-gathering-responsible-manager",
+    "title": "Designate a mass-gathering facility manager",
+    "category": "recordkeeping",
+    "authority": "Health authority with jurisdiction (New York)",
+    "description": "Under 7-4.3(d), the permit holder must appoint an individual acceptable to the issuing official to maintain the facilities and respond adequately to life, safety and health issues. The person must be at or available to the property whenever it is occupied or open for occupancy.",
+    "sources": ["ny-mass-dutchess"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-mass-gathering-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "mass-gathering-site-directory",
+    "title": "Provide each attendee a site directory and facility signs",
+    "category": "recordkeeping",
+    "authority": "Health authority with jurisdiction (New York)",
+    "description": "Section 7-4.3(g) requires providing every attendee a site map identifying all facilities, and adequate signs directing people to those facilities. This is an ongoing site operation requirement, separate from the engineering plan submitted for approval.",
+    "sources": ["ny-mass-dutchess"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-mass-gathering-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "mass-gathering-area-lighting",
+    "title": "Light sanitary facilities and pedestrian service areas",
+    "category": "recordkeeping",
+    "authority": "Health authority with jurisdiction (New York)",
+    "description": "Provide sufficient lighting in toilet areas, service areas and walkways throughout the covered gathering under 7-4.3(i); confirm lighting arrangements with the local health authority.",
+    "sources": ["ny-mass-dutchess", "ny-mass-training"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-mass-gathering-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "mass-gathering-maintenance-staff",
+    "title": "Provide approved maintenance and internal security staffing",
+    "category": "recordkeeping",
+    "authority": "Health authority with jurisdiction (New York)",
+    "description": "Section 7-4.3(j) requires maintenance and internal security personnel acceptable to the permit official to ensure facilities operate properly. Follow the approved attendance-control and security plan rather than admitting more people than approved, and provide the personnel specified by the authority.",
+    "sources": ["ny-mass-dutchess", "ny-mass-training"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-mass-gathering-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "mass-gathering-area-capacity",
+    "title": "Calculate the mass-gathering capacity and separate camping area",
+    "category": "recordkeeping",
+    "authority": "Health authority with jurisdiction (New York)",
+    "description": "The engineering report under 7-4.7 must identify total permissible people (including performers, staff and audience) based on at least 50 square feet of usable net assembly area per person, plus separate camping space of at least 50 square feet per person for half of the population. Section 7-4.3(h) requires separate overnight camping areas. Obtain the authority's approval and comply with any lower applicable occupancy limit.",
+    "sources": ["ny-mass-training", "ny-mass-engineering"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-mass-gathering-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "mass-gathering-material-storage",
+    "title": "Prevent prohibited flammable-material storage at the gathering",
+    "category": "recordkeeping",
+    "authority": "Health authority with jurisdiction (New York)",
+    "description": "Under 7-4.3(l), the organizer must arrange that no flammable or volatile liquids or materials are stored in or next to the gathering area, and that adequate firefighting equipment is available. Confirm approved operational arrangements with the permit authority and fire officials; other fire-code obligations remain separate.",
+    "sources": ["ny-mass-dutchess"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-mass-gathering-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "mass-gathering-permit-availability",
+    "title": "Keep the mass-gathering permit accessible and comply with inspections",
+    "category": "recordkeeping",
+    "authority": "Health authority with jurisdiction (New York)",
+    "description": "Post the Part 7 permit or retain it on file and provide it when requested under 7-4.2(e). Comply with all conditions and allow the issuing official or representative reasonable-time entry to verify compliance under 7-4.3(e). These post-issuance duties apply to the operator, separate from the original application.",
+    "sources": ["ny-mass-reg", "ny-mass-dutchess"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-mass-gathering-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "mass-gathering-toilet-capacity",
+    "title": "Size toilets and handwashing facilities for the gathering",
+    "category": "recordkeeping",
+    "authority": "Health authority with jurisdiction (New York)",
+    "description": "The engineering report under 7-4.7(e) must document toilet and handwashing locations and facilities adequate for anticipated demand: no more than 100 people per toilet seat and 750 per handwashing facility, with half of the male toilets urinals. Include rental and servicing contracts and evidence of protection of surface and groundwater; confirm any stricter local rule or approved alternative.",
+    "sources": ["ny-mass-engineering", "ny-mass-training", "ny-mass-dutchess", "ny-mass-chemung"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-mass-gathering-organizer", "ny-part18-part7-same-event-organizer"]
+    },
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
   },
   {
     "id": "nyc-doh-barber-shop-permit",
@@ -6366,20 +6736,522 @@
     "title": "Obtain a permit to operate a New York hotel, motel or cabin colony",
     "category": "permit",
     "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
-    "description": "A hotel, motel or cabin colony needs a permit from the permit-issuing health official for up to three years. It cannot be transferred and expires when the operator changes, and must be posted. The regulation asks for the application 60 days before operation while the state form says 30, so confirm the lead time locally.",
-    "sources": ["regs-5a920"],
+    "description": "For a confirmed covered temporary residence under 10 NYCRR 7-1.2, apply on the department form to the permit official at least 60 days before starting operations, existing permit expiry, or changing name, owner or operator. DOH-3915 says 30 days; follow the stricter regulation and confirm local rules. New construction requires the local certificate of occupancy. Permit duration is at most three years, not transferable; it expires on operator change or specified expiry. Post it conspicuously and allow health inspection access. Apply anew before reopening after revocation.",
+    "sources": [
+      "ny-temp-residence-sanitary-code",
+      "regs-5a920",
+      "ny-temp-residence-application",
+      "ny-temp-residence-saratoga"
+    ],
     "appliesWhen": {
-      "field": "naics",
-      "op": "startsWith",
-      "value": ["721110", "721191", "721199", "721310"]
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ny-part7-1-confirmed-temporary-residence",
+        "ny-part7-1-confirmed-integrated-amenities",
+        "ny-part7-1-confirmed-construction",
+        "ny-part7-1-confirmed-noncontinuous-water",
+        "ny-part7-1-confirmed-integrated-food-only",
+        "ny-part7-1-confirmed-water-project",
+        "ny-part7-1-confirmed-water-source-treatment-change",
+        "ny-part7-1-confirmed-sewage-project",
+        "ny-part7-1-confirmed-food-project",
+        "ny-part7-1-confirmed-aquatic-project",
+        "ny-part7-1-confirmed-guest-rooms"
+      ]
     },
     "schedule": {
       "frequency": "ongoing"
     },
     "verified": {
-      "on": "2026-10-16"
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-eligibility-check",
+    "title": "Check whether the New York temporary-residence health permit applies",
+    "category": "permit",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Section 7-1.2 generally covers overnight facilities occupied by or maintained for at least 11 people. Exclusions include portions used as the same person's domicile for over 180 consecutive days (except worker housing); hotels/motels in a city of at least 125,000 with all public water and public sewer; single unaffiliated unit rented in its entirety for common group use; owner/family-occupied portions; under 60 cumulative hours in a year; specified care, school, shelter and hospice facilities; and Commissioner determinations. Children's camps, campgrounds, mass gatherings, migrant farmworker housing and mobile-home parks have separate rules. Confirm the actual occupancy, utilities, municipality and exclusions. A different local threshold may apply (Niagara County's current page states 10 or more and a 30-day application; state rules say 11 and 60). Do not infer coverage from NAICS. For a covered facility, allow the state's 60-day application period and confirm local timing.",
+    "sources": [
+      "ny-temp-residence-sanitary-code",
+      "ny-temp-residence-saratoga",
+      "ny-temp-residence-dataset",
+      "ny-temp-residence-niagara",
+      "ny-temp-residence-application"
+    ],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["721110", "721191", "721199", "721310"]
+        },
+        {
+          "field": "activities",
+          "op": "in",
+          "value": ["hotel", "commercial-lodging", "lodging"]
+        }
+      ]
     },
-    "renewal": "At least every three years"
+    "unless": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ny-part7-1-confirmed-temporary-residence",
+        "ny-part7-1-confirmed-integrated-amenities",
+        "ny-part7-1-confirmed-construction",
+        "ny-part7-1-confirmed-noncontinuous-water",
+        "ny-part7-1-confirmed-excluded-residence",
+        "ny-part7-1-confirmed-integrated-food-only",
+        "ny-part7-1-confirmed-water-project",
+        "ny-part7-1-confirmed-water-source-treatment-change",
+        "ny-part7-1-confirmed-sewage-project",
+        "ny-part7-1-confirmed-food-project",
+        "ny-part7-1-confirmed-aquatic-project",
+        "ny-part7-1-confirmed-guest-rooms"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31",
+      "level": "check"
+    }
+  },
+  {
+    "id": "temporary-residence-integrated-permit",
+    "title": "Confirm included lodging food and recreational facilities",
+    "category": "permit",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.3(h), a swimming pool, bathing beach, recreational spray ground or food service establishment operated as part of a permitted temporary residence does not require a separate health permit under this Subpart; applicable operating standards and inspections still apply. A children's camp requires its own permit. Confirm the local health authority's integrated permit and any separately regulated or independent operation; do not assume all business licenses are waived. Sections 7-1.11(d) and 7-1.12(b) expressly require a separate permit for food or aquatic facilities operated by a different vendor or person.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-integrated-amenities", "ny-part7-1-confirmed-integrated-food-only"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-manager",
+    "title": "Designate the responsible lodging facility manager",
+    "category": "recordkeeping",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.5(a)–(b), appoint an individual acceptable to the permit official to maintain the property and respond to life, safety and health matters. The person must be onsite or available whenever occupied or open for occupancy. Post their telephone number or other contact method where occupants can readily access it.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ny-part7-1-confirmed-temporary-residence",
+        "ny-part7-1-confirmed-integrated-amenities",
+        "ny-part7-1-confirmed-construction",
+        "ny-part7-1-confirmed-noncontinuous-water",
+        "ny-part7-1-confirmed-integrated-food-only",
+        "ny-part7-1-confirmed-water-project",
+        "ny-part7-1-confirmed-water-source-treatment-change",
+        "ny-part7-1-confirmed-sewage-project",
+        "ny-part7-1-confirmed-food-project",
+        "ny-part7-1-confirmed-aquatic-project",
+        "ny-part7-1-confirmed-guest-rooms"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-health-incidents",
+    "title": "Report specified lodging incidents within 24 hours",
+    "category": "filing",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.5(c), notify the permit official within 24 hours after learning of covered aquatic-facility injuries or illnesses, suspected potable-water quantity or quality hazards, suspected food- or water-borne illness originating at the residence, carbon monoxide-related illness, or fires reported or called in to a fire or police department. Observe any additional shorter deadlines under other applicable laws. For an actual incident affecting onsite potable water quantity or quality, 7-1.9(h) specifies 24 hours from occurrence, so follow the earlier applicable clock.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ny-part7-1-confirmed-temporary-residence",
+        "ny-part7-1-confirmed-integrated-amenities",
+        "ny-part7-1-confirmed-construction",
+        "ny-part7-1-confirmed-noncontinuous-water",
+        "ny-part7-1-confirmed-integrated-food-only",
+        "ny-part7-1-confirmed-water-project",
+        "ny-part7-1-confirmed-water-source-treatment-change",
+        "ny-part7-1-confirmed-sewage-project",
+        "ny-part7-1-confirmed-food-project",
+        "ny-part7-1-confirmed-aquatic-project",
+        "ny-part7-1-confirmed-guest-rooms"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-construction-notice",
+    "title": "Notify the health authority 60 days before lodging construction",
+    "category": "filing",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.7(a), notify the permit official at least 60 days before starting construction to modify a covered temporary residence or develop or convert a property into one. Use the acceptable notice form, supplying property name/address, brief project description and notifier contact details. This is separate from the 60-day operating-permit application.",
+    "sources": ["ny-temp-residence-sanitary-code", "ny-temp-residence-nassau"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-construction"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-construction-compliance",
+    "title": "Keep lodging construction approvals available for health review",
+    "category": "recordkeeping",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.7(b), new construction, alterations, additions, improvements and occupancy changes must meet applicable building requirements. Keep building permits, certificate of occupancy or compliance, and approved plans available for the health official. If required, submit the fire-safety construction compliance certificate signed by a New York licensed engineer or registered architect before permit issuance or occupancy of the new or modified facilities.",
+    "sources": ["ny-temp-residence-sanitary-code", "ny-temp-residence-nassau"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-construction"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-health-hazard-closure",
+    "title": "Respect lodging public-health closure notices and appeal rights",
+    "category": "recordkeeping",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.4, do not operate a facility ordered closed or use a portion placarded for a public-health hazard until cleared. Do not conceal, alter or remove a placard without authorization. The authority must afford an opportunity to be heard within 15 days after placarding; notify it when the hazard is corrected for inspection within two working days of notice. Only the authority's verification clears the placard. Under 7-1.3(d), permit denial, suspension or revocation has appeal rights, with temporary suspension possible for a hazard pending hearing.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ny-part7-1-confirmed-temporary-residence",
+        "ny-part7-1-confirmed-integrated-amenities",
+        "ny-part7-1-confirmed-construction",
+        "ny-part7-1-confirmed-noncontinuous-water",
+        "ny-part7-1-confirmed-integrated-food-only",
+        "ny-part7-1-confirmed-water-project",
+        "ny-part7-1-confirmed-water-source-treatment-change",
+        "ny-part7-1-confirmed-sewage-project",
+        "ny-part7-1-confirmed-food-project",
+        "ny-part7-1-confirmed-aquatic-project",
+        "ny-part7-1-confirmed-guest-rooms"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-variance-waiver",
+    "title": "Request any lodging sanitation variance or waiver in writing",
+    "category": "permit",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.6, request a variance in writing for an identified rule if immediate compliance presents practical hardship and public health remains protected; approval is discretionary for at most one year. A waiver for alternative arrangements must demonstrate equivalent health and safety protection and follows NYSDOH recommendation; it lasts until revoked or operator change. Follow all approval conditions, and do not assume approval before it is granted.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ny-part7-1-confirmed-temporary-residence",
+        "ny-part7-1-confirmed-integrated-amenities",
+        "ny-part7-1-confirmed-construction",
+        "ny-part7-1-confirmed-noncontinuous-water",
+        "ny-part7-1-confirmed-integrated-food-only",
+        "ny-part7-1-confirmed-water-project",
+        "ny-part7-1-confirmed-water-source-treatment-change",
+        "ny-part7-1-confirmed-sewage-project",
+        "ny-part7-1-confirmed-food-project",
+        "ny-part7-1-confirmed-aquatic-project",
+        "ny-part7-1-confirmed-guest-rooms"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-seasonal-water-startup",
+    "title": "Complete lodging water-system startup before seasonal occupancy",
+    "category": "recordkeeping",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.9(b), at least 15 days before the yearly occupancy using a non-continuously used onsite potable-water system or a non-continuously used distribution system supplied by an offsite public system, arrange the required main disinfection, flushing, residual checks and bacteriological sampling from each source at representative points, using a NYSDOH-certified laboratory. Have the water system serviced by qualified personnel under the official requirements and obtain authorization for any alternative disinfection method.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-noncontinuous-water"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-water-results",
+    "title": "Submit lodging water analysis and urgent positive results",
+    "category": "filing",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.9(b)(4), promptly report a positive total-coliform or E. coli result to the permit official no later than 24 hours after laboratory notification. Submit pre-operational water test reports before permit issuance and other required or ordered reports within 10 days after the end of a quarter in which samples were taken. The actual sampling/reporting dates depend on the water system and tests; confirm all applicable public-water obligations.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-noncontinuous-water"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-water-project",
+    "title": "Obtain lodging water-system approval before construction",
+    "category": "permit",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.9(c), submit plans for a new or modified potable-water source, distribution or treatment facilities to the permit official at least 60 days before construction. Do not commence new or modified distribution or treatment facilities until plans and specifications are approved; follow those approved plans. This is separate from the general lodging construction notice.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-water-project"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-potable-water",
+    "title": "Provide sufficient safe potable water at the lodging facility",
+    "category": "recordkeeping",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.9(a), (d) and (f), water for all plumbing fixtures must meet applicable Subpart 5-1 standards; a small onsite system not classified as a public water system follows non-community standards. Hot or tempered and cold potable running water must be accessible; conspicuously label nonpotable supplies. Minimum adequate quantity is 50 gallons/person/day or more depending on amenities unless a NY-licensed engineer or architect justifies a different amount in writing and the official accepts it. Maintain at least 20 psi at peak demand throughout the distribution system.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ny-part7-1-confirmed-temporary-residence",
+        "ny-part7-1-confirmed-integrated-amenities",
+        "ny-part7-1-confirmed-integrated-food-only",
+        "ny-part7-1-confirmed-construction",
+        "ny-part7-1-confirmed-noncontinuous-water",
+        "ny-part7-1-confirmed-water-project",
+        "ny-part7-1-confirmed-water-source-treatment-change",
+        "ny-part7-1-confirmed-sewage-project",
+        "ny-part7-1-confirmed-food-project",
+        "ny-part7-1-confirmed-aquatic-project",
+        "ny-part7-1-confirmed-guest-rooms"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-water-backflow",
+    "title": "Prevent potable-water cross-connections and backflow",
+    "category": "recordkeeping",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Section 7-1.9(e) prohibits physical connections between potable and nonpotable supplies. Install and maintain adequate protection for fixtures, installations or equipment susceptible to back-siphonage so they cannot contaminate the potable system. Verify the applicable device requirements with the health official; do not invent a universal testing interval.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "ny-part7-1-confirmed-temporary-residence",
+        "ny-part7-1-confirmed-integrated-amenities",
+        "ny-part7-1-confirmed-integrated-food-only",
+        "ny-part7-1-confirmed-construction",
+        "ny-part7-1-confirmed-noncontinuous-water",
+        "ny-part7-1-confirmed-water-project",
+        "ny-part7-1-confirmed-water-source-treatment-change",
+        "ny-part7-1-confirmed-sewage-project",
+        "ny-part7-1-confirmed-food-project",
+        "ny-part7-1-confirmed-aquatic-project",
+        "ny-part7-1-confirmed-guest-rooms"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-water-source-treatment-change",
+    "title": "Obtain prior approval before changing a lodging water source or treatment",
+    "category": "permit",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.9(h), do not make temporary or permanent changes to the source or treatment method of a potable supply until the permit official approves them. Maintain adequate potable water throughout operations. An incident or condition affecting the onsite potable supply's quality or quantity must be reported within 24 hours of occurrence (separate from the notification-based general health incident rule); coordinate the earliest applicable deadline.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-water-source-treatment-change"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-sewage-project",
+    "title": "Obtain sewage treatment approval before lodging construction",
+    "category": "permit",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.10, submit plans for new or modified sewage treatment facilities at least 60 days before construction. Obtain all applicable permit-official and/or DEC approvals before beginning work and build according to the approved plans. Provide and maintain satisfactory sewage treatment and disposal; inadequately treated sewage may not be discharged onto the ground surface.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-sewage-project"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-food-project",
+    "title": "Submit lodging food-facility plans and obtain approval",
+    "category": "permit",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.11(a), submit plans for new or modified food service facilities at least 60 days before construction. The permit official must approve kitchens, dining areas and equipment serving food to the public, including guests; construct, maintain and operate them under applicable Part 14 standards. An included food operation's permit exception does not waive these approvals or standards.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-food-project"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-independent-food-vendor",
+    "title": "Obtain a separate food permit as an independent lodging vendor",
+    "category": "permit",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.11(d), food service operated by a vendor other than the temporary residence operator requires its own Part 14 operating permit. Do not rely on the lodging permit's exception for included operator-run amenities. Confirm the local health department's application, review and inspection requirements.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-independent-food-vendor"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-aquatic-project",
+    "title": "Obtain lodging pool, bathing beach or spray-ground plan approval",
+    "category": "permit",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.12(a), submit plans for a new or modified aquatic facility at least 60 days before construction. A pool, bathing beach or recreational aquatic spray ground operated as part of the residence for occupants, guests, invitees or employees requires health-official approval and applicable Part 6 construction, maintenance and operations. The included permit exception does not waive approval.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-aquatic-project"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-independent-aquatic-operator",
+    "title": "Obtain a separate aquatic-facility permit as an independent operator",
+    "category": "permit",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.12(b), an aquatic facility operated by someone other than the temporary residence operator must have a separate Part 6 operating permit. Confirm the local health department's application and inspection and maintain compliance with applicable Part 6 standards; the residence's permit does not cover independent operations.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-independent-aquatic-operator"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
+  },
+  {
+    "id": "temporary-residence-guest-linen",
+    "title": "Provide clean guest-room linens and replace them at least weekly",
+    "category": "recordkeeping",
+    "authority": "Local health department (NYS Department of Health, Subpart 7-1)",
+    "description": "Under 7-1.18, each guest room must have an adequate supply of clean towels, sheets and pillowcases that are replaced regularly with no more than one week between changes, except for facilities where housekeeping is the occupant's responsibility. Confirm the applicable housekeeping arrangement; do not assume guests are responsible merely because they stay a long time.",
+    "sources": ["ny-temp-residence-sanitary-code"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["ny-part7-1-confirmed-guest-rooms"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2026-12-31"
+    }
   },
   {
     "id": "omh-operating-certificate",
