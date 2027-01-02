@@ -22,8 +22,8 @@ export function addOregonDutyPresence(states: Presence[], p: ResolvedProfile): P
 
 // Called only for Oregon duty rows. A remote employee or synthetic presence is not a facility or project.
 export function oregonDutyFilter(id: string, x: Presence, p: ResolvedProfile): boolean {
-  // New payroll rows are emitted exactly once by the account- and date-aware dedicated rule.
-  if (id.startsWith("or.payroll-audit-")) {
+  // Explicit payroll and equivalent-plan rows are emitted exactly once by their dedicated rules.
+  if (id.startsWith("or.payroll-audit-") || id.startsWith("or.equivalent-plan-")) {
     return false;
   }
   if (isOregonConstructionAuditDuty(id)) {

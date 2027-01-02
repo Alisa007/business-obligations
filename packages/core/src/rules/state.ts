@@ -14,6 +14,7 @@ import { nevadaUiChecks } from "./nevada-ui-checks";
 import { addOregonDutyPresence, oregonDutyFilter } from "./oregon-duty-routing";
 import { oregonForeignReport, oregonNonprofitFee, oregonStateChecks } from "./oregon-state-checks";
 import { oregonPayrollAudit } from "./state-oregon-payroll-audit";
+import { oregonEquivalentPlan } from "./oregon-equivalent-plan";
 import { describeFee, feeCost, penaltyOf } from "../fee";
 import { addDays } from "../iso";
 import { draftSchedule, resolveSchedule } from "../rrule";
@@ -683,6 +684,7 @@ function californiaDutyFilter(it: { id: string }, x: Presence, p: ResolvedProfil
 export const extraStateRules: Rule[] = [
   oregonStateChecks,
   oregonPayrollAudit,
+  oregonEquivalentPlan,
   nevadaTaxChecks,
   nevadaUiChecks,
   nevadaSafetyChecks,

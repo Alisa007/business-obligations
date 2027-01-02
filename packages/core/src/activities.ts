@@ -452,6 +452,10 @@ export const ACTIVITIES = [
   "or-qjctc-applicant",
   "or-transient-lodging-intermediary",
   "or-transient-lodging-collector",
+  "or-equivalent-leave-plan-applicant",
+  "or-equivalent-leave-plan-approved",
+  "or-equivalent-leave-plan-employer-administered",
+  "or-equivalent-leave-plan-ended",
 ] as const;
 
 export type Activity = (typeof ACTIVITIES)[number];
