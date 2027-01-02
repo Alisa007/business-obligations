@@ -144,10 +144,13 @@ export const quarterlyPayrollReports: Partial<Record<Presence["state"], Quarterl
   },
   OR: {
     description:
-      "File the combined Form OQ in Frances Online. In 2027 WBF/BEF is 2.4¢ per hour; employers pay at least 1.2¢. Earlier withholding deposits still apply.",
+      "File the combined Form OQ in Frances Online, including a zero report while liable. For Oregon workers subject to workers’ compensation or elected coverage, WBF/BEF in 2027 is 2.4¢ per hour actually worked (2.2¢ WBF plus 0.2¢ BEF; 2026 WBF was 1.8¢). Employers pay at least 1.2¢ and may withhold at most 1.2¢ per worked hour from employees in 2027. For untracked hours, use contract hours, another reasonable method, or the rule’s flat 40 hours/week (weekly or biweekly pay) or 173.33 hours/month (monthly or semimonthly pay); round employee deductions to the nearest cent each pay period. Report subject workers’ whole hours in OQ box 27 and combined rate in box 28; Form 132 hours may differ. Pay the combined assessment via Revenue Online under WBF; no separate BEF account or payment. Follow OAR 436-070-0020 for the applicable quarterly or permitted annual reporting schedule. DCBS says the HB 4027 lawsuit is pending and to pay BEF from January 1, 2027 unless notified otherwise. Earlier withholding deposits still apply.",
     url: [
       "https://www.oregon.gov/dor/programs/businesses/pages/withholding-and-payroll-tax.aspx",
       "https://www.oregon.gov/DCBS/wbf/Pages/BOLI-Expenses-Fund-frequently-asked-questions.aspx",
+      "https://wcd.oregon.gov/laws/Documents/New_rules/070%20WBF%20January%201,%202027/070-26072-marked-2026-10-06.pdf",
+      "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orlaw0030.pdf",
+      "https://wcd.oregon.gov/laws/Pages/new-rules.aspx",
     ],
     formId: "OQ",
     weekendRollForward: true,

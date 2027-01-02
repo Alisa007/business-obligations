@@ -6,6 +6,13 @@
  * Adding a condition on a new activity means adding it here.
  */
 export const ACTIVITIES = [
+  "or-2026-w2-filer",
+  "or-2026-1099-nec-filer",
+  "or-2026-other-iwire-filer",
+  "or-2026-or-wr-filer",
+  "or-withholding-account",
+  "or-other-iwire-filer",
+  "or-payroll-ceased",
   "dre-broker",
   "dre-corporate-brokerage",
   "dre-mortgage-origination",

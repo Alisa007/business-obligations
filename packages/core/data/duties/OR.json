@@ -836,5 +836,158 @@
       "on": "2027-01-02",
       "level": "check"
     }
+  },
+  {
+    "id": "payroll-audit-deposits",
+    "title": "Deposit Oregon income-tax withholding on your actual federal deposit schedule",
+    "category": "payment",
+    "authority": "Oregon Department of Revenue",
+    "description": "Do not wait for quarterly Form OQ when earlier withholding deposits apply. Oregon’s 2027 tables use federal tax liability: generally less than $2,500 for the quarter permits payment with the quarterly report; monthly deposits by the 15th of the following month if the applicable lookback liability is $50,000 or less, or for ordinary new employers without a lookback; above $50,000, semiweekly (Wednesday–Friday pay by following Wednesday; Saturday–Tuesday pay by following Friday); $100,000 single-pay-period liability triggers payment within one banking day. Apply the correct lookback and federal exceptions (agricultural lookback differs), not state tax amount alone. If required to pay federal payroll taxes electronically, pay Oregon combined payroll tax via EFT under OAR 150-316-0345; use Revenue Online and allocate payment appropriately. Oregon Form WA/OA annual withholding exceptions for qualifying agricultural/household employers do not cancel separate UI obligations. Confirm actual payroll and banking holidays, not an invented recurring deposit date.",
+    "sources": [
+      "or-payroll-audit-tables",
+      "or-payroll-audit-formulas",
+      "or-payroll-audit-dor"
+    ],
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "payroll-audit-w2",
+    "title": "File Oregon W-2 information returns through iWire",
+    "category": "filing",
+    "authority": "Oregon Department of Revenue",
+    "description": "Send Oregon-reportable employee W-2 records electronically through DOR iWire, separately from the federal SSA filing and from Oregon Form OR-WR. The ordinary deadline is January 31 following the calendar year; for 2026 records, Monday February 1, 2027 because January 31 is Sunday (ORS 305.820(2)). Include Oregon wage/withholding fields and applicable statewide transit information, including state code 41; do not report other-state wages as Oregon wages. Do not send personal W-2s or paper duplicates. DOR may impose penalties for late, incomplete, incorrect or nonelectronic information returns.",
+    "sources": [
+      "or-payroll-audit-iwire",
+      "or-payroll-audit-iwire-help",
+      "or-payroll-audit-ors305",
+      "or-payroll-audit-oq2026"
+    ],
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    },
+    "formId": "W-2",
+    "filingMethod": [
+      "online"
+    ]
+  },
+  {
+    "id": "payroll-audit-nec",
+    "title": "File applicable Oregon Form 1099-NEC information returns",
+    "category": "filing",
+    "authority": "Oregon Department of Revenue",
+    "description": "A business payer that must report Oregon-related nonemployee compensation files Form 1099-NEC separately in Oregon iWire, even if filed federally. For 2026 payments, DOR confirms alignment with the $2,000 federal reporting threshold for NEC/MISC (not the historical $600 threshold); other reporting triggers/exceptions such as backup withholding still require checking. Ordinary due January 31; 2026 records are due Monday February 1, 2027 under ORS 305.820(2). A profile’s current annual contractor amount alone does not establish a prior-year Oregon filing; verify payee, reportable payment and year.",
+    "sources": [
+      "or-payroll-audit-iwire",
+      "or-payroll-audit-iwire-help",
+      "or-payroll-audit-ors305"
+    ],
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    },
+    "formId": "1099-NEC",
+    "filingMethod": [
+      "online"
+    ]
+  },
+  {
+    "id": "payroll-audit-other",
+    "title": "File the other required Oregon information returns by March 31",
+    "category": "filing",
+    "authority": "Oregon Department of Revenue",
+    "description": "If you are a payer required to file Oregon 1099-MISC, 1099-R, 1099-G, 1099-K or W-2G, submit the applicable form electronically through iWire by March 31 of the following year (March 31, 2027 for tax-year 2026). Forms 1099-DIV and 1099-INT are not generally required by Oregon iWire. The $2,000 threshold alignment for 2026 applies to specified NEC/MISC reportable payments, not to every kind of form; verify the actual form and triggering transaction, including different federal and state rules. Do not infer payer status just from employing staff.",
+    "sources": [
+      "or-payroll-audit-iwire",
+      "or-payroll-audit-iwire-help"
+    ],
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    },
+    "filingMethod": [
+      "online"
+    ]
+  },
+  {
+    "id": "payroll-audit-format",
+    "title": "Use current iWire information-return file formats for tax year 2026",
+    "category": "filing",
+    "authority": "Oregon Department of Revenue",
+    "description": "For the 2027 filing season, IRS retired FIRE and Publication 1220 beginning with tax year 2026. Oregon iWire accepts IRIS-formatted electronic 1099 information-return files; do not upload former FIRE files. W-2 data follow different updated SSA EFW2/EFW2C specifications or Oregon’s updated 2026 iWire spreadsheet/manual submission, which requires Revenue Online account access. Older DOR spreadsheets are incompatible; use the correct tax-year template. Keep upload acknowledgments; if a processed record is wrong, submit only corrected records and follow DOR’s removal/correction instructions rather than duplicate every record.",
+    "sources": [
+      "or-payroll-audit-iwire",
+      "or-payroll-audit-iwire-help"
+    ],
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "payroll-audit-reconciliation",
+    "title": "File the separate Oregon annual withholding reconciliation Form OR-WR",
+    "category": "filing",
+    "authority": "Oregon Department of Revenue",
+    "description": "An Oregon employer with a withholding account must electronically file the annual reconciliation Form OR-WR in Revenue Online, even if reporting zero withholding and even if W-2 data were already filed through iWire. Reconcile actual annual Oregon withholding against quarterly returns and payments. The ordinary due date is January 31 following the tax year; 2026 reconciliation is due Monday February 1, 2027 under ORS 305.820(2). This is distinct from state W-2 and federal year-end forms; confirm the actual eligible reporting year rather than assume current employees were paid in 2026.",
+    "sources": [
+      "or-payroll-audit-dor",
+      "or-payroll-audit-iwire",
+      "or-payroll-audit-oq2026",
+      "or-payroll-audit-ors305",
+      "or-payroll-audit-oar316"
+    ],
+    "schedule": {
+      "frequency": "once"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    },
+    "formId": "OR-WR",
+    "filingMethod": [
+      "online"
+    ]
+  },
+  {
+    "id": "payroll-audit-final",
+    "title": "File Oregon’s final withholding reconciliation after the last payroll",
+    "category": "filing",
+    "authority": "Oregon Department of Revenue",
+    "description": "If you cease doing business during the year, file the final Oregon Form OR-WR electronically within 30 days of the final payroll, rather than automatically waiting for the next January 31. Notify the appropriate Oregon payroll agencies of the change in status and submit all required final reports; changing entity structure may require a new Combined Employer Registration and EIN/BIN treatment. Do not use a dissolution date as a proxy for the actual last payroll date. Confirm any legally applicable successor waiver and outstanding return/payment obligations with DOR. No fixed date is generated without actual final payroll information.",
+    "sources": [
+      "or-payroll-audit-dor",
+      "or-payroll-audit-guide",
+      "or-payroll-audit-oar316"
+    ],
+    "schedule": {
+      "frequency": "per_event"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    },
+    "formId": "OR-WR",
+    "filingMethod": [
+      "online"
+    ]
   }
 ]
