@@ -841,6 +841,204 @@
           "level": "check"
         },
         "obligationType": "lodging_tax"
+      },
+      {
+        "id": "washoe-unincorporated-license",
+        "title": "Check the unincorporated Washoe County business license",
+        "category": "license",
+        "authority": "Washoe County Business License Division",
+        "description": "For an activity subject to ordinary business licensing, obtain a county license before conducting business in unincorporated Washoe County, including a home or commercial base or an outside business physically working there. A Reno/Sparks mailing address or a city license is not proof of the actual jurisdiction. Exceptions include home childcare for six or fewer children, employees telecommuting from a business based elsewhere, casual work by minors and qualifying limited garage sales. Ordinary annual licenses expire at the end of the anniversary month of issuance or the date printed on the license; special and quarterly licenses differ. Residential short-term rental of a private home for less than 28 days instead requires the separate county STR permit before advertising or operating, not an ordinary business license for that residential activity. Check any separate commercial activity and state licensing.",
+        "sources": [
+          "nv-washoe-business-license",
+          "nv-washoe-business-code",
+          "nv-washoe-business-faq",
+          "nv-washoe-str-faq"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["unincorporated-washoe-site"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing",
+          "text": "Use the actual expiration; ordinary annual licenses expire on the last day of the anniversary month"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "business_license"
+      },
+      {
+        "id": "washoe-license-application",
+        "title": "Prepare the Washoe County business license application and D-25 affirmation",
+        "category": "filing",
+        "authority": "Washoe County Business License Division",
+        "description": "If an ordinary county business license is required for the actual activity (not a residential STR operating under its separate permit), before issuance, submit the county form and applicable fees, physical business address and signed truthful declaration; provide Nevada state business registration or exemption, applicable tax documentation and the industrial insurance affirmation (D-25) even without employees. Supply applicable fictitious name filing, zoning/site documentation and state specialty licenses, and obtain required health or other approvals. A mobile operator or contractor uses the declared office address; actual unincorporated activity determines county licensing.",
+        "sources": ["nv-washoe-business-code", "nv-washoe-business-faq", "nv-washoe-str-faq"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["unincorporated-washoe-site"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "washoe-gross-receipts-fee",
+        "title": "Calculate the Washoe County annual business license fee",
+        "category": "payment",
+        "authority": "Washoe County Business License Division",
+        "description": "For an activity requiring an ordinary county business license, an ordinary new business that has not completed its first fiscal year pays $77.75 including regional technology. Renewal uses annual gross receipts from actual activity in unincorporated Washoe County for the prior fiscal year, not all Nevada receipts; submit the financial data in the required form. Use the adopted master fee schedule, not the general renewal webpage’s inconsistent $10 per $25,000 description. Specific rental and other business categories may have different fees. Do not use these fees for the separate residential STR permit.",
+        "sources": [
+          "nv-washoe-business-code",
+          "nv-washoe-master-fees",
+          "nv-washoe-renew-fees",
+          "nv-washoe-business-faq",
+          "nv-washoe-str-faq"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["unincorporated-washoe-site"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other",
+        "fee": {
+          "basis": "varies",
+          "note": "Ordinary business license only (not residential STR permit). Adopted annual tiers (includes $2.75 technology): ≤$25,000 $57.75; $25,001–$50,000 $67.75; $50,001–$100,000 $117.75; $100,001–$300,000 $142.75; $300,001–$500,000 $237.75; $500,001–$1m $347.75; $1,000,001–$2.5m $602.75; $2,500,001–$5m $632.75; $5,000,001+ $657.75."
+        }
+      },
+      {
+        "id": "washoe-rental-license-fee",
+        "title": "Check the Washoe County property rental license and special fee",
+        "category": "license",
+        "authority": "Washoe County Business License Division",
+        "description": "For ordinary rental business (not residential short-term rental regulated by the separate STR permit), renting, leasing or subleasing commercial or industrial property or three or more residential dwellings on one parcel in unincorporated Washoe County requires a county business license. The first-year fee is $77.75 ($75 plus regional technology); after the first year the statutory minimum renewal fee is $57.75 if gross receipts are below $100,000. At exactly $100,000 or more use the ordinary adopted gross-receipts schedule under the code, not the renewal webpage’s inconsistent threshold. Renting fewer residential units does not alone establish this duty; other business and lodging rules may apply separately. The county treats residential STR as residential use, not an ordinary business-license activity.",
+        "sources": [
+          "nv-washoe-business-code",
+          "nv-washoe-master-fees",
+          "nv-washoe-renew-fees",
+          "nv-washoe-business-faq",
+          "nv-washoe-str-faq"
+        ],
+        "appliesWhen": {
+          "all": [
+            {
+              "any": [
+                {
+                  "field": "inUnincorporatedArea",
+                  "op": "==",
+                  "value": true
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["unincorporated-washoe-site"]
+                }
+              ]
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "long-term-residential-rental",
+                    "residential-rental",
+                    "residential-rental-property",
+                    "short-term-residential-rental",
+                    "short-term-rental",
+                    "vacation-rental",
+                    "short-term-vacation-rental"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["531110", "531120"]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "washoe-renewal-penalty",
+        "title": "Renew the Washoe County business license before expiration",
+        "category": "filing",
+        "authority": "Washoe County Business License Division",
+        "description": "For an existing ordinary county business license (not the separate residential STR permit), submit the completed renewal and payment for receipt by the office before expiration. There is no permission to continue operations after expiration and a postmark is not receipt. For ordinary licenses renewed after expiration, the code allows penalty-free renewal within 30 days, then charges 25% for receipt on days 31–60 and 50% on days 61–90. Generally no renewal after day 90; if a completed form and correct fee arrive on days 76–90 without the penalty, the statutory notice allows 15 days from its mailing to submit all amounts. A new application may be required after lapse. Operating without a license or continuing after the maximum renewal period can trigger a separate 100% license-fee charge, subject to the statutory exception.",
+        "sources": ["nv-washoe-business-code", "nv-washoe-business-faq", "nv-washoe-str-faq"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "inUnincorporatedArea",
+              "op": "==",
+              "value": true
+            },
+            {
+              "field": "activities",
+              "op": "in",
+              "value": ["unincorporated-washoe-site"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },

@@ -168,9 +168,125 @@
     "idPrefix": "sparks",
     "items": [
       {
-        "template": "city-local-licenses-2",
-        "sources": ["portal-9335b"],
-        "description": "Use the city application process. Commercial premises need approved supplemental zoning before applying; home operators submit the home occupation application."
+        "id": "local-licenses",
+        "title": "Review applicable local licenses and permits in Sparks",
+        "category": "license",
+        "authority": "City of Sparks Business Licensing",
+        "description": "Obtain the Sparks license before actual business activity within municipal limits, including operating from a local home or commercial premises, traveling into the city to work, or delivery not via common carrier. Commercial or industrial rental and more than ten separate residential units count as business. The city page quotes a definition of four or more residential units under one roof but its later bullet says more than four; verify exactly four with licensing before relying on the exemption. Hobby or supplemental-income activities with gross receipts not exceeding $1,000 per year are excluded from the cited general business definition; check any separate permit. Renew through the city portal and use the actual license expiration and classification. Actual fees depend on classification and required reviews; the city directs applicants to obtain a quote.",
+        "sources": ["nv-sparks-business-process", "nv-sparks-business-forms", "nv-sparks-code-title5"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "==",
+              "value": "Washoe"
+            },
+            {
+              "any": [
+                {
+                  "field": "inUnincorporatedArea",
+                  "op": "!=",
+                  "value": true
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["sparks-city-worksite"]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "Use the actual city classification and fee quote; application and department review fees vary."
+        }
+      },
+      {
+        "id": "sparks-license-application-docs",
+        "title": "Prepare Sparks license application documents and approvals",
+        "category": "filing",
+        "authority": "City of Sparks Business Licensing",
+        "description": "Submit state business registration or exemption evidence, Nevada Taxation compliance document, and industrial insurance evidence or the completed Nevada affirmation even with no employees. If applicable, include fictitious name filing, approved commercial supplemental zoning before filing, or home occupation permit application. Planning, Fire, Environmental Control and health reviews are required; arrange any required inspections and separate health permits before approval. Privileged activity may require background checks and Council approval where prescribed.",
+        "sources": ["nv-sparks-business-process"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "==",
+              "value": "Washoe"
+            },
+            {
+              "any": [
+                {
+                  "field": "inUnincorporatedArea",
+                  "op": "!=",
+                  "value": true
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["sparks-city-worksite"]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other"
+      },
+      {
+        "id": "sparks-other-jurisdiction-proof",
+        "title": "Provide the prior Reno or Washoe license when applying to work in Sparks",
+        "category": "registration",
+        "authority": "City of Sparks Business Licensing",
+        "description": "If the business is physically based in Reno or unincorporated Washoe County but conducts business inside Sparks, the City requires a valid license from that home jurisdiction before it issues the Sparks license. A state license or license for another city is not a substitute for the required Sparks license. Verify actual work location rather than relying on the postal city.",
+        "sources": ["nv-sparks-business-process"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "==",
+              "value": "Washoe"
+            },
+            {
+              "any": [
+                {
+                  "field": "inUnincorporatedArea",
+                  "op": "!=",
+                  "value": true
+                },
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": ["sparks-city-worksite"]
+                }
+              ]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "once"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "other"
       }
     ]
   },
@@ -189,24 +305,78 @@
         "id": "local-licenses",
         "title": "Review applicable local licenses and permits in Carson",
         "category": "license",
-        "authority": "Carson local licensing authority",
-        "description": "Carson City requires every person or company conducting business in the city, including outside businesses physically working there, to obtain and maintain a local business license before starting; applicants must first obtain the Nevada state business license, and the city states a typical 14–21 business-day approval period when a complete application is submitted.",
-        "sources": ["carsoncity-1bb46"],
+        "authority": "Carson City Business License Division",
+        "description": "Obtain the applicable Carson City business license before conducting or advertising business within the consolidated municipality, including outside businesses physically working there. Obtain the state business license first; complete applications generally take 14–21 business days. Ordinary, home, contractor and other listed annual license categories renew through the city portal according to the actual license period; short-term and special categories differ. The definition of business excludes rental of three or fewer residential units; check separately if other activity or permits apply.",
+        "sources": [
+          "carsoncity-1bb46",
+          "nv-carson-business-info",
+          "nv-carson-adopted-fees",
+          "nv-carson-code-fees"
+        ],
+        "appliesWhen": {
+          "field": "county",
+          "op": "in",
+          "value": ["Carson City (city)", "Carson City"]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "business_license",
+        "fee": {
+          "basis": "varies",
+          "note": "Adopted schedule under Carson City Title 4 license-fee schedule: one-time nonrefundable $25 application; ordinary or home $63.85 per year, independent contractor $42.60, out-of-town $79.90, contractor $78.75, contract office $95.90, hobby/supplemental $26.60. Short-term $22.70/day or $113.50/month; other classifications and applicable additional fees differ."
+        }
+      },
+      {
+        "id": "carson-rental-license-scope",
+        "title": "Check Carson City residential rental license applicability",
+        "category": "registration",
+        "authority": "Carson City Business License Division",
+        "description": "Under the city’s stated business definition, renting three or fewer residential units is excluded from the ordinary city business-license requirement. If renting more units or carrying on a separate business, confirm the applicable licensing classification. Do not confuse this exclusion with lodging-tax registration, zoning, short-term rental or other permit rules.",
+        "sources": ["carsoncity-1bb46", "nv-carson-business-info"],
+        "appliesWhen": {
+          "all": [
+            {
+              "field": "county",
+              "op": "in",
+              "value": ["Carson City (city)", "Carson City"]
+            },
+            {
+              "any": [
+                {
+                  "field": "activities",
+                  "op": "in",
+                  "value": [
+                    "long-term-residential-rental",
+                    "residential-rental",
+                    "residential-rental-property",
+                    "short-term-residential-rental",
+                    "short-term-rental",
+                    "vacation-rental",
+                    "short-term-vacation-rental"
+                  ]
+                },
+                {
+                  "field": "naics",
+                  "op": "startsWith",
+                  "value": ["531110", "531120"]
+                }
+              ]
+            }
+          ]
+        },
         "schedule": {
           "frequency": "once"
         },
-        "fee": {
-          "basis": "varies",
-          "note": {
-            "ref": "the-fee-depends-on-the-type-of"
-          }
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
         },
-        "penalty": {
-          "basis": "not_stated",
-          "note": {
-            "ref": "this-entry-covers-the-city-s-local-licenses"
-          }
-        }
+        "obligationType": "other"
       }
     ]
   }

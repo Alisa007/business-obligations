@@ -266,6 +266,8 @@ export const ACTIVITIES = [
   "tobacco-retail",
   "transient-merchant",
   "unincorporated-alameda-site",
+  "unincorporated-washoe-site",
+  "sparks-city-worksite",
   "unincorporated-la-county-worksite",
   "unpaid-private-construction-lien",
   "untaxed-business-purchases",

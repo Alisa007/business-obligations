@@ -444,8 +444,30 @@ export const localRules: Rule[] = [
   {
     id: "local.business-license",
     description: "General local business license for the state's licensing regime",
-    inputs: ["state", "city", "county", "zip", "homeBased", "inUnincorporatedArea"],
+    inputs: ["state", "city", "county", "zip", "homeBased", "inUnincorporatedArea", "activities"],
     when: (p) => {
+      if (p.state === "NV") {
+        const city = findCity(p.state, p.city, p.county);
+        // These separately verified pathways replace the generic card at the actual local base.
+        if (
+          city &&
+          (city.city === "Carson" || (city.city === "Sparks" && p.inUnincorporatedArea !== true)) &&
+          applicable(city.items, p).some((it) =>
+            ["sparks.local-licenses", "carson-nv.local-licenses"].includes(it.id),
+          )
+        ) {
+          return false;
+        }
+        if (
+          normalizeCounty(p.county) === "washoe" &&
+          p.inUnincorporatedArea === true &&
+          applicable(findCounty(p.state, p.county)?.items ?? [], p).some(
+            (it) => it.id === "washoe-nv.washoe-unincorporated-license",
+          )
+        ) {
+          return false;
+        }
+      }
       if (p.state === "CA") {
         const city = findCity(p.state, p.city, p.county);
         const matchingCounty = city?.counties.some(
