@@ -135,7 +135,7 @@ export function seededCityRule(lookup: CityLookup, id = "local.seeded-city"): Ru
   return {
     id,
     description: "City-specific licences and taxes for seeded cities (see data/cities/)",
-    inputs: [...INPUTS, "inUnincorporatedArea"],
+    inputs: [...INPUTS, "inUnincorporatedArea", "zip"],
     when: (p) => usesLaCitySeed(p) && (lookup(p.state, p.city, p.county)?.items.length ?? 0) > 0,
     items: (p) => {
       const j = lookup(p.state, p.city, p.county)!;
@@ -163,6 +163,14 @@ export function seededCityRule(lookup: CityLookup, id = "local.seeded-city"): Ru
             url: it.url ? [...it.url] : undefined,
             ...extras(it, j.checkedOn, p),
             ...(p.state === "OR" && it.id === "springfield-or.local-licenses"
+              ? { kind: "prompt" as const, verificationLevel: "page_only" as const }
+              : {}),
+            // Nevada postal city names alone do not prove a parcel lies inside municipal limits.
+            ...(p.state === "NV" &&
+            p.zip &&
+            p.inUnincorporatedArea === undefined &&
+            it.obligationType === "business_license" &&
+            it.supersedes?.includes("local.business-license")
               ? { kind: "prompt" as const, verificationLevel: "page_only" as const }
               : {}),
             reason: `Business is located in ${j.city}, ${j.state}`,
@@ -506,7 +514,7 @@ export const localRules: Rule[] = [
         }
       }
       return (
-        !["MT", "LA", "CA", "WA"].includes(p.state) ||
+        !["MT", "LA", "CA", "WA", "NV"].includes(p.state) ||
         ![
           ...(usesLaCitySeed(p) ? (findCity(p.state, p.city, p.county)?.items ?? []) : []),
           ...(p.state === "LA"
@@ -595,12 +603,13 @@ export const localRules: Rule[] = [
       return {
         title: `${s.local.title} — ${p.city}, ${countyLabel(p.county, p.state)}, ${s.name}`,
         category: "license",
-        jurisdiction: "city",
+        jurisdiction: p.state === "NV" && p.inUnincorporatedArea === true ? "county" : "city",
         state: p.state,
         authority: `${s.local.authority}: ${p.city} / ${countyLabel(p.county, p.state)}${p.zip ? ` (ZIP ${p.zip})` : ""}`,
         description: s.local.description,
-        rrule: "FREQ=YEARLY",
-        anchor: "license_issued",
+        ...(p.state === "NV"
+          ? { frequency: "ongoing" as const }
+          : { rrule: "FREQ=YEARLY", anchor: "license_issued" }),
         cost: {
           basis: "varies",
           currency: "USD",
