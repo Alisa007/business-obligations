@@ -288,6 +288,8 @@ export const ACTIVITIES = [
   "alcohol-wholesale-supply",
   "oakland-new-commercial-location-2027",
   "paid-parking-lot-operation",
+  "portland-private-parking-penalty-operator",
+  "portland-regulated-secondhand-dealer",
   "alcohol-venue-advertising",
   "farm-labor-contractor-licensing",
   "initial-cpa-licensure",
