@@ -21,10 +21,10 @@
   {
     "id": "transient-lodging-return-237",
     "title": "File Oregon’s state transient lodging tax return",
+    "description": "If you are the responsible lodging provider or intermediary, report and pay for occupancy that ended in the calendar quarter, by the last day of the following month, including zero-tax periods if you remain a registered direct collector. For stays spanning New Year, split nightly charges at 1.5% for nights beginning in 2026 and 2.75% for nights beginning January 1, 2027, regardless of booking or advance-payment date; report in the quarter the stay ends, not the booking quarter. The transition rule OAR 150-320-0042 is temporary through April 29, 2027. The 1.25-point increase must be separately shown as a nature conservation fee. Provide an invoice or receipt upon payment showing the sum of all lodging taxes charged.",
     "category": "filing",
     "authority": "Oregon Department of Revenue",
-    "description": "If you are the responsible lodging provider or intermediary for a taxable stay, collect and report the state tax through Oregon Revenue Online. The rate is 1.5% for nights beginning in 2026 and 2.75% for nights beginning January 1, 2027, including a 1.25% nature conservation fee shown separately on lodging receipts. File and pay by the last day of the month after each calendar quarter, including zero-tax periods for registered filers. Check collection responsibility for platform bookings, exemptions and separate local taxes.",
-    "sources": ["oregon-dor-lodging-237"],
+    "sources": ["oregon-dor-lodging-237", "or-lodging-statute", "or-lodging-hb4134", "or-lodging-rules"],
     "appliesWhen": {
       "any": [
         {
@@ -36,14 +36,20 @@
             "bed-and-breakfast",
             "lodging",
             "short-term-rental",
+            "short-term-vacation-rental",
             "vacation-rental",
-            "home-sharing"
+            "home-sharing",
+            "campground",
+            "rv-park",
+            "commercial-lodging",
+            "or-transient-lodging-intermediary",
+            "or-transient-lodging-collector"
           ]
         },
         {
           "field": "naics",
           "op": "startsWith",
-          "value": ["721110", "721191"]
+          "value": ["721110", "721191", "721199", "721211"]
         }
       ]
     },
@@ -51,8 +57,8 @@
       "frequency": "ongoing"
     },
     "verified": {
-      "on": "2026-12-15",
-      "level": "page_only"
+      "on": "2027-01-02",
+      "level": "check"
     }
   },
   {
@@ -320,6 +326,307 @@
       "field": "activities",
       "op": "in",
       "value": ["or-qjctc-applicant"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "lodging-audit-collector",
+    "title": "Determine the Oregon lodging tax collector",
+    "description": "The provider or intermediary collecting the occupancy consideration is responsible under ORS 320.300 and 320.305. An intermediary also qualifies if it facilitates sales, receives a commission or fee and requires a specified third party to collect payment. A nonemployee managing agent that collects consideration and meets the rule’s duties is treated as the provider; either party’s compliance covers both. A host whose bookings are exclusively handled by the tax-remitting intermediary and will not be handled directly in the foreseeable future need not file a separate state return. Direct bookings remain the responsible collector’s duty.",
+    "category": "recordkeeping",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["or-lodging-statute", "or-lodging-rules", "oregon-dor-lodging-237"],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "hotel",
+            "motel",
+            "bed-and-breakfast",
+            "lodging",
+            "short-term-rental",
+            "short-term-vacation-rental",
+            "vacation-rental",
+            "home-sharing",
+            "campground",
+            "rv-park",
+            "commercial-lodging",
+            "or-transient-lodging-intermediary",
+            "or-transient-lodging-collector"
+          ]
+        },
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["721110", "721191", "721199", "721211"]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "lodging-audit-registration",
+    "title": "Register the Oregon lodging tax collector account",
+    "description": "A new responsible transient lodging collector must register the Transient Lodging account in Revenue Online before filing or paying. Provide the applicable taxpayer identifier, business and property details; existing businesses that filed before January 1, 2026 can access their existing account. A host relying exclusively on a remitting intermediary should check its no-return exception before registering as a direct collector. The state account does not automatically satisfy every separate local registration.",
+    "category": "registration",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["oregon-dor-lodging-237", "or-lodging-register"],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "hotel",
+            "motel",
+            "bed-and-breakfast",
+            "lodging",
+            "short-term-rental",
+            "short-term-vacation-rental",
+            "vacation-rental",
+            "home-sharing",
+            "campground",
+            "rv-park",
+            "commercial-lodging",
+            "or-transient-lodging-intermediary",
+            "or-transient-lodging-collector"
+          ]
+        },
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["721110", "721191", "721199", "721211"]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "lodging-audit-trust",
+    "title": "Hold Oregon lodging tax in trust and apply the collection reimbursement",
+    "description": "Under ORS 320.325, state lodging taxes collected are held in trust for Oregon and must be remitted when due. A collector may retain 5% of the state tax collected as reimbursement for collection, recordkeeping and reporting under ORS 320.305(3)(b); it is 5% of tax, not of room receipts. On $100 of state tax properly collected that means $5 retained and $95 remitted, before other adjustments. Officers, members or employees with actual collection/payment responsibilities may be jointly liable under applicable law; delegation does not automatically remove responsibility.",
+    "category": "payment",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["or-lodging-statute", "or-lodging-hb4134", "or-lodging-rules"],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "hotel",
+            "motel",
+            "bed-and-breakfast",
+            "lodging",
+            "short-term-rental",
+            "short-term-vacation-rental",
+            "vacation-rental",
+            "home-sharing",
+            "campground",
+            "rv-park",
+            "commercial-lodging",
+            "or-transient-lodging-intermediary",
+            "or-transient-lodging-collector"
+          ]
+        },
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["721110", "721191", "721199", "721211"]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "lodging-audit-penalties",
+    "title": "Avoid Oregon lodging tax late-payment and filing penalties",
+    "description": "DOR charges 5% for failure to pay lodging tax by its due date and a separate 20% penalty for failure to file within 30 days after that date, plus interest on unpaid tax from the due date. Additional penalties may apply when a return is not filed within 60 days. These rules apply to state lodging tax and participating DOR-administered local lodging taxes; check separately administered city/county penalties. DOR states it will not impose a penalty merely for improper labeling of the new nature conservation fee, but the receipt duty remains.",
+    "category": "recordkeeping",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["oregon-dor-lodging-237", "or-lodging-statute"],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "hotel",
+            "motel",
+            "bed-and-breakfast",
+            "lodging",
+            "short-term-rental",
+            "short-term-vacation-rental",
+            "vacation-rental",
+            "home-sharing",
+            "campground",
+            "rv-park",
+            "commercial-lodging",
+            "or-transient-lodging-intermediary",
+            "or-transient-lodging-collector"
+          ]
+        },
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["721110", "721191", "721199", "721211"]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "lodging-audit-tax-base",
+    "title": "Calculate Oregon lodging tax on the correct taxable charges",
+    "description": "The state lodging tax applies to the total retail occupancy price including non-tax charges. Include mandatory service charges (such as cleaning, required pet or extra-bed charges, booking/processing fees) and services included in the standard rate. Exclude separately charged genuinely optional services such as room service, pay-per-view movies or meals charged separately. Allocate a travel package’s lodging component using reasonable verifiable records; do not automatically tax the whole package or apply tax only to the base nightly room price.",
+    "category": "recordkeeping",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["or-lodging-statute", "or-lodging-hb4134", "or-lodging-rules", "oregon-dor-lodging-237"],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "hotel",
+            "motel",
+            "bed-and-breakfast",
+            "lodging",
+            "short-term-rental",
+            "short-term-vacation-rental",
+            "vacation-rental",
+            "home-sharing",
+            "campground",
+            "rv-park",
+            "commercial-lodging",
+            "or-transient-lodging-intermediary",
+            "or-transient-lodging-collector"
+          ]
+        },
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["721110", "721191", "721199", "721211"]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "lodging-audit-exemptions",
+    "title": "Apply Oregon state lodging exemptions correctly",
+    "description": "Under ORS 320.308, a 30-or-more consecutive-day same-facility stay by the same person/payer is exempt in full even if the room changes within the facility. Direct dwelling rentals for fewer than 30 rental days in a calendar year may be exempt, but intermediary-platform rentals are not covered by that exemption. For federal business travel retain reasonable proof (official travel orders, employer letter or federal payment records); no state exemption certificate is required. State/local employees and guests of nonprofit organizations are not automatically exempt; qualifying licensed care/treatment, government-funded shelter and nonprofit facility exemptions differ. Confirm any separate local exemptions.",
+    "category": "recordkeeping",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["or-lodging-statute", "or-lodging-rules", "oregon-dor-lodging-237"],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "hotel",
+            "motel",
+            "bed-and-breakfast",
+            "lodging",
+            "short-term-rental",
+            "short-term-vacation-rental",
+            "vacation-rental",
+            "home-sharing",
+            "campground",
+            "rv-park",
+            "commercial-lodging",
+            "or-transient-lodging-intermediary",
+            "or-transient-lodging-collector"
+          ]
+        },
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["721110", "721191", "721199", "721211"]
+        }
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "lodging-audit-property-report",
+    "title": "Report Oregon lodging receipts separately by property",
+    "description": "Report gross receipts separately for each property address in Revenue Online to determine which participating city and county tax applies. File state and DOR-administered local amounts on the same quarterly return when the local jurisdiction has an agreement; if not, file the separate local return on its own due date. Keep underlying records sufficient to establish tax liability under ORS 320.310 and do not substitute the booking company’s office address or a single aggregated statewide receipt total for actual lodging addresses.",
+    "category": "filing",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["oregon-dor-lodging-237", "or-lodging-statute"],
+    "appliesWhen": {
+      "any": [
+        {
+          "field": "activities",
+          "op": "in",
+          "value": [
+            "hotel",
+            "motel",
+            "bed-and-breakfast",
+            "lodging",
+            "short-term-rental",
+            "short-term-vacation-rental",
+            "vacation-rental",
+            "home-sharing",
+            "campground",
+            "rv-park",
+            "commercial-lodging",
+            "or-transient-lodging-intermediary",
+            "or-transient-lodging-collector"
+          ]
+        },
+        {
+          "field": "naics",
+          "op": "startsWith",
+          "value": ["721110", "721191", "721199", "721211"]
+        }
+      ]
     },
     "schedule": {
       "frequency": "ongoing"

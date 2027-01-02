@@ -8,7 +8,12 @@ import { californiaIndustryWageChecks } from "./state-california-industry-wages"
 import { caNonresidentWithholding, employerItems } from "./state-employer";
 import { formationFeeDetails } from "./state-formation-fees";
 import { louisianaIncomeReturns, louisianaSalesTax } from "./state-louisiana";
-import { addExplicitOregonTaxPresence, isOregonTaxAuditDuty } from "./oregon-tax-audit";
+import {
+  addExplicitOregonLodgingPresence,
+  hasExplicitOregonLodgingRole,
+  isOregonLodgingAuditDuty,
+} from "./oregon-lodging-audit";
+import { addExplicitOregonTaxPresence, explicitlyOregonTax, isOregonTaxAuditDuty } from "./oregon-tax-audit";
 import { oregonForeignReport, oregonNonprofitFee, oregonStateChecks } from "./oregon-state-checks";
 import { describeFee, feeCost, penaltyOf } from "../fee";
 import { addDays } from "../iso";
@@ -81,13 +86,11 @@ const reportFor = (p: ResolvedProfile, state: string): ReportRule | null => {
 };
 const FREE = (note: string) => ({ basis: "free" as const, amount: 0, currency: "USD" as const, note });
 const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
-
 const CONDITIONAL = { kind: "prompt", verificationLevel: "page_only" } as const;
 const CA_MARKETPLACE = "https://cdtfa.ca.gov/formspubs/pub51/getting-started-and-filing-your-return.htm";
 const CA_SOS_STATEMENT = "https://www.sos.ca.gov/business-programs/business-entities/statements";
 const CA_SOS_STATEMENT_ACCESS =
   "To file a California Statement of Information online, first establish User Access for the entity in bizfile Online. Since August 1, 2026, the filing option is visible only after access is set up.";
-
 const caRegistration = (p: ResolvedProfile) =>
   p.californiaRegistrationDate ?? (p.formationState === "CA" ? p.formationDate : undefined);
 const registeredAgent = (state: string, reason: string): ItemDraft => {
@@ -107,9 +110,7 @@ const registeredAgent = (state: string, reason: string): ItemDraft => {
     url: s.links.formation,
   };
 };
-
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
-
 /** Whether the profile's revenue puts it over a state's gross-receipts or margin tax threshold. */
 function entityTaxStatus(p: ResolvedProfile, d: EntityTaxDetail): string {
   const t = usd(d.thresholdUsd);
@@ -121,7 +122,6 @@ function entityTaxStatus(p: ResolvedProfile, d: EntityTaxDetail): string {
   }
   return `Tax is due only when annual revenue exceeds ${t}.`;
 }
-
 export const stateRules: Rule[] = [
   californiaNonprofit,
   {
@@ -587,7 +587,6 @@ export const stateRules: Rule[] = [
     },
   },
 ];
-
 export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }[] {
   const out: { x: Presence; reason: string }[] = [];
   for (const x of p.presence) {
@@ -625,7 +624,6 @@ export function salesStates(p: ResolvedProfile): { x: Presence; reason: string }
   }
   return out;
 }
-
 // These California product rules apply to the California market, even without an in-state facility.
 const californiaMarketDutyIds = new Set([
   "ca.packaging-producer-responsibility",
@@ -640,7 +638,6 @@ const californiaMarketDutyIds = new Set([
   "ca.carpet-retailer-stewardship",
   "ca.new-tire-retail-fee",
 ]);
-
 const stateDutyPresence = (p: ResolvedProfile) =>
   p.presence.filter((x) => physical(x) || (x.state === "CA" && (x.salesUsd ?? 0) > 0));
 /** These California reports can apply even to businesses with no physical California presence. */
@@ -658,7 +655,7 @@ function dutyPlaces(p: ResolvedProfile): Presence[] {
   if (californiaRemoteDuty(p) && !states.some((x) => x.state === "CA")) {
     states.push({ state: "CA", home: false, hasProperty: false, employeeCount: 0 });
   }
-  return addExplicitOregonTaxPresence(states, p);
+  return addExplicitOregonLodgingPresence(addExplicitOregonTaxPresence(states, p), p);
 }
 const homeOnlyCA = /^ca\.(?:weights-measures-|bar-|(?:salon|body-art|pawn|notary|cfm|garment|dre)-audit-)/;
 function californiaDutyFilter(it: { id: string }, x: Presence, p: ResolvedProfile): boolean {
@@ -720,8 +717,11 @@ export const extraStateRules: Rule[] = [
       dutyPlaces(p).flatMap((x) =>
         applicable(
           (DUTY_ITEMS[x.state] ?? []).filter((it) => {
+            if (x.state === "OR" && isOregonLodgingAuditDuty(it.id)) {
+              return x.home || x.hasProperty || hasExplicitOregonLodgingRole(p);
+            }
             if (x.state === "OR" && !physical(x)) {
-              return isOregonTaxAuditDuty(it.id);
+              return explicitlyOregonTax(p) && isOregonTaxAuditDuty(it.id);
             }
             // A remote employee does not mean the business offers accommodations in Montana.
             if (it.id.startsWith("mt.lodging-") || it.id === "mt.public-accommodation-license") {

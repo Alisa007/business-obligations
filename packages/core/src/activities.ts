@@ -407,6 +407,8 @@ export const ACTIVITIES = [
   "or-tax-bonus-depreciation",
   "or-tax-qsbs-gain",
   "or-qjctc-applicant",
+  "or-transient-lodging-intermediary",
+  "or-transient-lodging-collector",
 ] as const;
 
 export type Activity = (typeof ACTIVITIES)[number];
