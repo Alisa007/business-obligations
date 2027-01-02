@@ -9,6 +9,7 @@ import { caNonresidentWithholding, employerItems, employerRuleItems } from "./st
 import { formationFeeDetails } from "./state-formation-fees";
 import { louisianaIncomeReturns, louisianaSalesTax } from "./state-louisiana";
 import { isNevadaTaxCheck, nevadaSalesPathway, nevadaTaxChecks } from "./nevada-tax-checks";
+import { nevadaSafetyChecks } from "./nevada-safety-checks";
 import { nevadaUiChecks } from "./nevada-ui-checks";
 import { addOregonDutyPresence, oregonDutyFilter } from "./oregon-duty-routing";
 import { oregonForeignReport, oregonNonprofitFee, oregonStateChecks } from "./oregon-state-checks";
@@ -682,6 +683,7 @@ export const extraStateRules: Rule[] = [
   oregonStateChecks,
   nevadaTaxChecks,
   nevadaUiChecks,
+  nevadaSafetyChecks,
   {
     id: "state.duties",
     description:
