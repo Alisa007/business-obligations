@@ -8,12 +8,7 @@ import { californiaIndustryWageChecks } from "./state-california-industry-wages"
 import { caNonresidentWithholding, employerItems } from "./state-employer";
 import { formationFeeDetails } from "./state-formation-fees";
 import { louisianaIncomeReturns, louisianaSalesTax } from "./state-louisiana";
-import {
-  addExplicitOregonLodgingPresence,
-  hasExplicitOregonLodgingRole,
-  isOregonLodgingAuditDuty,
-} from "./oregon-lodging-audit";
-import { addExplicitOregonTaxPresence, explicitlyOregonTax, isOregonTaxAuditDuty } from "./oregon-tax-audit";
+import { addOregonDutyPresence, oregonDutyFilter } from "./oregon-duty-routing";
 import { oregonForeignReport, oregonNonprofitFee, oregonStateChecks } from "./oregon-state-checks";
 import { describeFee, feeCost, penaltyOf } from "../fee";
 import { addDays } from "../iso";
@@ -655,7 +650,7 @@ function dutyPlaces(p: ResolvedProfile): Presence[] {
   if (californiaRemoteDuty(p) && !states.some((x) => x.state === "CA")) {
     states.push({ state: "CA", home: false, hasProperty: false, employeeCount: 0 });
   }
-  return addExplicitOregonLodgingPresence(addExplicitOregonTaxPresence(states, p), p);
+  return addOregonDutyPresence(states, p);
 }
 const homeOnlyCA = /^ca\.(?:weights-measures-|bar-|(?:salon|body-art|pawn|notary|cfm|garment|dre)-audit-)/;
 function californiaDutyFilter(it: { id: string }, x: Presence, p: ResolvedProfile): boolean {
@@ -717,11 +712,8 @@ export const extraStateRules: Rule[] = [
       dutyPlaces(p).flatMap((x) =>
         applicable(
           (DUTY_ITEMS[x.state] ?? []).filter((it) => {
-            if (x.state === "OR" && isOregonLodgingAuditDuty(it.id)) {
-              return x.home || x.hasProperty || hasExplicitOregonLodgingRole(p);
-            }
-            if (x.state === "OR" && !physical(x)) {
-              return explicitlyOregonTax(p) && isOregonTaxAuditDuty(it.id);
+            if (x.state === "OR") {
+              return oregonDutyFilter(it.id, x, p);
             }
             // A remote employee does not mean the business offers accommodations in Montana.
             if (it.id.startsWith("mt.lodging-") || it.id === "mt.public-accommodation-license") {
