@@ -295,7 +295,7 @@
     "verified": {
       "on": "2026-10-16"
     },
-    "note": "Washoe County's transient lodging tax is 3% of gross receipts under a 1999 act of the legislature, but its return due date and registration steps were not found.",
+    "note": "Reno-Sparks Convention & Visitors Authority administers combined transient lodging taxes in Reno, Sparks and unincorporated Washoe County. The 3% state-mandated amount is only one component; use the property’s actual district and operator classification.",
     "idPrefix": "washoe-nv",
     "items": [
       {
@@ -321,6 +321,526 @@
             "ref": "20-of-the-tax-for-each-year"
           }
         }
+      },
+      {
+        "id": "rscva-room-tax-license",
+        "title": "Check the RSCVA room-tax license before operating",
+        "category": "registration",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "Operators of paid transient lodging in Washoe County, including Reno and Sparks, generally need the free room-tax license before operating and must renew in January of every fourth year (2026, 2030, etc.), even for a newer license; update an application when required details change. The RSCVA may charge $250 per day of unlicensed operation. Its linked homeowner FAQs exempt owners renting exclusively through a property manager or exclusively through Airbnb from an individual license; self-booking or other non-collected rentals must be checked separately. Do not assume another marketplace collects. For a room within a private dwelling where its permanent or principal owner also resides and occupies, the owner must establish the statutory exclusion. County residential STRs need a separate permit before advertising or operating in unincorporated Washoe, not an ordinary county business license; check the applicable RSCVA number for the permit (the county says Airbnb general number is Tahoe Basin only).",
+        "sources": [
+          "nv-rscva-regulations",
+          "nv-rscva-room-license",
+          "nv-rscva-homeowner-faq",
+          "nv-rscva-airbnb-faq",
+          "nv-washoe-str-faq"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax",
+        "fee": {
+          "basis": "free",
+          "note": "RSCVA room-tax license has no charge."
+        }
+      },
+      {
+        "id": "rscva-operator-change",
+        "title": "Check the RSCVA room-tax license when the operator or owner changes",
+        "category": "registration",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "The transient lodging tax license is nontransferable. Before an ownership or operator change, the outgoing owner/operator must notify the RSCVA in writing and the incoming owner/operator must obtain a new license and account number for the property. Failure to obtain the new license beforehand can trigger unlicensed-operation liability and make the new owner/operator liable for outstanding taxes on the property. This is distinct from any local STR or business permit transfer.",
+        "sources": ["nv-rscva-regulations", "nv-rscva-room-license"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax"
+      },
+      {
+        "id": "rscva-district-rate",
+        "title": "Confirm the property’s RSCVA lodging-tax district and rate",
+        "category": "payment",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "The combined tax under the RSCVA rules is 13% in Reno district B and unincorporated Washoe districts A and B (including Incline Village/Crystal Bay); 13.5% in Reno districts D and E and the City of Sparks. The additional state-mandated 3% is not the combined rate. Confirm the property’s actual district with the RSCVA; a postal Reno/Sparks address is not enough. Separate nightly hotel surcharges are district- and classification-specific: $3 for covered downtown properties with nonrestricted gaming licenses and $2 for other qualifying hotels in the applicable surcharge districts. The surcharge is not a tax and generally still applies to qualifying exempt guests; do not add it indiscriminately to every lodging property.",
+        "sources": [
+          "nv-rscva-regulations",
+          "nv-rscva-finance",
+          "nv-rscva-return13",
+          "nv-rscva-return135",
+          "nv-dor-lodging-tax"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax",
+        "fee": {
+          "basis": "varies",
+          "note": "13% or 13.5% of taxable room receipts, according to actual tax district; separate qualifying hotel surcharge."
+        }
+      },
+      {
+        "id": "rscva-taxable-receipts",
+        "title": "Calculate RSCVA taxable room receipts and documented exclusions",
+        "category": "payment",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "Use gross receipts associated with the lodging rental, including room charges, booking/processing fees, mandatory and extra cleaning charges, applicable resort and pet fees, and retained nonrefundable/no-show deposits. Returned deposits are not taxable; retained security/damage deposits are normally taxable unless used for documented exceptional room damage. Individual guest cancellation fees are taxable, but contracted group cancellation/attrition fees are excluded. Maintain support for any refunds, exemptions or adjustments; do not deduct arbitrary charges from taxable room revenue.",
+        "sources": [
+          "nv-rscva-regulations",
+          "nv-rscva-homeowner-faq",
+          "nv-rscva-return13",
+          "nv-rscva-return135"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax"
+      },
+      {
+        "id": "rscva-guest-disclosure",
+        "title": "Disclose RSCVA room tax and show it separately on guest records",
+        "category": "recordkeeping",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "Display the actual lodging tax rate and applicable surcharge prominently in guest rooms/suites or near the registration desk. Show tax and surcharge separately from the accommodation price on guest registration records and receipts or folios unless the authorized package rules apply; otherwise tax can be computed on all collected amounts. The lodging operator is liable even if the tax or surcharge was not collected from the guest; check platform-remitted amounts separately rather than double charging.",
+        "sources": ["nv-rscva-regulations", "nv-rscva-finance"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax"
+      },
+      {
+        "id": "rscva-filing-period",
+        "title": "Confirm the RSCVA lodging-tax reporting period and payment date",
+        "category": "filing",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "Operators normally report monthly; RSCVA-classified Homeowner Rental properties report quarterly for periods ending March, June, September and December. This classification covers a home rented directly by the homeowner or internet site, not every short-term property; a property rented through a management service is separately classified. Taxes and surcharges are due on the first of the following month, but delinquent only after the 15th (next regular business day if weekend or federal holiday). The official USPS postmark determines mailed timeliness; retain postal proof or time-stamped receipt. Verify your assigned reporting classification and actual filing dates; no single calendar cycle applies to all lodging.",
+        "sources": [
+          "nv-rscva-regulations",
+          "nv-rscva-homeowner-faq",
+          "nv-rscva-return13",
+          "nv-rscva-return135"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax"
+      },
+      {
+        "id": "rscva-zero-return",
+        "title": "File signed RSCVA lodging returns even when no tax is owed",
+        "category": "filing",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "Every licensed lodging operator must file a properly signed return for each assigned reporting period even if no tax is owed or there were no guests. The agency provides paper and electronic returns; not receiving the reminder or form does not excuse filing or payment. Report occupancy, receipts, supported adjustments and applicable surcharge using the form for the actual property rate. Do not assume an exclusive platform or manager exception eliminates a return for an account that remains licensed.",
+        "sources": [
+          "nv-rscva-regulations",
+          "nv-rscva-finance",
+          "nv-rscva-homeowner-faq",
+          "nv-rscva-return13",
+          "nv-rscva-return135"
+        ],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax"
+      },
+      {
+        "id": "rscva-late-returns",
+        "title": "Check RSCVA lodging-tax late and erroneous return penalties",
+        "category": "payment",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "For delinquent returns, the penalty is the greater of $100 or 10% of tax and surcharge due. Unpaid delinquent tax, surcharge and penalties are subject to 1.5% monthly interest if not paid with the following period’s return. Timely filing requires full payment and honored funds. Erroneous returns involving underpayment also incur the greater of $100 or 10% of underpaid tax and surcharge; the regulation states error assessments are not appealable. These are separate from any license or permit penalty.",
+        "sources": ["nv-rscva-regulations", "nv-rscva-return13", "nv-rscva-return135"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax",
+        "penalty": {
+          "basis": "schedule",
+          "note": "Greater of $100 or 10%; conditional monthly interest 1.5% if still unpaid with the next return."
+        }
+      },
+      {
+        "id": "rscva-long-stay-exemption",
+        "title": "Document the RSCVA 28-day lodging-tax exemption and narrow 10-day alternative",
+        "category": "recordkeeping",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "The standard tax exemption requires at least 28 consecutive days paid in advance and continuous occupancy without termination or advance-rent refund. An operator may instead use a written agreement for a natural person’s stay of at least 28 days; if the guest leaves sooner, the operator owes tax for actual occupancy. Only an RSCVA-classified 28-day rental deriving at least one-third of annual gross income from such exempt stays may use the optional 10-day permanent-residency affidavit for a Nevada-resident natural person, with Nevada photographic ID and at least 10 continuous days; early departure creates operator tax liability. Qualifying hotel surcharge may still apply despite lodging-tax exemption.",
+        "sources": ["nv-rscva-regulations", "nv-rscva-finance"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax"
+      },
+      {
+        "id": "rscva-records",
+        "title": "Maintain RSCVA daily lodging-tax records and audit evidence",
+        "category": "recordkeeping",
+        "authority": "Reno-Sparks Convention & Visitors Authority (RSCVA)",
+        "description": "Maintain daily rooms available/occupied, guest receipts and folios, gross receipts, exempt/non-revenue/complimentary stays, collected tax and surcharge, package details and return-support documentation. Retain the records at least four years from the close of the accounting year; at least eight years if the operator did not obtain the RSCVA room-tax license or maintain the applicable local business license. Make audit records available within ten business days after written notification unless arrangements are made, or on demand when required.",
+        "sources": ["nv-rscva-regulations", "nv-rscva-finance"],
+        "appliesWhen": {
+          "any": [
+            {
+              "field": "activities",
+              "op": "in",
+              "value": [
+                "lodging",
+                "hotel",
+                "hotel-operations",
+                "hotel-change-of-control",
+                "hotel-ownership-change",
+                "motel",
+                "motel-operations",
+                "bed-and-breakfast",
+                "rv-park",
+                "airbnb",
+                "home-sharing",
+                "homeshare",
+                "homestay",
+                "short-term-rental",
+                "short-term-residential-rental",
+                "short-term-vacation-rental",
+                "vacation-rental"
+              ]
+            },
+            {
+              "field": "naics",
+              "op": "startsWith",
+              "value": ["7211", "7212"]
+            }
+          ]
+        },
+        "schedule": {
+          "frequency": "ongoing"
+        },
+        "verified": {
+          "on": "2027-01-02",
+          "level": "check"
+        },
+        "obligationType": "lodging_tax"
       }
     ]
   },
