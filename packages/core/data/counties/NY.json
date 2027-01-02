@@ -2239,12 +2239,19 @@
         "title": "Confirm and remit the Orleans County occupancy tax",
         "category": "filing",
         "authority": "Orleans County Treasurer",
-        "description": "The county previously collected a 4% bed tax on stays under 30 consecutive days for tourism promotion. Local Law 3 of 2023 set a December 31, 2026 sunset; the 2027 renewal is not verified. Confirm current collection with the County Treasurer and remit amounts already owed.",
-        "sources": ["orleans-local-law-3-2023", "orleans-tax-authority", "orleanscountyt-e562f"],
+        "description": "Collect and remit the county's 4% occupancy tax. Local Law 6 of 2026 extends the tax from January 1, 2027 through December 31, 2029. Local Law 5 includes paid short-term lodging that is not a landlord-tenant relationship. The county's separate short-term rental registry opt-out does not waive tax registration or collection. Confirm your filing period with the County Treasurer.",
+        "sources": [
+          "orleans-local-law-6-2026",
+          "orleans-local-law-5-2026",
+          "orleans-local-law-4-2026",
+          "orleans-local-law-4-2003",
+          "orleans-tax-authority",
+          "orleanscountyt-e562f"
+        ],
         "appliesWhen": {
           "field": "activities",
           "op": "in",
-          "value": ["lodging"]
+          "value": ["lodging", "hotel", "motel", "bed-and-breakfast", "short-term-rental", "vacation-rental"]
         },
         "schedule": {
           "frequency": "ongoing"
@@ -2262,7 +2269,7 @@
           }
         },
         "exemptions": [
-          "Previously: permanent residents staying at least 30 consecutive days; confirm current treatment."
+          "Permanent residents staying more than 30 consecutive days; qualifying organizations and specified emergency or social-service housing may also be exempt."
         ],
         "verified": {
           "on": "2027-01-01",

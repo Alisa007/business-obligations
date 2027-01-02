@@ -87,20 +87,26 @@
   {
     "id": "or-state-contract-tax-certificate",
     "title": "Check Oregon state contract tax compliance",
-    "description": "From January 1, 2027, selected Oregon state contractors over $250,000 and owners with at least 20% must provide tax compliance certificates. Use Revenue Online.",
+    "description": "For contracts with Oregon state agencies for goods, services or real estate space, operative January 1, 2027, a provider selected for a contract over $250,000 must provide a DOR tax compliance certificate as a successful bidder before execution. Each owner with at least 20% ownership also supplies a separate certificate; the provider and owners certify tax compliance in writing under penalty of perjury. Check DOR rule exemptions; this is not limited to public works or presumed from local-government procurement. For $250,000 or less check the separate attestation rule.",
     "category": "registration",
     "authority": "Oregon Department of Revenue",
-    "sources": ["or-state-contract-tax-cert"],
+    "sources": ["or-state-contract-tax-cert", "or-hb4016-signed"],
     "appliesWhen": {
       "field": "activities",
       "op": "in",
-      "value": ["public-works", "public-works-construction", "public-works-maintenance"]
+      "value": [
+        "or-state-contract-large-provider",
+        "or-state-contract-change",
+        "public-works",
+        "public-works-construction",
+        "public-works-maintenance"
+      ]
     },
     "schedule": {
       "frequency": "ongoing"
     },
     "verified": {
-      "on": "2026-12-17",
+      "on": "2027-01-02",
       "level": "check"
     }
   },
@@ -127,10 +133,10 @@
   {
     "id": "or-pte-e-election",
     "title": "Check Oregon’s optional pass-through tax election",
-    "description": "Eligible partnerships and S corporations can elect Oregon PTE-E for tax years beginning before January 1, 2028. Confirm eligibility before filing.",
+    "description": "Eligible partnerships and S corporations can elect Oregon PTE-E for tax years beginning before January 1, 2028. All owners must be individuals subject to ORS chapter 316 or pass-through entities wholly owned by such individuals. Obtain consent of all members or authorized officer/manager/member attestation. Elect annually by timely filing calendar-year Form OR-21 (fiscal filers use year ending within that calendar year) with the election box checked; registration or estimated payments alone do not elect. Register in Revenue Online before estimated payments if expected elective tax is at least $1,000. The 2026 fourth installment is January 15, 2027 for actual electing taxpayers; confirm the filing period and other required returns.",
     "category": "filing",
     "authority": "Oregon Department of Revenue",
-    "sources": ["or-pte-e-2027"],
+    "sources": ["or-pte-e-2027", "or-pte-2025-instr", "or-pte-2026-est"],
     "appliesWhen": {
       "any": [
         {
@@ -149,7 +155,177 @@
       "frequency": "ongoing"
     },
     "verified": {
-      "on": "2026-12-17",
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "tax-audit-owner",
+    "title": "Obtain separate Oregon state contract owner tax certificates",
+    "description": "For a qualifying state contract over $250,000 on or after January 1, 2027, each owner as defined in ORS 60.470 with at least a 20% ownership interest must certify compliance in writing under penalty of perjury and provide their own current DOR tax compliance certificate. An entity-only certificate does not establish the owner’s individual compliance; request separately using the actual individual or business taxpayer identity and an authorized representative if applicable. Do not treat every officer or employee as an owner.",
+    "category": "registration",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["or-state-contract-tax-cert", "or-hb4016-signed"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["or-state-contract-owner"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "tax-audit-small-attestation",
+    "title": "Attest Oregon tax compliance for smaller public bids",
+    "description": "Under amended ORS 279B.110(2)(e), operative January 1, 2027, bidders or proposers for a public contract awarded or renewed at an anticipated price of $250,000 or less attest tax compliance in a manner the contracting agency accepts as credible and convenient. Exactly $250,000 belongs to this group; the new state contract certificate is not required by this threshold. Follow the agency’s attestation and any other licensing conditions; do not confuse this with a certificate for a larger state contract.",
+    "category": "registration",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["or-hb4016-signed", "or-dor-2026-laws"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["or-state-contract-small-provider"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "tax-audit-recertification",
+    "title": "Refresh Oregon state contract certificates before contract changes",
+    "description": "For the covered state contract over $250,000, ORS 305.385(7) requires certificates for each contract, renewal, extension or increase in contract value from January 1, 2027. Each certificate must be dated no earlier than six months before the contract action; do not assume annual recertification or permanent validity. Confirm the agency’s actual proposed action and collect current provider and required owner certificates before it proceeds.",
+    "category": "registration",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["or-state-contract-tax-cert", "or-hb4016-signed"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["or-state-contract-large-provider", "or-state-contract-change"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "tax-audit-tcc-request",
+    "title": "Request Oregon tax compliance certificates electronically",
+    "description": "From January 1, 2027, DOR no longer accepts paper tax compliance certificate requests. Use Revenue Online, one request per taxpayer/business. Submit through the individual or registered business owner/officer, or an authorized representative on file for all tax matters (OR-AUTH-REP). Supply required identity and account details through the secure portal (including applicant SSN/ITIN and issued FEIN/BIN if applicable); the certificate status letter is mailed to the request address. The agency processing time is not an applicant filing deadline.",
+    "category": "registration",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["or-state-contract-tax-cert", "or-tcc-auth-rep"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "or-state-contract-large-provider",
+        "or-state-contract-owner",
+        "or-state-contract-change",
+        "or-tax-certificate-applicant"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "tax-audit-tcc-good-standing",
+    "title": "Resolve Oregon tax filings and debts before requesting certification",
+    "description": "DOR reviews required returns and reports for the last three years for all applicable state and DOR-administered local tax programs, including relevant income, CAT, withholding, transit and iWire reporting; county ad valorem property taxes are outside the ORS 305.380 definition. Pay all applicable assessed taxes, penalties, interest and fees or establish a DOR-approved payment plan clearing the balance within 36 months. If denied, resolve and allow postings to process, then submit a new request; do not assume an appeal or unprocessed payment confers good standing.",
+    "category": "recordkeeping",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["or-state-contract-tax-cert", "or-hb4016-signed"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": [
+        "or-state-contract-large-provider",
+        "or-state-contract-owner",
+        "or-state-contract-change",
+        "or-tax-certificate-applicant"
+      ]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "tax-audit-bonus-depreciation",
+    "title": "Reconcile Oregon and federal bonus depreciation",
+    "description": "For property placed in service in tax years beginning on or after January 1, 2026, SB 1507 sections 7 and 9 require the applicable Oregon personal or corporate taxpayer to add the difference between the current federal IRC 168(k) deduction and the deduction under the December 1, 2017 version of IRC 168(k). Recover the added amount through deductions when it would have been allowable under the 2017 version. Keep Oregon depreciation and basis schedules separate and account for differences at disposition; use the applicable Oregon income/excise return adjustments, not a blanket denial of all depreciation.",
+    "category": "filing",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["or-sb1507-signed", "or-2026-or20", "or-2026-or20s"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["or-tax-bonus-depreciation"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "tax-audit-qsbs",
+    "title": "Add federally excluded qualified small-business stock gain to Oregon income",
+    "description": "For tax years beginning on or after January 1, 2026, SB 1507 sections 5 and 10 require an Oregon income-tax taxpayer who receives gain from sale or exchange of qualified small business stock and excludes it on the federal return under IRC 1202 to add the excluded gain back to Oregon taxable income (use applicable return modification, including addition code 190 where prescribed). This is a stockholder gain rule, not a tax imposed on every small C corporation issuing stock; use Oregon sourcing and taxpayer-specific return rules.",
+    "category": "filing",
+    "authority": "Oregon Department of Revenue",
+    "sources": ["or-sb1507-signed", "or-dor-2026-nlu", "or-2026-or41"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["or-tax-qsbs-gain"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
+      "level": "check"
+    }
+  },
+  {
+    "id": "tax-audit-qjctc",
+    "title": "Check Oregon qualified jobs creation tax credit certification",
+    "description": "For tax years beginning 2026 through 2031, the nonrefundable QJCTC is $1,000 per eligible net new job, up to 10 jobs/$10,000 per taxpayer, prorated if statewide approved requests exceed $12.5 million. Primary business activity must be in an eligible sector (advanced manufacturing, bioscience/biotech, clean technology, food/beverage processing, forestry/wood, high technology, outdoor gear/apparel); use eligible NAICS or documented activity. Compare qualifying Oregon UI-covered monthly employment averages for the 12 months ending June 30 of the tax-year-start year and immediately preceding year; count pay at least 150% of local minimum wage in each month. Apply in OBDD’s announced July–October window, certify eligibility and use written award before claiming; unused credit carries forward up to three tax years. OBDD 23-2026 is permanent effective November 24, 2026.",
+    "category": "filing",
+    "authority": "Oregon Business Development Department",
+    "sources": ["or-qjctc-permanent", "or-qjctc-agency", "or-sb1507-signed", "or-hb4084-signed"],
+    "appliesWhen": {
+      "field": "activities",
+      "op": "in",
+      "value": ["or-qjctc-applicant"]
+    },
+    "schedule": {
+      "frequency": "ongoing"
+    },
+    "verified": {
+      "on": "2027-01-02",
       "level": "check"
     }
   }

@@ -397,6 +397,14 @@ export const ACTIVITIES = [
   "ca-major-waste-tire-facility-closing",
   "ca-permitted-waste-tire-operator",
   "ca-used-oil-incentive-claim",
+  "or-state-contract-large-provider",
+  "or-state-contract-small-provider",
+  "or-state-contract-owner",
+  "or-state-contract-change",
+  "or-tax-certificate-applicant",
+  "or-tax-bonus-depreciation",
+  "or-tax-qsbs-gain",
+  "or-qjctc-applicant",
 ] as const;
 
 export type Activity = (typeof ACTIVITIES)[number];

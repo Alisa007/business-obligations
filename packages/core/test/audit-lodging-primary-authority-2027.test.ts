@@ -93,22 +93,38 @@ it("uses Rio Vista's actual municipal licensing page, not its Chamber of Commerc
   expect(city?.sourceUrl).toContain("https://www.riovistacity.com/planning/page/business-license");
   expect(city?.sourceUrl?.some((u) => u.includes("riovista.org/search"))).toBe(false);
 });
-it("makes the 2027 Orleans County continuation uncertain while preserving prior liabilities", () => {
+it("uses the enacted Orleans County successor and does not confuse STR registry opt-out with tax", () => {
   const p = profile("NY", "Orleans", "Albion"),
     result = evaluate(p, { asOf });
   const i = findCounty("NY", "Orleans")?.items.find((x) => x.id.endsWith(".occupancy-tax"));
-  expect(i?.description).toContain("December 31, 2026 sunset");
-  expect(i?.description).toContain("2027 renewal is not verified");
-  expect(i?.description).toContain("remit amounts already owed");
-  expect(i?.url?.[0]).toContain("LL3%20of%2023");
+  expect(i?.description).toContain("4% occupancy tax");
+  expect(i?.description).toContain("January 1, 2027 through December 31, 2029");
+  expect(i?.description).toContain("does not waive tax registration or collection");
+  expect(i?.exemptions?.[0]).toContain("more than 30 consecutive days");
+  for (const file of [
+    "0902134380404347.pdf",
+    "09021343803d66c8.pdf",
+    "09021343803d5b99.pdf",
+    "0902134380031ffb.pdf",
+  ]) {
+    expect(i?.url?.some((u) => u.includes(file))).toBe(true);
+  }
   const matching = result.items.find((x) => x.title === i?.title);
   expect(matching?.description).toBe(i?.description);
   expect(
     evaluate({ ...p, county: "Monroe", city: "Rochester" }, { asOf }).items.some((x) => x.title === i?.title),
   ).toBe(false);
-  expect(localize(result, es).items.find((x) => x.id === matching?.id)?.description).toContain(
-    "renovación de 2027 no está verificada",
-  );
+  const strResult = evaluate({ ...p, naics: "531110", activities: ["short-term-rental"] }, { asOf });
+  expect(strResult.items.some((x) => x.title === i?.title)).toBe(true);
+  expect(
+    evaluate({ ...p, naics: "531110", activities: ["long-term-residential-rental"] }, { asOf }).items.some(
+      (x) => x.title === i?.title,
+    ),
+  ).toBe(false);
+  const localized = localize(result, es).items.find((x) => x.id === matching?.id);
+  expect(localized?.description).toContain("31 de diciembre de 2029");
+  expect(localized?.description).toContain("no exime del registro ni de la recaudación fiscal");
+  expect(localized?.exemptions?.[0]).toContain("más de 30 días consecutivos");
   expect(
     buildCalendar(p, { from: asOf, to: "2027-12-31" }).events.some((e) => e.itemId === matching?.id),
   ).toBe(false);

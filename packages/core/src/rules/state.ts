@@ -8,6 +8,7 @@ import { californiaIndustryWageChecks } from "./state-california-industry-wages"
 import { caNonresidentWithholding, employerItems } from "./state-employer";
 import { formationFeeDetails } from "./state-formation-fees";
 import { louisianaIncomeReturns, louisianaSalesTax } from "./state-louisiana";
+import { addExplicitOregonTaxPresence, isOregonTaxAuditDuty } from "./oregon-tax-audit";
 import { oregonForeignReport, oregonNonprofitFee, oregonStateChecks } from "./oregon-state-checks";
 import { describeFee, feeCost, penaltyOf } from "../fee";
 import { addDays } from "../iso";
@@ -35,19 +36,15 @@ import {
 } from "../entity";
 // The workplace notices and sick-leave pages are the Department of Industrial Relations', not the EDD's.
 const CA_DIR = "California Department of Industrial Relations";
-
 /** Employees or property in the state. */
 const physical = isPhysical;
 /** States where the entity physically operates, home state first. */
 const operating = (p: ResolvedProfile) => p.presence.filter(physical);
-
 /** States where the entity must be registered: formation state plus every operating state. */
 const registeredIn = (p: ResolvedProfile): string[] => [
   ...new Set([p.formationState, ...operating(p).map((x) => x.state)]),
 ];
-
 export type ReportKey = "llcReport" | "corpReport" | "lpReport" | "llpReport";
-
 /** Which of a state's report definitions applies to the entity. */
 export const reportKey = (p: ResolvedProfile, state: string): ReportKey => {
   const s = info(state);
@@ -65,7 +62,6 @@ export const reportKey = (p: ResolvedProfile, state: string): ReportKey => {
   }
   return "corpReport";
 };
-
 const reportFor = (p: ResolvedProfile, state: string): ReportRule | null => {
   const report = info(state)[reportKey(p, state)] ?? null;
   if (!report) {
@@ -83,7 +79,6 @@ const reportFor = (p: ResolvedProfile, state: string): ReportRule | null => {
   delete feeDetail.when;
   return { ...report, feeDetail, penalty };
 };
-
 const FREE = (note: string) => ({ basis: "free" as const, amount: 0, currency: "USD" as const, note });
 const VARIES = (note: string) => ({ basis: "varies" as const, currency: "USD" as const, note });
 
@@ -663,7 +658,7 @@ function dutyPlaces(p: ResolvedProfile): Presence[] {
   if (californiaRemoteDuty(p) && !states.some((x) => x.state === "CA")) {
     states.push({ state: "CA", home: false, hasProperty: false, employeeCount: 0 });
   }
-  return states;
+  return addExplicitOregonTaxPresence(states, p);
 }
 const homeOnlyCA = /^ca\.(?:weights-measures-|bar-|(?:salon|body-art|pawn|notary|cfm|garment|dre)-audit-)/;
 function californiaDutyFilter(it: { id: string }, x: Presence, p: ResolvedProfile): boolean {
@@ -725,6 +720,9 @@ export const extraStateRules: Rule[] = [
       dutyPlaces(p).flatMap((x) =>
         applicable(
           (DUTY_ITEMS[x.state] ?? []).filter((it) => {
+            if (x.state === "OR" && !physical(x)) {
+              return isOregonTaxAuditDuty(it.id);
+            }
             // A remote employee does not mean the business offers accommodations in Montana.
             if (it.id.startsWith("mt.lodging-") || it.id === "mt.public-accommodation-license") {
               return x.home || x.hasProperty;
@@ -779,7 +777,9 @@ export const extraStateRules: Rule[] = [
               ? `Business has employees or property in ${x.state}`
               : (x.salesUsd ?? 0) > 0
                 ? "Business reports sales into California"
-                : "The reporting requirement applies to California",
+                : x.state === "OR"
+                  ? "Check the location and activity"
+                  : "The reporting requirement applies to California",
         })),
       ),
   },
